@@ -1,271 +1,221 @@
-<p align="center">
-  <img src="https://github.com/vardirhq/sindri-engine/blob/main/docs%2Ffile_000000005bd882118094c913acb7257c.png" alt="Sindri Engine" width="680">
-</p>
-
-<p align="center"><strong>A Rust-powered 2D + 3D game engine with a native visual editor, the Decay gameplay language, and responsive Weave UI.</strong></p>
-
-Sindri Engine is a from-the-foundation rebuild of the original Sindri. It is built around one runtime model, one scene format, one asset pipeline, and one renderer targeting native desktops and WebGPU browsers. Games are meant to be authored through the editor, Decay, and Weave; Rust is the implementation language underneath rather than a requirement for ordinary gameplay work.
-
-> **Status:** pre-alpha and under active development. Public APIs, Decay, Weave, editor workflows, and serialized formats may change while the engine is proven through real games.
-
-## The authoring model
-
-Sindri is deliberately more than a Rust framework. Its primary authoring stack is developed together:
-
-```text
-                 Sindri Editor
-                      |
-              live World / Scene
-               /             \
-          Decay               Weave
-        gameplay                UI
-               \             /
-                 Sindri Engine
-                      |
-                     Rust
-```
-
-- **Editor** authors the same world and scene representation used by the runtime.
-- **Decay** is the statically typed gameplay language: game state, behaviour, events, input, physics, spawning, animation, audio, UI interaction, persistence, and engine-facing logic live here rather than in ordinary Rust gameplay code.
-- **Weave** is Sindri's responsive presentation system. Styles and composition resolve into ordinary Sindri UI data and can adapt one authored interface across different viewport shapes.
-- **Rust** implements the engine, renderer, platform layer, editor, and language/runtime integrations beneath those authoring surfaces.
-
-The goal is that somebody can build and ship a Sindri game without needing to understand the Rust implementation underneath.
-
-## What Sindri is trying to be
-
-- **2D and 3D in one engine**, without forcing ordinary 2D work through needlessly complicated 3D abstractions.
-- **A real native visual editor**, not a separate mock representation of the runtime.
-- **A purpose-built gameplay language.** Decay is Rust-inspired, statically typed, project-aware, and designed around game authoring rather than general-purpose systems programming.
-- **Responsive game UI through Weave**, with presentation rules separated from gameplay and authored for multiple viewport shapes.
-- **Native and web from the same foundation**, using Rust, `wgpu`, `winit`, WebGPU, and WASM where appropriate.
-- **Portable, review-friendly projects** with canonical scene files, logical asset IDs, reusable prefabs and profiles, and no hidden sidecar identity system.
-- **Actionable diagnostics and tooling**, including changed-scope preflight, structured CI diagnostics, and project-aware Decay checking.
-- **Features proved by games.** An API, component, editor control, or language feature is not considered complete merely because it exists.
-
-Sindri is not trying to win a feature-count contest with mature engines. The goal is a coherent engine and authoring environment that is pleasant to build games with and difficult to accidentally lie about.
-
-## Games prove the engine
-
-Sindri is developed vertically: runtime capability, editor authoring, Decay/Weave access, and a real project evolve together where a feature applies.
-
-- **Causeway** is the flagship showcase: a turn-based tactics game on a lit low-poly diorama that pushes the engine's 3D rendering, model import, UI, scripting, and audio capabilities by trying to become a game worth playing rather than a disposable demo.
-- **Orbital Last Stand** is the forcing function: a recreation of a complete game built through the editor and Decay. Gaps it exposes are closed as general Sindri capabilities rather than game-specific hacks.
-- **Genre showcases** are small complete games that prove ordinary workflows. The platformer exercises the plain 2D path; **Scorchball** exercises local multiplayer, player-slot input, prefab-driven players, animation, typed Decay communication, events, state, and increasingly game-like AI and mechanics. **Low Tide** exercises a moving home: a crew walking a tilemap deck that drives and turns under them, a camera that turns with the deck, and tile reads and writes from Decay.
-- **Feature examples and labs** isolate larger systems such as cameras, Weave, graphics, and voxels when isolation is the honest way to test them.
-
-The exact proof status for each capability lives in [`docs/parity.md`](docs/parity.md), and the detailed evidence lives in [`docs/capabilities.md`](docs/capabilities.md).
-
-## Decay
-
-Decay is Sindri's Rust-inspired, statically typed gameplay language. The language implementation lives in its own workspace and is engine-agnostic; `sindri-decay` is the one-way binding layer that exposes Sindri's world and host APIs.
-
-```rust
-script Player {
-    @export
-    var speed: number = 6.0;
-
-    fn update(dt: number) {
-        let movement = Input.axis("ArrowLeft", "ArrowRight");
-        this.transform.position.x += movement * speed * dt;
-    }
-}
-```
-
-Decay now goes well beyond isolated callbacks and stringly host calls. Current language and Sindri integration include:
-
-- typed editor-visible `@export` fields;
-- `Vec2` and `Vec3` values and vector operations;
-- typed script references, so scripts can find and communicate with other script types without property-name strings;
-- typed script messages;
-- project-wide typed events with `event`, `emit`, and `on`;
-- typed shared project state;
-- arrays, maps, bounded loops, entity/prefab/profile references, and operation budgets;
-- transforms, sprites, animation, input, physics/collisions, spawning, UI, audio, effects, persistence, grids, and other checked host APIs;
-- project-aware checking through `decay-lsp`, including structured diagnostics and completion work that is evolving alongside the language.
-
-A misspelled host member, wrong event payload, invalid script relationship, or incompatible type should be caught as a Decay diagnostic rather than becoming a mysterious runtime fallback.
-
-Decay intentionally does **not** inherit Rust's ownership, borrowing, lifetimes, `unsafe`, or systems-programming machinery. Rust inspires the syntax, static typing, and tooling quality; Decay remains focused on gameplay.
-
-See [`decay/LANGUAGE.md`](decay/LANGUAGE.md), [`docs/scripting.md`](docs/scripting.md), and [`docs/decay-direction.md`](docs/decay-direction.md).
-
-## Weave
-
-Weave is Sindri's responsive UI/presentation system. It exists so game interfaces do not have to become piles of viewport-specific coordinates or gameplay code manually rearranging rectangles.
-
-Weave presentation rules resolve into ordinary Sindri UI data, allowing one authored interface to recompose for different viewport shapes while remaining part of the same scene/runtime model. The system is developed alongside Decay and the editor rather than as a separate UI stack bolted on afterward.
-
-The responsive showcase and current language/limitations are documented in [`docs/weave.md`](docs/weave.md).
-
-## What works today
-
-Sindri is pre-alpha, but the working surface is already broad. Highlights include:
-
-### Engine and runtime
-
-- deterministic lifecycle and fixed-step simulation;
-- generation-checked entities, hierarchies, and composed 2D/3D transforms;
-- canonical, versioned scene serialization and reversible world commands;
-- keyboard, pointer, touch, and local gamepad/player-slot input;
-- logical asset IDs, asynchronous loading, manifests, and hot reload;
-- native-windowed, headless, and WebGPU browser hosts;
-- textured/layered sprites, sprite sheets and animation;
-- 3D meshes, perspective/orthographic cameras, lighting and bounded directional shadows;
-- external static GLB model assets with retained hierarchy, material factors/textures,
-  reusable GPU geometry, material-aware directional shadow casting/reception and
-  native/browser project delivery (full imported-model editor UX remains deferred);
-- shared numeric standard material factors and opt-in GGX shading, authored with
-  checked color, metallic/roughness and emission controls; see
-  [`docs/rendering-materials.md`](docs/rendering-materials.md);
-- tilemaps, grids, occupancy, walls, placement validation, and pathfinding;
-- voxel world storage, generation/streaming, meshing, and editor/runtime rendering work;
-- Rapier2D physics with authored bodies/colliders, sensors, masks, events, velocity, and impulses;
-- native/browser audio;
-- prefabs and reusable profile data;
-- responsive Weave presentation;
-- static web export;
-- deterministic rendering/capture paths exercised in CI.
-
-### Editor
-
-The native editor works on the same scene/world model as the runtime. It supports scene/project browsing, hierarchy authoring, transforms and component editing, asset selection, sprite-sheet slicing and animation preview, Decay `@export` fields, undo/redo, Scene and Game views, camera navigation and selection, Play/Pause/Stop against the real engine lifecycle, console output, preferences/layout persistence, and asset/script hot reload.
-
-This summary is intentionally not exhaustive. [`docs/capabilities.md`](docs/capabilities.md) is the evidence-based inventory; [`docs/parity.md`](docs/parity.md) records Engine / Editor / Decay / proof status and the important gaps against a conventional game-engine baseline.
-
-## Architecture
-
-Sindri keeps engine concerns in focused Rust crates while Decay remains its own workspace.
-
-```text
-                         Sindri Editor
-                              |
-                       live World / Scene
-                      /       |        \
-                 Assets    Rendering   Decay host
-                    |          |           |
-              sindri-assets  sindri-render  sindri-decay
-                               |           |
-                           sindri-gpu   decay-runtime
-                               |           |
-                              wgpu      decay-ir
-                               |           |
-                       Native / Web    decay-semantic
-                                           |
-                                      decay-syntax
-```
-
-The important boundary is intentional:
-
-```text
-decay/*                 knows the language, not Sindri
-crates/sindri-decay     knows both halves
-sindri engine crates    do not depend on Decay
-```
-
-That keeps the language embeddable and prevents Sindri implementation details from leaking into Decay core. The renderer-independent engine core likewise has no dependency on a window, GPU, browser, editor, physics engine, scripting runtime, or async executor.
-
-## Native and web
-
-The web is a first-class runtime target rather than a separate edition. Native and browser hosts share the same engine concepts, scene extraction, assets, GPU abstraction, renderer, Decay gameplay model, and Weave presentation policy.
-
-Static WebAssembly/WebGPU exports are exercised through repository projects and browser smoke tests. A browser needs WebGPU support.
-
-## Important gaps
-
-Sindri is still pre-alpha. Among the meaningful gaps and incomplete areas are:
-
-- richer asset import, preview, and project-settings workflows;
-- deeper prefab authoring/linked-instance workflows;
-- polished external Decay authoring, formatting, debugging, and the remaining language-server/IDE features;
-- richer Weave editor tooling and accessibility work;
-- native packaging/release tooling beyond the current web exporter;
-- a mature 3D content pipeline, including broader materials/import formats, skeletal animation, and more complete lighting/physics features;
-- the accumulated stability, documentation, platform coverage, and real-world usage expected of a mature engine.
-
-For the current outside-in audit rather than an aspirational feature list, see [`docs/parity.md`](docs/parity.md).
-
-## Try the editor
-
-The workspace currently requires Rust 1.95.
-
-```bash
-cargo editor                      # the welcome window, optimised
-cargo editor games/lamplighter     # straight into a project
-```
-
-`cargo editor` is an alias for an optimised, incrementally built profile: the
-editor plays a game about as fast as a release build does. Working on the
-editor itself, `cargo run --package sindri-editor` builds faster after an
-edit and still optimises every dependency.
-
-The repository includes games, feature examples, fixtures, deterministic captures, and regression tests that exercise the same implementations used by the editor and runtime.
-
-## Development
-
-Engine/editor workspace:
-
-```bash
-cargo fmt --all --check
-cargo clippy --workspace --all-targets --all-features
-cargo test --workspace --all-features
-cargo check --workspace --all-features --target wasm32-unknown-unknown
-```
-
-Decay is intentionally a separate Cargo workspace:
-
-```bash
-cd decay
-cargo fmt --all --check
-cargo clippy --workspace --all-targets -- -D warnings
-cargo test --workspace
-```
-
-For changed Decay scripts, use the typed project-aware preflight rather than treating syntax alone as proof:
-
-```bash
-cargo run --quiet --package decay-lsp -- --check path/to/script-or-project
-```
-
-Repository guidance and the complete required checks live in [`AGENTS.md`](AGENTS.md).
-
-## Documentation
-
-Start here:
-
-- [`docs/parity.md`](docs/parity.md) — outside-in Engine / Editor / Decay / proof audit and important gaps
-- [`docs/capabilities.md`](docs/capabilities.md) — detailed evidence for what demonstrably works
-- [`decay/LANGUAGE.md`](decay/LANGUAGE.md) — Decay language reference
-- [`docs/scripting.md`](docs/scripting.md) — Decay-to-Sindri host surface
-- [`docs/decay-direction.md`](docs/decay-direction.md) — why Decay exists and how its authoring model evolved
-- [`docs/weave.md`](docs/weave.md) — responsive UI/presentation model
-- [`docs/project-format.md`](docs/project-format.md) — project structure and `sindri.toml`
-- [`docs/diagnostics.md`](docs/diagnostics.md) — diagnostics and CI/preflight model
-- [`ROADMAP.md`](ROADMAP.md) — development plan
-- [`AGENTS.md`](AGENTS.md) — architecture, contribution, proof, and verification rules for coding agents
-
-Subsystem contracts live under `docs/` beside the code they describe.
-
-## Why Sindri?
-
-Sindri's central bet is that a Rust engine does not have to make Rust the everyday game-authoring experience.
-
-The editor owns the world. Decay owns gameplay. Weave owns responsive presentation. Rust provides the engine underneath. Those surfaces are developed together and proved through actual games rather than treated as independent checkboxes.
-
-The project has a simple rule: **working code beats plausible architecture**. A capability is not complete because an API exists or an editor control is visible; it is complete when the relevant authoring surface can use it and a real project proves it.
-
-## Contributing
-
-Read [`CONTRIBUTING.md`](CONTRIBUTING.md) for checks, conventions, and commit style, and [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) for participation guidelines. The dependency policy is documented in [`docs/dependency-policy.md`](docs/dependency-policy.md).
-
-## Support Sindri
-
-Sindri is an independent, open-source game engine developed in my spare time. If you'd like to support its continued development, you can [buy me a coffee](https://buymeacoffee.com/madsendev).
-
-Contributions, feedback, and GitHub stars are also appreciated.
-
-## License
-
-Dual-licensed under either the [Apache License 2.0](LICENSE-APACHE) or the [MIT license](LICENSE-MIT), at your option.
-
-Unless you state otherwise, any contribution intentionally submitted for inclusion in Sindri is dual-licensed as above, with no additional terms or conditions.
+# Platformer
+
+The side-view platformer genre showcase: the game Lamplighter started as. Wick,
+a courier, lights a valley's lanterns at dusk. Lamplighter itself has since
+become a top-down action-adventure (see `docs/lamplighter-plan.md`); this
+project stays as the proof of Sindri's plain 2D platformer path, with its title,
+level select, settings and pause shell and the first level, Dusk Road, built
+around the physics showcase.
+
+A short side-view platformer. Guide Wick across Dusk Road, light its three
+checkpoint lanterns, gather optional embers, and touch the beacon at the end.
+Falling sends Wick back to the last lantern.
+
+Escape (or a pad's Start) pauses.
+
+K or the west controller button tosses the wooden crate when nearby. Wind
+pushes it along the ground; an off-centre kick makes it tumble. Its forces and
+rotation are driven in Decay, with physics writing the resulting pose back.
+
+L releases or reconnects the hanging lantern; T reels its tether in or out.
+R switches its tether between two hooks, including while released.
+Z cuts the cord; later tether controls do nothing until C repairs it.
+C creates a fresh owned distance joint at the selected hook and tether length.
+The cord disappears while the constraint is suspended.
+
+O parks the trolley at a fixed place along its rail or releases it to reverse.
+J rebuilds the trolley slider and restores its selected drive, retaining
+its travel limits and independently owned spring.
+
+B rebuilds the trolley light's spring at its current rest length; Decay continues
+tuning it while the trolley remains on its independent rail.
+
+P toggles both windmills between holding an angle and reversing.
+H rebuilds the placed windmill hinge and restores its selected drive, keeping the axle
+fixed and the separately spawned mechanism independent.
+
+V places or removes a second powered windmill from a reusable prefab. Its hinge
+references its own root axle and rotor, and Decay reverses the motor.
+
+Arrow keys or A/D run; Space, W or Up jumps. A controller can use the left
+stick or D-pad and the south face button. Down/S or D-pad down drops through
+the raised one-way planks. On a touch screen, drag the virtual stick on the left side to steer and hold
+the jump button on the right. Both work at once. Controls appear when touch
+input is detected. A tap
+is a hop and a held press a full jump; a jump pressed just before landing, or just after
+running off a ledge, still counts. Horizontal movement accelerates and
+decelerates rather than snapping between stopped and full speed, with
+deliberately lighter air control after committing to a jump. Two low stone steps
+and an inclined boardwalk near the start can be walked over without jumping.
+The controller steps onto each riser and follows the boardwalk downhill; input
+continues building intended speed while collision clips the actual movement.
+A plank ferry crosses the first gap and returns. Jump aboard and stop running
+to ride it; jumping leaves its carry, and Down drops through it into the pit.
+
+Touch controls use a virtual stick on the left and a jump button on the right.
+The stick appears under the left thumb; hold it while pressing jump with a
+second finger. They appear after touch input is detected.
+
+## The shell
+
+The game starts on the title screen (`title.scene`). **Play** begins the level
+the player was last in, over; **Levels** (`levels.scene`) lists the eight
+levels, shows which beacons are lit and how many embers were found, and opens
+any that is built; **Settings** (`settings.scene`) sets the music and effects
+volumes in tenths and turns reduced motion on. Escape, a pad's Start button or
+the drawn **II** button pauses a level into `pause.scene`: the level is switched
+off behind it exactly as it was, and **Resume** switches it back on where it
+stopped. Lighting the beacon saves the level, shows the banner, and returns to
+the level select.
+
+Four scenes and one script file (`scripts/shell.decay`) are all the shell is;
+`art/dusk/shell.py` writes the scenes. What a person has done is kept with
+`Save`, under plain names: `beacon_N`, `embers_N`, `level`, `volume_music`,
+`volume_effects`, `reduced_motion`, and `return` (the screen Settings goes back
+to). `tests/the_shell.rs` plays the route between the screens by pressing the
+buttons that are drawn.
+
+## What it is made of
+
+There is no game code. The game is `assets/`:
+
+- `title.scene`, `levels.scene`, `settings.scene`, `pause.scene`: the shell,
+  written by `art/dusk/shell.py`; the title uses the pixel-art wordmark in
+  `textures/lamplighter-logo.png`.
+- `level-1.scene`: Dusk Road, its checkpoint lanterns and beacon, the embers,
+  the hero and the HUD.
+- `prefabs/coin.prefab`: what an ember is — its spinning sprite, sensor and tag.
+  The scene places ten optional embers this way, so a change to the prefab is a
+  change to each one.
+- `scripts/hero.decay`: keyboard, controller and touch movement, jumping,
+  embers, lantern contact and falling off.
+- `scripts/checkpoint-lantern.decay`: lantern lighting, checkpoint updates,
+  the light flare, sparks, and the end beacon.
+- `scripts/hud.decay`: the ember count, the beacon banner, the pause button,
+  music playback, and saved progress.
+- `scripts/shell.decay`: the title, the level select, the pause screen and the
+  settings.
+- `audio/`: the jump, landing, ember and beacon sounds, plus the Tide Song
+  loop. Sound Lab source files sit beside their exported audio; `sindri.toml`
+  lists every clip the scripts play by name.
+- `textures/`: pixel art drawn by `art/draw.py`, deterministic, so running it
+  again changes nothing unless the drawing did. It draws `tiles_n.png` too,
+  the tiles' normal map, from the same brick, plank and dirt layouts.
+  `hero_n.png` was not drawn: the editor's Normal map tab made it from
+  `hero.png`, and `hero_n.normalmap` holds the settings that make it again.
+
+It uses, with no Rust of its own:
+
+- a **tilemap** painted in the editor, made solid by a **Tilemap Collider 2D**,
+  with grass tufts left passable;
+- the scene's own **gravity**, from a **Physics 2D World**, for the dynamic crate;
+- a **Character 2D** controller with one ground-filtered capsule probe and
+  separate body/foot pickup sensors; **controller support** grants standing so
+  plank undersides never grant a jump; Decay owns velocity, gravity and jump policy;
+- visible **one-way planks** with local support normals and timed drop-through;
+- **sprite animation** clips for idle, run, jump and fall;
+- **keyboard, gamepad and touch input** through one movement path, including
+  Sindri's built-in touch stick;
+- a **camera** that follows the hero and stays inside the level;
+- **screen text** filled from Decay;
+- **sound effects** played from Decay on a jump, a hard landing, a coin and the
+  flag;
+- **2D lights**: a sun high over the level that casts shadows, a stone cave
+  whose roof keeps the daylight out, two lanterns that cast the pillar's shadow
+  and a low wall torch raking the normal-mapped bricks;
+- **particles**: coins sparkle and the hero kicks up dust;
+- **terrain**: the level's ground is painted with the `ground` terrain, so
+  every open top grows grass and every gap shows a rim of earth;
+- **nine-slice**: the HUD frame and the signboard by the first gap are one
+  24-pixel panel, sliced so each keeps its wooden border.
+
+## Playing it
+
+Open `assets/level-1.scene` in the editor and press Play: the Scene view
+opens in 2D, framed on the game's camera. It is also exported to the site at
+`examples/platformer/`.
+
+## Checked, not just run
+
+`tests/a_run_reaches_the_flag.rs` stands the hero on the painted ground, has a
+player hold right and jump at every gap and wall until it reaches the flag
+without falling, hearing the jump, landing, coin and flag sounds on the way,
+and checks the camera follows. `src/lib.rs` is the harness
+that plays it without a window, built from the same public pieces a host uses.
+
+`tests/cave_lights.rs` checks that Wick carries a shadow-casting light through
+the dark, that the lantern follows Wick, and that the cave pillar shades its
+far side from a lantern.
+`tests/sparkle_and_dust.rs` checks the coins' sparkle and the hero's dust, and
+`tests/sliced_panels.rs` that the HUD frame and signboard are drawn sliced.
+`tests/painted_ground.rs` checks every ground cell is what the terrain paints.
+
+`tests/one_way_platforms.rs` jumps through the authored planks, lands on top,
+drops through using the real input action, stops on the ordinary painted floor
+and lands on the planks again after the drop timer expires.
+
+The hero now grants jump permission from solved solid contact normals, retaining
+its ray for the ground-clearance display. The wind crate flashes amber on hard
+landings from contact impulse. Both policies live in Decay and exercise the
+general contact snapshot API added for this genre showcase.
+
+The crate and planks share `assets/materials/wood.profile`, a reusable physics
+material added for this showcase. The planks explicitly override restitution
+to zero; the crate keeps the shared bounce. `tests/physics_materials.rs` checks
+that both use the asset and that changing its restitution changes the crate's
+rebound. Copy the profile and material component with the scene when using this
+project as a starting point.
+
+A lantern hangs from a scene-authored distance joint near the raised planks.
+Decay applies the wind and draws the cord from the solved body positions;
+`tests/distance_joints.rs` verifies motion, the distance bound and releasing the
+tether. The separate tether entity is the pattern to copy for a distance joint.
+
+The windmill has a separate hinge entity connecting its fixed axle and physical
+rotor. Decay reverses its torque-capped motor every two seconds with
+`Physics.set_hinge_motor`; `tests/hinge_motor.rs` observes both directions,
+a fixed axle and removal. P toggles both windmills between holding 0.6 radians
+through `Physics.set_hinge_position_motor` and their reversing velocity drive.
+H recreation restores the selected mode through the windmill script. Tests
+exercise both modes and a rebuild while holding. The level places `windmill-kit.prefab`, which nests
+`windmill.prefab`; V spawns that same assembly. Copy these prefabs with the script
+for a powered rotating part. The authored hinge keeps its original local root
+reference through placement, export and runtime spawning.
+
+The lantern trolley travels along an authored slider rail and reverses through
+`Physics.set_slider_motor`. O holds it at a signed offset of 0.5 world units
+using `Physics.set_slider_position_motor`; J retains the selected mode.
+`tests/slider_spring.rs` also proves parking, rebuilding and resumed reversal
+while retaining the independent light. Its hanging light uses a force-based spring; Decay
+changes its rest length with `Physics.set_spring` and draws the cord from solved
+positions. `tests/slider_spring.rs` checks bounded reversal, the changed light
+height and independent joint removal. Copy these separate owner entities for a
+linear mechanism or a damped suspension; keep motion rules in Decay.
+
+`tests/spawned_joints.rs` places, reverses and removes the reusable windmill twice
+through Decay, checking its fixed axle, isolated joint and fresh spawn lifecycle.
+
+`tests/joint_controls.rs` cuts the cord while preserving the lantern body and
+other constraints, then checks later controls stay inert. Repeated C repairs
+recreate the constraint and visible cord while retaining hook and length choices.
+It retargets the lantern between hooks, including while suspended, retunes its tether, releases it into free fall,
+reconnects it and returns to the original length through keyboard-driven Decay.
+
+`tests/saved_joints.rs` saves and reopens a Decay-spawned nested windmill through
+registry-based reference remapping, then checks both motor directions, its fixed
+world-space axle and independent constraint ownership.
+
+`tests/hinge_motor.rs` also rebuilds the placed hinge twice with H while a second
+windmill is present, checking scoped endpoints, fixed axle and continued reversal.
+
+`tests/slider_spring.rs` also rebuilds the spring with B in both rest-length
+phases, checking stable ownership, bounded trolley motion and continued tuning.
+
+`tests/slider_spring.rs` rebuilds the slider twice with J, checking bounded
+reversal, stable endpoint references and the independently owned suspension.
+
+The [editor save regression](../../editor/tests/scene_joint_saves.rs) also runs
+this project's real Decay windmill setup, then saves/reopens its spawned nested
+mechanism through editor Save As and proves motor reversal around a fixed axle.
+Editor authoring saves remap registered entity references automatically after
+stable IDs are assigned; gameplay world snapshots remain a separate gap.
