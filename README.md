@@ -215,8 +215,26 @@ phases, checking stable ownership, bounded trolley motion and continued tuning.
 `tests/slider_spring.rs` rebuilds the slider twice with J, checking bounded
 reversal, stable endpoint references and the independently owned suspension.
 
-The [editor save regression](../../editor/tests/scene_joint_saves.rs) also runs
-this project's real Decay windmill setup, then saves/reopens its spawned nested
+The [editor save regression](https://github.com/vardirhq/sindri-engine/blob/main/editor/tests/scene_joint_saves.rs) also runs
+the engine's frozen copy of this project's Decay windmill setup, then saves/reopens its spawned nested
 mechanism through editor Save As and proves motor reversal around a fixed axle.
 Editor authoring saves remap registered entity references automatically after
 stable IDs are assigned; gameplay world snapshots remain a separate gap.
+
+## Development
+
+Dusk Road is a [Sindri](https://github.com/vardirhq/sindri-engine) project: the
+game is `assets/` (its scenes, prefabs, Decay and audio), and `src/` with
+`tests/` is the headless harness that plays it. It builds against the engine
+commit in `.sindri-engine`; `python3 tools/pin_engine.py <commit>` moves the
+pin.
+
+```sh
+cargo test                                 # plays the game headlessly against the pinned engine
+SINDRI_ENGINE=../sindri-engine python3 art/dusk/build.py   # redraw the art; must change nothing unless you meant it
+```
+
+CI also runs the engine's `decay-lsp --check .` and `sindri project check .`,
+exports the game, plays the first level to its goal in a real browser
+(`tools/browser/prepare_goal.py` and the engine's `scripts/browser/smoke.mjs`),
+and deploys `main` to https://sindri-games.github.io/platformer/.

@@ -9,6 +9,7 @@ puts them together under the 2D lighting the game will use.
 """
 
 import json
+import os
 import pathlib
 import subprocess
 import sys
@@ -28,7 +29,18 @@ import wick  # noqa: E402
 
 ASSETS = HERE.parents[1] / "assets"
 TEXTURES = ASSETS / "textures"
-BAKER = HERE.parents[3] / "tools" / "isometric-baker" / "src" / "cli.ts"
+# The isometric baker is the engine's: a Sindri checkout named by
+# SINDRI_ENGINE, else one inside this repository (where CI puts it), else one
+# beside it.
+def _engine():
+    if os.environ.get("SINDRI_ENGINE"):
+        return pathlib.Path(os.environ["SINDRI_ENGINE"])
+    root = HERE.parents[2]
+    inside = root / "sindri-engine"
+    return inside if inside.is_dir() else root.parent / "sindri-engine"
+
+
+BAKER = _engine() / "tools" / "isometric-baker" / "src" / "cli.ts"
 WIDTH, HEIGHT = 320, 180  # the logical screen, in art pixels; 16 to a world unit
 UNITS_HIGH = HEIGHT / CELL  # 11.25 world units from top to bottom of the screen
 

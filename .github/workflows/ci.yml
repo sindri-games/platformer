@@ -1,0 +1,177 @@
+name: Dusk Road (the platformer)
+
+# Every push and pull request is checked against the engine commit in
+# .sindri-engine; main also deploys to Pages. The nightly run checks against
+# the engine's main instead, so an engine change that breaks this game shows up
+# within a day rather than at the next pin bump. It never deploys.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: platformer-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_TERM_COLOR: always
+  # A push to main deploys, and so does a manual run on main, which redeploys
+  # without a commit. Pull requests and the nightly check never do.
+  DEPLOY: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
+  RUSTFLAGS: -D warnings
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: game
+      - name: Choose the engine
+        id: engine
+        working-directory: game
+        run: |
+          python3 tools/pin_engine.py --check
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+            python3 tools/pin_engine.py --branch main
+            echo "ref=main" >>"$GITHUB_OUTPUT"
+          else
+            echo "ref=$(cat .sindri-engine)" >>"$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        with:
+          repository: vardirhq/sindri-engine
+          ref: ${{ steps.engine.outputs.ref }}
+          path: sindri-engine
+      - name: Identify the engine commit
+        id: sha
+        working-directory: sindri-engine
+        run: echo "sha=$(git rev-parse HEAD)" >>"$GITHUB_OUTPUT"
+      - uses: dtolnay/rust-toolchain@1.95.0
+        with:
+          targets: wasm32-unknown-unknown
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            game -> target
+            sindri-engine -> target
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libasound2-dev libudev-dev pkg-config libvulkan1 mesa-vulkan-drivers
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.18'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      # The tiles, backdrop, props and scenes are drawn by one script, and Wick
+      # is baked from a recipe it writes with the engine's isometric baker.
+      # Running it again must change nothing, or the checked-in art has
+      # drifted from its source.
+      - name: Check the art is still what its scripts make
+        env:
+          SINDRI_ENGINE: ${{ github.workspace }}/sindri-engine
+        run: |
+          python3 -m pip install --disable-pip-version-check 'pillow==12.3.0'
+          python3 game/art/dusk/build.py
+          git -C game status --porcelain --untracked-files=all | tee drift.txt
+          test ! -s drift.txt
+      - name: Format, lint and test the harness
+        working-directory: game
+        run: |
+          cargo fmt --check
+          cargo clippy --all-targets
+          cargo test
+      - name: Build the engine's command-line tools
+        working-directory: sindri-engine
+        env:
+          CARGO_PROFILE_DEV_DEBUG: 0
+        run: |
+          cargo build -p sindri-cli -p decay-lsp -p sindri-export --bin sindri --bin decay-lsp --bin sindri-export
+          echo "$PWD/target/debug" >>"$GITHUB_PATH"
+      - name: Check the project
+        working-directory: game
+        run: |
+          decay-lsp --check .
+          sindri project check .
+      - name: Export for the browser
+        working-directory: game
+        run: |
+          sindri-export . "$RUNNER_TEMP/web" --base /platformer/ --build-id "${GITHUB_SHA:0:7}"
+          touch "$RUNNER_TEMP/web/.nojekyll"
+      - name: Restore the browser player
+        id: player
+        uses: actions/cache@v4
+        with:
+          path: sindri-engine/crates/sindri-player/pkg
+          key: sindri-player-web-${{ steps.sha.outputs.sha }}
+      - uses: taiki-e/install-action@v2
+        if: steps.player.outputs.cache-hit != 'true'
+        with:
+          tool: wasm-pack@0.13.1
+      - name: Build the browser player
+        if: steps.player.outputs.cache-hit != 'true'
+        working-directory: sindri-engine
+        run: wasm-pack build crates/sindri-player --target web --release --out-dir pkg
+      - name: Add the player to the export
+        run: |
+          mkdir -p "$RUNNER_TEMP/web/pkg"
+          cp -R sindri-engine/crates/sindri-player/pkg/. "$RUNNER_TEMP/web/pkg/"
+          test -s "$RUNNER_TEMP/web/index.html"
+          test -s "$RUNNER_TEMP/web/pkg/sindri_player_bg.wasm"
+      # The first level in a real browser, played from the keyboard to the
+      # goal, with a read-only observer script reporting what happened.
+      - name: Play to the goal in a real browser
+        run: |
+          python3 game/tools/browser/prepare_goal.py "$RUNNER_TEMP/goal-project"
+          sindri-export "$RUNNER_TEMP/goal-project" "$RUNNER_TEMP/goal" --base /platformer/
+          mkdir -p "$RUNNER_TEMP/goal/pkg"
+          cp -R sindri-engine/crates/sindri-player/pkg/. "$RUNNER_TEMP/goal/pkg/"
+          npm install --prefix sindri-engine/scripts/browser
+          npx --prefix sindri-engine/scripts/browser playwright install-deps chromium
+          npx --prefix sindri-engine/scripts/browser playwright install chromium
+          mkdir -p "$RUNNER_TEMP/browser"
+          SINDRI_EXPECT_ASSETS=1 SINDRI_PLATFORMER_GOAL=1 SINDRI_BASE_PATH=/platformer/ \
+            node sindri-engine/scripts/browser/smoke.mjs "$RUNNER_TEMP/goal" "$RUNNER_TEMP/browser/goal.png"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: platformer-browser-${{ github.run_id }}
+          path: ${{ runner.temp }}/browser
+          if-no-files-found: ignore
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: platformer-web-${{ github.run_id }}
+          path: ${{ runner.temp }}/web
+          include-hidden-files: true
+          retention-days: 14
+      - uses: actions/configure-pages@v5
+        if: env.DEPLOY == 'true'
+      - uses: actions/upload-pages-artifact@v3
+        if: env.DEPLOY == 'true'
+        with:
+          path: ${{ runner.temp }}/web
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
