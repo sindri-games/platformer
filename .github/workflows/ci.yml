@@ -86,7 +86,9 @@ jobs:
         run: |
           python3 -m pip install --disable-pip-version-check 'pillow==12.3.0'
           python3 game/art/dusk/build.py
-          git -C game status --porcelain --untracked-files=all | tee drift.txt
+          # The nightly run points Cargo.toml at the engine's main; that is
+          # not art, so leave the manifest and lock out of the comparison.
+          git -C game status --porcelain --untracked-files=all -- . ':!Cargo.toml' ':!Cargo.lock' | tee drift.txt
           test ! -s drift.txt
       - name: Format, lint and test the harness
         working-directory: game
