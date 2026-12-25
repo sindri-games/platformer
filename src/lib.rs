@@ -13,16 +13,29 @@ pub mod solver;
 use std::ops::{Deref, DerefMut};
 use std::path::{Path, PathBuf};
 
-use sindri_core::EntityId;
-use sindri_platform::{InputEvent, Key, MouseButton};
+use sindri_core::{EntityId, SaveDocument, SaveValue};
+use sindri_platform::{InputEvent, Key, MemorySaves, MouseButton};
 use sindri_runtime::ProjectRun;
 
 use sim::{Found, Level, Pad};
 
 /// The areas of the world, in the order they are numbered, from one.
-pub const AREAS: [&str; 12] = [
-    "frost", "crossing", "hollow", "drip", "works", "mill", "peak", "keeper", "road", "bells",
-    "wick", "watch",
+pub const AREAS: [&str; 15] = [
+    "frost",
+    "crossing",
+    "hollow",
+    "drip",
+    "works",
+    "mill",
+    "peak",
+    "keeper",
+    "road",
+    "bells",
+    "wick",
+    "watch",
+    "undercroft",
+    "lay",
+    "still",
 ];
 
 /// One fixed step, as every host takes it.
@@ -80,6 +93,7 @@ impl Run {
             ("can_claws", f32::from(u8::from(found.claws))),
             ("can_spark", f32::from(u8::from(found.spark))),
             ("can_coat", f32::from(u8::from(found.coat))),
+            ("called", f32::from(u8::from(found.fires))),
         ] {
             run.set_board(&format!("Run.{name}"), value);
         }
@@ -95,6 +109,7 @@ impl Run {
             claws: can("claws"),
             spark: can("spark"),
             coat: can("coat"),
+            fires: self.shared("called") > 0.5,
         }
     }
 
@@ -104,6 +119,43 @@ impl Run {
     /// As [`Self::open`], and a scene the project does not list.
     pub fn open_scene(scene: &str) -> Result<Self, String> {
         ProjectRun::open_scene(&project(), scene, SCREEN).map(|run| Self(Box::new(run)))
+    }
+
+    /// Has this already saved, as if by an earlier run. Before the first step.
+    pub fn saved_before(&mut self, values: &[(&str, SaveValue)]) {
+        let mut document: SaveDocument = self.session.saves().to_document();
+        for (key, value) in values {
+            document.values.insert((*key).to_owned(), value.clone());
+        }
+        self.session
+            .keep_saves_in(Box::new(MemorySaves::holding(document)));
+    }
+
+    /// Plays a visit's route, as `cargo run --bin solve` wrote it down, from
+    /// wherever the run has just arrived.
+    ///
+    /// # Panics
+    /// If there is no such route, or the hare is hurt on the way.
+    pub fn play(&mut self, visit: usize) {
+        let path = project().join(format!("tests/routes/visit-{visit}.txt"));
+        for (steps, pad) in solver::read(&std::fs::read_to_string(path).expect("a route")) {
+            for _ in 0..steps {
+                self.hold(pad);
+                self.advance();
+                let [x, y] = self.hare();
+                assert!(
+                    self.shared("hurts") < 0.5,
+                    "visit {visit}: hurt at {x:.2}, {y:.2}"
+                );
+            }
+        }
+        self.hold(Pad::default());
+    }
+
+    /// Whether something has been saved as so.
+    #[must_use]
+    pub fn flag(&self, name: &str) -> bool {
+        self.session.saves().flag(name, false)
     }
 
     /// One fixed step.

@@ -1,121 +1,156 @@
-//! The story, played as one: from the title to where the first chapter ends,
-//! by the ways `cargo run --bin solve` found, beside a first game that it must
-//! leave alone.
+//! The opening, played as one: from the title, by the ways `cargo run --bin
+//! solve` found, up to the watch, over its edge into the north, and round
+//! under Hearthwick until the hare climbs up out of its well. And what comes of
+//! the seven hearths, and of saves from when there were two games here.
 
-use platformer::sim::Pad;
-use platformer::{Run, project, solver};
+use platformer::Run;
+use platformer::sim::Found;
+use sindri_core::SaveValue::{Flag, Number};
 
-/// Visits 14 to 18 of `tests/routes/journey.txt`, and where each leads.
-const VISITS: [(usize, &str); 5] = [
-    (14, "keeper"),
-    (15, "road"),
-    (16, "bells"),
-    (17, "wick"),
-    (18, "watch"),
+/// Visits 1 to 10 of `tests/routes/journey.txt`, and where each is.
+const OPENING: [&str; 10] = [
+    "keeper",
+    "road",
+    "bells",
+    "wick",
+    "watch",
+    "frost",
+    "crossing",
+    "hollow",
+    "undercroft",
+    "wick",
 ];
 
-fn play(run: &mut Run, number: usize) {
-    let path = project().join(format!("tests/routes/visit-{number}.txt"));
-    for (steps, pad) in solver::read(&std::fs::read_to_string(path).expect("a route")) {
-        for _ in 0..steps {
-            run.hold(pad);
-            run.advance();
-            assert!(run.shared("hurts") < 0.5, "visit {number}: hurt");
-        }
-    }
-    run.hold(Pad::default());
-}
-
-fn flag(run: &Run, name: &str) -> bool {
-    run.session.saves().flag(name, false)
+fn number(run: &Run, name: &str) -> f64 {
+    run.session.saves().number(name, 0.0)
 }
 
 #[test]
-fn the_first_chapter_goes_from_waking_to_its_end() {
+fn the_opening_goes_from_waking_to_the_way_back_up_the_well() {
     let mut run = Run::open().unwrap();
     run.wait(0.2);
-    // A first game, under way as far as its first fire.
     run.press("play");
-    run.until_in("frost.scene");
-    let route = std::fs::read_to_string(project().join("tests/routes/visit-1.txt")).unwrap();
-    'play: for (steps, pad) in solver::read(&route) {
-        for _ in 0..steps {
-            run.hold(pad);
-            run.advance();
-            if run.session.saves().number("rest_area", 0.0) > 0.5 {
-                break 'play;
+    for (i, area) in OPENING.iter().enumerate() {
+        run.until_in(&format!("{area}.scene"));
+        run.play(i + 1);
+        if *area == "watch" {
+            for keepsake in 0..6 {
+                assert!(run.flag(&format!("keep_{keepsake}")), "{keepsake}");
             }
+            assert!(run.flag("hearth_11") && !run.found().dash);
+            assert!(!run.flag("woken"), "not until it has been seen");
+            // The mountain gets up, which is only watched.
+            run.wait(24.0);
         }
     }
-    run.hold(Pad::default());
-    run.wait(0.5);
-    run.key(sindri_platform::Key::Escape, true);
-    run.wait(0.05);
-    run.key(sindri_platform::Key::Escape, false);
-    run.wait(0.05);
-    run.press("leave");
-    run.wait(0.2);
-    let first = run.session.saves().number("time", -1.0);
-    assert!(first > 0.0);
-
-    run.press("story");
-    run.wait(0.2);
-    assert_eq!(run.scene(), "story.scene");
-    run.press("begin");
-    for (number, area) in VISITS {
-        run.until_in(&format!("{area}.scene"));
-        play(&mut run, number);
-    }
-    for i in 0..6 {
-        assert!(flag(&run, &format!("story_keep_{i}")), "keepsake {i}");
-    }
-    for house in 1..5 {
-        assert!(flag(&run, &format!("story_fire_{house}")), "fire {house}");
-    }
-    assert!(!flag(&run, "story_over"), "not until it has been seen");
-    // The last of it is only watched.
-    run.wait(30.0);
-    assert_eq!(run.scene(), "chapter-end.scene");
-    assert!(flag(&run, "story_over"));
-    run.wait(1.2);
-    run.press("title");
-    run.wait(0.2);
-    assert_eq!(run.scene(), "story.scene");
-
-    // Neither game touches the other's save, nor does starting one of them over.
-    let saves = run.session.saves();
-    assert!((saves.number("time", -1.0) - first).abs() < 0.01);
-    assert!(!saves.flag("heart_8_0", false) && !saves.flag("found_dash", false));
-    run.press("back");
-    run.wait(0.2);
-    assert_eq!(run.scene(), "title.scene");
-    run.press("new");
-    run.press("new");
-    run.until_in("frost.scene");
-    assert!(flag(&run, "story_over") && flag(&run, "story_keep_5"));
-    assert!((run.session.saves().number("story_rest_area", 0.0) - 12.0).abs() < 0.1);
+    assert!(run.flag("woken"));
+    let found = run.found();
+    assert!(found.dash && found.claws && !found.spark && !found.coat);
+    assert!((f64::from(run.shared("hearts")) - number(&run, "hearts")).abs() < 0.01);
+    assert!(number(&run, "hearts") > 4.5, "{}", number(&run, "hearts"));
+    assert!(run.shared("warmth_most") > 3.5);
 }
 
 #[test]
-fn starting_the_story_over_asks_twice_and_puts_every_fire_out() {
-    let mut run = Run::open_scene("keeper.scene").unwrap();
+fn the_last_of_seven_fires_brings_the_mountain_down_to_the_crossing() {
+    let all = Found {
+        dash: true,
+        claws: true,
+        spark: true,
+        coat: true,
+        fires: false,
+    };
+    let mut run = Run::open_area("crossing", [30.5, 40.44, 0.0, 0.0], all).unwrap();
+    let lit = ["hearth_11", "hearth_3", "hearth_4", "hearth_5", "hearth_6"];
+    let mut before: Vec<_> = lit.iter().map(|key| (*key, Flag(true))).collect();
+    before.push(("woken", Flag(true)));
+    run.saved_before(&before);
     run.wait(0.3);
-    play(&mut run, 14);
-    run.until_in("road.scene");
-    run.wait(1.0);
-    assert!(flag(&run, "story_keep_0") && flag(&run, "story_brazier_8_0"));
-    run.key(sindri_platform::Key::Escape, true);
-    run.wait(0.05);
-    run.key(sindri_platform::Key::Escape, false);
-    run.wait(0.05);
-    run.press("leave");
+    let to_the_hearth = |run: &mut Run| {
+        run.hold(platformer::sim::Pad {
+            x: -1,
+            ..Default::default()
+        });
+        while run.hare()[0] > 24.6 {
+            run.advance();
+        }
+        run.hold(platformer::sim::Pad::default());
+        run.wait(0.3);
+    };
+    to_the_hearth(&mut run);
+    assert!(
+        run.flag("hearth_2") && !run.flag("called"),
+        "six is not seven"
+    );
+    assert!(run.shared("called") < 0.5);
+
+    let mut run = Run::open_area("crossing", [30.5, 40.44, 0.0, 0.0], all).unwrap();
+    before.push(("hearth_15", Flag(true)));
+    run.saved_before(&before);
+    run.wait(0.3);
+    assert!(run.shared("called") < 0.5);
+    to_the_hearth(&mut run);
+    assert!(run.flag("called") && run.shared("called") > 0.5);
+}
+
+#[test]
+fn the_fire_it_woke_by_waits_for_the_one_under_the_house() {
+    let up_to_it = |before: bool| {
+        let mut run = Run::open_area("keeper", [17.5, 5.44, 0.0, 0.0], Found::default()).unwrap();
+        run.saved_before(&[("hearth_15", Flag(before))]);
+        run.hold(platformer::sim::Pad {
+            x: -1,
+            ..Default::default()
+        });
+        run.wait(0.6);
+        run.flag("fire_5")
+    };
+    assert!(!up_to_it(false));
+    assert!(up_to_it(true));
+}
+
+#[test]
+fn a_save_of_the_story_from_before_goes_on_in_the_one_world() {
+    let mut run = Run::open().unwrap();
+    run.saved_before(&[
+        ("story_over", Flag(true)),
+        ("story_fire_4", Flag(true)),
+        ("story_keep_3", Flag(true)),
+        ("story_lamp_9_14", Flag(true)),
+        ("story_rest_area", Number(11.0)),
+        ("story_rest_x", Number(208.5)),
+        ("story_rest_y", Number(34.44)),
+        ("story_time", Number(1200.0)),
+    ]);
     run.wait(0.2);
-    assert_eq!(run.scene(), "story.scene");
-    run.press("again");
-    assert_eq!(run.scene(), "story.scene", "asked first");
-    run.press("again");
-    run.until_in("keeper.scene");
+    for flag in ["fire_4", "hearth_11", "keep_3", "lamp_9_14"] {
+        assert!(run.flag(flag), "{flag}");
+    }
+    run.press("play");
+    run.until_in("wick.scene");
+    assert!(number(&run, "time") > 1199.0);
+}
+
+#[test]
+fn a_save_of_the_first_game_stays_where_it_was_and_keeps_what_it_found() {
+    let mut run = Run::open().unwrap();
+    run.saved_before(&[
+        ("rest_area", Number(3.0)),
+        ("rest_x", Number(10.5)),
+        ("rest_y", Number(31.44)),
+        ("found_dash", Flag(true)),
+        ("found_claws", Flag(true)),
+        ("hearth_2", Flag(true)),
+        ("hearts", Number(3.0)),
+        ("story_rest_area", Number(9.0)),
+        ("story_keep_0", Flag(true)),
+    ]);
     run.wait(0.2);
-    assert!(!flag(&run, "story_keep_0") && !flag(&run, "story_brazier_8_0"));
-    assert!((run.hare()[0] - 14.5).abs() < 0.3, "{:?}", run.hare());
+    run.press("play");
+    run.until_in("hollow.scene");
+    run.wait(0.2);
+    let found = run.found();
+    assert!(found.dash && found.claws && !found.spark);
+    assert!(run.flag("keep_0") && run.flag("hearth_2"));
+    assert!((run.shared("warmth_most") - 4.0).abs() < 0.01);
 }

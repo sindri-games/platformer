@@ -16,14 +16,14 @@ fn new_game() -> Run {
     let mut run = Run::open().unwrap();
     run.wait(0.2);
     run.press("play");
-    run.until_in("frost.scene");
-    run.wait(0.5);
+    run.until_in("keeper.scene");
     run
 }
 
 #[test]
 fn play_starts_the_game_and_pausing_finds_it_as_it_was() {
     let mut run = new_game();
+    run.wait(0.5);
     run.hold(Pad {
         x: 1,
         ..Pad::default()
@@ -37,7 +37,7 @@ fn play_starts_the_game_and_pausing_finds_it_as_it_was() {
     run.wait(1.0);
     run.press("resume");
     run.wait(0.1);
-    assert_eq!(run.scene(), "frost.scene");
+    assert_eq!(run.scene(), "keeper.scene");
     let back = run.hare();
     assert!((at[0] - back[0]).abs() < 0.01 && (at[1] - back[1]).abs() < 0.01);
 }
@@ -45,15 +45,16 @@ fn play_starts_the_game_and_pausing_finds_it_as_it_was() {
 #[test]
 fn the_map_opens_from_play_and_from_the_pause_screen() {
     let mut run = new_game();
+    run.wait(0.5);
     tap(&mut run, Key::M);
     assert_eq!(run.scene(), "map.scene");
     tap(&mut run, Key::Escape);
-    assert_eq!(run.scene(), "frost.scene");
+    assert_eq!(run.scene(), "keeper.scene");
     tap(&mut run, Key::Escape);
     run.press("map");
     assert_eq!(run.scene(), "map.scene");
     run.press("back");
-    assert_eq!(run.scene(), "frost.scene");
+    assert_eq!(run.scene(), "keeper.scene");
 }
 
 #[test]
@@ -72,12 +73,9 @@ fn settings_are_kept() {
 #[test]
 fn a_game_left_is_taken_up_at_its_last_fire_and_a_new_one_asks_twice() {
     let rested = |run: &Run| run.session.saves().number("rest_area", 0.0);
-    // On to the first brazier, by the way the solver found.
+    // Through the house, to the first brazier of all.
     let route = std::fs::read_to_string(platformer::project().join("tests/routes/visit-1.txt"));
-    let mut run = Run::open().unwrap();
-    run.wait(0.2);
-    run.press("play");
-    run.until_in("frost.scene");
+    let mut run = new_game();
     assert!(rested(&run) < 0.5, "nothing rested at yet");
     'play: for (steps, pad) in platformer::solver::read(&route.unwrap()) {
         for _ in 0..steps {
@@ -88,6 +86,11 @@ fn a_game_left_is_taken_up_at_its_last_fire_and_a_new_one_asks_twice() {
             }
         }
     }
+    assert!(run.flag("keep_0") && run.flag("brazier_8_0"));
+    // Everything so far was seen before the first rest, so it is on the map.
+    let saves = run.session.saves();
+    assert!((saves.number("rests", 0.0) - 1.0).abs() < 0.1);
+    assert!(saves.number("seen_8_0_0", 9.0) < 0.5 && saves.number("named_8", 9.0) < 0.5);
     run.hold(Pad::default());
     run.wait(0.5);
     tap(&mut run, Key::Escape);
@@ -95,18 +98,19 @@ fn a_game_left_is_taken_up_at_its_last_fire_and_a_new_one_asks_twice() {
     run.wait(0.2);
     assert_eq!(run.scene(), "title.scene");
     run.press("play");
-    run.until_in("frost.scene");
+    run.until_in("keeper.scene");
     run.wait(0.1);
-    assert!((run.hare()[0] - 50.5).abs() < 0.2, "{:?}", run.hare());
+    assert!((run.hare()[0] - 88.5).abs() < 0.2, "{:?}", run.hare());
     tap(&mut run, Key::Escape);
     run.press("leave");
     run.wait(0.2);
     run.press("new");
     assert_eq!(run.scene(), "title.scene", "asked first");
     run.press("new");
-    run.until_in("frost.scene");
+    run.until_in("keeper.scene");
     run.wait(0.1);
-    assert!((run.hare()[0] - 8.5).abs() < 0.2, "{:?}", run.hare());
+    assert!(!run.flag("keep_0") && !run.flag("brazier_8_0"));
+    assert!((run.hare()[0] - 14.5).abs() < 0.2, "{:?}", run.hare());
 }
 
 #[test]

@@ -2,16 +2,16 @@
 
 The fires of the valley have gone out. One hare still has embers for feet.
 
-A platformer in one connected world: seven areas, six cold hearths, twenty-one
-hearts, and four things to find that open the way on. Play it at
+A platformer in one connected world: fifteen areas, thirty-four hearts, four
+things to find that open the way on, and a mountain that gets up. Play it at
 <https://sindri-games.github.io/platformer/>.
 
-Beside it is the first chapter of something larger: **The Last Ember**, from the
-title screen. The same hare wakes in a cold hearth, with nothing to find but
-what happened here. There are no powers and no foes in it: lamps to light on an
-empty road, a wood hung with bells, a village under the snow, and people who
-can only be seen by the light of the hare. Stand still and it reaches further.
-It keeps its own save.
+It wakes in a cold house at the end of an empty road, with nothing to its name
+but a jump. The first half hour is lamps to light, a wood hung with bells and a
+village under the snow, and the people who were there, who can only be seen by
+the light of the hare. Stand still and it reaches further. Then the north, and
+the way back under the village, and from there the world is open: seven great
+hearths to light in any order, and with each the mountain comes nearer.
 
 It is the platformer genre showcase of the
 [Sindri engine](https://github.com/vardirhq/sindri-engine), and all of it,
@@ -29,7 +29,9 @@ rules, menus and map, is written in Decay in `assets/scripts`.
 | Pause | Escape | Start | The pause button |
 
 Braziers are where the hare gets up again; each it rests at saves the game and
-warms it through. A lit hearth is also a way to any other: look up at it.
+warms it through. The map is drawn by their light, too: what has been seen since
+the last one is not on it yet. A lit hearth is also a way to any other: look up
+at it.
 
 Touching ice spikes, cold water or a foe costs warmth. Out of warmth, it is back
 to the last fire, with everything found still found. Every three hearts is one
@@ -45,13 +47,12 @@ the top of a held jump; and a spent dash comes back with the ground.
 
 - `levels/*.txt` are the areas, drawn in letters. `tools/levels.py` explains
   them and checks that every way out meets its way in.
-- `python3 tools/build.py` draws every picture and makes every scene from them.
-  `tools/sounds.py` makes the sounds; the songs' `.sindrisong` sources are beside
-  them in `assets/audio`.
-- The Last Ember's areas say `story: yes`. `tools/story_art.py` draws their
-  ground and skies, `tools/story_props.py` what stands in them and who used to,
-  `tools/story_scenes.py` makes their scenes, and `tools/story_sounds.py` their
-  sounds and music. What they do is in `story.decay` and `shades.decay`.
+- `python3 tools/build.py` draws every picture and makes every scene from them:
+  `tools/land.py` the ground and skies, `tools/props.py` what stands in them and
+  who used to, `tools/areas.py` the areas' scenes and `tools/pages.py` the title,
+  the map and the other pages.
+- `tools/sounds.py` makes the hare's sounds, and `tools/story_sounds.py` the
+  world's, and its music: one lullaby, and what each place has left of it.
 - `src/sim.rs` is the hare's rules a second time, fast enough to search.
   `cargo run --release --bin solve` finds a way through the whole game with it,
   as `tests/routes/journey.txt` lays it out, checking every step against the

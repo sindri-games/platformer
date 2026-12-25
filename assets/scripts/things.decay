@@ -247,8 +247,7 @@ script Cinder {
 
 event CinderTaken(x: number, y: number);
 
-// Hidden well off the easy way: three to an area, and three make the hare
-// hardier for good.
+// Hidden well off the easy way. Three of them make the hare hardier for good.
 script Heart {
     @export let key: String = "";
     var got: bool = false;
@@ -277,13 +276,21 @@ script Heart {
 
 event HeartFound();
 
+// What has been seen since the last fire is on the map now.
+event MapDrawn();
+
 // Rest: warm through, and this is where the hare gets up again.
 shared fn rest_at(x: number, y: number) {
     Run.warmth = Run.warmth_most;
-    Save.set_number(mine("rest_area"), Run.area);
-    Save.set_number(mine("rest_x"), x);
-    Save.set_number(mine("rest_y"), y);
+    Save.set_number("rest_area", Run.area);
+    Save.set_number("rest_x", x);
+    Save.set_number("rest_y", y);
     keep_time();
+    // The map is drawn by the light of a fire, and nowhere else.
+    Save.set_number("rests", Save.number("rests", 0.0) + 1.0);
+    if !Run.undrawn { return; }
+    Run.undrawn = false;
+    MapDrawn.emit();
 }
 
 // A brazier by the way: it is lit once, and rested at in passing ever after.
@@ -320,15 +327,38 @@ script Brazier {
     }
 }
 
-// An area's hearth. Lit, it is joined to every other lit one: look up at it
-// to travel. The last of them ends the winter.
+// The seven hearths, by area: Hearthwick's, and the six of the north and the
+// lake. Every one of them lit brings the mountain down to the last.
+shared fn great_fires() -> number {
+    var lit: number = 0.0;
+    for area in [2.0, 3.0, 4.0, 5.0, 6.0, 11.0, 15.0] { if Save.flag(saved("hearth", area), false) { lit += 1.0; } }
+    return lit;
+}
+
+// It is awake, and a fire has been lit where it can see.
+shared fn it_heard() {
+    let lit = great_fires();
+    if lit < 7.0 { Audio.play("audio/answer.wav", 0.3 + lit * 0.07); }
+    let first = ["IT SAW THAT.", "IT SAW THAT.", "A LONG WAY OFF, IT HAS TURNED ITS HEAD.", "THE SNOW JUMPS, AND SETTLES, AND JUMPS.", "IT IS IN A HURRY, NOW.", "IT IS VERY NEAR.", "SEVEN FIRES."];
+    let second = ["", "", "", "LIKE SOMETHING WALKING.", "IT HAS NOT BROKEN ONE THING ON THE WAY.", "IT WILL NOT COME ANY CLOSER BY ITSELF.", "IT HAS COME DOWN TO THE CROSSING, AND LAIN DOWN."];
+    if lit < 1.0 { return; }
+    Voice.on(World.find("voice")).say(first[lit - 1.0], second[lit - 1.0]);
+    if lit < 7.0 { return; }
+    Run.called = true;
+    Save.set_flag("called", true);
+    // Even if nobody was there to see it get up.
+    Save.set_flag("woken", true);
+    Run.shake = 1.0;
+    Audio.play("audio/answer.wav", 1.0);
+}
+
+// An area's hearth. The last of them ends the winter.
 script Hearth {
     @export let key: String = "";
     @export let last: bool = false;
     var lit: bool = false;
     var near: bool = false;
     var flare: number = 0.0;
-    var looked: number = 0.0;
 
     fn start() {
         if !Save.flag(this.key, false) { return; }
@@ -344,26 +374,9 @@ script Hearth {
         }
         let was_near = this.near;
         this.near = hare_within(p.x, p.y, 0.7, 0.9);
-        if !this.near {
-            this.looked = 0.0;
-            return;
-        }
-        if !was_near {
-            if !this.lit || this.last { light_up(); }
-            rest_at(p.x, p.y - 0.06);
-        }
-        if this.last || Run.leaving || Run.reading { return; }
-        if Run.grounded && abs(Run.vx) < 0.5 && Hare.on(World.find("hare")).look > 0.0 {
-            this.looked += dt;
-            if this.looked > 0.2 {
-                this.looked = -0.6;
-                Shell.travel = true;
-                Audio.play("audio/choose.wav", 0.4);
-                Scene.restart("map.scene");
-            }
-        } else {
-            this.looked = min(this.looked, 0.0);
-        }
+        if !this.near || was_near { return; }
+        if !this.lit || this.last { light_up(); }
+        rest_at(p.x, p.y - 0.06);
     }
 
     fn light_up() {
@@ -376,10 +389,35 @@ script Hearth {
         Audio.play("audio/hearth.wav", 0.7);
         Effects.emit(this.entity, 60.0);
         HearthLit.emit(this.last);
+        if !this.last { it_heard(); }
     }
 }
 
 event HearthLit(last: bool);
+
+// Every lit hearth is joined to every other: look up at one to travel.
+script Travel {
+    @export let key: String = "";
+    var looked: number = 0.0;
+
+    fn update(dt: number) {
+        let p = this.transform.position;
+        if !hare_within(p.x, p.y, 0.7, 0.9) || !Save.flag(this.key, false) {
+            this.looked = 0.0;
+            return;
+        }
+        if Run.home || Run.leaving || Run.reading || !Run.grounded || abs(Run.vx) > 0.5 || Hare.on(World.find("hare")).look <= 0.0 {
+            this.looked = min(this.looked, 0.0);
+            return;
+        }
+        this.looked += dt;
+        if this.looked < 0.2 { return; }
+        this.looked = -0.6;
+        Shell.travel = true;
+        Audio.play("audio/choose.wav", 0.4);
+        Scene.restart("map.scene");
+    }
+}
 
 // Something the hare finds it can do, held in a stone cup.
 script Gift {

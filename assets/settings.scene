@@ -10,7 +10,7 @@
    "transform_3d": {
     "position": [
      10,
-     5.625,
+     6.5,
      10
     ],
     "rotation": [
@@ -28,7 +28,7 @@
    "components": {
     "sindri.camera": {
      "projection": "orthographic",
-     "vertical_size": 11.25,
+     "vertical_size": 13,
      "near": 0.1,
      "far": 100,
      "fit": "height"
@@ -59,9 +59,9 @@
    "components": {
     "sindri.environment": {
      "background": [
-      0.06,
-      0.07,
-      0.2,
+      0.03,
+      0.04,
+      0.13,
       1
      ],
      "shadows": {
@@ -73,9 +73,9 @@
      "lighting_2d": {
       "enabled": true,
       "ambient": [
-       0.7,
-       0.74,
-       0.98
+       0.5,
+       0.56,
+       0.9
       ]
      }
     }
@@ -217,8 +217,8 @@
    "name": "sky",
    "transform_3d": {
     "position": [
-     10,
-     5.625,
+     10.0,
+     7.7,
      0.0
     ],
     "rotation": [
@@ -235,7 +235,7 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/frostwood-sky.png",
+     "texture": "textures/snowfield-sky.png",
      "size": [
       40,
       25
@@ -260,8 +260,8 @@
    "name": "far",
    "transform_3d": {
     "position": [
-     10,
-     5.0,
+     10.0,
+     7.7,
      0.0
     ],
     "rotation": [
@@ -301,14 +301,14 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/frostwood-far.png",
+     "texture": "textures/snowfield-far.png",
      "size": [
-      40.01,
-      18
+      80.02,
+      28
      ],
      "offset": [
-      -40,
-      1.2
+      -80,
+      0.0
      ],
      "layer": -30,
      "tint": [
@@ -345,14 +345,14 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/frostwood-far.png",
+     "texture": "textures/snowfield-far.png",
      "size": [
-      40.01,
-      18
+      80.02,
+      28
      ],
      "offset": [
       0,
-      1.2
+      0.0
      ],
      "layer": -30,
      "tint": [
@@ -389,14 +389,14 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/frostwood-far.png",
+     "texture": "textures/snowfield-far.png",
      "size": [
-      40.01,
-      18
+      80.02,
+      28
      ],
      "offset": [
-      40,
-      1.2
+      80,
+      0.0
      ],
      "layer": -30,
      "tint": [
@@ -415,8 +415,8 @@
    "name": "mid",
    "transform_3d": {
     "position": [
-     10,
-     5.0,
+     10.0,
+     7.7,
      0.0
     ],
     "rotation": [
@@ -456,14 +456,14 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/frostwood-mid.png",
+     "texture": "textures/snowfield-mid.png",
      "size": [
-      40.01,
-      18
+      80.02,
+      28
      ],
      "offset": [
-      -40,
-      1.2
+      -80,
+      0.0
      ],
      "layer": -28,
      "tint": [
@@ -500,14 +500,14 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/frostwood-mid.png",
+     "texture": "textures/snowfield-mid.png",
      "size": [
-      40.01,
-      18
+      80.02,
+      28
      ],
      "offset": [
       0,
-      1.2
+      0.0
      ],
      "layer": -28,
      "tint": [
@@ -544,14 +544,14 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/frostwood-mid.png",
+     "texture": "textures/snowfield-mid.png",
      "size": [
-      40.01,
-      18
+      80.02,
+      28
      ],
      "offset": [
-      40,
-      1.2
+      80,
+      0.0
      ],
      "layer": -28,
      "tint": [
@@ -570,8 +570,8 @@
    "name": "near",
    "transform_3d": {
     "position": [
-     10,
-     5.0,
+     10.0,
+     7.7,
      0.0
     ],
     "rotation": [
@@ -611,14 +611,14 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/frostwood-near.png",
+     "texture": "textures/snowfield-near.png",
      "size": [
-      40.01,
-      18
+      80.02,
+      28
      ],
      "offset": [
-      -40,
-      1.2
+      -80,
+      0.0
      ],
      "layer": -26,
      "tint": [
@@ -655,14 +655,14 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/frostwood-near.png",
+     "texture": "textures/snowfield-near.png",
      "size": [
-      40.01,
-      18
+      80.02,
+      28
      ],
      "offset": [
       0,
-      1.2
+      0.0
      ],
      "layer": -26,
      "tint": [
@@ -699,14 +699,14 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/frostwood-near.png",
+     "texture": "textures/snowfield-near.png",
      "size": [
-      40.01,
-      18
+      80.02,
+      28
      ],
      "offset": [
-      40,
-      1.2
+      80,
+      0.0
      ],
      "layer": -26,
      "tint": [
@@ -721,12 +721,167 @@
    "parent": "near"
   },
   {
+   "id": "fore",
+   "name": "fore",
+   "transform_3d": {
+    "position": [
+     10,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {}
+  },
+  {
+   "id": "fore-0",
+   "name": "fore-0",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/snowfield-fore.png",
+     "size": [
+      80.02,
+      6
+     ],
+     "offset": [
+      -80,
+      0.8
+     ],
+     "layer": 11,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    }
+   },
+   "parent": "fore"
+  },
+  {
+   "id": "fore-1",
+   "name": "fore-1",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/snowfield-fore.png",
+     "size": [
+      80.02,
+      6
+     ],
+     "offset": [
+      0,
+      0.8
+     ],
+     "layer": 11,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    }
+   },
+   "parent": "fore"
+  },
+  {
+   "id": "fore-2",
+   "name": "fore-2",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/snowfield-fore.png",
+     "size": [
+      80.02,
+      6
+     ],
+     "offset": [
+      80,
+      0.8
+     ],
+     "layer": 11,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    }
+   },
+   "parent": "fore"
+  },
+  {
    "id": "weather",
    "name": "weather",
    "transform_3d": {
     "position": [
-     10,
-     5.625,
+     10.0,
+     7.7,
      0.0
     ],
     "rotation": [
@@ -745,26 +900,26 @@
     "sindri.particles": {
      "playing": true,
      "texture": "textures/speck-puff.png",
-     "rate": 44,
+     "rate": 34,
      "max": 400,
-     "lifetime": 8,
+     "lifetime": 11,
      "lifetime_spread": 0.3,
-     "speed": 1.2,
+     "speed": 0.9,
      "speed_spread": 0.6,
      "direction": 250,
      "spread": 30,
      "shape": "box",
      "shape_size": [
-      34,
-      16
+      46,
+      22
      ],
      "gravity": [
       0,
-      -0.12
+      -0.06
      ],
      "drag": 0,
-     "size": 0.15,
-     "size_end": 0.13,
+     "size": 0.14,
+     "size_end": 0.12,
      "space": "world",
      "layer": 12,
      "colors": [
@@ -778,13 +933,13 @@
        1,
        1,
        1,
-       0.85
+       0.8
       ],
       [
        1,
        1,
        1,
-       0.85
+       0.8
       ],
       [
        1,
@@ -797,6 +952,135 @@
      "offset": [
       3,
       4
+     ]
+    }
+   }
+  },
+  {
+   "id": "mountain",
+   "name": "mountain",
+   "transform_3d": {
+    "position": [
+     17.5,
+     8.1,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/mountain.png",
+     "size": [
+      30,
+      17.6087
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -29,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    }
+   }
+  },
+  {
+   "id": "mountain-foot",
+   "name": "mountain-foot",
+   "transform_3d": {
+    "position": [
+     0.0,
+     -16.70435,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/white.png",
+     "size": [
+      28.8,
+      16
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -29,
+     "tint": [
+      0.2747,
+      0.3325,
+      0.552,
+      1
+     ],
+     "unlit": true
+    }
+   },
+   "parent": "mountain"
+  },
+  {
+   "id": "snow",
+   "name": "snow",
+   "transform_3d": {
+    "position": [
+     10.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/white.png",
+     "size": [
+      60,
+      4
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 0,
+     "tint": [
+      0.62,
+      0.72,
+      0.95,
+      1
      ]
     }
    }
@@ -827,6 +1111,41 @@
      "source": "scripts/shell.decay",
      "script": "Settings",
      "properties": {}
+    }
+   }
+  },
+  {
+   "id": "vignette",
+   "name": "vignette",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     5.0,
+     2.02,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.image": {
+     "texture": "textures/vignette.png",
+     "anchor": "center",
+     "layer": 60,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
     }
    }
   },
@@ -921,7 +1240,7 @@
    "name": "music-label",
    "transform_3d": {
     "position": [
-     -0.42,
+     -0.32,
      0.18,
      0.0
     ],
@@ -970,7 +1289,7 @@
    "name": "music-track",
    "transform_3d": {
     "position": [
-     0.27,
+     0.17,
      0.18,
      0.0
     ],
@@ -981,7 +1300,7 @@
      1
     ],
     "scale": [
-     0.62,
+     0.54,
      0.075,
      1
     ]
@@ -1012,7 +1331,7 @@
    "name": "music-bar",
    "transform_3d": {
     "position": [
-     0.27,
+     0.17,
      0.18,
      0.0
     ],
@@ -1023,7 +1342,7 @@
      1
     ],
     "scale": [
-     0.6,
+     0.52,
      0.055,
      1
     ]
@@ -1047,7 +1366,7 @@
    "name": "music",
    "transform_3d": {
     "position": [
-     0.27,
+     0.17,
      0.18,
      0.0
     ],
@@ -1058,7 +1377,7 @@
      1
     ],
     "scale": [
-     0.62,
+     0.54,
      0.12,
      1
     ]
@@ -1099,7 +1418,7 @@
    "name": "effects-label",
    "transform_3d": {
     "position": [
-     -0.42,
+     -0.32,
      0.03,
      0.0
     ],
@@ -1148,7 +1467,7 @@
    "name": "effects-track",
    "transform_3d": {
     "position": [
-     0.27,
+     0.17,
      0.03,
      0.0
     ],
@@ -1159,7 +1478,7 @@
      1
     ],
     "scale": [
-     0.62,
+     0.54,
      0.075,
      1
     ]
@@ -1190,7 +1509,7 @@
    "name": "effects-bar",
    "transform_3d": {
     "position": [
-     0.27,
+     0.17,
      0.03,
      0.0
     ],
@@ -1201,7 +1520,7 @@
      1
     ],
     "scale": [
-     0.6,
+     0.52,
      0.055,
      1
     ]
@@ -1225,7 +1544,7 @@
    "name": "effects",
    "transform_3d": {
     "position": [
-     0.27,
+     0.17,
      0.03,
      0.0
     ],
@@ -1236,7 +1555,7 @@
      1
     ],
     "scale": [
-     0.62,
+     0.54,
      0.12,
      1
     ]

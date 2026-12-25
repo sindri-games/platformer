@@ -16,6 +16,10 @@ state Run {
     var can_claws: bool = false;
     var can_spark: bool = false;
     var can_coat: bool = false;
+    // The seven hearths are lit, and the mountain has come to them.
+    var called: bool = false;
+    // Somewhere has been seen that is not on the map yet.
+    var undrawn: bool = false;
     // Hits left, out of how many. Hearts found add to the most.
     var warmth: number = 0.0;
     var warmth_most: number = 3.0;
@@ -52,9 +56,8 @@ state Run {
     // Asked of the camera: shake now, and jump to the hare rather than glide.
     var shake: number = 0.0;
     var cut: bool = true;
-    // In the story: how far the hare's glow shows things, and what the camera
-    // is asked for: how much to see, how far up, and until when.
-    var story: bool = false;
+    // How far the hare's glow shows things, and what the camera is asked for:
+    // how much to see, how far up, and until when.
     var reach: number = 0.0;
     var view: number = 13.0;
     var view_up_to: number = 0.0;

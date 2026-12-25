@@ -1,8 +1,26 @@
 // The whole game, every heart and every hearth, one visit to a line.
 // See `Visit` in src/solver.rs; the numbers are tiles.
-frost from start: 41,30 50,20 gift 83,20 100,20 124,28 exit:crossing
+// From waking to the watch, with nothing but a jump. The gifts here are keepsakes.
+keeper from start: 47,16 12,27 gift 51,38 87,41 exit:road
+road from keeper: 58,12 98,11 124,12 gift 192,24 278,31 306,39 exit:bells
+bells from road: gift 70,38 110,46 155,24 exit:wick
+wick from bells: 61,20 gift:0 50,42 81,29 gift:1 120,18 128,29 gift:2 154,66 164,34 207,34 exit:watch
+watch from wick: 45,20 48,29 36,36 25,41 50,49 51,56 56,63 48,68 33,74 21,79 42,89 63,96 85,96
+// Down into the north, round under Hearthwick, and up its well.
+frost from watch: 41,30 50,20 gift 83,20 100,20 124,28 exit:crossing
 crossing from frost with dash: hearth 40,6 8,6 exit:hollow
-hollow from crossing with dash: 99,22 85,30 71,23 54,21 49,33 31,31 hearth gift 37,12 110,3 exit:drip
+hollow from crossing with dash: 99,22 85,30 71,23 54,21 49,33 31,31 hearth gift exit:undercroft
+undercroft from hollow with dash: 118,26 gift:1 24,8 gift:0 19,29 25,34 8,57 13,62 exit:wick
+wick from undercroft with dash claws: 164,34
+// What the opening kept back, now there is something to melt it with.
+keeper from road with dash: 71,34
+road from keeper with dash: 133,6
+wick from bells with dash: 163,28
+bells from road with dash claws spark coat: 104,64
+watch from wick with dash claws: 20,40
+undercroft from hollow with dash claws spark: 165,46
+// And then in any order, though this is one.
+hollow from hearth with dash claws: 37,12 110,3 exit:drip
 drip from hollow with dash claws: 12,54 exit:works
 works from drip with dash claws: 27,22 44,17 54,24 76,16 91,11 124,22 hearth gift exit:mill
 mill from works with dash claws spark: hearth 119,14 91,3 100,3 59,6 49,13 exit:crossing
@@ -10,12 +28,17 @@ crossing from mill with dash claws spark: 3,54 exit:hollow
 hollow from hearth with dash claws spark: exit:drip
 drip from hollow with dash claws spark: 12,36 9,44 27,12 hearth gift
 drip from hearth with dash claws spark coat: 4,59
-crossing from hearth with dash claws spark coat: 45,58 exit:peak
-peak from crossing with dash claws spark coat: 8,4 34,20 18,27 15,34 26,42 34,47 29,50 23,53 17,56 6,61 6,75 10,79 30,81 36,84 hearth
-frost from crossing with dash claws spark coat: 2,35
-// The story, from waking to where the first chapter ends. Its gifts are keepsakes.
-keeper from start: 47,16 12,27 gift 51,38 87,41 exit:road
-road from keeper: 58,12 98,11 124,12 gift 192,24 278,31 306,39 exit:bells
-bells from road: gift 70,38 110,46 155,24 exit:wick
-wick from bells: 61,20 gift:0 50,42 81,29 gift:1 120,18 128,29 gift:2 154,66 164,34 207,34 exit:watch
-watch from wick: 45,20 48,29 36,36 25,41 50,49 51,56 56,63 48,68 33,74 21,79 42,89 63,96 89,96
+drip from hearth with dash claws spark coat: exit:still
+still from drip with dash claws spark coat: 172,44 136,46 49,41 60,48 68,53 32,28 hearth gift
+still from hearth with dash claws spark coat: 81,26 86,35 9,40 exit:keeper
+keeper from still with dash claws spark coat: 14,5
+road from keeper with dash claws: 334,46 334,57 334,68 exit:lay
+lay from road with dash claws: 36,22 79,26 232,8 gift 288,22 408,33 440,21 exit:watch
+watch from lay with dash claws: 63,96
+lay from watch with dash claws: 440,21
+still from drip with dash claws spark coat: exit:bells
+bells from still with dash claws spark coat: 155,24
+crossing from hearth with dash claws spark coat: 45,58
+crossing from hearth with dash claws spark coat fires: exit:peak
+peak from crossing with dash claws spark coat fires: 8,4 34,20 18,27 15,34 26,42 34,47 29,50 23,53 17,56 6,61 6,75 10,79 30,81 36,84 hearth
+frost from crossing with dash claws spark coat: 2,35 exit:watch

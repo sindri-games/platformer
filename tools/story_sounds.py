@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Makes the story's sounds, and its music, from nothing but arithmetic.
+"""Makes the world's sounds, and its music, from nothing but arithmetic.
 
     python3 tools/story_sounds.py            # all of it; needs ffmpeg for the music
     python3 tools/story_sounds.py bell-0     # just these
@@ -7,7 +7,9 @@
 The music is one lullaby. The house has it whole, slowly, on a felted piano;
 the road has pieces of it; the wood has only its notes, on bells; the village
 has the tune with the bass gone; and the hall, once it is lit, has all of it
-back. The last of them is the wind.
+back. In the north there is its bass, walking, and in the caves what is left of
+it between the drips; the undercroft hums it; and where it is green it is two
+steps up, and in the major. One of them is only the wind.
 """
 
 import subprocess
@@ -174,7 +176,71 @@ def music():
     def windy():
         return wind(40.0, 1.5, 1100)
 
-    return dict(house=house, road=road, wood=wood, wick=wick, warm=warm, wind=windy)
+    def north():
+        # The bass of it, walking, and the tune now and then, from further off each time.
+        beat = 0.92
+        low = lullaby(beat, 0.0, 0.95, held=0.55, seconds_over=7.0)
+        tune = lullaby(beat, 0.6, 0.0, high=7, only=[0, 1, 2, 3, 4, 5, 6, 13, 14, 15, 16], seconds_over=7.0)
+        return round_again(hall(low, 3.6, 0.42) + hall(tune, 5.6, 0.72), 7.0) + wind(48 * beat, 0.42)
+
+    def caves():
+        long_ = 66.0
+        parts = []
+        for i in range(34):  # what drips, and what it falls into
+            at = i * 1.93 + (i * 7 % 5) * 0.31
+            step = (7, 11, 9, 14, 8, 12, 7, 16)[i * 3 % 8]
+            parts += [(at, struck(scale(step), 1.6, 0.13)), (at + 0.36, struck(scale(step), 1.3, 0.06)), (at + 0.72, struck(scale(step), 1.1, 0.03))]
+        for at, notes in ((4, [(0, 4), (2.6, 2), (4.2, 4)]), (22, [(0, 3), (2.6, 1), (4.2, 0)]), (41, [(0, -2), (2.4, 0), (4.4, 1), (6.2, 0)])):
+            parts += [(at + d, felt(scale(s), 6.0, 0.75)) for d, s in notes]
+        for i, root in enumerate((0, 3, -2, 1)):
+            parts += [(i * 16.5, bowed(scale(root - 21), 19.5, 1.5)), (i * 16.5 + 3, bowed(scale(root - 12), 14, 0.4))]
+        return round_again(hall(mix(long_ + 7, *parts), 5.8, 0.6, 3600), 7.0)
+
+    def works():
+        # Something still goes round down there, very slowly.
+        beat = 0.86
+        long_ = 48 * beat
+        thud = lambda: noise(0.55, 45, 160, 5, 0.01) * 0.9  # noqa: E731
+        clank = lambda: struck(scale(-3), 1.0, 0.10, 0.7)  # noqa: E731
+        turning = [(bar * 3 * beat + k * beat * 0.5, thud() * (1.0 if k == 0 else 0.45)) for bar in range(16) for k in (0, 1)]
+        turning += [((bar * 3 + 2) * beat, clank()) for bar in range(1, 16, 2)]
+        tune = lullaby(beat, 0.8, 0.0, high=-7, only=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 18, 19, 20, 21, 22, 23, 24], held=1.0, seconds_over=7.0)
+        return round_again(hall(mix(long_ + 7, *turning) * 0.55 + tune, 3.4, 0.42, 3000), 7.0)
+
+    def peak():
+        beat = 0.68
+        low = lullaby(beat, 0.95, 0.95, held=1.1, seconds_over=7.0)
+        above = lullaby(beat, 0.4, 0.0, high=7, only=list(range(9, 25)), seconds_over=7.0)
+        tolling = mix(48 * beat + 7, *[(bar * 3 * beat, struck(scale(-14), 5.0, 0.22, 0.8)) for bar in range(0, 16, 4)])
+        return round_again(hall(low + above + tolling, 4.2, 0.5), 7.0) + wind(48 * beat, 0.8, 1000)
+
+    def under():
+        # Hummed, all together, and not loud enough to be heard outside.
+        beat = 1.3
+        voices = []
+        for at, step, long_ in TUNE:
+            for shift, loud in ((-7, 1.5), (-5, 0.5), (-14, 0.9)):
+                voices.append((at * beat, bowed(scale(step + shift), long_ * beat + 1.1, loud)))
+        return round_again(hall(mix(48 * beat + 7, *voices), 3.0, 0.4, 1800), 7.0)
+
+    def green():
+        # The same tune two steps up, where it turns out to be in the major.
+        beat = 0.84
+        def up(level, high, only=None):
+            return mix(48 * beat + 7, *[(at * beat, felt(scale(step + 2 + high), long_ * beat + 2.6, level)) for i, (at, step, long_) in enumerate(TUNE) if only is None or i in only])
+        roots = [2, 2, 5, 2, 2, 7, 4, 6, 2, 2, 5, 2, 0, 6, 2, 2]
+        low = [(bar * 3 * beat + k * beat, felt(scale(root - 14 + (0, 7, 11)[k]), 3 * beat, (0.7, 0.3, 0.3)[k])) for bar, root in enumerate(roots) for k in range(3)]
+        low += [(bar * 3 * beat, bowed(scale(roots[bar] - 7), 6 * beat + 2, 0.55)) for bar in range(0, 16, 2)]
+        birds = [(at, struck(scale(s), 1.4, 0.06)) for at, s in ((5, 18), (5.3, 20), (13, 21), (13.2, 18), (22, 20), (22.3, 23), (22.5, 20), (31, 18), (31.4, 21), (37, 23))]
+        return round_again(hall(up(0.95, 0) + up(0.25, 7) + mix(48 * beat + 7, *low, *birds), 3.6, 0.44, 5000), 7.0)
+
+    def lake():
+        beat = 1.14
+        tune = lullaby(beat, 0.7, 0.0, high=7, held=0.9, seconds_over=8.0)
+        lights = mix(48 * beat + 8, *[((at + 1) * beat, struck(scale(step + 14), 5.0, 0.07)) for at, step, _ in TUNE[::2]])
+        return round_again(hall(tune + lights, 6.4, 0.66, 4000), 8.0)
+
+    return dict(house=house, road=road, wood=wood, wick=wick, warm=warm, wind=windy, north=north, caves=caves, works=works, peak=peak, under=under, green=green, lake=lake)
 
 
 def effects():
@@ -204,6 +270,8 @@ def effects():
         return hall((high + np.sin(2 * np.pi * 55 * t) * 0.8) * shape, 4.0, 0.5)
 
     out["great-bell"], out["answer"], out["eyes"] = great, answer, eyes
+    # A burnt twig on bark: three strokes, and one back.
+    out["draw"] = lambda: mix(0.9, *[(at, noise(long_, 900, 5200, 2.2, 0.03) * loud) for at, long_, loud in ((0, 0.16, 0.30), (0.19, 0.12, 0.22), (0.36, 0.22, 0.34), (0.62, 0.10, 0.16))])
     out["lamp"] = lambda: mix(1.4, (0, noise(0.3, 500, 3400, 1.8, 0.02) * 0.5), (0.03, struck(scale(7), 1.3, 0.8)), (0.12, struck(scale(11), 1.2, 0.5)))
     out["keepsake"] = lambda: hall(mix(3.2, *[(i * 0.24, felt(scale(s), 2.4, 0.9)) for i, s in enumerate((4, 2, 3, 0))]), 2.4, 0.5)
     out["thaw"] = lambda: mix(2.6, (0, noise(2.4, 500, 5200, 1.2, 0.3) * 0.5), *[(i * 0.17 + 0.05 * (i % 3), struck(scale(7 + (i * 5) % 9), 0.9, 0.5)) for i in range(12)], (0.3, noise(1.6, 80, 300, 1.4, 0.2) * 0.8))

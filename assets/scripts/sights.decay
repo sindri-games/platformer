@@ -1,0 +1,156 @@
+// How the world is looked at: how much of it, the sky behind it, and the
+// mountain that is not always where it was.
+const NARROW: number = 13.0;
+// How wide a strip of the distance is before it meets itself.
+const WIDE: number = 80.0;
+
+// The great bell has rung, and after it something else.
+event Answered();
+
+// How much is seen at once. A place can ask for more, or less, while the hare
+// is in it; it is given slowly.
+script View {
+    @export let half_w: number = 4.0;
+    @export let half_h: number = 4.0;
+    @export let size: number = 13.0;
+    @export let up: number = 0.0;
+
+    fn update(dt: number) {
+        let p = this.transform.position;
+        if abs(Run.x - p.x) > this.half_w || abs(Run.y - p.y) > this.half_h { return; }
+        Run.view = this.size;
+        Run.view_up_to = this.up;
+        Run.view_until = Run.clock + 0.1;
+    }
+}
+
+script Eye {
+    var size: number = 13.0;
+
+    fn start() {
+        Run.view_until = -1.0;
+        Run.view_up = 0.0;
+        this.size = NARROW;
+        Run.seen = NARROW;
+        Camera.orthographic_size(World.find("Camera"), this.size);
+    }
+
+    fn update(dt: number) {
+        if Run.clock > Run.view_until && !Run.home {
+            Run.view = NARROW;
+            Run.view_up_to = 0.0;
+        }
+        var pace: number = 0.9;
+        if Run.home { pace = 0.35; }
+        // In step with the dark lifting, not after it.
+        if Run.clock < 0.3 && Run.clock > 0.05 { pace = 60.0; }
+        this.size = lerp(this.size, Run.view, 1.0 - exp(-pace * dt));
+        Run.view_up = lerp(Run.view_up, Run.view_up_to, 1.0 - exp(-pace * dt));
+        Run.seen = this.size;
+        Camera.orthographic_size(World.find("Camera"), this.size);
+    }
+}
+
+// The sky and all that stands under it, each strip keeping pace with the camera
+// a little less than the last. It grows with what is seen, and in some places
+// something passes in front.
+script Depths {
+    @export let middle_y: number = 6.0;
+    @export let fore: bool = true;
+
+    fn update(dt: number) {
+        let camera = World.find("Camera").transform.position;
+        let wide = max(1.0, Run.seen / 16.0);
+        put("sky", camera.x, camera.y, wide);
+        put("weather", camera.x, camera.y, 1.0);
+        let grown = max(1.0, Run.seen / 23.0);
+        strip("far", camera.x, camera.y, 0.93, 0.94, grown);
+        strip("mid", camera.x, camera.y, 0.82, 0.88, grown);
+        strip("near", camera.x, camera.y, 0.62, 0.78, grown);
+        if !this.fore { return; }
+        let size = Run.seen / 13.0;
+        let shift = camera.x * 0.45 / size;
+        let layer = World.find("fore");
+        layer.transform.position.x = camera.x - (shift - floor(shift / WIDE + 0.5) * WIDE) * size;
+        // It goes down out of the way where there is far to see.
+        layer.transform.position.y = camera.y - Run.seen * 0.5 - (size - 1.0) * 2.2;
+        layer.transform.scale = Vec3(size, size, 1.0);
+    }
+
+    fn put(name: String, x: number, y: number, size: number) {
+        let thing = World.find(name);
+        if thing == null { return; }
+        thing.transform.position.x = x;
+        thing.transform.position.y = y;
+        thing.transform.scale = Vec3(size, size, 1.0);
+    }
+
+    fn strip(name: String, x: number, y: number, keeps_x: number, keeps_y: number, size: number) {
+        let shift = x * (1.0 - keeps_x) / size;
+        let layer = World.find(name);
+        layer.transform.position.x = x - (shift - floor(shift / WIDE + 0.5) * WIDE) * size;
+        layer.transform.position.y = y + clamp((this.middle_y - y) * (1.0 - keeps_y), -5.0, 5.0) * size;
+        // Never so far that its edge shows.
+        let room = max(0.0, 13.8 * size - Run.seen * 0.5);
+        layer.transform.position.y = clamp(layer.transform.position.y, y - room, y + room);
+        layer.transform.scale = Vec3(size, size, 1.0);
+    }
+}
+
+// The mountain. It is where it should be, more or less.
+script Mountain {
+    @export let at_x: number = 0.0;
+    @export let low: number = 0.0;
+    @export let keeps: number = 0.95;
+    // How far it goes, when it goes.
+    @export let walks: number = 0.0;
+    // It is in the south until it gets up, and then in the north, until it has
+    // come all the way.
+    @export let after: bool = false;
+    var here: bool = true;
+    var near: number = 1.0;
+    var gone_for: number = 0.0;
+    var going: bool = false;
+    var risen: number = 0.0;
+
+    fn start() {
+        let up = Save.flag("woken", false);
+        this.here = !up;
+        if this.after {
+            this.here = up && !Run.called;
+            this.near = 1.0 + 0.16 * great_fires();
+        }
+        if !this.here { this.sprite.tint = Color(1.0, 1.0, 1.0, 0.0); }
+    }
+
+    fn update(dt: number) {
+        if !this.here {
+            this.transform.position.y = -400.0;
+            return;
+        }
+        let camera = World.find("Camera").transform.position;
+        let size = max(1.0, Run.seen / 23.0) * this.near;
+        if this.after { look(); }
+        if this.going { this.gone_for = min(1.0, this.gone_for + dt / 14.0); }
+        let t = this.gone_for * this.gone_for * (3.0 - 2.0 * this.gone_for);
+        // It goes as something that size would: a heave, and a wait.
+        let heave = abs(sin(this.gone_for * PI * 6.0)) * 0.9;
+        this.transform.position.x = camera.x + (this.at_x - camera.x) * (1.0 - this.keeps) * size + this.walks * t;
+        this.transform.position.y = camera.y + (this.low + this.risen + heave * abs(sign(this.walks))) * size;
+        this.transform.scale = Vec3(size, size, 1.0);
+    }
+
+    // It is looking for the fires, and now and then it blinks.
+    fn look() {
+        let beat = Run.clock * 0.17;
+        var open: number = 1.0;
+        if beat - floor(beat) > 0.97 { open = 0.1; }
+        for name in ["eye-0", "eye-1"] {
+            let eye = World.find(name);
+            eye.sprite.tint = Color(1.0, 1.0, 1.0, 0.85);
+            eye.transform.scale.y = open;
+        }
+    }
+
+    on Answered() { if this.walks != 0.0 { this.going = true; } }
+}
