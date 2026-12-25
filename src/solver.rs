@@ -337,6 +337,10 @@ impl Visit {
             .map(|word| match word {
                 "hearth" => Goal::Place(hearth),
                 "gift" => Goal::Gift(level.gifts[0]),
+                word if word.starts_with("gift:") => {
+                    let which: usize = word[5..].parse().expect("which gift");
+                    Goal::Gift(level.gifts[which])
+                }
                 word => word.strip_prefix("exit:").map_or_else(
                     || {
                         let (x, y) = word.split_once(',').expect("a place as x,y");

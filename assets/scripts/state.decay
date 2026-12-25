@@ -52,6 +52,16 @@ state Run {
     // Asked of the camera: shake now, and jump to the hare rather than glide.
     var shake: number = 0.0;
     var cut: bool = true;
+    // In the story: how far the hare's glow shows things, and what the camera
+    // is asked for: how much to see, how far up, and until when.
+    var story: bool = false;
+    var reach: number = 0.0;
+    var view: number = 13.0;
+    var view_up_to: number = 0.0;
+    var view_until: number = 0.0;
+    // What it has got to.
+    var seen: number = 13.0;
+    var view_up: number = 0.0;
     // The last thing a person used was a finger, so the thumb controls show.
     var touch: bool = false;
 }

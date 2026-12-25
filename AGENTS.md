@@ -12,6 +12,12 @@ how it is made.
 - Pictures and scenes are generated: areas are drawn as text in `levels/`, and
   `python3 tools/build.py` makes every picture and scene. Change the source and
   run it again rather than editing its output.
+- There are two games on the title screen that share the hare: the first world,
+  and The Last Ember (`story: yes` in `levels/`), which is growing to take its
+  place. They keep separate saves, the story's keys beginning `story_`; a new
+  flag of the story's is added to `story_flags` in `story.decay` too. The story
+  has no powers and few words, and is judged by how it looks and feels: take
+  pictures with `sindri play run . --scene road.scene --shots DIR`.
 - After a change to `hare.decay` or to an area, run
   `cargo run --release --bin solve` to find the ways through again (name visits
   by number to do only those), and `cargo run --release --bin solve -- gates` to
