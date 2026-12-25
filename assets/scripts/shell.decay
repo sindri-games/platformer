@@ -23,13 +23,19 @@ state Shell {
 }
 
 shared fn area_scene(number: number) -> String {
-    let names = ["frost", "crossing", "hollow", "drip", "works", "mill", "peak"];
+    let names = ["frost", "crossing", "hollow", "drip", "works", "mill", "peak", "keeper", "road", "bells", "wick", "watch"];
     return names[number - 1.0] + ".scene";
 }
 
 shared fn gift_key(kind: number) -> String {
     let names = ["found_dash", "found_claws", "found_spark", "found_coat"];
     return names[kind];
+}
+
+// The story keeps its own save beside the first world's.
+shared fn mine(name: String) -> String {
+    if Run.story { return "story_" + name; }
+    return name;
 }
 
 shared fn saved(name: String, number: number) -> String { return name + "_" + number.fixed(0); }
@@ -43,7 +49,7 @@ shared fn clock_words(seconds: number) -> String {
 }
 
 shared fn keep_time() {
-    Save.set_number("time", Save.number("time", 0.0) + Run.time);
+    Save.set_number(mine("time"), Save.number(mine("time"), 0.0) + Run.time);
     Run.time = 0.0;
 }
 
@@ -73,6 +79,10 @@ shared fn arrive() {
 }
 
 shared fn to_the_last_fire() {
+    if Run.story {
+        leave_for(Save.number("story_rest_area", 8.0), Save.number("story_rest_x", 14.5), Save.number("story_rest_y", 5.43), 0.0, 0.0);
+        return;
+    }
     leave_for(Save.number("rest_area", 1.0), Save.number("rest_x", 8.5), Save.number("rest_y", 20.43), 0.0, 0.0);
 }
 
@@ -87,6 +97,18 @@ shared fn play_song(song: number) {
     if song == 2.0 { Audio.loop("audio/hollow.ogg", 0.5); }
     if song == 3.0 { Audio.loop("audio/works.ogg", 0.5); }
     if song == 4.0 { Audio.loop("audio/peak.ogg", 0.5); }
+    if song == 5.0 { Audio.loop("audio/story-house.ogg", 0.6); }
+    if song == 6.0 { Audio.loop("audio/story-road.ogg", 0.6); }
+    if song == 7.0 { Audio.loop("audio/story-wood.ogg", 0.6); }
+    if song == 8.0 { Audio.loop("audio/story-wick.ogg", 0.6); }
+    if song == 9.0 { Audio.loop("audio/story-warm.ogg", 0.6); }
+    if song == 10.0 { Audio.loop("audio/story-wind.ogg", 0.6); }
+}
+
+// Every song stops, and the next is begun afresh.
+shared fn hush() {
+    Audio.stop_all();
+    Shell.song = 0.0;
 }
 
 shared fn chosen(name: String) -> bool {
@@ -136,11 +158,22 @@ script Title {
             let music = Save.number("volume_music", 0.7);
             let effects = Save.number("volume_effects", 0.9);
             let calm = Save.flag("reduced_motion", false);
+            // And the story, which is another game.
+            var flags: List<String> = [];
+            var numbers: Map<String, number> = [:];
+            for name in story_flags() { if Save.flag(name, false) { flags.push(name); } }
+            for name in story_numbers() { if Save.has(name) { numbers[name] = Save.number(name, 0.0); } }
             Save.clear();
+            for name in flags { Save.set_flag(name, true); }
+            for name in numbers.keys() { Save.set_number(name, numbers[name]); }
             Save.set_number("volume_music", music);
             Save.set_number("volume_effects", effects);
             Save.set_flag("reduced_motion", calm);
             begin();
+            return;
+        }
+        if chosen("story") {
+            Scene.restart("story.scene");
             return;
         }
         if chosen("settings") {
@@ -151,6 +184,7 @@ script Title {
     }
 
     fn begin() {
+        Run.story = false;
         Run.can_dash = false;
         Run.can_claws = false;
         Run.can_spark = false;
@@ -203,6 +237,12 @@ script Settings {
 }
 
 script Pause {
+    fn start() {
+        // There is no map of the story. It is a road.
+        World.set_active(World.find("map"), !Run.story);
+        World.set_active(World.find("map-label"), !Run.story);
+    }
+
     fn update(dt: number) {
         let area = area_scene(Run.area);
         if chosen("resume") || Action.pressed("back") { Scene.go(area); }
@@ -217,7 +257,7 @@ script Pause {
         if chosen("leave") {
             keep_time();
             Scene.unload(area);
-            Scene.restart("title.scene");
+            if Run.story { Scene.restart("story.scene"); } else { Scene.restart("title.scene"); }
         }
     }
 }

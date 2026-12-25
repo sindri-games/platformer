@@ -10,7 +10,7 @@ const THIN_HOLD: number = 0.495;
 const THIN_BACK: number = 2.395;
 const COAL_BACK: number = 2.495;
 
-fn hare_within(x: number, y: number, half_w: number, half_h: number) -> bool {
+shared fn hare_within(x: number, y: number, half_w: number, half_h: number) -> bool {
     return !Run.out && abs(Run.x - x) < half_w + REACH_W && abs(Run.y - y) < half_h + REACH_H;
 }
 
@@ -278,11 +278,11 @@ script Heart {
 event HeartFound();
 
 // Rest: warm through, and this is where the hare gets up again.
-fn rest_at(x: number, y: number) {
+shared fn rest_at(x: number, y: number) {
     Run.warmth = Run.warmth_most;
-    Save.set_number("rest_area", Run.area);
-    Save.set_number("rest_x", x);
-    Save.set_number("rest_y", y);
+    Save.set_number(mine("rest_area"), Run.area);
+    Save.set_number(mine("rest_x"), x);
+    Save.set_number(mine("rest_y"), y);
     keep_time();
 }
 

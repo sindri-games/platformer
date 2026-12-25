@@ -19,6 +19,8 @@ script HarePicture {
     var light: Entity = null;
     var flash: number = 0.0;
     var was_ready: bool = true;
+    // Seconds stood still, which is how the glow spreads in the story.
+    var still: number = 0.0;
 
     fn start() { this.light = World.find("hare-light"); }
 
@@ -84,13 +86,28 @@ script HarePicture {
         this.sprite.color_offset = Color(this.flash * 0.7, this.flash * 0.5, this.flash * 0.25, 0.0);
 
         var wanted: number = 1.0;
-        if !Run.dash_ready { wanted = 0.55; }
+        if !Run.dash_ready && !Run.story { wanted = 0.55; }
         if Run.out { wanted = 0.15; }
         this.glow = lerp(this.glow, wanted, 1.0 - exp(-10.0 * dt));
         this.light.light2d.intensity = 1.15 * this.glow + sin(Run.clock * 11.0) * 0.03 + this.flash * 0.5;
 
+        if Run.story { spread(dt); }
+
         pose(dt);
         leave_trail(dt);
+    }
+
+    // The story's dark is seen into by standing in it.
+    fn spread(dt: number) {
+        if abs(Run.vx) < 0.5 && Run.grounded { this.still += dt; } else { this.still = 0.0; }
+        var wanted: number = 4.4;
+        if this.still > 0.7 { wanted = 8.6; }
+        if Run.out { wanted = 0.5; }
+        var pace: number = 1.5;
+        if wanted < Run.reach { pace = 2.4; }
+        Run.reach = lerp(Run.reach, wanted, 1.0 - exp(-pace * dt));
+        this.light.light2d.radius = Run.reach * 1.25;
+        this.light.light2d.intensity = this.light.light2d.intensity + 0.25;
     }
 
     fn pose(dt: number) {
@@ -124,7 +141,7 @@ script HarePicture {
         } else {
             Animation.set_speed(this.entity, 1.0);
         }
-        if !Run.dash_ready { clip = "spent-" + clip; }
+        if !Run.dash_ready && !Run.story { clip = "spent-" + clip; }
         Animation.play(this.entity, clip);
     }
 

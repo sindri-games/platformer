@@ -101,6 +101,12 @@ pub struct Level {
     pub draughts: Vec<Rect>,
     pub exits: Vec<Exit>,
     pub gifts: Vec<[f64; 2]>,
+    /// Household hearths, lit in passing.
+    #[serde(default)]
+    pub fires: Vec<[f64; 2]>,
+    /// Ice that goes when every fire is lit or, if so marked, the hearth is.
+    #[serde(default)]
+    pub doors: Vec<(Rect, bool)>,
     /// How fast the cold rises, in tiles a second; zero where it does not.
     pub cold: f64,
     /// How high the hare is when it wakes.
@@ -139,6 +145,9 @@ pub struct State {
     /// Bits, by index: ice melted, foes gone.
     pub ice: u64,
     pub foes: u64,
+    /// Which fires are lit, and whether the hearth is.
+    pub fires: u8,
+    pub hearth: bool,
     on_ledge: bool,
     coyote: f64,
     jump_buffer: f64,
@@ -255,6 +264,8 @@ impl Level {
             cold_awake: false,
             ice: 0,
             foes: 0,
+            fires: 0,
+            hearth: false,
             on_ledge: false,
             coyote: 0.0,
             jump_buffer: 0.0,
@@ -309,7 +320,19 @@ impl Level {
                 .iter()
                 .enumerate()
                 .filter(|(i, _)| s.ice >> i & 1 == 0)
-                .flat_map(|(_, boxes)| boxes.iter()),
+                .flat_map(|(_, boxes)| boxes.iter())
+                .chain(
+                    self.doors
+                        .iter()
+                        .filter(|(_, by_hearth)| {
+                            if *by_hearth {
+                                !s.hearth
+                            } else {
+                                s.fires.count_ones() as usize != self.fires.len()
+                            }
+                        })
+                        .map(|(r, _)| r),
+                ),
         )
     }
 
@@ -752,6 +775,14 @@ impl Level {
             if t.0 != 0 && t.0 <= s.step {
                 *t = (0, s.step + 144);
             }
+        }
+        for (i, p) in self.fires.iter().enumerate() {
+            if within(s, p[0], p[1] + 0.5, 0.7, 0.9) {
+                s.fires |= 1 << i;
+            }
+        }
+        if let (false, Some(p)) = (self.doors.is_empty(), self.hearth) {
+            s.hearth |= within(s, p[0], p[1], 0.7, 0.9);
         }
         for (i, p) in self.springs.iter().enumerate() {
             if s.spring_rest[i] <= s.step && s.vy <= 0.5 && within(s, p[0], p[1] + 0.3, 0.38, 0.22)

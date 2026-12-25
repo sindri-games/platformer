@@ -1,6 +1,6 @@
 // Plays the start of the game in a real browser, from the keyboard: PLAY, then
 // to the right and hopping until the next square of the map has been seen,
-// which the game writes down in its save.
+// which the game writes down in its save. Then the start of the story.
 //
 //   node tools/browser/play.mjs EXPORT PICTURE [webgl2]
 //
@@ -83,6 +83,18 @@ try {
   await page.keyboard.up('ArrowRight');
   const drawn = imageStatistics(await page.screenshot({ path: picture }));
   if (drawn.colors < 50) problems.push(`next to nothing was drawn: ${drawn.colors} colours`);
+  // And the story: from the title, by its button, to the first thing said.
+  await page.reload();
+  await page.waitForFunction(ready, null, { timeout: 90_000 });
+  await page.waitForTimeout(500);
+  await page.mouse.click(480, 316);
+  await until('awake in the cold hearth', 'story_line_8_0', () => hold('Enter', 150));
+  await page.keyboard.down('ArrowRight');
+  await until('through the kitchen', 'story_line_8_1', () => page.waitForTimeout(250));
+  await page.keyboard.up('ArrowRight');
+  await page.waitForTimeout(1500);
+  const told = imageStatistics(await page.screenshot({ path: picture.replace(/(\.\w+)?$/, '-story$1') }));
+  if (told.colors < 50) problems.push(`next to nothing of the story was drawn: ${told.colors} colours`);
   if (problems.length) throw new Error(problems.join('\n'));
 } finally {
   await browser.close();

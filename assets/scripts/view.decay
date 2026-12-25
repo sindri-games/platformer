@@ -14,7 +14,7 @@ script Lookout {
     fn jump_to() {
         this.level_y = Run.y;
         this.transform.position.x = Run.x + this.ahead;
-        this.transform.position.y = Run.y + 1.3;
+        this.transform.position.y = Run.y + 1.3 + Run.view_up;
     }
 
     fn update(dt: number) {
@@ -38,7 +38,7 @@ script Lookout {
         if Run.y > this.level_y + 3.4 { this.level_y = Run.y - 3.4; }
         if Run.y < this.level_y - 0.6 { this.level_y = Run.y + 0.6; }
         let p = this.transform.position;
-        let to_y = this.level_y + 1.3 + clamp(min(Run.vy, 0.0) * 0.12, -1.9, 0.0);
+        let to_y = this.level_y + 1.3 + Run.view_up + clamp(min(Run.vy, 0.0) * 0.12, -1.9, 0.0);
         this.transform.position.x = lerp(p.x, Run.x + this.ahead, 1.0 - exp(-14.0 * dt));
         this.transform.position.y = lerp(p.y, to_y, 1.0 - exp(-6.5 * dt));
     }

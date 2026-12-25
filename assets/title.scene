@@ -1011,12 +1011,108 @@
    }
   },
   {
+   "id": "story",
+   "name": "story",
+   "transform_3d": {
+    "position": [
+     0.0,
+     -0.17,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     0.98,
+     0.13,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.image": {
+     "texture": "textures/plate.png",
+     "anchor": "center",
+     "layer": 95,
+     "draw": "sliced",
+     "border_scale": 0.006,
+     "tint": [
+      0.045,
+      0.045,
+      0.16,
+      0.96
+     ]
+    },
+    "sindri.ui.button": {
+     "label": "NEW: THE LAST EMBER",
+     "autofocus": false,
+     "disabled": false
+    },
+    "sindri.script": {
+     "source": "scripts/shell.decay",
+     "script": "Button",
+     "properties": {}
+    }
+   }
+  },
+  {
+   "id": "story-label",
+   "name": "story-label",
+   "transform_3d": {
+    "position": [
+     0.0,
+     -0.17,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "anchor": "center",
+     "font": "fonts/Jersey10.ttf",
+     "font_size": 0.0805,
+     "line_height": 0.0825,
+     "layer": 97,
+     "text": "NEW: THE LAST EMBER",
+     "color": [
+      1.0,
+      0.95,
+      0.84,
+      1
+     ],
+     "bold": false,
+     "line_align": "center",
+     "outline": {
+      "color": [
+       0.08,
+       0.075,
+       0.16,
+       1
+      ],
+      "width": 0.0059
+     }
+    }
+   }
+  },
+  {
    "id": "settings",
    "name": "settings",
    "transform_3d": {
     "position": [
      0.0,
-     -0.17,
+     -0.325,
      0.0
     ],
     "rotation": [
@@ -1063,7 +1159,7 @@
    "transform_3d": {
     "position": [
      0.0,
-     -0.17,
+     -0.325,
      0.0
     ],
     "rotation": [
@@ -1112,7 +1208,7 @@
    "transform_3d": {
     "position": [
      0.0,
-     -0.335,
+     -0.48,
      0.0
     ],
     "rotation": [
@@ -1159,7 +1255,7 @@
    "transform_3d": {
     "position": [
      0.0,
-     -0.335,
+     -0.48,
      0.0
     ],
     "rotation": [
@@ -1208,7 +1304,7 @@
    "transform_3d": {
     "position": [
      0.0,
-     -0.5,
+     -0.635,
      0.0
     ],
     "rotation": [
@@ -1255,7 +1351,7 @@
    "transform_3d": {
     "position": [
      0.0,
-     -0.5,
+     -0.635,
      0.0
     ],
     "rotation": [

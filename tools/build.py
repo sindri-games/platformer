@@ -7,6 +7,7 @@ picture, every scene, and what the solver reads.
 """
 
 import argparse
+import concurrent.futures
 import json
 import sys
 from pathlib import Path
@@ -17,6 +18,9 @@ from PIL import Image
 import art
 import levels
 import scenes
+import story_art
+import story_props
+import story_scenes
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
@@ -34,16 +38,51 @@ def sheet(name, names, image):
     return out
 
 
+def story_area(level):
+    """One area's ground and houses, and the sky over it."""
+    return story_art.ground(level), story_art.rooms(level), {} if level.region == "house" else story_art.backdrop(level.region)
+
+
+def story_pictures(all_levels):
+    """The story's ground and houses, cut up small enough for any phone, and its skies."""
+    out = {"mountain": story_art.colossus(), "eye": story_art.eye(), "vignette": story_art.vignette()}
+    side = story_art.CHUNK * story_art.TILE
+    areas = [level for level in all_levels if level.story]
+    with concurrent.futures.ProcessPoolExecutor() as hands:
+        drawn = list(hands.map(story_area, areas))
+    for level, ((ground, bumps), rooms, sky) in zip(areas, drawn):
+        whole = {f"ground-{level.number}": ground, f"rooms-{level.number}": rooms}
+        for name, image in whole.items():
+            if image is None:
+                continue
+            for c, r in story_scenes.chunks(level):
+                cut = np.s_[r * side : (r + 1) * side, c * side : (c + 1) * side]
+                if not image[cut][..., 3].any():
+                    continue
+                out[f"{name}-{c}-{r}"] = image[cut]
+                if name.startswith("ground"):
+                    out[f"{name}-{c}-{r}_n"] = bumps[cut]
+        for layer, image in sky.items():
+            if image is not None:
+                out[f"{level.region}-{layer}"] = image
+    return out, {}
+
+
 def make():
     all_levels = levels.every()
-    pictures, sheets = art.everything(all_levels, ASSETS / "fonts")
+    first = [level for level in all_levels if not level.story]
+    pictures, sheets = art.everything(first, ASSETS / "fonts")
+    for made in (story_pictures(all_levels), story_props.everything()):
+        pictures.update(made[0])
+        for name, (image, names) in made[1].items():
+            pictures[name], sheets[name] = image, names
     pictures["hud-cinder"] = pictures["cinder"][:, :12]
     for name in BORDERS:
         sheets[name] = [name]
     words = {}
     for name, names in sheets.items():
         words[f"assets/textures/{name}.sheet"] = json.dumps(sheet(name, names, pictures[name]), indent=1) + "\n"
-    for name, document in scenes.all_scenes(all_levels).items():
+    for name, document in {**scenes.all_scenes(all_levels), **story_scenes.all_scenes(all_levels)}.items():
         words[f"assets/{name}.scene"] = json.dumps(document, indent=1) + "\n"
     for level in all_levels:
         words[f"tests/routes/{level.slug}.json"] = json.dumps(levels.for_the_solver(level)) + "\n"

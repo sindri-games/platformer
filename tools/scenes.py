@@ -1,7 +1,7 @@
 """Turns a level, or a menu, into a scene the engine loads."""
 
 from art import HARE, REGIONS
-from levels import AREAS, GIFTS, LEDGE_THICK, arrival
+from levels import AREAS, FIRST, GIFTS, LEDGE_THICK, arrival
 
 PX = 1 / 16
 GROUND, HARE_BIT, ICE_BIT, LEDGE_BIT = 1, 2, 8, 16
@@ -133,7 +133,7 @@ def camera(bounds=None):
 
 def hare(level):
     # Where it stands if nothing says otherwise: only a scene opened by itself.
-    x, y = level.start or level.hearth
+    x, y = level.start or (level.braziers[0] if level.story else level.hearth)
     run = [f"run-{i}" for i in range(8)]
     poses = {"idle": (["idle-0", "idle-1", "idle-0", "idle-1", "idle-0", "idle-3", "idle-0", "idle-2"], 0.42), "run": (run, 0.045)}
     for one in ("jump", "hang", "fall", "land", "dash", "cling", "proud"):
@@ -146,7 +146,7 @@ def hare(level):
             "sindri.physics2d.collider": {"pieces": [{"shape": {"shape": "box", "half_extents": [0.3, 0.42]}, "offset": [0, 0], "rotation": 0, "sensor": False,
                                                       "layers": {"memberships": HARE_BIT, "filter": GROUND | ICE_BIT | LEDGE_BIT}, "friction": 0, "restitution": 0}]},
             "sindri.physics2d.character": {"skin": 0.01, "max_iterations": 8, "up": [0, 1], "max_slope_angle": 0.7853982, "snap_distance": 0.12, "step_height": 0, "carry_platforms": True},
-            **script("hare", "Hare")}, x, y),
+            **script("hare", "Hare", **({"story": True} if level.story else {}))}, x, y),
         thing("hare-picture", {**sprite("hare.png#idle-0", size, size, 6, color_transform={"multiply": [1, 1, 1, 1], "offset": [0, 0, 0, 0]}), **clips("idle", **poses),
                                **flecks("speck-puff", lifetime=0.4, speed=2.2, direction=90, spread=150, shape="box", offset=[0, -0.9], shape_size=[0.5, 0.05], gravity=[0, -3], drag=3, size=0.2, size_end=0.36, layer=5, colors=DUST),
                                **script("hare-picture", "HarePicture")}, 0, 0.48, parent="hare"),
@@ -164,15 +164,9 @@ def nine(texture, w, h, layer, **more):
     return sprite(f"{texture}.png", w, h, layer, draw="sliced", border_scale=PX, **more)
 
 
-def level_scene(level, areas):
-    region = level.region
-    w, h = level.width, level.height
-    # The hare is first, so that everything else sees where it is this step.
-    out = [*hare(level), camera([w, h + 5 if region in ("frostwood", "peak") else h]), *world(region), *sky(region, 7.0 if h < 40 else h / 2)]
-    if region in ("caves", "works") or level.under:
-        out.append(thing("backing", sprite(f"backing-{level.number}.png", w, h, -10), w / 2, h / 2))
-    out.append(thing("ground", {**sprite(f"ground-{level.number}.png", w, h, 0, ox=w / 2, oy=h / 2, normal_map=f"textures/ground-{level.number}_n.png"),
-                                "sindri.physics2d.collider": {"pieces": [box(x + a / 2, y + b / 2, a, b) for x, y, a, b in level.solids]}}))
+def workings(level, region):
+    """What there is to stand on, slip off and fall into, but for the ground itself."""
+    out = []
     out.append(thing("edges", {"sindri.physics2d.collider": {"pieces": [box(x + a / 2, y + b / 2, a, b) for x, y, a, b in level.edges]}}))
     if level.hazards:
         pieces = [box(x + a / 2, y + b / 2, a, b, 4) for x, y, a, b in level.hazards]
@@ -202,6 +196,46 @@ def level_scene(level, areas):
                                        "sindri.physics2d.collider": {"pieces": [box(0, 0, s["w"], LEDGE_THICK, LEDGE_BIT)]}, **one_way(),
                                        "sindri.physics2d.rigid_body": {"kind": "kinematic_velocity", "pose": {"position": [0, 0], "rotation": 0}, "linear_velocity": [0, 0], "angular_velocity": 0, "gravity_scale": 0, "linear_damping": 0, "angular_damping": 0, "lock_rotation": True, "continuous_collision": False},
                                        **script("things", "Slab", to_x=s["dx"], to_y=s["dy"], period=s["period"], phase=s["phase"])}, s["x"] + s["w"] / 2, s["y"] - LEDGE_THICK / 2))
+    return out
+
+
+def braziers(level):
+    out = []
+    for i, (x, y) in enumerate(level.braziers):
+        out.append(thing(f"brazier-{i}", {**sprite("brazier.png#cold", 1.5, 2.5, 3, oy=0.72), **clips("cold", cold=(["cold"], 1), lit=([f"lit-{k}" for k in range(4)], 0.1)),
+                                          **light(WARM, 0, 7, 1.0, 1.8), **script("things", "Brazier", key=f"{'story_' if level.story else ''}brazier_{level.number}_{i}"), **flecks(glow=True, speed=5, offset=[0, 0.9], lifetime=0.8)}, x, y))
+    return out
+
+
+def ways_out(level, areas):
+    out, w, h = [], level.width, level.height
+    for i, e in enumerate(level.exits):
+        there = areas[AREAS.index(e["to"])]
+        x, y, vx, vy = arrival(there, e["back"])
+        side = ["left", "right", "top", "bottom"].index(e["side"])
+        out.append(thing(f"exit-{i}", script("things", "Exit", side=side, line=[0, w, h, 0][side], low=e["low"], high=e["high"], to=there.number, to_x=x, to_y=y, to_vx=vx, to_vy=vy)))
+    return out
+
+
+def hints(signs):
+    out = []
+    for i, s in enumerate(signs):
+        out.append(thing(f"hint-{i}", {"sindri.text": {"anchor": "center", "font": TEXT, "font_size": 0.56, "line_height": 0.52, "layer": 13, "text": s["text"], "color": [1, 0.95, 0.84, 1], "visible": 0, "line_align": "center", "bounds": [14, 1.2],
+                                                       "outline": {"color": [0.08, 0.07, 0.16, 1], "width": 0.05}},
+                                       **script("view", "Hint", action=s["action"], words=s["text"], when=s["when"])}, s["x"], s["y"]))
+    return out
+
+
+def level_scene(level, areas):
+    region = level.region
+    w, h = level.width, level.height
+    # The hare is first, so that everything else sees where it is this step.
+    out = [*hare(level), camera([w, h + 5 if region in ("frostwood", "peak") else h]), *world(region), *sky(region, 7.0 if h < 40 else h / 2)]
+    if region in ("caves", "works") or level.under:
+        out.append(thing("backing", sprite(f"backing-{level.number}.png", w, h, -10), w / 2, h / 2))
+    out.append(thing("ground", {**sprite(f"ground-{level.number}.png", w, h, 0, ox=w / 2, oy=h / 2, normal_map=f"textures/ground-{level.number}_n.png"),
+                                "sindri.physics2d.collider": {"pieces": [box(x + a / 2, y + b / 2, a, b) for x, y, a, b in level.solids]}}))
+    out += workings(level, region)
     for i, (x, y) in enumerate(level.springs):
         out.append(thing(f"spring-{i}", {**sprite("toadstool.png", 1.5, 1, 3, oy=0.47), **script("things", "Spring"), **flecks("speck-puff", direction=90, spread=120, speed=4, offset=[0, 0.7], colors=DUST, size=0.2)}, x, y))
     for i, (x, y) in enumerate(level.coals):
@@ -221,13 +255,11 @@ def level_scene(level, areas):
     out.append(thing("cinder-burst", flecks(glow=True, speed=2.6, lifetime=0.4, size=0.2)))
     for i, (x, y) in enumerate(level.hearts):
         out.append(thing(f"heart-{i}", {**sprite("heart.png", 1, 1, 4, unlit=True), **light((1, 0.5, 0.3), 0.9, 3), **script("things", "Heart", key=f"heart_{level.number}_{i}"), **flecks(glow=True, speed=5, lifetime=0.8)}, x, y))
-    for i, (x, y) in enumerate(level.braziers):
-        out.append(thing(f"brazier-{i}", {**sprite("brazier.png#cold", 1.5, 2.5, 3, oy=0.72), **clips("cold", cold=(["cold"], 1), lit=([f"lit-{k}" for k in range(4)], 0.1)),
-                                          **light(WARM, 0, 7, 1.0, 1.8), **script("things", "Brazier", key=f"brazier_{level.number}_{i}"), **flecks(glow=True, speed=5, offset=[0, 0.9], lifetime=0.8)}, x, y))
+    out += braziers(level)
     signs = [dict(s, when="") for s in level.signs]
     if level.hearth:
         x, y = level.hearth
-        last = level.slug == AREAS[-1]
+        last = level.slug == FIRST[-1]
         out.append(thing("hearth", {**sprite("hearth.png#cold", 4, 4, 2, oy=1.47), **clips("cold", cold=(["cold"], 1), lit=([f"lit-{k}" for k in range(4)], 0.1)),
                                     **light(WARM, 0, 12, 0.5, 2.2), **script("things", "Hearth", key=f"hearth_{level.number}", last=last), **flecks(glow=True, max=90, speed=9, offset=[0, 0.4], lifetime=1.3)}, x, y))
         if not last:
@@ -239,18 +271,11 @@ def level_scene(level, areas):
                                        **flecks(glow=True, max=90, speed=8, lifetime=1.1)}, g["x"], g["y"] + 1.1))
     for i, (x, y, a, b) in enumerate(level.bitter):
         out.append(thing(f"bitter-{i}", {**sprite("white.png", a, b, 8, unlit=True, shader="shaders/bitter.wgsl", shader_params=[a, b, 0, 0]), **script("things", "Bitter", half_w=a / 2, half_h=b / 2)}, x + a / 2, y + b / 2))
-    for i, e in enumerate(level.exits):
-        there = areas[AREAS.index(e["to"])]
-        x, y, vx, vy = arrival(there, e["back"])
-        side = ["left", "right", "top", "bottom"].index(e["side"])
-        out.append(thing(f"exit-{i}", script("things", "Exit", side=side, line=[0, w, h, 0][side], low=e["low"], high=e["high"], to=there.number, to_x=x, to_y=y, to_vx=vx, to_vy=vy)))
+    out += ways_out(level, areas)
     if float(level.keys.get("cold", 0)):
         wakes = float(level.keys["cold_from"])
         out.append(thing("cold", {**sprite("white.png", 60, 16, 11, oy=-8 + 1.0, unlit=True, shader="shaders/cold.wgsl", shader_params=[60, 16, 0, 0]), **script("cold", "Cold", speed=float(level.keys["cold"]), **{"from": wakes})}, 20, wakes - 9))
-    for i, s in enumerate(signs):
-        out.append(thing(f"hint-{i}", {"sindri.text": {"anchor": "center", "font": TEXT, "font_size": 0.56, "line_height": 0.52, "layer": 13, "text": s["text"], "color": [1, 0.95, 0.84, 1], "visible": 0, "line_align": "center", "bounds": [14, 1.2],
-                                                       "outline": {"color": [0.08, 0.07, 0.16, 1], "width": 0.05}},
-                                       **script("view", "Hint", action=s["action"], words=s["text"], when=s["when"])}, s["x"], s["y"]))
+    out += hints(signs)
     out += furniture(level) + hud(level)
     return scene(level.name, out)
 
@@ -324,6 +349,19 @@ def button(id_, label, w, h, x=0.0, y=0.0, size=0.075, first=False, parent=None,
     ]
 
 
+def thumb_pads():
+    out = []
+    out += [
+        picture("stick-ring", "disc", 0.42, 0.42, -1.3, -0.56, layer=96, off=True, tint=[0.8, 0.85, 1, 0.45]),
+        picture("stick-knob", "knob", 0.18, 0.18, -1.3, -0.56, layer=97, off=True, tint=[1, 0.95, 0.85, 0.8]),
+    ]
+    for name, icon, x, y, size in (("pad-jump", "jump", -0.27, 0.27, 0.38), ("pad-dash", "dash", -0.67, 0.38, 0.32)):
+        out.append(thing(name, {"sindri.ui.image": {"texture": "textures/disc.png", "anchor": "bottom_right", "layer": 96, "tint": [1, 0.55, 0.3, 0.55]},
+                                "sindri.ui.button": {"label": icon.title(), "autofocus": False, "disabled": False}}, x, y, size, size, off=True))
+        out.append(picture(f"{name}-icon", f"icon-{icon}", size * 0.5, size * 0.5, x, y, "bottom_right", 97, off=True))
+    return out
+
+
 def hud(level):
     """Everything over an area. Groups are plain parents, so each can be switched off whole."""
     left = dict(anchor="top_left")
@@ -343,14 +381,7 @@ def hud(level):
     for name, icon, label, along in (("pause", "pause", "Pause", -0.105), ("open-map", "map", "Map", -0.255)):
         out.append(thing(name, {**plate("top_right", 98), "sindri.ui.button": {"label": label, "autofocus": False, "disabled": False}}, along, -0.105, 0.13, 0.13))
         out.append(picture(f"{name}-icon", f"icon-{icon}", 0.09, 0.09, along, -0.105, "top_right", 99))
-    out += [
-        picture("stick-ring", "disc", 0.42, 0.42, -1.3, -0.56, layer=96, off=True, tint=[0.8, 0.85, 1, 0.45]),
-        picture("stick-knob", "knob", 0.18, 0.18, -1.3, -0.56, layer=97, off=True, tint=[1, 0.95, 0.85, 0.8]),
-    ]
-    for name, icon, x, y, size in (("pad-jump", "jump", -0.27, 0.27, 0.38), ("pad-dash", "dash", -0.67, 0.38, 0.32)):
-        out.append(thing(name, {"sindri.ui.image": {"texture": "textures/disc.png", "anchor": "bottom_right", "layer": 96, "tint": [1, 0.55, 0.3, 0.55]},
-                                "sindri.ui.button": {"label": icon.title(), "autofocus": False, "disabled": False}}, x, y, size, size, off=True))
-        out.append(picture(f"{name}-icon", f"icon-{icon}", size * 0.5, size * 0.5, x, y, "bottom_right", 97, off=True))
+    out += thumb_pads()
     if not level.gifts:
         out.append(thing("gift-panel", {}, off=True))
     else:
@@ -391,9 +422,10 @@ def title():
         picture("logo", "logo", 1.62, 1.62 * 0.1445, 0, 0.5),
         words("tagline", "ONE WARM HARE. SIX COLD HEARTHS.", 0.062, 0, 0.27, PALE),
         button("play", "PLAY", 0.66, 0.16, 0, 0.02, 0.09, first=True),
-        button("settings", "SETTINGS", 0.66, 0.13, 0, -0.17, 0.066),
-        button("new", "NEW GAME", 0.9, 0.13, 0, -0.335, 0.066),
-        button("quit", "QUIT", 0.66, 0.13, 0, -0.5, 0.066),
+        button("story", "NEW: THE LAST EMBER", 0.98, 0.13, 0, -0.17, 0.066),
+        button("settings", "SETTINGS", 0.66, 0.13, 0, -0.325, 0.066),
+        button("new", "NEW GAME", 0.9, 0.13, 0, -0.48, 0.066),
+        button("quit", "QUIT", 0.66, 0.13, 0, -0.635, 0.066),
         thing("title-snow", {**sprite("white.png", 60, 3, 0, tint=[0.5, 0.6, 0.85, 1])}, 10, 0.05),
         thing("title-hare", {**sprite("hare.png#idle-0", size, size, 6), **clips("idle", idle=(["idle-0", "idle-1", "idle-0", "idle-3", "idle-0", "idle-2"], 0.42)), **light(WARM, 1.2, 6)}, 4.6, 1.55 + size / 2 - 0.12),
         thing("title-fire", {**sprite("brazier.png#lit-0", 2.4, 4, 5), **clips("lit", lit=([f"lit-{k}" for k in range(4)], 0.1)), **light(WARM, 1.6, 8, 1.0, 1.8),
@@ -503,8 +535,10 @@ def ending():
 
 
 def all_scenes(levels):
-    return {"title": title(), "map": map_menu(levels), "settings": settings(), "pause": pause(), "ending": ending(),
-            **{level.slug: level_scene(level, levels) for level in levels}}
+    """The first world's; the story's are `story_scenes.py`'s to make."""
+    first = [level for level in levels if not level.story]
+    return {"title": title(), "map": map_menu(first), "settings": settings(), "pause": pause(), "ending": ending(),
+            **{level.slug: level_scene(level, levels) for level in first}}
 
 
 __all__ = ["all_scenes", "REGIONS"]

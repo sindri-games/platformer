@@ -1,0 +1,52 @@
+// Those who were here, and their things as they were. Neither is there: they
+// are what the hare's own light remembers. See `shaders/shade.wgsl`.
+
+script Shade {
+    // Whose hearth this one belongs by; none for most.
+    @export let house: number = 0.0;
+    @export let walks: number = 0.0;
+    var home: Vec2 = Vec2(0.0, 0.0);
+    var warmed: number = -1.0;
+    var gone: bool = false;
+    var lasts: number = 5.0;
+
+    fn start() {
+        this.home = Vec2(this.transform.position.x, this.transform.position.y);
+        if this.house == 4.0 { this.lasts = 10.0; }
+        if this.house > 0.0 && fire_lit(this.house) { this.gone = true; }
+    }
+
+    fn update(dt: number) {
+        var reach: number = Run.reach;
+        var plain: number = 0.0;
+        if this.warmed >= 0.0 {
+            this.warmed += dt;
+            plain = min(clamp(this.warmed * 1.6, 0.0, 1.0), clamp((this.lasts + 2.0 - this.warmed) * 0.5, 0.0, 1.0));
+            reach = 0.0;
+            // The mountain is to the right, and they all look.
+            if this.house == 4.0 && this.warmed > 3.0 { this.transform.scale.x = 1.0; }
+            if this.warmed > this.lasts + 2.5 {
+                this.warmed = -1.0;
+                this.gone = true;
+            }
+        } else if this.gone {
+            reach = 0.0;
+        }
+        if this.walks != 0.0 {
+            // Off along the road, and round again: the same night, always.
+            let turns = Run.clock * 0.09 + this.home.x * 0.31;
+            let along = turns - floor(turns);
+            this.transform.position.x = this.home.x + (along - 0.5) * 6.0 * this.walks;
+            this.transform.position.y = this.home.y + abs(sin(Run.clock * 3.1 + this.home.x)) * 0.07;
+            reach *= min(1.0, min(along, 1.0 - along) * 6.0);
+        }
+        this.sprite.shader_params.x = Run.x;
+        this.sprite.shader_params.y = Run.y;
+        this.sprite.shader_params.z = reach;
+        this.sprite.shader_params.w = plain;
+    }
+
+    on FireLit(house) {
+        if house == this.house && !this.gone { this.warmed = 0.0; }
+    }
+}

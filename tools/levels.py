@@ -19,6 +19,26 @@ and areas really do join there: an exit must meet its other half exactly.
     wisp X Y DX DY PERIOD [PHASE]           a chillwisp on a longer path
     draught X Y WIDTH HEIGHT                a column of rising air
     sign X Y ACTION TEXT                    a hint; ACTION picks its key names
+
+The areas of the story (`story: yes`) have these besides. See `story_scenes.py`.
+
+    %  timber, as solid as the ground
+
+    room X Y WIDTH HEIGHT                   the inside of a house, seen as if cut open
+    hollow X Y WIDTH HEIGHT                 the same, but only rock
+    scenery KIND X Y [LAYER]                a picture standing at X, Y
+    lamp X Y                                a dead street lamp, lit in passing
+    shade KIND X Y FACING [HOUSE]           one of those who were here, seen only by firelight
+    memory KIND X Y [HOUSE]                 a thing as it was, seen the same way
+    bell X Y NOTE                           a hanging bell that throws whatever lands on it
+    chime X Y NOTE                          a small one, that rings in passing
+    toll X Y                                the great bell, and what answers it
+    fire X Y HOUSE                          a household's hearth, to be lit
+    door X Y WIDTH HEIGHT BY                ice that goes when the `fires` or the `hearth` are lit
+    keepsake X Y KIND                       something left behind, to be read
+    line X Y WIDTH HEIGHT TEXT              what is said, once, on coming here; `/` breaks it in two
+    view X Y WIDTH HEIGHT SIZE [UP]         how much is seen from here, in tiles from top to bottom
+    finale X Y                              where the first chapter ends
 """
 
 from dataclasses import dataclass, field
@@ -28,7 +48,11 @@ ROOT = Path(__file__).resolve().parent.parent
 LEVELS = ROOT / "levels"
 
 # In the order they are numbered, from one. Saves know an area by its number.
-AREAS = ["frost", "crossing", "hollow", "drip", "works", "mill", "peak"]
+FIRST = ["frost", "crossing", "hollow", "drip", "works", "mill", "peak"]
+# The new world, which has its own save and will grow until it takes over.
+STORY = ["keeper", "road", "bells", "wick", "watch"]
+AREAS = FIRST + STORY
+KEEPSAKES = ["mittens", "pole", "tongue", "recipe", "drawing", "rope"]
 GIFTS = ["dash", "claws", "spark", "coat"]
 OPPOSITE = {"left": "right", "right": "left", "top": "bottom", "bottom": "top"}
 
@@ -62,8 +86,27 @@ class Level:
     gifts: list = field(default_factory=list)
     bitter: list = field(default_factory=list)
     under: list = field(default_factory=list)
+    rooms: list = field(default_factory=list)
+    hollows: list = field(default_factory=list)
+    scenery: list = field(default_factory=list)
+    lamps: list = field(default_factory=list)
+    shades: list = field(default_factory=list)
+    memories: list = field(default_factory=list)
+    bells: list = field(default_factory=list)
+    chimes: list = field(default_factory=list)
+    tolls: list = field(default_factory=list)
+    fires: list = field(default_factory=list)
+    doors: list = field(default_factory=list)
+    keepsakes: list = field(default_factory=list)
+    lines: list = field(default_factory=list)
+    views: list = field(default_factory=list)
+    finale: tuple = None
     start: tuple = None
     hearth: tuple = None
+
+    @property
+    def story(self):
+        return self.keys.get("story") == "yes"
 
     @property
     def corner(self):
@@ -160,7 +203,7 @@ def load(path):
     rows = [row.ljust(width) for row in rows]
     level = Level(AREAS.index(path.stem) + 1, path.stem, keys["name"], keys["region"], keys, rows)
     height = level.height
-    solid = [(c, r) for r, line in enumerate(rows) for c, ch in enumerate(line) if ch == "#"]
+    solid = [(c, r) for r, line in enumerate(rows) for c, ch in enumerate(line) if ch in "#%"]
 
     def rect(c, r, w, h):
         return (c, height - r - h, w, h)
@@ -223,14 +266,54 @@ def load(path):
             level.draughts.append((x, y, w, h))
         elif words[0] == "sign":
             level.signs.append(dict(x=float(words[1]), y=float(words[2]), action=words[3], text=" ".join(words[4:])))
-        else:
+        elif not story_word(level, words):
             raise ValueError(f"{path.name}: {line}")
-    if len(level.hearts) != 3:
+    if not level.story and len(level.hearts) != 3:
         raise ValueError(f"{path.name}: an area has three hearts")
     level.braziers.sort()
     if keys.get("braziers") == "up":
         level.braziers.sort(key=lambda b: b[1])
     return level
+
+
+def story_word(level, words):
+    """One of the things only the story's areas have. False if it is not one."""
+    kind, rest = words[0], words[1:]
+    num = lambda *at: tuple(float(rest[i]) for i in at)  # noqa: E731
+    if kind == "room":
+        level.rooms.append(tuple(map(int, rest)))
+    elif kind == "hollow":
+        level.hollows.append(tuple(map(int, rest)))
+    elif kind == "scenery":
+        level.scenery.append(dict(kind=rest[0], x=float(rest[1]), y=float(rest[2]), layer=int(rest[3]) if len(rest) > 3 else None))
+    elif kind == "lamp":
+        level.lamps.append(num(0, 1))
+    elif kind == "shade":
+        level.shades.append(dict(kind=rest[0], x=float(rest[1]), y=float(rest[2]), facing=int(rest[3]), house=int(rest[4]) if len(rest) > 4 else 0))
+    elif kind == "memory":
+        level.memories.append(dict(kind=rest[0], x=float(rest[1]), y=float(rest[2]), house=int(rest[3]) if len(rest) > 3 else 0))
+    elif kind == "bell":
+        level.bells.append(dict(x=float(rest[0]), y=float(rest[1]), note=int(rest[2])))
+        level.springs.append(num(0, 1))
+    elif kind == "chime":
+        level.chimes.append(dict(x=float(rest[0]), y=float(rest[1]), note=int(rest[2])))
+    elif kind == "toll":
+        level.tolls.append(num(0, 1))
+    elif kind == "fire":
+        level.fires.append(dict(x=float(rest[0]), y=float(rest[1]), house=int(rest[2])))
+    elif kind == "door":
+        level.doors.append(dict(box=tuple(map(int, rest[:4])), by=rest[4]))
+    elif kind == "keepsake":
+        level.keepsakes.append(dict(x=float(rest[0]), y=float(rest[1]), kind=rest[2]))
+    elif kind == "line":
+        level.lines.append(dict(box=num(0, 1, 2, 3), text=" ".join(rest[4:])))
+    elif kind == "view":
+        level.views.append(dict(box=num(0, 1, 2, 3), size=float(rest[4]), up=float(rest[5]) if len(rest) > 5 else 0.0))
+    elif kind == "finale":
+        level.finale = num(0, 1)
+    else:
+        return False
+    return True
 
 
 def frostling(level, column, row):
@@ -292,6 +375,7 @@ def for_the_solver(level):
         solids=level.solids + level.edges, ledges=level.ledges, thin=level.thin, ice=level.ice, hazards=level.hazards, bitter=level.bitter,
         slabs=level.slabs, springs=level.springs, coals=level.coals, foes=level.foes, draughts=level.draughts,
         exits=[dict(side=e["side"], low=e["low"], high=e["high"], to=e["to"], arrive=arrival(level, e)) for e in level.exits],
-        gifts=[(g["x"], g["y"]) for g in level.gifts],
+        gifts=[(g["x"], g["y"]) for g in level.gifts] + [(k["x"], k["y"] + 0.5) for k in level.keepsakes],
+        **(dict(fires=[(f["x"], f["y"]) for f in level.fires], doors=[(d["box"], d["by"] == "hearth") for d in level.doors]) if level.story else {}),
         cold=float(level.keys.get("cold", 0)), cold_from=float(level.keys.get("cold_from", 0)),
     )
