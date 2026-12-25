@@ -7,25 +7,20 @@ and areas really do join there: an exit must meet its other half exactly.
 
     #  ground            =  ice a dash melts      -  ledge, solid from above
     ~  thin ice          ^ v < >  icicles         w  freezing water
-    o  cinder            *  heart, three an area  S  spring
+    o  cinder            *  heart                 S  spring
     c  coal, a dash back E  frostling             F  chillwisp
-    B  brazier           H  the area's hearth     P  where a new game starts
+    B  brazier           H  the area's hearth     P  where the hare first stands
+    %  timber, as solid as the ground
 
     exit SIDE FROM TO AREA                  a way out; FROM and TO are tiles along that side
     gift X Y KIND                           dash, claws, spark or coat, found here
     bitter X Y WIDTH HEIGHT                 air too cold to be in without the coat
-    under X Y WIDTH HEIGHT                  indoors, in an area that has a sky
     slab X Y WIDTH DX DY PERIOD [PHASE]     a moving slab, by its left end
     wisp X Y DX DY PERIOD [PHASE]           a chillwisp on a longer path
     draught X Y WIDTH HEIGHT                a column of rising air
     sign X Y ACTION TEXT                    a hint; ACTION picks its key names
-
-The areas of the story (`story: yes`) have these besides. See `story_scenes.py`.
-
-    %  timber, as solid as the ground
-
     room X Y WIDTH HEIGHT                   the inside of a house, seen as if cut open
-    hollow X Y WIDTH HEIGHT                 the same, but only rock
+    hollow X Y WIDTH HEIGHT                 the same, but only rock behind it
     scenery KIND X Y [LAYER]                a picture standing at X, Y
     lamp X Y                                a dead street lamp, lit in passing
     shade KIND X Y FACING [HOUSE]           one of those who were here, seen only by firelight
@@ -37,8 +32,9 @@ The areas of the story (`story: yes`) have these besides. See `story_scenes.py`.
     door X Y WIDTH HEIGHT BY                ice that goes when the `fires` or the `hearth` are lit
     keepsake X Y KIND                       something left behind, to be read
     line X Y WIDTH HEIGHT TEXT              what is said, once, on coming here; `/` breaks it in two
+    later FLAG X Y WIDTH HEIGHT TEXT        the same, but not before FLAG has been saved
     view X Y WIDTH HEIGHT SIZE [UP]         how much is seen from here, in tiles from top to bottom
-    finale X Y                              where the first chapter ends
+    finale X Y                              from where the mountain is seen to get up
 """
 
 from dataclasses import dataclass, field
@@ -47,12 +43,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 LEVELS = ROOT / "levels"
 
-# In the order they are numbered, from one. Saves know an area by its number.
-FIRST = ["frost", "crossing", "hollow", "drip", "works", "mill", "peak"]
-# The new world, which has its own save and will grow until it takes over.
-STORY = ["keeper", "road", "bells", "wick", "watch"]
-AREAS = FIRST + STORY
-KEEPSAKES = ["mittens", "pole", "tongue", "recipe", "drawing", "rope"]
+# By number, from one, which is how a save knows them. A new game starts in the
+# keeper's house, the eighth.
+AREAS = ["frost", "crossing", "hollow", "drip", "works", "mill", "peak", "keeper", "road", "bells", "wick", "watch", "undercroft"]
+LAST = "peak"
+KEEPSAKES = ["mittens", "pole", "tongue", "recipe", "drawing", "rope", "lantern", "candle"]
 GIFTS = ["dash", "claws", "spark", "coat"]
 OPPOSITE = {"left": "right", "right": "left", "top": "bottom", "bottom": "top"}
 
@@ -85,7 +80,6 @@ class Level:
     exits: list = field(default_factory=list)
     gifts: list = field(default_factory=list)
     bitter: list = field(default_factory=list)
-    under: list = field(default_factory=list)
     rooms: list = field(default_factory=list)
     hollows: list = field(default_factory=list)
     scenery: list = field(default_factory=list)
@@ -103,10 +97,6 @@ class Level:
     finale: tuple = None
     start: tuple = None
     hearth: tuple = None
-
-    @property
-    def story(self):
-        return self.keys.get("story") == "yes"
 
     @property
     def corner(self):
@@ -259,25 +249,23 @@ def load(path):
             level.exits.append(dict(side=words[1], low=int(words[2]), high=int(words[3]), to=words[4]))
         elif words[0] == "gift":
             level.gifts.append(dict(x=float(words[1]) + 0.5, y=float(words[2]) + 0.5, kind=words[3]))
-        elif words[0] in ("bitter", "under"):
-            getattr(level, words[0]).append(tuple(map(int, words[1:5])))
+        elif words[0] == "bitter":
+            level.bitter.append(tuple(map(int, words[1:5])))
         elif words[0] == "draught":
             x, y, w, h = map(float, words[1:])
             level.draughts.append((x, y, w, h))
         elif words[0] == "sign":
             level.signs.append(dict(x=float(words[1]), y=float(words[2]), action=words[3], text=" ".join(words[4:])))
-        elif not story_word(level, words):
+        elif not standing(level, words):
             raise ValueError(f"{path.name}: {line}")
-    if not level.story and len(level.hearts) != 3:
-        raise ValueError(f"{path.name}: an area has three hearts")
     level.braziers.sort()
     if keys.get("braziers") == "up":
         level.braziers.sort(key=lambda b: b[1])
     return level
 
 
-def story_word(level, words):
-    """One of the things only the story's areas have. False if it is not one."""
+def standing(level, words):
+    """Something that is there to be seen, heard or lit. False if it is not one."""
     kind, rest = words[0], words[1:]
     num = lambda *at: tuple(float(rest[i]) for i in at)  # noqa: E731
     if kind == "room":
@@ -306,7 +294,9 @@ def story_word(level, words):
     elif kind == "keepsake":
         level.keepsakes.append(dict(x=float(rest[0]), y=float(rest[1]), kind=rest[2]))
     elif kind == "line":
-        level.lines.append(dict(box=num(0, 1, 2, 3), text=" ".join(rest[4:])))
+        level.lines.append(dict(box=num(0, 1, 2, 3), text=" ".join(rest[4:]), after=""))
+    elif kind == "later":
+        level.lines.append(dict(box=num(1, 2, 3, 4), text=" ".join(rest[5:]), after=rest[0]))
     elif kind == "view":
         level.views.append(dict(box=num(0, 1, 2, 3), size=float(rest[4]), up=float(rest[5]) if len(rest) > 5 else 0.0))
     elif kind == "finale":
@@ -376,6 +366,6 @@ def for_the_solver(level):
         slabs=level.slabs, springs=level.springs, coals=level.coals, foes=level.foes, draughts=level.draughts,
         exits=[dict(side=e["side"], low=e["low"], high=e["high"], to=e["to"], arrive=arrival(level, e)) for e in level.exits],
         gifts=[(g["x"], g["y"]) for g in level.gifts] + [(k["x"], k["y"] + 0.5) for k in level.keepsakes],
-        **(dict(fires=[(f["x"], f["y"]) for f in level.fires], doors=[(d["box"], d["by"] == "hearth") for d in level.doors]) if level.story else {}),
+        fires=[(f["x"], f["y"]) for f in level.fires], doors=[(d["box"], d["by"] == "hearth") for d in level.doors],
         cold=float(level.keys.get("cold", 0)), cold_from=float(level.keys.get("cold_from", 0)),
     )

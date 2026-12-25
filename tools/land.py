@@ -1,5 +1,5 @@
-"""Draws what the story's areas are made of: their ground, their houses, the
-sky over them, and the people who were there.
+"""Draws what the areas are made of: their ground, their houses, the sky over
+them, and the mountain.
 
 Everything is drawn in its own daylight colours. The dark is the light's to
 make: an area's ambient light is low and blue, and only fire is warm.
@@ -10,7 +10,7 @@ import math
 import numpy as np
 from PIL import Image, ImageDraw
 
-from art import BAYER, EMBER, ICE, spikes, stars
+from art import BAYER, EMBER, ICE, aurora, cavern, machines, pine, spikes, stars
 from pixels import TILE, blank, depth_in, ellipse, outline, paste, put, ramp, rgb, smooth_noise, stones
 
 CHUNK = 64  # tiles to a picture: a phone's graphics take nothing over 2048 pixels for granted
@@ -25,6 +25,11 @@ LOOKS = {
     "bellwood": dict(rock=ramp("0c1926", "14283b", "1e3a4e", "2c5165", "3d6b7c", "578690"), stone=12, seed=43),
     "village": dict(rock=ramp("14112f", "1f1c43", "2e2b5c", "403f77", "565694", "7171b2"), stone=14, seed=44),
     "watch": dict(rock=ramp("131133", "1f1d4a", "302e66", "444484", "5c5ca2", "7a7bc0"), stone=16, seed=45),
+    "frostwood": dict(rock=ramp("0d1530", "162245", "21335c", "314a76", "456490", "5f82ab"), stone=13, seed=46),
+    "caves": dict(rock=ramp("081626", "0e2338", "15354b", "214f64", "326f80", "50949c"), stone=15, seed=47),
+    "works": dict(rock=ramp("17101f", "24182b", "362436", "4d3441", "694a4b", "8b665a"), stone=12, seed=48),
+    "peak": dict(rock=ramp("130f2c", "1e1842", "2e2660", "433a80", "5f55a2", "857ac4"), stone=17, seed=49),
+    "undercroft": dict(rock=ramp("0f0e1e", "1a182f", "282442", "3a3459", "514870", "6d6289"), stone=13, seed=50),
 }
 
 
@@ -312,8 +317,6 @@ def bare_tree(rng, tall, colour, lean=0.0):
 
 
 def firs(rng, image, tops, tall, gap, colours):
-    from art import pine
-
     x = 0.0
     while x < W:
         h = int(tall * (0.55 + rng.random() * 0.6))
@@ -415,6 +418,39 @@ def backdrop(region):
         for x in (300, 760, 1100):
             paste(near, bare_tree(rng, 70, "17133a"), x, H - int(c[x + 30]) - 66)
         fore = rushes(rng, "080620")
+    elif region == "frostwood":
+        # Under the watch, and behind the mountain: the north, with its lights.
+        sky = wash(640, 400, ["050c1e", "081329", "0d1f3a", "143150", "1f4a68", "34697f", "57898f", "86aaa4"])
+        stars(sky, rng, 380)
+        aurora(sky, rng)
+        a, b, c = heights(rng, 178, 70, 160), heights(rng, 128, 30, 128), heights(rng, 66, 24, 160, 0.1)
+        far = fall(a, "3b6484", "7fa3ab", 100)
+        rim(far, a, "93b9bf", 3)
+        mid = fall(b, "24476a", "557f90", 90)
+        firs(rng, mid, b, 66, 17, ["1b3757", "234566", "7ea3b4"])
+        near = fall(c, "122844", "2f5470", 80)
+        firs(rng, near, c, 128, 58, ["0c1c33", "12263f", "476c86"])
+        fore = rushes(rng, "050b18")
+    elif region in ("caves", "undercroft"):
+        deep = region == "undercroft"
+        sky = wash(640, 400, ["0b0a16", "0e0d1b", "131124", "19162e", "1f1b38"] if deep else ["04101c", "061725", "0a2233", "0f3142", "154250"])
+        shades = (("1c1930", "2c2745"), ("16142a", "393152"), ("0f0e1e", "4a4063")) if deep else (("0f2c40", "1d4f62"), ("0b2032", "2a7082"), ("071522", "3f9fa8"))
+        far, mid, near = (cavern(rng, W, H, *shades[i], high, tall) for i, (high, tall) in enumerate(((74, 120), (52, 104), (30, 84))))
+        fore = None
+    elif region == "works":
+        sky = wash(640, 400, ["0f0a18", "160f20", "20152a", "301d30", "472a35", "66393a", "7d4a3c"])
+        far, mid, near = machines(rng, W, H, "3a2434", "573541", 150), machines(rng, W, H, "281a2a", "4a2e3b", 104), machines(rng, W, H, "170f1d", "51333c", 58)
+        fore = None
+    elif region == "peak":
+        sky = wash(640, 400, ["05051a", "0a0a2a", "12103f", "1e1a57", "30286f", "4a3b88", "6d569f", "987bb4"])
+        stars(sky, rng, 700)
+        aurora(sky, rng)
+        a, b, c = heights(rng, 120, 80, 160), heights(rng, 74, 36, 128), heights(rng, 40, 22, 80)
+        far = fall(a, "4a4491", "8a80bd", 120)
+        rim(far, a, "aca4da", 3)
+        mid = fall(b, "332d70", "746aa9", 80)
+        near = clouds(rng, c)
+        fore = None
     else:
         sky = wash(640, 400, ["06071c", "0b0d2c", "121541", "1c2058", "2c3270", "454b89", "6a6ca2", "9490ba"])
         stars(sky, rng, 700)

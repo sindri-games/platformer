@@ -1,4 +1,4 @@
-"""Draws what stands about in the story's areas, and who used to.
+"""Draws what stands about in the areas, and who used to.
 
 Every picture stands on its bottom edge, middle on its place, sixteen pixels
 to a tile. People are drawn in greys: `shaders/shade.wgsl` makes them light.
@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw
 
 from art import BAYER, EMBER, HARE, flame, hare
 from pixels import blank, outline, paste, put, rgb, strip
-from story_art import LINE, SNOW, bare_tree
+from land import LINE, SNOW, bare_tree
 
 WOOD_ = {"d": rgb("2d2028"), "m": rgb("553d3b"), "l": rgb("8a6650"), "h": rgb("b48c68")}
 IRON = {"d": rgb("1c1c30"), "m": rgb("3a3c56"), "l": rgb("666a88"), "h": rgb("9a9fbc")}
@@ -833,6 +833,33 @@ def shades():
 # --- Left behind ----------------------------------------------------------
 
 
+def tally():
+    """Days, scored on a wall in fives, until whoever it was left off."""
+    p = Pen(58, 34)
+    chalk = (rgb("8c86a6"), rgb("6f6a8c"))
+    for row in range(3):
+        for five in range(4 if row else 5):
+            if row == 0 and five > 1:
+                continue
+            x, y = 1 + five * 11, 2 + row * 11
+            strokes = 2 if (row, five) == (0, 1) else 4
+            for i in range(strokes):
+                p.line(x + i * 2, y, x + i * 2 + (i + five) % 2, y + 7, chalk[(i + row) % 2])
+            if strokes == 4:
+                p.line(x - 1, y + 1, x + 8, y + 6, chalk[0])
+    return p.done(None)
+
+
+def scratches():
+    """Where hands went up a wall."""
+    p = Pen(20, 60)
+    pale = (rgb("8a82a8"), rgb("675f86"))
+    for k, (x, y) in enumerate(((2, 2), (9, 17), (1, 31), (8, 45))):
+        for i in range(4):
+            p.line(x + i * 2, y + i % 2, x + i * 2 + 1, y + 9 + (i * 3) % 4, pale[(i + k) % 2])
+    return p.done(None)
+
+
 def keepsakes():
     out = {}
 
@@ -873,7 +900,23 @@ def keepsakes():
         p.line(17, 7, 21, 2, rgb("a98d62"), 2)
         p.line(17, 7, 18, 1, rgb("cbb389"))
 
-    for name, draw in (("mittens", mittens), ("pole", pole), ("tongue", tongue), ("recipe", recipe), ("drawing", drawing), ("rope", worn)):
+    def lantern(p):
+        p.arc(12, 17, 5, 5, 180, 360, IRON["h"], 2)
+        p.rect(7, 13, 11, 3, IRON["l"])
+        p.rect(7, 4, 11, 9, rgb("222b45"))
+        for x in (7, 12, 17):
+            p.rect(x, 4, 1, 9, IRON["l"])
+        p.rect(11, 5, 3, 2, rgb("4d4b5e"))
+        p.rect(6, 2, 13, 2, IRON["l"])
+
+    def candle(p):
+        p.rect(9, 4, 6, 14, rgb("e6dcc2"))
+        p.rect(13, 4, 2, 14, rgb("b8a98f"))
+        p.rect(11, 18, 1, 3, rgb("efe7d4"))
+        p.rect(5, 2, 14, 2, BRASS["m"])
+        p.rect(5, 3, 14, 1, BRASS["l"])
+
+    for name, draw in (("lantern", lantern), ("candle", candle), ("mittens", mittens), ("pole", pole), ("tongue", tongue), ("recipe", recipe), ("drawing", drawing), ("rope", worn)):
         one(name, draw)
     return out
 
@@ -900,7 +943,7 @@ SCENERY = {  # what it is drawn by, and the layer it stands on unless told other
     "hut": (hut, -5), "chimney": (chimney, -2), "roof-low": (roof_low, -2), "oven": (oven, -4), "counter": (counter, -3),
     "shelves": (shelves, -4), "desk": (desk, -3), "blackboard": (blackboard, -4), "stove": (stove, -4), "coats": (coats, -4),
     "great-bell": (lambda: bell(True), -3), "beacon": (beacon, -3), "well": (well, -2), "long-table": (long_table, -3),
-    "banners": (banners, -4), "tower-hut": (tower_hut, -5), "spyglass": (spyglass, -2),
+    "banners": (banners, -4), "tower-hut": (tower_hut, -5), "spyglass": (spyglass, -2), "tally": (tally, -5), "scratches": (scratches, -4),
 }
 MEMORIES = {"supper": supper, "quilt": quilt, "lamps-lit": lambda: lamps_hung(True), "bread": bread,
             "bread-shelf": lambda: shelves(True), "lesson": lambda: blackboard(True)}
