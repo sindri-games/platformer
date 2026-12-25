@@ -312,7 +312,7 @@ checksum = "0c87e182de0887fd5361989c677c4e8f5000cd9491d6d563161a8f3a5519fc7f"
 [[package]]
 name = "decay-ir"
 version = "0.0.1"
-source = "git+https://github.com/vardirhq/sindri-engine?rev=5fc3c355bd7af3b59a8a25cff336fe7253bf96f1#5fc3c355bd7af3b59a8a25cff336fe7253bf96f1"
+source = "git+https://github.com/vardirhq/sindri-engine?rev=ddf812ce5cfa5a9b5e5bde50923668050c791cf1#ddf812ce5cfa5a9b5e5bde50923668050c791cf1"
 dependencies = [
  "decay-semantic",
  "decay-syntax",
@@ -321,7 +321,7 @@ dependencies = [
 [[package]]
 name = "decay-runtime"
 version = "0.0.1"
-source = "git+https://github.com/vardirhq/sindri-engine?rev=5fc3c355bd7af3b59a8a25cff336fe7253bf96f1#5fc3c355bd7af3b59a8a25cff336fe7253bf96f1"
+source = "git+https://github.com/vardirhq/sindri-engine?rev=ddf812ce5cfa5a9b5e5bde50923668050c791cf1#ddf812ce5cfa5a9b5e5bde50923668050c791cf1"
 dependencies = [
  "decay-ir",
  "decay-syntax",
@@ -330,7 +330,7 @@ dependencies = [
 [[package]]
 name = "decay-semantic"
 version = "0.0.1"
-source = "git+https://github.com/vardirhq/sindri-engine?rev=5fc3c355bd7af3b59a8a25cff336fe7253bf96f1#5fc3c355bd7af3b59a8a25cff336fe7253bf96f1"
+source = "git+https://github.com/vardirhq/sindri-engine?rev=ddf812ce5cfa5a9b5e5bde50923668050c791cf1#ddf812ce5cfa5a9b5e5bde50923668050c791cf1"
 dependencies = [
  "decay-syntax",
 ]
@@ -338,7 +338,7 @@ dependencies = [
 [[package]]
 name = "decay-syntax"
 version = "0.0.1"
-source = "git+https://github.com/vardirhq/sindri-engine?rev=5fc3c355bd7af3b59a8a25cff336fe7253bf96f1#5fc3c355bd7af3b59a8a25cff336fe7253bf96f1"
+source = "git+https://github.com/vardirhq/sindri-engine?rev=ddf812ce5cfa5a9b5e5bde50923668050c791cf1#ddf812ce5cfa5a9b5e5bde50923668050c791cf1"
 
 [[package]]
 name = "digest"
@@ -2019,8 +2019,9 @@ checksum = "e3a9fe34e3e7a50316060351f37187a3f546bce95496156754b601a5fa71b76e"
 [[package]]
 name = "sindri-assets"
 version = "0.1.0"
-source = "git+https://github.com/vardirhq/sindri-engine?rev=5fc3c355bd7af3b59a8a25cff336fe7253bf96f1#5fc3c355bd7af3b59a8a25cff336fe7253bf96f1"
+source = "git+https://github.com/vardirhq/sindri-engine?rev=ddf812ce5cfa5a9b5e5bde50923668050c791cf1#ddf812ce5cfa5a9b5e5bde50923668050c791cf1"
 dependencies = [
+ "flate2",
  "fontdb",
  "futures",
  "gltf",
@@ -2039,7 +2040,7 @@ dependencies = [
 [[package]]
 name = "sindri-core"
 version = "0.1.0"
-source = "git+https://github.com/vardirhq/sindri-engine?rev=5fc3c355bd7af3b59a8a25cff336fe7253bf96f1#5fc3c355bd7af3b59a8a25cff336fe7253bf96f1"
+source = "git+https://github.com/vardirhq/sindri-engine?rev=ddf812ce5cfa5a9b5e5bde50923668050c791cf1#ddf812ce5cfa5a9b5e5bde50923668050c791cf1"
 dependencies = [
  "serde",
  "serde_json",
@@ -2049,7 +2050,7 @@ dependencies = [
 [[package]]
 name = "sindri-decay"
 version = "0.1.0"
-source = "git+https://github.com/vardirhq/sindri-engine?rev=5fc3c355bd7af3b59a8a25cff336fe7253bf96f1#5fc3c355bd7af3b59a8a25cff336fe7253bf96f1"
+source = "git+https://github.com/vardirhq/sindri-engine?rev=ddf812ce5cfa5a9b5e5bde50923668050c791cf1#ddf812ce5cfa5a9b5e5bde50923668050c791cf1"
 dependencies = [
  "decay-ir",
  "decay-runtime",
@@ -2069,12 +2070,12 @@ dependencies = [
 [[package]]
 name = "sindri-grid"
 version = "0.1.0"
-source = "git+https://github.com/vardirhq/sindri-engine?rev=5fc3c355bd7af3b59a8a25cff336fe7253bf96f1#5fc3c355bd7af3b59a8a25cff336fe7253bf96f1"
+source = "git+https://github.com/vardirhq/sindri-engine?rev=ddf812ce5cfa5a9b5e5bde50923668050c791cf1#ddf812ce5cfa5a9b5e5bde50923668050c791cf1"
 
 [[package]]
 name = "sindri-physics"
 version = "0.1.0"
-source = "git+https://github.com/vardirhq/sindri-engine?rev=5fc3c355bd7af3b59a8a25cff336fe7253bf96f1#5fc3c355bd7af3b59a8a25cff336fe7253bf96f1"
+source = "git+https://github.com/vardirhq/sindri-engine?rev=ddf812ce5cfa5a9b5e5bde50923668050c791cf1#ddf812ce5cfa5a9b5e5bde50923668050c791cf1"
 dependencies = [
  "rapier2d",
  "rapier3d",
@@ -2086,7 +2087,7 @@ dependencies = [
 [[package]]
 name = "sindri-platform"
 version = "0.1.0"
-source = "git+https://github.com/vardirhq/sindri-engine?rev=5fc3c355bd7af3b59a8a25cff336fe7253bf96f1#5fc3c355bd7af3b59a8a25cff336fe7253bf96f1"
+source = "git+https://github.com/vardirhq/sindri-engine?rev=ddf812ce5cfa5a9b5e5bde50923668050c791cf1#ddf812ce5cfa5a9b5e5bde50923668050c791cf1"
 dependencies = [
  "gilrs",
  "js-sys",
@@ -2102,7 +2103,7 @@ dependencies = [
 [[package]]
 name = "sindri-render"
 version = "0.1.0"
-source = "git+https://github.com/vardirhq/sindri-engine?rev=5fc3c355bd7af3b59a8a25cff336fe7253bf96f1#5fc3c355bd7af3b59a8a25cff336fe7253bf96f1"
+source = "git+https://github.com/vardirhq/sindri-engine?rev=ddf812ce5cfa5a9b5e5bde50923668050c791cf1#ddf812ce5cfa5a9b5e5bde50923668050c791cf1"
 dependencies = [
  "bytemuck",
  "glam 0.34.4",
@@ -2115,7 +2116,7 @@ dependencies = [
 [[package]]
 name = "sindri-runtime"
 version = "0.1.0"
-source = "git+https://github.com/vardirhq/sindri-engine?rev=5fc3c355bd7af3b59a8a25cff336fe7253bf96f1#5fc3c355bd7af3b59a8a25cff336fe7253bf96f1"
+source = "git+https://github.com/vardirhq/sindri-engine?rev=ddf812ce5cfa5a9b5e5bde50923668050c791cf1#ddf812ce5cfa5a9b5e5bde50923668050c791cf1"
 dependencies = [
  "glam 0.34.4",
  "log",
@@ -2136,7 +2137,7 @@ dependencies = [
 [[package]]
 name = "sindri-scene"
 version = "0.1.0"
-source = "git+https://github.com/vardirhq/sindri-engine?rev=5fc3c355bd7af3b59a8a25cff336fe7253bf96f1#5fc3c355bd7af3b59a8a25cff336fe7253bf96f1"
+source = "git+https://github.com/vardirhq/sindri-engine?rev=ddf812ce5cfa5a9b5e5bde50923668050c791cf1#ddf812ce5cfa5a9b5e5bde50923668050c791cf1"
 dependencies = [
  "glam 0.34.4",
  "serde",
@@ -2152,12 +2153,12 @@ dependencies = [
 [[package]]
 name = "sindri-voxel"
 version = "0.1.0"
-source = "git+https://github.com/vardirhq/sindri-engine?rev=5fc3c355bd7af3b59a8a25cff336fe7253bf96f1#5fc3c355bd7af3b59a8a25cff336fe7253bf96f1"
+source = "git+https://github.com/vardirhq/sindri-engine?rev=ddf812ce5cfa5a9b5e5bde50923668050c791cf1#ddf812ce5cfa5a9b5e5bde50923668050c791cf1"
 
 [[package]]
 name = "sindri-weave"
 version = "0.1.0"
-source = "git+https://github.com/vardirhq/sindri-engine?rev=5fc3c355bd7af3b59a8a25cff336fe7253bf96f1#5fc3c355bd7af3b59a8a25cff336fe7253bf96f1"
+source = "git+https://github.com/vardirhq/sindri-engine?rev=ddf812ce5cfa5a9b5e5bde50923668050c791cf1#ddf812ce5cfa5a9b5e5bde50923668050c791cf1"
 dependencies = [
  "serde_json",
  "sindri-core",
@@ -2608,7 +2609,7 @@ dependencies = [
 [[package]]
 name = "weave"
 version = "0.1.0"
-source = "git+https://github.com/vardirhq/sindri-engine?rev=5fc3c355bd7af3b59a8a25cff336fe7253bf96f1#5fc3c355bd7af3b59a8a25cff336fe7253bf96f1"
+source = "git+https://github.com/vardirhq/sindri-engine?rev=ddf812ce5cfa5a9b5e5bde50923668050c791cf1#ddf812ce5cfa5a9b5e5bde50923668050c791cf1"
 dependencies = [
  "thiserror 2.0.21",
 ]
