@@ -1,0 +1,660 @@
+// The hare, and how it handles.
+//
+// Everything a player feels in their thumbs is here. The engine sweeps the
+// body and reports what it met; every speed, grace period and correction is
+// this file's. `src/sim.rs` keeps the same rules in Rust, for the solver that
+// proves the world can be finished: change one and change the other. The
+// route tests fail when they disagree.
+//
+// It starts out able to run, to jump, and to hop from one wall to another.
+// `Run.can_dash`, `can_claws` and `can_spark` are found along the way.
+//
+// Every time below falls between two sixtieths of a second, never on one, so
+// that rounding cannot make the same press last a step longer now and then.
+//
+// The forgiveness, in one place:
+//   COYOTE        jump just after running off an edge
+//   BUFFER        jump or dash pressed just before it is possible
+//   WALL_COYOTE   wall-jump just after letting go of the wall
+//   CORNER        a head that clips a corner slides round it
+//   LEDGE         feet that just miss a ledge are lifted onto it
+const RUN: number = 8.0;
+const GROUND_ACCEL: number = 95.0;
+const GROUND_TURN: number = 150.0;
+const GROUND_STOP: number = 80.0;
+const AIR_ACCEL: number = 72.0;
+const AIR_TURN: number = 95.0;
+const AIR_STOP: number = 34.0;
+// Speed past a run, from a dash or a spring, is kept a while, not snatched.
+const GROUND_OVER: number = 34.0;
+const AIR_OVER: number = 12.0;
+
+const JUMP: number = 15.0;
+const JUMP_CUT: number = 0.45;
+const RISE_GRAVITY: number = 34.0;
+const HANG_GRAVITY: number = 17.0;
+const HANG_SPEED: number = 2.23;
+const FALL_GRAVITY: number = 46.0;
+const FALL_MAX: number = 17.0;
+
+const SLIDE: number = 3.0;
+const WALL_JUMP_X: number = 8.8;
+const WALL_JUMP_Y: number = 14.2;
+// Off the same wall twice running, without claws: a way back, not a way up.
+const WALL_AGAIN_Y: number = 6.0;
+// The second spark: another jump, in the air.
+const SPARK: number = 13.6;
+// Falling with the ground this near, a press waits for it instead.
+const SPARK_SPARES: number = 0.7;
+const WALL_LOCK: number = 0.14;
+const WALL_REACH: number = 0.09;
+
+const DASH: number = 20.0;
+const DASH_TIME: number = 0.145;
+const DASH_REST: number = 0.12;
+const DASH_EXIT_X: number = 11.0;
+const DASH_EXIT_UP: number = 9.0;
+const DASH_JUMP_X: number = 13.0;
+const DASH_JUMP_Y: number = 13.4;
+
+const COYOTE: number = 0.095;
+const BUFFER: number = 0.12;
+const WALL_COYOTE: number = 0.095;
+const CORNER: number = 0.36;
+const LEDGE: number = 0.34;
+const LIP: number = 0.15;
+
+// Seconds nothing can hurt after a hit, and how a hit throws.
+const SPARED: number = 1.195;
+const THROWN_X: number = 9.0;
+const THROWN_Y: number = 10.0;
+
+// How near the engine lets the body come to anything, and a little over.
+const SKIN: number = 0.012;
+const HALF_W: number = 0.3;
+const HALF_H: number = 0.42;
+const DIAGONAL: number = 0.70710678;
+
+fn toward(value: number, target: number, step: number) -> number {
+    if value < target { return min(target, value + step); }
+    return max(target, value - step);
+}
+
+script Hare {
+    var vx: number = 0.0;
+    var vy: number = 0.0;
+    var facing: number = 1.0;
+    var grounded: bool = false;
+    var on_ledge: bool = false;
+    var coyote: number = 0.0;
+    var jump_buffer: number = 0.0;
+    var dash_buffer: number = 0.0;
+    var jumping: bool = false;
+    // Which side a wall is on, and the grace after leaving it.
+    var look: number = 0.0;
+    var wall: number = 0.0;
+    var wall_coyote: number = 0.0;
+    var wall_side: number = 0.0;
+    var wall_last: number = 0.0;
+    var lock: number = 0.0;
+    var dash_left: number = 0.0;
+    var dash_rest: number = 0.0;
+    var dash_ready: bool = true;
+    var spark_ready: bool = true;
+    var dash_x: number = 1.0;
+    var dash_y: number = 0.0;
+    var drop: number = 0.0;
+    // What the platform underfoot lends a jump.
+    var lift_x: number = 0.0;
+    var lift_y: number = 0.0;
+    var sliding: bool = false;
+    var out_for: number = 0.0;
+    var spared: number = 0.0;
+    var waiting: bool = false;
+    var dt: number = 0.016;
+    // Read by the picture: set the step a thing happens.
+    var fall_speed: number = 0.0;
+    var pad_jump: Entity = null;
+    var pad_dash: Entity = null;
+    var pad_jump_held: bool = false;
+    var pad_dash_held: bool = false;
+    var solid: number = 0.0;
+    var ground: number = 0.0;
+    var hazard: number = 0.0;
+    var ice: number = 0.0;
+    var ledge: number = 0.0;
+    var settled: number = 0.0;
+
+    fn start() {
+        this.solid = Physics.mask(["ground", "ice"]);
+        this.ground = Physics.layer("ground");
+        this.hazard = Physics.layer("hazard");
+        this.ice = Physics.layer("ice");
+        this.ledge = Physics.layer("ledge");
+        this.pad_jump = World.find("pad-jump");
+        this.pad_dash = World.find("pad-dash");
+        // Coming in from the next area, or getting up at a fire.
+        if Run.arrive {
+            this.transform.position.x = Run.arrive_x;
+            this.transform.position.y = Run.arrive_y;
+            this.vx = Run.arrive_vx;
+            this.vy = Run.arrive_vy;
+            if this.vx < 0.0 { this.facing = -1.0; }
+        }
+        Run.arrive = false;
+        Run.leaving = false;
+        // What has been found is kept; what a test sets is left alone.
+        if Save.flag("found_dash", false) { Run.can_dash = true; }
+        if Save.flag("found_claws", false) { Run.can_claws = true; }
+        if Save.flag("found_spark", false) { Run.can_spark = true; }
+        if Save.flag("found_coat", false) { Run.can_coat = true; }
+        Run.hearts = Save.number("hearts", 0.0);
+        Run.warmth_most = 3.0 + floor(Run.hearts / 3.0);
+        if Run.warmth <= 0.0 { Run.warmth = Run.warmth_most; }
+        Run.x = this.transform.position.x;
+        Run.y = this.transform.position.y;
+        Run.safe_x = Run.x;
+        Run.safe_y = Run.y;
+        Run.out = false;
+        Run.home = false;
+        Run.reading = false;
+        Run.clock = 0.0;
+        Run.shake = 0.0;
+        Run.cut = true;
+        publish();
+    }
+
+    fn update(dt: number) {
+        this.dt = dt;
+        Run.clock += dt;
+        Run.time += dt;
+        if Run.leaving { return; }
+        read_motion();
+        Run.x = this.transform.position.x;
+        Run.y = this.transform.position.y;
+        this.spared = max(0.0, this.spared - dt);
+        Run.spared = this.spared > 0.0;
+        if Run.out {
+            burnt(dt);
+            return;
+        }
+        steer(dt);
+        publish();
+        if Run.home { return; }
+        remember_footing(dt);
+        if touches(this.hazard, 0.0, 0.0, 0.1, 0.1) { singe(); }
+    }
+
+    // The last firm ground stood on, both feet: where a fall is put right.
+    fn remember_footing(dt: number) {
+        if !this.grounded || this.on_ledge || this.spared > 0.0 {
+            this.settled = 0.0;
+            return;
+        }
+        this.settled += dt;
+        if this.settled < 0.12 { return; }
+        if touches(this.ground, 0.75, -0.3, 0.1, 0.1) && touches(this.ground, -0.75, -0.3, 0.1, 0.1) && !touches(this.hazard, 0.0, 0.0, -1.2, 0.0) {
+            Run.safe_x = Run.x;
+            Run.safe_y = Run.y;
+        }
+    }
+
+    // What last step's movement met.
+    fn read_motion() {
+        let motion = Physics.character_motion(this.entity);
+        let was_grounded = this.grounded;
+        this.grounded = false;
+        this.on_ledge = false;
+        this.lift_x = 0.0;
+        this.lift_y = 0.0;
+        if motion == null || this.waiting {
+            this.waiting = false;
+            return;
+        }
+        // The floor met this step counts even when the sweep stopped a hair
+        // above it: a landing is when the feet arrive, not a step later.
+        var floor_entity: Entity = null;
+        let ground = motion.ground;
+        if ground != null && motion.grounded { floor_entity = ground.entity; }
+        for hit in motion.collisions {
+            if hit.normal.y > 0.7 && this.vy <= 0.0 && floor_entity == null { floor_entity = hit.entity; }
+            if hit.normal.x * this.vx < 0.0 && abs(hit.normal.x) > 0.7 {
+                this.vx = 0.0;
+                if this.dash_left > 0.0 && this.dash_y == 0.0 { this.dash_left = 0.0; }
+            }
+            if hit.normal.y < -0.7 && this.vy > 0.0 { this.vy = 0.0; }
+        }
+        if floor_entity != null && this.drop <= 0.0 {
+            this.grounded = true;
+            this.fall_speed = 0.0;
+            if !was_grounded {
+                this.fall_speed = -this.vy;
+                HarePicture.on(World.find("hare-picture")).landed(this.fall_speed);
+            }
+            if this.vy < 0.0 { this.vy = 0.0; }
+            this.jumping = false;
+            this.lift_x = motion.carry_translation.x / this.dt;
+            this.lift_y = max(0.0, motion.carry_translation.y / this.dt);
+            if floor_entity != null {
+                this.on_ledge = World.has_tag(floor_entity, "ledge");
+                let thin = ThinIce.on(floor_entity);
+                if thin != null { thin.stood_on(); }
+            }
+        }
+    }
+
+    fn steer(dt: number) {
+        // Every way in at once: keys, pad and thumbs share one path.
+        var x: number = 0.0;
+        var y: number = 0.0;
+        let run = Action.axis("run");
+        let look = Action.axis("look");
+        if abs(run) > 0.35 { x = sign(run); }
+        if abs(look) > 0.5 { y = sign(look); }
+        if Stick.held && Stick.anchor.x < 0.0 {
+            // A thumb aims by angle, so eight clean directions come out of it.
+            if abs(Stick.x) > 0.3 { x = sign(Stick.x); }
+            if abs(Stick.y) > 0.55 { y = -sign(Stick.y); }
+        }
+        let thumb_jump = Ui.is_held(this.pad_jump);
+        let thumb_dash = Ui.is_held(this.pad_dash);
+        let holding = Action.held("jump") || thumb_jump;
+        if Action.pressed("jump") || (thumb_jump && !this.pad_jump_held) {
+            this.jump_buffer = BUFFER;
+        } else {
+            this.jump_buffer = max(0.0, this.jump_buffer - dt);
+        }
+        if Action.pressed("dash") || (thumb_dash && !this.pad_dash_held) {
+            this.dash_buffer = BUFFER;
+        } else {
+            this.dash_buffer = max(0.0, this.dash_buffer - dt);
+        }
+        this.pad_jump_held = thumb_jump;
+        this.pad_dash_held = thumb_dash;
+        if Run.home || Run.reading {
+            x = 0.0;
+            y = 0.0;
+            this.jump_buffer = 0.0;
+            this.dash_buffer = 0.0;
+        }
+        this.look = y;
+
+        this.drop = max(0.0, this.drop - dt);
+        this.lock = max(0.0, this.lock - dt);
+        this.dash_rest = max(0.0, this.dash_rest - dt);
+        if this.grounded {
+            this.coyote = COYOTE;
+            this.wall_last = 0.0;
+            this.spark_ready = true;
+            if this.dash_left <= 0.0 && this.dash_rest <= 0.0 { this.dash_ready = true; }
+        } else {
+            this.coyote = max(0.0, this.coyote - dt);
+        }
+        feel_walls(x);
+        if this.wall != 0.0 && !this.grounded {
+            this.wall_coyote = WALL_COYOTE;
+            this.wall_side = this.wall;
+            this.spark_ready = true;
+        } else {
+            this.wall_coyote = max(0.0, this.wall_coyote - dt);
+        }
+        if x != 0.0 && this.dash_left <= 0.0 && this.lock <= 0.0 { this.facing = x; }
+
+        if this.dash_buffer > 0.0 && this.dash_ready && Run.can_dash { begin_dash(x, y); }
+
+        if this.jump_buffer > 0.0 { try_jump(y); }
+
+        if this.dash_left > 0.0 {
+            this.vx = this.dash_x * DASH;
+            this.vy = this.dash_y * DASH;
+            this.sliding = false;
+            this.dash_left -= dt;
+            melt_ahead();
+            if this.dash_left <= 0.0 { finish_dash(); }
+        } else {
+            run_and_fall(x, holding, dt);
+        }
+        help_corners(x);
+        queue_move();
+    }
+
+    fn feel_walls(x: number) {
+        this.wall = 0.0;
+        if this.grounded { return; }
+        // The wall being pushed against first, then either.
+        if x != 0.0 && touches(this.solid, x * WALL_REACH, 0.0, 0.0, 0.12) {
+            this.wall = x;
+        } else if touches(this.solid, WALL_REACH, 0.0, 0.0, 0.12) {
+            this.wall = 1.0;
+        } else if touches(this.solid, -WALL_REACH, 0.0, 0.0, 0.12) {
+            this.wall = -1.0;
+        }
+    }
+
+    fn begin_dash(x: number, y: number) {
+        this.dash_buffer = 0.0;
+        this.dash_ready = false;
+        this.dash_left = DASH_TIME;
+        this.dash_rest = DASH_TIME + DASH_REST;
+        this.jumping = false;
+        this.lock = 0.0;
+        this.dash_x = x;
+        this.dash_y = y;
+        if x == 0.0 && y == 0.0 { this.dash_x = this.facing; }
+        // Down into the ground you stand on is a slide along it.
+        if this.grounded && y < 0.0 {
+            this.dash_y = 0.0;
+            this.dash_x = this.facing;
+        }
+        if this.dash_x != 0.0 && this.dash_y != 0.0 {
+            this.dash_x *= DIAGONAL;
+            this.dash_y *= DIAGONAL;
+        }
+        if this.dash_x != 0.0 { this.facing = sign(this.dash_x); }
+        Run.shake = max(Run.shake, 0.25);
+        Audio.play("audio/dash.wav", 0.5);
+        HarePicture.on(World.find("hare-picture")).dashed(this.dash_x, this.dash_y);
+    }
+
+    fn finish_dash() {
+        this.dash_left = 0.0;
+        if this.dash_x != 0.0 { this.vx = sign(this.dash_x) * DASH_EXIT_X; }
+        if this.dash_y > 0.0 { this.vy = DASH_EXIT_UP; }
+        if this.dash_y < 0.0 { this.vy = -12.0; }
+        if this.dash_y == 0.0 { this.vy = 0.0; }
+    }
+
+    fn try_jump(y: number) {
+        if this.coyote > 0.0 {
+            if this.on_ledge && y < 0.0 {
+                Physics.drop_through(this.entity, 0.22);
+                this.drop = 0.22;
+                this.grounded = false;
+                this.coyote = 0.0;
+                this.jump_buffer = 0.0;
+                this.vy = -3.0;
+                return;
+            }
+            this.vy = JUMP + this.lift_y;
+            if this.dash_left > 0.0 {
+                // Jumping out of a dash trades its height for its speed.
+                if this.dash_x != 0.0 { this.vx = sign(this.dash_x) * DASH_JUMP_X; }
+                this.vy = DASH_JUMP_Y;
+                this.dash_left = 0.0;
+            } else {
+                this.vx += this.lift_x;
+            }
+            leave_ground("audio/jump.wav");
+        } else if this.wall_coyote > 0.0 {
+            this.vx = -this.wall_side * WALL_JUMP_X;
+            this.vy = WALL_JUMP_Y;
+            if !Run.can_claws && this.wall_last == this.wall_side { this.vy = WALL_AGAIN_Y; }
+            this.wall_last = this.wall_side;
+            this.facing = -this.wall_side;
+            this.lock = WALL_LOCK;
+            this.dash_left = 0.0;
+            this.wall_coyote = 0.0;
+            leave_ground("audio/walljump.wav");
+        } else if Run.can_spark && this.spark_ready {
+            if this.vy < 0.0 && touches(this.solid, 0.0, -SPARK_SPARES, 0.0, 0.0) { return; }
+            this.spark_ready = false;
+            this.vy = SPARK;
+            this.dash_left = 0.0;
+            leave_ground("audio/spark.wav");
+            HarePicture.on(World.find("hare-picture")).sparked();
+        }
+    }
+
+    fn leave_ground(sound: String) {
+        this.jumping = true;
+        this.grounded = false;
+        this.coyote = 0.0;
+        this.jump_buffer = 0.0;
+        this.sliding = false;
+        Audio.play(sound, 0.35);
+        HarePicture.on(World.find("hare-picture")).jumped();
+    }
+
+    fn run_and_fall(x: number, holding: bool, dt: number) {
+        let target = x * RUN;
+        var rate: number = AIR_ACCEL;
+        if abs(this.vx) > RUN && x * this.vx >= 0.0 {
+            rate = AIR_OVER;
+            if this.grounded { rate = GROUND_OVER; }
+            if x == 0.0 && this.grounded { rate = GROUND_STOP; }
+        } else if x == 0.0 {
+            rate = AIR_STOP;
+            if this.grounded { rate = GROUND_STOP; }
+        } else if x * this.vx < 0.0 {
+            rate = AIR_TURN;
+            if this.grounded { rate = GROUND_TURN; }
+        } else if this.grounded {
+            rate = GROUND_ACCEL;
+        }
+        if this.lock > 0.0 { rate *= 0.2; }
+        this.vx = toward(this.vx, target, rate * dt);
+
+        if this.jumping && !holding && this.vy > 0.0 {
+            this.vy *= JUMP_CUT;
+            this.jumping = false;
+        }
+        this.sliding = false;
+        if this.grounded {
+            if this.vy <= 0.0 { this.vy = 0.0; }
+            return;
+        }
+        if this.wall != 0.0 && x == this.wall && this.vy <= 0.0 {
+            this.sliding = true;
+            if this.vy < -SLIDE {
+                this.vy = toward(this.vy, -SLIDE, 70.0 * dt);
+            } else {
+                this.vy = max(-SLIDE, this.vy - RISE_GRAVITY * dt);
+            }
+            return;
+        }
+        var gravity: number = FALL_GRAVITY;
+        if abs(this.vy) < HANG_SPEED && holding {
+            gravity = HANG_GRAVITY;
+        } else if this.vy > 0.0 {
+            gravity = RISE_GRAVITY;
+        }
+        this.vy = max(-FALL_MAX, this.vy - gravity * dt);
+    }
+
+    // Small mercies. Both move the body itself, so they only ever happen in
+    // the air, and only into room that is really there.
+    fn help_corners(x: number) {
+        if this.grounded { return; }
+        let up = this.vy * this.dt;
+        if this.vy > 0.0 && touches(this.solid, 0.0, up, 0.01, 0.01) {
+            for i in 1..5 {
+                let shift = CORNER * i / 4.0;
+                if !touches(this.solid, shift, up, -SKIN, 0.01) && this.vx > -0.5 {
+                    this.transform.position.x += shift;
+                    return;
+                }
+                if !touches(this.solid, -shift, up, -SKIN, 0.01) && this.vx < 0.5 {
+                    this.transform.position.x -= shift;
+                    return;
+                }
+            }
+        }
+        // A jump that peaks with its feet just inside a ledge stands on it.
+        if this.vy <= 0.0 && this.drop <= 0.0 && touches(this.ledge, 0.0, 0.0, 0.0, -SKIN) {
+            for i in 1..6 {
+                let rise = LIP * i / 5.0;
+                if !touches(this.ledge, 0.0, rise, 0.0, -SKIN) {
+                    this.transform.position.y += rise;
+                    this.vy = 0.0;
+                    return;
+                }
+            }
+        }
+        // A foot that just misses: falling, or dashing level, into the lip.
+        let ahead = sign(this.vx);
+        let level_dash = this.dash_left > 0.0 && this.dash_y == 0.0;
+        if ahead == 0.0 || (x != ahead && !level_dash) { return; }
+        if this.vy > 0.0 || !touches(this.solid, ahead * 0.12, 0.0, 0.01, 0.01) { return; }
+        for i in 1..5 {
+            let rise = LEDGE * i / 4.0;
+            if !touches(this.solid, ahead * 0.12, rise, 0.01, -SKIN) && !touches(this.solid, 0.0, rise, 0.01, -SKIN) {
+                this.transform.position.y += rise;
+                this.vy = 0.0;
+                return;
+            }
+        }
+    }
+
+    // A dash goes through ice, and the ice gives its warmth back.
+    fn melt_ahead() {
+        let reach = DASH * this.dt + 0.08;
+        for block in Physics.overlap_box(Vec2(Run.x + sign(this.dash_x) * reach, Run.y + sign(this.dash_y) * reach), Vec2(HALF_W, HALF_H - 0.06), 0.0, this.ice, false, this.entity) {
+            let ice = IceBody.on(block);
+            if ice != null { ice.melt(); }
+            this.dash_ready = true;
+            Run.shake = max(Run.shake, 0.4);
+        }
+    }
+
+    // Whether the body, moved by (x, y) and slimmed by (thin_x, thin_y),
+    // would overlap anything in these layers.
+    fn touches(mask: number, x: number, y: number, thin_x: number, thin_y: number) -> bool {
+        let p = this.transform.position;
+        return Physics.overlap_box(Vec2(p.x + x, p.y + y), Vec2(HALF_W - thin_x, HALF_H - thin_y), 0.0, mask, true, this.entity).length > 0.0;
+    }
+
+    fn queue_move() {
+        Physics.move_character(this.entity, Vec2(this.vx * this.dt, this.vy * this.dt), this.grounded && this.vy <= 0.0);
+    }
+
+    fn publish() {
+        Run.vx = this.vx;
+        Run.vy = this.vy;
+        Run.facing = this.facing;
+        Run.grounded = this.grounded;
+        Run.dashing = this.dash_left > 0.0;
+        Run.dash_ready = this.dash_ready && Run.can_dash;
+        Run.spark_ready = this.spark_ready;
+    }
+
+    // --- What the world does to the hare ---------------------------------
+
+    // Thrown by a spring, or off something stamped on. `held` lets a held
+    // jump throw it higher.
+    fn thrown(speed: number, held: number) {
+        this.vy = speed;
+        if Action.held("jump") || this.pad_jump_held { this.vy = held; }
+        this.dash_left = 0.0;
+        this.dash_ready = true;
+        this.spark_ready = true;
+        this.wall_last = 0.0;
+        this.jumping = false;
+        this.grounded = false;
+        this.coyote = 0.0;
+        this.sliding = false;
+        publish();
+        queue_move();
+        HarePicture.on(World.find("hare-picture")).jumped();
+    }
+
+    // Borne up by a draught, up to a speed.
+    fn borne(push: number, most: number) {
+        if this.dash_left > 0.0 || this.vy > most { return; }
+        this.vy = min(most, this.vy + push * this.dt);
+        this.jumping = false;
+        publish();
+        queue_move();
+    }
+
+    fn rekindle_dash() {
+        this.dash_ready = true;
+        publish();
+    }
+
+    // Icicles, freezing water, bitter air: a little warmth gone, and back to
+    // firm ground at once.
+    fn singe() {
+        if Run.out || Run.home || this.spared > 0.0 { return; }
+        lose_warmth();
+        this.out_for = 0.0;
+        Run.out = true;
+        this.vx = 0.0;
+        this.vy = 0.0;
+        this.dash_left = 0.0;
+        publish();
+        HarePicture.on(World.find("hare-picture")).burnt_out();
+    }
+
+    // Something with a cold body: a little warmth gone, and thrown back.
+    fn knocked(from_x: number) {
+        if Run.out || Run.home || this.spared > 0.0 { return; }
+        lose_warmth();
+        if Run.warmth <= 0.0 {
+            Run.out = true;
+            this.out_for = 0.0;
+            HarePicture.on(World.find("hare-picture")).burnt_out();
+            return;
+        }
+        this.spared = SPARED;
+        var away: number = 1.0;
+        if Run.x < from_x { away = -1.0; }
+        this.vx = away * THROWN_X;
+        this.vy = THROWN_Y;
+        this.lock = WALL_LOCK;
+        this.dash_left = 0.0;
+        this.dash_ready = true;
+        this.jumping = false;
+        this.grounded = false;
+        this.coyote = 0.0;
+        publish();
+        queue_move();
+    }
+
+    fn lose_warmth() {
+        Run.warmth -= 1.0;
+        Run.hurts += 1.0;
+        Save.set_number("hurts", Save.number("hurts", 0.0) + 1.0);
+        Run.shake = max(Run.shake, 0.7);
+        Audio.play("audio/out.wav", 0.5);
+    }
+
+    // A breath, then back on firm ground; or, with no warmth left, to the
+    // last fire rested at.
+    fn burnt(dt: number) {
+        let before = this.out_for;
+        this.out_for += dt;
+        if Run.warmth <= 0.0 {
+            if before < 0.7 && this.out_for >= 0.7 {
+                Run.falls += 1.0;
+                Save.set_number("falls", Save.number("falls", 0.0) + 1.0);
+                Run.warmth = Run.warmth_most;
+                to_the_last_fire();
+            }
+            return;
+        }
+        if before < 0.28 && this.out_for >= 0.28 {
+            this.transform.position.x = Run.safe_x;
+            this.transform.position.y = Run.safe_y;
+            Run.x = Run.safe_x;
+            Run.y = Run.safe_y;
+            Run.cut = true;
+            Rekindled.emit();
+            HarePicture.on(World.find("hare-picture")).rekindled();
+        }
+        if this.out_for >= 0.42 {
+            Run.out = false;
+            this.spared = SPARED;
+            this.dash_ready = true;
+            this.spark_ready = true;
+            this.dash_rest = 0.0;
+            this.jump_buffer = 0.0;
+            this.dash_buffer = 0.0;
+            this.coyote = 0.0;
+            this.wall_coyote = 0.0;
+            this.wall_last = 0.0;
+            this.lock = 0.0;
+            this.jumping = false;
+            this.waiting = true;
+        }
+    }
+}

@@ -1,0 +1,861 @@
+//! The hare's rules once more, in Rust: fast enough for a search to play a
+//! level millions of steps deep.
+//!
+//! `assets/scripts/hare.decay` and `things.decay` are the game. This copies
+//! them so [`crate::solver`] can look for a way through, and what it finds is
+//! then played on the real game by `tests/the_world_can_be_finished.rs`,
+//! which is where a disagreement between the two shows up.
+
+use serde::Deserialize;
+
+pub const DT: f64 = 1.0 / 60.0;
+const HALF_W: f64 = 0.3;
+const HALF_H: f64 = 0.42;
+const SKIN: f64 = 0.01;
+const LEDGE_THICK: f64 = 0.3;
+
+const RUN: f64 = 8.0;
+const JUMP: f64 = 15.0;
+const DASH: f64 = 20.0;
+const DASH_TIME: f64 = 0.145;
+const COYOTE: f64 = 0.095;
+const BUFFER: f64 = 0.12;
+
+#[derive(Clone, Copy, Debug, Deserialize)]
+pub struct Rect(pub f64, pub f64, pub f64, pub f64);
+
+impl Rect {
+    fn grown(self, x: f64, y: f64) -> [f64; 4] {
+        [
+            self.0 - x,
+            self.1 - y,
+            self.0 + self.2 + x,
+            self.1 + self.3 + y,
+        ]
+    }
+}
+
+#[derive(Clone, Debug, Deserialize)]
+pub struct Slab {
+    pub x: f64,
+    pub y: f64,
+    pub w: f64,
+    pub dx: f64,
+    pub dy: f64,
+    pub period: f64,
+    pub phase: f64,
+}
+
+#[derive(Clone, Debug, Deserialize)]
+pub struct Foe {
+    pub x: f64,
+    pub y: f64,
+    pub dx: f64,
+    pub dy: f64,
+    pub period: f64,
+    pub phase: f64,
+    pub walks: bool,
+}
+
+/// A way out, and how the hare comes in by it: x, y, and its speed.
+#[derive(Clone, Debug, Deserialize)]
+pub struct Exit {
+    pub side: String,
+    pub low: f64,
+    pub high: f64,
+    pub to: String,
+    pub arrive: [f64; 4],
+}
+
+/// What the hare has found it can do.
+#[derive(Clone, Copy, Debug, Default)]
+#[allow(clippy::struct_excessive_bools)]
+pub struct Found {
+    pub dash: bool,
+    pub claws: bool,
+    pub spark: bool,
+    pub coat: bool,
+}
+
+/// An area as `tools/levels.py` writes it for the solver.
+#[derive(Clone, Debug, Deserialize)]
+pub struct Level {
+    pub name: String,
+    pub number: usize,
+    pub width: usize,
+    pub height: usize,
+    pub start: Option<[f64; 2]>,
+    pub hearth: Option<[f64; 2]>,
+    pub solids: Vec<Rect>,
+    pub ledges: Vec<[f64; 3]>,
+    pub thin: Vec<[f64; 3]>,
+    pub ice: Vec<Vec<Rect>>,
+    pub hazards: Vec<Rect>,
+    pub bitter: Vec<Rect>,
+    pub slabs: Vec<Slab>,
+    pub springs: Vec<[f64; 2]>,
+    pub coals: Vec<[f64; 2]>,
+    pub foes: Vec<Foe>,
+    pub draughts: Vec<Rect>,
+    pub exits: Vec<Exit>,
+    pub gifts: Vec<[f64; 2]>,
+    /// How fast the cold rises, in tiles a second; zero where it does not.
+    pub cold: f64,
+    /// How high the hare is when it wakes.
+    pub cold_from: f64,
+}
+
+/// What a player holds for one step.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+pub struct Pad {
+    pub x: i8,
+    pub y: i8,
+    pub jump: bool,
+    pub dash: bool,
+}
+
+/// Where a run is. Small and flat, because a search keeps a great many.
+#[derive(Clone, Debug)]
+#[allow(clippy::struct_excessive_bools)]
+pub struct State {
+    pub step: u32,
+    pub x: f64,
+    pub y: f64,
+    pub vx: f64,
+    pub vy: f64,
+    pub facing: f64,
+    pub grounded: bool,
+    pub wall: f64,
+    pub dash_left: f64,
+    pub dash_ready: bool,
+    pub out: bool,
+    pub found: Found,
+    pub spark_ready: bool,
+    /// How high the cold has risen.
+    pub cold: f64,
+    cold_awake: bool,
+    /// Bits, by index: ice melted, foes gone.
+    pub ice: u64,
+    pub foes: u64,
+    on_ledge: bool,
+    coyote: f64,
+    jump_buffer: f64,
+    dash_buffer: f64,
+    jumping: bool,
+    wall_coyote: f64,
+    wall_side: f64,
+    pub wall_last: f64,
+    lock: f64,
+    dash_rest: f64,
+    dash_x: f64,
+    dash_y: f64,
+    drop: f64,
+    lift: [f64; 2],
+    held: Pad,
+    travel: [f64; 2],
+    snap: bool,
+    riding: Option<u8>,
+    /// When each cracks, and when each is back, in steps; zero for neither.
+    thin: [(u32, u32); 24],
+    coals: [u32; 24],
+    spring_rest: [u32; 24],
+}
+
+fn overlaps(x: f64, y: f64, w: f64, h: f64, r: &Rect) -> bool {
+    x + w > r.0 && x - w < r.0 + r.2 && y + h > r.1 && y - h < r.1 + r.3
+}
+
+fn within(s: &State, x: f64, y: f64, w: f64, h: f64) -> bool {
+    (s.x - x).abs() < w + 0.3 && (s.y - y).abs() < h + 0.42
+}
+
+fn toward(value: f64, target: f64, step: f64) -> f64 {
+    if value < target {
+        (value + step).min(target)
+    } else {
+        (value - step).max(target)
+    }
+}
+
+impl State {
+    /// Asks for next step's movement again, after its speed was set from outside.
+    pub fn retravel(&mut self) {
+        queue(self);
+    }
+
+    /// Stands still at a place, some steps on, holding nothing.
+    pub fn stand(&mut self, x: f64, y: f64, step: u32) {
+        // A hair up, so that rounding does not have it start inside the floor.
+        (self.x, self.y, self.vx, self.vy) = (x, y + 1e-4, 0.0, 0.0);
+        self.dash_left = 0.0;
+        (self.step, self.grounded, self.held) = (step, true, Pad::default());
+        (self.jump_buffer, self.dash_buffer) = (0.0, 0.0);
+        queue(self);
+    }
+}
+
+impl Slab {
+    #[must_use]
+    pub fn at(&self, clock: f64) -> [f64; 2] {
+        let along = 0.5 - 0.5 * ((clock / self.period + self.phase) * std::f64::consts::TAU).cos();
+        [self.x + self.dx * along, self.y + self.dy * along]
+    }
+}
+
+impl Foe {
+    #[must_use]
+    pub fn at(&self, clock: f64) -> [f64; 2] {
+        let turns = clock / self.period + self.phase;
+        let u = turns - turns.floor();
+        let along = if !self.walks {
+            0.5 - 0.5 * (u * std::f64::consts::TAU).cos()
+        } else if u < 0.5 {
+            u * 2.0
+        } else {
+            2.0 - u * 2.0
+        };
+        [self.x + self.dx * along, self.y + self.dy * along]
+    }
+}
+
+struct Hit {
+    time: f64,
+    normal: [f64; 2],
+    on: Option<Under>,
+}
+
+#[derive(Clone, Copy, PartialEq)]
+enum Under {
+    Ground,
+    Ledge,
+    Thin(u8),
+    Slab(u8),
+}
+
+impl Level {
+    #[must_use]
+    pub fn begin(&self, [x, y, vx, vy]: [f64; 4], found: Found) -> State {
+        State {
+            step: 0,
+            x,
+            y,
+            vx,
+            vy,
+            facing: if vx < 0.0 { -1.0 } else { 1.0 },
+            grounded: false,
+            wall: 0.0,
+            dash_left: 0.0,
+            dash_ready: true,
+            out: false,
+            found,
+            spark_ready: true,
+            cold: self.cold_from - 9.0,
+            cold_awake: false,
+            ice: 0,
+            foes: 0,
+            on_ledge: false,
+            coyote: 0.0,
+            jump_buffer: 0.0,
+            dash_buffer: 0.0,
+            jumping: false,
+            wall_coyote: 0.0,
+            wall_side: 0.0,
+            wall_last: 0.0,
+            lock: 0.0,
+            dash_rest: 0.0,
+            dash_x: 1.0,
+            dash_y: 0.0,
+            drop: 0.0,
+            lift: [0.0; 2],
+            held: Pad::default(),
+            travel: [0.0; 2],
+            snap: false,
+            riding: None,
+            thin: [(0, 0); 24],
+            coals: [0; 24],
+            spring_rest: [0; 24],
+        }
+    }
+
+    /// The way out to an area.
+    ///
+    /// # Panics
+    /// If there is none.
+    #[must_use]
+    pub fn exit(&self, to: &str) -> &Exit {
+        self.exits
+            .iter()
+            .find(|e| e.to == to)
+            .unwrap_or_else(|| panic!("{} has no way to {to}", self.name))
+    }
+
+    /// Whether the hare has left the area.
+    #[must_use]
+    #[allow(clippy::cast_precision_loss)]
+    pub fn outside(&self, s: &State) -> bool {
+        let up = self.height as f64 + 0.1;
+        let open = self
+            .exits
+            .iter()
+            .any(|e| e.side == "top" && s.x > e.low && s.x < e.high);
+        s.x < -0.1 || s.x > self.width as f64 + 0.1 || s.y < -0.1 || open && s.y > up
+    }
+
+    fn solid_boxes<'a>(&'a self, s: &'a State) -> impl Iterator<Item = &'a Rect> {
+        self.solids.iter().chain(
+            self.ice
+                .iter()
+                .enumerate()
+                .filter(|(i, _)| s.ice >> i & 1 == 0)
+                .flat_map(|(_, boxes)| boxes.iter()),
+        )
+    }
+
+    fn touches(&self, s: &State, x: f64, y: f64, thin_x: f64, thin_y: f64) -> bool {
+        self.solid_boxes(s)
+            .any(|r| overlaps(s.x + x, s.y + y, HALF_W - thin_x, HALF_H - thin_y, r))
+    }
+
+    fn thin_there(s: &State, i: usize) -> bool {
+        s.thin[i].1 <= s.step
+    }
+
+    /// Everything that is only solid from above: its top, its ends, and what it is.
+    fn tops<'a>(&'a self, s: &'a State, clock: f64) -> impl Iterator<Item = (Rect, Under)> + 'a {
+        let ledge = |l: &[f64; 3]| Rect(l[0], l[1] - LEDGE_THICK, l[2], LEDGE_THICK);
+        #[allow(clippy::cast_possible_truncation)]
+        self.ledges
+            .iter()
+            .map(move |l| (ledge(l), Under::Ledge))
+            .chain(
+                self.thin
+                    .iter()
+                    .enumerate()
+                    .filter(|(i, _)| Self::thin_there(s, *i))
+                    .map(move |(i, l)| (ledge(l), Under::Thin(i as u8))),
+            )
+            .chain(self.slabs.iter().enumerate().map(move |(i, slab)| {
+                let [x, y] = slab.at(clock);
+                (
+                    Rect(x, y - LEDGE_THICK, slab.w, LEDGE_THICK),
+                    Under::Slab(i as u8),
+                )
+            }))
+    }
+
+    fn sweep(&self, s: &State, clock: f64, d: [f64; 2], ledges: bool) -> Option<Hit> {
+        let mut best: Option<Hit> = None;
+        let mut consider = |r: &Rect, on: Under, one_way: bool| {
+            let [l, b, rt, t] = r.grown(HALF_W + SKIN, HALF_H + SKIN);
+            if one_way && (d[1] >= 0.0 || s.y < t - 1e-4) {
+                return;
+            }
+            // Resting against it, give or take rounding: only a push in is met.
+            let deep = [
+                (s.x - l, 0, -1.0),
+                (rt - s.x, 0, 1.0),
+                (s.y - b, 1, -1.0),
+                (t - s.y, 1, 1.0),
+            ];
+            let near = deep
+                .into_iter()
+                .min_by(|a, b| a.0.total_cmp(&b.0))
+                .expect("four sides");
+            if near.0 > 0.0 && near.0 < 0.01 && d[near.1] * near.2 >= 0.0 {
+                return;
+            }
+            // Into the grown box: which face, and when.
+            let (mut enter, mut leave, mut normal) = (f64::NEG_INFINITY, f64::INFINITY, [0.0; 2]);
+            for (p, v, lo, hi, axis) in [(s.x, d[0], l, rt, 0), (s.y, d[1], b, t, 1)] {
+                if v.abs() < 1e-12 {
+                    if p <= lo + 1e-9 || p >= hi - 1e-9 {
+                        return;
+                    }
+                    continue;
+                }
+                let (a, z) = if v > 0.0 {
+                    ((lo - p) / v, (hi - p) / v)
+                } else {
+                    ((hi - p) / v, (lo - p) / v)
+                };
+                if a > enter {
+                    enter = a;
+                    normal = [0.0; 2];
+                    normal[axis] = -v.signum();
+                }
+                leave = leave.min(z);
+            }
+            if enter >= leave || enter > 1.0 || leave <= 1e-9 {
+                return;
+            }
+            if one_way && normal[1] < 0.5 {
+                return;
+            }
+            let time = enter.max(0.0);
+            if best.as_ref().is_none_or(|h| time < h.time) {
+                best = Some(Hit {
+                    time,
+                    normal,
+                    on: Some(on),
+                });
+            }
+        };
+        for r in self.solid_boxes(s) {
+            consider(r, Under::Ground, false);
+        }
+        if ledges {
+            for (r, on) in self.tops(s, clock) {
+                consider(&r, on, true);
+            }
+        }
+        best
+    }
+
+    /// One step of the game: the movement asked for last step, the hare, then
+    /// everything it can meet.
+    #[allow(clippy::too_many_lines)]
+    pub fn step(&self, s: &mut State, pad: Pad) {
+        s.step += 1;
+        let clock = f64::from(s.step) * DT;
+        let before = clock - DT;
+        // The slab underfoot carries first.
+        s.lift = [0.0; 2];
+        if let Some(i) = s.riding {
+            let slab = &self.slabs[i as usize];
+            let (a, b) = (slab.at(before), slab.at(clock));
+            let carry = [b[0] - a[0], b[1] - a[1]];
+            s.x += carry[0];
+            s.y += carry[1];
+            s.lift = [carry[0] / DT, (carry[1] / DT).max(0.0)];
+        }
+        // Then its own movement, sliding along what it meets.
+        let mut left = s.travel;
+        let (mut hit_wall, mut hit_ceiling) = (false, false);
+        let mut landed = None;
+        let through = s.drop > 0.0;
+        for _ in 0..4 {
+            if left[0].abs() + left[1].abs() < 1e-9 {
+                break;
+            }
+            match self.sweep(s, clock, left, !through) {
+                None => {
+                    s.x += left[0];
+                    s.y += left[1];
+                    break;
+                }
+                Some(hit) => {
+                    s.x += left[0] * hit.time;
+                    s.y += left[1] * hit.time;
+                    let rest = 1.0 - hit.time;
+                    left = [left[0] * rest, left[1] * rest];
+                    if hit.normal[0] == 0.0 {
+                        if hit.normal[1] > 0.0 {
+                            landed = hit.on;
+                        } else {
+                            hit_ceiling = true;
+                        }
+                        left[1] = 0.0;
+                    } else {
+                        hit_wall |= hit.normal[0] * s.vx < 0.0;
+                        left[0] = 0.0;
+                    }
+                }
+            }
+        }
+        // Is there something underfoot, and does a snap bring it there?
+        if s.snap && landed.is_none() {
+            let reach = 0.12;
+            if let Some(hit) = self.sweep(s, clock, [0.0, -reach], !through)
+                && hit.normal[1] > 0.0
+            {
+                s.y -= reach * hit.time;
+                landed = hit.on;
+            }
+        }
+        if s.travel[1] > 0.0 {
+            landed = None;
+        }
+        s.riding = if let Some(Under::Slab(i)) = landed {
+            Some(i)
+        } else {
+            None
+        };
+        // --- hare.decay ---
+        if hit_wall {
+            s.vx = 0.0;
+            if s.dash_left > 0.0 && s.dash_y == 0.0 {
+                s.dash_left = 0.0;
+            }
+        }
+        if hit_ceiling && s.vy > 0.0 {
+            s.vy = 0.0;
+        }
+        s.grounded = false;
+        s.on_ledge = false;
+        if let (Some(on), true) = (landed, s.drop <= 0.0) {
+            s.grounded = true;
+            s.vy = s.vy.max(0.0);
+            s.jumping = false;
+            s.on_ledge = on != Under::Ground;
+            if let Under::Thin(i) = on {
+                let t = &mut s.thin[i as usize];
+                if t.0 == 0 {
+                    t.0 = s.step + 30;
+                }
+            }
+        }
+        self.steer(s, pad);
+        if self
+            .hazards
+            .iter()
+            .any(|r| overlaps(s.x, s.y, HALF_W - 0.06, HALF_H - 0.06, r))
+            || !s.found.coat
+                && self
+                    .bitter
+                    .iter()
+                    .any(|r| overlaps(s.x, s.y, HALF_W, HALF_H, r))
+        {
+            s.out = true;
+            return;
+        }
+        self.meet(s, pad, clock);
+        if self.cold > 0.0 {
+            s.cold_awake |= s.y > self.cold_from;
+            if s.cold_awake {
+                s.cold = (s.cold + self.cold * DT).max(s.y - 9.0);
+                s.out |= s.y - HALF_H < s.cold;
+            }
+        }
+    }
+
+    #[allow(clippy::too_many_lines)]
+    fn steer(&self, s: &mut State, pad: Pad) {
+        let (x, y) = (f64::from(pad.x), f64::from(pad.y));
+        s.jump_buffer = if pad.jump && !s.held.jump {
+            BUFFER
+        } else {
+            (s.jump_buffer - DT).max(0.0)
+        };
+        s.dash_buffer = if pad.dash && !s.held.dash {
+            BUFFER
+        } else {
+            (s.dash_buffer - DT).max(0.0)
+        };
+        s.held = pad;
+        s.drop = (s.drop - DT).max(0.0);
+        s.lock = (s.lock - DT).max(0.0);
+        s.dash_rest = (s.dash_rest - DT).max(0.0);
+        if s.grounded {
+            s.coyote = COYOTE;
+            s.wall_last = 0.0;
+            s.spark_ready = true;
+            if s.dash_left <= 0.0 && s.dash_rest <= 0.0 {
+                s.dash_ready = true;
+            }
+        } else {
+            s.coyote = (s.coyote - DT).max(0.0);
+        }
+        s.wall = 0.0;
+        if !s.grounded {
+            if x != 0.0 && self.touches(s, x * 0.09, 0.0, 0.0, 0.12) {
+                s.wall = x;
+            } else if self.touches(s, 0.09, 0.0, 0.0, 0.12) {
+                s.wall = 1.0;
+            } else if self.touches(s, -0.09, 0.0, 0.0, 0.12) {
+                s.wall = -1.0;
+            }
+        }
+        if s.wall == 0.0 {
+            s.wall_coyote = (s.wall_coyote - DT).max(0.0);
+        } else {
+            s.wall_coyote = 0.095;
+            s.wall_side = s.wall;
+            s.spark_ready = true;
+        }
+        if x != 0.0 && s.dash_left <= 0.0 && s.lock <= 0.0 {
+            s.facing = x;
+        }
+        if s.dash_buffer > 0.0 && s.dash_ready && s.found.dash {
+            s.dash_buffer = 0.0;
+            s.dash_ready = false;
+            s.dash_left = DASH_TIME;
+            s.dash_rest = DASH_TIME + 0.12;
+            s.jumping = false;
+            s.lock = 0.0;
+            (s.dash_x, s.dash_y) = (x, y);
+            if x == 0.0 && y == 0.0 {
+                s.dash_x = s.facing;
+            }
+            if s.grounded && y < 0.0 {
+                (s.dash_x, s.dash_y) = (s.facing, 0.0);
+            }
+            if s.dash_x != 0.0 && s.dash_y != 0.0 {
+                s.dash_x *= std::f64::consts::FRAC_1_SQRT_2;
+                s.dash_y *= std::f64::consts::FRAC_1_SQRT_2;
+            }
+            if s.dash_x != 0.0 {
+                s.facing = s.dash_x.signum();
+            }
+        }
+        if s.jump_buffer > 0.0 {
+            self.try_jump(s, y);
+        }
+        if s.dash_left > 0.0 {
+            s.vx = s.dash_x * DASH;
+            s.vy = s.dash_y * DASH;
+            s.dash_left -= DT;
+            self.melt_ahead(s);
+            if s.dash_left <= 0.0 {
+                s.dash_left = 0.0;
+                if s.dash_x != 0.0 {
+                    s.vx = s.dash_x.signum() * 11.0;
+                }
+                s.vy = if s.dash_y > 0.0 {
+                    9.0
+                } else if s.dash_y < 0.0 {
+                    -12.0
+                } else {
+                    0.0
+                };
+            }
+        } else {
+            run_and_fall(s, x, pad.jump);
+        }
+        self.help_corners(s, x);
+        queue(s);
+    }
+
+    fn try_jump(&self, s: &mut State, y: f64) {
+        if s.coyote > 0.0 {
+            if s.on_ledge && y < 0.0 {
+                s.drop = 0.22;
+                s.grounded = false;
+                s.coyote = 0.0;
+                s.jump_buffer = 0.0;
+                s.vy = -3.0;
+                return;
+            }
+            s.vy = JUMP + s.lift[1];
+            if s.dash_left > 0.0 {
+                if s.dash_x != 0.0 {
+                    s.vx = s.dash_x.signum() * 13.0;
+                }
+                s.vy = 13.4;
+                s.dash_left = 0.0;
+            } else {
+                s.vx += s.lift[0];
+            }
+        } else if s.wall_coyote > 0.0 {
+            s.vx = -s.wall_side * 8.8;
+            s.vy = if !s.found.claws && s.wall_last.total_cmp(&s.wall_side).is_eq() {
+                6.0
+            } else {
+                14.2
+            };
+            s.wall_last = s.wall_side;
+            s.facing = -s.wall_side;
+            s.lock = 0.14;
+            s.dash_left = 0.0;
+            s.wall_coyote = 0.0;
+        } else if s.found.spark && s.spark_ready {
+            if s.vy < 0.0 && self.touches(s, 0.0, -0.7, 0.0, 0.0) {
+                return;
+            }
+            s.spark_ready = false;
+            s.vy = 13.6;
+            s.dash_left = 0.0;
+        } else {
+            return;
+        }
+        s.jumping = true;
+        s.grounded = false;
+        s.coyote = 0.0;
+        s.jump_buffer = 0.0;
+    }
+
+    fn melt_ahead(&self, s: &mut State) {
+        let reach = DASH * DT + 0.08;
+        let sign = |v: f64| if v == 0.0 { 0.0 } else { v.signum() };
+        let (x, y) = (s.x + sign(s.dash_x) * reach, s.y + sign(s.dash_y) * reach);
+        for (i, boxes) in self.ice.iter().enumerate() {
+            if s.ice >> i & 1 == 0
+                && boxes
+                    .iter()
+                    .any(|r| overlaps(x, y, HALF_W, HALF_H - 0.06, r))
+            {
+                s.ice |= 1 << i;
+                s.dash_ready = true;
+            }
+        }
+    }
+
+    fn help_corners(&self, s: &mut State, x: f64) {
+        if s.grounded {
+            return;
+        }
+        let up = s.vy * DT;
+        if s.vy > 0.0 && self.touches(s, 0.0, up, 0.01, 0.01) {
+            for i in 1..5 {
+                let shift = 0.36 * f64::from(i) / 4.0;
+                if s.vx > -0.5 && !self.touches(s, shift, up, -0.012, 0.01) {
+                    s.x += shift;
+                    return;
+                }
+                if s.vx < 0.5 && !self.touches(s, -shift, up, -0.012, 0.01) {
+                    s.x -= shift;
+                    return;
+                }
+            }
+        }
+        if s.vy <= 0.0 && s.drop <= 0.0 {
+            let clock = f64::from(s.step) * DT;
+            let inside = |rise: f64| {
+                self.tops(s, clock)
+                    .any(|(r, _)| overlaps(s.x, s.y + rise, HALF_W, HALF_H + 0.012, &r))
+            };
+            if inside(0.0)
+                && let Some(rise) = (1..6)
+                    .map(|i| 0.15 * f64::from(i) / 5.0)
+                    .find(|rise| !inside(*rise))
+            {
+                s.y += rise;
+                s.vy = 0.0;
+                return;
+            }
+        }
+        let ahead = if s.vx == 0.0 { 0.0 } else { s.vx.signum() };
+        let level_dash = s.dash_left > 0.0 && s.dash_y == 0.0;
+        if ahead == 0.0 || (x - ahead).abs() > 0.1 && !level_dash || s.vy > 0.0 {
+            return;
+        }
+        if !self.touches(s, ahead * 0.12, 0.0, 0.01, 0.01) {
+            return;
+        }
+        for i in 1..5 {
+            let rise = 0.34 * f64::from(i) / 4.0;
+            if !self.touches(s, ahead * 0.12, rise, 0.01, -0.012)
+                && !self.touches(s, 0.0, rise, 0.01, -0.012)
+            {
+                s.y += rise;
+                s.vy = 0.0;
+                return;
+            }
+        }
+    }
+
+    /// `things.decay`, in the order the level lists them.
+    fn meet(&self, s: &mut State, pad: Pad, clock: f64) {
+        for i in 0..self.thin.len() {
+            let t = &mut s.thin[i];
+            if t.0 != 0 && t.0 <= s.step {
+                *t = (0, s.step + 144);
+            }
+        }
+        for (i, p) in self.springs.iter().enumerate() {
+            if s.spring_rest[i] <= s.step && s.vy <= 0.5 && within(s, p[0], p[1] + 0.3, 0.38, 0.22)
+            {
+                s.spring_rest[i] = s.step + 15;
+                thrown(s, 21.0);
+            }
+        }
+        for (i, p) in self.coals.iter().enumerate() {
+            if s.coals[i] <= s.step
+                && !s.dash_ready
+                && s.dash_left <= 0.0
+                && within(s, p[0], p[1], 0.42, 0.42)
+            {
+                s.dash_ready = true;
+                s.coals[i] = s.step + 150;
+            }
+        }
+        for (i, foe) in self.foes.iter().enumerate() {
+            if s.foes >> i & 1 == 1 {
+                continue;
+            }
+            let [x, y] = foe.at(clock);
+            if !within(s, x, y, 0.3, 0.3) {
+                continue;
+            }
+            if s.dash_left > 0.0 {
+                s.dash_ready = true;
+            } else if s.vy < 0.5 && s.y > y + 0.2 {
+                thrown(s, if pad.jump { 16.0 } else { 12.0 });
+            } else {
+                s.out = true;
+                return;
+            }
+            s.foes |= 1 << i;
+        }
+        for r in &self.draughts {
+            let (x, y) = (r.0 + r.2 / 2.0, r.1 + r.3 / 2.0);
+            if within(s, x, y, r.2 / 2.0 - 0.2, r.3 / 2.0) && s.dash_left <= 0.0 && s.vy <= 9.5 {
+                s.vy = (s.vy + 95.0 * DT).min(9.5);
+                s.jumping = false;
+                queue(s);
+            }
+        }
+    }
+}
+
+fn thrown(s: &mut State, speed: f64) {
+    s.vy = speed;
+    s.dash_left = 0.0;
+    s.dash_ready = true;
+    s.spark_ready = true;
+    s.wall_last = 0.0;
+    s.jumping = false;
+    s.grounded = false;
+    s.coyote = 0.0;
+    queue(s);
+}
+
+fn queue(s: &mut State) {
+    s.travel = [s.vx * DT, s.vy * DT];
+    s.snap = s.grounded && s.vy <= 0.0;
+}
+
+fn run_and_fall(s: &mut State, x: f64, holding: bool) {
+    let mut rate = if s.vx.abs() > RUN && x * s.vx >= 0.0 {
+        match (s.grounded, x == 0.0) {
+            (true, true) => 80.0,
+            (true, false) => 34.0,
+            _ => 12.0,
+        }
+    } else if x == 0.0 {
+        if s.grounded { 80.0 } else { 34.0 }
+    } else if x * s.vx < 0.0 {
+        if s.grounded { 150.0 } else { 95.0 }
+    } else if s.grounded {
+        95.0
+    } else {
+        72.0
+    };
+    if s.lock > 0.0 {
+        rate *= 0.2;
+    }
+    s.vx = toward(s.vx, x * RUN, rate * DT);
+    if s.jumping && !holding && s.vy > 0.0 {
+        s.vy *= 0.45;
+        s.jumping = false;
+    }
+    if s.grounded {
+        s.vy = s.vy.max(0.0);
+        return;
+    }
+    if s.wall != 0.0 && x.total_cmp(&s.wall).is_eq() && s.vy <= 0.0 {
+        s.vy = if s.vy < -3.0 {
+            toward(s.vy, -3.0, 70.0 * DT)
+        } else {
+            (s.vy - 34.0 * DT).max(-3.0)
+        };
+        return;
+    }
+    let gravity = if s.vy.abs() < 2.23 && holding {
+        17.0
+    } else if s.vy > 0.0 {
+        34.0
+    } else {
+        46.0
+    };
+    s.vy = (s.vy - gravity * DT).max(-17.0);
+}

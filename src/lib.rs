@@ -1,16 +1,31 @@
-//! Playing Lamplighter without a window.
+//! Playing Tinderfoot without a window.
 //!
-//! There is no game code here. What the game does is in `assets/`, the scene
-//! and its Decay; this opens the project the way every host does, with the
-//! one runtime session every host steps, so a test plays what a build plays.
+//! What the game does is in `assets/`, its scenes and its Decay; [`Run`] opens
+//! the project the way every host does, with the one runtime session every
+//! host steps, so a test plays what a build plays.
+//!
+//! [`sim`] and [`solver`] are not part of the game: they find a way through
+//! each level, and the tests then play that way on the real thing.
+
+pub mod sim;
+pub mod solver;
 
 use std::ops::{Deref, DerefMut};
 use std::path::{Path, PathBuf};
 
-use sindri_core::ComponentSchemaRegistry;
-use sindri_decay::PrefabSources;
+use sindri_core::EntityId;
+use sindri_platform::{InputEvent, Key, MouseButton};
 use sindri_runtime::ProjectRun;
-use sindri_scene::ScenePhysics2d;
+
+use sim::{Found, Level, Pad};
+
+/// The areas of the world, in the order they are numbered, from one.
+pub const AREAS: [&str; 7] = [
+    "frost", "crossing", "hollow", "drip", "works", "mill", "peak",
+];
+
+/// One fixed step, as every host takes it.
+pub const STEP: f32 = 1.0 / 60.0;
 
 /// Where the project is, from wherever the harness is being run.
 #[must_use]
@@ -18,39 +33,68 @@ pub fn project() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).to_path_buf()
 }
 
+/// An area, as `tools/build.py` wrote it for the solver.
+///
+/// # Panics
+/// If there is no such area, or it was never written.
+#[must_use]
+pub fn area(name: &str) -> Level {
+    let path = project().join(format!("tests/routes/{name}.json"));
+    let text = std::fs::read_to_string(&path).unwrap_or_else(|_| panic!("{}", path.display()));
+    serde_json::from_str(&text).expect("an area")
+}
+
 /// The screen a run is played on, in pixels.
 const SCREEN: [f32; 2] = [960.0, 540.0];
-
-/// The scene the level tests play, and the level select opens first.
-pub const FIRST_LEVEL: &str = "level-1.scene";
 
 /// One run of the game: the project, played as a host plays it.
 pub struct Run(Box<ProjectRun>);
 
 impl Run {
-    /// Opens the project on its first level, the way a person arrives there
-    /// from the level select: every scene, script, prefab and profile in it.
+    /// Opens the project as the shipped game starts, on its title.
     ///
     /// # Errors
     /// If the project will not read, will not parse, or will not load.
     pub fn open() -> Result<Self, String> {
-        Self::open_scene(FIRST_LEVEL)
+        ProjectRun::open(&project(), SCREEN).map(|run| Self(Box::new(run)))
     }
 
-    /// Opens the project as the shipped game starts, on its title screen.
+    /// Opens the project in one of its areas, as the area next to it would:
+    /// the hare at `arrive`, x and y and its speed, able to do what it has
+    /// `found`.
     ///
     /// # Errors
-    /// As [`Self::open`].
-    pub fn open_title() -> Result<Self, String> {
-        Self::open_title_in_viewport(SCREEN)
+    /// As [`Self::open`], and an area there is not.
+    #[allow(clippy::cast_possible_truncation)]
+    pub fn open_area(area: &str, arrive: [f64; 4], found: Found) -> Result<Self, String> {
+        let mut run = Self::open_scene(&format!("{area}.scene"))?;
+        let [x, y, vx, vy] = arrive.map(|v| v as f32);
+        for (name, value) in [
+            ("arrive", 1.0),
+            ("arrive_x", x),
+            ("arrive_y", y),
+            ("arrive_vx", vx),
+            ("arrive_vy", vy),
+            ("can_dash", f32::from(u8::from(found.dash))),
+            ("can_claws", f32::from(u8::from(found.claws))),
+            ("can_spark", f32::from(u8::from(found.spark))),
+            ("can_coat", f32::from(u8::from(found.coat))),
+        ] {
+            run.set_board(&format!("Run.{name}"), value);
+        }
+        Ok(run)
     }
 
-    /// Opens the title with the dimensions of the screen being tested.
-    ///
-    /// # Errors
-    /// As [`Self::open`].
-    pub fn open_title_in_viewport(viewport: [f32; 2]) -> Result<Self, String> {
-        ProjectRun::open(&project(), viewport).map(|run| Self(Box::new(run)))
+    /// What the hare can do now.
+    #[must_use]
+    pub fn found(&self) -> Found {
+        let can = |name: &str| self.shared(&format!("can_{name}")) > 0.5;
+        Found {
+            dash: can("dash"),
+            claws: can("claws"),
+            spark: can("spark"),
+            coat: can("coat"),
+        }
     }
 
     /// Opens the project on one of its scenes, named as `Scene.go` names it.
@@ -61,27 +105,100 @@ impl Run {
         ProjectRun::open_scene(&project(), scene, SCREEN).map(|run| Self(Box::new(run)))
     }
 
-    /// One fixed step, returning every failure it reported.
-    pub fn step(&mut self, delta: f32) -> Vec<String> {
-        self.0
-            .step(delta)
-            .map_or_else(|error| vec![error], |report| report.notes())
+    /// One fixed step.
+    ///
+    /// # Panics
+    /// If the step reported anything: a script that failed is a failed test.
+    pub fn advance(&mut self) {
+        let report = self.0.step(STEP).expect("a step");
+        let notes = report.notes();
+        assert!(notes.is_empty(), "{notes:?}");
     }
 
-    /// The 2D solver the scene's Physics 2D World configures.
-    #[must_use]
-    pub const fn physics(&self) -> &ScenePhysics2d {
-        self.0.session.physics()
+    /// Steps for some seconds.
+    #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
+    pub fn wait(&mut self, seconds: f32) {
+        for _ in 0..(seconds / STEP).round() as usize {
+            self.advance();
+        }
     }
 
-    #[must_use]
-    pub const fn components(&self) -> &ComponentSchemaRegistry {
-        self.0.session.components()
+    /// Holds exactly these keys: what a player's hands do.
+    pub fn hold(&mut self, pad: Pad) {
+        self.key(Key::ArrowRight, pad.x > 0);
+        self.key(Key::ArrowLeft, pad.x < 0);
+        self.key(Key::ArrowUp, pad.y > 0);
+        self.key(Key::ArrowDown, pad.y < 0);
+        self.key(Key::Space, pad.jump);
+        self.key(Key::X, pad.dash);
     }
 
+    /// The scene being played.
+    ///
+    /// # Panics
+    /// If none is.
     #[must_use]
-    pub const fn prefabs(&self) -> &PrefabSources {
-        self.0.session.prefabs()
+    pub fn scene(&self) -> String {
+        self.session.scene().expect("a scene").to_owned()
+    }
+
+    /// Lets go of everything until a scene is about to take its first step.
+    ///
+    /// # Panics
+    /// If that is not within three seconds.
+    pub fn until_in(&mut self, scene: &str) {
+        self.hold(Pad::default());
+        for _ in 0..180 {
+            if self.scene() == scene && self.shared("arrive") > 0.5 {
+                return;
+            }
+            self.advance();
+        }
+        panic!("still in {}, not {scene}", self.scene());
+    }
+
+    /// An entity of the scene being played. The scene a run opens on keeps the
+    /// ids its file spells; one entered later has its own name before them.
+    #[must_use]
+    pub fn find(&self, id: &str) -> Option<EntityId> {
+        self.entity(&format!("{}/{id}", self.scene()))
+            .or_else(|| self.entity(id))
+    }
+
+    /// Presses the middle of a drawn button and lets go, as a finger would.
+    ///
+    /// # Panics
+    /// If it is not there to be pressed.
+    pub fn press(&mut self, button: &str) {
+        // Laid out first: a scene just opened has not been yet.
+        self.advance();
+        let entity = self.find(button).expect(button);
+        let [x, y] = self.on_screen(entity).expect(button);
+        self.input.apply(InputEvent::PointerMoved { x, y });
+        self.advance();
+        self.input
+            .apply(InputEvent::ButtonPressed(MouseButton::Left));
+        self.advance();
+        self.advance();
+        self.input
+            .apply(InputEvent::ButtonReleased(MouseButton::Left));
+        self.advance();
+    }
+
+    /// Where the hare is.
+    ///
+    /// # Panics
+    /// In a scene with no hare in it.
+    #[must_use]
+    pub fn hare(&self) -> [f32; 2] {
+        let hare = self.find("hare").expect("a hare");
+        self.position(hare)
+    }
+
+    /// A value the scripts share, by its name in `state Run`.
+    #[must_use]
+    pub fn shared(&self, name: &str) -> f32 {
+        self.board(&format!("Run.{name}"))
     }
 }
 

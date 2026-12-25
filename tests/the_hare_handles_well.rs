@@ -1,0 +1,243 @@
+//! What a player feels in their thumbs, measured on the game itself: how a
+//! jump answers, what is forgiven, and what each thing found adds.
+//!
+//! Most of it is tried on the last flat of the frostwood, by tiles 90 to 103.
+
+use platformer::Run;
+use platformer::sim::{Found, Pad};
+
+const REST: Pad = Pad {
+    x: 0,
+    y: 0,
+    jump: false,
+    dash: false,
+};
+const RIGHT: Pad = Pad { x: 1, ..REST };
+const LEFT: Pad = Pad { x: -1, ..REST };
+const JUMP: Pad = Pad { jump: true, ..REST };
+
+fn all() -> Found {
+    Found {
+        dash: true,
+        claws: true,
+        spark: true,
+        coat: true,
+    }
+}
+
+fn frost(x: f64, y: f64, found: Found) -> Run {
+    let mut run = Run::open_area("frost", [x, y, 0.0, 0.0], found).unwrap();
+    hold(&mut run, REST, 20);
+    run
+}
+
+fn hold(run: &mut Run, pad: Pad, steps: u32) {
+    for _ in 0..steps {
+        run.hold(pad);
+        run.advance();
+    }
+}
+
+fn grounded(run: &Run) -> bool {
+    run.shared("grounded") > 0.5
+}
+
+/// Holds a pad until something is so.
+fn until(run: &mut Run, pad: Pad, what: &str, so: impl Fn(&Run) -> bool) -> u32 {
+    for steps in 0..240 {
+        if so(run) {
+            return steps;
+        }
+        hold(run, pad, 1);
+    }
+    panic!("never {what}");
+}
+
+/// The most height a run gains while something is held.
+fn rise(run: &mut Run, steps: u32, pad: impl Fn(u32) -> Pad) -> f32 {
+    let from = run.hare()[1];
+    let mut top = from;
+    for i in 0..steps {
+        hold(run, pad(i), 1);
+        top = top.max(run.hare()[1]);
+    }
+    top - from
+}
+
+#[test]
+fn a_jump_answers_the_step_after_the_press() {
+    let mut run = frost(98.0, 21.43, Found::default());
+    let from = run.hare()[1];
+    hold(&mut run, JUMP, 2);
+    assert!(run.hare()[1] > from + 0.1);
+}
+
+#[test]
+fn a_tap_is_a_hop_and_a_held_jump_is_a_leap() {
+    let hop = rise(&mut frost(98.0, 21.43, Found::default()), 60, |i| {
+        if i < 3 { JUMP } else { REST }
+    });
+    let leap = rise(&mut frost(98.0, 21.43, Found::default()), 60, |_| JUMP);
+    assert!((0.5..1.6).contains(&hop), "a hop of {hop}");
+    assert!((3.2..3.9).contains(&leap), "a leap of {leap}");
+}
+
+#[test]
+fn it_is_at_full_speed_in_a_tenth_of_a_second_and_stops_in_as_little() {
+    let mut run = frost(92.0, 20.43, Found::default());
+    let to_speed = until(&mut run, RIGHT, "at a run", |r| r.shared("vx") > 7.9);
+    let to_rest = until(&mut run, REST, "stopped", |r| r.shared("vx") < 0.1);
+    assert!(
+        to_speed <= 7 && to_rest <= 8,
+        "{to_speed} and {to_rest} steps"
+    );
+}
+
+#[test]
+fn a_jump_just_after_the_edge_still_counts_but_not_long_after() {
+    // Off the brink above the first pit, at tile 26.
+    let late = |steps: u32| {
+        let mut run = frost(24.5, 23.43, Found::default());
+        until(&mut run, RIGHT, "off the edge", |r| !grounded(r));
+        hold(&mut run, RIGHT, steps);
+        let before = run.shared("vy");
+        hold(
+            &mut run,
+            Pad {
+                jump: true,
+                ..RIGHT
+            },
+            2,
+        );
+        before <= 0.0 && run.shared("vy") > 10.0
+    };
+    assert!(late(0) && late(3), "within the grace");
+    assert!(!late(9), "and no more than that");
+}
+
+#[test]
+fn a_jump_pressed_just_before_landing_is_kept() {
+    let mut run = frost(98.0, 21.43, Found::default());
+    hold(&mut run, JUMP, 20);
+    // Let go, fall, and press again a little above the ground.
+    until(&mut run, REST, "nearly down", |r| {
+        r.hare()[1] < 22.4 && r.shared("vy") < 0.0
+    });
+    assert!(!grounded(&run));
+    until(&mut run, JUMP, "up again", |r| r.shared("vy") > 10.0);
+}
+
+#[test]
+fn there_is_no_dash_until_it_is_found() {
+    let dash = Pad {
+        dash: true,
+        ..RIGHT
+    };
+    let mut without = frost(92.0, 20.43, Found::default());
+    hold(&mut without, dash, 6);
+    assert!(without.shared("vx") < 8.1);
+    let mut with = frost(92.0, 20.43, all());
+    hold(&mut with, dash, 6);
+    assert!(with.shared("vx") > 19.0);
+}
+
+#[test]
+fn a_dash_is_spent_in_the_air_and_back_on_the_ground() {
+    let mut run = frost(98.0, 21.43, all());
+    hold(&mut run, JUMP, 12);
+    hold(&mut run, REST, 1);
+    let up = Pad {
+        y: 1,
+        dash: true,
+        ..REST
+    };
+    hold(&mut run, up, 3);
+    assert!(run.shared("dash_ready") < 0.5, "spent");
+    hold(&mut run, REST, 20);
+    assert!(run.shared("dash_ready") < 0.5, "and not back in the air");
+    until(&mut run, REST, "landed", grounded);
+    hold(&mut run, REST, 2);
+    assert!(run.shared("dash_ready") > 0.5, "back on the ground");
+}
+
+/// Hops up the lone wall at the start of the game, for five seconds.
+fn climb(found: Found) -> f32 {
+    let mut run = frost(4.6, 20.43, found);
+    rise(&mut run, 300, |i| Pad {
+        x: -1,
+        jump: i % 24 < 16,
+        ..REST
+    })
+}
+
+#[test]
+fn one_wall_alone_is_a_way_up_only_with_claws() {
+    let without = climb(Found::default());
+    let with = climb(Found {
+        claws: true,
+        ..Found::default()
+    });
+    assert!(without < 8.0, "{without} without");
+    assert!(with > 14.0, "{with} with");
+}
+
+#[test]
+fn the_second_spark_is_one_more_jump_in_the_air() {
+    let twice = |found| {
+        rise(&mut frost(98.0, 21.43, found), 90, |i| {
+            if i % 22 < 20 { JUMP } else { REST }
+        })
+    };
+    let spark = Found {
+        spark: true,
+        ..Found::default()
+    };
+    let (once, both) = (twice(Found::default()), twice(spark));
+    assert!(
+        both > once + 2.0 && both < once + 3.6,
+        "{once}, then {both}"
+    );
+}
+
+#[test]
+fn icicles_cost_warmth_and_give_back_firm_ground() {
+    // Into the icicles at tile 33.
+    let mut run = frost(30.5, 22.43, Found::default());
+    let warm = run.shared("warmth");
+    until(&mut run, RIGHT, "hurt", |r| r.shared("out") > 0.5);
+    assert!((run.shared("warmth") - (warm - 1.0)).abs() < 0.01);
+    let steps = until(&mut run, REST, "back", |r| r.shared("out") < 0.5);
+    assert!(steps < 30, "back in {steps} steps");
+    let [x, _] = run.hare();
+    assert!((29.0..33.0).contains(&x), "at {x}");
+    hold(&mut run, REST, 60);
+    assert!(
+        (run.shared("warmth") - (warm - 1.0)).abs() < 0.01,
+        "only once"
+    );
+}
+
+#[test]
+fn out_of_warmth_it_gets_up_at_the_last_fire() {
+    let mut run = frost(48.0, 20.43, Found::default());
+    // Light the brazier at tile 50, then walk back to the icicles.
+    hold(&mut run, RIGHT, 14);
+    let hits = run.shared("warmth").round();
+    until(&mut run, Pad { jump: true, ..LEFT }, "in the air", |r| {
+        !grounded(r)
+    });
+    let mut beat = 0;
+    while run.shared("falls") < 0.5 {
+        beat += 1;
+        assert!(beat < 3000, "never burnt out");
+        // Over the ledge, then to and fro across the icicles.
+        let x = if run.hare()[0] > 34.0 { -1 } else { 1 };
+        let jump = beat % 30 < 12 && run.hare()[0] > 38.0;
+        hold(&mut run, Pad { x, jump, ..REST }, 1);
+    }
+    assert!((run.shared("hurts") - hits).abs() < 0.01);
+    until(&mut run, REST, "up again", |r| r.shared("leaving") < 0.5);
+    hold(&mut run, REST, 10);
+    assert!((run.hare()[0] - 50.5).abs() < 0.2, "{:?}", run.hare());
+    assert!((run.shared("warmth") - run.shared("warmth_most")).abs() < 0.01);
+}

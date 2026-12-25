@@ -1,0 +1,87 @@
+//! Finds a way through the whole game and writes it down for the tests to play.
+//!
+//! ```bash
+//! cargo run --bin solve            # every visit of tests/routes/journey.txt
+//! cargo run --bin solve -- 3 5     # just these, counting from one
+//! cargo run --bin solve -- gates   # that tests/routes/gates.txt stay shut
+//! ```
+
+use platformer::{area, project, solver, solver::Visit};
+
+/// Moments a search may try before it gives up on finding a way.
+const MOST: usize = 1_200_000;
+/// And before a gate is taken to be shut.
+const SHUT: usize = 500_000;
+
+fn main() {
+    let wanted: Vec<String> = std::env::args().skip(1).collect();
+    let gates = wanted.first().is_some_and(|w| w == "gates");
+    let routes = project().join("tests/routes");
+    let file = if gates { "gates.txt" } else { "journey.txt" };
+    let text = std::fs::read_to_string(routes.join(file)).expect("a list of visits");
+    let lines: Vec<(usize, &str)> = text
+        .lines()
+        .filter(|l| !l.is_empty() && !l.starts_with("//"))
+        .enumerate()
+        .map(|(i, line)| (i + 1, line))
+        .filter(|(i, _)| {
+            let rest = &wanted[usize::from(gates)..];
+            rest.is_empty() || rest.contains(&i.to_string())
+        })
+        .collect();
+    let next = std::sync::Mutex::new(lines.into_iter());
+    let stuck = std::sync::atomic::AtomicBool::new(false);
+    let hands = std::thread::available_parallelism().map_or(2, usize::from);
+    std::thread::scope(|scope| {
+        for _ in 0..hands {
+            scope.spawn(|| {
+                loop {
+                    let Some((number, line)) = next.lock().expect("the list").next() else {
+                        return;
+                    };
+                    let visit = Visit::read(line, &area);
+                    let level = area(&visit.area);
+                    let good = if gates {
+                        let from = level.begin(visit.arrive, visit.found);
+                        let way = solver::reach(&level, &from, &visit.goals[0], SHUT);
+                        match &way {
+                            Ok((route, _)) => println!(
+                                "OPEN {number}: {line}: by {:.0?}",
+                                solver::places(&level, from.clone(), route)
+                            ),
+                            Err(problem) => println!("shut {number}: {line}: {problem}"),
+                        }
+                        way.is_err()
+                    } else {
+                        match solver::solve(&level, &visit, MOST) {
+                            Ok(route) => {
+                                std::fs::write(
+                                    routes.join(format!("visit-{number}.txt")),
+                                    solver::write(&route),
+                                )
+                                .expect("writable");
+                                let steps: u32 = route.iter().map(|r| r.0).sum();
+                                println!(
+                                    "{number} {}: {:.1} s",
+                                    visit.area,
+                                    f64::from(steps) / 60.0
+                                );
+                                true
+                            }
+                            Err(problem) => {
+                                println!("{number} {}: {problem}", visit.area);
+                                false
+                            }
+                        }
+                    };
+                    if !good {
+                        stuck.store(true, std::sync::atomic::Ordering::Relaxed);
+                    }
+                }
+            });
+        }
+    });
+    if stuck.into_inner() {
+        std::process::exit(1);
+    }
+}

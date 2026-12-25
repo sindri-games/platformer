@@ -1,4 +1,4 @@
-name: Dusk Road (the platformer)
+name: Tinderfoot
 
 # Every push and pull request is checked against the engine commit in
 # .sindri-engine; main also deploys to Pages. The nightly run checks against
@@ -76,26 +76,22 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      # The tiles, backdrop, props and scenes are drawn by one script, and Wick
-      # is baked from a recipe it writes with the engine's isometric baker.
-      # Running it again must change nothing, or the checked-in art has
-      # drifted from its source.
-      - name: Check the art is still what its scripts make
-        env:
-          SINDRI_ENGINE: ${{ github.workspace }}/sindri-engine
+      # Every picture and scene is made by a script, the scenes from the drawn
+      # areas in levels/. Making them again must change nothing, or what is
+      # checked in has drifted from its source.
+      - name: Check the pictures and scenes are what their scripts make
+        working-directory: game
         run: |
-          python3 -m pip install --disable-pip-version-check 'pillow==12.3.0'
-          python3 game/art/dusk/build.py
-          # The nightly run points Cargo.toml at the engine's main; that is
-          # not art, so leave the manifest and lock out of the comparison.
-          git -C game status --porcelain --untracked-files=all -- . ':!Cargo.toml' ':!Cargo.lock' | tee drift.txt
-          test ! -s drift.txt
+          python3 -m pip install --disable-pip-version-check 'pillow==13.0.0' 'numpy==2.5.3'
+          python3 tools/build.py --check
       - name: Format, lint and test the harness
         working-directory: game
         run: |
           cargo fmt --check
           cargo clippy --all-targets
           cargo test
+          # No way past any gate without what opens it.
+          cargo run --bin solve -- gates
       - name: Build the engine's command-line tools
         working-directory: sindri-engine
         env:
@@ -137,23 +133,18 @@ jobs:
           test -s "$RUNNER_TEMP/web/index.html"
           test -s "$RUNNER_TEMP/web/pkg/sindri_player_bg.wasm"
           test -s "$RUNNER_TEMP/web/pkg/webgl/sindri_player_bg.wasm"
-      # The first level in a real browser, played from the keyboard to the
-      # goal, with a read-only observer script reporting what happened.
-      - name: Play to the goal in a real browser
+      # The game that would be deployed, in a real browser and from the keyboard.
+      - name: Play the start of it in a real browser
+        env:
+          SINDRI_BROWSER: sindri-engine/scripts/browser
         run: |
-          python3 game/tools/browser/prepare_goal.py "$RUNNER_TEMP/goal-project"
-          sindri-export "$RUNNER_TEMP/goal-project" "$RUNNER_TEMP/goal" --base /platformer/
-          mkdir -p "$RUNNER_TEMP/goal/pkg"
-          cp -R sindri-engine/crates/sindri-player/pkg/. "$RUNNER_TEMP/goal/pkg/"
           npm install --prefix sindri-engine/scripts/browser
           npx --prefix sindri-engine/scripts/browser playwright install-deps chromium
           npx --prefix sindri-engine/scripts/browser playwright install chromium
           mkdir -p "$RUNNER_TEMP/browser"
-          SINDRI_EXPECT_ASSETS=1 SINDRI_PLATFORMER_GOAL=1 SINDRI_BASE_PATH=/platformer/ \
-            node sindri-engine/scripts/browser/smoke.mjs "$RUNNER_TEMP/goal" "$RUNNER_TEMP/browser/goal.png"
-          # Again without WebGPU, as phones without it do.
-          SINDRI_WEBGL2=1 SINDRI_EXPECT_ASSETS=1 SINDRI_PLATFORMER_GOAL=1 SINDRI_BASE_PATH=/platformer/ \
-            node sindri-engine/scripts/browser/smoke.mjs "$RUNNER_TEMP/goal" "$RUNNER_TEMP/browser/goal-webgl2.png"
+          node game/tools/browser/play.mjs "$RUNNER_TEMP/web" "$RUNNER_TEMP/browser/webgpu.png"
+          # Again without WebGPU, as many phones are.
+          node game/tools/browser/play.mjs "$RUNNER_TEMP/web" "$RUNNER_TEMP/browser/webgl2.png" webgl2
       - uses: actions/upload-artifact@v4
         if: always()
         with:

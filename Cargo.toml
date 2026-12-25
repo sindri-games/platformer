@@ -1,6 +1,6 @@
 [package]
 name = "platformer"
-description = "The side-view platformer showcase, and the harness that plays it"
+description = "Tinderfoot, a side-view platformer, and the harness that plays it"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.95"
@@ -8,9 +8,9 @@ license = "MIT OR Apache-2.0"
 repository = "https://github.com/sindri-games/platformer"
 publish = false
 
-# No game code. The game is its scene and its Decay, a project rather than a
-# crate. What lives here is the harness that plays it, assembled from the same
-# public pieces a host uses.
+# No game code. The game is its scenes and its Decay, a project rather than a
+# crate. What lives here is the harness that plays it, and the solver that
+# finds a way through the world for the tests to play.
 [lib]
 path = "src/lib.rs"
 
@@ -18,15 +18,10 @@ path = "src/lib.rs"
 # python3 tools/pin_engine.py <commit>
 [dependencies]
 sindri-core = { git = "https://github.com/vardirhq/sindri-engine", rev = "ddf812ce5cfa5a9b5e5bde50923668050c791cf1" }
-sindri-decay = { git = "https://github.com/vardirhq/sindri-engine", rev = "ddf812ce5cfa5a9b5e5bde50923668050c791cf1" }
 sindri-platform = { git = "https://github.com/vardirhq/sindri-engine", rev = "ddf812ce5cfa5a9b5e5bde50923668050c791cf1" }
 sindri-runtime = { git = "https://github.com/vardirhq/sindri-engine", rev = "ddf812ce5cfa5a9b5e5bde50923668050c791cf1" }
-sindri-scene = { git = "https://github.com/vardirhq/sindri-engine", rev = "ddf812ce5cfa5a9b5e5bde50923668050c791cf1" }
+serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-
-[dev-dependencies]
-sindri-assets = { git = "https://github.com/vardirhq/sindri-engine", rev = "ddf812ce5cfa5a9b5e5bde50923668050c791cf1" }
-sindri-render = { git = "https://github.com/vardirhq/sindri-engine", rev = "ddf812ce5cfa5a9b5e5bde50923668050c791cf1" }
 
 [workspace]
 
@@ -37,6 +32,8 @@ unsafe_code = "forbid"
 all = { level = "warn", priority = -1 }
 pedantic = { level = "warn", priority = -1 }
 module_name_repetitions = "allow"
+# x, y, w and h say it best in the geometry.
+many_single_char_names = "allow"
 must_use_candidate = "allow"
 missing_errors_doc = "allow"
 missing_panics_doc = "allow"
@@ -47,7 +44,7 @@ opt-level = 2
 debug = false
 
 [profile.test]
-opt-level = 1
+opt-level = 2
 debug = "line-tables-only"
 
 [profile.dev.package."*"]
@@ -55,4 +52,5 @@ opt-level = 2
 debug = false
 
 [profile.dev]
+opt-level = 2
 debug = "line-tables-only"

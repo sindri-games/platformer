@@ -1,963 +1,1468 @@
 {
-  "format_version": 10,
-  "metadata": {
-    "name": "Lamplighter settings"
-  },
-  "entities": [
-    {
-      "id": "camera",
-      "name": "Camera",
-      "transform_3d": {
-        "position": [
-          10.0,
-          5.625,
-          10.0
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          1.0,
-          1.0,
-          1
-        ]
-      },
-      "components": {
-        "sindri.camera": {
-          "projection": "orthographic",
-          "vertical_size": 11.25,
-          "near": 0.1,
-          "far": 100.0,
-          "fit": "height"
-        }
-      }
-    },
-    {
-      "id": "environment",
-      "name": "Environment",
-      "components": {
-        "sindri.environment": {
-          "background": [
-            0.08,
-            0.07,
-            0.17,
-            1.0
-          ],
-          "shadows": {
-            "enabled": false,
-            "map_size": 1024,
-            "distance": 48.0,
-            "bias": 0.002
-          },
-          "lighting_2d": {
-            "enabled": true,
-            "ambient": [
-              0.36,
-              0.34,
-              0.55
-            ]
-          }
-        }
-      }
-    },
-    {
-      "id": "sky",
-      "name": "sky",
-      "transform_3d": {
-        "position": [
-          10.0,
-          5.625,
-          -3.0
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          20.0,
-          11.25,
-          1
-        ]
-      },
-      "components": {
-        "sindri.sprite": {
-          "texture": "textures/sky.png",
-          "layer": -30,
-          "unlit": true
-        }
-      }
-    },
-    {
-      "id": "hills-far",
-      "name": "hills-far",
-      "transform_3d": {
-        "position": [
-          10.0,
-          5.625,
-          -2.0
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          20.0,
-          11.25,
-          1
-        ]
-      },
-      "components": {
-        "sindri.sprite": {
-          "texture": "textures/hills-far.png",
-          "layer": -20,
-          "unlit": true
-        }
-      }
-    },
-    {
-      "id": "hills-near",
-      "name": "hills-near",
-      "transform_3d": {
-        "position": [
-          10.0,
-          5.625,
-          -1.0
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          20.0,
-          11.25,
-          1
-        ]
-      },
-      "components": {
-        "sindri.sprite": {
-          "texture": "textures/hills-near.png",
-          "layer": -10,
-          "unlit": true
-        }
-      }
-    },
-    {
-      "id": "menu",
-      "name": "menu",
-      "transform_3d": {
-        "position": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          1.0,
-          1.6,
-          1
-        ]
-      },
-      "components": {
-        "sindri.ui.layout": {
-          "direction": "column",
-          "spacing": 0.03,
-          "justify": "center",
-          "align": "center"
-        }
-      }
-    },
-    {
-      "id": "heading",
-      "name": "heading",
-      "transform_3d": {
-        "position": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          1.4,
-          0.10400000000000001,
-          1
-        ]
-      },
-      "components": {
-        "sindri.ui.text": {
-          "anchor": "center",
-          "color": [
-            1.0,
-            0.76,
-            0.36,
-            1.0
-          ],
-          "font": "fonts/Inter.ttf",
-          "font_size": 0.08,
-          "line_height": 0.096,
-          "layer": 100,
-          "text": "Settings",
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.004
-            ],
-            "color": [
-              0.0,
-              0.0,
-              0.0,
-              0.55
-            ],
-            "softness": 0.003
-          },
-          "bold": true,
-          "line_align": "center"
-        }
-      },
-      "parent": "menu"
-    },
-    {
-      "id": "music-value",
-      "name": "music-value",
-      "transform_3d": {
-        "position": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          1.4,
-          0.065,
-          1
-        ]
-      },
-      "components": {
-        "sindri.ui.text": {
-          "anchor": "center",
-          "color": [
-            0.96,
-            0.93,
-            0.84,
-            1.0
-          ],
-          "font": "fonts/Inter.ttf",
-          "font_size": 0.05,
-          "line_height": 0.06,
-          "layer": 100,
-          "text": "Music 100",
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.004
-            ],
-            "color": [
-              0.0,
-              0.0,
-              0.0,
-              0.55
-            ],
-            "softness": 0.003
-          },
-          "bold": true,
-          "line_align": "center"
-        }
-      },
-      "parent": "menu"
-    },
-    {
-      "id": "music-down",
-      "name": "music-down",
-      "parent": "menu",
-      "transform_3d": {
-        "position": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          0.62,
-          0.095,
-          1
-        ]
-      },
-      "components": {
-        "sindri.ui.shape": {
-          "kind": "rect",
-          "fill": [
-            0.09,
-            0.08,
-            0.2,
-            0.92
-          ],
-          "anchor": "center",
-          "layer": 90
-        },
-        "sindri.ui.button": {
-          "label": "Music down",
-          "autofocus": false,
-          "disabled": false
-        },
-        "sindri.ui.layout": {
-          "direction": "row",
-          "spacing": 0.02,
-          "justify": "center",
-          "align": "center"
-        }
-      }
-    },
-    {
-      "id": "music-down-label",
-      "name": "music-down-label",
-      "transform_3d": {
-        "position": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          0.558,
-          0.07600000000000001,
-          1
-        ]
-      },
-      "components": {
-        "sindri.ui.text": {
-          "anchor": "center",
-          "color": [
-            0.96,
-            0.93,
-            0.84,
-            1.0
-          ],
-          "font": "fonts/Inter.ttf",
-          "font_size": 0.05,
-          "line_height": 0.06,
-          "layer": 95,
-          "text": "Music down",
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.004
-            ],
-            "color": [
-              0.0,
-              0.0,
-              0.0,
-              0.55
-            ],
-            "softness": 0.003
-          },
-          "bold": true,
-          "line_align": "center"
-        }
-      },
-      "parent": "music-down"
-    },
-    {
-      "id": "music-up",
-      "name": "music-up",
-      "parent": "menu",
-      "transform_3d": {
-        "position": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          0.62,
-          0.095,
-          1
-        ]
-      },
-      "components": {
-        "sindri.ui.shape": {
-          "kind": "rect",
-          "fill": [
-            0.09,
-            0.08,
-            0.2,
-            0.92
-          ],
-          "anchor": "center",
-          "layer": 90
-        },
-        "sindri.ui.button": {
-          "label": "Music up",
-          "autofocus": false,
-          "disabled": false
-        },
-        "sindri.ui.layout": {
-          "direction": "row",
-          "spacing": 0.02,
-          "justify": "center",
-          "align": "center"
-        }
-      }
-    },
-    {
-      "id": "music-up-label",
-      "name": "music-up-label",
-      "transform_3d": {
-        "position": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          0.558,
-          0.07600000000000001,
-          1
-        ]
-      },
-      "components": {
-        "sindri.ui.text": {
-          "anchor": "center",
-          "color": [
-            0.96,
-            0.93,
-            0.84,
-            1.0
-          ],
-          "font": "fonts/Inter.ttf",
-          "font_size": 0.05,
-          "line_height": 0.06,
-          "layer": 95,
-          "text": "Music up",
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.004
-            ],
-            "color": [
-              0.0,
-              0.0,
-              0.0,
-              0.55
-            ],
-            "softness": 0.003
-          },
-          "bold": true,
-          "line_align": "center"
-        }
-      },
-      "parent": "music-up"
-    },
-    {
-      "id": "effects-value",
-      "name": "effects-value",
-      "transform_3d": {
-        "position": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          1.4,
-          0.065,
-          1
-        ]
-      },
-      "components": {
-        "sindri.ui.text": {
-          "anchor": "center",
-          "color": [
-            0.96,
-            0.93,
-            0.84,
-            1.0
-          ],
-          "font": "fonts/Inter.ttf",
-          "font_size": 0.05,
-          "line_height": 0.06,
-          "layer": 100,
-          "text": "Effects 100",
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.004
-            ],
-            "color": [
-              0.0,
-              0.0,
-              0.0,
-              0.55
-            ],
-            "softness": 0.003
-          },
-          "bold": true,
-          "line_align": "center"
-        }
-      },
-      "parent": "menu"
-    },
-    {
-      "id": "effects-down",
-      "name": "effects-down",
-      "parent": "menu",
-      "transform_3d": {
-        "position": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          0.62,
-          0.095,
-          1
-        ]
-      },
-      "components": {
-        "sindri.ui.shape": {
-          "kind": "rect",
-          "fill": [
-            0.09,
-            0.08,
-            0.2,
-            0.92
-          ],
-          "anchor": "center",
-          "layer": 90
-        },
-        "sindri.ui.button": {
-          "label": "Effects down",
-          "autofocus": false,
-          "disabled": false
-        },
-        "sindri.ui.layout": {
-          "direction": "row",
-          "spacing": 0.02,
-          "justify": "center",
-          "align": "center"
-        }
-      }
-    },
-    {
-      "id": "effects-down-label",
-      "name": "effects-down-label",
-      "transform_3d": {
-        "position": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          0.558,
-          0.07600000000000001,
-          1
-        ]
-      },
-      "components": {
-        "sindri.ui.text": {
-          "anchor": "center",
-          "color": [
-            0.96,
-            0.93,
-            0.84,
-            1.0
-          ],
-          "font": "fonts/Inter.ttf",
-          "font_size": 0.05,
-          "line_height": 0.06,
-          "layer": 95,
-          "text": "Effects down",
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.004
-            ],
-            "color": [
-              0.0,
-              0.0,
-              0.0,
-              0.55
-            ],
-            "softness": 0.003
-          },
-          "bold": true,
-          "line_align": "center"
-        }
-      },
-      "parent": "effects-down"
-    },
-    {
-      "id": "effects-up",
-      "name": "effects-up",
-      "parent": "menu",
-      "transform_3d": {
-        "position": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          0.62,
-          0.095,
-          1
-        ]
-      },
-      "components": {
-        "sindri.ui.shape": {
-          "kind": "rect",
-          "fill": [
-            0.09,
-            0.08,
-            0.2,
-            0.92
-          ],
-          "anchor": "center",
-          "layer": 90
-        },
-        "sindri.ui.button": {
-          "label": "Effects up",
-          "autofocus": false,
-          "disabled": false
-        },
-        "sindri.ui.layout": {
-          "direction": "row",
-          "spacing": 0.02,
-          "justify": "center",
-          "align": "center"
-        }
-      }
-    },
-    {
-      "id": "effects-up-label",
-      "name": "effects-up-label",
-      "transform_3d": {
-        "position": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          0.558,
-          0.07600000000000001,
-          1
-        ]
-      },
-      "components": {
-        "sindri.ui.text": {
-          "anchor": "center",
-          "color": [
-            0.96,
-            0.93,
-            0.84,
-            1.0
-          ],
-          "font": "fonts/Inter.ttf",
-          "font_size": 0.05,
-          "line_height": 0.06,
-          "layer": 95,
-          "text": "Effects up",
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.004
-            ],
-            "color": [
-              0.0,
-              0.0,
-              0.0,
-              0.55
-            ],
-            "softness": 0.003
-          },
-          "bold": true,
-          "line_align": "center"
-        }
-      },
-      "parent": "effects-up"
-    },
-    {
-      "id": "motion",
-      "name": "motion",
-      "parent": "menu",
-      "transform_3d": {
-        "position": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          0.8,
-          0.095,
-          1
-        ]
-      },
-      "components": {
-        "sindri.ui.shape": {
-          "kind": "rect",
-          "fill": [
-            0.09,
-            0.08,
-            0.2,
-            0.92
-          ],
-          "anchor": "center",
-          "layer": 90
-        },
-        "sindri.ui.button": {
-          "label": "Reduced motion: off",
-          "autofocus": false,
-          "disabled": false
-        },
-        "sindri.ui.layout": {
-          "direction": "row",
-          "spacing": 0.02,
-          "justify": "center",
-          "align": "center"
-        }
-      }
-    },
-    {
-      "id": "motion-label",
-      "name": "motion-label",
-      "transform_3d": {
-        "position": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          0.7200000000000001,
-          0.07600000000000001,
-          1
-        ]
-      },
-      "components": {
-        "sindri.ui.text": {
-          "anchor": "center",
-          "color": [
-            0.96,
-            0.93,
-            0.84,
-            1.0
-          ],
-          "font": "fonts/Inter.ttf",
-          "font_size": 0.05,
-          "line_height": 0.06,
-          "layer": 95,
-          "text": "Reduced motion: off",
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.004
-            ],
-            "color": [
-              0.0,
-              0.0,
-              0.0,
-              0.55
-            ],
-            "softness": 0.003
-          },
-          "bold": true,
-          "line_align": "center"
-        }
-      },
-      "parent": "motion"
-    },
-    {
-      "id": "back",
-      "name": "back",
-      "parent": "menu",
-      "transform_3d": {
-        "position": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          0.5,
-          0.095,
-          1
-        ]
-      },
-      "components": {
-        "sindri.ui.shape": {
-          "kind": "rect",
-          "fill": [
-            0.09,
-            0.08,
-            0.2,
-            0.92
-          ],
-          "anchor": "center",
-          "layer": 90
-        },
-        "sindri.ui.button": {
-          "label": "Back",
-          "autofocus": false,
-          "disabled": false
-        },
-        "sindri.ui.layout": {
-          "direction": "row",
-          "spacing": 0.02,
-          "justify": "center",
-          "align": "center"
-        }
-      }
-    },
-    {
-      "id": "back-label",
-      "name": "back-label",
-      "transform_3d": {
-        "position": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          0.45,
-          0.07600000000000001,
-          1
-        ]
-      },
-      "components": {
-        "sindri.ui.text": {
-          "anchor": "center",
-          "color": [
-            0.96,
-            0.93,
-            0.84,
-            1.0
-          ],
-          "font": "fonts/Inter.ttf",
-          "font_size": 0.05,
-          "line_height": 0.06,
-          "layer": 95,
-          "text": "Back",
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.004
-            ],
-            "color": [
-              0.0,
-              0.0,
-              0.0,
-              0.55
-            ],
-            "softness": 0.003
-          },
-          "bold": true,
-          "line_align": "center"
-        }
-      },
-      "parent": "back"
-    },
-    {
-      "id": "shell",
-      "name": "Shell",
-      "components": {
-        "sindri.script": {
-          "source": "scripts/shell.decay",
-          "script": "Settings",
-          "properties": {}
-        }
-      }
+ "format_version": 10,
+ "metadata": {
+  "name": "Settings"
+ },
+ "entities": [
+  {
+   "id": "camera",
+   "name": "Camera",
+   "transform_3d": {
+    "position": [
+     10,
+     5.625,
+     10
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.camera": {
+     "projection": "orthographic",
+     "vertical_size": 11.25,
+     "near": 0.1,
+     "far": 100,
+     "fit": "height"
     }
-  ]
+   }
+  },
+  {
+   "id": "environment",
+   "name": "environment",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.environment": {
+     "background": [
+      0.06,
+      0.07,
+      0.2,
+      1
+     ],
+     "shadows": {
+      "enabled": false,
+      "map_size": 1024,
+      "distance": 48,
+      "bias": 0.002
+     },
+     "lighting_2d": {
+      "enabled": true,
+      "ambient": [
+       0.7,
+       0.74,
+       0.98
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "physics",
+   "name": "physics",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.physics2d.world": {
+     "gravity": [
+      0,
+      -30
+     ],
+     "layers": [
+      "ground",
+      "hare",
+      "hazard",
+      "ice",
+      "ledge"
+     ]
+    },
+    "sindri.input.actions": {
+     "actions": [
+      {
+       "name": "run",
+       "kind": "axis",
+       "bindings": [
+        {
+         "axis": {
+          "negative": "key.ArrowLeft",
+          "positive": "key.ArrowRight"
+         }
+        },
+        {
+         "axis": {
+          "negative": "key.A",
+          "positive": "key.D"
+         }
+        },
+        "gamepad.axis.left_x",
+        {
+         "axis": {
+          "negative": "gamepad.dpad_left",
+          "positive": "gamepad.dpad_right"
+         }
+        }
+       ]
+      },
+      {
+       "name": "look",
+       "kind": "axis",
+       "bindings": [
+        {
+         "axis": {
+          "negative": "key.ArrowDown",
+          "positive": "key.ArrowUp"
+         }
+        },
+        {
+         "axis": {
+          "negative": "key.S",
+          "positive": "key.W"
+         }
+        },
+        {
+         "axis": {
+          "negative": "gamepad.dpad_down",
+          "positive": "gamepad.dpad_up"
+         }
+        },
+        "gamepad.axis.left_y"
+       ]
+      },
+      {
+       "name": "jump",
+       "kind": "button",
+       "bindings": [
+        "key.Space",
+        "key.Z",
+        "key.K",
+        "gamepad.south"
+       ]
+      },
+      {
+       "name": "dash",
+       "kind": "button",
+       "bindings": [
+        "key.X",
+        "key.J",
+        "key.ShiftLeft",
+        "key.ShiftRight",
+        "gamepad.west",
+        "gamepad.right_bumper"
+       ]
+      },
+      {
+       "name": "back",
+       "kind": "button",
+       "bindings": [
+        "key.Escape",
+        "key.P",
+        "gamepad.start"
+       ]
+      },
+      {
+       "name": "map",
+       "kind": "button",
+       "bindings": [
+        "key.M",
+        "key.Tab",
+        "gamepad.select"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "sky",
+   "name": "sky",
+   "transform_3d": {
+    "position": [
+     10,
+     5.625,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/frostwood-sky.png",
+     "size": [
+      40,
+      25
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -40,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    }
+   }
+  },
+  {
+   "id": "far",
+   "name": "far",
+   "transform_3d": {
+    "position": [
+     10,
+     5.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {}
+  },
+  {
+   "id": "far-0",
+   "name": "far-0",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/frostwood-far.png",
+     "size": [
+      40.01,
+      18
+     ],
+     "offset": [
+      -40,
+      1.2
+     ],
+     "layer": -30,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    }
+   },
+   "parent": "far"
+  },
+  {
+   "id": "far-1",
+   "name": "far-1",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/frostwood-far.png",
+     "size": [
+      40.01,
+      18
+     ],
+     "offset": [
+      0,
+      1.2
+     ],
+     "layer": -30,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    }
+   },
+   "parent": "far"
+  },
+  {
+   "id": "far-2",
+   "name": "far-2",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/frostwood-far.png",
+     "size": [
+      40.01,
+      18
+     ],
+     "offset": [
+      40,
+      1.2
+     ],
+     "layer": -30,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    }
+   },
+   "parent": "far"
+  },
+  {
+   "id": "mid",
+   "name": "mid",
+   "transform_3d": {
+    "position": [
+     10,
+     5.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {}
+  },
+  {
+   "id": "mid-0",
+   "name": "mid-0",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/frostwood-mid.png",
+     "size": [
+      40.01,
+      18
+     ],
+     "offset": [
+      -40,
+      1.2
+     ],
+     "layer": -28,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    }
+   },
+   "parent": "mid"
+  },
+  {
+   "id": "mid-1",
+   "name": "mid-1",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/frostwood-mid.png",
+     "size": [
+      40.01,
+      18
+     ],
+     "offset": [
+      0,
+      1.2
+     ],
+     "layer": -28,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    }
+   },
+   "parent": "mid"
+  },
+  {
+   "id": "mid-2",
+   "name": "mid-2",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/frostwood-mid.png",
+     "size": [
+      40.01,
+      18
+     ],
+     "offset": [
+      40,
+      1.2
+     ],
+     "layer": -28,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    }
+   },
+   "parent": "mid"
+  },
+  {
+   "id": "near",
+   "name": "near",
+   "transform_3d": {
+    "position": [
+     10,
+     5.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {}
+  },
+  {
+   "id": "near-0",
+   "name": "near-0",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/frostwood-near.png",
+     "size": [
+      40.01,
+      18
+     ],
+     "offset": [
+      -40,
+      1.2
+     ],
+     "layer": -26,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    }
+   },
+   "parent": "near"
+  },
+  {
+   "id": "near-1",
+   "name": "near-1",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/frostwood-near.png",
+     "size": [
+      40.01,
+      18
+     ],
+     "offset": [
+      0,
+      1.2
+     ],
+     "layer": -26,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    }
+   },
+   "parent": "near"
+  },
+  {
+   "id": "near-2",
+   "name": "near-2",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/frostwood-near.png",
+     "size": [
+      40.01,
+      18
+     ],
+     "offset": [
+      40,
+      1.2
+     ],
+     "layer": -26,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    }
+   },
+   "parent": "near"
+  },
+  {
+   "id": "weather",
+   "name": "weather",
+   "transform_3d": {
+    "position": [
+     10,
+     5.625,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.particles": {
+     "playing": true,
+     "texture": "textures/speck-puff.png",
+     "rate": 44,
+     "max": 400,
+     "lifetime": 8,
+     "lifetime_spread": 0.3,
+     "speed": 1.2,
+     "speed_spread": 0.6,
+     "direction": 250,
+     "spread": 30,
+     "shape": "box",
+     "shape_size": [
+      34,
+      16
+     ],
+     "gravity": [
+      0,
+      -0.12
+     ],
+     "drag": 0,
+     "size": 0.15,
+     "size_end": 0.13,
+     "space": "world",
+     "layer": 12,
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       0
+      ],
+      [
+       1,
+       1,
+       1,
+       0.85
+      ],
+      [
+       1,
+       1,
+       1,
+       0.85
+      ],
+      [
+       1,
+       1,
+       1,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      3,
+      4
+     ]
+    }
+   }
+  },
+  {
+   "id": "menu",
+   "name": "menu",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/shell.decay",
+     "script": "Settings",
+     "properties": {}
+    }
+   }
+  },
+  {
+   "id": "back-panel",
+   "name": "back-panel",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.5,
+     1.1,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.image": {
+     "texture": "textures/panel.png",
+     "anchor": "center",
+     "layer": 90,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "draw": "sliced",
+     "border_scale": 0.008
+    }
+   }
+  },
+  {
+   "id": "heading",
+   "name": "heading",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.38,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "anchor": "center",
+     "font": "fonts/PixelifySans.ttf",
+     "font_size": 0.12,
+     "line_height": 0.15,
+     "layer": 100,
+     "text": "SETTINGS",
+     "color": [
+      1.0,
+      0.72,
+      0.36,
+      1
+     ],
+     "bold": false,
+     "line_align": "center",
+     "outline": {
+      "color": [
+       0.08,
+       0.075,
+       0.16,
+       1
+      ],
+      "width": 0.0108
+     }
+    }
+   }
+  },
+  {
+   "id": "music-label",
+   "name": "music-label",
+   "transform_3d": {
+    "position": [
+     -0.42,
+     0.18,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "anchor": "center",
+     "font": "fonts/Jersey10.ttf",
+     "font_size": 0.0756,
+     "line_height": 0.0775,
+     "layer": 97,
+     "text": "MUSIC",
+     "color": [
+      1.0,
+      0.95,
+      0.84,
+      1
+     ],
+     "bold": false,
+     "line_align": "center",
+     "outline": {
+      "color": [
+       0.08,
+       0.075,
+       0.16,
+       1
+      ],
+      "width": 0.0056
+     }
+    }
+   }
+  },
+  {
+   "id": "music-track",
+   "name": "music-track",
+   "transform_3d": {
+    "position": [
+     0.27,
+     0.18,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     0.62,
+     0.075,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.06,
+      0.06,
+      0.15,
+      1
+     ],
+     "stroke": [
+      0.48,
+      0.32,
+      0.45,
+      1
+     ],
+     "stroke_width": 0.008,
+     "anchor": "center",
+     "layer": 95
+    }
+   }
+  },
+  {
+   "id": "music-bar",
+   "name": "music-bar",
+   "transform_3d": {
+    "position": [
+     0.27,
+     0.18,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     0.6,
+     0.055,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.image": {
+     "texture": "textures/white.png",
+     "anchor": "center",
+     "layer": 96,
+     "tint": [
+      0.93,
+      0.42,
+      0.22,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "music",
+   "name": "music",
+   "transform_3d": {
+    "position": [
+     0.27,
+     0.18,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     0.62,
+     0.12,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0,
+      0,
+      0,
+      0.004
+     ],
+     "stroke": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke_width": 0,
+     "anchor": "center",
+     "layer": 98
+    },
+    "sindri.ui.slider": {
+     "label": "Music",
+     "min": 0,
+     "max": 1,
+     "step": 0.1,
+     "value": 0.7,
+     "orientation": "horizontal",
+     "autofocus": true,
+     "disabled": false
+    }
+   }
+  },
+  {
+   "id": "effects-label",
+   "name": "effects-label",
+   "transform_3d": {
+    "position": [
+     -0.42,
+     0.03,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "anchor": "center",
+     "font": "fonts/Jersey10.ttf",
+     "font_size": 0.0756,
+     "line_height": 0.0775,
+     "layer": 97,
+     "text": "SOUNDS",
+     "color": [
+      1.0,
+      0.95,
+      0.84,
+      1
+     ],
+     "bold": false,
+     "line_align": "center",
+     "outline": {
+      "color": [
+       0.08,
+       0.075,
+       0.16,
+       1
+      ],
+      "width": 0.0056
+     }
+    }
+   }
+  },
+  {
+   "id": "effects-track",
+   "name": "effects-track",
+   "transform_3d": {
+    "position": [
+     0.27,
+     0.03,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     0.62,
+     0.075,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.06,
+      0.06,
+      0.15,
+      1
+     ],
+     "stroke": [
+      0.48,
+      0.32,
+      0.45,
+      1
+     ],
+     "stroke_width": 0.008,
+     "anchor": "center",
+     "layer": 95
+    }
+   }
+  },
+  {
+   "id": "effects-bar",
+   "name": "effects-bar",
+   "transform_3d": {
+    "position": [
+     0.27,
+     0.03,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     0.6,
+     0.055,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.image": {
+     "texture": "textures/white.png",
+     "anchor": "center",
+     "layer": 96,
+     "tint": [
+      0.93,
+      0.42,
+      0.22,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "effects",
+   "name": "effects",
+   "transform_3d": {
+    "position": [
+     0.27,
+     0.03,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     0.62,
+     0.12,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0,
+      0,
+      0,
+      0.004
+     ],
+     "stroke": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke_width": 0,
+     "anchor": "center",
+     "layer": 98
+    },
+    "sindri.ui.slider": {
+     "label": "Sounds",
+     "min": 0,
+     "max": 1,
+     "step": 0.1,
+     "value": 0.7,
+     "orientation": "horizontal",
+     "autofocus": false,
+     "disabled": false
+    }
+   }
+  },
+  {
+   "id": "motion",
+   "name": "motion",
+   "transform_3d": {
+    "position": [
+     0.0,
+     -0.15,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     0.94,
+     0.13,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.image": {
+     "texture": "textures/plate.png",
+     "anchor": "center",
+     "layer": 95,
+     "draw": "sliced",
+     "border_scale": 0.006,
+     "tint": [
+      0.045,
+      0.045,
+      0.16,
+      0.96
+     ]
+    },
+    "sindri.ui.button": {
+     "label": "SCREEN SHAKE: ON",
+     "autofocus": false,
+     "disabled": false
+    },
+    "sindri.script": {
+     "source": "scripts/shell.decay",
+     "script": "Button",
+     "properties": {}
+    }
+   }
+  },
+  {
+   "id": "motion-label",
+   "name": "motion-label",
+   "transform_3d": {
+    "position": [
+     0.0,
+     -0.15,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "anchor": "center",
+     "font": "fonts/Jersey10.ttf",
+     "font_size": 0.0756,
+     "line_height": 0.0775,
+     "layer": 97,
+     "text": "SCREEN SHAKE: ON",
+     "color": [
+      1.0,
+      0.95,
+      0.84,
+      1
+     ],
+     "bold": false,
+     "line_align": "center",
+     "outline": {
+      "color": [
+       0.08,
+       0.075,
+       0.16,
+       1
+      ],
+      "width": 0.0056
+     }
+    }
+   }
+  },
+  {
+   "id": "back",
+   "name": "back",
+   "transform_3d": {
+    "position": [
+     0.0,
+     -0.36,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     0.5,
+     0.13,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.image": {
+     "texture": "textures/plate.png",
+     "anchor": "center",
+     "layer": 95,
+     "draw": "sliced",
+     "border_scale": 0.006,
+     "tint": [
+      0.045,
+      0.045,
+      0.16,
+      0.96
+     ]
+    },
+    "sindri.ui.button": {
+     "label": "BACK",
+     "autofocus": false,
+     "disabled": false
+    },
+    "sindri.script": {
+     "source": "scripts/shell.decay",
+     "script": "Button",
+     "properties": {}
+    }
+   }
+  },
+  {
+   "id": "back-label",
+   "name": "back-label",
+   "transform_3d": {
+    "position": [
+     0.0,
+     -0.36,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "anchor": "center",
+     "font": "fonts/Jersey10.ttf",
+     "font_size": 0.0805,
+     "line_height": 0.0825,
+     "layer": 97,
+     "text": "BACK",
+     "color": [
+      1.0,
+      0.95,
+      0.84,
+      1
+     ],
+     "bold": false,
+     "line_align": "center",
+     "outline": {
+      "color": [
+       0.08,
+       0.075,
+       0.16,
+       1
+      ],
+      "width": 0.0059
+     }
+    }
+   }
+  }
+ ]
 }

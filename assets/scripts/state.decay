@@ -1,0 +1,60 @@
+// What a run shares. The hare publishes where it is, first of every script in
+// a step, and everything that can meet it reads the same numbers. It outlives
+// the areas: only what the hare sets as it arrives starts over in each.
+state Run {
+    var x: number = 0.0;
+    var y: number = 0.0;
+    var vx: number = 0.0;
+    var vy: number = 0.0;
+    var facing: number = 1.0;
+    var grounded: bool = false;
+    var dashing: bool = false;
+    var dash_ready: bool = false;
+    var spark_ready: bool = false;
+    // What the hare has found it can do.
+    var can_dash: bool = false;
+    var can_claws: bool = false;
+    var can_spark: bool = false;
+    var can_coat: bool = false;
+    // Hits left, out of how many. Hearts found add to the most.
+    var warmth: number = 0.0;
+    var warmth_most: number = 3.0;
+    var hearts: number = 0.0;
+    // Cinders toward the next bit of warmth.
+    var cinders: number = 0.0;
+    var hurts: number = 0.0;
+    var falls: number = 0.0;
+    // Out of play for a moment: burnt, or home at the last hearth, or reading.
+    var out: bool = false;
+    var spared: bool = false;
+    var home: bool = false;
+    var reading: bool = false;
+    // Where the hare was last on firm ground.
+    var safe_x: number = 0.0;
+    var safe_y: number = 0.0;
+    // Between areas: which is next, by number, and how the hare comes into it.
+    var leaving: bool = false;
+    var next: number = 0.0;
+    var arrive: bool = false;
+    var arrive_x: number = 0.0;
+    var arrive_y: number = 0.0;
+    var arrive_vx: number = 0.0;
+    var arrive_vy: number = 0.0;
+    // The area being played, and where its corner is in the world.
+    var area: number = 0.0;
+    var area_x: number = 0.0;
+    var area_y: number = 0.0;
+    // Seconds this area's machinery has run. It never stops, so everything
+    // that moves can be worked out from it.
+    var clock: number = 0.0;
+    // Seconds played since the last save.
+    var time: number = 0.0;
+    // Asked of the camera: shake now, and jump to the hare rather than glide.
+    var shake: number = 0.0;
+    var cut: bool = true;
+    // The last thing a person used was a finger, so the thumb controls show.
+    var touch: bool = false;
+}
+
+// The hare is back on firm ground after a hit.
+event Rekindled();

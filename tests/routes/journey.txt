@@ -1,0 +1,15 @@
+// The whole game, every heart and every hearth, one visit to a line.
+// See `Visit` in src/solver.rs; the numbers are tiles.
+frost from start: 41,30 50,20 gift 83,20 100,20 124,28 exit:crossing
+crossing from frost with dash: hearth 40,6 8,6 exit:hollow
+hollow from crossing with dash: 99,22 85,30 71,23 54,21 49,33 31,31 hearth gift 37,12 110,3 exit:drip
+drip from hollow with dash claws: 12,54 exit:works
+works from drip with dash claws: 27,22 44,17 54,24 76,16 91,11 124,22 hearth gift exit:mill
+mill from works with dash claws spark: hearth 119,14 91,3 100,3 59,6 49,13 exit:crossing
+crossing from mill with dash claws spark: 3,54 exit:hollow
+hollow from hearth with dash claws spark: exit:drip
+drip from hollow with dash claws spark: 12,36 9,44 27,12 hearth gift
+drip from hearth with dash claws spark coat: 4,59
+crossing from hearth with dash claws spark coat: 45,58 exit:peak
+peak from crossing with dash claws spark coat: 8,4 34,20 18,27 15,34 26,42 34,47 29,50 23,53 17,56 6,61 6,75 10,79 30,81 36,84 hearth
+frost from crossing with dash claws spark coat: 2,35
