@@ -18,6 +18,9 @@ const webgl2 = mode === 'webgl2';
 const engine = resolve(process.env.SINDRI_BROWSER ?? '../sindri-engine/scripts/browser');
 const { chromium } = createRequire(join(engine, 'here.js'))('playwright');
 const { imageStatistics } = await import(pathToFileURL(join(engine, 'png.mjs')).href);
+// Without a graphics card WebGPU takes seconds over a frame of the full size,
+// and a picture of the page waits for several. What it costs is its pixels.
+const [WIDTH, HEIGHT] = webgl2 ? [960, 540] : [480, 270];
 const BASE = '/platformer/';
 const SAVE = 'sindri.title.save';
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.wasm': 'application/wasm' };
@@ -49,7 +52,7 @@ const browser = await chromium.launch({
 });
 const problems = [];
 try {
-  const page = await browser.newPage({ viewport: { width: 960, height: 540 } });
+  const page = await browser.newPage({ viewport: { width: WIDTH, height: HEIGHT } });
   page.on('pageerror', (error) => problems.push(error.message));
   page.on('console', (line) => line.type() === 'error' && problems.push(line.text()));
   page.on('response', (r) => r.status() >= 400 && problems.push(`${r.status()} ${r.url()}`));
@@ -87,7 +90,7 @@ try {
   await page.reload();
   await page.waitForFunction(ready, null, { timeout: 90_000 });
   await page.waitForTimeout(500);
-  await page.mouse.click(480, 316);
+  await page.mouse.click(WIDTH * 0.5, HEIGHT * 0.585);
   await until('awake in the cold hearth', 'story_line_8_0', () => hold('Enter', 150));
   await page.keyboard.down('ArrowRight');
   await until('through the kitchen', 'story_line_8_1', () => page.waitForTimeout(250));
