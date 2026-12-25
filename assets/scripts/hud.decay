@@ -25,6 +25,7 @@ script Hud {
     var title_in: number = -1.0;
     var title_left: number = 0.0;
     var note_left: number = 0.0;
+    var told_for: number = 0.0;
     var drawn_left: number = 0.0;
     var cell_c: number = -1.0;
     var cell_r: number = -1.0;
@@ -73,6 +74,7 @@ script Hud {
         show_warmth(dt);
         mark_the_map();
         dry(dt);
+        if Run.can_flare && !Run.home && !Run.reading && !Save.flag("told_flare", false) { tell_flare(dt); }
         this.note_left = max(0.0, this.note_left - dt);
         World.set_active(World.find("hud-note"), this.note_left > 0.0 && !Run.reading);
         this.chime_left = max(0.0, this.chime_left - dt);
@@ -98,6 +100,17 @@ script Hud {
             Shell.travel = false;
             Scene.restart("map.scene");
         }
+    }
+
+    // How to flare, until the hare has done it or has had time to read it.
+    fn tell_flare(dt: number) {
+        this.told_for += dt;
+        var how: String = "C OR L";
+        if Run.touch { how = "FLAME BUTTON"; }
+        note(how + ": A FLARE, ANY WAY");
+        if Run.flares < 1.0 && this.told_for < 14.0 { return; }
+        Save.set_flag("told_flare", true);
+        this.note_left = 1.2;
     }
 
     // Nothing over the picture, while it is only to be looked at.
@@ -237,7 +250,7 @@ script Hud {
         if kind == 1.0 { how = "HOLD TO THE WALL, SPACE"; }
         if kind == 2.0 { how = "SPACE, TWICE"; }
         if Run.touch {
-            if kind == 0.0 { how = "THE SMALLER BUTTON"; }
+            if kind == 0.0 { how = "THE DASH BUTTON"; }
             if kind == 1.0 { how = "HOLD TO THE WALL, JUMP"; }
             if kind == 2.0 { how = "JUMP, TWICE"; }
         }
@@ -283,31 +296,44 @@ const TRAVEL: number = 0.12;
 script Thumbs {
     fn update(dt: number) {
         if Touch.count > 0.0 { Run.touch = true; }
-        if Action.pressed("jump") || Action.pressed("dash") || abs(Action.axis("run")) > 0.35 { Run.touch = false; }
+        if Action.pressed("jump") || Action.pressed("dash") || Action.pressed("flare") || abs(Action.axis("run")) > 0.35 { Run.touch = false; }
         let shown = Run.touch && !Run.home && !Run.reading;
-        for name in ["stick-ring", "stick-knob", "pad-jump", "pad-dash", "pad-jump-icon", "pad-dash-icon"] {
+        for name in ["stick-ring", "stick-knob", "pad-jump", "pad-dash", "pad-flare", "pad-jump-icon", "pad-dash-icon", "pad-flare-icon"] {
             World.set_active(World.find(name), shown);
         }
         if !shown { return; }
         World.set_active(World.find("pad-dash"), Run.can_dash);
         World.set_active(World.find("pad-dash-icon"), Run.can_dash);
-        var x: number = -Viewport.aspect + 0.46;
-        var y: number = -0.56;
+        World.set_active(World.find("pad-flare"), Run.can_flare);
+        World.set_active(World.find("pad-flare-icon"), Run.can_flare);
+        // On a screen held upright they are smaller, to leave some of it free.
+        let fits = clamp(Viewport.aspect * 1.15, 0.5, 1.0);
+        var x: number = -Viewport.aspect + 0.46 * fits;
+        var y: number = -1.0 + 0.44 * fits;
         var push: Vec2 = Vec2(0.0, 0.0);
         if Stick.held && Stick.anchor.x < 0.0 {
             x = Stick.anchor.x;
             y = Stick.anchor.y;
-            push = Vec2(Stick.x, -Stick.y) * TRAVEL;
+            push = Vec2(Stick.x, -Stick.y) * TRAVEL * fits;
         }
-        World.find("stick-ring").transform.position = Vec3(x, y, 0.0);
-        World.find("stick-knob").transform.position = Vec3(x + push.x, y + push.y, 0.0);
-        press("pad-jump", 1.0);
+        put("stick-ring", x, y, 0.42 * fits);
+        put("stick-knob", x + push.x, y + push.y, 0.18 * fits);
         var ready: number = 0.45;
         if Run.dash_ready { ready = 1.0; }
-        press("pad-dash", ready);
+        press("pad-jump", -0.27 * fits, 0.27 * fits, 0.38 * fits, 1.0);
+        press("pad-dash", -0.67 * fits, 0.38 * fits, 0.32 * fits, ready);
+        press("pad-flare", -0.33 * fits, 0.67 * fits, 0.3 * fits, 1.0);
     }
 
-    fn press(name: String, ready: number) {
+    fn put(name: String, x: number, y: number, size: number) {
+        let it = World.find(name);
+        it.transform.position = Vec3(x, y, 0.0);
+        it.transform.scale = Vec3(size, size, 1.0);
+    }
+
+    fn press(name: String, x: number, y: number, size: number, ready: number) {
+        put(name, x, y, size);
+        put(name + "-icon", x, y, size * 0.5);
         let pad = World.find(name);
         var solid: number = 0.55;
         if Ui.is_held(pad) { solid = 0.95; }

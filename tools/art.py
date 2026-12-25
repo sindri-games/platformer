@@ -9,6 +9,7 @@ import math
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+import dog
 from pixels import (TILE, blank, depth_in, ellipse, line, outline, paste, picture, put, ramp, rect, rgb, save,
                     smooth_noise, stones, strip)
 
@@ -275,6 +276,8 @@ def hare_poses(lit):
         ("cling", hare(lit, body=(14, 16.5), head=(16.8, 11), stretch=(4.6, 5.4), ears=((-4, -7), (-6, -5)), legs=((2, 3, 5.4, 6), (0, 4, 4.6, 8)), arms=((2.5, -1.5, 6.4, -4), (2, 0, 6, -1)), tail=(-5, 3))),
         ("proud", hare(lit, body=(13, 17), head=(17, 11), ears=((0, -8), (-3, -8)), legs=((1.5, 3, 1.5, 7.5), (-2.5, 3, -3, 7.5)), arms=((3.2, -0.5, 6.5, -5), (-3, -1, -6, -5)), eye="shut")),
         ("puff", puff()),
+        # Ears thrown forward, and the fire goes where they point.
+        ("flare", hare(lit, body=(12.6, 17.2), head=(18.2, 12.6), stretch=(5.9, 4.2), ears=((8, -5), (7, -2)), legs=((1.5, 3, 2.5, 7), (-3, 3, -5, 7)), arms=((3.5, 1, 7.5, 0.5),), tail=(-6.6, 1), **air)),
     ]
     return out
 
@@ -301,6 +304,27 @@ def flame(image, cx, foot, tall, wide, beat, colours="drow"):
             for x in range(math.floor(cx - half + sway), math.ceil(cx + half + sway)):
                 if abs(x + 0.5 - cx - sway) <= half:
                     put(image, x, foot - y, EMBER[ch])
+
+
+def flare():
+    """A burst of fire going to the right, over in four pictures: wide, wider, torn, and sparks."""
+    frames = []
+    for i, (near, far, open_, torn) in enumerate([(2, 20, 0.62, 0.0), (5, 33, 0.78, 0.12), (15, 36, 0.72, 0.4), (25, 37, 0.7, 0.62)]):
+        image = blank(40, 40)
+        for y in range(40):
+            for x in range(40):
+                dx, dy = x + 0.5, y + 0.5 - 20
+                r, a = math.hypot(dx, dy), math.atan2(dy, dx)
+                # Tongues, longer in the middle, that bend as they go.
+                tongue = 0.5 + 0.5 * math.sin(a * 11 + i * 1.9 + r * 0.16)
+                reach = near + (far - near) * (1 - (abs(a) / open_) ** 2 * 0.55) * (0.72 + 0.28 * tongue) if abs(a) < open_ else 0
+                if not near < r < reach or tongue < torn:
+                    continue
+                t = (r - near) / (reach - near)
+                heat = 1 - abs(a) / open_ * 0.75 - abs(t - 0.45) * 0.9 - i * 0.13
+                image[y, x] = (*EMBER["w" if heat > 0.62 else "y" if heat > 0.4 else "o" if heat > 0.1 else "r"], 255)
+        frames.append(image)
+    return strip(frames)
 
 
 def brazier():
@@ -439,6 +463,18 @@ def wisp():
         ellipse(image, 11.5, 14.5, 1.6, 1.4, rgb("2b2f70"))
         frames.append(outline(image, rgb("33479a")))
     return strip(frames)
+
+
+def frost_run():
+    """A ridge of ice with its teeth to the right."""
+    image = blank(28, 20)
+    for x, tall, wide in ((4, 6, 4), (9, 10, 4), (15, 15, 5), (21, 18, 5)):
+        for y in range(tall):
+            half = wide * (1 - y / tall) * 0.7
+            lean = y * 0.28
+            for k in range(math.floor(x + lean - half), math.ceil(x + lean + half)):
+                put(image, k, 18 - y, ICE["w"] if k > x + lean + half * 0.2 else ICE["l"] if k > x + lean - half * 0.4 else ICE["m"])
+    return outline(image, ICE["d"])
 
 
 def ice_block():
@@ -630,6 +666,9 @@ def icon(kind):
                 reach = 6 - abs(6 - y)
                 rect(image, x + reach, 5 + y, 4, 1, w)
             del k
+    elif kind == "flare":
+        rows = ["....#.....", "....##....", "...###....", "...####...", "..#####.#.", ".######.##", ".#########", "##########", "####..####", "###....###", "###....###", ".###..###.", "..######.."]
+        paste(image, picture(rows, {"#": w}), 7, 5)
     elif kind == "pause":
         rect(image, 7, 5, 3, 14, w)
         rect(image, 14, 5, 3, 14, w)
@@ -755,6 +794,9 @@ def everything(levels, fonts):
     flames = ["cold", "lit-0", "lit-1", "lit-2", "lit-3"]
     sheet("brazier", brazier(), flames)
     sheet("hearth", hearth(), flames)
+    sheet("flare", flare(), [f"burn-{i}" for i in range(4)])
+    out["frost-run"] = frost_run()
+    sheet("dog", dog.sheet(), dog.NAMES)
     sheet("cinder", cinder(), [f"burn-{i}" for i in range(6)])
     sheet("coal", coal(), [f"burn-{i}" for i in range(4)])
     sheet("frostling", frostling(), [f"walk-{i}" for i in range(4)])
@@ -779,7 +821,7 @@ def everything(levels, fonts):
     grey = ember[..., :3].mean(axis=-1, keepdims=True) * 0.3
     ember[..., :3] = np.round(grey + np.array([22, 24, 52])).astype(np.uint8)
     out["ember-out"] = ember
-    for kind in ("jump", "dash", "pause", "map"):
+    for kind in ("jump", "dash", "flare", "pause", "map"):
         out[f"icon-{kind}"] = icon(kind)
     return out, sheets
 

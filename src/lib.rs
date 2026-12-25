@@ -89,6 +89,7 @@ impl Run {
             ("arrive_y", y),
             ("arrive_vx", vx),
             ("arrive_vy", vy),
+            ("can_flare", f32::from(u8::from(found.flare))),
             ("can_dash", f32::from(u8::from(found.dash))),
             ("can_claws", f32::from(u8::from(found.claws))),
             ("can_spark", f32::from(u8::from(found.spark))),
@@ -105,6 +106,7 @@ impl Run {
     pub fn found(&self) -> Found {
         let can = |name: &str| self.shared(&format!("can_{name}")) > 0.5;
         Found {
+            flare: can("flare"),
             dash: can("dash"),
             claws: can("claws"),
             spark: can("spark"),
@@ -184,6 +186,7 @@ impl Run {
         self.key(Key::ArrowDown, pad.y < 0);
         self.key(Key::Space, pad.jump);
         self.key(Key::X, pad.dash);
+        self.key(Key::C, pad.flare);
     }
 
     /// The scene being played.

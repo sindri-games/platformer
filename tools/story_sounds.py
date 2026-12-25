@@ -9,7 +9,8 @@ the road has pieces of it; the wood has only its notes, on bells; the village
 has the tune with the bass gone; and the hall, once it is lit, has all of it
 back. In the north there is its bass, walking, and in the caves what is left of
 it between the drips; the undercroft hums it; and where it is green it is two
-steps up, and in the major. One of them is only the wind.
+steps up, and in the major. In the mill's yard its bass runs. One of them is
+only the wind.
 """
 
 import subprocess
@@ -240,7 +241,29 @@ def music():
         lights = mix(48 * beat + 8, *[((at + 1) * beat, struck(scale(step + 14), 5.0, 0.07)) for at, step, _ in TUNE[::2]])
         return round_again(hall(tune + lights, 6.4, 0.66, 4000), 8.0)
 
-    return dict(house=house, road=road, wood=wood, wick=wick, warm=warm, wind=windy, north=north, caves=caves, works=works, peak=peak, under=under, green=green, lake=lake)
+    def yard():
+        # The bass of it again, and it is running.
+        beat = 0.36
+        thump = noise(0.3, 50, 190, 4, 0.004)
+        tick = noise(0.09, 900, 3600, 3, 0.002)
+        parts = []
+        for turn in range(4):
+            for bar, root in enumerate(BASS):
+                at = ((turn * 16 + bar) * 3) * beat
+                for k, (step, loud) in enumerate(((-14, 1.0), (-7, 0.5), (-10, 0.62), (-7, 0.5), (-14, 0.8), (-7, 0.5))):
+                    parts.append((at + k * beat / 2, felt(scale(root + step), 0.75, loud * 0.8)))
+                parts += [(at, thump * 0.85), (at + 1.5 * beat, thump * 0.5)]
+                if turn:
+                    parts += [(at + 2 * beat, tick * 0.22), (at + 2.5 * beat, tick * 0.13)]
+                if turn % 2 and bar % 2 == 0:
+                    parts.append((at, bowed(scale(root - 7), 6 * beat + 1.2, 1.1)))
+        # The tune over it at half the pace, so it takes two times through.
+        for at, step, long_ in TUNE:
+            parts.append(((96 + at * 2) * beat, struck(scale(step + 7), 2.4, 0.34)))
+            parts.append(((96 + at * 2) * beat, felt(scale(step), long_ * beat * 2 + 0.6, 0.7)))
+        return round_again(hall(mix(192 * beat + 4, *parts), 2.2, 0.3, 4200), 4.0) + wind(192 * beat, 0.3)
+
+    return dict(house=house, road=road, wood=wood, wick=wick, warm=warm, wind=windy, north=north, caves=caves, works=works, peak=peak, under=under, green=green, lake=lake, yard=yard)
 
 
 def effects():

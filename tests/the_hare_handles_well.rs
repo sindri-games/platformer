@@ -11,6 +11,7 @@ const REST: Pad = Pad {
     y: 0,
     jump: false,
     dash: false,
+    flare: false,
 };
 const RIGHT: Pad = Pad { x: 1, ..REST };
 const LEFT: Pad = Pad { x: -1, ..REST };
@@ -18,6 +19,7 @@ const JUMP: Pad = Pad { jump: true, ..REST };
 
 fn all() -> Found {
     Found {
+        flare: true,
         dash: true,
         claws: true,
         spark: true,
@@ -30,6 +32,16 @@ fn frost(x: f64, y: f64, found: Found) -> Run {
     let mut run = Run::open_area("frost", [x, y, 0.0, 0.0], found).unwrap();
     hold(&mut run, REST, 20);
     run
+}
+
+/// A flare, aimed.
+fn flare(x: i8, y: i8) -> Pad {
+    Pad {
+        x,
+        y,
+        flare: true,
+        ..REST
+    }
 }
 
 fn hold(run: &mut Run, pad: Pad, steps: u32) {
@@ -259,4 +271,71 @@ fn out_of_warmth_it_gets_up_at_the_last_fire() {
     hold(&mut run, REST, 10);
     assert!((run.hare()[0] - 50.5).abs() < 0.2, "{:?}", run.hare());
     assert!((run.shared("warmth") - run.shared("warmth_most")).abs() < 0.01);
+}
+
+#[test]
+fn a_flare_lights_a_fire_from_further_off_than_it_is_lit_by_touch() {
+    // The frostwood's brazier is at 100; its ledge ends short of it.
+    let lit = |found: Found| {
+        let mut run = frost(97.9, 21.43, found);
+        hold(&mut run, flare(1, 0), 6);
+        run.flag("brazier_1_1")
+    };
+    let mut without = all();
+    without.flare = false;
+    assert!(lit(all()) && !lit(without));
+}
+
+#[test]
+fn a_flare_melts_ice_once_there_is_an_ember_to_feed_it() {
+    // The pillar at the way into the mill, at 14.
+    let through = |dash: bool| {
+        let found = Found { dash, ..all() };
+        let mut run = Run::open_area("mill", [12.6, 5.43, 0.0, 0.0], found).unwrap();
+        hold(&mut run, REST, 10);
+        hold(&mut run, flare(1, 0), 4);
+        hold(&mut run, RIGHT, 24);
+        run.hare()[0] > 14.5
+    };
+    assert!(through(true) && !through(false));
+}
+
+#[test]
+fn a_flare_aimed_below_at_a_foe_throws_the_hare_up() {
+    // One of the frostlings of the mill, and the hare falling at it.
+    let mill = platformer::area("mill");
+    let foe = mill.foes.iter().find(|f| f.walks).expect("a frostling");
+    let [x, y] = foe.at(0.3);
+    let mut run = Run::open_area("mill", [x, y + 3.2, 0.0, 0.0], all()).unwrap();
+    hold(&mut run, REST, 1);
+    until(&mut run, REST, "near", |r| f64::from(r.hare()[1]) < y + 2.0);
+    assert!(run.shared("vy") < -5.0);
+    until(&mut run, flare(0, -1), "thrown", |r| r.shared("vy") > 9.0);
+    assert!(run.shared("hurts") < 0.5);
+}
+
+#[test]
+fn a_flare_does_not_move_the_hare_or_come_twice_at_once() {
+    let mut run = frost(98.0, 21.43, all());
+    let from = run.hare();
+    let before = run.shared("flares");
+    for i in 0..30 {
+        // Pressed again and again, as fast as anyone could.
+        hold(&mut run, if i % 2 == 0 { flare(0, 0) } else { REST }, 1);
+    }
+    assert!((run.shared("flares") - before - 2.0).abs() < 0.1);
+    assert!((run.hare()[0] - from[0]).abs() < 0.01);
+}
+
+#[test]
+fn the_first_fire_out_of_doors_gives_the_flare_and_an_old_save_has_it() {
+    let mut run = Run::open_area("road", [122.0, 12.43, 0.0, 0.0], Found::default()).unwrap();
+    hold(&mut run, REST, 10);
+    assert!(run.shared("can_flare") < 0.5);
+    until(&mut run, RIGHT, "lit", |r| r.shared("can_flare") > 0.5);
+    assert!(run.flag("found_flare"));
+    let mut old = Run::open_area("frost", [98.0, 21.43, 0.0, 0.0], Found::default()).unwrap();
+    old.saved_before(&[("found_dash", sindri_core::SaveValue::Flag(true))]);
+    old.wait(0.1);
+    assert!(old.shared("can_flare") > 0.5);
 }

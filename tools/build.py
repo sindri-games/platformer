@@ -30,7 +30,7 @@ BORDERS = {"panel": [6, 6, 6, 6], "ice": [6, 6, 6, 6], "thin-ice": [6, 0, 6, 0],
 
 def sheet(name, names, image):
     height, width = image.shape[:2]
-    rows = 2 if name == "hare" else len(names) // 16 if name == "map" else 1
+    rows = 2 if name == "hare" else 3 if name == "dog" else len(names) // 16 if name == "map" else 1
     out = {"format_version": 1, "size": [width, height], "anchor": "center",
            "grid": {"columns": len(names) // rows, "rows": rows, "names": names}}
     if name in BORDERS:

@@ -54,6 +54,7 @@ fn the_opening_goes_from_waking_to_the_way_back_up_the_well() {
 #[test]
 fn the_last_of_seven_fires_brings_the_mountain_down_to_the_crossing() {
     let all = Found {
+        flare: true,
         dash: true,
         claws: true,
         spark: true,

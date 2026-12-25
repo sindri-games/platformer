@@ -74,6 +74,7 @@ def bindings():
         {"name": "look", "kind": "axis", "bindings": [axis("key.ArrowDown", "key.ArrowUp"), axis("key.S", "key.W"), axis("gamepad.dpad_down", "gamepad.dpad_up"), "gamepad.axis.left_y"]},
         {"name": "jump", "kind": "button", "bindings": ["key.Space", "key.Z", "key.K", "gamepad.south"]},
         {"name": "dash", "kind": "button", "bindings": ["key.X", "key.J", "key.ShiftLeft", "key.ShiftRight", "gamepad.west", "gamepad.right_bumper"]},
+        {"name": "flare", "kind": "button", "bindings": ["key.C", "key.L", "gamepad.east", "gamepad.right_trigger"]},
         {"name": "back", "kind": "button", "bindings": ["key.Escape", "key.P", "gamepad.start"]},
         {"name": "map", "kind": "button", "bindings": ["key.M", "key.Tab", "gamepad.select"]},
     ]}}
@@ -100,7 +101,7 @@ def hare(level):
     x, y = level.start or level.hearth or next(iter(level.braziers), (level.width / 2, level.height - 1.0))
     run = [f"run-{i}" for i in range(8)]
     poses = {"idle": (["idle-0", "idle-1", "idle-0", "idle-1", "idle-0", "idle-3", "idle-0", "idle-2"], 0.42), "run": (run, 0.045)}
-    for one in ("jump", "hang", "fall", "land", "dash", "cling", "proud"):
+    for one in ("jump", "hang", "fall", "land", "dash", "cling", "proud", "flare"):
         poses[one] = ([one], 0.1)
     for key, (frames, pace) in list(poses.items()):
         poses[f"spent-{key}"] = ([f"spent-{f}" for f in frames], pace)
@@ -117,6 +118,7 @@ def hare(level):
         thing("hare-light", light(WARM, 1.15, 5.2, 0.1, 1.5), parent="hare"),
         thing("hare-sparks", flecks(speed=5, glow=True), parent="hare"),
         thing("hare-smoke", flecks("speck-puff", lifetime=0.6, speed=1.0, gravity=[0, 2], size=0.2, size_end=0.5, colors=[[0.7, 0.72, 0.85, 0.7], [0.5, 0.52, 0.7, 0]], layer=5), parent="hare"),
+        thing("flare", {**sprite("flare.png#burn-0", 2.5, 2.5, 7, unlit=True, tint=[1, 1, 1, 0]), **clips("burn-0", **{f"burn-{i}": ([f"burn-{i}"], 1) for i in range(4)}), **light(WARM, 0, 6.5), **script("hare-picture", "Flare")}, x, y),
         thing("lookout", script("view", "Lookout"), x, y),
     ]
     for i in range(6):
@@ -234,7 +236,7 @@ def thumb_pads():
         picture("stick-ring", "disc", 0.42, 0.42, -1.3, -0.56, layer=96, off=True, tint=[0.8, 0.85, 1, 0.45]),
         picture("stick-knob", "knob", 0.18, 0.18, -1.3, -0.56, layer=97, off=True, tint=[1, 0.95, 0.85, 0.8]),
     ]
-    for name, icon, x, y, size in (("pad-jump", "jump", -0.27, 0.27, 0.38), ("pad-dash", "dash", -0.67, 0.38, 0.32)):
+    for name, icon, x, y, size in (("pad-jump", "jump", -0.27, 0.27, 0.38), ("pad-dash", "dash", -0.67, 0.38, 0.32), ("pad-flare", "flare", -0.33, 0.67, 0.3)):
         out.append(thing(name, {"sindri.ui.image": {"texture": "textures/disc.png", "anchor": "bottom_right", "layer": 96, "tint": [1, 0.55, 0.3, 0.55]},
                                 "sindri.ui.button": {"label": icon.title(), "autofocus": False, "disabled": False}}, x, y, size, size, off=True))
         out.append(picture(f"{name}-icon", f"icon-{icon}", size * 0.5, size * 0.5, x, y, "bottom_right", 97, off=True))

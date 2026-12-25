@@ -14,11 +14,16 @@ how it is made.
   run it again rather than editing its output.
 - It is one world and one save. What is saved is listed at the top of
   `shell.decay`; `join_saves` there carries over saves from when there were two
-  games, and must keep doing so. The opening has no powers and few words, and is
+  games, and must keep doing so. The opening has nothing to fight and few words, and is
   judged by how it looks and feels: take pictures with
   `sindri play run . --scene road.scene --shots DIR`.
 - The mountain is not evil, it is cold. What is written follows from that, says
   little, and never explains.
+- What is fought is not evil either: it froze while it was still doing what it
+  loved. It is warmed, not killed, and is somewhere in the world afterwards.
+  Everything it does is told by how it stands before it comes. `tests/the_dog.rs`
+  plays the miller's dog by watching it, as a person would. The mountain is
+  never a fight.
 - After a change to `hare.decay` or to an area, run
   `cargo run --release --bin solve` to find the ways through again (name visits
   by number to do only those), and `cargo run --release --bin solve -- gates` to

@@ -18,6 +18,12 @@ const RUN: f64 = 8.0;
 const JUMP: f64 = 15.0;
 const DASH: f64 = 20.0;
 const DASH_TIME: f64 = 0.145;
+/// The flare: how long it burns, how soon there can be another, how far off
+/// its middle is and how far it reaches from there.
+const FLARE_TIME: f64 = 0.11;
+const FLARE_REST: f64 = 0.295;
+const FLARE_AWAY: f64 = 1.1;
+const FLARE_HALF: f64 = 0.75;
 const COYOTE: f64 = 0.095;
 const BUFFER: f64 = 0.12;
 /// How near a coal the hare catches it, dashing or not.
@@ -73,6 +79,7 @@ pub struct Exit {
 #[derive(Clone, Copy, Debug, Default)]
 #[allow(clippy::struct_excessive_bools)]
 pub struct Found {
+    pub flare: bool,
     pub dash: bool,
     pub claws: bool,
     pub spark: bool,
@@ -144,6 +151,7 @@ pub struct Pad {
     pub y: i8,
     pub jump: bool,
     pub dash: bool,
+    pub flare: bool,
 }
 
 /// Where a run is. Small and flat, because a search keeps a great many.
@@ -181,6 +189,13 @@ pub struct State {
     wall_side: f64,
     pub wall_last: f64,
     lock: f64,
+    pub flare_rest: f64,
+    flare_buffer: f64,
+    flare_left: f64,
+    flare_way: [f64; 2],
+    /// The middle of the flare, while it burns.
+    flaring: Option<[f64; 2]>,
+    sliding: bool,
     dash_rest: f64,
     dash_x: f64,
     dash_y: f64,
@@ -225,6 +240,7 @@ impl State {
         self.dash_left = 0.0;
         (self.step, self.grounded, self.held) = (step, true, Pad::default());
         (self.jump_buffer, self.dash_buffer) = (0.0, 0.0);
+        (self.flare_buffer, self.flare_left) = (0.0, 0.0);
         queue(self);
     }
 }
@@ -299,6 +315,12 @@ impl Level {
             wall_side: 0.0,
             wall_last: 0.0,
             lock: 0.0,
+            flare_rest: 0.0,
+            flare_buffer: 0.0,
+            flare_left: 0.0,
+            flare_way: [1.0, 0.0],
+            flaring: None,
+            sliding: false,
             dash_rest: 0.0,
             dash_x: 1.0,
             dash_y: 0.0,
@@ -588,6 +610,11 @@ impl Level {
         } else {
             (s.dash_buffer - DT).max(0.0)
         };
+        s.flare_buffer = if pad.flare && !s.held.flare {
+            BUFFER
+        } else {
+            (s.flare_buffer - DT).max(0.0)
+        };
         s.held = pad;
         s.drop = (s.drop - DT).max(0.0);
         s.lock = (s.lock - DT).max(0.0);
@@ -622,6 +649,7 @@ impl Level {
         if x != 0.0 && s.dash_left <= 0.0 && s.lock <= 0.0 {
             s.facing = x;
         }
+        self.flare(s, x, y);
         if s.dash_buffer > 0.0 && s.dash_ready && s.found.dash {
             s.dash_buffer = 0.0;
             s.dash_ready = false;
@@ -650,6 +678,7 @@ impl Level {
         if s.dash_left > 0.0 {
             s.vx = s.dash_x * DASH;
             s.vy = s.dash_y * DASH;
+            s.sliding = false;
             s.dash_left -= DT;
             self.melt_ahead(s);
             if s.dash_left <= 0.0 {
@@ -670,6 +699,39 @@ impl Level {
         }
         self.help_corners(s, x);
         queue(s);
+    }
+
+    fn flare(&self, s: &mut State, x: f64, y: f64) {
+        s.flare_rest = (s.flare_rest - DT).max(0.0);
+        if s.flare_buffer > 0.0 && s.flare_rest <= 0.0 && s.found.flare {
+            s.flare_buffer = 0.0;
+            s.flare_left = FLARE_TIME;
+            s.flare_rest = FLARE_REST;
+            s.flare_way = [x, if s.grounded { y.max(0.0) } else { y }];
+            if s.flare_way[1] == 0.0 {
+                s.flare_way[0] = if s.sliding { -s.wall } else { s.facing };
+            } else if x != 0.0 {
+                s.flare_way = s.flare_way.map(|v| v * std::f64::consts::FRAC_1_SQRT_2);
+            }
+        }
+        s.flaring = (s.flare_left > 0.0).then(|| {
+            [
+                s.x + s.flare_way[0] * FLARE_AWAY,
+                s.y + s.flare_way[1] * FLARE_AWAY,
+            ]
+        });
+        let Some([x, y]) = s.flaring else { return };
+        s.flare_left -= DT;
+        if s.found.dash {
+            for (i, boxes) in self.ice.iter().enumerate() {
+                if boxes
+                    .iter()
+                    .any(|r| overlaps(x, y, FLARE_HALF, FLARE_HALF, r))
+                {
+                    s.ice |= 1 << i;
+                }
+            }
+        }
     }
 
     fn try_jump(&self, s: &mut State, y: f64) {
@@ -715,6 +777,7 @@ impl Level {
             return;
         }
         s.jumping = true;
+        s.sliding = false;
         s.grounded = false;
         s.coyote = 0.0;
         s.jump_buffer = 0.0;
@@ -790,6 +853,20 @@ impl Level {
         }
     }
 
+    /// Whether there is ice or a foe near enough to be worth aiming at.
+    #[must_use]
+    pub fn worth_a_flare(&self, s: &State) -> bool {
+        let clock = f64::from(s.step) * DT;
+        s.found.dash
+            && self.ice.iter().enumerate().any(|(i, boxes)| {
+                s.ice >> i & 1 == 0 && boxes.iter().any(|r| overlaps(s.x, s.y, 2.6, 2.6, r))
+            })
+            || self.foes.iter().enumerate().any(|(i, foe)| {
+                let [x, y] = foe.at(clock);
+                s.foes >> i & 1 == 0 && (s.x - x).abs() < 3.0 && (s.y - y).abs() < 3.0
+            })
+    }
+
     /// `things.decay`, in the order the level lists them.
     fn meet(&self, s: &mut State, pad: Pad, clock: f64) {
         for i in 0..self.thin.len() {
@@ -827,6 +904,15 @@ impl Level {
                 continue;
             }
             let [x, y] = foe.at(clock);
+            if s.flaring.is_some_and(|[a, b]| {
+                (a - x).abs() < 0.35 + FLARE_HALF && (b - y).abs() < 0.35 + FLARE_HALF
+            }) {
+                if !s.grounded && s.flare_way[1] < 0.0 {
+                    thrown(s, if pad.jump { 16.0 } else { 12.0 });
+                }
+                s.foes |= 1 << i;
+                continue;
+            }
             if !within(s, x, y, 0.3, 0.3) {
                 continue;
             }
@@ -892,11 +978,13 @@ fn run_and_fall(s: &mut State, x: f64, holding: bool) {
         s.vy *= 0.45;
         s.jumping = false;
     }
+    s.sliding = false;
     if s.grounded {
         s.vy = s.vy.max(0.0);
         return;
     }
     if s.wall != 0.0 && x.total_cmp(&s.wall).is_eq() && s.vy <= 0.0 {
+        s.sliding = true;
         s.vy = if s.vy < -3.0 {
             toward(s.vy, -3.0, 70.0 * DT)
         } else {

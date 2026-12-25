@@ -203,6 +203,13 @@
        "seconds_per_frame": 0.1,
        "looping": true
       },
+      "flare": {
+       "frames": [
+        "flare"
+       ],
+       "seconds_per_frame": 0.1,
+       "looping": true
+      },
       "spent-idle": {
        "frames": [
         "spent-idle-0",
@@ -276,6 +283,13 @@
       "spent-proud": {
        "frames": [
         "spent-proud"
+       ],
+       "seconds_per_frame": 0.1,
+       "looping": true
+      },
+      "spent-flare": {
+       "frames": [
+        "spent-flare"
        ],
        "seconds_per_frame": 0.1,
        "looping": true
@@ -515,6 +529,106 @@
     }
    },
    "parent": "hare"
+  },
+  {
+   "id": "flare",
+   "name": "flare",
+   "transform_3d": {
+    "position": [
+     208.5,
+     34.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/flare.png#burn-0",
+     "size": [
+      2.5,
+      2.5
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 7,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "burn-0": {
+       "frames": [
+        "burn-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "burn-1": {
+       "frames": [
+        "burn-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "burn-2": {
+       "frames": [
+        "burn-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "burn-3": {
+       "frames": [
+        "burn-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "burn-0",
+     "speed": 1
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.68,
+      0.36,
+      1
+     ],
+     "intensity": 0,
+     "radius": 6.5,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      0.0
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    },
+    "sindri.script": {
+     "source": "scripts/hare-picture.decay",
+     "script": "Flare",
+     "properties": {}
+    }
+   }
   },
   {
    "id": "lookout",
@@ -1051,6 +1165,16 @@
         "key.ShiftRight",
         "gamepad.west",
         "gamepad.right_bumper"
+       ]
+      },
+      {
+       "name": "flare",
+       "kind": "button",
+       "bindings": [
+        "key.C",
+        "key.L",
+        "gamepad.east",
+        "gamepad.right_trigger"
        ]
       },
       {
@@ -11360,6 +11484,379 @@
    }
   },
   {
+   "id": "dog",
+   "name": "dog",
+   "transform_3d": {
+    "position": [
+     203.4,
+     34.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/dog.png#warm-sleep-0",
+     "size": [
+      4,
+      3
+     ],
+     "offset": [
+      0.0,
+      1.4375
+     ],
+     "layer": 5,
+     "tint": [
+      0.72,
+      0.72,
+      0.8,
+      1
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "cold-lie": {
+       "frames": [
+        "cold-lie-0",
+        "cold-lie-1"
+       ],
+       "seconds_per_frame": 0.9,
+       "looping": true
+      },
+      "cold-wake": {
+       "frames": [
+        "cold-wake-0"
+       ],
+       "seconds_per_frame": 0.16,
+       "looping": true
+      },
+      "cold-stand": {
+       "frames": [
+        "cold-stand-0",
+        "cold-stand-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "cold-crouch": {
+       "frames": [
+        "cold-crouch-0",
+        "cold-crouch-1"
+       ],
+       "seconds_per_frame": 0.07,
+       "looping": true
+      },
+      "cold-coil": {
+       "frames": [
+        "cold-coil-0",
+        "cold-coil-1"
+       ],
+       "seconds_per_frame": 0.16,
+       "looping": true
+      },
+      "cold-run": {
+       "frames": [
+        "cold-run-0",
+        "cold-run-1",
+        "cold-run-2",
+        "cold-run-3"
+       ],
+       "seconds_per_frame": 0.075,
+       "looping": true
+      },
+      "cold-leap": {
+       "frames": [
+        "cold-leap-0"
+       ],
+       "seconds_per_frame": 0.16,
+       "looping": true
+      },
+      "cold-dazed": {
+       "frames": [
+        "cold-dazed-0",
+        "cold-dazed-1"
+       ],
+       "seconds_per_frame": 0.16,
+       "looping": true
+      },
+      "cold-rear": {
+       "frames": [
+        "cold-rear-0"
+       ],
+       "seconds_per_frame": 0.16,
+       "looping": true
+      },
+      "cold-bark": {
+       "frames": [
+        "cold-bark-0"
+       ],
+       "seconds_per_frame": 0.16,
+       "looping": true
+      },
+      "cold-sit": {
+       "frames": [
+        "cold-sit-0",
+        "cold-sit-1"
+       ],
+       "seconds_per_frame": 0.16,
+       "looping": true
+      },
+      "cold-sleep": {
+       "frames": [
+        "cold-sleep-0",
+        "cold-sleep-1"
+       ],
+       "seconds_per_frame": 0.9,
+       "looping": true
+      },
+      "cold-look": {
+       "frames": [
+        "cold-look-0",
+        "cold-look-1"
+       ],
+       "seconds_per_frame": 0.22,
+       "looping": true
+      },
+      "half-lie": {
+       "frames": [
+        "half-lie-0",
+        "half-lie-1"
+       ],
+       "seconds_per_frame": 0.9,
+       "looping": true
+      },
+      "half-wake": {
+       "frames": [
+        "half-wake-0"
+       ],
+       "seconds_per_frame": 0.16,
+       "looping": true
+      },
+      "half-stand": {
+       "frames": [
+        "half-stand-0",
+        "half-stand-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "half-crouch": {
+       "frames": [
+        "half-crouch-0",
+        "half-crouch-1"
+       ],
+       "seconds_per_frame": 0.07,
+       "looping": true
+      },
+      "half-coil": {
+       "frames": [
+        "half-coil-0",
+        "half-coil-1"
+       ],
+       "seconds_per_frame": 0.16,
+       "looping": true
+      },
+      "half-run": {
+       "frames": [
+        "half-run-0",
+        "half-run-1",
+        "half-run-2",
+        "half-run-3"
+       ],
+       "seconds_per_frame": 0.075,
+       "looping": true
+      },
+      "half-leap": {
+       "frames": [
+        "half-leap-0"
+       ],
+       "seconds_per_frame": 0.16,
+       "looping": true
+      },
+      "half-dazed": {
+       "frames": [
+        "half-dazed-0",
+        "half-dazed-1"
+       ],
+       "seconds_per_frame": 0.16,
+       "looping": true
+      },
+      "half-rear": {
+       "frames": [
+        "half-rear-0"
+       ],
+       "seconds_per_frame": 0.16,
+       "looping": true
+      },
+      "half-bark": {
+       "frames": [
+        "half-bark-0"
+       ],
+       "seconds_per_frame": 0.16,
+       "looping": true
+      },
+      "half-sit": {
+       "frames": [
+        "half-sit-0",
+        "half-sit-1"
+       ],
+       "seconds_per_frame": 0.16,
+       "looping": true
+      },
+      "half-sleep": {
+       "frames": [
+        "half-sleep-0",
+        "half-sleep-1"
+       ],
+       "seconds_per_frame": 0.9,
+       "looping": true
+      },
+      "half-look": {
+       "frames": [
+        "half-look-0",
+        "half-look-1"
+       ],
+       "seconds_per_frame": 0.22,
+       "looping": true
+      },
+      "warm-lie": {
+       "frames": [
+        "warm-lie-0",
+        "warm-lie-1"
+       ],
+       "seconds_per_frame": 0.9,
+       "looping": true
+      },
+      "warm-wake": {
+       "frames": [
+        "warm-wake-0"
+       ],
+       "seconds_per_frame": 0.16,
+       "looping": true
+      },
+      "warm-stand": {
+       "frames": [
+        "warm-stand-0",
+        "warm-stand-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "warm-crouch": {
+       "frames": [
+        "warm-crouch-0",
+        "warm-crouch-1"
+       ],
+       "seconds_per_frame": 0.07,
+       "looping": true
+      },
+      "warm-coil": {
+       "frames": [
+        "warm-coil-0",
+        "warm-coil-1"
+       ],
+       "seconds_per_frame": 0.16,
+       "looping": true
+      },
+      "warm-run": {
+       "frames": [
+        "warm-run-0",
+        "warm-run-1",
+        "warm-run-2",
+        "warm-run-3"
+       ],
+       "seconds_per_frame": 0.075,
+       "looping": true
+      },
+      "warm-leap": {
+       "frames": [
+        "warm-leap-0"
+       ],
+       "seconds_per_frame": 0.16,
+       "looping": true
+      },
+      "warm-dazed": {
+       "frames": [
+        "warm-dazed-0",
+        "warm-dazed-1"
+       ],
+       "seconds_per_frame": 0.16,
+       "looping": true
+      },
+      "warm-rear": {
+       "frames": [
+        "warm-rear-0"
+       ],
+       "seconds_per_frame": 0.16,
+       "looping": true
+      },
+      "warm-bark": {
+       "frames": [
+        "warm-bark-0"
+       ],
+       "seconds_per_frame": 0.16,
+       "looping": true
+      },
+      "warm-sit": {
+       "frames": [
+        "warm-sit-0",
+        "warm-sit-1"
+       ],
+       "seconds_per_frame": 0.16,
+       "looping": true
+      },
+      "warm-sleep": {
+       "frames": [
+        "warm-sleep-0",
+        "warm-sleep-1"
+       ],
+       "seconds_per_frame": 0.9,
+       "looping": true
+      },
+      "warm-look": {
+       "frames": [
+        "warm-look-0",
+        "warm-look-1"
+       ],
+       "seconds_per_frame": 0.22,
+       "looping": true
+      }
+     },
+     "playing": "warm-sleep",
+     "speed": 1
+    },
+    "sindri.script": {
+     "source": "scripts/dog.decay",
+     "script": "DogAtHome",
+     "properties": {}
+    }
+   }
+  },
+  {
    "id": "brazier-0",
    "name": "brazier-0",
    "transform_3d": {
@@ -12005,6 +12502,43 @@
       "half_w": 9.0,
       "half_h": 4.0,
       "after": "found_claws",
+      "until": ""
+     }
+    }
+   }
+  },
+  {
+   "id": "line-3",
+   "name": "line-3",
+   "transform_3d": {
+    "position": [
+     202.0,
+     38.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/voice.decay",
+     "script": "Says",
+     "properties": {
+      "words": "IT TURNED ROUND THREE TIMES,",
+      "more": "AND LAY DOWN.",
+      "key": "line_11_3",
+      "half_w": 8.0,
+      "half_h": 4.0,
+      "after": "warmed_dog",
       "until": ""
      }
     }
@@ -14751,6 +15285,83 @@
    "components": {
     "sindri.ui.image": {
      "texture": "textures/icon-dash.png",
+     "anchor": "bottom_right",
+     "layer": 97,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "disabled": true
+  },
+  {
+   "id": "pad-flare",
+   "name": "pad-flare",
+   "transform_3d": {
+    "position": [
+     -0.33,
+     0.67,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     0.3,
+     0.3,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.image": {
+     "texture": "textures/disc.png",
+     "anchor": "bottom_right",
+     "layer": 96,
+     "tint": [
+      1,
+      0.55,
+      0.3,
+      0.55
+     ]
+    },
+    "sindri.ui.button": {
+     "label": "Flare",
+     "autofocus": false,
+     "disabled": false
+    }
+   },
+   "disabled": true
+  },
+  {
+   "id": "pad-flare-icon",
+   "name": "pad-flare-icon",
+   "transform_3d": {
+    "position": [
+     -0.33,
+     0.67,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     0.15,
+     0.15,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.image": {
+     "texture": "textures/icon-flare.png",
      "anchor": "bottom_right",
      "layer": 97,
      "tint": [
