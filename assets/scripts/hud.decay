@@ -1,56 +1,132 @@
-// The coin count, the banner when the flag is reached, and the way out: the
-// pause button, and what reaching the flag saves before it goes back to the
-// level select.
+// What is on the screen over a level: what has been found, the thumb controls,
+// and the tally once the hearth is lit.
 script Hud {
-    // Which level this is. A later level sets its own number.
     @export let level: number = 1.0;
-    // How long the banner is shown before the level select.
-    @export let linger: number = 2.5;
+    @export let song: number = 1.0;
 
-    var banner: Entity = null;
-    var won_for: number = 0.0;
-    var saved: bool = false;
+    var chime: number = 0.0;
+    var chime_left: number = 0.0;
+    var shown_cinders: number = -1.0;
+    var title_left: number = 2.6;
+    var home_for: number = 0.0;
+    var tallied: bool = false;
+    var pop: number = 0.0;
 
     fn start() {
-        this.banner = World.find("Banner");
+        play_song(this.song);
         Save.set_number("level", this.level);
-        // The volumes a person chose in the settings, heard from the first frame.
-        Audio.set_volume("music", Save.number("volume_music", 1.0));
-        Audio.set_volume("effects", Save.number("volume_effects", 1.0));
-        Audio.loop("audio/dusk-road.ogg", 0.35);
+        World.set_active(World.find("tally-panel"), false);
+        for i in 0..3 { World.set_active(World.find("hud-heart-" + i.fixed(0)), Save.flag(heart_key(this.level, i), false)); }
     }
 
     fn update(dt: number) {
-        Ui.set_numbers(this.entity, Game.coins, Game.coins_total);
-        let probe = World.find("Ground clearance");
-        if Game.ground_found {
-            Ui.set_text(probe, "Ground: " + Game.ground_clearance.fixed(2) + " units below feet");
-        } else {
-            Ui.set_text(probe, "Ground: beyond 12-unit probe");
+        if this.shown_cinders != Run.cinders {
+            this.shown_cinders = Run.cinders;
+            Ui.set_text(World.find("hud-cinders"), Run.cinders.fixed(0) + "/" + Run.cinders_total.fixed(0));
         }
-        if this.banner != null {
-            World.set_active(this.banner, Game.won);
+        Ui.set_text(World.find("hud-time"), clock_words(Run.timer));
+        this.pop = max(0.0, this.pop - dt * 6.0);
+        let icon = World.find("hud-cinder-icon");
+        icon.transform.scale.x = 0.075 * (1.0 + this.pop * 0.35);
+        icon.transform.scale.y = 0.0875 * (1.0 + this.pop * 0.35);
+
+        // The name of the place, while it is new.
+        this.title_left = max(0.0, this.title_left - dt);
+        World.set_active(World.find("hud-title"), this.title_left > 0.0);
+
+        this.chime_left = max(0.0, this.chime_left - dt);
+        if this.chime_left <= 0.0 { this.chime = 0.0; }
+
+        if Run.home {
+            finished(dt);
+            return;
         }
-        if !Game.won && (Action.pressed("pause") || Ui.is_pressed(World.find("pause-button"))) {
-            Scene.go("pause.scene");
-        }
-        if Game.won {
-            finish(dt);
-        }
+        if Action.pressed("back") || Ui.is_pressed(World.find("pause")) { Scene.restart("pause.scene"); }
+        if Action.pressed("again") { Scene.restart(level_scene(this.level)); }
     }
 
-    // The beacon is lit: remember it and the embers found, then leave once the
-    // banner has been read.
-    fn finish(dt: number) {
-        if !this.saved {
-            this.saved = true;
-            let key = this.level.fixed(0);
-            Save.set_flag("beacon_" + key, true);
-            Save.set_number("embers_" + key, max(Save.number("embers_" + key, 0.0), Game.coins));
+    // Cinders taken one after another climb a scale.
+    on CinderTaken(x, y) {
+        this.pop = 1.0;
+        this.chime = min(this.chime + 1.0, 8.0);
+        this.chime_left = 1.1;
+        Audio.play("audio/cinder-" + this.chime.fixed(0) + ".wav", 0.35);
+        let burst = World.find("cinder-burst");
+        burst.transform.position.x = x;
+        burst.transform.position.y = y;
+        Effects.emit(burst, 7.0);
+    }
+
+    on HeartFound(index) {
+        Save.set_flag(heart_key(this.level, index), true);
+        World.set_active(World.find("hud-heart-" + index.fixed(0)), true);
+    }
+
+    on HearthLit() {
+        let best = Save.number(saved("best", this.level), 0.0);
+        if best <= 0.0 || Run.timer < best { Save.set_number(saved("best", this.level), Run.timer); }
+        if Run.cinders > Save.number(saved("cinders", this.level), 0.0) { Save.set_number(saved("cinders", this.level), Run.cinders); }
+        Save.set_number(saved("falls", this.level), Run.falls);
+        Save.set_flag(saved("done", this.level), true);
+    }
+
+    fn finished(dt: number) {
+        this.home_for += dt;
+        if this.home_for < 1.5 { return; }
+        if !this.tallied {
+            this.tallied = true;
+            World.set_active(World.find("tally-panel"), true);
+            World.set_active(World.find("hud-top"), false);
+            World.set_active(World.find("pause"), false);
+            Ui.set_text(World.find("tally-time"), clock_words(Run.timer));
+            Ui.set_text(World.find("tally-best"), "BEST " + clock_words(Save.number(saved("best", this.level), Run.timer)));
+            Ui.set_text(World.find("tally-cinders"), "CINDERS " + Run.cinders.fixed(0) + "/" + Run.cinders_total.fixed(0) + "   BURNT OUT " + Run.falls.fixed(0));
+            for i in 0..3 { World.set_active(World.find("tally-heart-" + i.fixed(0)), Save.flag(heart_key(this.level, i), false)); }
         }
-        this.won_for += dt;
-        if this.won_for >= this.linger {
-            Scene.go("levels.scene");
+        if chosen("next") {
+            Scene.unload(level_scene(this.level));
+            if this.level >= Shell.levels { Scene.restart("ending.scene"); } else { Scene.restart(level_scene(this.level + 1.0)); }
         }
+        if chosen("again") { Scene.restart(level_scene(this.level)); }
+        if chosen("choose") {
+            Scene.unload(level_scene(this.level));
+            Scene.restart("levels.scene");
+        }
+    }
+}
+
+// The thumb controls: they show once a finger is used and go when a key is.
+const TRAVEL: number = 0.12;
+
+script Thumbs {
+    fn update(dt: number) {
+        if Touch.count > 0.0 { Run.touch = true; }
+        if Action.pressed("jump") || Action.pressed("dash") || abs(Action.axis("run")) > 0.35 { Run.touch = false; }
+        let shown = Run.touch && !Run.home;
+        for name in ["stick-ring", "stick-knob", "pad-jump", "pad-dash", "pad-jump-icon", "pad-dash-icon"] {
+            World.set_active(World.find(name), shown);
+        }
+        if !shown { return; }
+        var x: number = -Viewport.aspect + 0.46;
+        var y: number = -0.56;
+        var push: Vec2 = Vec2(0.0, 0.0);
+        if Stick.held && Stick.anchor.x < 0.0 {
+            x = Stick.anchor.x;
+            y = Stick.anchor.y;
+            push = Vec2(Stick.x, -Stick.y) * TRAVEL;
+        }
+        World.find("stick-ring").transform.position = Vec3(x, y, 0.0);
+        World.find("stick-knob").transform.position = Vec3(x + push.x, y + push.y, 0.0);
+        press("pad-jump", 1.0);
+        var ready: number = 0.45;
+        if Run.dash_ready { ready = 1.0; }
+        press("pad-dash", ready);
+    }
+
+    fn press(name: String, ready: number) {
+        let pad = World.find(name);
+        var solid: number = 0.55;
+        if Ui.is_held(pad) { solid = 0.95; }
+        pad.ui_image.tint = Color(1.0, 0.3, 0.1, solid * ready);
     }
 }

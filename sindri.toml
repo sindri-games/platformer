@@ -1,23 +1,51 @@
 format_version = 1
 
 [project]
-name = "Lamplighter"
+name = "Tinderfoot"
 main_scene = "assets/title.scene"
 scenes = [
   "assets/levels.scene",
   "assets/settings.scene",
   "assets/pause.scene",
+  "assets/ending.scene",
   "assets/level-1.scene",
+  "assets/level-2.scene",
+  "assets/level-3.scene",
+  "assets/level-4.scene",
+  "assets/level-5.scene",
+  "assets/level-6.scene",
 ]
 
-# The game's effects and Dusk Road music, made in the Sindri Sound Lab
-# (`tools/sindri-chiptune`). Scripts play these by name, so the manifest lists
-# them; the editable `.sindrisfx` and `.sindrisong` sources sit beside their audio.
+# Sounds are played by name from the scripts, so they are listed here.
 [assets]
 include = [
+  "audio/brazier.wav",
+  "audio/choose.wav",
+  "audio/cinder-1.wav",
+  "audio/cinder-2.wav",
+  "audio/cinder-3.wav",
+  "audio/cinder-4.wav",
+  "audio/cinder-5.wav",
+  "audio/cinder-6.wav",
+  "audio/cinder-7.wav",
+  "audio/cinder-8.wav",
+  "audio/coal.wav",
+  "audio/crack.wav",
+  "audio/dash.wav",
+  "audio/frostwood.ogg",
+  "audio/heart.wav",
+  "audio/hearth.wav",
+  "audio/hollow.ogg",
   "audio/jump.wav",
-  "audio/coin.wav",
   "audio/land.wav",
-  "audio/goal.wav",
-  "audio/dusk-road.ogg", "audio/step.wav",
+  "audio/melt.wav",
+  "audio/out.wav",
+  "audio/peak.ogg",
+  "audio/rekindle.wav",
+  "audio/shatter.wav",
+  "audio/spring.wav",
+  "audio/step.wav",
+  "audio/stomp.wav",
+  "audio/walljump.wav",
+  "audio/works.ogg",
 ]

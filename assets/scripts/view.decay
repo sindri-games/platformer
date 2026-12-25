@@ -1,0 +1,110 @@
+// Where the camera looks. The engine's camera follows this and confines it to
+// the level; what it follows is worked out here, so that a jump on the spot
+// does not lift the whole world, and running shows what is ahead.
+script Lookout {
+    var ahead: number = 0.0;
+    var level_y: number = 0.0;
+    var calm: bool = false;
+
+    fn start() {
+        this.calm = Save.flag("reduced_motion", false);
+        jump_to();
+    }
+
+    fn jump_to() {
+        this.level_y = Run.y;
+        this.transform.position.x = Run.x + this.ahead;
+        this.transform.position.y = Run.y + 1.3;
+    }
+
+    fn update(dt: number) {
+        if Run.shake > 0.0 {
+            if !this.calm { Camera.impact(Run.shake); }
+            Run.shake = 0.0;
+        }
+        if Run.cut {
+            Run.cut = false;
+            this.ahead = 0.0;
+            jump_to();
+            return;
+        }
+        if Run.out { return; }
+        var lead: number = 0.0;
+        if abs(Run.vx) > 1.0 { lead = clamp(Run.vx * 0.28, -2.6, 2.6); }
+        this.ahead = lerp(this.ahead, lead, 1.0 - exp(-2.6 * dt));
+        // The height settles on whatever was last stood on, and only gives
+        // way when the hare is well above or below it.
+        if Run.grounded { this.level_y = Run.y; }
+        if Run.y > this.level_y + 3.4 { this.level_y = Run.y - 3.4; }
+        if Run.y < this.level_y - 0.6 { this.level_y = Run.y + 0.6; }
+        let p = this.transform.position;
+        let to_y = this.level_y + 1.3 + clamp(min(Run.vy, 0.0) * 0.12, -1.9, 0.0);
+        this.transform.position.x = lerp(p.x, Run.x + this.ahead, 1.0 - exp(-14.0 * dt));
+        this.transform.position.y = lerp(p.y, to_y, 1.0 - exp(-6.5 * dt));
+    }
+}
+
+// The sky, and what stands in front of it, each keeping pace with the camera
+// a little less than the last.
+script Backdrop {
+    @export let middle_y: number = 6.0;
+    @export let wide: number = 40.0;
+
+    fn update(dt: number) {
+        let camera = World.find("Camera").transform.position;
+        let sky = World.find("sky");
+        sky.transform.position.x = camera.x;
+        sky.transform.position.y = camera.y;
+        strip("far", camera.x, camera.y, 0.90, 0.92);
+        strip("mid", camera.x, camera.y, 0.76, 0.82);
+        strip("near", camera.x, camera.y, 0.55, 0.66);
+        let weather = World.find("weather");
+        if weather != null {
+            weather.transform.position.x = camera.x;
+            weather.transform.position.y = camera.y;
+        }
+    }
+
+    // `keeps` is how much of the camera's own movement the strip shares.
+    fn strip(name: String, x: number, y: number, keeps_x: number, keeps_y: number) {
+        let shift = x * (1.0 - keeps_x);
+        let wrapped = shift - floor(shift / this.wide + 0.5) * this.wide;
+        let layer = World.find(name);
+        layer.transform.position.x = x - wrapped;
+        layer.transform.position.y = y + clamp((this.middle_y - y) * (1.0 - keeps_y), -3.2, 3.2);
+    }
+}
+
+// A hint by the way, naming the keys, the pad or the thumb button in use.
+script Hint {
+    @export let action: String = "none";
+    @export let words: String = "";
+    var shown: number = 0.0;
+
+    fn update(dt: number) {
+        let p = this.transform.position;
+        var wanted: number = 0.0;
+        if abs(Run.x - p.x) < 5.5 && abs(Run.y - p.y) < 6.0 { wanted = 1.0; }
+        this.shown = lerp(this.shown, wanted, 1.0 - exp(-7.0 * dt));
+        // It is written out as the hare comes near.
+        this.world_text.visible = floor(this.shown * 70.0);
+        if this.shown < 0.01 { return; }
+        let how = names(this.action);
+        if how == "" { Ui.set_text(this.entity, this.words); } else { Ui.set_text(this.entity, how + "\n" + this.words); }
+    }
+
+    fn names(action: String) -> String {
+        if Run.touch {
+            if action == "run" { return "LEFT THUMB"; }
+            if action == "jump" || action == "wall" { return "JUMP BUTTON"; }
+            if action == "dash" { return "DASH BUTTON"; }
+            if action == "drop" { return "THUMB DOWN + JUMP"; }
+            return "";
+        }
+        if action == "run" { return "ARROWS OR A D"; }
+        if action == "jump" || action == "wall" { return "SPACE"; }
+        if action == "dash" { return "X, J OR SHIFT"; }
+        if action == "drop" { return "DOWN + SPACE"; }
+        return "";
+    }
+}

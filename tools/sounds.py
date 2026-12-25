@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""Makes every sound effect, from nothing but arithmetic.
+
+    python3 tools/sounds.py
+
+The four songs come from the engine's Sound Lab; their editable sources sit
+beside them as `.sindrisong`. After changing one, render it with
+`sindri-chiptune song --open`.
+"""
+
+import wave
+from pathlib import Path
+
+import numpy as np
+
+RATE = 32000
+OUT = Path(__file__).resolve().parent.parent / "assets" / "audio"
+RNG = np.random.default_rng(8)
+
+
+def span(seconds):
+    return np.arange(int(seconds * RATE)) / RATE
+
+
+def glide(start, end, seconds, curve=1.0):
+    """The phase of a tone sliding from one pitch to another."""
+    t = np.linspace(0, 1, int(seconds * RATE)) ** curve
+    return np.cumsum(start * (end / start) ** t) / RATE * 2 * np.pi
+
+
+def soft_square(phase, edge=3.0):
+    return np.tanh(np.sin(phase) * edge) * 0.8
+
+
+def fade(length, attack=0.004, power=2.0):
+    n = np.arange(length)
+    return np.minimum(1, n / (attack * RATE)) * (1 - n / length) ** power
+
+
+def hiss(seconds, low, high):
+    """Noise between two pitches."""
+    n = int(seconds * RATE)
+    spectrum = np.fft.rfft(RNG.standard_normal(n))
+    hz = np.fft.rfftfreq(n, 1 / RATE)
+    spectrum *= np.exp(-((np.log(np.maximum(hz, 1)) - np.log((low * high) ** 0.5)) / np.log(high / low) * 1.8) ** 2)
+    out = np.fft.irfft(spectrum, n)
+    return out / np.abs(out).max()
+
+
+def mix(seconds, *parts):
+    out = np.zeros(int(seconds * RATE))
+    for at, part in parts:
+        i = int(at * RATE)
+        part = part[: len(out) - i]
+        out[i : i + len(part)] += part
+    return out
+
+
+def bell(hz, seconds, bright=0.4):
+    t = span(seconds)
+    out = np.sin(2 * np.pi * hz * t) + bright * np.sin(2 * np.pi * hz * 2.0 * t) * np.exp(-t * 9) + bright * 0.6 * np.sin(2 * np.pi * hz * 3.01 * t) * np.exp(-t * 16)
+    return out * fade(len(t), 0.002, 2.6)
+
+
+def note(steps):
+    return 440 * 2 ** (steps / 12)
+
+
+def tone(start, end, seconds, power=1.6, edge=2.0, curve=0.6):
+    p = glide(start, end, seconds, curve)
+    return soft_square(p, edge) * fade(len(p), 0.004, power)
+
+
+def noise(seconds, low, high, power=2.0, attack=0.002):
+    n = hiss(seconds, low, high)
+    return n * fade(len(n), attack, power)
+
+
+def sounds():
+    major = [0, 2, 4, 7, 9, 12, 14, 16]
+    out = {
+        "jump": mix(0.2, (0, tone(260, 560, 0.17) * 0.7), (0, noise(0.09, 900, 3500) * 0.25)),
+        "walljump": mix(0.22, (0, tone(330, 720, 0.18) * 0.7), (0, noise(0.07, 1400, 6000) * 0.5)),
+        "dash": mix(0.3, (0, noise(0.28, 500, 5200, 1.6, 0.012)), (0, tone(820, 190, 0.2, 1.8, 1.2) * 0.5)),
+        "land": mix(0.14, (0, tone(150, 70, 0.1, 2) * 0.9), (0, noise(0.12, 300, 2200) * 0.6)),
+        "step": noise(0.05, 700, 4200, 2.5) * 0.8,
+        "out": mix(0.5, (0, noise(0.45, 900, 7000, 1.3) * 0.8), (0, tone(520, 90, 0.35, 1.2) * 0.6)),
+        "rekindle": mix(0.42, (0, noise(0.3, 300, 2600, 1.4, 0.08) * 0.6), (0.06, tone(220, 660, 0.24, 1.4, 1.2) * 0.5)),
+        "melt": mix(0.5, (0, noise(0.2, 2500, 9000) * 0.9), *[(0.02 + i * 0.035, bell(note(s), 0.22) * 0.35) for i, s in enumerate([31, 26, 34, 22, 29])], (0.05, noise(0.4, 600, 3000, 1.5, 0.05) * 0.4)),
+        "crack": mix(0.28, *[(at, noise(0.045, 1800, 8000, 3) * k) for at, k in [(0, 1), (0.05, 0.5), (0.11, 0.8), (0.19, 0.4)]]),
+        "shatter": mix(0.45, (0, noise(0.3, 1800, 9000, 2.4)), *[(0.03 + i * 0.05, bell(note(s), 0.16) * 0.3) for i, s in enumerate([24, 33, 28, 20])]),
+        "spring": mix(0.4, (0, tone(180, 900, 0.3, 1.2, 1.3, 0.8) * (1 + 0.35 * np.sin(span(0.3)[: int(0.3 * RATE)] * 2 * np.pi * 26)) * 0.75)),
+        "coal": mix(0.4, (0, bell(note(10), 0.3, 0.6) * 0.6), (0.05, bell(note(17), 0.32, 0.6) * 0.6), (0, noise(0.2, 500, 2500, 1.6) * 0.35)),
+        "stomp": mix(0.25, (0, tone(420, 120, 0.12, 1.4) * 0.8), (0.01, noise(0.18, 1500, 7000) * 0.7)),
+        "heart": mix(1.2, *[(i * 0.075, bell(note(s), 0.8, 0.5) * 0.45) for i, s in enumerate([3, 7, 10, 15, 19])]),
+        "brazier": mix(0.7, (0, noise(0.6, 250, 2400, 1.3, 0.05)), (0.05, bell(note(-2), 0.6) * 0.4), (0.12, bell(note(5), 0.55) * 0.4)),
+        "hearth": mix(2.6, (0, noise(1.6, 160, 1800, 1.4, 0.12) * 0.9), *[(0.1 + i * 0.13, bell(note(s), 2.0, 0.4) * 0.3) for i, s in enumerate([-9, -2, 3, 7, 10, 15])], *[(1.0, bell(note(s), 1.6, 0.3) * 0.26) for s in (3, 7, 10, 15, 19)]),
+        "choose": mix(0.14, (0, bell(note(12), 0.12) * 0.7), (0.03, bell(note(19), 0.1) * 0.5)),
+    }
+    for i, s in enumerate(major):
+        out[f"cinder-{i + 1}"] = mix(0.3, (0, bell(note(12 + s), 0.12, 0.6) * 0.7), (0.045, bell(note(19 + s), 0.24, 0.5) * 0.6))
+    return out
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    for name, wave_ in sounds().items():
+        loud = np.clip(wave_ / np.abs(wave_).max() * 0.85, -1, 1)
+        with wave.open(str(OUT / f"{name}.wav"), "wb") as file:
+            file.setnchannels(1)
+            file.setsampwidth(2)
+            file.setframerate(RATE)
+            file.writeframes((loud * 32767).astype("<i2").tobytes())
+    print(f"{len(sounds())} sounds")
+
+
+if __name__ == "__main__":
+    main()

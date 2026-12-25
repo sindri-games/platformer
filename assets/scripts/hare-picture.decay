@@ -1,0 +1,157 @@
+// How the hare looks: which picture, how squashed, and what flies off it. It
+// only watches; nothing here changes how the hare moves.
+//
+// The ember in its feet, ears and tail is the dash: warm when there is one
+// to use, spent and blue when there is not.
+const FOOT: number = -0.42;
+const TALL: number = 0.9;
+const TRAIL: number = 6.0;
+
+script HarePicture {
+    var squash: number = 0.0;
+    var squash_speed: number = 0.0;
+    var landing: number = 0.0;
+    var trail: number = 0.0;
+    var trail_next: number = 0.0;
+    var stride: number = 0.0;
+    var hidden: bool = false;
+    var glow: number = 1.0;
+    var light: Entity = null;
+    var flash: number = 0.0;
+    var was_ready: bool = true;
+
+    fn start() { this.light = World.find("hare-light"); }
+
+    fn jumped() {
+        kick(4.6);
+        Effects.emit(this.entity, 5.0);
+    }
+
+    fn landed(speed: number) {
+        if speed < 3.0 { return; }
+        kick(-min(speed, 17.0) * 0.36);
+        this.landing = 0.09;
+        Effects.emit(this.entity, floor(speed * 0.6));
+        Audio.play("audio/land.wav", min(0.4, speed * 0.022));
+        if speed > 16.0 { Run.shake = max(Run.shake, 0.16); }
+    }
+
+    fn dashed(x: number, y: number) {
+        this.squash = -0.18 * abs(x) + 0.22 * abs(y);
+        this.squash_speed = 0.0;
+        this.trail = 0.17;
+        this.trail_next = 0.0;
+        Effects.emit(World.find("hare-sparks"), 12.0);
+    }
+
+    fn burnt_out() {
+        this.hidden = true;
+        Effects.emit(World.find("hare-sparks"), 26.0);
+        Effects.emit(World.find("hare-smoke"), 12.0);
+    }
+
+    fn rekindled() {
+        this.hidden = false;
+        this.squash = 0.5;
+        this.squash_speed = 0.0;
+        this.flash = 1.0;
+        this.landing = 0.0;
+        Effects.emit(World.find("hare-sparks"), 14.0);
+        Audio.play("audio/rekindle.wav", 0.35);
+    }
+
+    fn kick(speed: number) { this.squash_speed += speed; }
+
+    fn update(dt: number) {
+        // A spring: stretched is above zero, squashed is below.
+        this.squash_speed += (-this.squash * 420.0 - this.squash_speed * 24.0) * dt;
+        this.squash = clamp(this.squash + this.squash_speed * dt, -0.36, 0.4);
+        var tall: number = 1.0 + this.squash;
+        if this.hidden { tall = 0.0; }
+        this.transform.scale = Vec3(Run.facing * (1.0 - this.squash * 0.7), max(tall, 0.001), 1.0);
+        this.transform.position.y = FOOT + TALL * tall;
+
+        if Run.dash_ready && !this.was_ready && !Run.out { this.flash = 1.0; }
+        this.was_ready = Run.dash_ready;
+        this.flash = max(0.0, this.flash - dt * 5.0);
+        this.sprite.color_offset = Color(this.flash * 0.7, this.flash * 0.5, this.flash * 0.25, 0.0);
+
+        var wanted: number = 1.0;
+        if !Run.dash_ready { wanted = 0.55; }
+        if Run.out { wanted = 0.15; }
+        this.glow = lerp(this.glow, wanted, 1.0 - exp(-10.0 * dt));
+        this.light.light2d.intensity = 1.15 * this.glow + sin(Run.clock * 11.0) * 0.03 + this.flash * 0.5;
+
+        pose(dt);
+        leave_trail(dt);
+    }
+
+    fn pose(dt: number) {
+        this.landing = max(0.0, this.landing - dt);
+        let hare = Hare.on(World.find("hare"));
+        var clip: String = "idle";
+        if Run.home && Run.grounded {
+            clip = "proud";
+        } else if Run.dashing {
+            clip = "dash";
+        } else if hare.sliding {
+            clip = "cling";
+            if Random.range(0.0, 1.0) < 0.25 { Effects.emit(World.find("hare-smoke"), 1.0); }
+        } else if !Run.grounded {
+            clip = "hang";
+            if Run.vy > 3.5 { clip = "jump"; }
+            if Run.vy < -3.5 { clip = "fall"; }
+        } else if abs(Run.vx) > 0.6 {
+            clip = "run";
+            this.stride += abs(Run.vx) * dt;
+            if this.stride > 1.5 {
+                this.stride = 0.0;
+                Audio.play("audio/step.wav", 0.12);
+                Effects.emit(this.entity, 1.0);
+            }
+        } else if this.landing > 0.0 {
+            clip = "land";
+        }
+        if clip == "run" {
+            Animation.set_speed(this.entity, max(0.5, abs(Run.vx) / 8.0));
+        } else {
+            Animation.set_speed(this.entity, 1.0);
+        }
+        if !Run.dash_ready { clip = "spent-" + clip; }
+        Animation.play(this.entity, clip);
+    }
+
+    // Pictures of itself left hanging in the air behind a dash.
+    fn leave_trail(dt: number) {
+        if this.trail <= 0.0 { return; }
+        this.trail -= dt;
+        this.trail_next -= dt;
+        if this.trail_next > 0.0 { return; }
+        this.trail_next = 0.03;
+        var oldest: Ghost = null;
+        for i in 0..6 {
+            let ghost = Ghost.on(World.find("ghost-" + i.fixed(0)));
+            if oldest == null || ghost.left < oldest.left { oldest = ghost; }
+        }
+        oldest.appear(Run.x, Run.y + 0.48, Run.facing);
+    }
+}
+
+const GHOST_LASTS: number = 0.28;
+
+script Ghost {
+    var left: number = 0.0;
+
+    fn appear(x: number, y: number, facing: number) {
+        this.left = GHOST_LASTS;
+        this.transform.position.x = x;
+        this.transform.position.y = y;
+        this.transform.scale.x = facing;
+    }
+
+    fn update(dt: number) {
+        this.left = max(0.0, this.left - dt);
+        let t = this.left / GHOST_LASTS;
+        this.sprite.tint = Color(1.0, 0.35 + t * 0.4, 0.2, t * 0.6);
+    }
+}

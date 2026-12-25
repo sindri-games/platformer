@@ -1,0 +1,324 @@
+// What the hare meets on the way. Each thing works out for itself whether the
+// hare is on it, from the numbers in `Run`, so nothing waits on the solver.
+//
+// A thing that is gone for a while is moved out of the world rather than
+// switched off: a script that is switched off would not hear Rekindled.
+const AWAY: number = 400.0;
+const REACH_W: number = 0.3;
+const REACH_H: number = 0.42;
+const THIN_HOLD: number = 0.495;
+const THIN_BACK: number = 2.395;
+const COAL_BACK: number = 2.495;
+
+fn hare_within(x: number, y: number, half_w: number, half_h: number) -> bool {
+    return !Run.out && abs(Run.x - x) < half_w + REACH_W && abs(Run.y - y) < half_h + REACH_H;
+}
+
+// A block of ice: solid until a dash goes through it.
+script IceBody {
+    var gone: bool = false;
+
+    fn melt() {
+        if this.gone { return; }
+        this.gone = true;
+        Audio.play("audio/melt.wav", 0.55);
+        Effects.emit(this.entity, 22.0);
+        this.transform.position.y -= AWAY;
+    }
+
+    on Rekindled() {
+        if !this.gone { return; }
+        this.gone = false;
+        this.transform.position.y += AWAY;
+    }
+}
+
+// Ice too thin to stand on for long: it cracks, drops, and freezes over again.
+script ThinIce {
+    var cracking: number = 0.0;
+    var gone: number = 0.0;
+    var home_x: number = 0.0;
+
+    fn start() { this.home_x = this.transform.position.x; }
+
+    fn stood_on() {
+        if this.cracking > 0.0 || this.gone > 0.0 { return; }
+        this.cracking = THIN_HOLD;
+        Audio.play("audio/crack.wav", 0.4);
+    }
+
+    fn update(dt: number) {
+        if this.gone > 0.0 {
+            this.gone -= dt;
+            if this.gone <= 0.0 { mend(); }
+            return;
+        }
+        if this.cracking <= 0.0 { return; }
+        this.cracking -= dt;
+        this.transform.position.x = this.home_x + sin(Run.clock * 70.0) * 0.035;
+        if this.cracking <= 0.0 {
+            this.transform.position.x = this.home_x;
+            Effects.emit(this.entity, 14.0);
+            Audio.play("audio/shatter.wav", 0.35);
+            this.gone = THIN_BACK;
+            this.transform.position.y -= AWAY;
+        }
+    }
+
+    fn mend() {
+        this.gone = 0.0;
+        this.transform.position.y += AWAY;
+        Effects.emit(this.entity, 6.0);
+    }
+
+    on Rekindled() {
+        if this.gone > 0.0 { mend(); }
+        this.cracking = 0.0;
+        this.transform.position.x = this.home_x;
+    }
+}
+
+// A slab on a chain, going there and back.
+script Slab {
+    @export let to_x: number = 0.0;
+    @export let to_y: number = 0.0;
+    @export let period: number = 4.0;
+    @export let phase: number = 0.0;
+
+    var home: Vec2 = Vec2(0.0, 0.0);
+
+    fn start() {
+        this.home = Vec2(this.transform.position.x, this.transform.position.y);
+        this.transform.position.x = this.home.x + this.to_x * along(0.0);
+        this.transform.position.y = this.home.y + this.to_y * along(0.0);
+    }
+
+    fn along(t: number) -> number {
+        return 0.5 - 0.5 * cos((t / this.period + this.phase) * TAU);
+    }
+
+    // Aims for where it should be one step on, so it never drifts.
+    fn update(dt: number) {
+        let at = along(Run.clock + dt);
+        let p = this.transform.position;
+        Physics.set_velocity(this.entity, (this.home.x + this.to_x * at - p.x) / dt, (this.home.y + this.to_y * at - p.y) / dt);
+    }
+}
+
+// A toadstool: anything that lands on it goes up.
+script Spring {
+    var rest: number = 0.0;
+    var squash: number = 0.0;
+
+    fn update(dt: number) {
+        this.rest = max(0.0, this.rest - dt);
+        this.squash = max(0.0, this.squash - dt * 3.2);
+        let p = this.transform.position;
+        // A quick press and a wobble back up.
+        let bend = this.squash * cos(this.squash * 16.0) * 0.45;
+        this.transform.scale.y = 1.0 - bend;
+        this.transform.scale.x = 1.0 + bend * 0.6;
+        if this.rest <= 0.0 && Run.vy <= 0.5 && hare_within(p.x, p.y + 0.3, 0.38, 0.22) {
+            this.rest = 0.245;
+            this.squash = 1.0;
+            Audio.play("audio/spring.wav", 0.5);
+            Effects.emit(this.entity, 10.0);
+            Hare.on(World.find("hare")).thrown(21.0, 21.0);
+        }
+    }
+}
+
+// A floating coal: gives a dash back in the air, then glows up again.
+script Coal {
+    var gone: number = 0.0;
+    var home_y: number = 0.0;
+
+    fn start() { this.home_y = this.transform.position.y; }
+
+    fn update(dt: number) {
+        if this.gone > 0.0 {
+            this.gone -= dt;
+            if this.gone <= 0.0 { glow(); }
+            return;
+        }
+        let p = this.transform.position;
+        if !Run.dash_ready && !Run.dashing && hare_within(p.x, this.home_y, 0.42, 0.42) {
+            Hare.on(World.find("hare")).rekindle_dash();
+            Audio.play("audio/coal.wav", 0.5);
+            Effects.emit(this.entity, 16.0);
+            this.gone = COAL_BACK;
+            this.sprite.tint = Color(0.35, 0.4, 0.55, 0.35);
+            this.light2d.intensity = 0.0;
+        }
+        this.transform.position.y = this.home_y + sin(Run.clock * 2.4 + p.x) * 0.08;
+    }
+
+    fn glow() {
+        this.gone = 0.0;
+        this.sprite.tint = Color(1.0, 1.0, 1.0, 1.0);
+        this.light2d.intensity = 1.1;
+    }
+
+    on Rekindled() { glow(); }
+}
+
+// Frostlings walk a ledge from end to end; chillwisps hang and bob. Both melt
+// under a dash and burst under a stamp, and both put a hare out otherwise.
+script Foe {
+    @export let to_x: number = 0.0;
+    @export let to_y: number = 0.0;
+    @export let period: number = 4.0;
+    @export let phase: number = 0.0;
+    @export let walks: bool = true;
+
+    var gone: bool = false;
+    var home: Vec2 = Vec2(0.0, 0.0);
+
+    fn start() { this.home = Vec2(this.transform.position.x, this.transform.position.y); }
+
+    // There and back at an even pace, or eased for the ones that float.
+    fn along(t: number) -> number {
+        let turns = t / this.period + this.phase;
+        let u = turns - floor(turns);
+        if !this.walks { return 0.5 - 0.5 * cos(u * TAU); }
+        if u < 0.5 { return u * 2.0; }
+        return 2.0 - u * 2.0;
+    }
+
+    fn update(dt: number) {
+        if this.gone { return; }
+        let at = along(Run.clock);
+        let ahead = along(Run.clock + dt) - at;
+        let x = this.home.x + this.to_x * at;
+        let y = this.home.y + this.to_y * at;
+        this.transform.position.x = x;
+        this.transform.position.y = y;
+        if this.walks {
+            if ahead * this.to_x > 0.0 { this.transform.scale.x = 1.0; } else { this.transform.scale.x = -1.0; }
+        } else if Run.x > x {
+            this.transform.scale.x = 1.0;
+        } else {
+            this.transform.scale.x = -1.0;
+        }
+        if !hare_within(x, y, 0.3, 0.3) || Run.home { return; }
+        let hare = Hare.on(World.find("hare"));
+        if Run.dashing {
+            hare.rekindle_dash();
+            burst("audio/melt.wav");
+        } else if Run.vy < 0.5 && Run.y > y + 0.2 {
+            hare.thrown(12.0, 16.0);
+            burst("audio/stomp.wav");
+        } else {
+            hare.burn_out();
+        }
+    }
+
+    fn burst(sound: String) {
+        this.gone = true;
+        Audio.play(sound, 0.5);
+        Effects.emit(this.entity, 18.0);
+        Run.shake = max(Run.shake, 0.35);
+        this.transform.position.y -= AWAY;
+    }
+
+    on Rekindled() { this.gone = false; }
+}
+
+// Warm air rising from the old works.
+script Draught {
+    @export let half_w: number = 1.0;
+    @export let half_h: number = 3.0;
+    @export let push: number = 95.0;
+    @export let most: number = 9.5;
+
+    fn update(dt: number) {
+        let p = this.transform.position;
+        if hare_within(p.x, p.y, this.half_w - 0.2, this.half_h) {
+            Hare.on(World.find("hare")).borne(this.push, this.most);
+        }
+    }
+}
+
+// A small spark off the old hearths: there are many, and they say which way.
+script Cinder {
+    fn update(dt: number) {
+        let p = this.transform.position;
+        if !hare_within(p.x, p.y, 0.4, 0.4) { return; }
+        Run.cinders += 1.0;
+        CinderTaken.emit(p.x, p.y);
+        World.despawn(this.entity);
+    }
+}
+
+event CinderTaken(x: number, y: number);
+
+// Hidden well off the easy way: three to a level.
+script Heart {
+    @export let index: number = 0.0;
+    var got: bool = false;
+
+    fn update(dt: number) {
+        let p = this.transform.position;
+        this.transform.rotation_z = sin(Run.clock * 1.7 + p.x) * 0.12;
+        if this.got || !hare_within(p.x, p.y, 0.4, 0.4) { return; }
+        this.got = true;
+        Run.hearts += 1.0;
+        HeartFound.emit(this.index);
+        Audio.play("audio/heart.wav", 0.6);
+        Effects.emit(this.entity, 26.0);
+        this.transform.position.y -= AWAY;
+    }
+}
+
+event HeartFound(index: number);
+
+// A brazier by the way: lit in passing, it is where the hare comes back.
+script Brazier {
+    @export let index: number = 1.0;
+    var lit: bool = false;
+    var flare: number = 0.0;
+
+    fn update(dt: number) {
+        let p = this.transform.position;
+        if this.lit {
+            this.flare = max(0.0, this.flare - dt * 1.4);
+            this.light2d.intensity = 1.5 + this.flare * 2.6 + sin(Run.clock * 9.0 + p.x) * 0.08;
+            return;
+        }
+        if !hare_within(p.x, p.y, 0.5, 0.9) { return; }
+        this.lit = true;
+        this.flare = 1.0;
+        Animation.play(this.entity, "lit");
+        Audio.play("audio/brazier.wav", 0.5);
+        Effects.emit(this.entity, 20.0);
+        if this.index > Run.checkpoint {
+            Run.checkpoint = this.index;
+            Run.checkpoint_x = p.x;
+            Run.checkpoint_y = p.y - 0.06;
+        }
+    }
+}
+
+// The hearth at the end of every road.
+script Hearth {
+    var lit: bool = false;
+    var flare: number = 0.0;
+
+    fn update(dt: number) {
+        let p = this.transform.position;
+        if this.lit {
+            this.flare = max(0.0, this.flare - dt * 0.7);
+            this.light2d.intensity = 2.4 + this.flare * 4.0 + sin(Run.clock * 8.0) * 0.12;
+            return;
+        }
+        if !hare_within(p.x, p.y, 0.7, 0.9) { return; }
+        this.lit = true;
+        this.flare = 1.0;
+        Run.home = true;
+        Run.shake = 0.5;
+        Animation.play(this.entity, "lit");
+        Audio.play("audio/hearth.wav", 0.7);
+        Effects.emit(this.entity, 60.0);
+        HearthLit.emit();
+    }
+}

@@ -1,0 +1,40 @@
+// What a run shares. The hare publishes where it is, first of every script in
+// a step, and everything that can meet it reads the same numbers.
+state Run {
+    var x: number = 0.0;
+    var y: number = 0.0;
+    var vx: number = 0.0;
+    var vy: number = 0.0;
+    var facing: number = 1.0;
+    var grounded: bool = false;
+    var dashing: bool = false;
+    var dash_ready: bool = true;
+    // Out of play: burnt out, or already home at the hearth.
+    var out: bool = false;
+    var home: bool = false;
+    // Seconds the level's machinery has run. It never stops, so everything
+    // that moves can be worked out from it.
+    var clock: number = 0.0;
+    // Seconds on the player's timer: from the first input to the hearth.
+    var timer: number = 0.0;
+    var started: bool = false;
+    var cinders: number = 0.0;
+    var cinders_total: number = 0.0;
+    var hearts: number = 0.0;
+    var falls: number = 0.0;
+    var checkpoint: number = 0.0;
+    var checkpoint_x: number = 0.0;
+    var checkpoint_y: number = 0.0;
+    // Asked of the camera: shake now, and jump to the hare rather than glide.
+    var shake: number = 0.0;
+    var cut: bool = true;
+    // The last thing a person used was a finger, so the thumb controls show.
+    var touch: bool = false;
+    var paused: bool = false;
+}
+
+// The hare is back at its last brazier: whatever it melted, broke or stamped
+// on is whole again.
+event Rekindled();
+// The hearth is lit.
+event HearthLit();
