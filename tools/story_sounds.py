@@ -270,6 +270,8 @@ def effects():
         return hall((high + np.sin(2 * np.pi * 55 * t) * 0.8) * shape, 4.0, 0.5)
 
     out["great-bell"], out["answer"], out["eyes"] = great, answer, eyes
+    # A burnt twig on bark: three strokes, and one back.
+    out["draw"] = lambda: mix(0.9, *[(at, noise(long_, 900, 5200, 2.2, 0.03) * loud) for at, long_, loud in ((0, 0.16, 0.30), (0.19, 0.12, 0.22), (0.36, 0.22, 0.34), (0.62, 0.10, 0.16))])
     out["lamp"] = lambda: mix(1.4, (0, noise(0.3, 500, 3400, 1.8, 0.02) * 0.5), (0.03, struck(scale(7), 1.3, 0.8)), (0.12, struck(scale(11), 1.2, 0.5)))
     out["keepsake"] = lambda: hall(mix(3.2, *[(i * 0.24, felt(scale(s), 2.4, 0.9)) for i, s in enumerate((4, 2, 3, 0))]), 2.4, 0.5)
     out["thaw"] = lambda: mix(2.6, (0, noise(2.4, 500, 5200, 1.2, 0.3) * 0.5), *[(i * 0.17 + 0.05 * (i % 3), struck(scale(7 + (i * 5) % 9), 0.9, 0.5)) for i in range(12)], (0.3, noise(1.6, 80, 300, 1.4, 0.2) * 0.8))

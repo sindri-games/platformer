@@ -320,6 +320,7 @@ impl Visit {
                 "claws" => found.claws = true,
                 "spark" => found.spark = true,
                 "coat" => found.coat = true,
+                "fires" => found.fires = true,
                 _ => panic!("{word} is not something the hare finds"),
             }
         }

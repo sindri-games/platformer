@@ -2429,7 +2429,7 @@
        },
        "offset": [
         69.0,
-        53.0
+        52.0
        ],
        "rotation": 0,
        "sensor": false,
@@ -3162,6 +3162,249 @@
        "restitution": 0
       }
      ]
+    }
+   }
+  },
+  {
+   "id": "ledge-0",
+   "name": "ledge-0",
+   "transform_3d": {
+    "position": [
+     50.0,
+     40.85,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/ledge-caves.png",
+     "size": [
+      4,
+      0.75
+     ],
+     "offset": [
+      0.0,
+      -0.13125
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "draw": "sliced",
+     "border_scale": 0.0625
+    },
+    "sindri.tags": {
+     "tags": [
+      "ledge"
+     ]
+    },
+    "sindri.physics2d.collider": {
+     "pieces": [
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
+         2.0,
+         0.15
+        ]
+       },
+       "offset": [
+        0,
+        0
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 16,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      }
+     ]
+    },
+    "sindri.physics2d.one_way": {
+     "normal": [
+      0,
+      1
+     ],
+     "angle": 0.7853982
+    }
+   }
+  },
+  {
+   "id": "ledge-1",
+   "name": "ledge-1",
+   "transform_3d": {
+    "position": [
+     81.5,
+     26.85,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/ledge-caves.png",
+     "size": [
+      5,
+      0.75
+     ],
+     "offset": [
+      0.0,
+      -0.13125
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "draw": "sliced",
+     "border_scale": 0.0625
+    },
+    "sindri.tags": {
+     "tags": [
+      "ledge"
+     ]
+    },
+    "sindri.physics2d.collider": {
+     "pieces": [
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
+         2.5,
+         0.15
+        ]
+       },
+       "offset": [
+        0,
+        0
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 16,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      }
+     ]
+    },
+    "sindri.physics2d.one_way": {
+     "normal": [
+      0,
+      1
+     ],
+     "angle": 0.7853982
+    }
+   }
+  },
+  {
+   "id": "ledge-2",
+   "name": "ledge-2",
+   "transform_3d": {
+    "position": [
+     86.0,
+     21.85,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/ledge-caves.png",
+     "size": [
+      4,
+      0.75
+     ],
+     "offset": [
+      0.0,
+      -0.13125
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "draw": "sliced",
+     "border_scale": 0.0625
+    },
+    "sindri.tags": {
+     "tags": [
+      "ledge"
+     ]
+    },
+    "sindri.physics2d.collider": {
+     "pieces": [
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
+         2.0,
+         0.15
+        ]
+       },
+       "offset": [
+        0,
+        0
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 16,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      }
+     ]
+    },
+    "sindri.physics2d.one_way": {
+     "normal": [
+      0,
+      1
+     ],
+     "angle": 0.7853982
     }
    }
   },
@@ -7399,7 +7642,7 @@
    "transform_3d": {
     "position": [
      68.5,
-     54.5,
+     53.5,
      0.0
     ],
     "rotation": [
@@ -8168,7 +8411,8 @@
       "key": "line_15_0",
       "half_w": 10.0,
       "half_h": 5.0,
-      "after": ""
+      "after": "",
+      "until": ""
      }
     }
    }
@@ -8204,7 +8448,8 @@
       "key": "line_15_1",
       "half_w": 5.0,
       "half_h": 4.0,
-      "after": ""
+      "after": "",
+      "until": ""
      }
     }
    }
@@ -8240,7 +8485,8 @@
       "key": "line_15_2",
       "half_w": 6.0,
       "half_h": 4.0,
-      "after": ""
+      "after": "",
+      "until": ""
      }
     }
    }
@@ -8276,7 +8522,8 @@
       "key": "line_15_3",
       "half_w": 17.0,
       "half_h": 6.0,
-      "after": ""
+      "after": "",
+      "until": ""
      }
     }
    }
@@ -8312,7 +8559,8 @@
       "key": "line_15_4",
       "half_w": 5.0,
       "half_h": 3.5,
-      "after": ""
+      "after": "",
+      "until": ""
      }
     }
    }
@@ -8687,7 +8935,7 @@
    "transform_3d": {
     "position": [
      67.5,
-     54.0,
+     53.0,
      0.0
     ],
     "rotation": [
@@ -8730,7 +8978,7 @@
    "transform_3d": {
     "position": [
      69.5,
-     54.0,
+     53.0,
      0.0
     ],
     "rotation": [

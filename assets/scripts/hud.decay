@@ -25,6 +25,7 @@ script Hud {
     var title_in: number = -1.0;
     var title_left: number = 0.0;
     var note_left: number = 0.0;
+    var drawn_left: number = 0.0;
     var cell_c: number = -1.0;
     var cell_r: number = -1.0;
     var dark: number = 1.0;
@@ -71,6 +72,7 @@ script Hud {
         titles(dt);
         show_warmth(dt);
         mark_the_map();
+        dry(dt);
         this.note_left = max(0.0, this.note_left - dt);
         World.set_active(World.find("hud-note"), this.note_left > 0.0 && !Run.reading);
         this.chime_left = max(0.0, this.chime_left - dt);
@@ -158,7 +160,31 @@ script Hud {
         if c == this.cell_c && r == this.cell_r { return; }
         this.cell_c = c;
         this.cell_r = r;
-        Save.set_flag(saved(saved(saved("seen", this.area), c), r), true);
+        // Which rest it is drawn in at: the next one.
+        see(saved("named", this.area));
+        see(saved(saved(saved("seen", this.area), c), r));
+    }
+
+    fn see(name: String) {
+        if Save.flag(name, false) || Save.has(name) { return; }
+        Save.set_number(name, Save.number("rests", 0.0));
+        Run.undrawn = true;
+    }
+
+    on MapDrawn() {
+        this.drawn_left = 2.4;
+        Audio.play("audio/draw.wav", 0.4);
+        if Save.flag("told_map", false) { return; }
+        Save.set_flag("told_map", true);
+        note("THE HARE DRAWS ITS MAP BY FIRELIGHT");
+    }
+
+    // The map's button is warm for as long as the ink is wet.
+    fn dry(dt: number) {
+        if this.drawn_left <= 0.0 { return; }
+        this.drawn_left = max(0.0, this.drawn_left - dt);
+        let wet = min(1.0, this.drawn_left);
+        World.find("open-map-icon").ui_image.tint = Color(1.0, 1.0 - 0.32 * wet, 1.0 - 0.72 * wet, 1.0);
     }
 
     fn note(words: String) {

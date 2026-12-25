@@ -92,8 +92,8 @@ def map_page(areas):
         if area.hearth:
             x, y = area.hearth
             on_map(f"map-hearth-{area.number}", "map-hearth.png", area, x, y + 1.5, 0.6, 0.6, 6, square(area, x, y), lit=f"hearth_{area.number}")
-        out.append(thing(f"map-name-{area.number}", {"sindri.text": {"anchor": "center", "font": TEXT, "font_size": 0.5, "line_height": 0.5, "layer": 8, "text": area.name.upper(), "color": [1, 0.95, 0.84, 0], "line_align": "center",
-                                                                     "outline": {"color": [0.03, 0.03, 0.1, 1], "width": 0.05}}, **script("map", "Name", seen=f"been_{area.number}")},
+        out.append(thing(f"map-name-{area.number}", {"sindri.text": {"anchor": "center", "font": TEXT, "font_size": 0.5, "line_height": 0.5, "layer": 8, "text": area.name.upper(), "color": [1, 0.95, 0.84, 1], "line_align": "center",
+                                                                     "outline": {"color": [0.03, 0.03, 0.1, 1], "width": 0.05}}, **script("map", "Name", seen=f"named_{area.number}")},
                          (area.corner[0] + area.width / 2) * T, (area.corner[1] + area.height) * T + (0.35 if area.slug != "undercroft" else -area.height * T - 0.7)))
         for e in area.exits:
             there = areas[[a.slug for a in areas].index(e["to"])]
@@ -102,7 +102,7 @@ def map_page(areas):
                 steps = int(max(abs(b[0] - a[0]), abs(b[1] - a[1])) / 9)
                 for i in range(1, steps):
                     k = i / steps
-                    out.append(thing(f"far-{area.number}-{there.number}-{i}", {**sprite("white.png", 0.14, 0.14, 2, unlit=True, tint=[1, 1, 1, 0]), **mark(seen=f"been_{there.number}")}, (a[0] + (b[0] - a[0]) * k) * T, (a[1] + (b[1] - a[1]) * k) * T))
+                    out.append(thing(f"far-{area.number}-{there.number}-{i}", {**sprite("white.png", 0.14, 0.14, 2, unlit=True, tint=[1, 1, 1, 0]), **mark(seen=f"named_{there.number}")}, (a[0] + (b[0] - a[0]) * k) * T, (a[1] + (b[1] - a[1]) * k) * T))
     out.append(thing("map-hare", sprite("hud-cinder.png", 0.7, 0.82, 9, unlit=True)))
     out.append(thing("map-mountain", sprite("mountain.png", 9.2, 5.4, -1, unlit=True, tint=[1, 1, 1, 0])))
     out += [thing("map", script("map", "Map", tile=T, hearts_in_all=sum(len(a.hearts) for a in areas), areas=len(areas))), edges_dark(),
@@ -111,19 +111,17 @@ def map_page(areas):
         area = next(a for a in areas if a.slug == slug)
         n, y = area.number, 0.56 - i * 0.15
         row = button(f"go-{n}", area.name.upper(), 0.86, 0.125, 0.52, y, 0.056)
-        for e in row:
-            next(iter(v for k, v in e["components"].items() if k.startswith("sindri.ui") and "anchor" in v))["anchor"] = "left"
+        next(v for k, v in row[0]["components"].items() if k.startswith("sindri.ui") and "anchor" in v)["anchor"] = "left"
         row[0]["components"].update(script("map", "TravelTo", x=area.hearth[0], y=round(area.hearth[1] - 0.06, 3)))
-        row[1]["id"] = row[1]["name"] = f"go-label-{n}"
-        out += row
+        out += [row[0], words(f"go-label-{n}", area.name.upper(), 0.056, layer=97, parent=f"go-{n}")]
     for i, kind in enumerate(GIFTS):
         out.append(picture(f"can-{i}", f"gift-{kind}", 0.13, 0.13, 0.14 + i * 0.17, 0.16, "bottom_left", layer=96))
-        out.append(words(f"can-label-{i}", kind.upper(), 0.04, 0.14 + i * 0.17, 0.075, PALE, "bottom_left", layer=97))
-    for name, label, at in (("back", "BACK", -0.3), ("zoom", "ALL OF IT", -0.83)):
-        b = button(name, label, 0.48, 0.13, at, 0.12, 0.062, first=name == "back")
-        for e in b:
-            next(v for k, v in e["components"].items() if k.startswith("sindri.ui") and "anchor" in v)["anchor"] = "bottom_right"
-        out += b
+        out.append(words(f"can-label-{i}", kind.upper(), 0.04, 0, -0.085, PALE, layer=97, parent=f"can-{i}"))
+    for name, label, at in (("back", "BACK", -0.24), ("zoom", "ALL OF IT", -0.69)):
+        b = button(name, label, 0.42, 0.13, at, 0.12, 0.062, first=name == "back")
+        next(v for k, v in b[0]["components"].items() if k.startswith("sindri.ui") and "anchor" in v)["anchor"] = "bottom_right"
+        # In the middle of its plate, rather than by a corner of its own.
+        out += [b[0], words(f"{name}-label", label, 0.062, layer=97, parent=name)]
     return scene("Map", out)
 
 

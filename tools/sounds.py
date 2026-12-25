@@ -3,9 +3,7 @@
 
     python3 tools/sounds.py
 
-The four songs come from the engine's Sound Lab; their editable sources sit
-beside them as `.sindrisong`. After changing one, render it with
-`sindri-chiptune song --open`.
+The music, and what the world sounds like, is in `story_sounds.py`.
 """
 
 import wave

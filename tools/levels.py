@@ -35,6 +35,7 @@ and areas really do join there: an exit must meet its other half exactly.
     keepsake X Y KIND                       something left behind, to be read
     line X Y WIDTH HEIGHT TEXT              what is said, once, on coming here; `/` breaks it in two
     later FLAG X Y WIDTH HEIGHT TEXT        the same, but not before FLAG has been saved
+    until FLAG X Y WIDTH HEIGHT TEXT        the same, but not once it has
     view X Y WIDTH HEIGHT SIZE [UP]         how much is seen from here, in tiles from top to bottom
     finale X Y                              from where the mountain is seen to get up
 """
@@ -298,9 +299,11 @@ def standing(level, words):
     elif kind == "keepsake":
         level.keepsakes.append(dict(x=float(rest[0]), y=float(rest[1]), kind=rest[2]))
     elif kind == "line":
-        level.lines.append(dict(box=num(0, 1, 2, 3), text=" ".join(rest[4:]), after=""))
+        level.lines.append(dict(box=num(0, 1, 2, 3), text=" ".join(rest[4:]), after="", until=""))
     elif kind == "later":
-        level.lines.append(dict(box=num(1, 2, 3, 4), text=" ".join(rest[5:]), after=rest[0]))
+        level.lines.append(dict(box=num(1, 2, 3, 4), text=" ".join(rest[5:]), after=rest[0], until=""))
+    elif kind == "until":
+        level.lines.append(dict(box=num(1, 2, 3, 4), text=" ".join(rest[5:]), after="", until=rest[0]))
     elif kind == "view":
         level.views.append(dict(box=num(0, 1, 2, 3), size=float(rest[4]), up=float(rest[5]) if len(rest) > 5 else 0.0))
     elif kind == "finale":

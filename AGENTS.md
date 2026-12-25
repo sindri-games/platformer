@@ -1,8 +1,8 @@
 # Tinderfoot
 
 Sindri's platformer genre showcase: a hare with embers for feet explores one
-connected winter world, finds what opens it, and lights its six hearths. It is
-the proof of the plain 2D platformer path. Read README.md for how it plays and
+connected winter world, finds what opens it, and lights its seven hearths and
+the last one. It is the proof of the plain 2D platformer path. Read README.md for how it plays and
 how it is made.
 
 - All gameplay lives in Decay, scenes in `assets/`. The Rust crate is only the
@@ -12,12 +12,13 @@ how it is made.
 - Pictures and scenes are generated: areas are drawn as text in `levels/`, and
   `python3 tools/build.py` makes every picture and scene. Change the source and
   run it again rather than editing its output.
-- There are two games on the title screen that share the hare: the first world,
-  and The Last Ember (`story: yes` in `levels/`), which is growing to take its
-  place. They keep separate saves, the story's keys beginning `story_`; a new
-  flag of the story's is added to `story_flags` in `story.decay` too. The story
-  has no powers and few words, and is judged by how it looks and feels: take
-  pictures with `sindri play run . --scene road.scene --shots DIR`.
+- It is one world and one save. What is saved is listed at the top of
+  `shell.decay`; `join_saves` there carries over saves from when there were two
+  games, and must keep doing so. The opening has no powers and few words, and is
+  judged by how it looks and feels: take pictures with
+  `sindri play run . --scene road.scene --shots DIR`.
+- The mountain is not evil, it is cold. What is written follows from that, says
+  little, and never explains.
 - After a change to `hare.decay` or to an area, run
   `cargo run --release --bin solve` to find the ways through again (name visits
   by number to do only those), and `cargo run --release --bin solve -- gates` to

@@ -77,6 +77,30 @@ pub struct Found {
     pub claws: bool,
     pub spark: bool,
     pub coat: bool,
+    /// Not a thing found, but as much of a key: all seven hearths are lit.
+    pub fires: bool,
+}
+
+/// What an area's ice doors go at.
+#[derive(Clone, Copy, Debug, Deserialize, PartialEq, Eq)]
+#[serde(from = "u8")]
+pub enum By {
+    /// Every household hearth in the area.
+    Fires,
+    /// The area's great one.
+    Hearth,
+    /// All seven of the world's.
+    Seven,
+}
+
+impl From<u8> for By {
+    fn from(index: u8) -> Self {
+        match index {
+            0 => Self::Fires,
+            1 => Self::Hearth,
+            _ => Self::Seven,
+        }
+    }
 }
 
 /// An area as `tools/levels.py` writes it for the solver.
@@ -104,9 +128,9 @@ pub struct Level {
     /// Household hearths, lit in passing.
     #[serde(default)]
     pub fires: Vec<[f64; 2]>,
-    /// Ice that goes when every fire is lit or, if so marked, the hearth is.
+    /// Ice that goes when something is lit.
     #[serde(default)]
-    pub doors: Vec<(Rect, bool)>,
+    pub doors: Vec<(Rect, By)>,
     /// How fast the cold rises, in tiles a second; zero where it does not.
     pub cold: f64,
     /// How high the hare is when it wakes.
@@ -324,12 +348,10 @@ impl Level {
                 .chain(
                     self.doors
                         .iter()
-                        .filter(|(_, by_hearth)| {
-                            if *by_hearth {
-                                !s.hearth
-                            } else {
-                                s.fires.count_ones() as usize != self.fires.len()
-                            }
+                        .filter(|(_, by)| match by {
+                            By::Fires => s.fires.count_ones() as usize != self.fires.len(),
+                            By::Hearth => !s.hearth,
+                            By::Seven => !s.found.fires,
                         })
                         .map(|(r, _)| r),
                 ),

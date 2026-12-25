@@ -18,6 +18,8 @@ state Run {
     var can_coat: bool = false;
     // The seven hearths are lit, and the mountain has come to them.
     var called: bool = false;
+    // Somewhere has been seen that is not on the map yet.
+    var undrawn: bool = false;
     // Hits left, out of how many. Hearts found add to the most.
     var warmth: number = 0.0;
     var warmth_most: number = 3.0;

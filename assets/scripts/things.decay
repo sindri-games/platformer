@@ -276,6 +276,9 @@ script Heart {
 
 event HeartFound();
 
+// What has been seen since the last fire is on the map now.
+event MapDrawn();
+
 // Rest: warm through, and this is where the hare gets up again.
 shared fn rest_at(x: number, y: number) {
     Run.warmth = Run.warmth_most;
@@ -283,6 +286,11 @@ shared fn rest_at(x: number, y: number) {
     Save.set_number("rest_x", x);
     Save.set_number("rest_y", y);
     keep_time();
+    // The map is drawn by the light of a fire, and nowhere else.
+    Save.set_number("rests", Save.number("rests", 0.0) + 1.0);
+    if !Run.undrawn { return; }
+    Run.undrawn = false;
+    MapDrawn.emit();
 }
 
 // A brazier by the way: it is lit once, and rested at in passing ever after.
@@ -338,6 +346,8 @@ shared fn it_heard() {
     if lit < 7.0 { return; }
     Run.called = true;
     Save.set_flag("called", true);
+    // Even if nobody was there to see it get up.
+    Save.set_flag("woken", true);
     Run.shake = 1.0;
     Audio.play("audio/answer.wav", 1.0);
 }

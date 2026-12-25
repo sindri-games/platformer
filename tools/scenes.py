@@ -243,9 +243,9 @@ def thumb_pads():
 
 def slider(name, label, y):
     return [
-        words(f"{name}-label", label, 0.062, -0.42, y, layer=97),
-        thing(f"{name}-track", {"sindri.ui.shape": {"kind": "rect", "fill": [0.06, 0.06, 0.15, 1], "stroke": [0.48, 0.32, 0.45, 1], "stroke_width": 0.008, "anchor": "center", "layer": 95}}, 0.27, y, 0.62, 0.075),
-        picture(f"{name}-bar", "white", 0.6, 0.055, 0.27, y, layer=96, tint=[0.93, 0.42, 0.22, 1]),
+        words(f"{name}-label", label, 0.062, -0.32, y, layer=97),
+        thing(f"{name}-track", {"sindri.ui.shape": {"kind": "rect", "fill": [0.06, 0.06, 0.15, 1], "stroke": [0.48, 0.32, 0.45, 1], "stroke_width": 0.008, "anchor": "center", "layer": 95}}, 0.17, y, 0.54, 0.075),
+        picture(f"{name}-bar", "white", 0.52, 0.055, 0.17, y, layer=96, tint=[0.93, 0.42, 0.22, 1]),
         thing(name, {"sindri.ui.shape": {"kind": "rect", "fill": [0, 0, 0, 0.004], "stroke": [0, 0, 0, 0], "stroke_width": 0, "anchor": "center", "layer": 98},
-                     "sindri.ui.slider": {"label": label.title(), "min": 0, "max": 1, "step": 0.1, "value": 0.7, "orientation": "horizontal", "autofocus": name == "music", "disabled": False}}, 0.27, y, 0.62, 0.12),
+                     "sindri.ui.slider": {"label": label.title(), "min": 0, "max": 1, "step": 0.1, "value": 0.7, "orientation": "horizontal", "autofocus": name == "music", "disabled": False}}, 0.17, y, 0.54, 0.12),
     ]

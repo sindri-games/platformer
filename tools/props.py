@@ -585,7 +585,8 @@ def well():
     for x in (7, 40):
         p.rect(x, 20, 3, 26, WOOD_["m"])
     p.poly([(0, 42), (25, 56), (50, 42)], WOOD_["m"])
-    p.poly([(0, 44), (25, 58), (50, 44), (25, 52)], WHITE)
+    if not Pen.bare:
+        p.poly([(0, 44), (25, 58), (50, 44), (25, 52)], WHITE)
     return p.done()
 
 

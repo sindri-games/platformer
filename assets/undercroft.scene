@@ -2423,12 +2423,12 @@
        "shape": {
         "shape": "box",
         "half_extents": [
-         3.0,
+         1.5,
          1.0
         ]
        },
        "offset": [
-        25.0,
+        26.5,
         33.0
        ],
        "rotation": 0,
@@ -3244,8 +3244,8 @@
    "name": "ledge-1",
    "transform_3d": {
     "position": [
-     152.5,
-     26.85,
+     19.0,
+     28.85,
      0.0
     ],
     "rotation": [
@@ -3264,7 +3264,7 @@
     "sindri.sprite": {
      "texture": "textures/ledge-caves.png",
      "size": [
-      3,
+      4,
       0.75
      ],
      "offset": [
@@ -3292,7 +3292,7 @@
        "shape": {
         "shape": "box",
         "half_extents": [
-         1.5,
+         2.0,
          0.15
         ]
        },
@@ -3325,8 +3325,8 @@
    "name": "ledge-2",
    "transform_3d": {
     "position": [
-     80.5,
-     20.85,
+     152.5,
+     26.85,
      0.0
     ],
     "rotation": [
@@ -3406,8 +3406,8 @@
    "name": "ledge-3",
    "transform_3d": {
     "position": [
-     70.5,
-     16.85,
+     80.5,
+     20.85,
      0.0
     ],
     "rotation": [
@@ -3485,6 +3485,87 @@
   {
    "id": "ledge-4",
    "name": "ledge-4",
+   "transform_3d": {
+    "position": [
+     70.5,
+     16.85,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/ledge-caves.png",
+     "size": [
+      3,
+      0.75
+     ],
+     "offset": [
+      0.0,
+      -0.13125
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "draw": "sliced",
+     "border_scale": 0.0625
+    },
+    "sindri.tags": {
+     "tags": [
+      "ledge"
+     ]
+    },
+    "sindri.physics2d.collider": {
+     "pieces": [
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
+         1.5,
+         0.15
+        ]
+       },
+       "offset": [
+        0,
+        0
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 16,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      }
+     ]
+    },
+    "sindri.physics2d.one_way": {
+     "normal": [
+      0,
+      1
+     ],
+     "angle": 0.7853982
+    }
+   }
+  },
+  {
+   "id": "ledge-5",
+   "name": "ledge-5",
    "transform_3d": {
     "position": [
      77.5,
@@ -7838,7 +7919,8 @@
       "key": "line_13_0",
       "half_w": 11.0,
       "half_h": 3.5,
-      "after": ""
+      "after": "",
+      "until": ""
      }
     }
    }
@@ -7874,7 +7956,8 @@
       "key": "line_13_1",
       "half_w": 4.5,
       "half_h": 4.5,
-      "after": ""
+      "after": "",
+      "until": ""
      }
     }
    }
@@ -7910,7 +7993,8 @@
       "key": "line_13_2",
       "half_w": 7.0,
       "half_h": 4.0,
-      "after": ""
+      "after": "",
+      "until": ""
      }
     }
    }
@@ -7946,7 +8030,8 @@
       "key": "line_13_3",
       "half_w": 7.0,
       "half_h": 3.5,
-      "after": ""
+      "after": "",
+      "until": ""
      }
     }
    }
@@ -7982,7 +8067,8 @@
       "key": "line_13_4",
       "half_w": 12.0,
       "half_h": 5.0,
-      "after": "found_claws"
+      "after": "found_claws",
+      "until": ""
      }
     }
    }
@@ -8291,7 +8377,7 @@
    "name": "small-0",
    "transform_3d": {
     "position": [
-     195.5,
+     201.5,
      31.0,
      0.0
     ],
@@ -8334,7 +8420,7 @@
    "name": "small-1",
    "transform_3d": {
     "position": [
-     147.5,
+     176.5,
      29.0,
      0.0
     ],
@@ -8377,8 +8463,8 @@
    "name": "small-2",
    "transform_3d": {
     "position": [
-     178.5,
-     29.0,
+     70.5,
+     26.0,
      0.0
     ],
     "rotation": [
@@ -8420,7 +8506,7 @@
    "name": "small-3",
    "transform_3d": {
     "position": [
-     128.5,
+     130.5,
      26.0,
      0.0
     ],
@@ -8463,7 +8549,7 @@
    "name": "small-4",
    "transform_3d": {
     "position": [
-     158.5,
+     160.5,
      26.0,
      0.0
     ],
@@ -8506,7 +8592,7 @@
    "name": "small-5",
    "transform_3d": {
     "position": [
-     17.5,
+     19.5,
      8.0,
      0.0
     ],
@@ -8549,7 +8635,7 @@
    "name": "small-6",
    "transform_3d": {
     "position": [
-     39.5,
+     41.5,
      8.0,
      0.0
     ],
@@ -8592,7 +8678,7 @@
    "name": "small-7",
    "transform_3d": {
     "position": [
-     59.5,
+     61.5,
      8.0,
      0.0
     ],

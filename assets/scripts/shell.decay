@@ -12,7 +12,9 @@
 //   brazier_A_I, lamp_A_I         lit
 //   hearth_A, fire_H              a great hearth; a household's
 //   line_A_I, keep_K              said; read
-//   seen_A_C_R                    a square of the map
+//   rests                         how many times it has rested at a fire
+//   seen_A_C_R, named_A           a square of the map, and an area: how many
+//                                 rests there had been when it was first seen
 //   been_A                        an area whose name has been shown
 //   woken, called                 the mountain has got up; has come and lain down
 //   time, falls, hurts, over      over: the last hearth has been lit
@@ -86,6 +88,7 @@ shared fn to_the_last_fire() {
 shared fn join_saves() {
     if Save.flag("one_world", false) { return; }
     Save.set_flag("one_world", true);
+    for a in 1..8 { if Save.flag(saved("been", a), false) { Save.set_flag(saved("named", a), true); } }
     for a in 8..13 {
         carry(saved("been", a));
         for i in 0..20 {
@@ -167,10 +170,14 @@ script Title {
         World.set_active(World.find("new-label"), going);
         if going { Ui.set_text(World.find("play-label"), "CONTINUE"); }
         no_mountain();
+        if Viewport.aspect < 1.0 { Ui.set_text(World.find("tagline"), "ONE WARM HARE.\nA WINTER THAT GOT UP."); }
     }
 
     fn update(dt: number) {
         frame_page();
+        // All of the name, on a phone held upright too.
+        let wide = min(1.62, Viewport.aspect * 1.86);
+        World.find("logo").transform.scale = Vec3(wide, wide * 0.1445, 1.0);
         if Touch.count > 0.0 { Run.touch = true; }
         if chosen("play") {
             begin();
@@ -207,6 +214,7 @@ script Title {
         Run.can_spark = false;
         Run.can_coat = false;
         Run.called = false;
+        Run.undrawn = false;
         Run.warmth = 0.0;
         Run.cinders = 0.0;
         Run.time = 0.0;

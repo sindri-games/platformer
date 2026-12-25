@@ -117,7 +117,7 @@ def mountain(slug, x=0.0, y=0.0, still=False):
     out = [thing("mountain", parts, x, y), thing("mountain-foot", sprite("white.png", wide * 0.96, 16, -29, unlit=True, tint=mist), 0, -216 * k - 8 + 0.1, parent="mountain")]
     if slug in ("watch", "frost", "crossing", "mill"):
         for i, along in enumerate((438, 464)):
-            out.append(thing(f"eye-{i}", sprite("eye.png", 2.6, 1.3, -28, unlit=True, tint=[1, 1, 1, 0]), (along - 368) * k, (232 - 216) * k, parent="mountain"))
+            out.append(thing(f"eye-{i}", sprite("eye.png", wide * 0.04, wide * 0.02, -28, unlit=True, tint=[1, 1, 1, 0]), (along - 368) * k, (232 - 216) * k, parent="mountain"))
     return out
 
 
@@ -289,7 +289,7 @@ def zones(level):
     for i, z in enumerate(level.lines):
         x, y, a, b = z["box"]
         first, _, second = z["text"].partition("/")
-        out.append(thing(f"line-{i}", script("voice", "Says", words=first, more=second, key=f"line_{level.number}_{i}", half_w=a / 2, half_h=b / 2, after=z["after"]), x + a / 2, y + b / 2))
+        out.append(thing(f"line-{i}", script("voice", "Says", words=first, more=second, key=f"line_{level.number}_{i}", half_w=a / 2, half_h=b / 2, after=z["after"], until=z["until"]), x + a / 2, y + b / 2))
     for i, v in enumerate(level.views):
         x, y, a, b = v["box"]
         out.append(thing(f"view-{i}", script("sights", "View", half_w=a / 2, half_h=b / 2, size=v["size"], up=v["up"]), x + a / 2, y + b / 2))
