@@ -160,6 +160,24 @@ fn a_dash_is_spent_in_the_air_and_back_on_the_ground() {
     assert!(run.shared("dash_ready") > 0.5, "back on the ground");
 }
 
+#[test]
+fn a_coal_is_caught_in_the_middle_of_a_dash() {
+    // Level with the first coal of Glass Hollow, and flying at it.
+    let mut run = Run::open_area("hollow", [91.0, 24.6, 0.0, 0.0], all()).unwrap();
+    let dash = Pad {
+        x: -1,
+        dash: true,
+        ..REST
+    };
+    until(&mut run, dash, "spent the dash", |run| {
+        run.shared("dashing") > 0.5 && run.shared("dash_ready") < 0.5
+    });
+    until(&mut run, dash, "caught the coal", |run| {
+        run.shared("dash_ready") > 0.5
+    });
+    assert!(run.shared("dashing") > 0.5, "while still dashing");
+}
+
 /// Hops up the lone wall at the start of the game, for five seconds.
 fn climb(found: Found) -> f32 {
     let mut run = frost(4.6, 20.43, found);
