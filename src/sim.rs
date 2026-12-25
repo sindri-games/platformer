@@ -20,6 +20,8 @@ const DASH: f64 = 20.0;
 const DASH_TIME: f64 = 0.145;
 const COYOTE: f64 = 0.095;
 const BUFFER: f64 = 0.12;
+/// How near a coal the hare catches it, dashing or not.
+const COAL_REACH: f64 = 0.65;
 
 #[derive(Clone, Copy, Debug, Deserialize)]
 pub struct Rect(pub f64, pub f64, pub f64, pub f64);
@@ -761,8 +763,7 @@ impl Level {
         for (i, p) in self.coals.iter().enumerate() {
             if s.coals[i] <= s.step
                 && !s.dash_ready
-                && s.dash_left <= 0.0
-                && within(s, p[0], p[1], 0.42, 0.42)
+                && within(s, p[0], p[1], COAL_REACH, COAL_REACH)
             {
                 s.dash_ready = true;
                 s.coals[i] = s.step + 150;
