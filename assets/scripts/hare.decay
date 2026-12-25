@@ -479,7 +479,8 @@ script Hare {
                 }
             }
         }
-        // A jump that peaks with its feet just inside a ledge stands on it.
+        // A jump that peaks with its feet a little inside a ledge stands on it.
+        // The engine does so for the last 0.05; this is kinder.
         if this.vy <= 0.0 && this.drop <= 0.0 && touches(this.ledge, 0.0, 0.0, 0.0, -SKIN) {
             for i in 1..6 {
                 let rise = LIP * i / 5.0;
