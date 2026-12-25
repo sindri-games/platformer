@@ -14,7 +14,8 @@ fn hare_within(x: number, y: number, half_w: number, half_h: number) -> bool {
     return !Run.out && abs(Run.x - x) < half_w + REACH_W && abs(Run.y - y) < half_h + REACH_H;
 }
 
-// A block of ice: solid until a dash goes through it.
+// A block of ice: solid until a dash goes through it, and back when the hare
+// has been away.
 script IceBody {
     var gone: bool = false;
 
@@ -24,12 +25,6 @@ script IceBody {
         Audio.play("audio/melt.wav", 0.55);
         Effects.emit(this.entity, 22.0);
         this.transform.position.y -= AWAY;
-    }
-
-    on Rekindled() {
-        if !this.gone { return; }
-        this.gone = false;
-        this.transform.position.y += AWAY;
     }
 }
 
@@ -200,7 +195,7 @@ script Foe {
         } else {
             this.transform.scale.x = -1.0;
         }
-        if !hare_within(x, y, 0.3, 0.3) || Run.home { return; }
+        if !hare_within(x, y, 0.3, 0.3) || Run.home || (Run.spared && !Run.dashing) { return; }
         let hare = Hare.on(World.find("hare"));
         if Run.dashing {
             hare.rekindle_dash();
@@ -209,7 +204,7 @@ script Foe {
             hare.thrown(12.0, 16.0);
             burst("audio/stomp.wav");
         } else {
-            hare.burn_out();
+            hare.knocked(x);
         }
     }
 
@@ -220,8 +215,6 @@ script Foe {
         Run.shake = max(Run.shake, 0.35);
         this.transform.position.y -= AWAY;
     }
-
-    on Rekindled() { this.gone = false; }
 }
 
 // Warm air rising from the old works.
@@ -239,12 +232,11 @@ script Draught {
     }
 }
 
-// A small spark off the old hearths: there are many, and they say which way.
+// A small spark off the old hearths. Ten of them are a hit's worth of warmth.
 script Cinder {
     fn update(dt: number) {
         let p = this.transform.position;
         if !hare_within(p.x, p.y, 0.4, 0.4) { return; }
-        Run.cinders += 1.0;
         CinderTaken.emit(p.x, p.y);
         World.despawn(this.entity);
     }
@@ -252,73 +244,213 @@ script Cinder {
 
 event CinderTaken(x: number, y: number);
 
-// Hidden well off the easy way: three to a level.
+// Hidden well off the easy way: three to an area, and three make the hare
+// hardier for good.
 script Heart {
-    @export let index: number = 0.0;
+    @export let key: String = "";
     var got: bool = false;
 
+    fn start() {
+        if !Save.flag(this.key, false) { return; }
+        this.got = true;
+        this.transform.position.y -= AWAY;
+    }
+
     fn update(dt: number) {
+        if this.got { return; }
         let p = this.transform.position;
         this.transform.rotation_z = sin(Run.clock * 1.7 + p.x) * 0.12;
-        if this.got || !hare_within(p.x, p.y, 0.4, 0.4) { return; }
+        if !hare_within(p.x, p.y, 0.4, 0.4) { return; }
         this.got = true;
+        Save.set_flag(this.key, true);
         Run.hearts += 1.0;
-        HeartFound.emit(this.index);
+        Save.set_number("hearts", Run.hearts);
         Audio.play("audio/heart.wav", 0.6);
         Effects.emit(this.entity, 26.0);
+        HeartFound.emit();
         this.transform.position.y -= AWAY;
     }
 }
 
-event HeartFound(index: number);
+event HeartFound();
 
-// A brazier by the way: lit in passing, it is where the hare comes back.
+// Rest: warm through, and this is where the hare gets up again.
+fn rest_at(x: number, y: number) {
+    Run.warmth = Run.warmth_most;
+    Save.set_number("rest_area", Run.area);
+    Save.set_number("rest_x", x);
+    Save.set_number("rest_y", y);
+    keep_time();
+}
+
+// A brazier by the way: it is lit once, and rested at in passing ever after.
 script Brazier {
-    @export let index: number = 1.0;
+    @export let key: String = "";
     var lit: bool = false;
+    var near: bool = false;
     var flare: number = 0.0;
+
+    fn start() {
+        if !Save.flag(this.key, false) { return; }
+        this.lit = true;
+        Animation.play(this.entity, "lit");
+    }
 
     fn update(dt: number) {
         let p = this.transform.position;
         if this.lit {
             this.flare = max(0.0, this.flare - dt * 1.4);
             this.light2d.intensity = 1.5 + this.flare * 2.6 + sin(Run.clock * 9.0 + p.x) * 0.08;
-            return;
         }
-        if !hare_within(p.x, p.y, 0.5, 0.9) { return; }
-        this.lit = true;
+        let was_near = this.near;
+        this.near = hare_within(p.x, p.y, 0.5, 0.9);
+        if !this.near || was_near { return; }
+        if !this.lit {
+            this.lit = true;
+            Save.set_flag(this.key, true);
+            Animation.play(this.entity, "lit");
+            Audio.play("audio/brazier.wav", 0.5);
+        }
         this.flare = 1.0;
-        Animation.play(this.entity, "lit");
-        Audio.play("audio/brazier.wav", 0.5);
         Effects.emit(this.entity, 20.0);
-        if this.index > Run.checkpoint {
-            Run.checkpoint = this.index;
-            Run.checkpoint_x = p.x;
-            Run.checkpoint_y = p.y - 0.06;
-        }
+        rest_at(p.x, p.y - 0.06);
     }
 }
 
-// The hearth at the end of every road.
+// An area's hearth. Lit, it is joined to every other lit one: look up at it
+// to travel. The last of them ends the winter.
 script Hearth {
+    @export let key: String = "";
+    @export let last: bool = false;
     var lit: bool = false;
+    var near: bool = false;
     var flare: number = 0.0;
+    var looked: number = 0.0;
+
+    fn start() {
+        if !Save.flag(this.key, false) { return; }
+        this.lit = true;
+        Animation.play(this.entity, "lit");
+    }
 
     fn update(dt: number) {
         let p = this.transform.position;
         if this.lit {
             this.flare = max(0.0, this.flare - dt * 0.7);
             this.light2d.intensity = 2.4 + this.flare * 4.0 + sin(Run.clock * 8.0) * 0.12;
+        }
+        let was_near = this.near;
+        this.near = hare_within(p.x, p.y, 0.7, 0.9);
+        if !this.near {
+            this.looked = 0.0;
             return;
         }
-        if !hare_within(p.x, p.y, 0.7, 0.9) { return; }
+        if !was_near {
+            if !this.lit || this.last { light_up(); }
+            rest_at(p.x, p.y - 0.06);
+        }
+        if this.last || Run.leaving || Run.reading { return; }
+        if Run.grounded && abs(Run.vx) < 0.5 && Hare.on(World.find("hare")).look > 0.0 {
+            this.looked += dt;
+            if this.looked > 0.2 {
+                this.looked = -0.6;
+                Shell.travel = true;
+                Audio.play("audio/choose.wav", 0.4);
+                Scene.restart("map.scene");
+            }
+        } else {
+            this.looked = min(this.looked, 0.0);
+        }
+    }
+
+    fn light_up() {
         this.lit = true;
         this.flare = 1.0;
-        Run.home = true;
+        Save.set_flag(this.key, true);
         Run.shake = 0.5;
+        if this.last { Run.home = true; }
         Animation.play(this.entity, "lit");
         Audio.play("audio/hearth.wav", 0.7);
         Effects.emit(this.entity, 60.0);
-        HearthLit.emit();
+        HearthLit.emit(this.last);
+    }
+}
+
+event HearthLit(last: bool);
+
+// Something the hare finds it can do, held in a stone cup.
+script Gift {
+    @export let kind: number = 0.0;
+    var home_y: number = 0.0;
+    var got: bool = false;
+
+    fn start() {
+        this.home_y = this.transform.position.y;
+        if !Save.flag(gift_key(this.kind), false) { return; }
+        this.got = true;
+        this.transform.position.y -= AWAY;
+    }
+
+    fn update(dt: number) {
+        if this.got { return; }
+        let p = this.transform.position;
+        this.transform.position.y = this.home_y + sin(Run.clock * 2.2) * 0.1;
+        if !hare_within(p.x, this.home_y, 0.4, 0.8) { return; }
+        this.got = true;
+        Save.set_flag(gift_key(this.kind), true);
+        if this.kind == 0.0 { Run.can_dash = true; }
+        if this.kind == 1.0 { Run.can_claws = true; }
+        if this.kind == 2.0 { Run.can_spark = true; }
+        if this.kind == 3.0 { Run.can_coat = true; }
+        Run.warmth = Run.warmth_most;
+        Run.reading = true;
+        Run.shake = 0.4;
+        Audio.play("audio/gift.wav", 0.7);
+        Effects.emit(this.entity, 50.0);
+        GiftTaken.emit(this.kind);
+        this.transform.position.y -= AWAY;
+    }
+}
+
+event GiftTaken(kind: number);
+
+// Air too cold to be in. The coat makes nothing of it.
+script Bitter {
+    @export let half_w: number = 1.0;
+    @export let half_h: number = 1.0;
+
+    fn update(dt: number) {
+        let p = this.transform.position;
+        if !Run.can_coat && hare_within(p.x, p.y, this.half_w - 0.3, this.half_h - 0.3) {
+            Hare.on(World.find("hare")).singe();
+        }
+    }
+}
+
+// A way out of the area. The hare comes into the next one just inside the
+// other half of it.
+script Exit {
+    @export let side: number = 0.0;
+    @export let line: number = 0.0;
+    @export let low: number = 0.0;
+    @export let high: number = 0.0;
+    @export let to: number = 1.0;
+    @export let to_x: number = 0.0;
+    @export let to_y: number = 0.0;
+    @export let to_vx: number = 0.0;
+    @export let to_vy: number = 0.0;
+
+    fn update(dt: number) {
+        if Run.leaving || Run.out { return; }
+        var along: number = Run.y;
+        var past: number = this.line - Run.x;
+        if this.side == 1.0 { past = Run.x - this.line; }
+        if this.side >= 2.0 {
+            along = Run.x;
+            past = Run.y - this.line;
+            if this.side == 3.0 { past = this.line - Run.y; }
+        }
+        if past < 0.1 || along < this.low - 0.5 || along > this.high + 0.5 { return; }
+        leave_for(this.to, this.to_x, this.to_y, this.to_vx, this.to_vy);
     }
 }

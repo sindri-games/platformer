@@ -2,7 +2,7 @@
 // only watches; nothing here changes how the hare moves.
 //
 // The ember in its feet, ears and tail is the dash: warm when there is one
-// to use, spent and blue when there is not.
+// to use, spent and blue when there is not, or before it is found.
 const FOOT: number = -0.42;
 const TALL: number = 0.9;
 const TRAIL: number = 6.0;
@@ -44,6 +44,13 @@ script HarePicture {
         Effects.emit(World.find("hare-sparks"), 12.0);
     }
 
+    // The second spark: thrown off underfoot.
+    fn sparked() {
+        kick(2.0);
+        this.flash = 0.8;
+        Effects.emit(World.find("hare-sparks"), 16.0);
+    }
+
     fn burnt_out() {
         this.hidden = true;
         Effects.emit(World.find("hare-sparks"), 26.0);
@@ -67,7 +74,7 @@ script HarePicture {
         this.squash_speed += (-this.squash * 420.0 - this.squash_speed * 24.0) * dt;
         this.squash = clamp(this.squash + this.squash_speed * dt, -0.36, 0.4);
         var tall: number = 1.0 + this.squash;
-        if this.hidden { tall = 0.0; }
+        if this.hidden || (Run.spared && Run.clock * 9.0 - floor(Run.clock * 9.0) < 0.4) { tall = 0.0; }
         this.transform.scale = Vec3(Run.facing * (1.0 - this.squash * 0.7), max(tall, 0.001), 1.0);
         this.transform.position.y = FOOT + TALL * tall;
 

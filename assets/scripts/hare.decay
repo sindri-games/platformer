@@ -3,8 +3,11 @@
 // Everything a player feels in their thumbs is here. The engine sweeps the
 // body and reports what it met; every speed, grace period and correction is
 // this file's. `src/sim.rs` keeps the same rules in Rust, for the solver that
-// proves each level can be finished: change one and change the other. The
+// proves the world can be finished: change one and change the other. The
 // route tests fail when they disagree.
+//
+// It starts out able to run, to jump, and to hop from one wall to another.
+// `Run.can_dash`, `can_claws` and `can_spark` are found along the way.
 //
 // Every time below falls between two sixtieths of a second, never on one, so
 // that rounding cannot make the same press last a step longer now and then.
@@ -37,8 +40,12 @@ const FALL_MAX: number = 17.0;
 const SLIDE: number = 3.0;
 const WALL_JUMP_X: number = 8.8;
 const WALL_JUMP_Y: number = 14.2;
-// Off the same wall twice running: a way back, not a way up.
+// Off the same wall twice running, without claws: a way back, not a way up.
 const WALL_AGAIN_Y: number = 6.0;
+// The second spark: another jump, in the air.
+const SPARK: number = 13.6;
+// Falling with the ground this near, a press waits for it instead.
+const SPARK_SPARES: number = 0.7;
 const WALL_LOCK: number = 0.14;
 const WALL_REACH: number = 0.09;
 
@@ -57,6 +64,11 @@ const CORNER: number = 0.36;
 const LEDGE: number = 0.34;
 const LIP: number = 0.15;
 
+// Seconds nothing can hurt after a hit, and how a hit throws.
+const SPARED: number = 1.195;
+const THROWN_X: number = 9.0;
+const THROWN_Y: number = 10.0;
+
 // How near the engine lets the body come to anything, and a little over.
 const SKIN: number = 0.012;
 const HALF_W: number = 0.3;
@@ -69,8 +81,6 @@ fn toward(value: number, target: number, step: number) -> number {
 }
 
 script Hare {
-    @export let floor_y: number = -2.0;
-
     var vx: number = 0.0;
     var vy: number = 0.0;
     var facing: number = 1.0;
@@ -81,6 +91,7 @@ script Hare {
     var dash_buffer: number = 0.0;
     var jumping: bool = false;
     // Which side a wall is on, and the grace after leaving it.
+    var look: number = 0.0;
     var wall: number = 0.0;
     var wall_coyote: number = 0.0;
     var wall_side: number = 0.0;
@@ -89,6 +100,7 @@ script Hare {
     var dash_left: number = 0.0;
     var dash_rest: number = 0.0;
     var dash_ready: bool = true;
+    var spark_ready: bool = true;
     var dash_x: number = 1.0;
     var dash_y: number = 0.0;
     var drop: number = 0.0;
@@ -97,6 +109,7 @@ script Hare {
     var lift_y: number = 0.0;
     var sliding: bool = false;
     var out_for: number = 0.0;
+    var spared: number = 0.0;
     var waiting: bool = false;
     var dt: number = 0.016;
     // Read by the picture: set the step a thing happens.
@@ -106,48 +119,61 @@ script Hare {
     var pad_jump_held: bool = false;
     var pad_dash_held: bool = false;
     var solid: number = 0.0;
+    var ground: number = 0.0;
     var hazard: number = 0.0;
     var ice: number = 0.0;
     var ledge: number = 0.0;
+    var settled: number = 0.0;
 
     fn start() {
         this.solid = Physics.mask(["ground", "ice"]);
+        this.ground = Physics.layer("ground");
         this.hazard = Physics.layer("hazard");
         this.ice = Physics.layer("ice");
         this.ledge = Physics.layer("ledge");
         this.pad_jump = World.find("pad-jump");
         this.pad_dash = World.find("pad-dash");
+        // Coming in from the next area, or getting up at a fire.
+        if Run.arrive {
+            this.transform.position.x = Run.arrive_x;
+            this.transform.position.y = Run.arrive_y;
+            this.vx = Run.arrive_vx;
+            this.vy = Run.arrive_vy;
+            if this.vx < 0.0 { this.facing = -1.0; }
+        }
+        Run.arrive = false;
+        Run.leaving = false;
+        // What has been found is kept; what a test sets is left alone.
+        if Save.flag("found_dash", false) { Run.can_dash = true; }
+        if Save.flag("found_claws", false) { Run.can_claws = true; }
+        if Save.flag("found_spark", false) { Run.can_spark = true; }
+        if Save.flag("found_coat", false) { Run.can_coat = true; }
+        Run.hearts = Save.number("hearts", 0.0);
+        Run.warmth_most = 3.0 + floor(Run.hearts / 3.0);
+        if Run.warmth <= 0.0 { Run.warmth = Run.warmth_most; }
         Run.x = this.transform.position.x;
         Run.y = this.transform.position.y;
-        Run.vx = 0.0;
-        Run.vy = 0.0;
-        Run.facing = 1.0;
-        Run.grounded = false;
-        Run.dashing = false;
-        Run.dash_ready = true;
+        Run.safe_x = Run.x;
+        Run.safe_y = Run.y;
         Run.out = false;
         Run.home = false;
+        Run.reading = false;
         Run.clock = 0.0;
-        Run.timer = 0.0;
-        Run.started = false;
-        Run.cinders = 0.0;
-        Run.cinders_total = World.with_tag("cinder").length;
-        Run.hearts = 0.0;
-        Run.falls = 0.0;
-        Run.checkpoint = 0.0;
-        Run.checkpoint_x = Run.x;
-        Run.checkpoint_y = Run.y;
         Run.shake = 0.0;
         Run.cut = true;
-        Run.paused = false;
+        publish();
     }
 
     fn update(dt: number) {
         this.dt = dt;
         Run.clock += dt;
+        Run.time += dt;
+        if Run.leaving { return; }
         read_motion();
         Run.x = this.transform.position.x;
         Run.y = this.transform.position.y;
+        this.spared = max(0.0, this.spared - dt);
+        Run.spared = this.spared > 0.0;
         if Run.out {
             burnt(dt);
             return;
@@ -155,9 +181,21 @@ script Hare {
         steer(dt);
         publish();
         if Run.home { return; }
-        if Run.y < this.floor_y || touches(this.hazard, 0.0, 0.0, 0.1, 0.1) {
-            burn_out();
+        remember_footing(dt);
+        if touches(this.hazard, 0.0, 0.0, 0.1, 0.1) { singe(); }
+    }
+
+    // The last firm ground stood on, both feet: where a fall is put right.
+    fn remember_footing(dt: number) {
+        if !this.grounded || this.on_ledge || this.spared > 0.0 {
+            this.settled = 0.0;
             return;
+        }
+        this.settled += dt;
+        if this.settled < 0.12 { return; }
+        if touches(this.ground, 0.75, -0.3, 0.1, 0.1) && touches(this.ground, -0.75, -0.3, 0.1, 0.1) && !touches(this.hazard, 0.0, 0.0, -1.2, 0.0) {
+            Run.safe_x = Run.x;
+            Run.safe_y = Run.y;
         }
     }
 
@@ -233,17 +271,13 @@ script Hare {
         }
         this.pad_jump_held = thumb_jump;
         this.pad_dash_held = thumb_dash;
-        if !Run.started && (x != 0.0 || this.jump_buffer > 0.0 || this.dash_buffer > 0.0) {
-            Run.started = true;
-        }
-        if Run.home {
+        if Run.home || Run.reading {
             x = 0.0;
             y = 0.0;
             this.jump_buffer = 0.0;
             this.dash_buffer = 0.0;
-        } else if Run.started {
-            Run.timer += dt;
         }
+        this.look = y;
 
         this.drop = max(0.0, this.drop - dt);
         this.lock = max(0.0, this.lock - dt);
@@ -251,6 +285,7 @@ script Hare {
         if this.grounded {
             this.coyote = COYOTE;
             this.wall_last = 0.0;
+            this.spark_ready = true;
             if this.dash_left <= 0.0 && this.dash_rest <= 0.0 { this.dash_ready = true; }
         } else {
             this.coyote = max(0.0, this.coyote - dt);
@@ -259,12 +294,13 @@ script Hare {
         if this.wall != 0.0 && !this.grounded {
             this.wall_coyote = WALL_COYOTE;
             this.wall_side = this.wall;
+            this.spark_ready = true;
         } else {
             this.wall_coyote = max(0.0, this.wall_coyote - dt);
         }
         if x != 0.0 && this.dash_left <= 0.0 && this.lock <= 0.0 { this.facing = x; }
 
-        if this.dash_buffer > 0.0 && this.dash_ready { begin_dash(x, y); }
+        if this.dash_buffer > 0.0 && this.dash_ready && Run.can_dash { begin_dash(x, y); }
 
         if this.jump_buffer > 0.0 { try_jump(y); }
 
@@ -352,13 +388,20 @@ script Hare {
         } else if this.wall_coyote > 0.0 {
             this.vx = -this.wall_side * WALL_JUMP_X;
             this.vy = WALL_JUMP_Y;
-            if this.wall_last == this.wall_side { this.vy = WALL_AGAIN_Y; }
+            if !Run.can_claws && this.wall_last == this.wall_side { this.vy = WALL_AGAIN_Y; }
             this.wall_last = this.wall_side;
             this.facing = -this.wall_side;
             this.lock = WALL_LOCK;
             this.dash_left = 0.0;
             this.wall_coyote = 0.0;
             leave_ground("audio/walljump.wav");
+        } else if Run.can_spark && this.spark_ready {
+            if this.vy < 0.0 && touches(this.solid, 0.0, -SPARK_SPARES, 0.0, 0.0) { return; }
+            this.spark_ready = false;
+            this.vy = SPARK;
+            this.dash_left = 0.0;
+            leave_ground("audio/spark.wav");
+            HarePicture.on(World.find("hare-picture")).sparked();
         }
     }
 
@@ -490,7 +533,8 @@ script Hare {
         Run.facing = this.facing;
         Run.grounded = this.grounded;
         Run.dashing = this.dash_left > 0.0;
-        Run.dash_ready = this.dash_ready;
+        Run.dash_ready = this.dash_ready && Run.can_dash;
+        Run.spark_ready = this.spark_ready;
     }
 
     // --- What the world does to the hare ---------------------------------
@@ -502,6 +546,7 @@ script Hare {
         if Action.held("jump") || this.pad_jump_held { this.vy = held; }
         this.dash_left = 0.0;
         this.dash_ready = true;
+        this.spark_ready = true;
         this.wall_last = 0.0;
         this.jumping = false;
         this.grounded = false;
@@ -526,36 +571,81 @@ script Hare {
         publish();
     }
 
-    fn burn_out() {
-        if Run.out || Run.home { return; }
-        Run.out = true;
-        Run.falls += 1.0;
+    // Icicles, freezing water, bitter air: a little warmth gone, and back to
+    // firm ground at once.
+    fn singe() {
+        if Run.out || Run.home || this.spared > 0.0 { return; }
+        lose_warmth();
         this.out_for = 0.0;
+        Run.out = true;
         this.vx = 0.0;
         this.vy = 0.0;
         this.dash_left = 0.0;
         publish();
-        Run.shake = max(Run.shake, 0.7);
-        Audio.play("audio/out.wav", 0.5);
         HarePicture.on(World.find("hare-picture")).burnt_out();
     }
 
-    // A breath, then back at the brazier: quick enough to want another go.
+    // Something with a cold body: a little warmth gone, and thrown back.
+    fn knocked(from_x: number) {
+        if Run.out || Run.home || this.spared > 0.0 { return; }
+        lose_warmth();
+        if Run.warmth <= 0.0 {
+            Run.out = true;
+            this.out_for = 0.0;
+            HarePicture.on(World.find("hare-picture")).burnt_out();
+            return;
+        }
+        this.spared = SPARED;
+        var away: number = 1.0;
+        if Run.x < from_x { away = -1.0; }
+        this.vx = away * THROWN_X;
+        this.vy = THROWN_Y;
+        this.lock = WALL_LOCK;
+        this.dash_left = 0.0;
+        this.dash_ready = true;
+        this.jumping = false;
+        this.grounded = false;
+        this.coyote = 0.0;
+        publish();
+        queue_move();
+    }
+
+    fn lose_warmth() {
+        Run.warmth -= 1.0;
+        Run.hurts += 1.0;
+        Save.set_number("hurts", Save.number("hurts", 0.0) + 1.0);
+        Run.shake = max(Run.shake, 0.7);
+        Audio.play("audio/out.wav", 0.5);
+    }
+
+    // A breath, then back on firm ground; or, with no warmth left, to the
+    // last fire rested at.
     fn burnt(dt: number) {
         let before = this.out_for;
         this.out_for += dt;
-        if before < 0.34 && this.out_for >= 0.34 {
-            this.transform.position.x = Run.checkpoint_x;
-            this.transform.position.y = Run.checkpoint_y;
-            Run.x = Run.checkpoint_x;
-            Run.y = Run.checkpoint_y;
+        if Run.warmth <= 0.0 {
+            if before < 0.7 && this.out_for >= 0.7 {
+                Run.falls += 1.0;
+                Save.set_number("falls", Save.number("falls", 0.0) + 1.0);
+                Run.warmth = Run.warmth_most;
+                to_the_last_fire();
+            }
+            return;
+        }
+        if before < 0.28 && this.out_for >= 0.28 {
+            this.transform.position.x = Run.safe_x;
+            this.transform.position.y = Run.safe_y;
+            Run.x = Run.safe_x;
+            Run.y = Run.safe_y;
             Run.cut = true;
             Rekindled.emit();
             HarePicture.on(World.find("hare-picture")).rekindled();
         }
-        if this.out_for >= 0.52 {
+        if this.out_for >= 0.42 {
             Run.out = false;
+            this.spared = SPARED;
             this.dash_ready = true;
+            this.spark_ready = true;
             this.dash_rest = 0.0;
             this.jump_buffer = 0.0;
             this.dash_buffer = 0.0;
@@ -565,7 +655,6 @@ script Hare {
             this.lock = 0.0;
             this.jumping = false;
             this.waiting = true;
-            this.facing = 1.0;
         }
     }
 }

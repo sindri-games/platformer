@@ -3,7 +3,7 @@
 //!
 //! `assets/scripts/hare.decay` and `things.decay` are the game. This copies
 //! them so [`crate::solver`] can look for a way through, and what it finds is
-//! then played on the real game by `tests/every_level_can_be_finished.rs`,
+//! then played on the real game by `tests/the_world_can_be_finished.rs`,
 //! which is where a disagreement between the two shows up.
 
 use serde::Deserialize;
@@ -57,33 +57,52 @@ pub struct Foe {
     pub walks: bool,
 }
 
-/// A level as `tools/levels.py` writes it for the solver.
+/// A way out, and how the hare comes in by it: x, y, and its speed.
+#[derive(Clone, Debug, Deserialize)]
+pub struct Exit {
+    pub side: String,
+    pub low: f64,
+    pub high: f64,
+    pub to: String,
+    pub arrive: [f64; 4],
+}
+
+/// What the hare has found it can do.
+#[derive(Clone, Copy, Debug, Default)]
+#[allow(clippy::struct_excessive_bools)]
+pub struct Found {
+    pub dash: bool,
+    pub claws: bool,
+    pub spark: bool,
+    pub coat: bool,
+}
+
+/// An area as `tools/levels.py` writes it for the solver.
 #[derive(Clone, Debug, Deserialize)]
 pub struct Level {
     pub name: String,
+    pub number: usize,
     pub width: usize,
     pub height: usize,
-    pub start: [f64; 2],
-    pub hearth: [f64; 2],
+    pub start: Option<[f64; 2]>,
+    pub hearth: Option<[f64; 2]>,
     pub solids: Vec<Rect>,
     pub ledges: Vec<[f64; 3]>,
     pub thin: Vec<[f64; 3]>,
     pub ice: Vec<Vec<Rect>>,
     pub hazards: Vec<Rect>,
+    pub bitter: Vec<Rect>,
     pub slabs: Vec<Slab>,
     pub springs: Vec<[f64; 2]>,
     pub coals: Vec<[f64; 2]>,
     pub foes: Vec<Foe>,
     pub draughts: Vec<Rect>,
-    pub braziers: Vec<[f64; 2]>,
-    pub hearts: Vec<[f64; 2]>,
-    pub cinders: Vec<[f64; 2]>,
+    pub exits: Vec<Exit>,
+    pub gifts: Vec<[f64; 2]>,
     /// How fast the cold rises, in tiles a second; zero where it does not.
     pub cold: f64,
-    /// Places the way goes by, where the shortest line would mislead a search.
-    pub via: Vec<[f64; 2]>,
-    /// The way is up.
-    pub climbs: bool,
+    /// How high the hare is when it wakes.
+    pub cold_from: f64,
 }
 
 /// What a player holds for one step.
@@ -97,6 +116,7 @@ pub struct Pad {
 
 /// Where a run is. Small and flat, because a search keeps a great many.
 #[derive(Clone, Debug)]
+#[allow(clippy::struct_excessive_bools)]
 pub struct State {
     pub step: u32,
     pub x: f64,
@@ -108,10 +128,12 @@ pub struct State {
     pub wall: f64,
     pub dash_left: f64,
     pub dash_ready: bool,
-    pub home: bool,
     pub out: bool,
+    pub found: Found,
+    pub spark_ready: bool,
     /// How high the cold has risen.
     pub cold: f64,
+    cold_awake: bool,
     /// Bits, by index: ice melted, foes gone.
     pub ice: u64,
     pub foes: u64,
@@ -160,6 +182,16 @@ impl State {
     pub fn retravel(&mut self) {
         queue(self);
     }
+
+    /// Stands still at a place, some steps on, holding nothing.
+    pub fn stand(&mut self, x: f64, y: f64, step: u32) {
+        // A hair up, so that rounding does not have it start inside the floor.
+        (self.x, self.y, self.vx, self.vy) = (x, y + 1e-4, 0.0, 0.0);
+        self.dash_left = 0.0;
+        (self.step, self.grounded, self.held) = (step, true, Pad::default());
+        (self.jump_buffer, self.dash_buffer) = (0.0, 0.0);
+        queue(self);
+    }
 }
 
 impl Slab {
@@ -202,21 +234,23 @@ enum Under {
 
 impl Level {
     #[must_use]
-    pub fn begin(&self) -> State {
+    pub fn begin(&self, [x, y, vx, vy]: [f64; 4], found: Found) -> State {
         State {
             step: 0,
-            x: self.start[0],
-            y: self.start[1],
-            vx: 0.0,
-            vy: 0.0,
-            facing: 1.0,
+            x,
+            y,
+            vx,
+            vy,
+            facing: if vx < 0.0 { -1.0 } else { 1.0 },
             grounded: false,
             wall: 0.0,
             dash_left: 0.0,
             dash_ready: true,
-            home: false,
             out: false,
-            cold: self.start[1] - 7.0,
+            found,
+            spark_ready: true,
+            cold: self.cold_from - 9.0,
+            cold_awake: false,
             ice: 0,
             foes: 0,
             on_ledge: false,
@@ -241,6 +275,30 @@ impl Level {
             coals: [0; 24],
             spring_rest: [0; 24],
         }
+    }
+
+    /// The way out to an area.
+    ///
+    /// # Panics
+    /// If there is none.
+    #[must_use]
+    pub fn exit(&self, to: &str) -> &Exit {
+        self.exits
+            .iter()
+            .find(|e| e.to == to)
+            .unwrap_or_else(|| panic!("{} has no way to {to}", self.name))
+    }
+
+    /// Whether the hare has left the area.
+    #[must_use]
+    #[allow(clippy::cast_precision_loss)]
+    pub fn outside(&self, s: &State) -> bool {
+        let up = self.height as f64 + 0.1;
+        let open = self
+            .exits
+            .iter()
+            .any(|e| e.side == "top" && s.x > e.low && s.x < e.high);
+        s.x < -0.1 || s.x > self.width as f64 + 0.1 || s.y < -0.1 || open && s.y > up
     }
 
     fn solid_boxes<'a>(&'a self, s: &'a State) -> impl Iterator<Item = &'a Rect> {
@@ -290,6 +348,20 @@ impl Level {
         let mut consider = |r: &Rect, on: Under, one_way: bool| {
             let [l, b, rt, t] = r.grown(HALF_W + SKIN, HALF_H + SKIN);
             if one_way && (d[1] >= 0.0 || s.y < t - 1e-4) {
+                return;
+            }
+            // Resting against it, give or take rounding: only a push in is met.
+            let deep = [
+                (s.x - l, 0, -1.0),
+                (rt - s.x, 0, 1.0),
+                (s.y - b, 1, -1.0),
+                (t - s.y, 1, 1.0),
+            ];
+            let near = deep
+                .into_iter()
+                .min_by(|a, b| a.0.total_cmp(&b.0))
+                .expect("four sides");
+            if near.0 > 0.0 && near.0 < 0.01 && d[near.1] * near.2 >= 0.0 {
                 return;
             }
             // Into the grown box: which face, and when.
@@ -378,9 +450,9 @@ impl Level {
                     left = [left[0] * rest, left[1] * rest];
                     if hit.normal[0] == 0.0 {
                         if hit.normal[1] > 0.0 {
-                            landed = hit.on
+                            landed = hit.on;
                         } else {
-                            hit_ceiling = true
+                            hit_ceiling = true;
                         }
                         left[1] = 0.0;
                     } else {
@@ -393,11 +465,11 @@ impl Level {
         // Is there something underfoot, and does a snap bring it there?
         if s.snap && landed.is_none() {
             let reach = 0.12;
-            if let Some(hit) = self.sweep(s, clock, [0.0, -reach], !through) {
-                if hit.normal[1] > 0.0 {
-                    s.y -= reach * hit.time;
-                    landed = hit.on;
-                }
+            if let Some(hit) = self.sweep(s, clock, [0.0, -reach], !through)
+                && hit.normal[1] > 0.0
+            {
+                s.y -= reach * hit.time;
+                landed = hit.on;
             }
         }
         if s.travel[1] > 0.0 {
@@ -433,19 +505,26 @@ impl Level {
             }
         }
         self.steer(s, pad);
-        if s.y < -2.0
-            || self
-                .hazards
-                .iter()
-                .any(|r| overlaps(s.x, s.y, HALF_W - 0.06, HALF_H - 0.06, r))
+        if self
+            .hazards
+            .iter()
+            .any(|r| overlaps(s.x, s.y, HALF_W - 0.06, HALF_H - 0.06, r))
+            || !s.found.coat
+                && self
+                    .bitter
+                    .iter()
+                    .any(|r| overlaps(s.x, s.y, HALF_W, HALF_H, r))
         {
             s.out = true;
             return;
         }
         self.meet(s, pad, clock);
         if self.cold > 0.0 {
-            s.cold = (s.cold + self.cold * DT).max(s.y - 9.0);
-            s.out |= s.y - HALF_H < s.cold;
+            s.cold_awake |= s.y > self.cold_from;
+            if s.cold_awake {
+                s.cold = (s.cold + self.cold * DT).max(s.y - 9.0);
+                s.out |= s.y - HALF_H < s.cold;
+            }
         }
     }
 
@@ -469,6 +548,7 @@ impl Level {
         if s.grounded {
             s.coyote = COYOTE;
             s.wall_last = 0.0;
+            s.spark_ready = true;
             if s.dash_left <= 0.0 && s.dash_rest <= 0.0 {
                 s.dash_ready = true;
             }
@@ -490,11 +570,12 @@ impl Level {
         } else {
             s.wall_coyote = 0.095;
             s.wall_side = s.wall;
+            s.spark_ready = true;
         }
         if x != 0.0 && s.dash_left <= 0.0 && s.lock <= 0.0 {
             s.facing = x;
         }
-        if s.dash_buffer > 0.0 && s.dash_ready {
+        if s.dash_buffer > 0.0 && s.dash_ready && s.found.dash {
             s.dash_buffer = 0.0;
             s.dash_ready = false;
             s.dash_left = DASH_TIME;
@@ -544,7 +625,6 @@ impl Level {
         queue(s);
     }
 
-    #[allow(clippy::unused_self)]
     fn try_jump(&self, s: &mut State, y: f64) {
         if s.coyote > 0.0 {
             if s.on_ledge && y < 0.0 {
@@ -567,7 +647,7 @@ impl Level {
             }
         } else if s.wall_coyote > 0.0 {
             s.vx = -s.wall_side * 8.8;
-            s.vy = if s.wall_last.total_cmp(&s.wall_side).is_eq() {
+            s.vy = if !s.found.claws && s.wall_last.total_cmp(&s.wall_side).is_eq() {
                 6.0
             } else {
                 14.2
@@ -577,6 +657,13 @@ impl Level {
             s.lock = 0.14;
             s.dash_left = 0.0;
             s.wall_coyote = 0.0;
+        } else if s.found.spark && s.spark_ready {
+            if s.vy < 0.0 && self.touches(s, 0.0, -0.7, 0.0, 0.0) {
+                return;
+            }
+            s.spark_ready = false;
+            s.vy = 13.6;
+            s.dash_left = 0.0;
         } else {
             return;
         }
@@ -626,15 +713,14 @@ impl Level {
                 self.tops(s, clock)
                     .any(|(r, _)| overlaps(s.x, s.y + rise, HALF_W, HALF_H + 0.012, &r))
             };
-            if inside(0.0) {
-                if let Some(rise) = (1..6)
+            if inside(0.0)
+                && let Some(rise) = (1..6)
                     .map(|i| 0.15 * f64::from(i) / 5.0)
                     .find(|rise| !inside(*rise))
-                {
-                    s.y += rise;
-                    s.vy = 0.0;
-                    return;
-                }
+            {
+                s.y += rise;
+                s.vy = 0.0;
+                return;
             }
         }
         let ahead = if s.vx == 0.0 { 0.0 } else { s.vx.signum() };
@@ -708,9 +794,6 @@ impl Level {
                 queue(s);
             }
         }
-        if within(s, self.hearth[0], self.hearth[1], 0.7, 0.9) {
-            s.home = true;
-        }
     }
 }
 
@@ -718,6 +801,7 @@ fn thrown(s: &mut State, speed: f64) {
     s.vy = speed;
     s.dash_left = 0.0;
     s.dash_ready = true;
+    s.spark_ready = true;
     s.wall_last = 0.0;
     s.jumping = false;
     s.grounded = false;

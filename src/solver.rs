@@ -1,5 +1,10 @@
 //! Finds a way through a level, by playing [`crate::sim`] over and over.
 //!
+//! `tests/routes/journey.txt` lists the whole game as visits: which area, which
+//! way in, what the hare can do by then, and everything to do there. Each visit
+//! starts from a state the game itself always starts it from, so they can be
+//! searched, and played back, side by side.
+//!
 //! A search over held inputs: from the most promising moment found so far,
 //! try everything a player could hold for the next few steps. "Promising" is
 //! how far the next place is by the open tiles, and how long it took to get
@@ -7,9 +12,10 @@
 
 use std::cmp::Reverse;
 use std::collections::{BinaryHeap, HashSet, VecDeque};
+use std::fmt::Write;
 
 use crate::Run;
-use crate::sim::{Level, Pad, State};
+use crate::sim::{Found, Level, Pad, State};
 
 /// Inputs held for some steps, one after another.
 pub type Route = Vec<(u32, Pad)>;
@@ -29,6 +35,7 @@ struct Distances {
 
 #[allow(
     clippy::cast_possible_truncation,
+    clippy::cast_possible_wrap,
     clippy::cast_sign_loss,
     clippy::cast_precision_loss
 )]
@@ -120,7 +127,7 @@ fn choices(state: &State) -> Vec<Pad> {
             dash: false,
         });
     }
-    if state.dash_ready {
+    if state.dash_ready && state.found.dash {
         for (x, y) in [
             (1, 0),
             (-1, 0),
@@ -155,25 +162,70 @@ fn key(level: &Level, s: &State, held: Pad) -> [i64; 6] {
             + 8 * i64::from(held.dash)
             + 16 * i64::from(s.dash_left > 0.0)
             + 32 * (s.wall as i64 + 1)
-            + 128 * (s.wall_last as i64 + 1),
+            + 128 * (s.wall_last as i64 + 1)
+            + 512 * i64::from(s.spark_ready),
         (s.ice ^ s.foes.rotate_left(32)).cast_signed(),
         if moving { i64::from(s.step / 24) } else { 0 },
     ]
 }
 
-/// The inputs that take a run from `from` to within reach of `goal`, and the
-/// run once it is there.
-#[must_use]
+/// Somewhere to get to.
+#[derive(Clone, Debug)]
+pub enum Goal {
+    /// Within reach of a place.
+    Place([f64; 2]),
+    /// Taking the gift there, and reading what it says.
+    Gift([f64; 2]),
+    /// Out by the way to this area.
+    Exit(String),
+}
+
+impl Goal {
+    fn place(&self, level: &Level) -> [f64; 2] {
+        match self {
+            Self::Place(at) | Self::Gift(at) => *at,
+            Self::Exit(to) => {
+                let exit = level.exit(to);
+                [exit.arrive[0], exit.arrive[1]]
+            }
+        }
+    }
+
+    fn met(&self, level: &Level, s: &State) -> bool {
+        match self {
+            Self::Place(at) | Self::Gift(at) => {
+                (s.x - at[0]).abs() < 0.6 && (s.y - at[1]).abs() < 0.7
+            }
+            Self::Exit(to) => {
+                let exit = level.exit(to);
+                #[allow(clippy::cast_precision_loss)]
+                let (past, along) = match exit.side.as_str() {
+                    "left" => (-s.x, s.y),
+                    "right" => (s.x - level.width as f64, s.y),
+                    "top" => (s.y - level.height as f64, s.x),
+                    _ => (-s.y, s.x),
+                };
+                past > 0.1 && along > exit.low - 0.5 && along < exit.high + 0.5
+            }
+        }
+    }
+}
+
+/// The inputs that take a run from `from` to a goal, and the run once it is
+/// there.
+///
+/// # Errors
+/// If the search tried `most` moments, or everything, and never got there.
 #[allow(clippy::cast_possible_truncation, clippy::missing_panics_doc)]
 pub fn reach(
     level: &Level,
     from: &State,
-    goal: [f64; 2],
+    goal: &Goal,
     most: usize,
 ) -> Result<(Route, State), String> {
     const HOLD: u32 = 5;
-    let far = Distances::to(level, goal);
-    let hearth = goal == level.hearth;
+    let place = goal.place(level);
+    let far = Distances::to(level, place);
     let mut nodes = vec![Node {
         state: from.clone(),
         parent: 0,
@@ -187,19 +239,16 @@ pub fn reach(
     let mut open = BinaryHeap::from([Reverse((score(from), 0_usize))]);
     let mut nearest = (f64::INFINITY, [0.0; 2]);
     while let Some(Reverse((_, at))) = open.pop() {
-        let held = nodes[at].held.1;
         for pad in choices(&nodes[at].state) {
             let mut state = nodes[at].state.clone();
             let mut steps = 0;
             while steps < HOLD {
                 level.step(&mut state, pad);
                 steps += 1;
-                let there = if hearth {
-                    state.home
-                } else {
-                    (state.x - goal[0]).abs() < 0.6 && (state.y - goal[1]).abs() < 0.7
-                };
-                if there && !state.out {
+                if state.out {
+                    break;
+                }
+                if goal.met(level, &state) {
                     let mut route = vec![(steps, pad)];
                     let mut back = at;
                     while back != 0 {
@@ -209,11 +258,8 @@ pub fn reach(
                     route.reverse();
                     return Ok((route, state));
                 }
-                if state.out || state.home {
-                    break;
-                }
             }
-            if state.out || state.home || !seen.insert(key(level, &state, pad)) {
+            if state.out || level.outside(&state) || !seen.insert(key(level, &state, pad)) {
                 continue;
             }
             let distance = far.at(state.x, state.y);
@@ -230,25 +276,101 @@ pub fn reach(
                 held: (steps, pad),
             });
         }
-        let _ = held;
         if nodes.len() > most {
             break;
         }
     }
     Err(format!(
-        "no way to {goal:?} in {} moments; nearest was {:?}, {:.1} tiles short",
+        "no way to {place:?} in {} moments; nearest was {:.1?}, {:.1} tiles short",
         nodes.len(),
         nearest.1,
         nearest.0
     ))
 }
 
+/// One stay in one area: a line of `tests/routes/journey.txt`.
+///
+/// ```text
+/// hollow from crossing with dash claws: 47.5,30.5 gift hearth exit:drip
+/// ```
+///
+/// The way in is a neighbour, `start`, or `hearth`.
+#[derive(Clone, Debug)]
+pub struct Visit {
+    pub area: String,
+    pub arrive: [f64; 4],
+    pub found: Found,
+    pub goals: Vec<Goal>,
+}
+
+impl Visit {
+    /// # Panics
+    /// On a line that does not read as one, or names what is not there.
+    #[must_use]
+    pub fn read(line: &str, area: &dyn Fn(&str) -> Level) -> Self {
+        let (head, goals) = line.split_once(':').expect("a colon");
+        let mut words = head.split(' ').filter(|w| *w != "from" && *w != "with");
+        let name = words.next().expect("an area");
+        let way = words.next().expect("a way in");
+        let level = area(name);
+        let mut found = Found::default();
+        for word in words {
+            match word {
+                "dash" => found.dash = true,
+                "claws" => found.claws = true,
+                "spark" => found.spark = true,
+                "coat" => found.coat = true,
+                _ => panic!("{word} is not something the hare finds"),
+            }
+        }
+        let hearth = level.hearth.unwrap_or_default();
+        let arrive = match way {
+            "start" => {
+                let [x, y] = level.start.expect("a start");
+                [x, y, 0.0, 0.0]
+            }
+            "hearth" => [hearth[0], hearth[1] - 0.06, 0.0, 0.0],
+            to => level.exit(to).arrive,
+        };
+        let goals = goals
+            .split_whitespace()
+            .map(|word| match word {
+                "hearth" => Goal::Place(hearth),
+                "gift" => Goal::Gift(level.gifts[0]),
+                word => word.strip_prefix("exit:").map_or_else(
+                    || {
+                        let (x, y) = word.split_once(',').expect("a place as x,y");
+                        Goal::Place([
+                            x.parse::<f64>().expect("x") + 0.5,
+                            y.parse::<f64>().expect("y") + 0.5,
+                        ])
+                    },
+                    |to| Goal::Exit(to.to_owned()),
+                ),
+            })
+            .collect();
+        Self {
+            area: name.to_owned(),
+            arrive,
+            found,
+            goals,
+        }
+    }
+
+    /// Opens the game as this visit finds it.
+    ///
+    /// # Errors
+    /// As [`Run::open_area`].
+    pub fn open(&self) -> Result<Run, String> {
+        Run::open_area(&self.area, self.arrive, self.found)
+    }
+}
+
 /// How far the game may have the hare from where the plan has it before the
 /// rest of the plan is thrown away.
 const ASTRAY: f64 = 0.02;
 
-/// A run through the whole level: every brazier and every heart, furthest from
-/// the hearth first (or lowest first, on a climb), then the hearth.
+/// The way through a whole visit.
 ///
 /// Each stretch is planned on the simulation and then played on the game
 /// itself. Wherever the two part company the game is right, and the way on is
@@ -256,31 +378,57 @@ const ASTRAY: f64 = 0.02;
 ///
 /// # Errors
 /// Names the first place there is no way to.
-pub fn whole_level(level: &Level, run: &mut Run, most: usize) -> Result<Route, String> {
-    let home = Distances::to(level, level.hearth);
-    let mut places: Vec<[f64; 2]> = level
-        .hearts
-        .iter()
-        .chain(&level.braziers)
-        .chain(&level.via)
-        .copied()
-        .collect();
-    if level.climbs {
-        places.sort_by(|a, b| a[1].total_cmp(&b[1]));
-    } else {
-        places.sort_by(|a, b| home.at(b[0], b[1]).total_cmp(&home.at(a[0], a[1])));
-    }
-    let mut state = level.begin();
+pub fn solve(level: &Level, visit: &Visit, most: usize) -> Result<Route, String> {
+    let mut run = visit.open()?;
+    let mut state = level.begin(visit.arrive, visit.found);
     let mut route = Route::new();
-    for goal in places.into_iter().chain([level.hearth]) {
+    for goal in &visit.goals {
+        let mut tries = 0;
         loop {
             let (plan, _) = reach(level, &state, goal, most)?;
-            if follow(level, run, &mut state, &plan, &mut route)? {
+            if follow(level, &mut run, &mut state, &plan, &mut route)? {
                 break;
             }
+            tries += 1;
+            if tries > 60 {
+                return Err(format!(
+                    "the game and the simulation never agree near {:.1}, {:.1}",
+                    state.x, state.y
+                ));
+            }
+        }
+        if matches!(goal, Goal::Gift(_)) {
+            read_the_gift(&mut run, &mut state, &mut route)?;
         }
     }
+    // A moment for the last thing to be taken.
+    if !matches!(visit.goals.last(), Some(Goal::Exit(_))) {
+        route.push((6, Pad::default()));
+    }
     Ok(route)
+}
+
+/// Stands and reads, then puts the words away, as anyone would.
+#[allow(clippy::cast_possible_truncation)]
+fn read_the_gift(run: &mut Run, state: &mut State, route: &mut Route) -> Result<(), String> {
+    let press = Pad {
+        jump: true,
+        ..Pad::default()
+    };
+    for (steps, pad) in [(90, Pad::default()), (3, press), (30, Pad::default())] {
+        for _ in 0..steps {
+            run.hold(pad);
+            run.advance();
+            route.push((1, pad));
+        }
+    }
+    if run.shared("reading") > 0.5 {
+        return Err("the gift is still being read".into());
+    }
+    let [x, y] = run.hare().map(f64::from);
+    state.stand(x, y, route.len() as u32);
+    state.found = run.found();
+    Ok(())
 }
 
 /// Plays a plan on the game. False if it went astray, with `state` brought
@@ -298,23 +446,42 @@ fn follow(
             run.advance();
             level.step(state, *pad);
             route.push((1, *pad));
+            if run.shared("leaving") > 0.5 || run.shared("reading") > 0.5 {
+                return Ok(true);
+            }
             let [x, y] = run.hare().map(f64::from);
-            if run.shared("out") > 0.5 {
+            if run.shared("hurts") > 0.5 {
                 return Err(format!(
-                    "the game burnt the hare out at {x:.2}, {y:.2}, where the simulation did not"
+                    "the game hurt the hare at {x:.2}, {y:.2}, where the simulation did not"
                 ));
             }
             if (x - state.x).hypot(y - state.y) > ASTRAY {
-                (state.x, state.y) = (x, y);
+                (state.x, state.y) = (x, y + 1e-4);
                 (state.vx, state.vy) = (f64::from(run.shared("vx")), f64::from(run.shared("vy")));
                 state.grounded = run.shared("grounded") > 0.5;
                 state.dash_ready = run.shared("dash_ready") > 0.5;
+                state.spark_ready = run.shared("spark_ready") > 0.5;
                 state.retravel();
                 return Ok(false);
             }
         }
     }
     Ok(true)
+}
+
+/// Where a route goes, every quarter of a second.
+#[must_use]
+pub fn places(level: &Level, mut state: State, route: &Route) -> Vec<[f64; 2]> {
+    let mut out = Vec::new();
+    for (steps, pad) in route {
+        for _ in 0..*steps {
+            level.step(&mut state, *pad);
+            if state.step.is_multiple_of(15) {
+                out.push([state.x, state.y]);
+            }
+        }
+    }
+    out
 }
 
 /// A route as text: one line for each run of the same inputs, as
@@ -328,18 +495,12 @@ pub fn write(route: &Route) -> String {
             _ => merged.push((*steps, *pad)),
         }
     }
-    merged
-        .iter()
-        .map(|(steps, p)| {
-            format!(
-                "{steps} {} {} {} {}\n",
-                p.x,
-                p.y,
-                u8::from(p.jump),
-                u8::from(p.dash)
-            )
-        })
-        .collect()
+    let mut text = String::new();
+    for (steps, p) in merged {
+        let (jump, dash) = (u8::from(p.jump), u8::from(p.dash));
+        writeln!(text, "{steps} {} {} {jump} {dash}", p.x, p.y).expect("a string");
+    }
+    text
 }
 
 /// Reads what [`write`] wrote.

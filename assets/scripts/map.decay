@@ -1,0 +1,81 @@
+// The map: what has been seen of the world, what is still to be found in it,
+// and, from a lit hearth, the way to any other.
+script Map {
+    // How big a tile is on the screen, and where the world's corner is.
+    @export let tile: number = 0.006;
+    @export let left: number = 0.0;
+    @export let bottom: number = 0.0;
+
+    fn start() {
+        let hare = World.find("map-hare");
+        hare.transform.position.x = this.left + (Run.area_x + Run.x) * this.tile;
+        hare.transform.position.y = this.bottom + (Run.area_y + Run.y) * this.tile;
+        for i in 1..8 {
+            let n = i.fixed(0);
+            let lit = Save.flag(saved("hearth", i), false);
+            // While travelling, only where there is a fire to travel to.
+            let known = Save.flag(saved("been", i), false) && (!Shell.travel || (lit && i != Run.area));
+            World.set_active(World.find("lit-" + n), known && lit);
+            World.set_active(World.find("go-label-" + n), known);
+            World.set_active(World.find("go-" + n), known);
+            Ui.set_disabled(World.find("go-" + n), !Shell.travel || !lit || i == Run.area);
+            for h in 0..3 {
+                let have = Save.flag("heart_" + n + "_" + h.fixed(0), false);
+                World.set_active(World.find("empty-" + n + "-" + h.fixed(0)), known && !have);
+                World.set_active(World.find("have-" + n + "-" + h.fixed(0)), known && have);
+            }
+        }
+        for kind in 0..4 {
+            let found = Save.flag(gift_key(kind), false);
+            World.set_active(World.find("can-" + kind.fixed(0)), found);
+            World.set_active(World.find("can-label-" + kind.fixed(0)), found);
+        }
+        var words: String = "THE WORLD SO FAR";
+        if Shell.travel { words = "WHICH HEARTH?"; }
+        Ui.set_text(World.find("heading"), words);
+        keep_time();
+        Ui.set_text(World.find("map-time"), clock_words(Save.number("time", 0.0)) + "   " + Run.hearts.fixed(0) + " OF 21 HEARTS");
+    }
+
+    fn update(dt: number) {
+        let hare = World.find("map-hare");
+        let beat = 1.0 + sin(Time.elapsed * 6.0) * 0.18;
+        hare.transform.scale.x = 0.075 * beat;
+        hare.transform.scale.y = 0.0875 * beat;
+        if Shell.travel {
+            for i in 1..8 {
+                if Save.flag(saved("hearth", i), false) && i != Run.area && chosen("go-" + i.fixed(0)) {
+                    let there = TravelTo.on(World.find("go-" + i.fixed(0)));
+                    Scene.unload(area_scene(Run.area));
+                    leave_for(i, there.x, there.y, 0.0, 0.0);
+                    Run.warmth = Run.warmth_most;
+                    arrive();
+                    return;
+                }
+            }
+        }
+        if chosen("back") || Action.pressed("back") || Action.pressed("map") { Scene.go(area_scene(Run.area)); }
+    }
+}
+
+// Where an area's hearth is, in that area.
+script TravelTo {
+    @export let x: number = 0.0;
+    @export let y: number = 0.0;
+}
+
+// Something on the map that shows once its square has been seen, until, if
+// it is a heart, it has been found.
+script Mark {
+    @export let seen: String = "";
+    @export let gone: String = "";
+    @export let lit: String = "";
+
+    fn start() {
+        var solid: number = 0.0;
+        if Save.flag(this.seen, false) { solid = 1.0; }
+        if this.gone != "" && Save.flag(this.gone, false) { solid = 0.0; }
+        if this.lit != "" && !Save.flag(this.lit, false) { solid *= 0.4; }
+        this.ui_image.tint = Color(1.0, 1.0, 1.0, solid);
+    }
+}

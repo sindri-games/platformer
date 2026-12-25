@@ -1,41 +1,79 @@
-// The screens round the levels: title, levels, settings, pause, the end.
+// What lies round the areas: the title, settings, the pause screen, the end,
+// and the going from one place to another.
 //
-// A scene that is left is switched off, not thrown away, so a level waits
-// behind the pause screen exactly as it was.
+// A scene that is left is switched off, not thrown away, so an area waits
+// behind the pause screen and the map exactly as it was. Going through a way
+// out, or travelling, throws it away.
 //
-// What is saved, by name:
-//   done_N, best_N, cinders_N, falls_N    level N, once it is finished
-//   heart_N_I                             heart I of level N
-//   level                                 the level last played
-//   volume_music, volume_effects          0 to 1
-//   reduced_motion                        no shaking
+// What is saved, by name (areas are counted from one, the rest from nought):
+//   rest_area, rest_x, rest_y     the last fire rested at
+//   found_dash, _claws, _spark, _coat
+//   heart_A_I, hearts             each heart, and how many
+//   brazier_A_I, hearth_A         lit
+//   seen_A_C_R                    a square of the map
+//   been_A                        an area whose name has been shown
+//   time, falls, hurts, over      over: the last hearth has been lit
+//   volume_music, volume_effects  0 to 1
+//   reduced_motion                no shaking
 state Shell {
-    let levels: number = 6.0;
     var song: number = 0.0;
-    var back: number = 0.0;
+    // Settings was opened from the pause screen; the map, from a hearth.
+    var from_pause: bool = false;
+    var travel: bool = false;
 }
 
-shared fn level_scene(number: number) -> String { return "level-" + number.fixed(0) + ".scene"; }
+shared fn area_scene(number: number) -> String {
+    let names = ["frost", "crossing", "hollow", "drip", "works", "mill", "peak"];
+    return names[number - 1.0] + ".scene";
+}
+
+shared fn gift_key(kind: number) -> String {
+    let names = ["found_dash", "found_claws", "found_spark", "found_coat"];
+    return names[kind];
+}
 
 shared fn saved(name: String, number: number) -> String { return name + "_" + number.fixed(0); }
 
-shared fn heart_key(level: number, index: number) -> String { return "heart_" + level.fixed(0) + "_" + index.fixed(0); }
-
-shared fn hearts_of(level: number) -> number {
-    var have: number = 0.0;
-    for i in 0..3 {
-        if Save.flag(heart_key(level, i), false) { have += 1.0; }
-    }
-    return have;
+shared fn clock_words(seconds: number) -> String {
+    let hours = floor(seconds / 3600.0);
+    let minutes = floor(seconds / 60.0) - hours * 60.0;
+    let rest = floor(seconds) - minutes * 60.0 - hours * 3600.0;
+    if hours > 0.0 { return hours.fixed(0) + ":" + minutes.padded(2) + ":" + rest.padded(2); }
+    return minutes.fixed(0) + ":" + rest.padded(2);
 }
 
-shared fn is_open(level: number) -> bool { return level <= 1.0 || Save.flag(saved("done", level - 1.0), false); }
+shared fn keep_time() {
+    Save.set_number("time", Save.number("time", 0.0) + Run.time);
+    Run.time = 0.0;
+}
 
-shared fn clock_words(seconds: number) -> String {
-    let minutes = floor(seconds / 60.0);
-    let rest = seconds - minutes * 60.0;
-    if rest < 9.995 { return minutes.fixed(0) + ":0" + rest.fixed(2); }
-    return minutes.fixed(0) + ":" + rest.fixed(2);
+// Asks to go to another area; the HUD darkens the screen and then goes.
+shared fn leave_for(area: number, x: number, y: number, vx: number, vy: number) {
+    Run.leaving = true;
+    Run.next = area;
+    Run.arrive = true;
+    Run.arrive_x = x;
+    Run.arrive_y = y;
+    Run.arrive_vx = vx;
+    Run.arrive_vy = vy;
+}
+
+// Goes there. What the scripts share is put right first, because in the scene
+// that opens nothing says the hare is the first of them to run: another could
+// still see it leaving, or standing in the way out it left by.
+shared fn arrive() {
+    Run.leaving = false;
+    Run.out = false;
+    Run.home = false;
+    Run.reading = false;
+    Run.clock = 0.0;
+    Run.x = Run.arrive_x;
+    Run.y = Run.arrive_y;
+    Scene.restart(area_scene(Run.next));
+}
+
+shared fn to_the_last_fire() {
+    leave_for(Save.number("rest_area", 1.0), Save.number("rest_x", 8.5), Save.number("rest_y", 20.43), 0.0, 0.0);
 }
 
 // Each place has a song; one that is already playing is left to play.
@@ -69,64 +107,59 @@ script Button {
 }
 
 script Title {
+    var sure: bool = false;
+
     fn start() {
         play_song(1.0);
         // A page in a browser cannot close itself.
         World.set_active(World.find("quit"), Game.can_quit);
         World.set_active(World.find("quit-label"), Game.can_quit);
-        if !Save.is_new() { Ui.set_text(World.find("play-label"), "CONTINUE"); }
+        let going = Save.has("rest_area");
+        World.set_active(World.find("new"), going);
+        World.set_active(World.find("new-label"), going);
+        if going { Ui.set_text(World.find("play-label"), "CONTINUE"); }
     }
 
     fn update(dt: number) {
         if Touch.count > 0.0 { Run.touch = true; }
-        Run.clock += dt;
         if chosen("play") {
-            // On to the first hearth still cold; all lit, choose for yourself.
-            for i in 1..7 {
-                if !Save.flag(saved("done", i), false) {
-                    Scene.restart(level_scene(i));
-                    return;
-                }
-            }
-            Scene.restart("levels.scene");
+            begin();
+            return;
         }
-        if chosen("levels") { Scene.restart("levels.scene"); }
+        if chosen("new") {
+            if !this.sure {
+                this.sure = true;
+                Ui.set_text(World.find("new-label"), "SURE? AGAIN TO START OVER");
+                return;
+            }
+            // Everything but how it is set up.
+            let music = Save.number("volume_music", 0.7);
+            let effects = Save.number("volume_effects", 0.9);
+            let calm = Save.flag("reduced_motion", false);
+            Save.clear();
+            Save.set_number("volume_music", music);
+            Save.set_number("volume_effects", effects);
+            Save.set_flag("reduced_motion", calm);
+            begin();
+            return;
+        }
         if chosen("settings") {
-            Shell.back = 0.0;
+            Shell.from_pause = false;
             Scene.restart("settings.scene");
         }
         if chosen("quit") { Game.quit(); }
     }
-}
 
-script Levels {
-    fn start() {
-        play_song(1.0);
-        for i in 1..7 {
-            let n = i.fixed(0);
-            let open = is_open(i);
-            Ui.set_disabled(World.find("level-" + n), !open);
-            World.set_active(World.find("lock-" + n), !open);
-            World.set_active(World.find("record-" + n), open);
-            var words: String = "";
-            if Save.flag(saved("done", i), false) {
-                words = clock_words(Save.number(saved("best", i), 0.0));
-            } else if open {
-                words = "COLD";
-            }
-            Ui.set_text(World.find("record-" + n), words);
-            for h in 0..3 {
-                let have = Save.flag(heart_key(i, h), false);
-                World.set_active(World.find("have-" + n + "-" + h.fixed(0)), have);
-            }
-        }
-    }
-
-    fn update(dt: number) {
-        for i in 1..7 {
-            if is_open(i) && chosen("level-" + i.fixed(0)) { Scene.restart(level_scene(i)); }
-        }
-        if chosen("back") || Action.pressed("back") { Scene.go("title.scene"); }
+    fn begin() {
+        Run.can_dash = false;
+        Run.can_claws = false;
+        Run.can_spark = false;
+        Run.can_coat = false;
+        Run.warmth = 0.0;
+        Run.cinders = 0.0;
+        Run.time = 0.0;
+        to_the_last_fire();
+        arrive();
     }
 }
 
@@ -156,7 +189,7 @@ script Settings {
             show();
         }
         if chosen("back") || Action.pressed("back") {
-            if Shell.back == 1.0 { Scene.go("pause.scene"); } else { Scene.go("title.scene"); }
+            if Shell.from_pause { Scene.go("pause.scene"); } else { Scene.restart("title.scene"); }
         }
     }
 
@@ -171,16 +204,20 @@ script Settings {
 
 script Pause {
     fn update(dt: number) {
-        let level = level_scene(Save.number("level", 1.0));
-        if chosen("resume") || Action.pressed("back") { Scene.go(level); }
-        if chosen("again") { Scene.restart(level); }
+        let area = area_scene(Run.area);
+        if chosen("resume") || Action.pressed("back") { Scene.go(area); }
+        if chosen("map") {
+            Shell.travel = false;
+            Scene.restart("map.scene");
+        }
         if chosen("settings") {
-            Shell.back = 1.0;
+            Shell.from_pause = true;
             Scene.restart("settings.scene");
         }
         if chosen("leave") {
-            Scene.unload(level);
-            Scene.restart("levels.scene");
+            keep_time();
+            Scene.unload(area);
+            Scene.restart("title.scene");
         }
     }
 }
@@ -189,18 +226,12 @@ script Pause {
 script Ending {
     fn start() {
         play_song(1.0);
-        var hearts: number = 0.0;
-        var time: number = 0.0;
-        var falls: number = 0.0;
-        for i in 1..7 {
-            hearts += hearts_of(i);
-            time += Save.number(saved("best", i), 0.0);
-            falls += Save.number(saved("falls", i), 0.0);
-        }
-        Ui.set_text(World.find("tally"), hearts.fixed(0) + " OF 18 HEARTS   " + clock_words(time) + "\nBURNT OUT " + falls.fixed(0) + " TIMES, AND LIT AGAIN EVERY TIME");
+        let hearts = Save.number("hearts", 0.0).fixed(0);
+        Ui.set_text(World.find("tally"), hearts + " OF 21 HEARTS   " + clock_words(Save.number("time", 0.0)));
+        Ui.set_text(World.find("tally-hurts"), "HIT " + Save.number("hurts", 0.0).fixed(0) + " TIMES, BURNT OUT " + Save.number("falls", 0.0).fixed(0));
     }
 
     fn update(dt: number) {
-        if chosen("levels") || Action.pressed("back") { Scene.restart("levels.scene"); }
+        if chosen("title") || Action.pressed("back") { Scene.restart("title.scene"); }
     }
 }

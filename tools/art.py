@@ -170,7 +170,8 @@ def backing(level):
     """Dim ground behind the play: the far wall of a cave, or of the works."""
     look = REGIONS[level.region]
     rng = np.random.default_rng(2000 + level.number)
-    if level.region in ("frostwood", "peak"):
+    outdoors = level.region in ("frostwood", "peak")
+    if outdoors and not level.under:
         return None
     width, height = level.width * TILE // 2, level.height * TILE // 2
     if look["stone"]:
@@ -186,6 +187,11 @@ def backing(level):
         shade = 0.9 + tone * 1.0 - np.where((ys % 6 == 5) | (shifted % 12 == 11), 1.0, 0)
     image = blank(width, height)
     image[..., :3] = look["wall"][np.clip(np.floor(shade), 0, 2).astype(int)]
+    if outdoors:
+        for x, y, w, h in level.under:
+            top = level.height - y - h
+            image[top * TILE // 2 : (top + h) * TILE // 2, x * TILE // 2 : (x + w) * TILE // 2, 3] = 255
+        return image
     # Holes to the dark behind, so it reads as a wall and not as a curtain.
     a = smooth_noise(rng, width, 60)[None, :] + smooth_noise(rng, height, 34)[:, None]
     b = smooth_noise(rng, width, 17)[None, :] * 0.5 + smooth_noise(rng, height, 13)[:, None] * 0.5
@@ -596,7 +602,7 @@ HEART = ["..rr..rr..", ".royrrooor.", "roywyooooor", "royyoooooor", "roooooooood
 def heart(empty=False):
     colours = dict(EMBER)
     if empty:
-        colours = {"r": rgb("4a4a72"), "o": rgb("252444"), "y": rgb("252444"), "w": rgb("33335a"), "d": rgb("3a3a60")}
+        colours = {"r": rgb("8f93c4"), "o": rgb("34335c"), "y": rgb("34335c"), "w": rgb("34335c"), "d": rgb("6f73a6")}
     image = blank(16, 16)
     paste(image, picture(HEART, colours), 2, 3)
     return outline(image, NIGHT if empty else rgb("5a1f2c"))
@@ -848,13 +854,70 @@ def icon(kind):
     elif kind == "pause":
         rect(image, 7, 5, 3, 14, w)
         rect(image, 14, 5, 3, 14, w)
-    elif kind == "lock":
-        rect(image, 6, 11, 12, 9, w)
-        for x, y in [(8, 6), (15, 6)]:
-            rect(image, x, y, 2, 5, w)
-        rect(image, 9, 4, 6, 2, w)
-        rect(image, 11, 14, 2, 3, NIGHT)
+    elif kind == "map":
+        rect(image, 4, 6, 5, 12, w)
+        rect(image, 10, 7, 5, 12, w)
+        rect(image, 16, 6, 5, 12, w)
     return image
+
+
+GIFT_PICTURES = {
+    "dash": ["......rr........", "...rrroor.......", "..rooooyor......", "rrooyyyyyorr....", "..rroyywwwyorr..", "....rryywwwwyor.", "..rroyywwwyorr..", "rrooyyyyyorr....", "..rooooyor......", "...rrroor.......", "......rr........"],
+    "claws": ["..w.....w.....w.", ".ww....ww....ww.", ".wl...wwl...wwl.", ".wl...wl....wl..", "wwl..wwl...wwl..", "wl...wl....wl...", "wl...wl....wl...", "oo...oo....oo...", "oro..oro...oro..", ".oooooooooooo...", "..orroorroor....", "...oooooooo....."],
+    "spark": [".......y........", ".......y........", "......yyy.......", "......ywy.......", "..yyyyywyyyyy...", "...yywwwwwyy....", "....yywwwyy.....", "....yywwwyy.....", "...yyyyyyyyy....", "...yy..o..yy....", "..y...ooo...y...", ".....orrro......", "....orr.rro....."],
+    "coat": ["......oooo......", "....ooyyyyoo....", "...oyyrrrryyo...", "..ooyrddddryoo..", ".oroorrrrrrooro.", "orroorrrrrroorro", "orr.orryyrro.rro", "oo..orrrrrro..oo", "....orryyrro....", "....orrrrrro....", "....orryyrro....", "...orrrrrrrro...", "...wwwwwwwwww..."],
+}
+
+
+def gift(kind):
+    image = blank(24, 24)
+    drawn = picture(GIFT_PICTURES[kind], {**EMBER, "l": ICE["l"]})
+    paste(image, drawn, (24 - drawn.shape[1]) // 2, (24 - drawn.shape[0]) // 2)
+    return outline(image, NIGHT)
+
+
+def cup():
+    """What a gift is held over."""
+    image = blank(24, 16)
+    stone = ramp("3b3452", "4c4466", "61587d", "7f769b")
+    for y, half, shade in [(5, 9, 3), (6, 9, 2), (7, 8, 2), (8, 7, 1), (9, 4, 1), (10, 3, 0), (11, 3, 1), (12, 3, 1), (13, 5, 2), (14, 7, 1), (15, 8, 0)]:
+        rect(image, 12 - half, y, half * 2, 1, tuple(int(v) for v in stone[shade]))
+    return outline(image, NIGHT)
+
+
+def map_hearth():
+    image = blank(16, 16)
+    rect(image, 2, 6, 12, 9, rgb("7f769b"))
+    rect(image, 1, 4, 14, 2, rgb("dfeaff"))
+    rect(image, 5, 9, 6, 6, rgb("d9432f"))
+    rect(image, 6, 11, 4, 4, rgb("ffce5c"))
+    return outline(image, NIGHT)
+
+
+def map_of(areas, cell):
+    """The whole world at a pixel a tile, cut into squares, sixteen to a row."""
+    tones = {"frostwood": ("5a6796", "cfdcf5", "232a52"), "caves": ("2f6b78", "9adbe0", "10283a"), "works": ("7d5350", "d8b08c", "2f1f33"), "peak": ("6d61ab", "f2ecff", "2a2354")}
+    squares, names = [], []
+    wide, tall = cell
+    for area in areas:
+        rock, edge, air = (rgb(c) for c in tones[area.region])
+        whole = blank(-(-area.width // wide) * wide, -(-area.height // tall) * tall)
+        down = whole.shape[0] - area.height
+        for r, line in enumerate(area.rows):
+            for c, ch in enumerate(line):
+                solid = ch == "#"
+                near = any(area.at(c + dx, r + dy) != "#" for dx in (-1, 0, 1) for dy in (-1, 0, 1))
+                colour = (edge if near else rock) if solid else ICE["m"] if ch == "=" else edge if ch in "-~" else rgb("3a6fc0") if ch == "w" else air
+                put(whole, c, r + down, colour)
+        for r in range(whole.shape[0] // tall):
+            for c in range(whole.shape[1] // wide):
+                top = whole.shape[0] - (r + 1) * tall
+                squares.append(whole[top : top + tall, c * wide : (c + 1) * wide])
+                names.append(f"{area.slug}-{c}-{r}")
+    while len(squares) % 16:
+        squares.append(blank(wide, tall))
+        names.append(f"none-{len(names)}")
+    return np.concatenate([np.concatenate(squares[i : i + 16], axis=1) for i in range(0, len(squares), 16)]), names
 
 
 def logo(font):
@@ -927,7 +990,16 @@ def everything(levels, fonts):
         out[f"speck-{kind}"] = speck(kind)
     out["plate"] = plate()
     out["disc"], out["knob"] = disc(48, 110), disc(20, 190)
-    for kind in ("jump", "dash", "pause", "lock"):
+    sheet("gifts", strip([gift(kind) for kind in GIFT_PICTURES]), list(GIFT_PICTURES))
+    for kind in GIFT_PICTURES:
+        out[f"gift-{kind}"] = gift(kind)
+    out["cup"], out["map-hearth"] = cup(), map_hearth()
+    out["map"], sheets["map"] = map_of(levels, (16, 12))
+    ember = out["cinder"][:, :12].copy()
+    grey = ember[..., :3].mean(axis=-1, keepdims=True) * 0.3
+    ember[..., :3] = np.round(grey + np.array([22, 24, 52])).astype(np.uint8)
+    out["ember-out"] = ember
+    for kind in ("jump", "dash", "pause", "map"):
         out[f"icon-{kind}"] = icon(kind)
     return out, sheets
 

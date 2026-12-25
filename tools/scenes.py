@@ -1,13 +1,15 @@
 """Turns a level, or a menu, into a scene the engine loads."""
 
 from art import HARE, REGIONS
-from levels import LEDGE_THICK
+from levels import AREAS, GIFTS, LEDGE_THICK, arrival
 
 PX = 1 / 16
 GROUND, HARE_BIT, ICE_BIT, LEDGE_BIT = 1, 2, 8, 16
 TITLE, TEXT = "fonts/PixelifySans.ttf", "fonts/Jersey10.ttf"
 CREAM, EMBER_TEXT, PALE = [1.0, 0.95, 0.84, 1], [1.0, 0.72, 0.36, 1], [0.72, 0.77, 0.95, 1]
 INK = [0.08, 0.075, 0.16, 1]
+
+CELL = (16, 12)  # a square of the map, in tiles; `hud.decay` marks the same ones
 
 LIGHT = {  # what falls on everything, the weather, and which song
     "frostwood": dict(ambient=[0.70, 0.74, 0.98], background=[0.06, 0.07, 0.2, 1], song=1),
@@ -81,7 +83,7 @@ def bindings():
         {"name": "jump", "kind": "button", "bindings": ["key.Space", "key.Z", "key.K", "gamepad.south"]},
         {"name": "dash", "kind": "button", "bindings": ["key.X", "key.J", "key.ShiftLeft", "key.ShiftRight", "gamepad.west", "gamepad.right_bumper"]},
         {"name": "back", "kind": "button", "bindings": ["key.Escape", "key.P", "gamepad.start"]},
-        {"name": "again", "kind": "button", "bindings": ["key.R", "gamepad.select"]},
+        {"name": "map", "kind": "button", "bindings": ["key.M", "key.Tab", "gamepad.select"]},
     ]}}
 
 
@@ -130,7 +132,8 @@ def camera(bounds=None):
 
 
 def hare(level):
-    x, y = level.start
+    # Where it stands if nothing says otherwise: only a scene opened by itself.
+    x, y = level.start or level.hearth
     run = [f"run-{i}" for i in range(8)]
     poses = {"idle": (["idle-0", "idle-1", "idle-0", "idle-1", "idle-0", "idle-3", "idle-0", "idle-2"], 0.42), "run": (run, 0.045)}
     for one in ("jump", "hang", "fall", "land", "dash", "cling", "proud"):
@@ -161,17 +164,16 @@ def nine(texture, w, h, layer, **more):
     return sprite(f"{texture}.png", w, h, layer, draw="sliced", border_scale=PX, **more)
 
 
-def level_scene(level):
+def level_scene(level, areas):
     region = level.region
     w, h = level.width, level.height
     # The hare is first, so that everything else sees where it is this step.
     out = [*hare(level), camera([w, h + 5 if region in ("frostwood", "peak") else h]), *world(region), *sky(region, 7.0 if h < 40 else h / 2)]
-    if region in ("caves", "works"):
+    if region in ("caves", "works") or level.under:
         out.append(thing("backing", sprite(f"backing-{level.number}.png", w, h, -10), w / 2, h / 2))
     out.append(thing("ground", {**sprite(f"ground-{level.number}.png", w, h, 0, ox=w / 2, oy=h / 2, normal_map=f"textures/ground-{level.number}_n.png"),
                                 "sindri.physics2d.collider": {"pieces": [box(x + a / 2, y + b / 2, a, b) for x, y, a, b in level.solids]}}))
-    # The sides are walls as high as anyone could climb.
-    out.append(thing("edges", {"sindri.physics2d.collider": {"pieces": [box(-1, h, 2, 2 * h + 60), box(w + 1, h, 2, 2 * h + 60)]}}))
+    out.append(thing("edges", {"sindri.physics2d.collider": {"pieces": [box(x + a / 2, y + b / 2, a, b) for x, y, a, b in level.edges]}}))
     if level.hazards:
         pieces = [box(x + a / 2, y + b / 2, a, b, 4) for x, y, a, b in level.hazards]
         for piece in pieces:
@@ -218,19 +220,37 @@ def level_scene(level):
         out.append(thing(f"cinder-{i}", {**sprite("cinder.png#burn-0", 0.75, 0.875, 3, unlit=True), **clips("burn", burn=([f"burn-{(k + i) % 6}" for k in range(6)], 0.09)), "sindri.tags": {"tags": ["cinder"]}, **script("things", "Cinder")}, x, y))
     out.append(thing("cinder-burst", flecks(glow=True, speed=2.6, lifetime=0.4, size=0.2)))
     for i, (x, y) in enumerate(level.hearts):
-        out.append(thing(f"heart-{i}", {**sprite("heart.png", 1, 1, 4, unlit=True), **light((1, 0.5, 0.3), 0.9, 3), **script("things", "Heart", index=i), **flecks(glow=True, speed=5, lifetime=0.8)}, x, y))
+        out.append(thing(f"heart-{i}", {**sprite("heart.png", 1, 1, 4, unlit=True), **light((1, 0.5, 0.3), 0.9, 3), **script("things", "Heart", key=f"heart_{level.number}_{i}"), **flecks(glow=True, speed=5, lifetime=0.8)}, x, y))
     for i, (x, y) in enumerate(level.braziers):
         out.append(thing(f"brazier-{i}", {**sprite("brazier.png#cold", 1.5, 2.5, 3, oy=0.72), **clips("cold", cold=(["cold"], 1), lit=([f"lit-{k}" for k in range(4)], 0.1)),
-                                          **light(WARM, 0, 7, 1.0, 1.8), **script("things", "Brazier", index=i + 1), **flecks(glow=True, speed=5, offset=[0, 0.9], lifetime=0.8)}, x, y))
-    x, y = level.hearth
-    out.append(thing("hearth", {**sprite("hearth.png#cold", 4, 4, 2, oy=1.47), **clips("cold", cold=(["cold"], 1), lit=([f"lit-{k}" for k in range(4)], 0.1)),
-                                **light(WARM, 0, 12, 0.5, 2.2), **script("things", "Hearth"), **flecks(glow=True, max=90, speed=9, offset=[0, 0.4], lifetime=1.3)}, x, y))
+                                          **light(WARM, 0, 7, 1.0, 1.8), **script("things", "Brazier", key=f"brazier_{level.number}_{i}"), **flecks(glow=True, speed=5, offset=[0, 0.9], lifetime=0.8)}, x, y))
+    signs = [dict(s, when="") for s in level.signs]
+    if level.hearth:
+        x, y = level.hearth
+        last = level.slug == AREAS[-1]
+        out.append(thing("hearth", {**sprite("hearth.png#cold", 4, 4, 2, oy=1.47), **clips("cold", cold=(["cold"], 1), lit=([f"lit-{k}" for k in range(4)], 0.1)),
+                                    **light(WARM, 0, 12, 0.5, 2.2), **script("things", "Hearth", key=f"hearth_{level.number}", last=last), **flecks(glow=True, max=90, speed=9, offset=[0, 0.4], lifetime=1.3)}, x, y))
+        if not last:
+            signs.append(dict(x=x, y=y + 4.1, action="travel", text="TRAVEL", when=f"hearth_{level.number}"))
+    for i, g in enumerate(level.gifts):
+        kind = GIFTS.index(g["kind"])
+        out.append(thing(f"gift-cup-{i}", sprite("cup.png", 1.5, 1, 2), g["x"], g["y"]))
+        out.append(thing(f"gift-{i}", {**sprite(f"gifts.png#{g['kind']}", 1.5, 1.5, 5, unlit=True), **light(WARM, 1.6, 5), **script("things", "Gift", kind=kind),
+                                       **flecks(glow=True, max=90, speed=8, lifetime=1.1)}, g["x"], g["y"] + 1.1))
+    for i, (x, y, a, b) in enumerate(level.bitter):
+        out.append(thing(f"bitter-{i}", {**sprite("white.png", a, b, 8, unlit=True, shader="shaders/bitter.wgsl", shader_params=[a, b, 0, 0]), **script("things", "Bitter", half_w=a / 2, half_h=b / 2)}, x + a / 2, y + b / 2))
+    for i, e in enumerate(level.exits):
+        there = areas[AREAS.index(e["to"])]
+        x, y, vx, vy = arrival(there, e["back"])
+        side = ["left", "right", "top", "bottom"].index(e["side"])
+        out.append(thing(f"exit-{i}", script("things", "Exit", side=side, line=[0, w, h, 0][side], low=e["low"], high=e["high"], to=there.number, to_x=x, to_y=y, to_vx=vx, to_vy=vy)))
     if float(level.keys.get("cold", 0)):
-        out.append(thing("cold", {**sprite("white.png", 60, 16, 11, oy=-8 + 1.0, unlit=True, shader="shaders/cold.wgsl", shader_params=[60, 16, 0, 0]), **script("cold", "Cold", speed=float(level.keys["cold"]))}, level.start[0], level.start[1] - 7))
-    for i, s in enumerate(level.signs):
+        wakes = float(level.keys["cold_from"])
+        out.append(thing("cold", {**sprite("white.png", 60, 16, 11, oy=-8 + 1.0, unlit=True, shader="shaders/cold.wgsl", shader_params=[60, 16, 0, 0]), **script("cold", "Cold", speed=float(level.keys["cold"]), **{"from": wakes})}, 20, wakes - 9))
+    for i, s in enumerate(signs):
         out.append(thing(f"hint-{i}", {"sindri.text": {"anchor": "center", "font": TEXT, "font_size": 0.56, "line_height": 0.52, "layer": 13, "text": s["text"], "color": [1, 0.95, 0.84, 1], "visible": 0, "line_align": "center", "bounds": [14, 1.2],
                                                        "outline": {"color": [0.08, 0.07, 0.16, 1], "width": 0.05}},
-                                       **script("view", "Hint", action=s["action"], words=s["text"])}, s["x"], s["y"]))
+                                       **script("view", "Hint", action=s["action"], words=s["text"], when=s["when"])}, s["x"], s["y"]))
     out += furniture(level) + hud(level)
     return scene(level.name, out)
 
@@ -261,10 +281,10 @@ def furniture(level):
             y = level.height - r
             chance = rng.random()
             clear = all(level.at(c, r - k) in " o" for k in range(1, 5))
-            busy = abs(c + 0.5 - level.hearth[0]) < 3 and abs(y - level.hearth[1]) < 2
+            busy = any(abs(c + 0.5 - at[0]) < 3 and abs(y - at[1]) < 2 for at in [level.hearth, *((g["x"], g["y"]) for g in level.gifts)] if at)
             if busy:
                 continue
-            if level.region == "frostwood" and clear and chance > 0.72 and c - last_tree > 3:
+            if level.region == "frostwood" and clear and not any(x <= c < x + a and z <= y < z + b for x, z, a, b in level.under) and chance > 0.72 and c - last_tree > 3:
                 last_tree = c
                 tall = 4.2 + rng.random() * 1.6
                 out.append(thing(f"tree-{len(out)}", sprite("pine.png", tall * 41 / 76, tall, -2, oy=tall / 2 - 0.1, sway=0.02, tint=[0.72, 0.76, 0.9, 1]), c + 0.5, y))
@@ -305,25 +325,25 @@ def button(id_, label, w, h, x=0.0, y=0.0, size=0.075, first=False, parent=None,
 
 
 def hud(level):
-    """Everything over a level. Groups are plain parents, so each can be switched off whole."""
-    top = "hud-top"
-    left = dict(anchor="top_left", parent=top)
+    """Everything over an area. Groups are plain parents, so each can be switched off whole."""
+    left = dict(anchor="top_left")
+    x, y = level.corner
     out = [
-        thing("hud", script("hud", "Hud", level=level.number, song=LIGHT[level.region]["song"])),
+        thing("hud", script("hud", "Hud", area=level.number, area_x=x, area_y=y, song=LIGHT[level.region]["song"], rows=-(-level.height // CELL[1]))),
         thing("thumbs", script("hud", "Thumbs")),
-        thing(top, {}),
-        picture("hud-cinder-icon", "hud-cinder", 0.075, 0.0875, 0.085, -0.08, **left),
-        words("hud-cinders", "0/0", 0.075, 0.15, -0.045, align="left", **left),
+        picture("cinder-track", "white", 0.3, 0.03, 0.205, -0.17, **left, tint=[0.03, 0.03, 0.1, 0.9]),
+        picture("cinder-bar", "white", 0.29, 0.02, 0.205, -0.17, **left, tint=[1, 0.42, 0.1, 1]),
+        words("hud-title", level.name.upper(), 0.15, 0, -0.52, off=True),
+        words("hud-note", "", 0.062, 0, 0.8, EMBER_TEXT, off=True),
+        picture("hud-dark", "white", 6, 2.4, layer=120, tint=[0.012, 0.012, 0.04, 1]),
     ]
-    for i in range(3):
-        out.append(picture(f"hud-empty-{i}", "heart-empty", 0.09, 0.09, 0.085 + i * 0.1, -0.19, **left))
-        out.append(picture(f"hud-heart-{i}", "heart", 0.09, 0.09, 0.085 + i * 0.1, -0.19, **{**left, "layer": 101}))
+    for i in range(10):
+        out.append(picture(f"cooled-{i}", "ember-out", 0.075, 0.0875, 0.09 + i * 0.075, -0.09, off=True, **left))
+        out.append(picture(f"warmth-{i}", "hud-cinder", 0.075, 0.0875, 0.09 + i * 0.075, -0.09, off=True, **left))
+    for name, icon, label, along in (("pause", "pause", "Pause", -0.105), ("open-map", "map", "Map", -0.255)):
+        out.append(thing(name, {**plate("top_right", 98), "sindri.ui.button": {"label": label, "autofocus": False, "disabled": False}}, along, -0.105, 0.13, 0.13))
+        out.append(picture(f"{name}-icon", f"icon-{icon}", 0.09, 0.09, along, -0.105, "top_right", 99))
     out += [
-        words("hud-time", "0:00.00", 0.065, 0, -0.045, PALE, "top", parent=top),
-        words("hud-title", level.name.upper(), 0.15, 0, 0.42),
-        thing("pause", {**plate("top_right", 98),
-                        "sindri.ui.button": {"label": "Pause", "autofocus": False, "disabled": False}}, -0.105, -0.105, 0.13, 0.13),
-        picture("pause-icon", "icon-pause", 0.09, 0.09, -0.105, -0.105, "top_right", 99),
         picture("stick-ring", "disc", 0.42, 0.42, -1.3, -0.56, layer=96, off=True, tint=[0.8, 0.85, 1, 0.45]),
         picture("stick-knob", "knob", 0.18, 0.18, -1.3, -0.56, layer=97, off=True, tint=[1, 0.95, 0.85, 0.8]),
     ]
@@ -331,21 +351,21 @@ def hud(level):
         out.append(thing(name, {"sindri.ui.image": {"texture": "textures/disc.png", "anchor": "bottom_right", "layer": 96, "tint": [1, 0.55, 0.3, 0.55]},
                                 "sindri.ui.button": {"label": icon.title(), "autofocus": False, "disabled": False}}, x, y, size, size, off=True))
         out.append(picture(f"{name}-icon", f"icon-{icon}", size * 0.5, size * 0.5, x, y, "bottom_right", 97, off=True))
-    t = "tally-panel"
-    out += [
-        thing(t, {}, off=True),
-        panel("tally-back", 1.5, 1.24, parent=t),
-        words("tally-title", "THE HEARTH IS LIT", 0.115, 0, 0.47, EMBER_TEXT, parent=t),
-        words("tally-time", "0:00.00", 0.15, 0, 0.13, parent=t),
-        words("tally-best", "BEST 0:00.00", 0.06, 0, 0.015, PALE, parent=t),
-        words("tally-cinders", "CINDERS 0/0", 0.06, 0, -0.085, PALE, parent=t),
-    ]
-    for i in range(3):
-        out.append(picture(f"tally-empty-{i}", "heart-empty", 0.16, 0.16, (i - 1) * 0.19, 0.31, parent=t))
-        out.append(picture(f"tally-heart-{i}", "heart", 0.16, 0.16, (i - 1) * 0.19, 0.31, layer=101, parent=t))
-    out += button("next", "ONWARD", 0.62, 0.15, 0, -0.25, first=True, parent=t)
-    out += button("again", "AGAIN", 0.44, 0.13, -0.24, -0.44, 0.06, parent=t)
-    out += button("choose", "ROADS", 0.44, 0.13, 0.24, -0.44, 0.06, parent=t)
+    if not level.gifts:
+        out.append(thing("gift-panel", {}, off=True))
+    else:
+        g = "gift-panel"
+        out += [
+            thing(g, {}, off=True),
+            panel("gift-back", 1.7, 1.12, layer=104, parent=g),
+            words("gift-name", "", 0.13, 0, 0.16, EMBER_TEXT, layer=106, parent=g),
+            words("gift-what", "", 0.066, 0, 0.035, layer=106, parent=g),
+            words("gift-more", "", 0.066, 0, -0.045, layer=106, parent=g),
+            words("gift-how", "", 0.066, 0, -0.175, PALE, layer=106, parent=g),
+        ]
+        for i, kind in enumerate(GIFTS):
+            out.append(picture(f"gift-icon-{i}", f"gift-{kind}", 0.26, 0.26, 0, 0.37, layer=106, parent=g))
+        out += button("gift-ok", "GOOD", 0.4, 0.13, 0, -0.38, 0.066, parent=g, layer=106)
     return out
 
 
@@ -371,8 +391,8 @@ def title():
         picture("logo", "logo", 1.62, 1.62 * 0.1445, 0, 0.5),
         words("tagline", "ONE WARM HARE. SIX COLD HEARTHS.", 0.062, 0, 0.27, PALE),
         button("play", "PLAY", 0.66, 0.16, 0, 0.02, 0.09, first=True),
-        button("levels", "ROADS", 0.66, 0.13, 0, -0.17, 0.066),
-        button("settings", "SETTINGS", 0.66, 0.13, 0, -0.335, 0.066),
+        button("settings", "SETTINGS", 0.66, 0.13, 0, -0.17, 0.066),
+        button("new", "NEW GAME", 0.9, 0.13, 0, -0.335, 0.066),
         button("quit", "QUIT", 0.66, 0.13, 0, -0.5, 0.066),
         thing("title-snow", {**sprite("white.png", 60, 3, 0, tint=[0.5, 0.6, 0.85, 1])}, 10, 0.05),
         thing("title-hare", {**sprite("hare.png#idle-0", size, size, 6), **clips("idle", idle=(["idle-0", "idle-1", "idle-0", "idle-3", "idle-0", "idle-2"], 0.42)), **light(WARM, 1.2, 6)}, 4.6, 1.55 + size / 2 - 0.12),
@@ -381,21 +401,69 @@ def title():
         who="Title")
 
 
-def levels_menu(levels):
-    parts = [words("heading", "ROADS", 0.13, 0, 0.78, EMBER_TEXT)]
-    for level in levels:
-        n = level.number
-        x, y = ((n - 1) % 3 - 1) * 0.62, 0.36 - ((n - 1) // 3) * 0.56
-        parts.append(button(f"level-{n}", str(n), 0.56, 0.48, x, y + 0.0, 0.16, first=n == 1, name=level.name))
-        parts[-1][1]["transform_3d"]["position"][1] = round(y + 0.13, 5)
-        parts.append(words(f"name-{n}", level.name.upper(), 0.05, x, y + 0.01, layer=97))
-        parts.append(words(f"record-{n}", "", 0.05, x, y - 0.07, PALE, layer=97))
-        parts.append(picture(f"lock-{n}", "icon-lock", 0.1, 0.1, x, y - 0.075, layer=98))
+TILE_ON_MAP = 0.0066
+MAP_LEFT, MAP_BOTTOM = -0.72, -0.82
+
+
+def map_cells(area):
+    """The squares of an area's map: (column, row), rows from the bottom."""
+    columns, rows = -(-area.width // CELL[0]), -(-area.height // CELL[1])
+    return [(c, r) for r in range(rows) for c in range(columns)]
+
+
+def map_menu(areas):
+    """What has been seen of the world: a square for every sixteen tiles by twelve."""
+    t = TILE_ON_MAP
+    low = min(a.corner[1] for a in areas)
+    left, bottom = MAP_LEFT, MAP_BOTTOM - low * t
+    mark = lambda **k: script("map", "Mark", **k)  # noqa: E731
+    parts = [thing("map", script("map", "Map", tile=t, left=left, bottom=bottom)), words("heading", "", 0.09, 0.35, 0.93, EMBER_TEXT), words("map-time", "", 0.055, -1.22, 0.72, PALE)]
+    parts.append(picture("map-back", "white", 6, 2.4, layer=80, tint=[0.012, 0.012, 0.045, 0.9]))
+
+    def on_map(id_, texture, area, x, y, w, h, layer, seen, **more):
+        out = picture(id_, "white", w, h, left + (area.corner[0] + x) * t, bottom + (area.corner[1] + y) * t, layer=layer)
+        out["components"]["sindri.ui.image"]["texture"] = f"textures/{texture}"
+        out["components"]["sindri.ui.image"]["tint"] = [1, 1, 1, 0]
+        out["components"].update(mark(seen=seen, **more))
+        parts.append(out)
+
+    def square(area, x, y):
+        return f"seen_{area.number}_{int(x // CELL[0])}_{int(min(y // CELL[1], -(-area.height // CELL[1]) - 1))}"
+
+    for area in areas:
+        for c, r in map_cells(area):
+            on_map(f"cell-{area.number}-{c}-{r}", f"map.png#{area.slug}-{c}-{r}", area, (c + 0.5) * CELL[0], (r + 0.5) * CELL[1], CELL[0] * t, CELL[1] * t, 91, f"seen_{area.number}_{c}_{r}")
+        for i, (x, y) in enumerate(area.hearts):
+            on_map(f"map-heart-{area.number}-{i}", "heart.png", area, x, y, 0.055, 0.055, 94, square(area, x, y), gone=f"heart_{area.number}_{i}")
+        if area.hearth:
+            x, y = area.hearth
+            on_map(f"map-hearth-{area.number}", "map-hearth.png", area, x, y + 1.5, 0.062, 0.062, 95, square(area, x, y), lit=f"hearth_{area.number}")
+    parts.append(picture("map-hare", "hud-cinder", 0.075, 0.0875, layer=97))
+    for i, area in enumerate(areas):
+        n, y = area.number, 0.56 - i * 0.15
+        x, z = area.hearth or (0, 0)
+        row = button(f"go-{n}", area.name.upper(), 0.86, 0.125, -1.22, y, 0.056)
+        row[0]["components"]["sindri.ui.button"]["disabled"] = True
+        # A thing has one script; where to go is a second thing's to know.
+        row[0]["components"].update(script("map", "TravelTo", x=x, y=round(y_of(area), 3)))
+        row[1]["id"] = row[1]["name"] = f"go-label-{n}"
+        row[1]["transform_3d"]["position"][1] = round(y + 0.022, 5)
+        parts.append(row)
+        parts.append(picture(f"lit-{n}", "map-hearth", 0.075, 0.075, -1.58, y, layer=97))
         for h in range(3):
-            parts.append(picture(f"empty-{n}-{h}", "heart-empty", 0.085, 0.085, x + (h - 1) * 0.1, y - 0.17, layer=97))
-            parts.append(picture(f"have-{n}-{h}", "heart", 0.085, 0.085, x + (h - 1) * 0.1, y - 0.17, layer=98))
-    parts.append(button("back", "BACK", 0.5, 0.13, 0, -0.76, 0.066))
-    return menu("Roads", "frostwood", *parts, who="Levels")
+            parts.append(picture(f"empty-{n}-{h}", "heart-empty", 0.05, 0.05, -1.22 + (h - 1) * 0.062, y - 0.032, layer=97))
+            parts.append(picture(f"have-{n}-{h}", "heart", 0.05, 0.05, -1.22 + (h - 1) * 0.062, y - 0.032, layer=97))
+    for i, kind in enumerate(GIFTS):
+        parts.append(picture(f"can-{i}", f"gift-{kind}", 0.13, 0.13, -1.52 + i * 0.2, -0.54, layer=96))
+        parts.append(words(f"can-label-{i}", kind.upper(), 0.04, -1.52 + i * 0.2, -0.61, PALE, layer=97))
+    parts.append(button("back", "BACK", 0.5, 0.13, -1.22, -0.8, 0.066, first=True))
+    out = menu("Map", "frostwood", *parts, who="Map")
+    out["entities"] = [e for e in out["entities"] if e["id"] != "menu"]
+    return out
+
+
+def y_of(area):
+    return area.hearth[1] - 0.06 if area.hearth else 0.0
 
 
 def slider(name, label, y):
@@ -416,25 +484,27 @@ def settings():
 
 def pause():
     return menu("Pause", "frostwood", panel("back-panel", 1.1, 1.3), words("heading", "A MOMENT'S REST", 0.09, 0, 0.47, EMBER_TEXT),
-                button("resume", "BACK TO IT", 0.8, 0.15, 0, 0.24, 0.075, first=True), button("again", "START THE ROAD OVER", 0.8, 0.13, 0, 0.05, 0.058),
-                button("settings", "SETTINGS", 0.8, 0.13, 0, -0.12, 0.062), button("leave", "LEAVE THE ROAD", 0.8, 0.13, 0, -0.29, 0.062), who="Pause")
+                button("resume", "BACK TO IT", 0.8, 0.15, 0, 0.24, 0.075, first=True), button("map", "MAP", 0.8, 0.13, 0, 0.05, 0.062),
+                button("settings", "SETTINGS", 0.8, 0.13, 0, -0.12, 0.062), button("leave", "SAVE AND LEAVE", 0.8, 0.13, 0, -0.29, 0.062), who="Pause")
 
 
 def ending():
     size = HARE * PX * 1.6
     return menu("Every hearth", "peak",
                 words("heading", "EVERY HEARTH IS LIT", 0.15, 0, 0.5, EMBER_TEXT),
-                words("tale", "SMOKE OVER THE FROSTWOOD, LIGHT IN THE HOLLOW,\nAND THE OLD WORKS WARM AGAIN.\nTHE HARE SLEEPS WITH ITS FEET TO THE FIRE.", 0.062, 0, 0.2, CREAM),
-                words("tally", "", 0.062, 0, -0.06, PALE),
-                button("levels", "ROADS", 0.6, 0.14, 0, -0.3, 0.07, first=True),
+                [words(f"tale-{i}", line, 0.062, 0, 0.28 - i * 0.08, CREAM) for i, line in enumerate((
+                    "SMOKE OVER THE FROSTWOOD, LIGHT IN THE HOLLOW,", "AND THE OLD WORKS WARM AGAIN.", "THE HARE SLEEPS WITH ITS FEET TO THE FIRE."))],
+                words("tally", "", 0.062, 0, -0.02, PALE),
+                words("tally-hurts", "", 0.062, 0, -0.1, PALE),
+                button("title", "THE END", 0.6, 0.14, 0, -0.3, 0.07, first=True),
                 thing("end-snow", sprite("white.png", 60, 3, 0, tint=[0.86, 0.88, 1, 1]), 10, 0.05),
                 thing("end-hearth", {**sprite("hearth.png#lit-0", 4, 4, 3), **clips("lit", lit=([f"lit-{k}" for k in range(4)], 0.1)), **light(WARM, 2.4, 11, 0, 2)}, 15.4, 3.5),
                 thing("end-hare", {**sprite("hare.png#idle-2", size, size, 6), **light(WARM, 0.8, 4)}, 12.6, 1.55 + size / 2 - 0.12), who="Ending")
 
 
 def all_scenes(levels):
-    return {"title": title(), "levels": levels_menu(levels), "settings": settings(), "pause": pause(), "ending": ending(),
-            **{f"level-{level.number}": level_scene(level) for level in levels}}
+    return {"title": title(), "map": map_menu(levels), "settings": settings(), "pause": pause(), "ending": ending(),
+            **{level.slug: level_scene(level, levels) for level in levels}}
 
 
 __all__ = ["all_scenes", "REGIONS"]

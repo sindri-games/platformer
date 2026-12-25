@@ -1,0 +1,9 @@
+// What must not be reachable yet: `cargo run --bin solve -- gates`.
+frost from start: 100,20
+crossing from frost: exit:hollow
+mill from crossing: 20,5
+crossing from frost with dash: 3,54
+hollow from crossing with dash: exit:drip
+mill from crossing with dash: 110,11
+drip from hollow with dash claws: 12,36
+crossing from frost with dash claws spark: exit:peak

@@ -26,7 +26,7 @@ BORDERS = {"panel": [6, 6, 6, 6], "ice": [6, 6, 6, 6], "thin-ice": [6, 0, 6, 0],
 
 def sheet(name, names, image):
     height, width = image.shape[:2]
-    rows = 2 if name == "hare" else 1
+    rows = 2 if name == "hare" else len(names) // 16 if name == "map" else 1
     out = {"format_version": 1, "size": [width, height], "anchor": "center",
            "grid": {"columns": len(names) // rows, "rows": rows, "names": names}}
     if name in BORDERS:
@@ -46,7 +46,7 @@ def make():
     for name, document in scenes.all_scenes(all_levels).items():
         words[f"assets/{name}.scene"] = json.dumps(document, indent=1) + "\n"
     for level in all_levels:
-        words[f"tests/routes/level-{level.number}.json"] = json.dumps(levels.for_the_solver(level)) + "\n"
+        words[f"tests/routes/{level.slug}.json"] = json.dumps(levels.for_the_solver(level)) + "\n"
     return {f"assets/textures/{name}.png": image for name, image in pictures.items()}, words
 
 

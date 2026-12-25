@@ -1,11 +1,12 @@
-// The cold that climbs the last mountain. It keeps its own pace, and never
-// falls so far behind that it can be forgotten.
+// The winter that climbs the last mountain. It keeps its own pace, and never
+// falls so far behind that it can be forgotten. It wakes once the hare is a
+// little way up.
 script Cold {
     @export let speed: number = 1.6;
+    @export let from: number = 10.0;
+    var awake: bool = false;
 
-    fn start() { rest_below(Run.y); }
-
-    fn rest_below(y: number) { this.transform.position.y = y - 7.0; }
+    fn start() { this.transform.position.y = this.from - 9.0; }
 
     fn update(dt: number) {
         this.transform.position.x = Run.x;
@@ -13,12 +14,11 @@ script Cold {
             this.transform.position.y -= dt * 6.0;
             return;
         }
-        if Run.out || !Run.started { return; }
+        if Run.y > this.from { this.awake = true; }
+        if Run.out || !this.awake { return; }
         this.transform.position.y = max(this.transform.position.y + this.speed * dt, Run.y - 9.0);
-        if Run.y - 0.42 < this.transform.position.y {
-            Hare.on(World.find("hare")).burn_out();
-        }
+        if Run.y - 0.42 < this.transform.position.y { Hare.on(World.find("hare")).singe(); }
     }
 
-    on Rekindled() { rest_below(Run.checkpoint_y); }
+    on Rekindled() { this.transform.position.y = Run.safe_y - 7.0; }
 }

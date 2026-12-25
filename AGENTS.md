@@ -1,20 +1,28 @@
-# Dusk Road (the platformer)
+# Tinderfoot
 
-Sindri's first genre showcase: Wick lights lanterns along Dusk Road, with a
-title, level select, settings, pause and saved progress around it. It is the
-proof of the plain 2D platformer path. Read README.md for what each part of the
-game exercises and how to run it.
+Sindri's platformer genre showcase: a hare with embers for feet explores one
+connected winter world, finds what opens it, and lights its six hearths. It is
+the proof of the plain 2D platformer path. Read README.md for how it plays and
+how it is made.
 
-- All gameplay lives in Decay, scenes and prefabs in `assets/`. The Rust crate
-  is only the headless harness, and holds no game rules.
-- The art is generated: `art/dusk/build.py` draws the tiles, backdrop, props
-  and scenes and bakes Wick with the engine's isometric baker. Change the
-  scripts and re-run them rather than editing their output.
+- All gameplay lives in Decay, scenes in `assets/`. The Rust crate is only the
+  headless harness, and holds no rules a player meets. `src/sim.rs` is the
+  hare's rules written a second time, for the solver to search with: the game
+  is right and the copy is wrong when they differ.
+- Pictures and scenes are generated: areas are drawn as text in `levels/`, and
+  `python3 tools/build.py` makes every picture and scene. Change the source and
+  run it again rather than editing its output.
+- After a change to `hare.decay` or to an area, run
+  `cargo run --release --bin solve` to find the ways through again (name visits
+  by number to do only those), and `cargo run --release --bin solve -- gates` to
+  see that nothing can be passed without what opens it.
+- An area's rules must not rest on which script runs first: a scene that is
+  loaded again is not given the same order.
 - Build against the engine commit in `.sindri-engine`. Move it only with
   `python3 tools/pin_engine.py <commit>`, which updates Cargo.toml too.
-- Before pushing, run `cargo test`, the art build (it must leave no changes),
-  and with the engine's tools at the pinned commit, `decay-lsp --check .` and
-  `sindri project check .`.
+- Before pushing, run `cargo fmt --check`, `cargo clippy --all-targets`,
+  `cargo test`, `python3 tools/build.py --check`, and with the engine's tools
+  at the pinned commit, `decay-lsp --check .` and `sindri project check .`.
 - For engine behaviour, Decay and the scene format, read the engine's
   `AGENTS.md`, `docs/scripting.md` and `decay/LANGUAGE.md` at the pinned commit.
 - A gap the game hits is closed in vardirhq/sindri-engine as a general

@@ -200,10 +200,11 @@
        ]
       },
       {
-       "name": "again",
+       "name": "map",
        "kind": "button",
        "bindings": [
-        "key.R",
+        "key.M",
+        "key.Tab",
         "gamepad.select"
        ]
       }
@@ -1010,108 +1011,12 @@
    }
   },
   {
-   "id": "levels",
-   "name": "levels",
-   "transform_3d": {
-    "position": [
-     0.0,
-     -0.17,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.66,
-     0.13,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.image": {
-     "texture": "textures/plate.png",
-     "anchor": "center",
-     "layer": 95,
-     "draw": "sliced",
-     "border_scale": 0.006,
-     "tint": [
-      0.045,
-      0.045,
-      0.16,
-      0.96
-     ]
-    },
-    "sindri.ui.button": {
-     "label": "ROADS",
-     "autofocus": false,
-     "disabled": false
-    },
-    "sindri.script": {
-     "source": "scripts/shell.decay",
-     "script": "Button",
-     "properties": {}
-    }
-   }
-  },
-  {
-   "id": "levels-label",
-   "name": "levels-label",
-   "transform_3d": {
-    "position": [
-     0.0,
-     -0.17,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "anchor": "center",
-     "font": "fonts/Jersey10.ttf",
-     "font_size": 0.0805,
-     "line_height": 0.0825,
-     "layer": 97,
-     "text": "ROADS",
-     "color": [
-      1.0,
-      0.95,
-      0.84,
-      1
-     ],
-     "bold": false,
-     "line_align": "center",
-     "outline": {
-      "color": [
-       0.08,
-       0.075,
-       0.16,
-       1
-      ],
-      "width": 0.0059
-     }
-    }
-   }
-  },
-  {
    "id": "settings",
    "name": "settings",
    "transform_3d": {
     "position": [
      0.0,
-     -0.335,
+     -0.17,
      0.0
     ],
     "rotation": [
@@ -1158,7 +1063,7 @@
    "transform_3d": {
     "position": [
      0.0,
-     -0.335,
+     -0.17,
      0.0
     ],
     "rotation": [
@@ -1181,6 +1086,102 @@
      "line_height": 0.0825,
      "layer": 97,
      "text": "SETTINGS",
+     "color": [
+      1.0,
+      0.95,
+      0.84,
+      1
+     ],
+     "bold": false,
+     "line_align": "center",
+     "outline": {
+      "color": [
+       0.08,
+       0.075,
+       0.16,
+       1
+      ],
+      "width": 0.0059
+     }
+    }
+   }
+  },
+  {
+   "id": "new",
+   "name": "new",
+   "transform_3d": {
+    "position": [
+     0.0,
+     -0.335,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     0.9,
+     0.13,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.image": {
+     "texture": "textures/plate.png",
+     "anchor": "center",
+     "layer": 95,
+     "draw": "sliced",
+     "border_scale": 0.006,
+     "tint": [
+      0.045,
+      0.045,
+      0.16,
+      0.96
+     ]
+    },
+    "sindri.ui.button": {
+     "label": "NEW GAME",
+     "autofocus": false,
+     "disabled": false
+    },
+    "sindri.script": {
+     "source": "scripts/shell.decay",
+     "script": "Button",
+     "properties": {}
+    }
+   }
+  },
+  {
+   "id": "new-label",
+   "name": "new-label",
+   "transform_3d": {
+    "position": [
+     0.0,
+     -0.335,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "anchor": "center",
+     "font": "fonts/Jersey10.ttf",
+     "font_size": 0.0805,
+     "line_height": 0.0825,
+     "layer": 97,
+     "text": "NEW GAME",
      "color": [
       1.0,
       0.95,

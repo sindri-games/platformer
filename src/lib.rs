@@ -13,13 +13,16 @@ pub mod solver;
 use std::ops::{Deref, DerefMut};
 use std::path::{Path, PathBuf};
 
-use sindri_platform::Key;
+use sindri_core::EntityId;
+use sindri_platform::{InputEvent, Key, MouseButton};
 use sindri_runtime::ProjectRun;
 
-use sim::Pad;
+use sim::{Found, Level, Pad};
 
-/// How many levels there are.
-pub const LEVELS: usize = 6;
+/// The areas of the world, in the order they are numbered, from one.
+pub const AREAS: [&str; 7] = [
+    "frost", "crossing", "hollow", "drip", "works", "mill", "peak",
+];
 
 /// One fixed step, as every host takes it.
 pub const STEP: f32 = 1.0 / 60.0;
@@ -28,6 +31,17 @@ pub const STEP: f32 = 1.0 / 60.0;
 #[must_use]
 pub fn project() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).to_path_buf()
+}
+
+/// An area, as `tools/build.py` wrote it for the solver.
+///
+/// # Panics
+/// If there is no such area, or it was never written.
+#[must_use]
+pub fn area(name: &str) -> Level {
+    let path = project().join(format!("tests/routes/{name}.json"));
+    let text = std::fs::read_to_string(&path).unwrap_or_else(|_| panic!("{}", path.display()));
+    serde_json::from_str(&text).expect("an area")
 }
 
 /// The screen a run is played on, in pixels.
@@ -45,12 +59,42 @@ impl Run {
         ProjectRun::open(&project(), SCREEN).map(|run| Self(Box::new(run)))
     }
 
-    /// Opens the project on one of its levels.
+    /// Opens the project in one of its areas, as the area next to it would:
+    /// the hare at `arrive`, x and y and its speed, able to do what it has
+    /// `found`.
     ///
     /// # Errors
-    /// As [`Self::open`], and a level there is not.
-    pub fn open_level(number: usize) -> Result<Self, String> {
-        Self::open_scene(&format!("level-{number}.scene"))
+    /// As [`Self::open`], and an area there is not.
+    #[allow(clippy::cast_possible_truncation)]
+    pub fn open_area(area: &str, arrive: [f64; 4], found: Found) -> Result<Self, String> {
+        let mut run = Self::open_scene(&format!("{area}.scene"))?;
+        let [x, y, vx, vy] = arrive.map(|v| v as f32);
+        for (name, value) in [
+            ("arrive", 1.0),
+            ("arrive_x", x),
+            ("arrive_y", y),
+            ("arrive_vx", vx),
+            ("arrive_vy", vy),
+            ("can_dash", f32::from(u8::from(found.dash))),
+            ("can_claws", f32::from(u8::from(found.claws))),
+            ("can_spark", f32::from(u8::from(found.spark))),
+            ("can_coat", f32::from(u8::from(found.coat))),
+        ] {
+            run.set_board(&format!("Run.{name}"), value);
+        }
+        Ok(run)
+    }
+
+    /// What the hare can do now.
+    #[must_use]
+    pub fn found(&self) -> Found {
+        let can = |name: &str| self.shared(&format!("can_{name}")) > 0.5;
+        Found {
+            dash: can("dash"),
+            claws: can("claws"),
+            spark: can("spark"),
+            coat: can("coat"),
+        }
     }
 
     /// Opens the project on one of its scenes, named as `Scene.go` names it.
@@ -89,13 +133,65 @@ impl Run {
         self.key(Key::X, pad.dash);
     }
 
+    /// The scene being played.
+    ///
+    /// # Panics
+    /// If none is.
+    #[must_use]
+    pub fn scene(&self) -> String {
+        self.session.scene().expect("a scene").to_owned()
+    }
+
+    /// Lets go of everything until a scene is about to take its first step.
+    ///
+    /// # Panics
+    /// If that is not within three seconds.
+    pub fn until_in(&mut self, scene: &str) {
+        self.hold(Pad::default());
+        for _ in 0..180 {
+            if self.scene() == scene && self.shared("arrive") > 0.5 {
+                return;
+            }
+            self.advance();
+        }
+        panic!("still in {}, not {scene}", self.scene());
+    }
+
+    /// An entity of the scene being played. The scene a run opens on keeps the
+    /// ids its file spells; one entered later has its own name before them.
+    #[must_use]
+    pub fn find(&self, id: &str) -> Option<EntityId> {
+        self.entity(&format!("{}/{id}", self.scene()))
+            .or_else(|| self.entity(id))
+    }
+
+    /// Presses the middle of a drawn button and lets go, as a finger would.
+    ///
+    /// # Panics
+    /// If it is not there to be pressed.
+    pub fn press(&mut self, button: &str) {
+        // Laid out first: a scene just opened has not been yet.
+        self.advance();
+        let entity = self.find(button).expect(button);
+        let [x, y] = self.on_screen(entity).expect(button);
+        self.input.apply(InputEvent::PointerMoved { x, y });
+        self.advance();
+        self.input
+            .apply(InputEvent::ButtonPressed(MouseButton::Left));
+        self.advance();
+        self.advance();
+        self.input
+            .apply(InputEvent::ButtonReleased(MouseButton::Left));
+        self.advance();
+    }
+
     /// Where the hare is.
     ///
     /// # Panics
     /// In a scene with no hare in it.
     #[must_use]
     pub fn hare(&self) -> [f32; 2] {
-        let hare = self.entity("hare").expect("a hare");
+        let hare = self.find("hare").expect("a hare");
         self.position(hare)
     }
 

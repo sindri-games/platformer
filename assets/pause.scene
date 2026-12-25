@@ -200,10 +200,11 @@
        ]
       },
       {
-       "name": "again",
+       "name": "map",
        "kind": "button",
        "bindings": [
-        "key.R",
+        "key.M",
+        "key.Tab",
         "gamepad.select"
        ]
       }
@@ -1012,8 +1013,8 @@
    }
   },
   {
-   "id": "again",
-   "name": "again",
+   "id": "map",
+   "name": "map",
    "transform_3d": {
     "position": [
      0.0,
@@ -1047,7 +1048,7 @@
      ]
     },
     "sindri.ui.button": {
-     "label": "START THE ROAD OVER",
+     "label": "MAP",
      "autofocus": false,
      "disabled": false
     },
@@ -1059,8 +1060,8 @@
    }
   },
   {
-   "id": "again-label",
-   "name": "again-label",
+   "id": "map-label",
+   "name": "map-label",
    "transform_3d": {
     "position": [
      0.0,
@@ -1083,10 +1084,10 @@
     "sindri.ui.text": {
      "anchor": "center",
      "font": "fonts/Jersey10.ttf",
-     "font_size": 0.0708,
-     "line_height": 0.0725,
+     "font_size": 0.0756,
+     "line_height": 0.0775,
      "layer": 97,
-     "text": "START THE ROAD OVER",
+     "text": "MAP",
      "color": [
       1.0,
       0.95,
@@ -1102,7 +1103,7 @@
        0.16,
        1
       ],
-      "width": 0.0052
+      "width": 0.0056
      }
     }
    }
@@ -1239,7 +1240,7 @@
      ]
     },
     "sindri.ui.button": {
-     "label": "LEAVE THE ROAD",
+     "label": "SAVE AND LEAVE",
      "autofocus": false,
      "disabled": false
     },
@@ -1278,7 +1279,7 @@
      "font_size": 0.0756,
      "line_height": 0.0775,
      "layer": 97,
-     "text": "LEAVE THE ROAD",
+     "text": "SAVE AND LEAVE",
      "color": [
       1.0,
       0.95,

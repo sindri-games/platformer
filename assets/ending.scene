@@ -200,10 +200,11 @@
        ]
       },
       {
-       "name": "again",
+       "name": "map",
        "kind": "button",
        "bindings": [
-        "key.R",
+        "key.M",
+        "key.Tab",
         "gamepad.select"
        ]
       }
@@ -873,8 +874,57 @@
    }
   },
   {
-   "id": "tale",
-   "name": "tale",
+   "id": "tale-0",
+   "name": "tale-0",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.28,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "anchor": "center",
+     "font": "fonts/Jersey10.ttf",
+     "font_size": 0.0756,
+     "line_height": 0.0775,
+     "layer": 100,
+     "text": "SMOKE OVER THE FROSTWOOD, LIGHT IN THE HOLLOW,",
+     "color": [
+      1.0,
+      0.95,
+      0.84,
+      1
+     ],
+     "bold": false,
+     "line_align": "center",
+     "outline": {
+      "color": [
+       0.08,
+       0.075,
+       0.16,
+       1
+      ],
+      "width": 0.0056
+     }
+    }
+   }
+  },
+  {
+   "id": "tale-1",
+   "name": "tale-1",
    "transform_3d": {
     "position": [
      0.0,
@@ -900,7 +950,56 @@
      "font_size": 0.0756,
      "line_height": 0.0775,
      "layer": 100,
-     "text": "SMOKE OVER THE FROSTWOOD, LIGHT IN THE HOLLOW,\nAND THE OLD WORKS WARM AGAIN.\nTHE HARE SLEEPS WITH ITS FEET TO THE FIRE.",
+     "text": "AND THE OLD WORKS WARM AGAIN.",
+     "color": [
+      1.0,
+      0.95,
+      0.84,
+      1
+     ],
+     "bold": false,
+     "line_align": "center",
+     "outline": {
+      "color": [
+       0.08,
+       0.075,
+       0.16,
+       1
+      ],
+      "width": 0.0056
+     }
+    }
+   }
+  },
+  {
+   "id": "tale-2",
+   "name": "tale-2",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.12,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "anchor": "center",
+     "font": "fonts/Jersey10.ttf",
+     "font_size": 0.0756,
+     "line_height": 0.0775,
+     "layer": 100,
+     "text": "THE HARE SLEEPS WITH ITS FEET TO THE FIRE.",
      "color": [
       1.0,
       0.95,
@@ -927,7 +1026,7 @@
    "transform_3d": {
     "position": [
      0.0,
-     -0.06,
+     -0.02,
      0.0
     ],
     "rotation": [
@@ -971,8 +1070,57 @@
    }
   },
   {
-   "id": "levels",
-   "name": "levels",
+   "id": "tally-hurts",
+   "name": "tally-hurts",
+   "transform_3d": {
+    "position": [
+     0.0,
+     -0.1,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "anchor": "center",
+     "font": "fonts/Jersey10.ttf",
+     "font_size": 0.0756,
+     "line_height": 0.0775,
+     "layer": 100,
+     "text": "",
+     "color": [
+      0.72,
+      0.77,
+      0.95,
+      1
+     ],
+     "bold": false,
+     "line_align": "center",
+     "outline": {
+      "color": [
+       0.08,
+       0.075,
+       0.16,
+       1
+      ],
+      "width": 0.0056
+     }
+    }
+   }
+  },
+  {
+   "id": "title",
+   "name": "title",
    "transform_3d": {
     "position": [
      0.0,
@@ -1006,7 +1154,7 @@
      ]
     },
     "sindri.ui.button": {
-     "label": "ROADS",
+     "label": "THE END",
      "autofocus": true,
      "disabled": false
     },
@@ -1018,8 +1166,8 @@
    }
   },
   {
-   "id": "levels-label",
-   "name": "levels-label",
+   "id": "title-label",
+   "name": "title-label",
    "transform_3d": {
     "position": [
      0.0,
@@ -1045,7 +1193,7 @@
      "font_size": 0.0854,
      "line_height": 0.0875,
      "layer": 97,
-     "text": "ROADS",
+     "text": "THE END",
      "color": [
       1.0,
       0.95,
