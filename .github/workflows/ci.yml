@@ -118,7 +118,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: sindri-engine/crates/sindri-player/pkg
-          key: sindri-player-web-${{ steps.sha.outputs.sha }}
+          key: sindri-player-web-webgl2-${{ steps.sha.outputs.sha }}
       - uses: taiki-e/install-action@v2
         if: steps.player.outputs.cache-hit != 'true'
         with:
@@ -126,13 +126,17 @@ jobs:
       - name: Build the browser player
         if: steps.player.outputs.cache-hit != 'true'
         working-directory: sindri-engine
-        run: wasm-pack build crates/sindri-player --target web --release --out-dir pkg
+        # The second is for browsers without WebGPU, and draws with WebGL2.
+        run: |
+          wasm-pack build crates/sindri-player --target web --release --out-dir pkg
+          wasm-pack build crates/sindri-player --target web --release --out-dir pkg/webgl -- --features webgl
       - name: Add the player to the export
         run: |
           mkdir -p "$RUNNER_TEMP/web/pkg"
           cp -R sindri-engine/crates/sindri-player/pkg/. "$RUNNER_TEMP/web/pkg/"
           test -s "$RUNNER_TEMP/web/index.html"
           test -s "$RUNNER_TEMP/web/pkg/sindri_player_bg.wasm"
+          test -s "$RUNNER_TEMP/web/pkg/webgl/sindri_player_bg.wasm"
       # The first level in a real browser, played from the keyboard to the
       # goal, with a read-only observer script reporting what happened.
       - name: Play to the goal in a real browser
@@ -147,6 +151,9 @@ jobs:
           mkdir -p "$RUNNER_TEMP/browser"
           SINDRI_EXPECT_ASSETS=1 SINDRI_PLATFORMER_GOAL=1 SINDRI_BASE_PATH=/platformer/ \
             node sindri-engine/scripts/browser/smoke.mjs "$RUNNER_TEMP/goal" "$RUNNER_TEMP/browser/goal.png"
+          # Again without WebGPU, as phones without it do.
+          SINDRI_WEBGL2=1 SINDRI_EXPECT_ASSETS=1 SINDRI_PLATFORMER_GOAL=1 SINDRI_BASE_PATH=/platformer/ \
+            node sindri-engine/scripts/browser/smoke.mjs "$RUNNER_TEMP/goal" "$RUNNER_TEMP/browser/goal-webgl2.png"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
