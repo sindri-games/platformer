@@ -100,6 +100,7 @@ class Level:
     lines: list = field(default_factory=list)
     views: list = field(default_factory=list)
     finale: tuple = None
+    dog: dict = None
     start: tuple = None
     hearth: tuple = None
 
@@ -306,6 +307,8 @@ def standing(level, words):
         level.lines.append(dict(box=num(1, 2, 3, 4), text=" ".join(rest[5:]), after="", until=rest[0]))
     elif kind == "view":
         level.views.append(dict(box=num(0, 1, 2, 3), size=float(rest[4]), up=float(rest[5]) if len(rest) > 5 else 0.0))
+    elif kind == "dog":
+        level.dog = dict(at=num(1, 2), ends=num(3, 4) if rest[0] == "yard" else None)
     elif kind == "finale":
         level.finale = num(0, 1)
     else:

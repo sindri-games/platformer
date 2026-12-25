@@ -74,6 +74,33 @@ def noise(seconds, low, high, power=2.0, attack=0.002):
     return n * fade(len(n), attack, power)
 
 
+def rumble(seconds, low, high, flutter):
+    """A growl: a rough low tone, chopped up."""
+    t = span(seconds)
+    p = glide(low, high, seconds)
+    return np.tanh((np.sin(p) + 0.6 * np.sin(2.02 * p)) * 2.5) * (0.55 + 0.45 * np.sin(2 * np.pi * flutter * t) ** 3) * np.sin(np.pi * np.minimum(1, t / seconds)) ** 0.5
+
+
+def bark(seconds, start, end):
+    p = glide(start, end, seconds, 0.7)
+    return np.tanh((np.sin(p) + 0.8 * np.sin(2 * p) + 0.5 * np.sin(3 * p)) * 1.8) * fade(len(p), 0.008, 1.4)
+
+
+def bowwow(seconds):
+    """A howl: up, held, and let fall."""
+    t = span(seconds) / seconds
+    hz = 210 + 190 * np.minimum(1, t * 5) - 130 * np.clip((t - 0.7) / 0.3, 0, 1) + 5 * np.sin(t * 50)
+    p = np.cumsum(hz) / RATE * 2 * np.pi
+    return (np.sin(p) + 0.35 * np.sin(2 * p) + 0.12 * np.sin(3 * p)) * np.minimum(1, t * 12) * np.minimum(1, (1 - t) * 4)
+
+
+def whine(seconds):
+    t = span(seconds) / seconds
+    hz = 760 + 260 * np.sin(np.pi * t) + 14 * np.sin(t * 90)
+    p = np.cumsum(hz) / RATE * 2 * np.pi
+    return (np.sin(p) + 0.2 * np.sin(2 * p)) * np.sin(np.pi * t) ** 0.8
+
+
 def sounds():
     major = [0, 2, 4, 7, 9, 12, 14, 16]
     out = {
@@ -97,6 +124,15 @@ def sounds():
         "hearth": mix(2.6, (0, noise(1.6, 160, 1800, 1.4, 0.12) * 0.9), *[(0.1 + i * 0.13, bell(note(s), 2.0, 0.4) * 0.3) for i, s in enumerate([-9, -2, 3, 7, 10, 15])], *[(1.0, bell(note(s), 1.6, 0.3) * 0.26) for s in (3, 7, 10, 15, 19)]),
         "choose": mix(0.14, (0, bell(note(12), 0.12) * 0.7), (0.03, bell(note(19), 0.1) * 0.5)),
     }
+    out.update({
+        "flare": mix(0.34, (0, noise(0.32, 260, 3200, 1.5, 0.018)), (0, tone(300, 90, 0.2, 1.8, 1.1) * 0.7), (0.01, noise(0.08, 3000, 9000, 2.5) * 0.25)),
+        "warmed": mix(0.4, (0, tone(210, 90, 0.14, 1.6) * 0.8), (0, noise(0.22, 700, 4200, 1.8) * 0.6), (0.03, bell(note(5), 0.3) * 0.35)),
+        "growl": mix(0.75, (0, rumble(0.72, 74, 92, 27) * 0.9), (0, noise(0.7, 160, 700, 1.0, 0.1) * 0.4)),
+        "bark": mix(0.42, (0, bark(0.2, 330, 150) * 1.0), (0, noise(0.12, 400, 2200, 2.0) * 0.5), (0.2, bark(0.17, 290, 140) * 0.55)),
+        "howl": mix(1.7, (0, bowwow(1.6) * 0.9)),
+        "bump": mix(0.6, (0, tone(110, 38, 0.4, 1.8, 3.0) * 1.1), (0, noise(0.35, 120, 1500, 1.8)), (0.05, noise(0.5, 2000, 8000, 2.0, 0.05) * 0.35)),
+        "whine": mix(0.6, (0, whine(0.5))),
+    })
     for i, s in enumerate(major):
         out[f"cinder-{i + 1}"] = mix(0.3, (0, bell(note(12 + s), 0.12, 0.6) * 0.7), (0.045, bell(note(19 + s), 0.24, 0.5) * 0.6))
     return out

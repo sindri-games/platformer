@@ -14,6 +14,8 @@ use std::cmp::Reverse;
 use std::collections::{BinaryHeap, HashSet, VecDeque};
 use std::fmt::Write;
 
+use sindri_core::SaveValue;
+
 use crate::Run;
 use crate::sim::{Found, Level, Pad, State};
 
@@ -107,7 +109,19 @@ impl Distances {
     }
 }
 
-fn choices(state: &State) -> Vec<Pad> {
+/// The eight ways to aim.
+const WAYS: [(i8, i8); 8] = [
+    (1, 0),
+    (-1, 0),
+    (0, 1),
+    (1, 1),
+    (-1, 1),
+    (0, -1),
+    (1, -1),
+    (-1, -1),
+];
+
+fn choices(level: &Level, state: &State) -> Vec<Pad> {
     let mut out = Vec::with_capacity(16);
     for x in [1, -1, 0] {
         for jump in [false, true] {
@@ -115,7 +129,7 @@ fn choices(state: &State) -> Vec<Pad> {
                 x,
                 y: 0,
                 jump,
-                dash: false,
+                ..Pad::default()
             });
         }
     }
@@ -124,26 +138,30 @@ fn choices(state: &State) -> Vec<Pad> {
             x: 0,
             y: -1,
             jump: true,
-            dash: false,
+            ..Pad::default()
         });
     }
     if state.dash_ready && state.found.dash {
-        for (x, y) in [
-            (1, 0),
-            (-1, 0),
-            (0, 1),
-            (1, 1),
-            (-1, 1),
-            (0, -1),
-            (1, -1),
-            (-1, -1),
-        ] {
+        for (x, y) in WAYS {
             out.push(Pad {
                 x,
                 y,
-                jump: false,
                 dash: true,
+                ..Pad::default()
             });
+        }
+    }
+    if state.found.flare && state.flare_rest <= 0.0 && level.worth_a_flare(state) {
+        for (x, y) in WAYS {
+            for jump in [false, true] {
+                out.push(Pad {
+                    x,
+                    y,
+                    jump,
+                    flare: true,
+                    ..Pad::default()
+                });
+            }
         }
     }
     out
@@ -163,7 +181,8 @@ fn key(level: &Level, s: &State, held: Pad) -> [i64; 6] {
             + 16 * i64::from(s.dash_left > 0.0)
             + 32 * (s.wall as i64 + 1)
             + 128 * (s.wall_last as i64 + 1)
-            + 512 * i64::from(s.spark_ready),
+            + 512 * i64::from(s.spark_ready)
+            + 1024 * i64::from(s.flare_rest > 0.0),
         (s.ice ^ s.foes.rotate_left(32)).cast_signed(),
         if moving { i64::from(s.step / 24) } else { 0 },
     ]
@@ -239,7 +258,7 @@ pub fn reach(
     let mut open = BinaryHeap::from([Reverse((score(from), 0_usize))]);
     let mut nearest = (f64::INFINITY, [0.0; 2]);
     while let Some(Reverse((_, at))) = open.pop() {
-        for pad in choices(&nodes[at].state) {
+        for pad in choices(level, &nodes[at].state) {
             let mut state = nodes[at].state.clone();
             let mut steps = 0;
             while steps < HOLD {
@@ -316,6 +335,7 @@ impl Visit {
         let mut found = Found::default();
         for word in words {
             match word {
+                "flare" => found.flare = true,
                 "dash" => found.dash = true,
                 "claws" => found.claws = true,
                 "spark" => found.spark = true,
@@ -367,7 +387,11 @@ impl Visit {
     /// # Errors
     /// As [`Run::open_area`].
     pub fn open(&self) -> Result<Run, String> {
-        Run::open_area(&self.area, self.arrive, self.found)
+        let mut run = Run::open_area(&self.area, self.arrive, self.found)?;
+        // The way is planned past the dog, not through it: tests/the_dog.rs
+        // is where it is met.
+        run.saved_before(&[("warmed_dog", SaveValue::Flag(true))]);
+        Ok(run)
     }
 }
 
@@ -490,7 +514,7 @@ pub fn places(level: &Level, mut state: State, route: &Route) -> Vec<[f64; 2]> {
 }
 
 /// A route as text: one line for each run of the same inputs, as
-/// `steps x y jump dash`.
+/// `steps x y jump dash`. There is always a way without a flare.
 #[must_use]
 pub fn write(route: &Route) -> String {
     let mut merged: Route = Vec::new();
@@ -530,6 +554,7 @@ pub fn read(text: &str) -> Route {
                     y,
                     jump: next() == 1,
                     dash: next() == 1,
+                    flare: false,
                 },
             )
         })

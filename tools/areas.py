@@ -3,6 +3,7 @@ be met there, and what is on the screen over it."""
 
 import numpy as np
 
+import dog
 from land import CHUNK
 from levels import CELL, GIFTS, HEARTHS, KEEPSAKES, LAST
 from props import MEMORIES, SCENERY
@@ -148,7 +149,7 @@ def area_scene(level, areas):
     out.append(thing("ground", {"sindri.physics2d.collider": {"pieces": [box(x + a / 2, y + b / 2, a, b) for x, y, a, b in level.solids]}}))
     out += workings(level, LEDGE.get(region, "frostwood"))
     out += scenery(level) + people(level) + lights(level) + bells(level) + homes(level) + left_behind(level)
-    out += met(level) + braziers(level) + ways_out(level, areas) + zones(level)
+    out += met(level) + the_dog(level) + braziers(level) + ways_out(level, areas) + zones(level)
     signs = [dict(s, when="") for s in level.signs]
     if level.hearth and level.slug != LAST:
         out.append(thing("travel", script("things", "Travel", key=f"hearth_{n}"), *level.hearth))
@@ -188,6 +189,34 @@ def met(level):
     if float(level.keys.get("cold", 0)):
         wakes = float(level.keys["cold_from"])
         out.append(thing("cold", {**sprite("white.png", 60, 16, 11, oy=-8 + 1.0, unlit=True, shader="shaders/cold.wgsl", shader_params=[60, 16, 0, 0]), **script("cold", "Cold", speed=float(level.keys["cold"]), **{"from": wakes})}, 20, wakes - 9))
+    return out
+
+
+def the_dog(level):
+    """The miller's dog: in the yard it was told to keep, or by the fire it went home to."""
+    if not level.dog:
+        return []
+    x, y = level.dog["at"]
+    kinds = {}
+    for name in dog.NAMES:
+        kinds.setdefault(name.rsplit("-", 1)[0], []).append(name)
+    pace = {"run": 0.075, "crouch": 0.07, "lie": 0.9, "sleep": 0.9, "stand": 0.3, "look": 0.22}
+    playing = "cold-lie" if level.dog["ends"] else "warm-sleep"
+    seen = {**sprite(f"dog.png#{playing}-0", 4, 3, 5, oy=1.5 - PX, color_transform={"multiply": [1, 1, 1, 1], "offset": [0, 0, 0, 0]}),
+            **clips(playing, **{kind: (frames, pace.get(kind.split("-")[1], 0.16)) for kind, frames in kinds.items()})}
+    if not level.dog["ends"]:
+        seen["sindri.sprite"]["tint"] = [0.72, 0.72, 0.8, 1]  # it lies very near the fire
+        return [thing("dog", {**seen, **script("dog", "DogAtHome")}, x, y)]
+    left, right = level.dog["ends"]
+    out = [thing("dog", {**seen, **light((0.55, 0.8, 1.0), 0.4, 5, 1.0), **script("dog", "Dog", left=left, right=right),
+                         **flecks("speck-puff", max=90, direction=90, spread=150, speed=4, lifetime=0.6, shape="box", shape_size=[2.4, 0.3], offset=[0, 0.3], gravity=[0, -6], size=0.34, size_end=0.1, colors=DUST)}, x, y),
+           thing("dog-warmth", flecks(glow=True, max=90, speed=5, lifetime=0.8, shape_size=[1.2, 0.7], offset=[0, 1.1]), parent="dog"),
+           thing("frost-run", {**sprite("frost-run.png", 1.75, 1.25, 5, oy=0.6), **light((0.55, 0.8, 1.0), 0.9, 2.6, 0.5), **script("dog", "FrostRun"),
+                               **flecks("speck-shard", speed=3, lifetime=0.4, offset=[0, 0.2], gravity=[0, -9], size=0.26, colors=FROST)}, x, y - 400)]
+    for i, (at, wide, tall) in enumerate(((left + 0.5, 1, 6), (right + 1, 2, 9))):
+        # Down, it is in the ground, and behind it.
+        out.append(thing(f"rime-{i}", {**nine("ice", wide, tall, -1), "sindri.physics2d.collider": {"pieces": [box(0, 0, wide, tall)]}, **script("dog", "Rime", tall=tall),
+                                       **flecks("speck-shard", shape="box", shape_size=[wide, 1], offset=[0, tall / 2 - 0.5], speed=3, gravity=[0, -12], size=0.3, colors=FROST)}, at, y - tall / 2 - 0.02))
     return out
 
 
@@ -372,7 +401,7 @@ def hud(level):
     if level.slug == "keeper":
         out.append(picture("area-logo", "logo", 1.5, 1.5 * 0.1445, 0, 0.42, layer=100, parent="area-title"))
     else:
-        out.append(words("area-name", level.name.upper(), 0.12, 0, 0.46, PALE, parent="area-title"))
+        out.append(words("area-name", level.name.upper(), min(0.12, round(1.75 / len(level.name), 3)), 0, 0.46, PALE, parent="area-title"))
     for i in range(HARDIEST):
         out.append(picture(f"cooled-{i}", "ember-out", 0.075, 0.0875, 0.09 + i * 0.075, -0.09, off=True, **left))
         out.append(picture(f"warmth-{i}", "hud-cinder", 0.075, 0.0875, 0.09 + i * 0.075, -0.09, off=True, **left))

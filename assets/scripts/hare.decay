@@ -7,14 +7,15 @@
 // route tests fail when they disagree.
 //
 // It starts out able to run, to jump, and to hop from one wall to another.
-// `Run.can_dash`, `can_claws` and `can_spark` are found along the way.
+// `Run.can_flare`, `can_dash`, `can_claws` and `can_spark` are found along the
+// way.
 //
 // Every time below falls between two sixtieths of a second, never on one, so
 // that rounding cannot make the same press last a step longer now and then.
 //
 // The forgiveness, in one place:
 //   COYOTE        jump just after running off an edge
-//   BUFFER        jump or dash pressed just before it is possible
+//   BUFFER        jump, dash or flare pressed just before it is possible
 //   WALL_COYOTE   wall-jump just after letting go of the wall
 //   CORNER        a head that clips a corner slides round it
 //   LEDGE         feet that just miss a ledge are lifted onto it
@@ -56,6 +57,13 @@ const DASH_EXIT_X: number = 11.0;
 const DASH_EXIT_UP: number = 9.0;
 const DASH_JUMP_X: number = 13.0;
 const DASH_JUMP_Y: number = 13.4;
+
+// A flare: how long it burns, how soon there can be another, how far off the
+// middle of it is and how wide it is to either side.
+const FLARE_TIME: number = 0.11;
+const FLARE_REST: number = 0.295;
+const FLARE_AWAY: number = 1.1;
+const FLARE_HALF: number = 0.75;
 
 const COYOTE: number = 0.095;
 const BUFFER: number = 0.12;
@@ -104,6 +112,11 @@ script Hare {
     var dash_x: number = 1.0;
     var dash_y: number = 0.0;
     var drop: number = 0.0;
+    var flare_buffer: number = 0.0;
+    var flare_left: number = 0.0;
+    var flare_rest: number = 0.0;
+    var flare_x: number = 1.0;
+    var flare_y: number = 0.0;
     // What the platform underfoot lends a jump.
     var lift_x: number = 0.0;
     var lift_y: number = 0.0;
@@ -116,8 +129,10 @@ script Hare {
     var fall_speed: number = 0.0;
     var pad_jump: Entity = null;
     var pad_dash: Entity = null;
+    var pad_flare: Entity = null;
     var pad_jump_held: bool = false;
     var pad_dash_held: bool = false;
+    var pad_flare_held: bool = false;
     var solid: number = 0.0;
     var ground: number = 0.0;
     var hazard: number = 0.0;
@@ -133,6 +148,7 @@ script Hare {
         this.ledge = Physics.layer("ledge");
         this.pad_jump = World.find("pad-jump");
         this.pad_dash = World.find("pad-dash");
+        this.pad_flare = World.find("pad-flare");
         // Coming in from the next area, or getting up at a fire.
         if Run.arrive {
             this.transform.position.x = Run.arrive_x;
@@ -144,6 +160,7 @@ script Hare {
         Run.arrive = false;
         Run.leaving = false;
         // What has been found is kept; what a test sets is left alone.
+        if Save.flag("found_flare", false) || Save.flag("found_dash", false) || Save.flag("brazier_9_0", false) { Run.can_flare = true; }
         if Save.flag("found_dash", false) { Run.can_dash = true; }
         if Save.flag("found_claws", false) { Run.can_claws = true; }
         if Save.flag("found_spark", false) { Run.can_spark = true; }
@@ -159,6 +176,7 @@ script Hare {
         Run.out = false;
         Run.home = false;
         Run.reading = false;
+        Run.flaring = false;
         Run.clock = 0.0;
         Run.shake = 0.0;
         Run.cut = true;
@@ -176,6 +194,8 @@ script Hare {
         this.spared = max(0.0, this.spared - dt);
         Run.spared = this.spared > 0.0;
         if Run.out {
+            this.flare_left = 0.0;
+            Run.flaring = false;
             burnt(dt);
             return;
         }
@@ -259,6 +279,7 @@ script Hare {
         }
         let thumb_jump = Ui.is_held(this.pad_jump);
         let thumb_dash = Ui.is_held(this.pad_dash);
+        let thumb_flare = Ui.is_held(this.pad_flare);
         let holding = Action.held("jump") || thumb_jump;
         if Action.pressed("jump") || (thumb_jump && !this.pad_jump_held) {
             this.jump_buffer = BUFFER;
@@ -270,6 +291,12 @@ script Hare {
         } else {
             this.dash_buffer = max(0.0, this.dash_buffer - dt);
         }
+        if Action.pressed("flare") || (thumb_flare && !this.pad_flare_held) {
+            this.flare_buffer = BUFFER;
+        } else {
+            this.flare_buffer = max(0.0, this.flare_buffer - dt);
+        }
+        this.pad_flare_held = thumb_flare;
         this.pad_jump_held = thumb_jump;
         this.pad_dash_held = thumb_dash;
         if Run.home || Run.reading {
@@ -277,6 +304,7 @@ script Hare {
             y = 0.0;
             this.jump_buffer = 0.0;
             this.dash_buffer = 0.0;
+            this.flare_buffer = 0.0;
         }
         this.look = y;
 
@@ -300,6 +328,10 @@ script Hare {
             this.wall_coyote = max(0.0, this.wall_coyote - dt);
         }
         if x != 0.0 && this.dash_left <= 0.0 && this.lock <= 0.0 { this.facing = x; }
+
+        this.flare_rest = max(0.0, this.flare_rest - dt);
+        if this.flare_buffer > 0.0 && this.flare_rest <= 0.0 && Run.can_flare { begin_flare(x, y); }
+        burn(dt);
 
         if this.dash_buffer > 0.0 && this.dash_ready && Run.can_dash { begin_dash(x, y); }
 
@@ -329,6 +361,47 @@ script Hare {
             this.wall = 1.0;
         } else if touches(this.solid, -WALL_REACH, 0.0, 0.0, 0.12) {
             this.wall = -1.0;
+        }
+    }
+
+    // A burst of what is in its feet, out ahead or wherever it is aimed. It
+    // does not change how the hare moves, but for what it meets: see
+    // `flared` in things.decay.
+    fn begin_flare(x: number, y: number) {
+        this.flare_buffer = 0.0;
+        this.flare_left = FLARE_TIME;
+        this.flare_rest = FLARE_REST;
+        this.flare_x = x;
+        this.flare_y = y;
+        if this.grounded && y < 0.0 { this.flare_y = 0.0; }
+        if this.flare_y == 0.0 {
+            this.flare_x = this.facing;
+            // There is nothing to burn in the wall it is holding on to.
+            if this.sliding { this.flare_x = -this.wall; }
+        }
+        if this.flare_x != 0.0 && this.flare_y != 0.0 {
+            this.flare_x *= DIAGONAL;
+            this.flare_y *= DIAGONAL;
+        }
+        Run.flares += 1.0;
+        Audio.play("audio/flare.wav", 0.5);
+        HarePicture.on(World.find("hare-picture")).flared();
+        Flare.on(World.find("flare")).burst(this.flare_x, this.flare_y);
+    }
+
+    fn burn(dt: number) {
+        Run.flaring = this.flare_left > 0.0;
+        if !Run.flaring { return; }
+        this.flare_left -= dt;
+        Run.flare_dx = this.flare_x;
+        Run.flare_dy = this.flare_y;
+        Run.flare_x = Run.x + this.flare_x * FLARE_AWAY;
+        Run.flare_y = Run.y + this.flare_y * FLARE_AWAY;
+        // Hot enough for ice, once there is an ember to feed it.
+        if !Run.can_dash { return; }
+        for block in Physics.overlap_box(Vec2(Run.flare_x, Run.flare_y), Vec2(FLARE_HALF, FLARE_HALF), 0.0, this.ice, false, this.entity) {
+            let ice = IceBody.on(block);
+            if ice != null { ice.melt(); }
         }
     }
 
@@ -557,6 +630,19 @@ script Hare {
         publish();
         queue_move();
         HarePicture.on(World.find("hare-picture")).jumped();
+    }
+
+    // Its flare has met something: up, if it was aimed below, or else pushed
+    // along by `push`, which is nothing for whatever is small.
+    fn off_the_flare(push: number) {
+        if !this.grounded && this.flare_y < 0.0 {
+            thrown(12.0, 16.0);
+            return;
+        }
+        if push == 0.0 || this.dash_left > 0.0 { return; }
+        this.vx = push;
+        publish();
+        queue_move();
     }
 
     // Borne up by a draught, up to a speed.

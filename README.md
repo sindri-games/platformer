@@ -23,7 +23,8 @@ rules, menus and map, is written in Decay in `assets/scripts`.
 | --- | --- | --- | --- |
 | Run | Arrows or A D | Left stick or D-pad | Left thumb |
 | Jump | Space | South button | Larger button |
-| Dash, once found | X, J or Shift | West button or right shoulder | Smaller button |
+| Dash, once found | X, J or Shift | West button or right shoulder | The arrows button |
+| Flare, after the first fire on the road | C or L | East button or right trigger | The flame button |
 | Drop through a ledge | Down + jump | Down + jump | Thumb down + jump |
 | Map | M | Select | The map button |
 | Pause | Escape | Start | The pause button |
@@ -33,9 +34,18 @@ warms it through. The map is drawn by their light, too: what has been seen since
 the last one is not on it yet. A lit hearth is also a way to any other: look up
 at it.
 
+A flare is a short burst of fire, any of eight ways. It melts what is made of
+frost, lights lamps and braziers from a way off, and, aimed below at something,
+throws the hare back up. Once the hare has its dash, a flare melts ice as well.
+
 Touching ice spikes, cold water or a foe costs warmth. Out of warmth, it is back
 to the last fire, with everything found still found. Every three hearts is one
 more warmth, and ten cinders bring one back.
+
+Some of what is out there froze while it was still doing what it loved. Nothing
+of that kind is killed: it is warmed through, and afterwards it is somewhere in
+the world, changed. The first is the miller's dog, in the yard of the Icebound
+Mill.
 
 What the feet do, for the curious: a jump is higher the longer it is held; it
 still counts a moment after the edge, and is remembered if pressed a moment

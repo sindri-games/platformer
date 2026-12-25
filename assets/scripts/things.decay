@@ -14,7 +14,12 @@ shared fn hare_within(x: number, y: number, half_w: number, half_h: number) -> b
     return !Run.out && abs(Run.x - x) < half_w + REACH_W && abs(Run.y - y) < half_h + REACH_H;
 }
 
-// A block of ice: solid until a dash goes through it, and back when the hare
+// Whether the hare's flare is on something.
+shared fn flared(x: number, y: number, half_w: number, half_h: number) -> bool {
+    return Run.flaring && abs(Run.flare_x - x) < half_w + 0.75 && abs(Run.flare_y - y) < half_h + 0.75;
+}
+
+// A block of ice: solid until a dash goes through it or a flare finds it, and back when the hare
 // has been away.
 script IceBody {
     var gone: bool = false;
@@ -161,7 +166,8 @@ script Coal {
 }
 
 // Frostlings walk a ledge from end to end; chillwisps hang and bob. Both melt
-// under a dash and burst under a stamp, and both put a hare out otherwise.
+// under a dash or in a flare and burst under a stamp, and both put a hare out
+// otherwise.
 script Foe {
     @export let to_x: number = 0.0;
     @export let to_y: number = 0.0;
@@ -197,6 +203,11 @@ script Foe {
             this.transform.scale.x = 1.0;
         } else {
             this.transform.scale.x = -1.0;
+        }
+        if flared(x, y, 0.35, 0.35) {
+            Hare.on(World.find("hare")).off_the_flare(0.0);
+            burst("audio/melt.wav");
+            return;
         }
         if !hare_within(x, y, 0.3, 0.3) || Run.home || (Run.spared && !Run.dashing) { return; }
         let hare = Hare.on(World.find("hare"));
@@ -293,6 +304,8 @@ shared fn rest_at(x: number, y: number) {
     MapDrawn.emit();
 }
 
+const KEEPERS: number = 8.0;
+
 // A brazier by the way: it is lit once, and rested at in passing ever after.
 script Brazier {
     @export let key: String = "";
@@ -314,16 +327,30 @@ script Brazier {
         }
         let was_near = this.near;
         this.near = hare_within(p.x, p.y, 0.5, 0.9);
+        if !this.lit && flared(p.x, p.y, 0.9, 1.3) { light_up(); }
         if !this.near || was_near { return; }
-        if !this.lit {
-            this.lit = true;
-            Save.set_flag(this.key, true);
-            Animation.play(this.entity, "lit");
-            Audio.play("audio/brazier.wav", 0.5);
-        }
+        if !this.lit { light_up(); }
         this.flare = 1.0;
         Effects.emit(this.entity, 20.0);
         rest_at(p.x, p.y - 0.06);
+        if !Run.can_flare && Run.area != KEEPERS { come_away(); }
+    }
+
+    fn light_up() {
+        this.lit = true;
+        this.flare = 1.0;
+        Save.set_flag(this.key, true);
+        Animation.play(this.entity, "lit");
+        Audio.play("audio/brazier.wav", 0.5);
+        Effects.emit(this.entity, 20.0);
+    }
+
+    // The first fire lit out of doors: from then on the hare has a flare.
+    fn come_away() {
+        Run.can_flare = true;
+        Save.set_flag("found_flare", true);
+        Run.shake = max(Run.shake, 0.25);
+        Voice.on(World.find("voice")).say("A LITTLE OF IT CAME AWAY.", "THE FIRE DID NOT SEEM TO MIND.");
     }
 }
 

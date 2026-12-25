@@ -203,6 +203,13 @@
        "seconds_per_frame": 0.1,
        "looping": true
       },
+      "flare": {
+       "frames": [
+        "flare"
+       ],
+       "seconds_per_frame": 0.1,
+       "looping": true
+      },
       "spent-idle": {
        "frames": [
         "spent-idle-0",
@@ -276,6 +283,13 @@
       "spent-proud": {
        "frames": [
         "spent-proud"
+       ],
+       "seconds_per_frame": 0.1,
+       "looping": true
+      },
+      "spent-flare": {
+       "frames": [
+        "spent-flare"
        ],
        "seconds_per_frame": 0.1,
        "looping": true
@@ -515,6 +529,106 @@
     }
    },
    "parent": "hare"
+  },
+  {
+   "id": "flare",
+   "name": "flare",
+   "transform_3d": {
+    "position": [
+     36.5,
+     22.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/flare.png#burn-0",
+     "size": [
+      2.5,
+      2.5
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 7,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "burn-0": {
+       "frames": [
+        "burn-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "burn-1": {
+       "frames": [
+        "burn-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "burn-2": {
+       "frames": [
+        "burn-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "burn-3": {
+       "frames": [
+        "burn-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "burn-0",
+     "speed": 1
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.68,
+      0.36,
+      1
+     ],
+     "intensity": 0,
+     "radius": 6.5,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      0.0
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    },
+    "sindri.script": {
+     "source": "scripts/hare-picture.decay",
+     "script": "Flare",
+     "properties": {}
+    }
+   }
   },
   {
    "id": "lookout",
@@ -1051,6 +1165,16 @@
         "key.ShiftRight",
         "gamepad.west",
         "gamepad.right_bumper"
+       ]
+      },
+      {
+       "name": "flare",
+       "kind": "button",
+       "bindings": [
+        "key.C",
+        "key.L",
+        "gamepad.east",
+        "gamepad.right_trigger"
        ]
       },
       {
@@ -18351,6 +18475,83 @@
    "components": {
     "sindri.ui.image": {
      "texture": "textures/icon-dash.png",
+     "anchor": "bottom_right",
+     "layer": 97,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "disabled": true
+  },
+  {
+   "id": "pad-flare",
+   "name": "pad-flare",
+   "transform_3d": {
+    "position": [
+     -0.33,
+     0.67,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     0.3,
+     0.3,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.image": {
+     "texture": "textures/disc.png",
+     "anchor": "bottom_right",
+     "layer": 96,
+     "tint": [
+      1,
+      0.55,
+      0.3,
+      0.55
+     ]
+    },
+    "sindri.ui.button": {
+     "label": "Flare",
+     "autofocus": false,
+     "disabled": false
+    }
+   },
+   "disabled": true
+  },
+  {
+   "id": "pad-flare-icon",
+   "name": "pad-flare-icon",
+   "transform_3d": {
+    "position": [
+     -0.33,
+     0.67,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     0.15,
+     0.15,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.image": {
+     "texture": "textures/icon-flare.png",
      "anchor": "bottom_right",
      "layer": 97,
      "tint": [

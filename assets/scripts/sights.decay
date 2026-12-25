@@ -27,11 +27,17 @@ script View {
 script Eye {
     var size: number = 13.0;
 
+    // A screen held upright is narrow, so it looks from further off: what is
+    // coming along the ground has to be seen in time.
+    fn fitted(size: number) -> number {
+        return max(size, min(34.0, size * 12.0 / 13.0 / Viewport.aspect));
+    }
+
     fn start() {
         Run.view_until = -1.0;
         Run.view_up = 0.0;
-        this.size = NARROW;
-        Run.seen = NARROW;
+        this.size = fitted(NARROW);
+        Run.seen = this.size;
         Camera.orthographic_size(World.find("Camera"), this.size);
     }
 
@@ -44,7 +50,7 @@ script Eye {
         if Run.home { pace = 0.35; }
         // In step with the dark lifting, not after it.
         if Run.clock < 0.3 && Run.clock > 0.05 { pace = 60.0; }
-        this.size = lerp(this.size, Run.view, 1.0 - exp(-pace * dt));
+        this.size = lerp(this.size, fitted(Run.view), 1.0 - exp(-pace * dt));
         Run.view_up = lerp(Run.view_up, Run.view_up_to, 1.0 - exp(-pace * dt));
         Run.seen = this.size;
         Camera.orthographic_size(World.find("Camera"), this.size);

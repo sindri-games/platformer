@@ -12,6 +12,7 @@ script HarePicture {
     var squash_speed: number = 0.0;
     var landing: number = 0.0;
     var trail: number = 0.0;
+    var flaring: number = 0.0;
     var trail_next: number = 0.0;
     var stride: number = 0.0;
     var hidden: bool = false;
@@ -44,6 +45,14 @@ script HarePicture {
         this.trail = 0.17;
         this.trail_next = 0.0;
         Effects.emit(World.find("hare-sparks"), 12.0);
+    }
+
+    // The ears go first, and the fire after them.
+    fn flared() {
+        this.flash = max(this.flash, 0.6);
+        this.flaring = 0.16;
+        kick(1.6);
+        Effects.emit(World.find("hare-sparks"), 5.0);
     }
 
     // The second spark: thrown off underfoot.
@@ -112,12 +121,15 @@ script HarePicture {
 
     fn pose(dt: number) {
         this.landing = max(0.0, this.landing - dt);
+        this.flaring = max(0.0, this.flaring - dt);
         let hare = Hare.on(World.find("hare"));
         var clip: String = "idle";
         if Run.home && Run.grounded {
             clip = "proud";
         } else if Run.dashing {
             clip = "dash";
+        } else if this.flaring > 0.0 {
+            clip = "flare";
         } else if hare.sliding {
             clip = "cling";
             if Random.range(0.0, 1.0) < 0.25 { Effects.emit(World.find("hare-smoke"), 1.0); }
@@ -158,6 +170,45 @@ script HarePicture {
             if oldest == null || ghost.left < oldest.left { oldest = ghost; }
         }
         oldest.appear(Run.x, Run.y + 0.48, Run.facing);
+    }
+}
+
+// The flare itself: four pictures of a fire that is over at once.
+const FLARE_SEEN: number = 0.19;
+
+script Flare {
+    var since: number = 9.0;
+    var x: number = 1.0;
+    var y: number = 0.0;
+    var turned: number = 1.0;
+
+    fn burst(x: number, y: number) {
+        this.x = x;
+        this.y = y;
+        this.since = 0.0;
+        // Not the same fire twice running.
+        this.turned = -this.turned;
+        this.transform.rotation_z = atan2(y, x);
+        this.transform.scale.y = this.turned;
+        follow();
+    }
+
+    fn follow() {
+        let out = 0.95 + this.since * 2.4;
+        this.transform.position.x = Run.x + this.x * out;
+        this.transform.position.y = Run.y + this.y * out;
+    }
+
+    fn update(dt: number) {
+        this.since += dt;
+        let t = this.since / FLARE_SEEN;
+        this.light2d.intensity = 2.4 * max(0.0, 1.0 - t * 0.8);
+        var solid: number = 1.0;
+        if t >= 1.0 || Run.out { solid = 0.0; }
+        this.sprite.tint = Color(1.0, 1.0, 1.0, solid);
+        if t >= 1.0 { return; }
+        follow();
+        Animation.play(this.entity, "burn-" + min(3.0, floor(t * 4.0)).fixed(0));
     }
 }
 

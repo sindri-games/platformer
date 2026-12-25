@@ -12,10 +12,19 @@ state Run {
     var dash_ready: bool = false;
     var spark_ready: bool = false;
     // What the hare has found it can do.
+    var can_flare: bool = false;
     var can_dash: bool = false;
     var can_claws: bool = false;
     var can_spark: bool = false;
     var can_coat: bool = false;
+    // The flare: whether it burns now, the middle of it, which way it went,
+    // and how many there have been, so that each can count once.
+    var flaring: bool = false;
+    var flare_x: number = 0.0;
+    var flare_y: number = 0.0;
+    var flare_dx: number = 0.0;
+    var flare_dy: number = 0.0;
+    var flares: number = 0.0;
     // The seven hearths are lit, and the mountain has come to them.
     var called: bool = false;
     // Somewhere has been seen that is not on the map yet.
