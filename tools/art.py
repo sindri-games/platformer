@@ -16,125 +16,21 @@ NIGHT = rgb("141329")
 EMBER = {"w": rgb("fff3c4"), "y": rgb("ffce5c"), "o": rgb("ff8a3d"), "r": rgb("d9432f"), "d": rgb("7c2434")}
 ICE = {"w": rgb("f4fdff"), "l": rgb("c4ecf7"), "m": rgb("86c9e6"), "b": rgb("4f8fc4"), "d": rgb("335f9a")}
 
-REGIONS = {
-    "frostwood": dict(
-        rock=ramp("171731", "1f2142", "2a3058", "394370", "4e5c8c", "6d7dab"), snow=ramp("8fa6d4", "c3d6f1", "f2f8ff"),
-        wall=ramp("151630", "1b1e3d", "22284b"), stone=11, stretch=0.8),
-    "caves": dict(
-        rock=ramp("0d1a2c", "12263c", "19374f", "235067", "357184", "5a9aa4"), snow=ramp("5fa9bd", "9adbe0", "dcfbf5"),
-        wall=ramp("0b1626", "0f2034", "142b42"), stone=13, stretch=1.25),
-    "works": dict(
-        rock=ramp("1c1422", "2a1c2e", "40293a", "5b3a45", "7d5350", "a77661"), snow=ramp("8a90b8", "bcc6e2", "eef3ff"),
-        wall=ramp("17111f", "20182a", "2b2035"), stone=0, stretch=1.0),
-    "peak": dict(
-        rock=ramp("16122e", "20193f", "2f2757", "443a76", "61559a", "8b7fc0"), snow=ramp("9c9adb", "cfcdf5", "fbf6ff"),
-        wall=ramp("130f27", "1b1535", "241d45"), stone=14, stretch=0.7),
+# What a ledge is made of, by where it is: the wood, its light side, its dark, and what lies on it.
+LEDGES = {
+    "frostwood": ("6d4a4a", "9a6c5a", "3f2a3c", "f2f8ff"), "caves": ("3f7d8c", "6fb6b8", "1f4458", "dff6f6"),
+    "works": ("a8623f", "e09a58", "5a3034", "e8d3c4"), "peak": ("6a5fae", "9d94dc", "3b3272", "fbf6ff"),
+    "meadow": ("7a5a48", "ab8262", "46323a", "8fbf6a"),
+}
+# On the map: rock, its edge, and the air.
+TONES = {
+    "frostwood": ("5a6796", "cfdcf5", "232a52"), "caves": ("2f6b78", "9adbe0", "10283a"), "works": ("7d5350", "d8b08c", "2f1f33"), "peak": ("6d61ab", "f2ecff", "2a2354"),
+    "house": ("4c5a92", "d6e0f8", "20264c"), "snowfield": ("4c5a92", "d6e0f8", "20264c"), "bellwood": ("3f6f80", "bfe0e0", "16303e"), "village": ("5b569c", "dcd4f6", "26214a"),
+    "watch": ("5c5ca4", "e2defa", "24224e"), "undercroft": ("554a78", "a99cc4", "1c1830"), "meadow": ("5c7a58", "c3e39a", "24382f"), "lake": ("2c5f86", "a5e4f4", "0f2440"),
 }
 
 
 # --- The ground -----------------------------------------------------------
-
-
-def ground(level):
-    """A whole level's ground as one picture, and its normal map."""
-    look = REGIONS[level.region]
-    rng = np.random.default_rng(1000 + level.number)
-    margin = 0
-    width, height = level.width * TILE, level.height * TILE
-    solid = np.array([[ch == "#" for ch in row] for row in level.rows])
-    mask = np.repeat(np.repeat(solid, TILE, 0), TILE, 1)
-    round_corners(mask, solid)
-    padded = np.pad(mask, 40, mode="edge")
-    padded[:40] = False
-    depth = depth_in(padded, 34)[40:-40, 40:-40]
-    if look["stone"]:
-        which, edge, lean = stones(rng, width, height, look["stone"], look["stretch"])
-        tone = rng.random(which.max() + 1)[which]
-        seam = edge < 0.13
-        bevel = np.clip(-(lean[..., 0] + lean[..., 1] * 1.6), -1, 1)
-    else:
-        tone, seam, bevel, lean = brickwork(rng, width, height)
-    shade = 3.3 - depth * 0.115 + (tone - 0.5) * 1.1 + bevel * 0.85
-    shade = np.where(seam, shade - 1.2, shade)
-    shade = np.where(depth <= 1, shade + 0.6, shade)
-    speckle = rng.random(mask.shape)
-    shade += np.where(speckle > 0.965, 0.7, 0.0)
-    index = np.clip(np.floor(shade), 0, 5).astype(int)
-    image = blank(width, height)
-    image[..., :3] = look["rock"][index]
-    image[..., 3] = np.where(mask, 255, 0)
-    normal = np.zeros((height, width, 3))
-    fade = np.clip(1.2 - depth / 26, 0.0, 1.0)
-    normal[..., 0] = np.clip(lean[..., 0] * 0.9, -0.6, 0.6) * fade
-    normal[..., 1] = np.clip(-lean[..., 1] * 0.9, -0.6, 0.6) * fade
-    snow(image, normal, level, solid, look, rng)
-    spikes(image, normal, level)
-    normal[..., 2] = np.sqrt(np.clip(1 - normal[..., 0] ** 2 - normal[..., 1] ** 2, 0.1, 1))
-    bumps = blank(width, height)
-    bumps[..., :3] = np.round(normal * 127 + 128).astype(np.uint8)
-    bumps[..., 3] = 255
-    del margin
-    return image, bumps
-
-
-def brickwork(rng, width, height):
-    """Riveted plates and old brick, for the works."""
-    ys, xs = np.mgrid[0:height, 0:width]
-    row = ys // 8
-    shifted = xs + (row % 2) * 8
-    which = row * 4096 + shifted // 16
-    tones = rng.random(int(which.max()) + 1)
-    seam = (ys % 8 == 7) | (shifted % 16 == 15)
-    bevel = np.where((ys % 8 == 0) | (shifted % 16 == 0), 0.8, 0.0)
-    lean = np.zeros((height, width, 2))
-    lean[..., 0] = np.where(shifted % 16 == 0, -0.5, np.where(shifted % 16 == 14, 0.5, 0))
-    lean[..., 1] = np.where(ys % 8 == 0, -0.5, np.where(ys % 8 == 6, 0.5, 0))
-    return tones[which], seam, bevel, lean
-
-
-def round_corners(mask, solid):
-    bites = [(0, 0), (1, 0), (2, 0), (0, 1), (0, 2), (1, 1)]
-    rows, columns = solid.shape
-
-    def there(r, c):
-        return bool(solid[min(max(r, 0), rows - 1), min(max(c, 0), columns - 1)]) and r >= 0
-
-    for r in range(rows):
-        for c in range(columns):
-            if not solid[r, c]:
-                continue
-            for dy in (-1, 1):
-                for dx in (-1, 1):
-                    if there(r + dy, c) or there(r, c + dx):
-                        continue
-                    for x, y in bites[: 6 if dy > 0 else 3]:
-                        mask[r * TILE + (y if dy < 0 else 15 - y), c * TILE + (x if dx < 0 else 15 - x)] = False
-
-
-def snow(image, normal, level, solid, look, rng):
-    """What has settled on everything that faces the sky."""
-    works = level.region == "works"
-    thick = smooth_noise(rng, level.width * TILE, 9) * (2.6 if works else 4.2) + (1.2 if works else 2.2)
-    if level.region == "caves":
-        thick = thick * 0.6 + 0.6
-    drip = smooth_noise(rng, level.width * TILE, 4)
-    for r in range(level.height):
-        for c in range(level.width):
-            if not solid[r, c] or level.at(c, r - 1) in "#=" or (r and solid[r - 1, c]):
-                continue
-            left = c == 0 or solid[r, c - 1]
-            right = c == level.width - 1 or solid[r, c + 1]
-            for i in range(TILE):
-                x = c * TILE + i
-                edge = min(i if not left else 9, 15 - i if not right else 9)
-                deep = int(thick[x] + (3 if drip[x] > 0.72 else 0) - max(0, 2 - edge))
-                top = r * TILE + (1 if edge < 1 else 0)
-                for k in range(-1 if edge > 1 else 0, max(deep, 1)):
-                    if top + k < 0:
-                        continue
-                    colour = look["snow"][2 if k < deep * 0.55 else (1 if k < deep - 1 else 0)]
-                    put(image, x, top + k, tuple(int(v) for v in colour))
-                    normal[top + k, x] = (0, 0.45, 0)
 
 
 def spikes(image, normal, level):
@@ -165,78 +61,7 @@ def spikes(image, normal, level):
 
 # --- Behind the ground ----------------------------------------------------
 
-
-def backing(level):
-    """Dim ground behind the play: the far wall of a cave, or of the works."""
-    look = REGIONS[level.region]
-    rng = np.random.default_rng(2000 + level.number)
-    outdoors = level.region in ("frostwood", "peak")
-    if outdoors and not level.under:
-        return None
-    width, height = level.width * TILE // 2, level.height * TILE // 2
-    if look["stone"]:
-        which, edge, lean = stones(rng, width, height, 17, 1.4)
-        tone = rng.random(which.max() + 1)[which]
-        shade = 1.1 + (tone - 0.5) * 1.5 - (lean[..., 0] + lean[..., 1]) * 0.6 - np.where(edge < 0.1, 1.0, 0)
-    else:
-        ys, xs = np.mgrid[0:height, 0:width]
-        row = ys // 6
-        shifted = xs + (row % 2) * 6
-        which = row * 4096 + shifted // 12
-        tone = rng.random(int(which.max()) + 1)[which]
-        shade = 0.9 + tone * 1.0 - np.where((ys % 6 == 5) | (shifted % 12 == 11), 1.0, 0)
-    image = blank(width, height)
-    image[..., :3] = look["wall"][np.clip(np.floor(shade), 0, 2).astype(int)]
-    if outdoors:
-        for x, y, w, h in level.under:
-            top = level.height - y - h
-            image[top * TILE // 2 : (top + h) * TILE // 2, x * TILE // 2 : (x + w) * TILE // 2, 3] = 255
-        return image
-    # Holes to the dark behind, so it reads as a wall and not as a curtain.
-    a = smooth_noise(rng, width, 60)[None, :] + smooth_noise(rng, height, 34)[:, None]
-    b = smooth_noise(rng, width, 17)[None, :] * 0.5 + smooth_noise(rng, height, 13)[:, None] * 0.5
-    image[..., 3] = np.where(a * 0.7 + b * 0.5 > 0.93, 0, 255)
-    return image
-
-
 BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16
-
-
-def gradient(width, height, colours):
-    colours = np.array([rgb(c) for c in colours])
-    ys, xs = np.mgrid[0:height, 0:width]
-    at = ys / height * (len(colours) - 1) + (BAYER[ys % 4, xs % 4] - 0.5) * 0.9
-    image = blank(width, height)
-    image[..., :3] = colours[np.clip(np.floor(at + 0.5), 0, len(colours) - 1).astype(int)]
-    image[..., 3] = 255
-    return image
-
-
-def ridge(rng, width, height, low, high, step, colour, cap=None, rough=0.35):
-    """Mountains that meet themselves at the ends: peaks of all sizes, snowed on where they are high."""
-    tops = np.full(width, float(low))
-    for scale, tall in ((1.0, 1.0), (0.55, 0.72), (0.3, 0.5)):
-        x = rng.random() * step
-        while x < width:
-            peak = low + (high - low) * tall * (0.6 + rng.random() * 0.4)
-            left, right = 0.75 + rng.random() * 0.5, 0.75 + rng.random() * 0.5
-            for i in range(-width // 2, width // 2):
-                fall = -i * left if i < 0 else i * right
-                at = int(x + i) % width
-                tops[at] = max(tops[at], peak - fall)
-            x += step * scale * (0.7 + rng.random() * 0.9)
-    tops += (smooth_noise(rng, width, 6, True) - 0.5) * 14 * rough + (smooth_noise(rng, width, 2, True) - 0.5) * 3
-    tops = (height - tops).astype(int)
-    image = blank(width, height)
-    ragged = smooth_noise(rng, width, 4, True) * 9
-    for x in range(width):
-        image[tops[x] :, x] = (*rgb(colour), 255)
-        if cap:
-            up = height - tops[x] - low
-            deep = int(max(0, up * 0.55 - 8) + ragged[x] * min(1, up / 40))
-            lit = tops[(x + 4) % width] <= tops[x - 4]
-            image[tops[x] : tops[x] + deep, x] = (*rgb(cap[0] if lit else cap[1]), 255)
-    return image
 
 
 def pine(tall, colours, rng):
@@ -263,53 +88,6 @@ def pine(tall, colours, rng):
     return image
 
 
-def wood(rng, width, height, tall, gap, colours, floor):
-    image = blank(width, height)
-    rect(image, 0, height - floor, width, floor, rgb(colours[0]))
-    x = 0
-    while x < width:
-        h = int(tall * (0.65 + rng.random() * 0.5))
-        tree = pine(h, colours, rng)
-        for at in (x, x - width):
-            paste(image, tree, at, height - floor - h + 4)
-        x += int(gap * (0.6 + rng.random() * 0.9))
-    return image
-
-
-def backdrop(region):
-    """A sky and three strips, furthest first, each as wide as the last and meeting itself."""
-    rng = np.random.default_rng({"frostwood": 31, "caves": 32, "works": 33, "peak": 34}[region])
-    W, H = 640, 288
-    if region == "frostwood":
-        sky = gradient(640, 400, ["0f1233", "161b45", "20285c", "2f3a78", "4b4f93", "7a68a6", "b286ae", "dfa9ae"])
-        stars(sky, rng, 260)
-        crescent(sky, 408, 140, 15)
-        return [sky, ridge(rng, W, H, 118, 212, 150, "5a5d9c", ("b9b6dc", "8d8dc2")),
-                wood(rng, W, H, 74, 17, ["2f3a6e", "394681", "6f80b8"], 74),
-                wood(rng, W, H, 118, 36, ["1b2149", "232b59", "4a5a92"], 34)]
-    if region == "peak":
-        sky = gradient(640, 400, ["0a0b26", "0e1032", "141641", "1d1f55", "2b2a6c", "443986", "6b4d9a", "a067a8"])
-        stars(sky, rng, 420)
-        aurora(sky, rng)
-        return [sky, ridge(rng, W, H, 90, 200, 150, "4b4390", ("a7a0e0", "7d74c4")),
-                ridge(rng, W, H, 60, 150, 110, "332c6c", ("8a80cf", "5d53a5")),
-                clouds(rng, W, H)]
-    if region == "caves":
-        sky = gradient(640, 400, ["081120", "0a1526", "0c1a2e", "0e2137", "102840", "123049"])
-        return [sky, cavern(rng, W, H, "12304a", "1a4460", 40, 86), cavern(rng, W, H, "0f2539", "2a6d84", 30, 66),
-                cavern(rng, W, H, "0b1a2b", "3f9fb0", 24, 44)]
-    sky = gradient(640, 400, ["120d1c", "181022", "20152a", "2b1b32", "38233a", "482d40"])
-    return [sky, machines(rng, W, H, "2d1d33", "3a2640", 100), machines(rng, W, H, "231729", "3f2a3d", 74),
-            machines(rng, W, H, "18101f", "4a2f3c", 46)]
-
-
-def crescent(image, cx, cy, r):
-    for y in range(cy - r, cy + r + 1):
-        for x in range(cx - r, cx + r + 1):
-            if math.hypot(x - cx, y - cy) <= r and math.hypot(x - cx + r * 0.42, y - cy + r * 0.3) > r * 0.86:
-                put(image, x, y, rgb("f6f0dc" if math.hypot(x - cx, y - cy) < r - 2 else "d6cfd6"))
-
-
 def stars(image, rng, count):
     for _ in range(count):
         x, y = int(rng.integers(image.shape[1])), int(rng.random() ** 1.5 * image.shape[0] * 0.7)
@@ -330,15 +108,6 @@ def aurora(image, rng):
                 if 0 <= y < h and strong > BAYER[y % 4, x % 4] * 0.9:
                     image[y, x, :3] = (image[y, x, :3] * 0.62 + np.array(rgb(colour)) * 0.38).astype(np.uint8)
         del band
-
-
-def clouds(rng, W, H):
-    image = blank(W, H)
-    for depth, colour in enumerate(["3b3479", "544a98", "7a6fbd"]):
-        top = smooth_noise(rng, W, 40, True) * 16 + np.abs(np.sin(np.arange(W) / W * 2 * np.pi * (9 + depth * 4))) * 7
-        for x in range(W):
-            image[H - 62 + depth * 15 - int(top[x]) :, x] = (*rgb(colour), 255)
-    return image
 
 
 def cavern(rng, W, H, dark, light, high, tall):
@@ -692,8 +461,7 @@ def ice_block():
 def ledge(region):
     """Three tiles: a left end, a middle and a right end."""
     image = blank(48, 12)
-    wood_, light, dark = {"frostwood": ("6d4a4a", "9a6c5a", "3f2a3c"), "caves": ("3f7d8c", "6fb6b8", "1f4458"),
-                         "works": ("a8623f", "e09a58", "5a3034"), "peak": ("6a5fae", "9d94dc", "3b3272")}[region]
+    wood_, light, dark, lying = LEDGES[region]
     rect(image, 0, 1, 48, 5, rgb(wood_))
     rect(image, 0, 2, 48, 1, rgb(light))
     rect(image, 0, 5, 48, 1, rgb(dark))
@@ -705,7 +473,7 @@ def ledge(region):
     rng = np.random.default_rng(5)
     drift = smooth_noise(rng, 48, 6, True)
     for x in range(48):
-        rect(image, x, 0, 1, 1 + int(drift[x] * 2.6), REGIONS[region]["snow"][2])
+        rect(image, x, 0, 1, 1 + int(drift[x] * 2.6), rgb(lying))
     return outline(image, NIGHT)
 
 
@@ -776,6 +544,16 @@ def small_things():
     ellipse(image, 22, 25, 3, 1.6, rgb("cfcdf5"))
     rect(image, 0, 32, 32, 1, NIGHT)
     cells.append(outline(image, NIGHT))
+    for k, bloom in enumerate(("f0d060", "e58aa6", None)):  # what grows where it is warm
+        image = blank(32, 32)
+        for i in range(9 + k * 4):
+            x, tall = 7 + rng.random() * 18, 5 + rng.random() * (8 if bloom else 6)
+            lean = (rng.random() - 0.5) * 7
+            line(image, x, 31, x + lean, 31 - tall, rgb("4f8a4e" if i % 3 else "8cc06a"))
+            if bloom and i % 3 == 0:
+                rect(image, int(x + lean) - 1, int(30 - tall), 3, 2, rgb(bloom))
+                put(image, int(x + lean), int(30 - tall), rgb("fff3c4"))
+        cells.append(image)
     return strip(cells)
 
 
@@ -796,12 +574,13 @@ def speck(kind):
 
 
 def halo():
-    """A soft round glow, dithered so it stays in the same world as the pixels."""
-    image = blank(64, 64)
-    for y in range(64):
-        for x in range(64):
-            far = math.hypot(x - 31.5, y - 31.5) / 32
-            image[y, x] = (255, 255, 255, int(max(0, 1 - far) ** 2 * 200 // 24 * 24))
+    """A glow, going out in rings of fewer and fewer specks."""
+    image = blank(112, 112)
+    ys, xs = np.mgrid[0:112, 0:112]
+    far = np.hypot(xs - 55.5, ys - 55.5) / 56
+    glow = np.clip(1 - far, 0, 1) ** 2.2
+    image[..., :3] = 255
+    image[..., 3] = (np.floor(glow * 10 + BAYER[ys % 4, xs % 4]) / 10 * 235).clip(0, 255).astype(np.uint8)
     return image
 
 
@@ -895,29 +674,37 @@ def map_hearth():
 
 
 def map_of(areas, cell):
-    """The whole world at a pixel a tile, cut into squares, sixteen to a row."""
-    tones = {"frostwood": ("5a6796", "cfdcf5", "232a52"), "caves": ("2f6b78", "9adbe0", "10283a"), "works": ("7d5350", "d8b08c", "2f1f33"), "peak": ("6d61ab", "f2ecff", "2a2354")}
+    """The whole world at a pixel a tile, cut into squares, sixteen to a row. A square with nothing in it is left out."""
     squares, names = [], []
     wide, tall = cell
     for area in areas:
-        rock, edge, air = (rgb(c) for c in tones[area.region])
+        rock, edge, air = (rgb(c) for c in TONES[area.region])
         whole = blank(-(-area.width // wide) * wide, -(-area.height // tall) * tall)
         down = whole.shape[0] - area.height
         for r, line in enumerate(area.rows):
             for c, ch in enumerate(line):
-                solid = ch == "#"
-                near = any(area.at(c + dx, r + dy) != "#" for dx in (-1, 0, 1) for dy in (-1, 0, 1))
+                solid = ch in "#%"
+                near = any(area.at(c + dx, r + dy) not in "#%" for dx in (-1, 0, 1) for dy in (-1, 0, 1))
                 colour = (edge if near else rock) if solid else ICE["m"] if ch == "=" else edge if ch in "-~" else rgb("3a6fc0") if ch == "w" else air
                 put(whole, c, r + down, colour)
-        for r in range(whole.shape[0] // tall):
-            for c in range(whole.shape[1] // wide):
-                top = whole.shape[0] - (r + 1) * tall
-                squares.append(whole[top : top + tall, c * wide : (c + 1) * wide])
-                names.append(f"{area.slug}-{c}-{r}")
+        for c, r in map_cells(area, cell):
+            top = whole.shape[0] - (r + 1) * tall
+            squares.append(whole[top : top + tall, c * wide : (c + 1) * wide])
+            names.append(f"{area.slug}-{c}-{r}")
     while len(squares) % 16:
         squares.append(blank(wide, tall))
         names.append(f"none-{len(names)}")
     return np.concatenate([np.concatenate(squares[i : i + 16], axis=1) for i in range(0, len(squares), 16)]), names
+
+
+def map_cells(area, cell):
+    """The squares of an area's map that hold anything: (column, row), rows from the bottom."""
+    wide, tall = cell
+    out = []
+    for r in range(-(-area.height // tall)):
+        lines = area.rows[max(0, area.height - (r + 1) * tall) : area.height - r * tall]
+        out += [(c, r) for c in range(-(-area.width // wide)) if any(line[c * wide : (c + 1) * wide].strip() for line in lines)]
+    return out
 
 
 def logo(font):
@@ -960,14 +747,7 @@ def everything(levels, fonts):
         out[name] = image
         sheets[name] = names
 
-    for level in levels:
-        out[f"ground-{level.number}"], out[f"ground-{level.number}_n"] = ground(level)
-        behind = backing(level)
-        if behind is not None:
-            out[f"backing-{level.number}"] = behind
-    for region in REGIONS:
-        for name, image in zip(("sky", "far", "mid", "near"), backdrop(region)):
-            out[f"{region}-{name}"] = image
+    for region in LEDGES:
         out[f"ledge-{region}"] = ledge(region)
     poses = [hare_poses(True), hare_poses(False)]
     out["hare"] = np.concatenate([strip([p[1] for p in row]) for row in poses])
@@ -979,8 +759,8 @@ def everything(levels, fonts):
     sheet("coal", coal(), [f"burn-{i}" for i in range(4)])
     sheet("frostling", frostling(), [f"walk-{i}" for i in range(4)])
     sheet("wisp", wisp(), [f"drift-{i}" for i in range(4)])
-    sheet("small", small_things(), ["grass-0", "grass-1", "grass-2", "bush", "crystal-0", "crystal-1", "valve", "boulder"])
-    out.update({"heart": heart(), "heart-empty": heart(True), "toadstool": toadstool(), "ice": ice_block(),
+    sheet("small", small_things(), ["grass-0", "grass-1", "grass-2", "bush", "crystal-0", "crystal-1", "valve", "boulder", "flower-0", "flower-1", "turf"])
+    out.update({"heart": heart(), "toadstool": toadstool(), "ice": ice_block(),
                 "thin-ice": thin_ice(), "slab": slab(), "halo": halo(), "panel": panel(),
                 "logo": logo(fonts / "PixelifySans.ttf")})
     rng = np.random.default_rng(12)
@@ -1004,4 +784,4 @@ def everything(levels, fonts):
     return out, sheets
 
 
-__all__ = ["everything", "save", "REGIONS", "HARE"]
+__all__ = ["everything", "save", "HARE"]

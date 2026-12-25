@@ -15,17 +15,17 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+import areas
 import art
+import land
 import levels
-import scenes
-import story_art
-import story_props
-import story_scenes
+import pages
+import props
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 BORDERS = {"panel": [6, 6, 6, 6], "ice": [6, 6, 6, 6], "thin-ice": [6, 0, 6, 0], "slab": [8, 0, 8, 0], "plate": [4, 4, 4, 4],
-           **{f"ledge-{r}": [8, 0, 8, 0] for r in art.REGIONS}}
+           **{f"ledge-{r}": [8, 0, 8, 0] for r in art.LEDGES}}
 
 
 def sheet(name, names, image):
@@ -38,24 +38,23 @@ def sheet(name, names, image):
     return out
 
 
-def story_area(level):
-    """One area's ground and houses, and the sky over it."""
-    return story_art.ground(level), story_art.rooms(level), {} if level.region == "house" else story_art.backdrop(level.region)
+def one_area(level):
+    """An area's ground and houses, and the sky over it."""
+    return land.ground(level), land.rooms(level), {} if level.region == "house" else land.backdrop(level.region)
 
 
-def story_pictures(all_levels):
-    """The story's ground and houses, cut up small enough for any phone, and its skies."""
-    out = {"mountain": story_art.colossus(), "eye": story_art.eye(), "vignette": story_art.vignette()}
-    side = story_art.CHUNK * story_art.TILE
-    areas = [level for level in all_levels if level.story]
+def area_pictures(all_levels):
+    """Every area's ground and houses, cut up small enough for any phone, and the skies."""
+    out = {"mountain": land.colossus(), "eye": land.eye(), "vignette": land.vignette()}
+    side = land.CHUNK * land.TILE
     with concurrent.futures.ProcessPoolExecutor() as hands:
-        drawn = list(hands.map(story_area, areas))
-    for level, ((ground, bumps), rooms, sky) in zip(areas, drawn):
+        drawn = list(hands.map(one_area, all_levels))
+    for level, ((ground, bumps), rooms, sky) in zip(all_levels, drawn):
         whole = {f"ground-{level.number}": ground, f"rooms-{level.number}": rooms}
         for name, image in whole.items():
             if image is None:
                 continue
-            for c, r in story_scenes.chunks(level):
+            for c, r in areas.chunks(level):
                 cut = np.s_[r * side : (r + 1) * side, c * side : (c + 1) * side]
                 if not image[cut][..., 3].any():
                     continue
@@ -70,9 +69,8 @@ def story_pictures(all_levels):
 
 def make():
     all_levels = levels.every()
-    first = [level for level in all_levels if not level.story]
-    pictures, sheets = art.everything(first, ASSETS / "fonts")
-    for made in (story_pictures(all_levels), story_props.everything()):
+    pictures, sheets = art.everything(all_levels, ASSETS / "fonts")
+    for made in (area_pictures(all_levels), props.everything({s["kind"] for level in all_levels if level.region in areas.BARE for s in level.scenery})):
         pictures.update(made[0])
         for name, (image, names) in made[1].items():
             pictures[name], sheets[name] = image, names
@@ -82,7 +80,7 @@ def make():
     words = {}
     for name, names in sheets.items():
         words[f"assets/textures/{name}.sheet"] = json.dumps(sheet(name, names, pictures[name]), indent=1) + "\n"
-    for name, document in {**scenes.all_scenes(all_levels), **story_scenes.all_scenes(all_levels)}.items():
+    for name, document in {**pages.all_pages(all_levels), **{level.slug: areas.area_scene(level, all_levels) for level in all_levels}}.items():
         words[f"assets/{name}.scene"] = json.dumps(document, indent=1) + "\n"
     for level in all_levels:
         words[f"tests/routes/{level.slug}.json"] = json.dumps(levels.for_the_solver(level)) + "\n"

@@ -6,7 +6,8 @@ script Cold {
     @export let from: number = 10.0;
     var awake: bool = false;
 
-    fn start() { this.transform.position.y = this.from - 9.0; }
+    // Until it wakes it lies out of sight.
+    fn start() { this.transform.position.y = this.from - 17.0; }
 
     fn update(dt: number) {
         this.transform.position.x = Run.x;
@@ -14,7 +15,10 @@ script Cold {
             this.transform.position.y -= dt * 6.0;
             return;
         }
-        if Run.y > this.from { this.awake = true; }
+        if !this.awake && Run.y > this.from {
+            this.awake = true;
+            this.transform.position.y = this.from - 9.0;
+        }
         if Run.out || !this.awake { return; }
         this.transform.position.y = max(this.transform.position.y + this.speed * dt, Run.y - 9.0);
         if Run.y - 0.42 < this.transform.position.y { Hare.on(World.find("hare")).singe(); }

@@ -1,29 +1,39 @@
 // The map: what has been seen of the world, what is still to be found in it,
-// and, from a lit hearth, the way to any other.
+// and, from a lit hearth, the way to any other. It is bigger than the screen,
+// and is looked over by run and look, by the thumb stick, or by dragging.
+const NEAR: number = 13.0;
+const FAR: number = 66.0;
+
 script Map {
-    // How big a tile is on the screen, and where the world's corner is.
-    @export let tile: number = 0.006;
-    @export let left: number = 0.0;
-    @export let bottom: number = 0.0;
+    // How big a tile is here.
+    @export let tile: number = 0.1;
+    @export let hearts_in_all: number = 0.0;
+    @export let areas: number = 0.0;
+
+    var x: number = 0.0;
+    var y: number = 0.0;
+    var size: number = 13.0;
+    var wanted: number = 13.0;
+    var dragging: bool = false;
+    var last: Vec2 = Vec2(0.0, 0.0);
+    // What there is to look over, once any of it has been seen.
+    var low: Vec2 = Vec2(0.0, 0.0);
+    var high: Vec2 = Vec2(0.0, 0.0);
 
     fn start() {
         let hare = World.find("map-hare");
-        hare.transform.position.x = this.left + (Run.area_x + Run.x) * this.tile;
-        hare.transform.position.y = this.bottom + (Run.area_y + Run.y) * this.tile;
-        for i in 1..8 {
-            let n = i.fixed(0);
-            let lit = Save.flag(saved("hearth", i), false);
-            // While travelling, only where there is a fire to travel to.
-            let known = Save.flag(saved("been", i), false) && (!Shell.travel || (lit && i != Run.area));
-            World.set_active(World.find("lit-" + n), known && lit);
+        this.x = (Run.area_x + Run.x) * this.tile;
+        this.y = (Run.area_y + Run.y) * this.tile;
+        this.low = Vec2(this.x, this.y);
+        this.high = Vec2(this.x, this.y);
+        hare.transform.position.x = this.x;
+        hare.transform.position.y = this.y;
+        for area in [2.0, 3.0, 4.0, 5.0, 6.0, 11.0, 15.0] {
+            let n = area.fixed(0);
+            // Only where there is a fire to travel to.
+            let known = Shell.travel && Save.flag(saved("hearth", area), false) && area != Run.area;
             World.set_active(World.find("go-label-" + n), known);
             World.set_active(World.find("go-" + n), known);
-            Ui.set_disabled(World.find("go-" + n), !Shell.travel || !lit || i == Run.area);
-            for h in 0..3 {
-                let have = Save.flag("heart_" + n + "_" + h.fixed(0), false);
-                World.set_active(World.find("empty-" + n + "-" + h.fixed(0)), known && !have);
-                World.set_active(World.find("have-" + n + "-" + h.fixed(0)), known && have);
-            }
         }
         for kind in 0..4 {
             let found = Save.flag(gift_key(kind), false);
@@ -34,27 +44,98 @@ script Map {
         if Shell.travel { words = "WHICH HEARTH?"; }
         Ui.set_text(World.find("heading"), words);
         keep_time();
-        Ui.set_text(World.find("map-time"), clock_words(Save.number("time", 0.0)) + "   " + Run.hearts.fixed(0) + " OF 21 HEARTS");
+        Ui.set_text(World.find("map-time"), clock_words(Save.number("time", 0.0)) + "   " + Run.hearts.fixed(0) + " OF " + this.hearts_in_all.fixed(0) + " HEARTS");
+        var how: String = "ARROWS OR DRAG TO LOOK ABOUT";
+        if Run.touch { how = "DRAG TO LOOK ABOUT"; }
+        Ui.set_text(World.find("map-how"), how);
+        mountain();
+        look();
+    }
+
+    // Where it is, as near as anyone can tell: it comes on with every fire.
+    fn mountain() {
+        let it = World.find("map-mountain");
+        if Run.called || !Save.flag("woken", false) {
+            World.set_active(it, false);
+            return;
+        }
+        let near = great_fires() / 7.0;
+        it.transform.position.x = lerp(96.0, 118.0, near);
+        it.transform.position.y = lerp(84.0, 78.6, near);
+        it.sprite.tint = Color(0.7, 0.75, 1.0, 0.9);
+    }
+
+    // A square of the map that has been seen says where it is.
+    fn seen(x: number, y: number) {
+        this.low = Vec2(min(this.low.x, x), min(this.low.y, y));
+        this.high = Vec2(max(this.high.x, x), max(this.high.y, y));
+    }
+
+    fn look() {
+        this.x = clamp(this.x, this.low.x, this.high.x);
+        this.y = clamp(this.y, this.low.y, this.high.y);
+        let camera = World.find("Camera");
+        camera.transform.position.x = this.x;
+        camera.transform.position.y = this.y;
+        Camera.orthographic_size(camera, this.size);
     }
 
     fn update(dt: number) {
+        frame_page();
         let hare = World.find("map-hare");
-        let beat = 1.0 + sin(Time.elapsed * 6.0) * 0.18;
-        hare.transform.scale.x = 0.075 * beat;
-        hare.transform.scale.y = 0.0875 * beat;
+        let beat = (1.0 + sin(Time.elapsed * 6.0) * 0.18) * sqrt(this.size / NEAR);
+        hare.transform.scale = Vec3(beat, beat, 1.0);
         if Shell.travel {
-            for i in 1..8 {
-                if Save.flag(saved("hearth", i), false) && i != Run.area && chosen("go-" + i.fixed(0)) {
-                    let there = TravelTo.on(World.find("go-" + i.fixed(0)));
+            for area in [2.0, 3.0, 4.0, 5.0, 6.0, 11.0, 15.0] {
+                if Save.flag(saved("hearth", area), false) && area != Run.area && chosen("go-" + area.fixed(0)) {
+                    let there = TravelTo.on(World.find("go-" + area.fixed(0)));
                     Scene.unload(area_scene(Run.area));
-                    leave_for(i, there.x, there.y, 0.0, 0.0);
+                    leave_for(area, there.x, there.y, 0.0, 0.0);
                     Run.warmth = Run.warmth_most;
                     arrive();
                     return;
                 }
             }
         }
+        if chosen("zoom") || Action.pressed("dash") {
+            var words: String = "ALL OF IT";
+            if this.wanted == NEAR {
+                // All that has been seen, whichever way the screen is held.
+                let wide = (this.high.x - this.low.x + 6.0) / Viewport.aspect;
+                this.wanted = clamp(max(wide, this.high.y - this.low.y + 8.0), NEAR + 1.0, FAR / min(1.0, Viewport.aspect));
+                this.x = (this.low.x + this.high.x) * 0.5;
+                this.y = (this.low.y + this.high.y) * 0.5;
+                words = "CLOSER";
+            } else {
+                this.wanted = NEAR;
+                this.x = hare.transform.position.x;
+                this.y = hare.transform.position.y;
+            }
+            Ui.set_text(World.find("zoom-label"), words);
+        }
+        this.size = lerp(this.size, this.wanted, 1.0 - exp(-7.0 * dt));
+        pan(dt);
+        look();
         if chosen("back") || Action.pressed("back") || Action.pressed("map") { Scene.go(area_scene(Run.area)); }
+    }
+
+    fn pan(dt: number) {
+        var push: Vec2 = Vec2(0.0, 0.0);
+        // While travelling, up and down go through the list of hearths.
+        if !Shell.travel { push = Vec2(Action.axis("run"), Action.axis("look")); }
+        this.x += push.x * this.size * 1.1 * dt;
+        this.y += push.y * this.size * 1.1 * dt;
+        let at = Vec2(Pointer.overlay_x, Pointer.overlay_y);
+        let down = Pointer.is_down("Left");
+        if down && !this.dragging && !Pointer.over_ui {
+            this.dragging = true;
+            this.last = at;
+        }
+        if !down { this.dragging = false; }
+        if !this.dragging { return; }
+        this.x -= (at.x - this.last.x) * this.size * 0.5;
+        this.y -= (at.y - this.last.y) * this.size * 0.5;
+        this.last = at;
     }
 }
 
@@ -72,10 +153,28 @@ script Mark {
     @export let lit: String = "";
 
     fn start() {
-        var solid: number = 0.0;
-        if Save.flag(this.seen, false) { solid = 1.0; }
-        if this.gone != "" && Save.flag(this.gone, false) { solid = 0.0; }
-        if this.lit != "" && !Save.flag(this.lit, false) { solid *= 0.4; }
-        this.ui_image.tint = Color(1.0, 1.0, 1.0, solid);
+        if !Save.flag(this.seen, false) || (this.gone != "" && Save.flag(this.gone, false)) {
+            World.set_active(this.entity, false);
+            return;
+        }
+        var solid: number = 1.0;
+        if this.lit != "" && !Save.flag(this.lit, false) { solid = 0.4; }
+        this.sprite.tint = Color(1.0, 1.0, 1.0, solid);
+        Map.on(World.find("map")).seen(this.transform.position.x, this.transform.position.y);
+    }
+}
+
+// What a place is called, once it has been told.
+script Name {
+    @export let seen: String = "";
+
+    fn start() {
+        if !Save.flag(this.seen, false) { return; }
+        this.world_text.color = Color(1.0, 0.95, 0.84, 1.0);
+    }
+
+    fn update(dt: number) {
+        // No smaller, when all of it is looked at at once.
+        this.world_text.font_size = 0.5 * max(1.0, sqrt(Map.on(World.find("map")).size / 13.0));
     }
 }

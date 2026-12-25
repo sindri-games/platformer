@@ -12,7 +12,8 @@ and areas really do join there: an exit must meet its other half exactly.
     B  brazier           H  the area's hearth     P  where the hare first stands
     %  timber, as solid as the ground
 
-    exit SIDE FROM TO AREA                  a way out; FROM and TO are tiles along that side
+    exit SIDE FROM TO AREA [far]            a way out; FROM and TO are tiles along that side. A `far` one
+                                            need not meet its other half: there is a way between, in the dark
     gift X Y KIND                           dash, claws, spark or coat, found here
     bitter X Y WIDTH HEIGHT                 air too cold to be in without the coat
     slab X Y WIDTH DX DY PERIOD [PHASE]     a moving slab, by its left end
@@ -29,7 +30,8 @@ and areas really do join there: an exit must meet its other half exactly.
     chime X Y NOTE                          a small one, that rings in passing
     toll X Y                                the great bell, and what answers it
     fire X Y HOUSE                          a household's hearth, to be lit
-    door X Y WIDTH HEIGHT BY                ice that goes when the `fires` or the `hearth` are lit
+    door X Y WIDTH HEIGHT BY                ice that goes when the `fires` of the village are lit, or its
+                                            `hearth`, or all `seven` great ones
     keepsake X Y KIND                       something left behind, to be read
     line X Y WIDTH HEIGHT TEXT              what is said, once, on coming here; `/` breaks it in two
     later FLAG X Y WIDTH HEIGHT TEXT        the same, but not before FLAG has been saved
@@ -45,9 +47,11 @@ LEVELS = ROOT / "levels"
 
 # By number, from one, which is how a save knows them. A new game starts in the
 # keeper's house, the eighth.
-AREAS = ["frost", "crossing", "hollow", "drip", "works", "mill", "peak", "keeper", "road", "bells", "wick", "watch", "undercroft"]
+AREAS = ["frost", "crossing", "hollow", "drip", "works", "mill", "peak", "keeper", "road", "bells", "wick", "watch", "undercroft", "lay", "still"]
 LAST = "peak"
-KEEPSAKES = ["mittens", "pole", "tongue", "recipe", "drawing", "rope", "lantern", "candle"]
+CELL = (16, 12)  # a square of the map, in tiles; `hud.decay` marks the same ones
+KEEPSAKES = ["mittens", "pole", "tongue", "recipe", "drawing", "rope", "lantern", "candle", "boot", "glass"]
+HEARTHS = ["wick", "crossing", "hollow", "drip", "works", "mill", "still"]  # the seven that bring the mountain down; `things.decay` knows them too
 GIFTS = ["dash", "claws", "spark", "coat"]
 OPPOSITE = {"left": "right", "right": "left", "top": "bottom", "bottom": "top"}
 
@@ -246,7 +250,7 @@ def load(path):
             x, y, dx, dy, period, *phase = map(float, words[1:])
             level.foes.append(dict(x=x, y=y, dx=dx, dy=dy, period=period, phase=phase[0] if phase else 0.0, walks=False))
         elif words[0] == "exit":
-            level.exits.append(dict(side=words[1], low=int(words[2]), high=int(words[3]), to=words[4]))
+            level.exits.append(dict(side=words[1], low=int(words[2]), high=int(words[3]), to=words[4], far=words[5:] == ["far"]))
         elif words[0] == "gift":
             level.gifts.append(dict(x=float(words[1]) + 0.5, y=float(words[2]) + 0.5, kind=words[3]))
         elif words[0] == "bitter":
@@ -340,8 +344,8 @@ def span(area, way):
 def other_half(areas, area, way):
     there = areas[AREAS.index(way["to"])]
     for back in there.exits:
-        if back["to"] == area.slug and back["side"] == OPPOSITE[way["side"]]:
-            if span(there, back) != span(area, way):
+        if back["to"] == area.slug and (way["far"] or back["side"] == OPPOSITE[way["side"]]):
+            if not way["far"] and span(there, back) != span(area, way):
                 raise ValueError(f"{area.slug} and {there.slug} do not meet: {span(area, way)}, {span(there, back)}")
             return back
     raise ValueError(f"{there.slug} has no way back to {area.slug}")
@@ -366,6 +370,6 @@ def for_the_solver(level):
         slabs=level.slabs, springs=level.springs, coals=level.coals, foes=level.foes, draughts=level.draughts,
         exits=[dict(side=e["side"], low=e["low"], high=e["high"], to=e["to"], arrive=arrival(level, e)) for e in level.exits],
         gifts=[(g["x"], g["y"]) for g in level.gifts] + [(k["x"], k["y"] + 0.5) for k in level.keepsakes],
-        fires=[(f["x"], f["y"]) for f in level.fires], doors=[(d["box"], d["by"] == "hearth") for d in level.doors],
+        fires=[(f["x"], f["y"]) for f in level.fires], doors=[(d["box"], ["fires", "hearth", "seven"].index(d["by"])) for d in level.doors],
         cold=float(level.keys.get("cold", 0)), cold_from=float(level.keys.get("cold_from", 0)),
     )

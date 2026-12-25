@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw
 
 from art import BAYER, EMBER, HARE, flame, hare
 from pixels import blank, outline, paste, put, rgb, strip
-from land import LINE, SNOW, bare_tree
+from land import LINE, SNOW, bare_tree, green_tree
 
 WOOD_ = {"d": rgb("2d2028"), "m": rgb("553d3b"), "l": rgb("8a6650"), "h": rgb("b48c68")}
 IRON = {"d": rgb("1c1c30"), "m": rgb("3a3c56"), "l": rgb("666a88"), "h": rgb("9a9fbc")}
@@ -25,6 +25,8 @@ BLUE = tuple(int(v) for v in SNOW[2])
 
 class Pen:
     """Draws on a picture `w` by `h`, y from the bottom up."""
+
+    bare = False  # drawn where it does not snow
 
     def __init__(self, w, h):
         self.w, self.h = w, h
@@ -54,6 +56,8 @@ class Pen:
 
     def snow(self, x, y, w, deep=2):
         """Lying on something `w` wide at height `y`."""
+        if Pen.bare:
+            return
         for i in range(w):
             up = deep if 0 < i < w - 1 else max(1, deep - 1)
             up += (i * 7) % 11 < 4 and w > 8
@@ -860,6 +864,34 @@ def scratches():
     return p.done(None)
 
 
+def lantern_lit():
+    """Set down on a lake bed, and still burning."""
+    p = Pen(16, 24)
+    p.arc(8, 18, 4, 4, 180, 360, IRON["h"], 1)
+    p.rect(3, 13, 10, 2, IRON["l"])
+    p.rect(3, 3, 10, 10, EMBER["o"])
+    p.rect(5, 4, 6, 7, EMBER["y"])
+    p.rect(7, 4, 2, 5, EMBER["w"])
+    for x in (3, 12):
+        p.rect(x, 3, 1, 10, IRON["m"])
+    p.rect(2, 1, 12, 2, IRON["l"])
+    return p.done()
+
+
+def flowers():
+    rng = np.random.default_rng(61)
+    p = Pen(72, 26)
+    for i in range(64):
+        x, tall = 3 + rng.random() * 66, 5 + rng.random() * 12
+        lean = (rng.random() - 0.5) * 8
+        p.line(x, 0, x + lean, tall, rgb(("3f7d4e", "5f9f55", "8cc268")[i % 3]))
+        if i % 2 == 0:
+            c = ("f0d060", "e58aa6", "f4f0ff", "b79ae8")[i // 2 % 4]
+            p.rect(int(x + lean) - 1, int(tall), 3, 2, rgb(c))
+            p.rect(int(x + lean), int(tall) + 2, 1, 1, rgb(c))
+    return p.done(None)
+
+
 def keepsakes():
     out = {}
 
@@ -916,7 +948,22 @@ def keepsakes():
         p.rect(5, 2, 14, 2, BRASS["m"])
         p.rect(5, 3, 14, 1, BRASS["l"])
 
-    for name, draw in (("lantern", lantern), ("candle", candle), ("mittens", mittens), ("pole", pole), ("tongue", tongue), ("recipe", recipe), ("drawing", drawing), ("rope", worn)):
+    def boot(p):
+        p.poly([(4, 2), (4, 15), (12, 15), (12, 8), (19, 7), (20, 2)], rgb("6b4a3c"))
+        p.rect(3, 13, 10, 3, rgb("a07a5a"))
+        p.line(8, 15, 8, 21, rgb("5f9f55"))
+        p.line(8, 17, 5, 19, rgb("8cc268"))
+        p.oval(8, 21, 2, 2, rgb("e58aa6"))
+        p.rect(8, 21, 1, 1, rgb("fff3c4"))
+
+    def glass(p):
+        p.oval(12, 11, 8, 8, rgb("1d3a5c"))
+        p.arc(12, 11, 8, 8, 0, 360, rgb("8fcbe4"), 1)
+        p.oval(12, 9, 3, 3, EMBER["o"])
+        p.oval(12, 9, 1, 2, EMBER["w"])
+        p.rect(7, 15, 3, 1, rgb("f1f7ff"))
+
+    for name, draw in (("boot", boot), ("glass", glass), ("lantern", lantern), ("candle", candle), ("mittens", mittens), ("pole", pole), ("tongue", tongue), ("recipe", recipe), ("drawing", drawing), ("rope", worn)):
         one(name, draw)
     return out
 
@@ -944,13 +991,18 @@ SCENERY = {  # what it is drawn by, and the layer it stands on unless told other
     "shelves": (shelves, -4), "desk": (desk, -3), "blackboard": (blackboard, -4), "stove": (stove, -4), "coats": (coats, -4),
     "great-bell": (lambda: bell(True), -3), "beacon": (beacon, -3), "well": (well, -2), "long-table": (long_table, -3),
     "banners": (banners, -4), "tower-hut": (tower_hut, -5), "spyglass": (spyglass, -2), "tally": (tally, -5), "scratches": (scratches, -4),
+    "lantern": (lantern_lit, -1), "flowers": (flowers, -1), "tree-green": (lambda: green_tree(np.random.default_rng(62), 104), -5),
 }
 MEMORIES = {"supper": supper, "quilt": quilt, "lamps-lit": lambda: lamps_hung(True), "bread": bread,
             "bread-shelf": lambda: shelves(True), "lesson": lambda: blackboard(True)}
 
 
-def everything():
-    out = {f"prop-{name}": draw() for name, (draw, _) in SCENERY.items()}
+def everything(bare=()):
+    """Every picture; and of those in `bare`, another with no snow on it."""
+    Pen.bare = True
+    thawed = {f"prop-{name}-bare": SCENERY[name][0]() for name in sorted(bare)}
+    Pen.bare = False
+    out = {**thawed, **{f"prop-{name}": draw() for name, (draw, _) in SCENERY.items()}}
     out.update({f"memory-{name}": draw() for name, draw in MEMORIES.items()})
     out.update({f"shade-{name}": image for name, image in shades().items()})
     out.update({f"keepsake-{name}": image for name, image in keepsakes().items()})

@@ -26,10 +26,12 @@ LOOKS = {
     "village": dict(rock=ramp("14112f", "1f1c43", "2e2b5c", "403f77", "565694", "7171b2"), stone=14, seed=44),
     "watch": dict(rock=ramp("131133", "1f1d4a", "302e66", "444484", "5c5ca2", "7a7bc0"), stone=16, seed=45),
     "frostwood": dict(rock=ramp("0d1530", "162245", "21335c", "314a76", "456490", "5f82ab"), stone=13, seed=46),
-    "caves": dict(rock=ramp("081626", "0e2338", "15354b", "214f64", "326f80", "50949c"), stone=15, seed=47),
-    "works": dict(rock=ramp("17101f", "24182b", "362436", "4d3441", "694a4b", "8b665a"), stone=12, seed=48),
+    "caves": dict(rock=ramp("081626", "0e2338", "15354b", "214f64", "326f80", "50949c"), stone=15, seed=47, lies=ramp("214f64", "3a7f8c", "6fb3b6", "a9dcd6", "e2f8f0"), deep=0.5),
+    "works": dict(rock=ramp("17101f", "24182b", "362436", "4d3441", "694a4b", "8b665a"), stone=12, seed=48, lies=ramp("4d3441", "6d4e4e", "94705f", "bd9a80", "e0c6a8"), deep=0.34),
     "peak": dict(rock=ramp("130f2c", "1e1842", "2e2660", "433a80", "5f55a2", "857ac4"), stone=17, seed=49),
-    "undercroft": dict(rock=ramp("0f0e1e", "1a182f", "282442", "3a3459", "514870", "6d6289"), stone=13, seed=50),
+    "meadow": dict(rock=ramp("1c2433", "2b3643", "3f4c54", "566563", "708073", "8f9d86"), stone=16, seed=51, lies=ramp("2f5a45", "437a4c", "5f9c55", "86bd63", "b4da83")),
+    "lake": dict(rock=ramp("07142a", "0d2140", "14335a", "1f4b76", "2f6a92", "4b8fb0"), stone=17, seed=52, glass=True, deep=0.7),
+    "undercroft": dict(rock=ramp("0f0e1e", "1a182f", "282442", "3a3459", "514870", "6d6289"), stone=13, seed=50, lies=ramp("2c2647", "3d3560", "544a78", "6f6394", "9186b4"), deep=0.3),
 }
 
 
@@ -74,18 +76,19 @@ def ground(level):
     indoors = np.zeros((H, W), dtype=bool)
     for x, y, w, h in level.rooms:
         indoors[(level.height - y - h) * TILE : (level.height - y) * TILE + 2, x * TILE : (x + w) * TILE] = True
+    lies = look.get("lies", SNOW)
     thick = 11 + smooth_noise(rng, W, 26) * 13 + smooth_noise(rng, W, 7) * 5
-    thick = np.broadcast_to(thick, (H, W)).copy()
+    thick = np.broadcast_to(thick * look.get("deep", 1), (H, W)).copy()
     top_indoors = np.zeros((H, W), dtype=bool)
     for y in range(H):  # whether the top this pixel hangs from is under a roof
         top_indoors[y] = np.where(below[y] == 0, indoors[y] | (indoors[y - 1] if y else False), top_indoors[y - 1] if y else False)
     thick = np.where(top_indoors, thick * 0.45, thick)
     snowy = earth & (below < thick)
     at = 4.6 - below / np.maximum(thick, 1) * 4.2 + dither * 1.2
-    image[snowy, :3] = SNOW[np.clip(np.floor(at), 0, 4).astype(int)][snowy]
+    image[snowy, :3] = lies[np.clip(np.floor(at), 0, 4).astype(int)][snowy]
     # A last glint along the edge.
     glint = earth & (below == 1) & (np.broadcast_to(smooth_noise(rng, W, 9), (H, W)) > 0.45)
-    image[glint, :3] = (255, 255, 255)
+    image[glint, :3] = (255, 255, 255) if lies is SNOW else tuple(int(v) for v in lies[4])
 
     # Timber: boards, longer than they are high, nailed at the ends.
     board = ys // 8
@@ -105,7 +108,15 @@ def ground(level):
     image[capped, :3] = SNOW[np.clip(np.floor(4.6 - below / 9 * 3 + dither), 0, 4).astype(int)][capped]
     dusted = timber & (below == 0) & top_indoors & (np.broadcast_to(smooth_noise(rng, W, 13), (H, W)) > 0.55)
     image[dusted, :3] = SNOW[2]
-    overhang(image, any_solid, top_indoors, thick, rng)
+    if look.get("glass"):  # not timber here, but old ice, to be seen through
+        crack = np.abs(np.sin(xs * 0.021 + np.sin(ys * 0.13) * 1.3 + np.sin(xs * 0.0071) * 4)) < 0.035
+        pane = 1.2 + np.sin((xs + ys * 2) * 0.05) * 0.8 + dither + np.where(ys % TILE < 2, 0.6, 0)
+        ice = ramp("3f7fae", "5ea2cb", "8fcbe4", "c8eef8")
+        image[timber, :3] = ice[np.clip(np.floor(pane), 0, 2).astype(int)][timber]
+        image[timber & crack, :3] = ice[3]
+        image[timber, 3] = np.where(crack | (below < 3), 230, 128)[timber]
+        image[timber & (below < 3), :3] = SNOW[4]
+    overhang(image, any_solid, top_indoors, thick, rng, lies)
 
     normal = np.zeros((H, W, 3))
     fade = np.clip(1.2 - depth / 26, 0.0, 1.0)
@@ -139,7 +150,7 @@ def soften(mask, solid):
                         mask[r * TILE + y, c * TILE + (x if side < 0 else 15 - x)] = False
 
 
-def overhang(image, solid, indoors, thick, rng):
+def overhang(image, solid, indoors, thick, rng, lies):
     """Snow leaning a little out over every drop, with ice hanging off it."""
     H, W = solid.shape
     tops = solid.copy()
@@ -152,7 +163,7 @@ def overhang(image, solid, indoors, thick, rng):
                 continue
             for k in range(1, 5):
                 for d in range(k - 1, 6 - k + int(rng.random() * 2)):
-                    put(image, x + side * k - side * 3, y + d + 1, tuple(int(v) for v in SNOW[3 if d < 2 else 2]))
+                    put(image, x + side * k - side * 3, y + d + 1, tuple(int(v) for v in lies[3 if d < 2 else 2]))
 
 
 # --- Inside ---------------------------------------------------------------
@@ -431,6 +442,25 @@ def backdrop(region):
         near = fall(c, "122844", "2f5470", 80)
         firs(rng, near, c, 128, 58, ["0c1c33", "12263f", "476c86"])
         fore = rushes(rng, "050b18")
+    elif region == "meadow":
+        # The one place the winter has not been: the light before a morning.
+        sky = wash(640, 400, ["2a3566", "3f4a80", "5f6398", "8a7ba6", "b793aa", "dcaeac", "f0c8ae", "f8dcb8"])
+        stars(sky, rng, 90)
+        a, b, c = heights(rng, 176, 60, 256), heights(rng, 128, 34, 160), heights(rng, 74, 30, 160, 0.1)
+        far = fall(a, "6b6a98", "c0a4b4", 120)
+        rim(far, a, "e6bfb4", 2)
+        mid = fall(b, "5f8a80", "a8b8a0", 90)
+        firs(rng, mid, b, 40, 24, ["44706a", "557f72", "8fb08c"])
+        near = fall(c, "3c6a56", "6f9a72", 80)
+        rim(near, c, "9cc47e", 3)
+        for x in (90, 380, 640, 1010):
+            leafy = green_tree(rng, 84, dim=True)
+            paste(near, leafy, x, H - int(c[x + 30]) - 80)
+        fore = None
+    elif region == "lake":
+        sky = wash(640, 400, ["030a18", "051022", "08182f", "0c2340", "123252", "1a4566"])
+        far, mid, near = (cavern(rng, W, H, *shade, high, tall) for shade, high, tall in ((("0c2340", "1f4f78"), 74, 120), (("081a32", "2a6a94"), 52, 104), (("051022", "3f8fb8"), 30, 84)))
+        fore = None
     elif region in ("caves", "undercroft"):
         deep = region == "undercroft"
         sky = wash(640, 400, ["0b0a16", "0e0d1b", "131124", "19162e", "1f1b38"] if deep else ["04101c", "061725", "0a2233", "0f3142", "154250"])
@@ -472,6 +502,25 @@ def clouds(rng, tops):
         down = ys - (H - line)[None, :]
         seen = (down > 0) & (np.clip(down / 9, 0, 1) > BAYER[ys % 4, xs % 4])
         image[seen] = (*rgb(colour), 255)
+    return image
+
+
+def green_tree(rng, tall, dim=False):
+    """A tree with its leaves on, of which there are not many."""
+    wide = int(tall * 1.05)
+    image = blank(wide, tall)
+    bark = rgb("3d4a44" if dim else "4a3438")
+    leaves = ramp("3f6f58", "528468", "6b9a78") if dim else ramp("2f5f48", "3f7d4e", "5f9f55", "8cc268", "c0e08c")
+    mid = wide / 2
+    for y in range(int(tall * 0.42), tall):
+        half = 1.4 + tall / 26 * (0.6 + ((y / tall) - 0.42) ** 2 * 3)
+        image[y, int(mid - half) : int(mid + half) + 1] = (*bark, 255)
+    ys, xs = np.mgrid[0:tall, 0:wide]
+    for _ in range(26):
+        at, r = (mid + (rng.random() - 0.5) * wide * 0.62, tall * (0.12 + rng.random() * 0.42)), tall * (0.1 + rng.random() * 0.08)
+        far = np.hypot(xs - at[0], (ys - at[1]) * 1.15)
+        lit = len(leaves) * (0.62 - ((ys - at[1]) + (xs - at[0]) * 0.5) / r * 0.3) + (BAYER[ys % 4, xs % 4] - 0.5) * 1.4
+        image[far < r] = np.concatenate([leaves[np.clip(lit, 0, len(leaves) - 1).astype(int)], np.full((tall, wide, 1), 255)], axis=2).astype(np.uint8)[far < r]
     return image
 
 

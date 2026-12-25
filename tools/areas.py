@@ -1,15 +1,13 @@
-"""Turns the story's areas into scenes: `scenes.py` makes what they share with
-the first world, and this the rest."""
+"""Turns an area into a scene: its ground and sky, what stands in it, what can
+be met there, and what is on the screen over it."""
 
 import numpy as np
 
-from levels import KEEPSAKES
-from pixels import TILE
-from scenes import (CREAM, DUST, EMBER_TEXT, FROST, GROUND, ICE_BIT, PALE, PX, TEXT, WARM, box, braziers, button, camera, clips, flecks, hare, hints, light, nine, panel, picture, plate, scene, script,
-                    sprite, thing, thumb_pads, ways_out, words, workings)
-from scenes import bindings
-from story_art import CHUNK
-from story_props import MEMORIES, SCENERY
+from land import CHUNK
+from levels import CELL, GIFTS, HEARTHS, KEEPSAKES, LAST
+from props import MEMORIES, SCENERY
+from scenes import (CREAM, DUST, EMBER_TEXT, FROST, GROUND, ICE_BIT, PALE, PX, TEXT, WARM, bindings, box, braziers, button, camera, clips, flecks, hare, hints, light, nine, panel, picture, plate, scene,
+                    script, sprite, thing, thumb_pads, ways_out, words, workings)
 
 LOOK = {  # what falls on everything, the colour behind it all, and which song
     "house": dict(ambient=[0.36, 0.40, 0.70], background=[0.02, 0.02, 0.07, 1], song=5),
@@ -17,24 +15,43 @@ LOOK = {  # what falls on everything, the colour behind it all, and which song
     "bellwood": dict(ambient=[0.42, 0.56, 0.68], background=[0.03, 0.07, 0.10, 1], song=7),
     "village": dict(ambient=[0.46, 0.43, 0.78], background=[0.03, 0.03, 0.11, 1], song=8),
     "watch": dict(ambient=[0.52, 0.52, 0.88], background=[0.02, 0.02, 0.10, 1], song=10),
+    "frostwood": dict(ambient=[0.50, 0.58, 0.88], background=[0.02, 0.05, 0.12, 1], song=1),
+    "caves": dict(ambient=[0.40, 0.54, 0.70], background=[0.02, 0.05, 0.09, 1], song=2),
+    "works": dict(ambient=[0.60, 0.50, 0.62], background=[0.06, 0.04, 0.09, 1], song=3),
+    "peak": dict(ambient=[0.54, 0.52, 0.88], background=[0.03, 0.03, 0.13, 1], song=4),
+    "undercroft": dict(ambient=[0.36, 0.35, 0.58], background=[0.02, 0.02, 0.06, 1], song=11),
+    "meadow": dict(ambient=[0.92, 0.84, 0.86], background=[0.30, 0.28, 0.40, 1], song=12),
+    "lake": dict(ambient=[0.34, 0.46, 0.76], background=[0.01, 0.03, 0.09, 1], song=13),
 }
 SKY = {"house": "snowfield"}  # the house stands in the snowfield
+LEDGE = {"caves": "caves", "undercroft": "caves", "lake": "caves", "works": "works", "peak": "peak", "meadow": "meadow"}
+UNDER = ("caves", "works", "undercroft", "lake")  # no sky, and nothing falling out of it
 # Where the mountain is from each place, how big, how low, and how it moves.
+# It is to be seen from the south until it gets up, and from the north after.
 MOUNTAIN = {
     "keeper": dict(at_x=330, wide=15, low=-1.6),
     "road": dict(at_x=440, wide=30, low=0.2),
     "bells": dict(at_x=1000, wide=44, low=1.5, walks=-96, tint=[0.20, 0.42, 0.40, 1]),
     "wick": dict(at_x=400, wide=38, low=1.0, tint=[0.86, 0.78, 1, 1]),
     "watch": dict(at_x=236, wide=46, low=1.6, tint=[0.92, 0.88, 1, 1]),
+    "frost": dict(at_x=-60, wide=26, low=0.6, tint=[0.62, 0.82, 0.92, 1], after=True),
+    "crossing": dict(at_x=130, wide=26, low=0.4, tint=[0.62, 0.82, 0.92, 1], after=True),
+    "mill": dict(at_x=-40, wide=26, low=0.6, tint=[0.62, 0.82, 0.92, 1], after=True),
 }
 FALLING = [[1, 1, 1, 0], [1, 1, 1, 0.8], [1, 1, 1, 0.8], [1, 1, 1, 0]]
 WEATHER = {
     "snowfield": dict(rate=34, max=400, lifetime=11, lifetime_spread=0.3, speed=0.9, direction=250, spread=30, shape="box", shape_size=[46, 22], gravity=[0, -0.06], size=0.14, size_end=0.12, colors=FALLING, offset=[3, 4]),
     "bellwood": dict(rate=9, max=120, lifetime=11, speed=0.3, shape="box", shape_size=[44, 24], gravity=[0, -0.03], size=0.12, size_end=0.1, colors=[[0.8, 1, 1, 0], [0.8, 1, 1, 0.55], [0.8, 1, 1, 0]]),
     "village": dict(rate=20, max=300, lifetime=12, speed=0.5, direction=265, spread=40, shape="box", shape_size=[46, 24], gravity=[0, -0.05], size=0.13, size_end=0.12, colors=FALLING, offset=[0, 4]),
+    "frostwood": dict(rate=30, max=360, lifetime=9, lifetime_spread=0.3, speed=1.1, direction=250, spread=30, shape="box", shape_size=[46, 22], gravity=[0, -0.1], size=0.14, size_end=0.12, colors=FALLING, offset=[3, 4]),
+    "peak": dict(rate=64, max=400, lifetime=4, lifetime_spread=0.3, speed=6, speed_spread=0.4, direction=200, spread=14, shape="box", shape_size=[40, 22], gravity=[0, -0.4], size=0.15, size_end=0.13, colors=FALLING, offset=[9, 3]),
+    "caves": dict(rate=7, max=60, lifetime=7, speed=0.25, shape="box", shape_size=[30, 16], gravity=[0, 0.03], size=0.12, size_end=0.09, colors=[[0.4, 0.95, 0.95, 0], [0.5, 1, 0.95, 0.5], [0.4, 0.9, 1, 0]]),
+    "works": dict(rate=8, max=80, lifetime=6, speed=0.5, direction=90, spread=50, shape="box", shape_size=[30, 16], gravity=[0, 0.1], size=0.12, size_end=0.05, colors=[[1, 0.6, 0.3, 0], [1, 0.6, 0.3, 0.7], [0.8, 0.3, 0.2, 0]]),
+    "undercroft": dict(rate=6, max=60, lifetime=9, speed=0.15, shape="box", shape_size=[30, 16], gravity=[0, -0.02], size=0.1, size_end=0.08, colors=[[0.9, 0.85, 1, 0], [0.9, 0.85, 1, 0.3], [0.9, 0.85, 1, 0]]),
+    "lake": dict(rate=10, max=90, lifetime=9, speed=0.35, direction=90, spread=40, shape="box", shape_size=[40, 24], gravity=[0, 0.05], size=0.14, size_end=0.06, colors=[[1, 0.8, 0.45, 0], [1, 0.8, 0.45, 0.55], [1, 0.7, 0.4, 0]]),
+    "meadow": dict(rate=13, max=160, lifetime=11, speed=0.6, direction=20, spread=60, shape="box", shape_size=[48, 26], gravity=[0, 0.03], size=0.14, size_end=0.12, colors=[[1, 0.97, 0.8, 0], [1, 0.97, 0.8, 0.85], [1, 0.95, 0.8, 0]]),
     "watch": dict(rate=60, max=400, lifetime=5, lifetime_spread=0.3, speed=5, speed_spread=0.4, direction=196, spread=12, shape="box", shape_size=[56, 30], gravity=[0, -0.25], size=0.14, size_end=0.12, colors=FALLING, offset=[10, 3]),
 }
-SONGS = {"house": 5, "snowfield": 6, "bellwood": 7, "village": 8, "watch": 10}
 
 
 def chunks(level):
@@ -78,11 +95,11 @@ def sky(region, x=0.0, y=0.0, fore=True, falling=12):
         out.append(thing(strip, {}, x, y))
         for i in (-1, 0, 1):
             out.append(thing(f"{strip}-{i + 1}", sprite(f"{region}-{strip}.png", 80.02, 28, layer, ox=i * 80, unlit=True), parent=strip))
-    if fore and region != "watch":
+    if fore:
         out.append(thing("fore", {}, x, y))
         for i in (-1, 0, 1):
             out.append(thing(f"fore-{i + 1}", sprite(f"{region}-fore.png", 80.02, 6, 11, ox=i * 80, oy=0.8, unlit=True), parent="fore"))
-    out.append(thing("weather", flecks("speck-puff", playing=True, drag=0, layer=falling, glow=True, **WEATHER[region]), x, y))
+    out.append(thing("weather", flecks("speck-spark" if region in ("caves", "works", "lake") else "speck-puff", playing=True, drag=0, layer=falling, glow=True, **WEATHER[region]), x, y))
     return out
 
 
@@ -94,11 +111,11 @@ def mountain(slug, x=0.0, y=0.0, still=False):
     if slug == "watch":
         parts.update(flecks("speck-puff", rate=0, max=400, lifetime=3.2, speed=2.2, direction=270, spread=70, shape="box", shape_size=[24, 9], gravity=[0, -2.4], drag=0.4, size=0.26, size_end=0.42, layer=-27, colors=[[0.85, 0.9, 1, 0.9], [0.7, 0.76, 0.95, 0]]))
     if not still:
-        parts.update(script("story", "Mountain", at_x=how["at_x"], low=how["low"], walks=how.get("walks", 0)))
+        parts.update(script("sights", "Mountain", at_x=how["at_x"], low=how["low"], walks=how.get("walks", 0), after=how.get("after", False)))
     tint = how.get("tint", [1, 1, 1, 1])
     mist = [a * b for a, b in zip((0.2747, 0.3325, 0.5520, 1), tint)]  # the colour of its foot, which goes on down
     out = [thing("mountain", parts, x, y), thing("mountain-foot", sprite("white.png", wide * 0.96, 16, -29, unlit=True, tint=mist), 0, -216 * k - 8 + 0.1, parent="mountain")]
-    if slug == "watch":
+    if slug in ("watch", "frost", "crossing", "mill"):
         for i, along in enumerate((438, 464)):
             out.append(thing(f"eye-{i}", sprite("eye.png", 2.6, 1.3, -28, unlit=True, tint=[1, 1, 1, 0]), (along - 368) * k, (232 - 216) * k, parent="mountain"))
     return out
@@ -113,26 +130,65 @@ def hanging(x, y, texture, w, h, layer, oy, who, **more):
 
 def area_scene(level, areas):
     region, w, h, n = level.region, level.width, level.height, level.number
-    in_front = not level.rooms and region != "watch"
-    outdoors = h + (0 if region == "bellwood" else 24)
+    dug = bool(level.rooms) or region in UNDER or level.slug in ("crossing", "mill")
+    in_front = not dug and region in ("snowfield", "bellwood", "village", "frostwood")
+    outdoors = h + (0 if region in ("bellwood", *UNDER) else 12 if region in ("frostwood", "peak") else 24)
+    # The hare is first, so that everything else sees where it is this step.
     out = [*hare(level), camera([w, outdoors])]
     out[-1]["components"]["sindri.camera"]["vertical_size"] = 13
-    out += [*world(region), *sky(region, fore=in_front, falling=-12 if level.rooms else 12)]  # it does not snow indoors
-    out.append(thing("depths", script("story", "Depths", middle_y=next(iter(level.braziers), (0, h / 2))[1] + 2.0, fore=in_front)))
-    out += mountain(level.slug)
-    out.append(thing("eye", script("story", "Eye")))
+    out += [*world(region), *sky(region, fore=in_front, falling=8 if region in UNDER else -12 if dug else 12)]  # it does not snow indoors
+    middle = h / 2 if region in UNDER else next(iter(level.braziers), level.hearth or (0, h / 2))[1] + 2.0
+    out.append(thing("depths", script("sights", "Depths", middle_y=middle, fore=in_front)))
+    if level.slug in MOUNTAIN:
+        out += mountain(level.slug)
+    out.append(thing("eye", script("sights", "Eye")))
     if level.rooms or level.hollows:
         out += cut(level, "rooms", -10, lambda c, r: room_in(level, c, r))
     out += cut(level, "ground", 0, lambda c, r: solid_in(level, c, r), normal_map="textures/{}_n.png")
     out.append(thing("ground", {"sindri.physics2d.collider": {"pieces": [box(x + a / 2, y + b / 2, a, b) for x, y, a, b in level.solids]}}))
-    out += workings(level, "frostwood")
+    out += workings(level, LEDGE.get(region, "frostwood"))
     out += scenery(level) + people(level) + lights(level) + bells(level) + homes(level) + left_behind(level)
-    out += braziers(level)
-    out += ways_out(level, areas)
-    out += zones(level)
-    out += hints([dict(s, when="") for s in level.signs])
-    out += small_things(level) + story_hud(level)
+    out += met(level) + braziers(level) + ways_out(level, areas) + zones(level)
+    signs = [dict(s, when="") for s in level.signs]
+    if level.hearth and level.slug != LAST:
+        out.append(thing("travel", script("things", "Travel", key=f"hearth_{n}"), *level.hearth))
+        signs.append(dict(x=level.hearth[0], y=level.hearth[1] + 4.1, action="travel", text="TRAVEL", when=f"hearth_{n}"))
+    out += hints(signs) + small_things(level) + hud(level)
     return scene(level.name, out)
+
+
+def met(level):
+    """What helps, what hurts, and what is there to be found."""
+    out = []
+    for i, (x, y) in enumerate(level.springs[len(level.bells):] if level.bells else level.springs):
+        out.append(thing(f"spring-{i}", {**sprite("toadstool.png", 1.5, 1, 3, oy=0.47), **script("things", "Spring"), **flecks("speck-puff", direction=90, spread=120, speed=4, offset=[0, 0.7], colors=DUST, size=0.2)}, x, y))
+    for i, (x, y) in enumerate(level.coals):
+        out.append(thing(f"coal-{i}", {**sprite("coal.png#burn-0", 1.5, 1.5, 4, unlit=True), **clips("burn", burn=([f"burn-{k}" for k in range(4)], 0.11)), **light(WARM, 1.1, 3.4), **script("things", "Coal"), **flecks(glow=True, speed=4)}, x, y))
+    for i, f in enumerate(level.foes):
+        kind = "frostling" if f["walks"] else "wisp"
+        frames = [f"walk-{k}" for k in range(4)] if f["walks"] else [f"drift-{k}" for k in range(4)]
+        size, lift = ((22 * PX, 20 * PX), 0.22) if f["walks"] else ((22 * PX, 24 * PX), 0.0)
+        extra = {} if f["walks"] else light((0.55, 0.8, 1.0), 0.6, 2.6)
+        out.append(thing(f"{kind}-{i}", {**sprite(f"{kind}.png#{frames[0]}", *size, 4, oy=lift), **clips("go", go=(frames, 0.13)), **extra,
+                                         **script("things", "Foe", to_x=f["dx"], to_y=f["dy"], period=round(f["period"], 5), phase=f["phase"], walks=f["walks"]),
+                                         **flecks("speck-shard", speed=5, gravity=[0, -12], size=0.34, colors=FROST)}, f["x"], f["y"]))
+    for i, (x, y, a, b) in enumerate(level.draughts):
+        out.append(thing(f"draught-{i}", {**sprite("white.png", a, b, 3, unlit=True, shader="shaders/draught.wgsl", shader_params=[a, b, 0, 0]), **script("things", "Draught", half_w=a / 2, half_h=b / 2)}, x + a / 2, y + b / 2))
+    for i, (x, y) in enumerate(level.cinders):
+        out.append(thing(f"cinder-{i}", {**sprite("cinder.png#burn-0", 0.75, 0.875, 3, unlit=True), **clips("burn", burn=([f"burn-{(k + i) % 6}" for k in range(6)], 0.09)), "sindri.tags": {"tags": ["cinder"]}, **script("things", "Cinder")}, x, y))
+    out.append(thing("cinder-burst", flecks(glow=True, speed=2.6, lifetime=0.4, size=0.2)))
+    for i, (x, y) in enumerate(level.hearts):
+        out.append(thing(f"heart-{i}", {**sprite("heart.png", 1, 1, 4, unlit=True), **light((1, 0.5, 0.3), 0.9, 3), **script("things", "Heart", key=f"heart_{level.number}_{i}"), **flecks(glow=True, speed=5, lifetime=0.8)}, x, y))
+    for i, g in enumerate(level.gifts):
+        out.append(thing(f"gift-cup-{i}", sprite("cup.png", 1.5, 1, 2), g["x"], g["y"]))
+        out.append(thing(f"gift-{i}", {**sprite(f"gifts.png#{g['kind']}", 1.5, 1.5, 5, unlit=True), **light(WARM, 1.6, 5), **script("things", "Gift", kind=GIFTS.index(g["kind"])),
+                                       **flecks(glow=True, max=90, speed=8, lifetime=1.1)}, g["x"], g["y"] + 1.1))
+    for i, (x, y, a, b) in enumerate(level.bitter):
+        out.append(thing(f"bitter-{i}", {**sprite("white.png", a, b, 8, unlit=True, shader="shaders/bitter.wgsl", shader_params=[a, b, 0, 0]), **script("things", "Bitter", half_w=a / 2, half_h=b / 2)}, x + a / 2, y + b / 2))
+    if float(level.keys.get("cold", 0)):
+        wakes = float(level.keys["cold_from"])
+        out.append(thing("cold", {**sprite("white.png", 60, 16, 11, oy=-8 + 1.0, unlit=True, shader="shaders/cold.wgsl", shader_params=[60, 16, 0, 0]), **script("cold", "Cold", speed=float(level.keys["cold"]), **{"from": wakes})}, 20, wakes - 9))
+    return out
 
 
 def size_of(image):
@@ -148,10 +204,13 @@ def scenery(level):
         made.setdefault(s["kind"], size_of(draw()))
         w, h = made[s["kind"]]
         layer = layer if s["layer"] is None else s["layer"]
-        more = dict(sway=0.012) if s["kind"] == "pine-dead" else {}
+        more = dict(sway=0.012) if s["kind"] in ("pine-dead", "tree-green", "flowers") else {}
         if s["kind"] == "trunk-great":  # further off than the rest, and all alike
             more["tint"] = [0.95, 0.95, 1, 1]
-        out.append(thing(f"scenery-{i}", sprite(f"prop-{s['kind']}.png", w, h, layer, oy=h / 2 - PX, **more), s["x"], s["y"], sx=-1 if i % 2 and s["kind"] in ("pine-dead", "trunk-great") else 1))
+        if s["kind"] == "lantern":
+            more["unlit"] = True
+            out.append(thing(f"glow-{i}", {**sprite("halo.png", 7, 7, -2, unlit=True, tint=[1, 0.72, 0.36, 0.5]), **light(WARM, 1.2, 5.5)}, s["x"], s["y"] + 0.6))
+        out.append(thing(f"scenery-{i}", sprite(f"prop-{s['kind']}{'-bare' if level.region in BARE else ''}.png", w, h, layer, oy=h / 2 - PX, **more), s["x"], s["y"], sx=-1 if i % 2 and s["kind"] in ("pine-dead", "trunk-great", "tree-green") else 1))
     return out
 
 
@@ -171,7 +230,7 @@ def lights(level):
     out = []
     for i, (x, y) in enumerate(level.lamps):
         out.append(thing(f"lamp-{i}", {**sprite("lamp.png#dead", 1.75, 4.75, 2, oy=2.375 - PX), **clips("dead", dead=(["dead"], 1), lit=(["lit"], 1)), **light(WARM, 0, 6.2, 3.6, 1.8),
-                                       **script("story", "Lamp", key=f"story_lamp_{level.number}_{i}"), **flecks(glow=True, speed=2.4, offset=[0, 3.6], lifetime=0.9, gravity=[0, -2])}, x, y))
+                                       **script("story", "Lamp", key=f"lamp_{level.number}_{i}"), **flecks(glow=True, speed=2.4, offset=[0, 3.6], lifetime=0.9, gravity=[0, -2])}, x, y))
     return out
 
 
@@ -192,7 +251,8 @@ def bells(level):
     return out
 
 
-MOUTH = {1: 0.35, 2: 0.7, 3: 1.55}  # how high in each hearth its fire burns
+BARE = ("meadow", "undercroft")  # where no snow lies on anything
+MOUTH = {1: 0.35, 2: 0.7, 3: 1.55, 5: 0.0}  # how high in each hearth its fire burns
 
 
 def homes(level):
@@ -202,13 +262,17 @@ def homes(level):
         wide = 3.0 if n != 2 else 1.5
         out.append(thing(f"fire-{n}", {**sprite("house-fire.png#lit-0", wide, wide * 40 / 48, -1, oy=MOUTH[n] + wide * 20 / 48, unlit=True), **clips("lit", lit=([f"lit-{k}" for k in range(4)], 0.1)), **light(WARM, 0, 9.5, 1.3, 1.9),
                                        **script("story", "HouseFire", house=n), **flecks(glow=True, max=90, speed=6, offset=[0, 1.2], lifetime=1.1)}, f["x"], f["y"]))
-    if level.hearth:
+    if level.hearth and level.slug != "wick":
+        x, y = level.hearth
+        out.append(thing("hearth", {**sprite("hearth.png#cold", 4, 4, 2, oy=1.47), **clips("cold", cold=(["cold"], 1), lit=([f"lit-{k}" for k in range(4)], 0.1)),
+                                    **light(WARM, 0, 12, 0.5, 2.2), **script("things", "Hearth", key=f"hearth_{level.number}", last=level.slug == LAST), **flecks(glow=True, max=90, speed=9, offset=[0, 0.4], lifetime=1.3)}, x, y))
+    elif level.hearth:
         x, y = level.hearth
         out.append(thing("hearth", {**sprite("hearth.png#cold", 5, 5, 2, oy=1.97), **clips("cold", cold=(["cold"], 1), lit=([f"lit-{k}" for k in range(4)], 0.1)), **light(WARM, 0, 13, 0.8, 2.4),
-                                    **script("story", "GreatHearth"), **flecks(glow=True, max=120, speed=9, offset=[0, 0.4], lifetime=1.5)}, x, y))
+                                    **script("story", "GreatHearth", key=f"hearth_{level.number}"), **flecks(glow=True, max=120, speed=9, offset=[0, 0.4], lifetime=1.5)}, x, y))
     for i, d in enumerate(level.doors):
         x, y, a, b = d["box"]
-        out.append(thing(f"door-{i}", {**nine("ice", a, b, 2), "sindri.physics2d.collider": {"pieces": [box(0, 0, a, b, ICE_BIT)]}, **script("story", "Thaw", by_hearth=d["by"] == "hearth"),
+        out.append(thing(f"door-{i}", {**nine("ice", a, b, 2), "sindri.physics2d.collider": {"pieces": [box(0, 0, a, b, ICE_BIT)]}, **script("story", "Thaw", by=["fires", "hearth", "seven"].index(d["by"])),
                                        **flecks("speck-shard", max=90, lifetime=0.9, speed=2.5, gravity=[0, -12], drag=1, shape="box", shape_size=[a, b], size=0.35, size_end=0.15, colors=FROST)}, x + a / 2, y + b / 2))
     return out
 
@@ -225,13 +289,13 @@ def zones(level):
     for i, z in enumerate(level.lines):
         x, y, a, b = z["box"]
         first, _, second = z["text"].partition("/")
-        out.append(thing(f"line-{i}", script("story", "Says", words=first, more=second, key=f"story_line_{level.number}_{i}", half_w=a / 2, half_h=b / 2), x + a / 2, y + b / 2))
+        out.append(thing(f"line-{i}", script("voice", "Says", words=first, more=second, key=f"line_{level.number}_{i}", half_w=a / 2, half_h=b / 2, after=z["after"]), x + a / 2, y + b / 2))
     for i, v in enumerate(level.views):
         x, y, a, b = v["box"]
-        out.append(thing(f"view-{i}", script("story", "View", half_w=a / 2, half_h=b / 2, size=v["size"], up=v["up"]), x + a / 2, y + b / 2))
+        out.append(thing(f"view-{i}", script("sights", "View", half_w=a / 2, half_h=b / 2, size=v["size"], up=v["up"]), x + a / 2, y + b / 2))
     if level.finale:
         # The valley, by night, once there is somewhere to see it from.
-        out.append(thing("valley", script("story", "Mountain", at_x=level.finale[0], low=0)))
+        out.append(thing("valley", script("sights", "Mountain", at_x=level.finale[0], low=0)))
         rng = np.random.default_rng(23)
         for i in range(23):
             t = i / 22
@@ -241,7 +305,7 @@ def zones(level):
             out.append(thing(f"glint-heart-{i}", sprite("white.png", size * 0.8, size, -23, unlit=True, tint=[1, 0.78, 0.36, 1]), parent=f"glint-{i}"))
         out.append(thing("finale", script("story", "Finale"), *level.finale))
     # The voice comes last, so that a line begun this step is placed this step.
-    out.append(thing("voice", script("story", "Voice")))
+    out.append(thing("voice", script("voice", "Voice")))
     out += voice_lines()
     return out
 
@@ -250,12 +314,20 @@ def voice_lines():
     return [thing(f"voice-{i}", {"sindri.text": {"anchor": "center", "font": TEXT, "font_size": 0.82, "line_height": 0.8, "layer": 14, "text": "", "color": [1, 0.93, 0.8, 0], "line_align": "center"}}) for i in range(2)]
 
 
+def soft(kind):
+    return kind.split("-")[0] in ("grass", "flower", "turf")
+
+
 def small_things(level):
-    """Dead grass and stones, where there is snow under the sky and nothing else."""
+    """Grass and stones and the like, on open ground with nothing else on it."""
     rng = np.random.default_rng(5000 + level.number)
-    kinds = {"house": ["grass-1", "grass-2"], "snowfield": ["grass-0", "grass-1", "grass-2", "bush"], "bellwood": ["grass-1", "grass-2", "bush"], "village": ["grass-1", "grass-2"], "watch": ["boulder", "grass-1", "grass-2"]}[level.region]
-    taken = [(s["x"], s["y"]) for s in level.scenery if s["kind"] != "trunk-great"] + level.lamps + level.braziers
-    out, last = [], -9
+    kinds = {"house": ["grass-1", "grass-2"], "snowfield": ["grass-0", "grass-1", "grass-2", "bush"], "bellwood": ["grass-1", "grass-2", "bush"], "village": ["grass-1", "grass-2"], "watch": ["boulder", "grass-1", "grass-2"],
+             "frostwood": ["grass-0", "grass-1", "grass-2", "bush"], "caves": ["crystal-0", "crystal-1", "grass-1"], "works": ["valve", "grass-0", "grass-2"], "peak": ["boulder", "grass-1", "grass-2"],
+             "undercroft": ["grass-1"], "meadow": ["turf", "flower-0", "flower-1", "turf", "turf"], "lake": ["crystal-0", "crystal-1", "grass-1"]}[level.region]
+    taken = [(s["x"], s["y"]) for s in level.scenery if s["kind"] != "trunk-great"] + level.lamps + level.braziers + [at for at in [level.hearth] if at] + [(g["x"], g["y"]) for g in level.gifts]
+    thick = {"meadow": 0.85, "undercroft": 0.06}.get(level.region, 0.34)
+    trees = level.region == "frostwood"
+    out, last, last_tree = [], -9, -9
     for r in range(1, level.height):
         for c in range(level.width):
             y = level.height - r
@@ -263,10 +335,16 @@ def small_things(level):
                 continue
             if any(x <= c < x + a and z <= y < z + b for x, z, a, b in level.rooms) or any(abs(c + 0.5 - x) < 1.6 and abs(y - z) < 2 for x, z in taken):
                 continue
-            if rng.random() < 0.34 and (c - last > 1 or c < last):
+            chance = rng.random()
+            clear = all(level.at(c, r - k) in " o" for k in range(1, 6)) and not any(x <= c < x + a and z <= y < z + b for x, z, a, b in level.hollows)
+            if trees and clear and chance > 0.72 and c - last_tree > 3:
+                last_tree = c
+                tall = 4.2 + rng.random() * 2.2
+                out.append(thing(f"tree-{len(out)}", sprite("pine.png", tall * 41 / 76, tall, -2, oy=tall / 2 - 0.1, sway=0.02, tint=[0.72, 0.8, 0.9, 1]), c + 0.5, y))
+            elif chance < thick and (c - last > 1 or c < last):
                 last = c
                 pick = kinds[int(rng.random() * len(kinds))]
-                out.append(thing(f"small-{len(out)}", sprite(f"small.png#{pick}", 2, 2, 5 if pick.startswith("grass") else -1, oy=0.97, sway=0.05 if pick.startswith("grass") else 0), c + 0.5, y))
+                out.append(thing(f"small-{len(out)}", sprite(f"small.png#{pick}", 2, 2, 5 if soft(pick) else -1, oy=0.97, sway=0.05 if soft(pick) else 0), c + 0.5, y))
     return out
 
 
@@ -277,86 +355,65 @@ def edges_dark():
     return picture("vignette", "vignette", 5, 2.02, layer=60)
 
 
-def story_hud(level):
+def hud(level):
+    """As little as can be: groups are plain parents, so each can be switched off whole."""
     left = dict(anchor="top_left")
+    x, y = level.corner
     out = [
-        thing("hud", script("story", "StoryHud", area=level.number, song=SONGS[level.region], named=level.slug != "keeper")),
+        thing("hud", script("hud", "Hud", area=level.number, area_x=x, area_y=y, song=LOOK[level.region]["song"], rows=-(-level.height // CELL[1]), named=level.slug != "keeper")),
         thing("thumbs", script("hud", "Thumbs")),
         edges_dark(),
         picture("hud-dark", "white", 6, 2.4, layer=120, tint=[0.008, 0.008, 0.028, 1]),
-        thing("story-title", {}, off=True),
+        picture("cinder-track", "white", 0.3, 0.03, 0.205, -0.17, off=True, **left, tint=[0.03, 0.03, 0.1, 0.9]),
+        picture("cinder-bar", "white", 0.29, 0.02, 0.205, -0.17, off=True, **left, tint=[1, 0.42, 0.1, 1]),
+        words("hud-note", "", 0.062, 0, 0.8, EMBER_TEXT, off=True),
+        thing("area-title", {}, off=True),
     ]
     if level.slug == "keeper":
-        out.append(picture("story-logo", "logo", 1.5, 1.5 * 0.1445, 0, 0.42, layer=100, parent="story-title"))
-        out.append(words("story-under", "THE LAST EMBER", 0.07, 0, 0.26, PALE, parent="story-title"))
+        out.append(picture("area-logo", "logo", 1.5, 1.5 * 0.1445, 0, 0.42, layer=100, parent="area-title"))
     else:
-        out.append(words("story-name", level.name.upper(), 0.12, 0, 0.46, PALE, parent="story-title"))
-    for i in range(3):
+        out.append(words("area-name", level.name.upper(), 0.12, 0, 0.46, PALE, parent="area-title"))
+    for i in range(HARDIEST):
         out.append(picture(f"cooled-{i}", "ember-out", 0.075, 0.0875, 0.09 + i * 0.075, -0.09, off=True, **left))
         out.append(picture(f"warmth-{i}", "hud-cinder", 0.075, 0.0875, 0.09 + i * 0.075, -0.09, off=True, **left))
-    faint = plate("top_right", 98)
-    faint["sindri.ui.image"]["tint"] = [0.045, 0.045, 0.16, 0.6]
-    out.append(thing("pause", {**faint, "sindri.ui.button": {"label": "Pause", "autofocus": False, "disabled": False}}, -0.105, -0.105, 0.13, 0.13))
-    out.append(picture("pause-icon", "icon-pause", 0.09, 0.09, -0.105, -0.105, "top_right", 99, tint=[1, 1, 1, 0.75]))
-    out += thumb_pads()
+    for name, icon, label, along in (("pause", "pause", "Pause", -0.105), ("open-map", "map", "Map", -0.255)):
+        faint = plate("top_right", 98)
+        faint["sindri.ui.image"]["tint"] = [0.045, 0.045, 0.16, 0.6]
+        out.append(thing(name, {**faint, "sindri.ui.button": {"label": label, "autofocus": False, "disabled": False}}, along, -0.105, 0.13, 0.13))
+        out.append(picture(f"{name}-icon", f"icon-{icon}", 0.09, 0.09, along, -0.105, "top_right", 99, tint=[1, 1, 1, 0.75]))
+    return out + thumb_pads() + gift_panel(level) + keep_panel(level)
+
+
+HARDIEST = 14  # as many bits of warmth as every heart there is could make
+
+
+def gift_panel(level):
+    g = "gift-panel"
+    out = [thing(g, {}, off=True)]
+    if not level.gifts:
+        return out
+    out += [
+        panel("gift-back", 1.7, 1.12, layer=104, parent=g),
+        words("gift-name", "", 0.13, 0, 0.16, EMBER_TEXT, layer=106, parent=g),
+        words("gift-what", "", 0.066, 0, 0.035, layer=106, parent=g),
+        words("gift-more", "", 0.066, 0, -0.045, layer=106, parent=g),
+        words("gift-how", "", 0.066, 0, -0.175, PALE, layer=106, parent=g),
+    ]
+    for i, kind in enumerate(GIFTS):
+        out.append(picture(f"gift-icon-{i}", f"gift-{kind}", 0.26, 0.26, 0, 0.37, layer=106, parent=g))
+    return out + button("gift-ok", "GOOD", 0.4, 0.13, 0, -0.38, 0.066, parent=g, layer=106)
+
+
+def keep_panel(level):
     k = "keep-panel"
-    out.append(thing(k, {}, off=True))
-    if level.keepsakes:
-        out += [panel("keep-back", 1.9, 1.06, layer=104, parent=k), words("keep-name", "", 0.1, 0, 0.08, EMBER_TEXT, layer=106, parent=k), words("keep-one", "", 0.058, 0, -0.05, layer=106, parent=k),
-                words("keep-two", "", 0.058, 0, -0.135, layer=106, parent=k)]
-        for s in level.keepsakes:
-            out.append(picture(f"keep-icon-{KEEPSAKES.index(s['kind'])}", f"keepsake-{s['kind']}", 0.26, 0.26, 0, 0.31, layer=106, parent=k))
-        out += button("keep-ok", "LEAVE IT", 0.5, 0.13, 0, -0.35, 0.062, parent=k, layer=106)
-    else:  # the words are looked for whether or not there is anything to read here
-        out += [words(f"keep-{name}", "", 0.058, parent=k) for name in ("name", "one", "two")]
-    return out
+    out = [thing(k, {}, off=True)]
+    if not level.keepsakes:
+        return out
+    out += [panel("keep-back", 1.9, 1.06, layer=104, parent=k), words("keep-name", "", 0.1, 0, 0.08, EMBER_TEXT, layer=106, parent=k), words("keep-one", "", 0.058, 0, -0.05, CREAM, layer=106, parent=k),
+            words("keep-two", "", 0.058, 0, -0.135, CREAM, layer=106, parent=k)]
+    for s in level.keepsakes:
+        out.append(picture(f"keep-icon-{KEEPSAKES.index(s['kind'])}", f"keepsake-{s['kind']}", 0.26, 0.26, 0, 0.31, layer=106, parent=k))
+    return out + button("keep-ok", "LEAVE IT", 0.5, 0.13, 0, -0.35, 0.062, parent=k, layer=106)
 
 
-# --- Its title, and its end -----------------------------------------------
-
-
-def page(name, slug, region, who, *parts, fore=True):
-    """The road at night, and whoever is on it."""
-    x, y = 10, 6.5
-    out = [camera(), *world(region), *sky(region, x, y + 1.2, fore=fore), *mountain(slug, x + 7.5, y + 1.6, still=True)]
-    out[0]["transform_3d"]["position"][:2] = [x, y]
-    out[0]["components"]["sindri.camera"]["vertical_size"] = 13
-    for e in out:
-        if e["id"] == "fore":
-            e["transform_3d"]["position"][:2] = [x, 0.0]
-    out += [thing("snow", sprite("white.png", 60, 4, 0, tint=[0.62, 0.72, 0.95, 1]), x, 0.0), thing("menu", script("story", who)), edges_dark()]
-    for part in parts:
-        out += part if isinstance(part, list) else [part]
-    return scene(name, out)
-
-
-def little_hare(x, pose="idle-0"):
-    size = 30 * PX
-    return thing("page-hare", {**sprite(f"hare.png#{pose}", size, size, 6), **clips("idle", idle=(["idle-0", "idle-1", "idle-0", "idle-3", "idle-0", "idle-2"], 0.42)), **light(WARM, 1.3, 6.5)}, x, 2.0 + size / 2 - 0.1)
-
-
-def lamp_at(x, lit):
-    return thing(f"page-lamp-{x}", {**sprite(f"lamp.png#{'lit' if lit else 'dead'}", 1.75, 4.75, 2, oy=2.375 - PX), **(light(WARM, 1.3, 7, 3.6, 1.8) if lit else {})}, x, 2.0)
-
-
-def all_scenes(levels):
-    story = page(
-        "The last ember", "road", "snowfield", "StoryTitle",
-        picture("logo", "logo", 1.5, 1.5 * 0.1445, 0, 0.62),
-        words("under", "THE LAST EMBER: CHAPTER ONE", 0.075, 0, 0.4, EMBER_TEXT),
-        button("begin", "BEGIN", 0.66, 0.16, 0, 0.1, 0.085, first=True),
-        button("again", "START OVER", 0.94, 0.12, 0, -0.085, 0.058),
-        button("back", "BACK", 0.5, 0.12, 0, -0.235, 0.058),
-        lamp_at(3.0, False), lamp_at(17.5, False), little_hare(5.6))
-    end = page(
-        "The first chapter ends", "road", "snowfield", "ChapterEnd",
-        words("heading", "THE FIRST CHAPTER ENDS HERE", 0.12, 0, 0.5, EMBER_TEXT),
-        words("tale-0", "IT COMES TO WHAT IS WARM. THEY KNEW THAT.", 0.06, 0, 0.3, CREAM),
-        words("tale-1", "NOW IT KNOWS WHERE YOU ARE.", 0.06, 0, 0.21, CREAM),
-        words("tally", "", 0.058, 0, 0.06, PALE),
-        button("title", "THE END, FOR NOW", 0.8, 0.14, 0, -0.14, 0.066, first=True),
-        lamp_at(3.0, True), lamp_at(17.5, True), little_hare(5.6, "idle-2"))
-    return {"story": story, "chapter-end": end, **{level.slug: area_scene(level, levels) for level in levels if level.story}}
-
-
-__all__ = ["GROUND", "TILE", "all_scenes", "chunks"]
+__all__ = ["GROUND", "HEARTHS", "area_scene", "chunks"]

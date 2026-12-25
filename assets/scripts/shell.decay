@@ -9,12 +9,16 @@
 //   rest_area, rest_x, rest_y     the last fire rested at
 //   found_dash, _claws, _spark, _coat
 //   heart_A_I, hearts             each heart, and how many
-//   brazier_A_I, hearth_A         lit
+//   brazier_A_I, lamp_A_I         lit
+//   hearth_A, fire_H              a great hearth; a household's
+//   line_A_I, keep_K              said; read
 //   seen_A_C_R                    a square of the map
 //   been_A                        an area whose name has been shown
+//   woken, called                 the mountain has got up; has come and lain down
 //   time, falls, hurts, over      over: the last hearth has been lit
 //   volume_music, volume_effects  0 to 1
 //   reduced_motion                no shaking
+//   one_world                     saved since there was only the one game
 state Shell {
     var song: number = 0.0;
     // Settings was opened from the pause screen; the map, from a hearth.
@@ -23,19 +27,13 @@ state Shell {
 }
 
 shared fn area_scene(number: number) -> String {
-    let names = ["frost", "crossing", "hollow", "drip", "works", "mill", "peak", "keeper", "road", "bells", "wick", "watch"];
+    let names = ["frost", "crossing", "hollow", "drip", "works", "mill", "peak", "keeper", "road", "bells", "wick", "watch", "undercroft", "lay", "still"];
     return names[number - 1.0] + ".scene";
 }
 
 shared fn gift_key(kind: number) -> String {
     let names = ["found_dash", "found_claws", "found_spark", "found_coat"];
     return names[kind];
-}
-
-// The story keeps its own save beside the first world's.
-shared fn mine(name: String) -> String {
-    if Run.story { return "story_" + name; }
-    return name;
 }
 
 shared fn saved(name: String, number: number) -> String { return name + "_" + number.fixed(0); }
@@ -49,7 +47,7 @@ shared fn clock_words(seconds: number) -> String {
 }
 
 shared fn keep_time() {
-    Save.set_number(mine("time"), Save.number(mine("time"), 0.0) + Run.time);
+    Save.set_number("time", Save.number("time", 0.0) + Run.time);
     Run.time = 0.0;
 }
 
@@ -78,13 +76,37 @@ shared fn arrive() {
     Scene.restart(area_scene(Run.next));
 }
 
+// A new game wakes by the cold hearth of the keeper's house.
 shared fn to_the_last_fire() {
-    if Run.story {
-        leave_for(Save.number("story_rest_area", 8.0), Save.number("story_rest_x", 14.5), Save.number("story_rest_y", 5.43), 0.0, 0.0);
-        return;
-    }
-    leave_for(Save.number("rest_area", 1.0), Save.number("rest_x", 8.5), Save.number("rest_y", 20.43), 0.0, 0.0);
+    leave_for(Save.number("rest_area", 8.0), Save.number("rest_x", 14.5), Save.number("rest_y", 5.43), 0.0, 0.0);
 }
+
+// There used to be two games here, with a save each. What was done in the
+// second of them was done in this world too.
+shared fn join_saves() {
+    if Save.flag("one_world", false) { return; }
+    Save.set_flag("one_world", true);
+    for a in 8..13 {
+        carry(saved("been", a));
+        for i in 0..20 {
+            carry(saved(saved("lamp", a), i));
+            carry(saved(saved("line", a), i));
+        }
+        for i in 0..6 { carry(saved(saved("brazier", a), i)); }
+    }
+    for i in 0..6 {
+        carry(saved("fire", i));
+        carry(saved("keep", i));
+    }
+    if Save.flag("fire_4", false) { Save.set_flag("hearth_11", true); }
+    if Save.has("rest_area") || !Save.has("story_rest_area") { return; }
+    for name in ["rest_area", "rest_x", "rest_y", "time", "falls", "hurts"] { Save.set_number(name, Save.number("story_" + name, 0.0)); }
+}
+
+fn carry(name: String) { if Save.flag("story_" + name, false) { Save.set_flag(name, true); } }
+
+// The dark at the edges, over however wide a screen this is.
+shared fn frame_page() { World.find("vignette").transform.scale = Vec3(Viewport.aspect * 2.0 + 0.02, 2.02, 1.0); }
 
 // Each place has a song; one that is already playing is left to play.
 shared fn play_song(song: number) {
@@ -93,16 +115,19 @@ shared fn play_song(song: number) {
     if Shell.song == song { return; }
     Shell.song = song;
     Audio.stop_all();
-    if song == 1.0 { Audio.loop("audio/frostwood.ogg", 0.5); }
-    if song == 2.0 { Audio.loop("audio/hollow.ogg", 0.5); }
-    if song == 3.0 { Audio.loop("audio/works.ogg", 0.5); }
-    if song == 4.0 { Audio.loop("audio/peak.ogg", 0.5); }
+    if song == 1.0 { Audio.loop("audio/story-north.ogg", 0.6); }
+    if song == 2.0 { Audio.loop("audio/story-caves.ogg", 0.6); }
+    if song == 3.0 { Audio.loop("audio/story-works.ogg", 0.6); }
+    if song == 4.0 { Audio.loop("audio/story-peak.ogg", 0.6); }
     if song == 5.0 { Audio.loop("audio/story-house.ogg", 0.6); }
     if song == 6.0 { Audio.loop("audio/story-road.ogg", 0.6); }
     if song == 7.0 { Audio.loop("audio/story-wood.ogg", 0.6); }
     if song == 8.0 { Audio.loop("audio/story-wick.ogg", 0.6); }
     if song == 9.0 { Audio.loop("audio/story-warm.ogg", 0.6); }
     if song == 10.0 { Audio.loop("audio/story-wind.ogg", 0.6); }
+    if song == 11.0 { Audio.loop("audio/story-under.ogg", 0.4); }
+    if song == 12.0 { Audio.loop("audio/story-green.ogg", 0.6); }
+    if song == 13.0 { Audio.loop("audio/story-lake.ogg", 0.6); }
 }
 
 // Every song stops, and the next is begun afresh.
@@ -132,7 +157,8 @@ script Title {
     var sure: bool = false;
 
     fn start() {
-        play_song(1.0);
+        join_saves();
+        play_song(5.0);
         // A page in a browser cannot close itself.
         World.set_active(World.find("quit"), Game.can_quit);
         World.set_active(World.find("quit-label"), Game.can_quit);
@@ -140,9 +166,11 @@ script Title {
         World.set_active(World.find("new"), going);
         World.set_active(World.find("new-label"), going);
         if going { Ui.set_text(World.find("play-label"), "CONTINUE"); }
+        no_mountain();
     }
 
     fn update(dt: number) {
+        frame_page();
         if Touch.count > 0.0 { Run.touch = true; }
         if chosen("play") {
             begin();
@@ -158,22 +186,12 @@ script Title {
             let music = Save.number("volume_music", 0.7);
             let effects = Save.number("volume_effects", 0.9);
             let calm = Save.flag("reduced_motion", false);
-            // And the story, which is another game.
-            var flags: List<String> = [];
-            var numbers: Map<String, number> = [:];
-            for name in story_flags() { if Save.flag(name, false) { flags.push(name); } }
-            for name in story_numbers() { if Save.has(name) { numbers[name] = Save.number(name, 0.0); } }
             Save.clear();
-            for name in flags { Save.set_flag(name, true); }
-            for name in numbers.keys() { Save.set_number(name, numbers[name]); }
             Save.set_number("volume_music", music);
             Save.set_number("volume_effects", effects);
             Save.set_flag("reduced_motion", calm);
+            Save.set_flag("one_world", true);
             begin();
-            return;
-        }
-        if chosen("story") {
-            Scene.restart("story.scene");
             return;
         }
         if chosen("settings") {
@@ -184,11 +202,11 @@ script Title {
     }
 
     fn begin() {
-        Run.story = false;
         Run.can_dash = false;
         Run.can_claws = false;
         Run.can_spark = false;
         Run.can_coat = false;
+        Run.called = false;
         Run.warmth = 0.0;
         Run.cinders = 0.0;
         Run.time = 0.0;
@@ -197,14 +215,21 @@ script Title {
     }
 }
 
+// Once it has got up, it is not behind the road any more.
+shared fn no_mountain() {
+    if Save.flag("woken", false) { World.set_active(World.find("mountain"), false); }
+}
+
 script Settings {
     fn start() {
+        no_mountain();
         Ui.set_slider_value(World.find("music"), Save.number("volume_music", 0.7));
         Ui.set_slider_value(World.find("effects"), Save.number("volume_effects", 0.9));
         show();
     }
 
     fn update(dt: number) {
+        frame_page();
         let music = World.find("music");
         let effects = World.find("effects");
         if Ui.changed(music) {
@@ -237,13 +262,10 @@ script Settings {
 }
 
 script Pause {
-    fn start() {
-        // There is no map of the story. It is a road.
-        World.set_active(World.find("map"), !Run.story);
-        World.set_active(World.find("map-label"), !Run.story);
-    }
+    fn start() { no_mountain(); }
 
     fn update(dt: number) {
+        frame_page();
         let area = area_scene(Run.area);
         if chosen("resume") || Action.pressed("back") { Scene.go(area); }
         if chosen("map") {
@@ -257,21 +279,26 @@ script Pause {
         if chosen("leave") {
             keep_time();
             Scene.unload(area);
-            if Run.story { Scene.restart("story.scene"); } else { Scene.restart("title.scene"); }
+            Scene.restart("title.scene");
         }
     }
 }
 
 // Every hearth lit: what it took.
 script Ending {
+    @export let hearts_in_all: number = 0.0;
+    @export let keepsakes_in_all: number = 0.0;
+
     fn start() {
-        play_song(1.0);
-        let hearts = Save.number("hearts", 0.0).fixed(0);
-        Ui.set_text(World.find("tally"), hearts + " OF 21 HEARTS   " + clock_words(Save.number("time", 0.0)));
+        play_song(9.0);
+        let hearts = Save.number("hearts", 0.0).fixed(0) + " OF " + this.hearts_in_all.fixed(0) + " HEARTS   ";
+        let kept = keepsakes_kept().fixed(0) + " OF " + this.keepsakes_in_all.fixed(0) + " KEEPSAKES   ";
+        Ui.set_text(World.find("tally"), hearts + kept + clock_words(Save.number("time", 0.0)));
         Ui.set_text(World.find("tally-hurts"), "HIT " + Save.number("hurts", 0.0).fixed(0) + " TIMES, BURNT OUT " + Save.number("falls", 0.0).fixed(0));
     }
 
     fn update(dt: number) {
+        frame_page();
         if chosen("title") || Action.pressed("back") { Scene.restart("title.scene"); }
     }
 }

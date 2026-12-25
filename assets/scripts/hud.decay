@@ -1,6 +1,11 @@
-// What is on the screen over an area: warmth, cinders toward more of it, what
-// has just been found, and the dark between one area and the next.
+// What is on the screen over an area, which is as little as can be: warmth when
+// some of it is gone, what has just been found, the name of a place come to for
+// the first time, and the dark between one place and the next.
 const CINDERS_A_WARMTH: number = 10.0;
+const KEEPER: number = 8.0;
+const WICK: number = 11.0;
+const PEAK: number = 7.0;
+const HARDIEST: number = 14.0;
 
 script Hud {
     @export let area: number = 1.0;
@@ -8,12 +13,16 @@ script Hud {
     @export let area_y: number = 0.0;
     @export let song: number = 1.0;
     @export let rows: number = 3.0;
+    // The keeper's house is not named. Coming out of it is, and is the title.
+    @export let named: bool = true;
 
     var chime: number = 0.0;
     var chime_left: number = 0.0;
     var shown_warmth: number = -1.0;
     var shown_most: number = -1.0;
     var shown_cinders: number = -1.0;
+    var warmth_for: number = 0.0;
+    var title_in: number = -1.0;
     var title_left: number = 0.0;
     var note_left: number = 0.0;
     var cell_c: number = -1.0;
@@ -21,64 +30,64 @@ script Hud {
     var dark: number = 1.0;
     var read_for: number = 0.0;
     var home_for: number = 0.0;
+    var watching: bool = false;
 
     fn start() {
-        play_song(this.song);
+        var song: number = this.song;
+        if this.area == WICK && fire_lit(4.0) { song = 9.0; }
+        play_song(song);
         Run.area = this.area;
         Run.area_x = this.area_x;
         Run.area_y = this.area_y;
-        World.set_active(World.find("gift-panel"), false);
-        World.set_active(World.find("hud-note"), false);
-        World.set_active(World.find("hud-title"), false);
-        if !Save.flag(saved("been", this.area), false) {
+        for name in ["gift-panel", "keep-panel", "hud-note", "area-title"] { World.set_active(World.find(name), false); }
+        if this.named && !Save.flag(saved("been", this.area), false) {
             Save.set_flag(saved("been", this.area), true);
-            this.title_left = 3.0;
+            this.title_in = 1.4;
         }
+        this.shown_warmth = Run.warmth;
+        this.shown_cinders = Run.cinders;
         darken(1.0);
     }
 
     fn darken(how: number) {
         this.dark = how;
-        World.find("hud-dark").ui_image.tint = Color(0.012, 0.012, 0.04, how);
+        World.find("hud-dark").ui_image.tint = Color(0.008, 0.008, 0.028, how);
     }
 
     fn update(dt: number) {
+        frame_page();
         if Run.leaving {
-            darken(min(1.0, this.dark + dt * 7.0));
+            darken(min(1.0, this.dark + dt * 4.0));
             if this.dark >= 1.0 {
                 arrive();
                 if Run.next != this.area { Scene.unload(area_scene(this.area)); }
             }
             return;
         }
-        if this.dark > 0.0 { darken(max(0.0, this.dark - dt * 5.0)); }
-        show_warmth();
+        // The first dark of all takes its time.
+        var pace: number = 1.8;
+        if this.area == KEEPER && Run.y < 12.0 && !Save.flag("been_8", false) { pace = 0.32; }
+        if this.dark > 0.0 { darken(max(0.0, this.dark - dt * pace)); }
+        titles(dt);
+        show_warmth(dt);
         mark_the_map();
-
-        this.title_left = max(0.0, this.title_left - dt);
-        World.set_active(World.find("hud-title"), this.title_left > 0.0 && !Run.reading);
         this.note_left = max(0.0, this.note_left - dt);
         World.set_active(World.find("hud-note"), this.note_left > 0.0 && !Run.reading);
         this.chime_left = max(0.0, this.chime_left - dt);
         if this.chime_left <= 0.0 { this.chime = 0.0; }
 
         if Run.home {
-            this.home_for += dt;
-            if this.home_for > 2.6 { darken(min(1.0, (this.home_for - 2.6) * 1.5)); }
-            if this.home_for > 3.4 {
-                keep_time();
-                Save.set_flag("over", true);
-                Scene.unload(area_scene(this.area));
-                Scene.restart("ending.scene");
-            }
+            only_watch();
+            if this.area == PEAK { go_home(dt); }
             return;
         }
         if Run.reading {
             // Long enough that a jump already on its way does not skip it.
             this.read_for += dt;
-            if this.read_for > 0.9 && (Action.pressed("jump") || Action.pressed("dash") || Action.pressed("back") || chosen("gift-ok")) {
+            if this.read_for > 0.9 && (Action.pressed("jump") || Action.pressed("dash") || Action.pressed("back") || chosen("gift-ok") || chosen("keep-ok")) {
                 Run.reading = false;
                 World.set_active(World.find("gift-panel"), false);
+                World.set_active(World.find("keep-panel"), false);
             }
             return;
         }
@@ -89,22 +98,60 @@ script Hud {
         }
     }
 
-    fn show_warmth() {
-        if this.shown_warmth != Run.warmth || this.shown_most != Run.warmth_most {
-            this.shown_warmth = Run.warmth;
-            this.shown_most = Run.warmth_most;
-            for i in 0..10 {
-                World.set_active(World.find("warmth-" + i.fixed(0)), i < Run.warmth);
-                World.set_active(World.find("cooled-" + i.fixed(0)), i >= Run.warmth && i < Run.warmth_most);
-            }
-        }
-        if this.shown_cinders != Run.cinders {
-            this.shown_cinders = Run.cinders;
-            Ui.set_fill(World.find("cinder-bar"), Run.cinders / CINDERS_A_WARMTH);
+    // Nothing over the picture, while it is only to be looked at.
+    fn only_watch() {
+        if this.watching { return; }
+        this.watching = true;
+        for name in ["pause", "pause-icon", "open-map", "open-map-icon"] { World.set_active(World.find(name), false); }
+    }
+
+    fn go_home(dt: number) {
+        this.home_for += dt;
+        if this.home_for > 2.6 { darken(min(1.0, (this.home_for - 2.6) * 1.5)); }
+        if this.home_for > 3.4 {
+            keep_time();
+            Save.set_flag("over", true);
+            Scene.unload(area_scene(this.area));
+            Scene.restart("ending.scene");
         }
     }
 
-    // Squares of sixteen tiles by twelve, as `tools/scenes.py` cuts the map.
+    fn titles(dt: number) {
+        if !this.named && this.title_in < 0.0 && Run.x > 62.0 && !Save.flag("been_8", false) {
+            Save.set_flag("been_8", true);
+            this.title_in = 0.4;
+        }
+        if this.title_in > 0.0 {
+            this.title_in -= dt;
+            if this.title_in <= 0.0 {
+                this.title_in = -1.0;
+                this.title_left = 4.2;
+            }
+        }
+        this.title_left = max(0.0, this.title_left - dt);
+        World.set_active(World.find("area-title"), this.title_left > 0.0 && !Run.reading);
+    }
+
+    // It is only there to be seen when it is not whole, or has just changed.
+    fn show_warmth(dt: number) {
+        if this.shown_warmth != Run.warmth || this.shown_most != Run.warmth_most || this.shown_cinders != Run.cinders {
+            if this.shown_most >= 0.0 { this.warmth_for = 2.5; }
+            this.shown_warmth = Run.warmth;
+            this.shown_most = Run.warmth_most;
+            this.shown_cinders = Run.cinders;
+            Ui.set_fill(World.find("cinder-bar"), Run.cinders / CINDERS_A_WARMTH);
+        }
+        this.warmth_for = max(0.0, this.warmth_for - dt);
+        let shown = !Run.home && (Run.warmth < Run.warmth_most || this.warmth_for > 0.0);
+        for i in 0..HARDIEST {
+            World.set_active(World.find("warmth-" + i.fixed(0)), shown && i < Run.warmth);
+            World.set_active(World.find("cooled-" + i.fixed(0)), shown && i >= Run.warmth && i < Run.warmth_most);
+        }
+        World.set_active(World.find("cinder-track"), shown);
+        World.set_active(World.find("cinder-bar"), shown);
+    }
+
+    // Squares of sixteen tiles by twelve, as `tools/art.py` cuts the map.
     fn mark_the_map() {
         let c = floor(Run.x / 16.0);
         let r = clamp(floor(Run.y / 12.0), 0.0, this.rows - 1.0);
@@ -150,7 +197,7 @@ script Hud {
     }
 
     on HearthLit(last) {
-        if last { note("THE LAST HEARTH IS LIT"); } else { note("THE HEARTH IS LIT. LOOK UP AT IT TO TRAVEL"); }
+        if !last { note("THE HEARTH IS LIT. LOOK UP AT IT TO TRAVEL"); }
     }
 
     on GiftTaken(kind) {
@@ -173,6 +220,34 @@ script Hud {
         Ui.set_text(World.find("gift-more"), more[kind]);
         Ui.set_text(World.find("gift-how"), how);
         World.set_active(World.find("gift-panel"), true);
+    }
+    on KeepsakeFound(kind) {
+        this.read_for = 0.0;
+        for i in 0..10 {
+            let icon = World.find("keep-icon-" + i.fixed(0));
+            if icon != null { World.set_active(icon, i == kind); }
+        }
+        let names = ["SMALL MITTENS", "THE LAMPLIGHTER'S POLE", "A BELL'S TONGUE", "A RECIPE", "A DRAWING", "A BELL ROPE", "AN ICE CUTTER'S LANTERN", "HALF A CANDLE", "A BOOT", "A BEAD OF GLASS"];
+        let one = [
+            "LEFT ON THE STAIR, ONE INSIDE THE OTHER.", "TWENTY YEARS HE WALKED THE ROAD AT DUSK", "TAKEN OUT, AND WRAPPED IN WOOL.",
+            "BREAD FOR FORTY. CROSSED OUT: FOR THIRTY.", "A MOUNTAIN, IN BLUE CHALK.", "WORN THIN AS A FINGER AT THE HEIGHT OF A HAND.",
+            "THE WICK IS TRIMMED, AND THE GLASS IS CLEAN.", "THE LAST NIGHT, THEY VOTED ON IT.", "SMALL, AND FULL OF EARTH, AND IN FLOWER.", "THERE IS A FLAME IN IT."
+        ];
+        let two = [
+            "SHE KEPT THINKING THEY WOULD NEED THEM.", "TO LIGHT THEM. THE LAST TIME, TO PUT THEM OUT.", "THIS WAS THE FIRST ONE IT HEARD.",
+            "CROSSED OUT: FOR TWELVE.", "SOMEONE HAS GIVEN IT EYES.", "RUNG ALL ONE NIGHT. NOT ONCE AFTER.",
+            "HE MEANT TO BE BACK BEFORE DARK.", "NOBODY PUT A HAND UP. IT WAS NEVER LIT.", "SOMETHING VERY LARGE HAS STEPPED ROUND IT.", "IT HAS NOT GONE OUT. IT HAS NOWHERE TO GO."
+        ];
+        if Viewport.aspect < 1.0 {
+            // A phone held upright is narrower than the page: it is said instead.
+            Run.reading = false;
+            Voice.on(World.find("voice")).say(one[kind], two[kind]);
+            return;
+        }
+        Ui.set_text(World.find("keep-name"), names[kind]);
+        Ui.set_text(World.find("keep-one"), one[kind]);
+        Ui.set_text(World.find("keep-two"), two[kind]);
+        World.set_active(World.find("keep-panel"), true);
     }
 }
 

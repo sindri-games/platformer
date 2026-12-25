@@ -1,0 +1,140 @@
+"""The scenes that are not areas: the title, the map, settings, the pause
+screen and the end. All but the map are the road at night, and whoever is on it."""
+
+import art
+from areas import LOOK, edges_dark, mountain, sky, world
+from levels import CELL, GIFTS, HEARTHS, KEEPSAKES, LAST
+from scenes import CREAM, EMBER_TEXT, PALE, PX, TEXT, WARM, bindings, button, camera, clips, light, panel, picture, scene, script, slider, sprite, thing, words
+
+
+def page(name, who, *parts, region="snowfield", near=7.5, big=1.0, source="shell", **properties):
+    x, y = 10, 6.5
+    out = [camera(), *world(region), *sky(region, x, y + 1.2, fore=region == "snowfield"), *mountain("road", x + near, y + 1.6, still=True)]
+    out[0]["transform_3d"]["position"][:2] = [x, y]
+    out[0]["components"]["sindri.camera"]["vertical_size"] = 13
+    for e in out:
+        if e["id"] == "fore":
+            e["transform_3d"]["position"][:2] = [x, 0.0]
+        if e["id"] == "mountain":
+            e["transform_3d"]["scale"] = [big, big, 1]
+    out += [thing("snow", sprite("white.png", 60, 4, 0, tint=[0.62, 0.72, 0.95, 1]), x, 0.0), thing("menu", script(source, who, **properties)), edges_dark()]
+    for part in parts:
+        out += part if isinstance(part, list) else [part]
+    return scene(name, out)
+
+
+def little_hare(x, pose="idle-0"):
+    size = 30 * PX
+    return thing("page-hare", {**sprite(f"hare.png#{pose}", size, size, 6), **clips("idle", idle=(["idle-0", "idle-1", "idle-0", "idle-3", "idle-0", "idle-2"], 0.42)), **light(WARM, 1.3, 6.5)}, x, 2.0 + size / 2 - 0.1)
+
+
+def lamp_at(x, lit):
+    return thing(f"page-lamp-{x}", {**sprite(f"lamp.png#{'lit' if lit else 'dead'}", 1.75, 4.75, 2, oy=2.375 - PX), **(light(WARM, 1.3, 7, 3.6, 1.8) if lit else {})}, x, 2.0)
+
+
+def title():
+    return page("Tinderfoot", "Title", picture("logo", "logo", 1.62, 1.62 * 0.1445, 0, 0.56),
+                words("tagline", "ONE WARM HARE. A WINTER THAT GOT UP.", 0.062, 0, 0.34, PALE),
+                button("play", "PLAY", 0.66, 0.16, 0, 0.1, 0.09, first=True),
+                button("settings", "SETTINGS", 0.66, 0.13, 0, -0.08, 0.066),
+                button("new", "NEW GAME", 0.9, 0.13, 0, -0.235, 0.066),
+                button("quit", "QUIT", 0.66, 0.13, 0, -0.39, 0.066),
+                lamp_at(3.0, False), lamp_at(17.5, False), little_hare(5.6))
+
+
+def settings():
+    return page("Settings", "Settings", panel("back-panel", 1.5, 1.1), words("heading", "SETTINGS", 0.12, 0, 0.38, EMBER_TEXT),
+                slider("music", "MUSIC", 0.18), slider("effects", "SOUNDS", 0.03), button("motion", "SCREEN SHAKE: ON", 0.94, 0.13, 0, -0.15, 0.062),
+                button("back", "BACK", 0.5, 0.13, 0, -0.36, 0.066))
+
+
+def pause():
+    return page("Pause", "Pause", panel("back-panel", 1.1, 1.3), words("heading", "A MOMENT'S REST", 0.09, 0, 0.47, EMBER_TEXT),
+                button("resume", "BACK TO IT", 0.8, 0.15, 0, 0.24, 0.075, first=True), button("map", "MAP", 0.8, 0.13, 0, 0.05, 0.062),
+                button("settings", "SETTINGS", 0.8, 0.13, 0, -0.12, 0.062), button("leave", "SAVE AND LEAVE", 0.8, 0.13, 0, -0.29, 0.062))
+
+
+def ending(levels):
+    """It has lain down by the fire. It fills the sky, and it is asleep."""
+    fire = thing("end-hearth", {**sprite("hearth.png#lit-0", 4, 4, 3), **clips("lit", lit=([f"lit-{k}" for k in range(4)], 0.1)), **light(WARM, 2.4, 11, 0, 2)}, 8.6, 3.92)
+    return page("Every hearth", "Ending", words("heading", "EVERY HEARTH IS LIT", 0.14, 0, 0.68, EMBER_TEXT),
+                [words(f"tale-{i}", line, 0.062, 0, 0.5 - i * 0.085, CREAM) for i, line in enumerate((
+                    "IT NEVER HATED THE FIRES. IT WAS COLD.", "IT HAD COME ALL THAT WAY TO SIT BY ONE.", "NOW IT SLEEPS, WITH ITS BACK TO THE WIND,", "AND THE HARE SLEEPS IN THE LEE OF IT."))],
+                words("tally", "", 0.062, 0, 0.1, PALE), words("tally-hurts", "", 0.062, 0, 0.02, PALE),
+                button("title", "THE END", 0.6, 0.14, 0, -0.14, 0.07, first=True),
+                fire, little_hare(5.6, "idle-2"), lamp_at(1.6, True), lamp_at(18.4, True), near=2.0, big=1.35, hearts_in_all=sum(len(a.hearts) for a in levels), keepsakes_in_all=len(KEEPSAKES))
+
+
+# --- The map --------------------------------------------------------------
+
+T = 0.1  # how big a tile is on the map
+
+
+def map_page(areas):
+    """What has been seen of the world: a square for every sixteen tiles by twelve, to be looked over by moving the camera."""
+    mark = lambda **k: script("map", "Mark", **k)  # noqa: E731
+    out = [camera(), *world("watch")]
+    out[0]["components"]["sindri.camera"]["vertical_size"] = 13
+    out.append(thing("map-light", {}))
+
+    def on_map(id_, texture, area, x, y, w, h, layer, seen, **more):
+        out.append(thing(id_, {**sprite(texture, w, h, layer, unlit=True, tint=[1, 1, 1, 0]), **mark(seen=seen, **more)}, (area.corner[0] + x) * T, (area.corner[1] + y) * T))
+
+    def square(area, x, y):
+        cell = int(x // CELL[0]), int(min(y // CELL[1], -(-area.height // CELL[1]) - 1))
+        return f"seen_{area.number}_{cell[0]}_{cell[1]}"
+
+    for area in areas:
+        for c, r in art.map_cells(area, CELL):
+            on_map(f"cell-{area.number}-{c}-{r}", f"map.png#{area.slug}-{c}-{r}", area, (c + 0.5) * CELL[0], (r + 0.5) * CELL[1], CELL[0] * T, CELL[1] * T, 1, f"seen_{area.number}_{c}_{r}")
+        for i, (x, y) in enumerate(area.hearts):
+            on_map(f"map-heart-{area.number}-{i}", "heart.png", area, x, y, 0.42, 0.42, 5, square(area, x, y), gone=f"heart_{area.number}_{i}")
+        if area.hearth:
+            x, y = area.hearth
+            on_map(f"map-hearth-{area.number}", "map-hearth.png", area, x, y + 1.5, 0.6, 0.6, 6, square(area, x, y), lit=f"hearth_{area.number}")
+        out.append(thing(f"map-name-{area.number}", {"sindri.text": {"anchor": "center", "font": TEXT, "font_size": 0.5, "line_height": 0.5, "layer": 8, "text": area.name.upper(), "color": [1, 0.95, 0.84, 0], "line_align": "center",
+                                                                     "outline": {"color": [0.03, 0.03, 0.1, 1], "width": 0.05}}, **script("map", "Name", seen=f"been_{area.number}")},
+                         (area.corner[0] + area.width / 2) * T, (area.corner[1] + area.height) * T + (0.35 if area.slug != "undercroft" else -area.height * T - 0.7)))
+        for e in area.exits:
+            there = areas[[a.slug for a in areas].index(e["to"])]
+            if e["far"] and area.number < there.number:  # a way in the dark
+                a, b = middle_of(area, e), middle_of(there, e["back"])
+                steps = int(max(abs(b[0] - a[0]), abs(b[1] - a[1])) / 9)
+                for i in range(1, steps):
+                    k = i / steps
+                    out.append(thing(f"far-{area.number}-{there.number}-{i}", {**sprite("white.png", 0.14, 0.14, 2, unlit=True, tint=[1, 1, 1, 0]), **mark(seen=f"been_{there.number}")}, (a[0] + (b[0] - a[0]) * k) * T, (a[1] + (b[1] - a[1]) * k) * T))
+    out.append(thing("map-hare", sprite("hud-cinder.png", 0.7, 0.82, 9, unlit=True)))
+    out.append(thing("map-mountain", sprite("mountain.png", 9.2, 5.4, -1, unlit=True, tint=[1, 1, 1, 0])))
+    out += [thing("map", script("map", "Map", tile=T, hearts_in_all=sum(len(a.hearts) for a in areas), areas=len(areas))), edges_dark(),
+            words("heading", "", 0.085, 0, 0.9, EMBER_TEXT), words("map-time", "", 0.052, 0, 0.81, PALE), words("map-how", "", 0.05, 0, -0.93, PALE)]
+    for i, slug in enumerate(HEARTHS):
+        area = next(a for a in areas if a.slug == slug)
+        n, y = area.number, 0.56 - i * 0.15
+        row = button(f"go-{n}", area.name.upper(), 0.86, 0.125, 0.52, y, 0.056)
+        for e in row:
+            next(iter(v for k, v in e["components"].items() if k.startswith("sindri.ui") and "anchor" in v))["anchor"] = "left"
+        row[0]["components"].update(script("map", "TravelTo", x=area.hearth[0], y=round(area.hearth[1] - 0.06, 3)))
+        row[1]["id"] = row[1]["name"] = f"go-label-{n}"
+        out += row
+    for i, kind in enumerate(GIFTS):
+        out.append(picture(f"can-{i}", f"gift-{kind}", 0.13, 0.13, 0.14 + i * 0.17, 0.16, "bottom_left", layer=96))
+        out.append(words(f"can-label-{i}", kind.upper(), 0.04, 0.14 + i * 0.17, 0.075, PALE, "bottom_left", layer=97))
+    for name, label, at in (("back", "BACK", -0.3), ("zoom", "ALL OF IT", -0.83)):
+        b = button(name, label, 0.48, 0.13, at, 0.12, 0.062, first=name == "back")
+        for e in b:
+            next(v for k, v in e["components"].items() if k.startswith("sindri.ui") and "anchor" in v)["anchor"] = "bottom_right"
+        out += b
+    return scene("Map", out)
+
+
+def middle_of(area, way):
+    x, y = area.corner
+    along = (way["low"] + way["high"]) / 2
+    return {"left": (x, y + along), "right": (x + area.width, y + along), "top": (x + along, y + area.height), "bottom": (x + along, y)}[way["side"]]
+
+
+def all_pages(levels):
+    return {"title": title(), "map": map_page(levels), "settings": settings(), "pause": pause(), "ending": ending(levels)}
+
+
+__all__ = ["LAST", "LOOK", "all_pages", "bindings"]

@@ -1,0 +1,83 @@
+// What is said, and by nobody in particular.
+
+// Something said, the first time the hare comes here.
+script Says {
+    @export let words: String = "";
+    @export let more: String = "";
+    @export let key: String = "";
+    @export let half_w: number = 2.0;
+    @export let half_h: number = 2.0;
+    // Not before this has been saved.
+    @export let after: String = "";
+    var said: bool = false;
+
+    fn start() { this.said = Save.flag(this.key, false); }
+
+    fn update(dt: number) {
+        if this.said || Run.reading || Run.leaving { return; }
+        let p = this.transform.position;
+        if abs(Run.x - p.x) > this.half_w || abs(Run.y - p.y) > this.half_h { return; }
+        if this.after != "" && !Save.flag(this.after, false) { return; }
+        this.said = true;
+        Save.set_flag(this.key, true);
+        Voice.on(World.find("voice")).say(this.words, this.more);
+    }
+}
+
+// The words themselves: two lines at the foot of the picture, that come and go
+// like breath. They wait their turn.
+script Voice {
+    var first: String = "";
+    var second: String = "";
+    var next_first: String = "";
+    var next_second: String = "";
+    var since: number = 99.0;
+    var lasts: number = 0.0;
+
+    fn say(words: String, more: String) {
+        if this.since < this.lasts {
+            this.next_first = words;
+            this.next_second = more;
+            this.lasts = min(this.lasts, max(this.since + 0.6, 3.2));
+            return;
+        }
+        begin(words, more);
+    }
+
+    fn begin(words: String, more: String) {
+        this.first = words;
+        this.second = more;
+        this.since = 0.0;
+        this.lasts = 4.6;
+        if more != "" { this.lasts = 6.4; }
+        Ui.set_text(World.find("voice-0"), words);
+        Ui.set_text(World.find("voice-1"), more);
+    }
+
+    fn update(dt: number) {
+        this.since += dt;
+        if this.since > this.lasts && this.next_first != "" {
+            begin(this.next_first, this.next_second);
+            this.next_first = "";
+            this.next_second = "";
+        }
+        let camera = World.find("Camera").transform.position;
+        // Smaller on a screen that is held upright.
+        let size = Run.seen / 13.0;
+        let fits = min(1.0, Viewport.aspect * 0.9);
+        var foot: number = -4.6;
+        if this.second == "" { foot = -5.0; }
+        line("voice-0", camera.x, camera.y + (foot) * size, size, fits, this.since);
+        line("voice-1", camera.x, camera.y + (foot - 0.95 * fits) * size, size, fits, this.since - 1.3);
+    }
+
+    fn line(name: String, x: number, y: number, size: number, fits: number, since: number) {
+        let words = World.find(name);
+        words.transform.position.x = x;
+        words.transform.position.y = y;
+        words.world_text.font_size = 0.82 * size * fits;
+        let come = clamp(since / 0.9, 0.0, 1.0);
+        let go = clamp((this.lasts - this.since) / 0.9, 0.0, 1.0);
+        words.world_text.color = Color(1.0, 0.93, 0.8, min(come, go));
+    }
+}
