@@ -12,10 +12,14 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | bellwood-mid | 1280×448 | 1 | size | The Bell Wood | **by hand**  |
 | bellwood-near | 1280×448 | 1 | size | The Bell Wood | **by hand**  |
 | bellwood-sky | 640×400 | 1 | size | The Bell Wood | **by hand**  |
-| caves-far | 1280×448 | 1 | size | Glass Hollow, The Long Drip |  |
-| caves-mid | 1280×448 | 1 | size | Glass Hollow, The Long Drip |  |
-| caves-near | 1280×448 | 1 | size | Glass Hollow, The Long Drip |  |
-| caves-sky | 640×400 | 1 | size | Glass Hollow, The Long Drip |  |
+| caves-far | 1280×448 | 1 | size | Glass Hollow | **by hand**  |
+| caves-mid | 1280×448 | 1 | size | Glass Hollow | **by hand**  |
+| caves-near | 1280×448 | 1 | size | Glass Hollow | **by hand**  |
+| caves-sky | 640×400 | 1 | size | Glass Hollow | **by hand**  |
+| drip-far | 1280×448 | 1 | size | The Long Drip | **by hand**  |
+| drip-mid | 1280×448 | 1 | size | The Long Drip | **by hand**  |
+| drip-near | 1280×448 | 1 | size | The Long Drip | **by hand**  |
+| drip-sky | 640×400 | 1 | size | The Long Drip | **by hand**  |
 | frostwood-far | 1280×448 | 1 | size | The Crossing, The Icebound Mill | **by hand**  |
 | frostwood-mid | 1280×448 | 1 | size | The Crossing, The Icebound Mill | **by hand**  |
 | frostwood-near | 1280×448 | 1 | size | The Crossing, The Icebound Mill | **by hand**  |
@@ -83,7 +87,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | moth | 12×12 | 6 × 1: cold-0 to 2, warm-0 to 2 | frames | The Undercroft |  |
 | moth-lamp | 16×40 | 2 × 1: dead, lit | frames | The Undercroft |  |
 | quilt | 128×96 | 28 × 3: 84 of them, named in assets/textures | frames | The Undercroft |  |
-| small | 32×32 | 11 × 1: grass-0 to 2, bush, crystal-0 to 1, valve, boulder, flower-0 to 1, turf | frames | every area | each stands on the ground by itself |
+| small | 32×32 | 11 × 1: grass-0 to 2, bush, crystal-0 to 1, valve, boulder, flower-0 to 1, turf | frames | every area | **by hand** each stands on the ground by itself |
 | stoker | 128×96 | 28 × 3: 84 of them, named in assets/textures | frames | Cold Works |  |
 | wisp | 22×24 | 4 × 1: drift-0 to 3 | frames | Glass Hollow, The Long Drip, Cold Works, The Last Hearth |  |
 
@@ -100,7 +104,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-bench-out | 44×22 | 1 | frames | First Frost, The Crossing, The Lamp Road, The Long Watch, 1 more | **by hand**  |
 | prop-bench-out-bare | 44×22 | 1 | frames | Where It Lay |  |
 | prop-blackboard | 62×38 | 1 | frames | Hearthwick |  |
-| prop-boat | 66×30 | 1 | frames | Glass Hollow, The Lamp Road, Still Water |  |
+| prop-boat | 66×30 | 1 | frames | Glass Hollow, The Lamp Road, Still Water | **by hand**  |
 | prop-boat-bare | 66×30 | 1 | frames | The Undercroft, Where It Lay |  |
 | prop-boiler | 180×190 | 1 | frames | Cold Works | comes with boiler-alight |
 | prop-bridge-end | 56×46 | 1 | frames | The Lamp Road |  |
@@ -133,6 +137,9 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-heave-0 | 76×52 | 1 | frames | First Frost | **by hand**  |
 | prop-heave-1 | 112×78 | 1 | frames | First Frost | **by hand**  |
 | prop-hut | 108×84 | 1 | frames | The Bell Wood | **by hand**  |
+| prop-ice-saw | 30×38 | 1 | frames | Glass Hollow | **by hand**  |
+| prop-ice-sledge | 72×23 | 1 | frames | Glass Hollow | **by hand**  |
+| prop-ice-tongs | 36×42 | 1 | frames | Glass Hollow | **by hand**  |
 | prop-ladder | 16×176 | 1 | frames | First Frost, Glass Hollow, The Icebound Mill, The Bell Wood, 3 more |  |
 | prop-ladder-bare | 16×176 | 1 | frames | The Undercroft |  |
 | prop-ladle | 72×120 | 1 | frames | Cold Works |  |
@@ -222,7 +229,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | halo | 112×112 | 1 | frames | First Frost, The Long Watch, Still Water | white: it is tinted |
 | heart | 16×16 | 1 | frames | every area |  |
 | hud-cinder | 12×14 | 1 | shape | every area |  |
-| ice | 32×32 | 1 | size | First Frost, The Crossing, Glass Hollow, The Long Drip, 10 more |  |
+| ice | 32×32 | 1 | size | First Frost, The Crossing, Glass Hollow, The Long Drip, 10 more | **by hand**  |
 | keepsake-boot | 24×24 | 1 | shape | Where It Lay |  |
 | keepsake-candle | 24×24 | 1 | shape | The Undercroft |  |
 | keepsake-drawing | 24×24 | 1 | shape | Hearthwick |  |
@@ -235,7 +242,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | keepsake-tongue | 24×24 | 1 | shape | The Bell Wood |  |
 | kiln | 150×84 | 1 | frames | First Frost | **by hand** comes with kiln-glow |
 | kiln-glow | 150×84 | 1 | frames | First Frost | **by hand** comes with kiln |
-| ledge-caves | 48×12 | 1 | size | Glass Hollow, The Long Drip, The Undercroft, Still Water |  |
+| ledge-caves | 48×12 | 1 | size | Glass Hollow, The Long Drip, The Undercroft, Still Water | **by hand**  |
 | ledge-frostwood | 48×12 | 1 | size | First Frost, The Crossing, The Icebound Mill, The Keeper's House, 4 more |  |
 | ledge-meadow | 48×12 | 1 | size | Where It Lay |  |
 | ledge-peak | 48×12 | 1 | size | The Last Hearth |  |
@@ -289,7 +296,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | speck-puff | 8×8 | 1 | shape | every area | tinted by what lets it go |
 | speck-shard | 8×8 | 1 | shape | First Frost, The Crossing, Glass Hollow, The Long Drip, 10 more | tinted by what lets it go |
 | speck-spark | 8×8 | 1 | shape | every area | tinted by what lets it go |
-| thin-ice | 48×12 | 1 | size | First Frost, Glass Hollow, The Last Hearth, The Lamp Road, 3 more |  |
+| thin-ice | 48×12 | 1 | size | First Frost, Glass Hollow, The Last Hearth, The Lamp Road, 3 more | **by hand**  |
 | toadstool | 24×16 | 1 | frames | The Icebound Mill, The Last Hearth, Where It Lay |  |
 | wheel-ice | 152×152 | 1 | frames | The Icebound Mill | **by hand** comes with mill-wheel |
 
@@ -301,8 +308,8 @@ Laid by `tools/land.py` for each area, from the pieces in `art/ground` if it has
 |---|---|---|---|
 | First Frost | frostwood | back, end, indoor-0, indoor-1, indoor-2, rock, timber, top-0, top-1, top-2, wall | 132×40 |
 | The Crossing | frostwood | back, end, indoor-0, indoor-1, indoor-2, rock, timber, top-0, top-1, top-2, wall | 56×76 |
-| Glass Hollow | caves | none: all drawn | 134×44 |
-| The Long Drip | caves | none: all drawn | 46×82 |
+| Glass Hollow | caves | deep, end, icicle-0, icicle-1, rock, top-0, top-1, top-2, top-3, under, wall | 134×44 |
+| The Long Drip | caves | deep, end, icicle-0, icicle-1, rock, top-0, top-1, top-2, top-3, under, wall | 46×82 |
 | Cold Works | works | none: all drawn | 136×92 |
 | The Icebound Mill | frostwood | back, end, indoor-0, indoor-1, indoor-2, rock, timber, top-0, top-1, top-2, wall | 156×29 |
 | The Last Hearth | peak | none: all drawn | 40×120 |
