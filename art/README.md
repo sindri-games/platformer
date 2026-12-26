@@ -1,0 +1,89 @@
+# Drawing for Tinderfoot by hand
+
+Every picture in the game is drawn by a script, until there is one here. What is
+here always wins. Nothing else has to change: put a PNG in, run the build, look.
+
+    python3 tools/build.py --area road    # one area's ground and sky, and every other picture: while drawing
+    python3 tools/build.py                # all of it: before committing, with what it writes
+
+The build stops, and says why, if something here does not fit. Taking a picture
+out again brings the drawn one back. `LIST.md` is every picture there is: how
+large, how many frames, and where it is seen. The pictures as they are now are in
+`assets/textures`, which is written by the build: start from a copy, and never
+draw there.
+
+Sixteen pixels are a tile, and the hare is under two tiles high to its ears. One
+pixel is the same size everywhere, so do not draw something small and have it
+stretched. Draw in daylight: the dark is added by the game, and only fire is warm.
+
+## `pictures/`: in place of one there is
+
+`pictures/lamp.png` replaces `lamp` in the list, everywhere it is seen.
+
+- **Size.** What the list says it *keeps* has to be the same. Where that is only
+  its frames, it can be larger or smaller: what stands keeps its feet where they
+  were, and what hangs keeps its top.
+- **Frames** are in the order the list gives, each as large as the next, with
+  nothing between them.
+- **What stands** stands on the bottom edge of its picture, with nothing empty
+  under it. Leave what is round it clear.
+- **Strips** (`-far`, `-mid`, `-near`) go round, so the left edge carries on from
+  the right. `-sky` stands still.
+- **Light.** If it gives light, that moves with its size. To say just where,
+  put `lamp.json` beside it, in pixels of one frame from its top left:
+  `{"light": [20, 19], "sparks": [20, 19]}`.
+- **Relief.** `lamp_n.png`, a normal map of the same size, if firelight should
+  catch on it. OpenGL's way up: green is up.
+- Pictures the list says come with each other are laid one over the other, and
+  have to be replaced together.
+
+`prop-NAME-bare` is NAME where it does not snow. It is drawn separately.
+
+## `scenery/`: something new
+
+`scenery/pine-great.png` is a new kind of scenery. Stand it anywhere with a line
+at the end of an area in `levels/`, in tiles from the bottom left:
+
+    scenery pine-great 24 12
+
+`{"layer": -4}` in `pine-great.json` says how far back it is. The ground is 0 and
+the hare 6. Under 0 is behind the ground, and -2 is what it is if nothing says.
+Keep what is in front of the hare small, and rooted in something.
+
+## A sky of its own
+
+`sky: NAME` at the top of an area in `levels/` gives it `NAME-sky`, `NAME-far`,
+`NAME-mid` and `NAME-near` from `pictures/`, all four. Without it an area has its
+region's, which others may share.
+
+## `ground/`: what an area stands on
+
+The ground is laid from the shape of the area in `levels/`, so it is not drawn as
+one picture. Draw pieces, in a folder named for the area's `region`, or for its
+`ground: NAME` if it should not share them. The build lays them along every
+surface there is, and again when the shape changes. Any that are missing stay as
+the script draws them, so they can be drawn one at a time.
+
+| Piece | What it is |
+|---|---|
+| `rock.png` | what the ground is made of, any size, repeating both ways. `rock_n.png` is its normal map |
+| `deep.png` | what it goes over to further in, repeating. Without it, darkness |
+| `detail-….png` | single things in the rock here and there: a root, a bone. `{"often": 0.5}` |
+| `top-….png` | what lies on it. As many as you like, all one size, laid side by side in no order, so each has to meet every other at both ends |
+| `indoor-….png` | the same, under a roof. Without it, `top` and thinner |
+| `end.png` | where a top ends at a drop, for the right-hand side: turned round for the left. `{"over": 6}` is how many pixels of it stick out |
+| `wall.png` | down the right-hand face of it, repeating downwards: turned round for the left |
+| `under.png` | along the underside, repeating sideways |
+| `timber.png` | boards that are as solid as ground, repeating both ways |
+| `icicle-….png` | 16×16, pointing up: turned for walls and roofs. It hurts, and has to look it |
+| `back.png` | the far wall of a cave, repeating both ways |
+
+`{"surface": 4}` beside a `top`, an `indoor` or an `end` says the ground begins 4
+pixels down it, and what is above sticks up into the air: grass, or drifts. What
+is stood on is always the edge of the tile, so nothing should look solid above it.
+
+## Before it goes in
+
+Play the area, or take pictures of it, on a wide screen and on a phone held
+upright (`sindri play run . --scene road.scene --shots DIR`). Nothing may hide
+the hare, an icicle or a foe, and what hurts must stand out from what does not.

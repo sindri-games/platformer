@@ -10,7 +10,7 @@ import quilt
 import stoker
 from land import CHUNK
 from levels import CELL, GIFTS, HEARTHS, KEEPSAKES, LAST
-from props import MEMORIES, SCENERY, spyglass
+from props import MEMORIES, NEW, SCENERY, spyglass
 from scenes import (CREAM, DUST, EMBER_TEXT, FROST, GROUND, ICE_BIT, PALE, PX, TEXT, WARM, bindings, box, braziers, button, camera, clips, flecks, hare, hints, light, nine, panel, picture, plate, scene,
                     script, sprite, thing, thumb_pads, ways_out, words, workings)
 
@@ -344,7 +344,7 @@ def scenery(level):
             also = {**script("alive", "Sheds", up=h * 0.7), **flecks("speck-puff", max=70, lifetime=1.5, speed=0.8, direction=270, spread=70, shape="box", shape_size=[w * 0.7, h * 0.4], offset=[0, h * 0.2], gravity=[0, -5], drag=0.6, size=0.3, size_end=0.14, colors=DUST)}
         if s["kind"] == "window-lamp":
             out.append(thing(f"glow-{i}", {**sprite("halo.png", 9, 9, 1, unlit=True, tint=[1, 0.72, 0.36, 0.34]), **light(WARM, 1.7, 9)}, s["x"], s["y"] + 0.9))
-        out.append(thing(f"scenery-{i}", {**also, **sprite(f"prop-{s['kind']}{'-bare' if level.region in BARE else ''}.png", w, h, layer, oy=h / 2 - PX, **more)}, s["x"], s["y"], sx=-1 if i % 2 and s["kind"] in ("pine-dead", "trunk-great", "tree-green") else 1))
+        out.append(thing(f"scenery-{i}", {**also, **sprite(f"prop-{s['kind']}{'-bare' if level.region in BARE and s['kind'] not in NEW else ''}.png", w, h, layer, oy=h / 2 - PX, **more)}, s["x"], s["y"], sx=-1 if i % 2 and s["kind"] in ("pine-dead", "trunk-great", "tree-green") else 1))
     return out
 
 

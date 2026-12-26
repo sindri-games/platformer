@@ -1,0 +1,309 @@
+# Every picture in the game
+
+Written by `python3 tools/build.py`: do not change it here. `art/README.md` is how to replace one.
+
+**Keeps** is what one drawn by hand has to have the same of: its *size*, its *shape* (the same proportions), or only its *frames*, and then it can be as large as it likes.
+
+## The sky and what is far off
+
+| Picture | One frame | Frames | Keeps | Seen in | |
+|---|---|---|---|---|---|
+| bellwood-far | 1280×448 | 1 | size | The Bell Wood |  |
+| bellwood-mid | 1280×448 | 1 | size | The Bell Wood |  |
+| bellwood-near | 1280×448 | 1 | size | The Bell Wood |  |
+| bellwood-sky | 640×400 | 1 | size | The Bell Wood |  |
+| caves-far | 1280×448 | 1 | size | Glass Hollow, The Long Drip |  |
+| caves-mid | 1280×448 | 1 | size | Glass Hollow, The Long Drip |  |
+| caves-near | 1280×448 | 1 | size | Glass Hollow, The Long Drip |  |
+| caves-sky | 640×400 | 1 | size | Glass Hollow, The Long Drip |  |
+| frostwood-far | 1280×448 | 1 | size | The Crossing, The Icebound Mill |  |
+| frostwood-mid | 1280×448 | 1 | size | The Crossing, The Icebound Mill |  |
+| frostwood-near | 1280×448 | 1 | size | The Crossing, The Icebound Mill |  |
+| frostwood-sky | 640×400 | 1 | size | The Crossing, The Icebound Mill |  |
+| lake-far | 1280×448 | 1 | size | Still Water |  |
+| lake-mid | 1280×448 | 1 | size | Still Water |  |
+| lake-near | 1280×448 | 1 | size | Still Water |  |
+| lake-sky | 640×400 | 1 | size | Still Water |  |
+| meadow-far | 1280×448 | 1 | size | Where It Lay |  |
+| meadow-mid | 1280×448 | 1 | size | Where It Lay |  |
+| meadow-near | 1280×448 | 1 | size | Where It Lay |  |
+| meadow-sky | 640×400 | 1 | size | Where It Lay |  |
+| peak-far | 1280×448 | 1 | size | The Last Hearth |  |
+| peak-mid | 1280×448 | 1 | size | The Last Hearth |  |
+| peak-near | 1280×448 | 1 | size | The Last Hearth |  |
+| peak-sky | 640×400 | 1 | size | The Last Hearth |  |
+| snowfield-far | 1280×448 | 1 | size | The Keeper's House, The Lamp Road, the ending page, the pause page, the settings page |  |
+| snowfield-mid | 1280×448 | 1 | size | The Keeper's House, The Lamp Road, the ending page, the pause page, the settings page |  |
+| snowfield-near | 1280×448 | 1 | size | The Keeper's House, The Lamp Road, the ending page, the pause page, the settings page |  |
+| snowfield-sky | 640×400 | 1 | size | The Keeper's House, The Lamp Road, the ending page, the pause page, the settings page |  |
+| torn-far | 1280×448 | 1 | size | First Frost |  |
+| torn-mid | 1280×448 | 1 | size | First Frost |  |
+| torn-near | 1280×448 | 1 | size | First Frost |  |
+| torn-sky | 640×400 | 1 | size | First Frost |  |
+| undercroft-far | 1280×448 | 1 | size | The Undercroft |  |
+| undercroft-mid | 1280×448 | 1 | size | The Undercroft |  |
+| undercroft-near | 1280×448 | 1 | size | The Undercroft |  |
+| undercroft-sky | 640×400 | 1 | size | The Undercroft |  |
+| village-far | 1280×448 | 1 | size | Hearthwick |  |
+| village-mid | 1280×448 | 1 | size | Hearthwick | comes with village-mid-lit, village-mid-smoke |
+| village-mid-lit | 1280×448 | 1 | size | Hearthwick | comes with village-mid, village-mid-smoke |
+| village-mid-smoke | 1280×448 | 1 | size | Hearthwick | comes with village-mid, village-mid-lit |
+| village-near | 1280×448 | 1 | size | Hearthwick | comes with village-near-lit, village-near-smoke |
+| village-near-lit | 1280×448 | 1 | size | Hearthwick | comes with village-near, village-near-smoke |
+| village-near-smoke | 1280×448 | 1 | size | Hearthwick | comes with village-near, village-near-lit |
+| village-sky | 640×400 | 1 | size | Hearthwick |  |
+| watch-far | 1280×448 | 1 | size | The Long Watch |  |
+| watch-mid | 1280×448 | 1 | size | The Long Watch |  |
+| watch-near | 1280×448 | 1 | size | The Long Watch |  |
+| watch-sky | 640×400 | 1 | size | The Long Watch |  |
+| works-far | 1280×448 | 1 | size | Cold Works |  |
+| works-mid | 1280×448 | 1 | size | Cold Works |  |
+| works-near | 1280×448 | 1 | size | Cold Works |  |
+| works-sky | 640×400 | 1 | size | Cold Works |  |
+
+## What moves, and what does something
+
+| Picture | One frame | Frames | Keeps | Seen in | |
+|---|---|---|---|---|---|
+| brazier | 24×40 | 5 × 1: cold, lit-0 to 3 | frames | every area |  |
+| cinder | 12×14 | 6 × 1: burn-0 to 5 | frames | First Frost, The Crossing, Glass Hollow, The Long Drip, 10 more |  |
+| coal | 20×20 | 4 × 1: burn-0 to 3 | frames | Glass Hollow, The Last Hearth, Still Water |  |
+| crow | 26×22 | 7 × 1: sit, peck, doze, fly-0 to 3 | frames | First Frost, The Crossing, The Icebound Mill, The Keeper's House, 4 more |  |
+| dead-coal | 20×20 | 2 × 1: dead, lit | frames | Cold Works |  |
+| dog | 64×48 | 24 × 3: 72 of them, named in assets/textures | frames | The Icebound Mill, Hearthwick |  |
+| finch | 26×22 | 7 × 1: sit, peck, doze, fly-0 to 3 | frames | The Crossing, Glass Hollow, The Long Drip, The Icebound Mill, 3 more |  |
+| flare | 40×40 | 4 × 1: burn-0 to 3 | frames | every area |  |
+| frostling | 22×20 | 4 × 1: walk-0 to 3 | frames | First Frost, The Crossing, Glass Hollow, The Long Drip, 3 more |  |
+| gifts | 24×24 | 4 × 1: dash, claws, spark, coat | frames | First Frost, The Long Drip, Cold Works, The Undercroft |  |
+| hare | 32×32 | 23 × 2: idle-0 to 3, run-0 to 7, jump, hang, fall, land, dash, cling, proud, puff, doze-0 to 1, flare, spent-idle-0 to 3, spent-run-0 to 7, spent-jump, spent-hang, spent-fall, spent-land, spent-dash, spent-cling, spent-proud, spent-puff, spent-doze-0 to 1, spent-flare | size | every area | the hare: everything about how it moves is timed to it |
+| hearth | 64×64 | 5 × 1: cold, lit-0 to 3 | frames | The Crossing, Glass Hollow, The Long Drip, Cold Works, 4 more, the ending page |  |
+| house-fire | 48×40 | 4 × 1: lit-0 to 3 | frames | Cold Works, The Keeper's House, Hearthwick, The Undercroft |  |
+| lamp | 28×76 | 2 × 1: dead, lit | frames | The Keeper's House, The Lamp Road, Hearthwick, the ending page, the title page |  |
+| map | 16×12 | 16 × 45: 720 of them, named in assets/textures | size | the map page | one cell of each area to a frame |
+| moth | 12×12 | 6 × 1: cold-0 to 2, warm-0 to 2 | frames | The Undercroft |  |
+| moth-lamp | 16×40 | 2 × 1: dead, lit | frames | The Undercroft |  |
+| quilt | 128×96 | 28 × 3: 84 of them, named in assets/textures | frames | The Undercroft |  |
+| small | 32×32 | 11 × 1: grass-0 to 2, bush, crystal-0 to 1, valve, boulder, flower-0 to 1, turf | frames | every area | each stands on the ground by itself |
+| stoker | 128×96 | 28 × 3: 84 of them, named in assets/textures | frames | Cold Works |  |
+| wisp | 22×24 | 4 × 1: drift-0 to 3 | frames | Glass Hollow, The Long Drip, Cold Works, The Last Hearth |  |
+
+## What stands about
+
+| Picture | One frame | Frames | Keeps | Seen in | |
+|---|---|---|---|---|---|
+| prop-banners | 96×76 | 1 | frames | Hearthwick |  |
+| prop-beacon | 44×40 | 1 | frames | Hearthwick |  |
+| prop-beacon-down | 35×42 | 1 | frames | First Frost |  |
+| prop-bed | 62×34 | 1 | frames | First Frost, The Keeper's House |  |
+| prop-bed-bare | 62×34 | 1 | frames | The Undercroft |  |
+| prop-bench | 70×44 | 1 | frames | Cold Works, The Keeper's House |  |
+| prop-bench-out | 44×22 | 1 | frames | First Frost, The Crossing, The Lamp Road, The Long Watch, 1 more |  |
+| prop-bench-out-bare | 44×22 | 1 | frames | Where It Lay |  |
+| prop-blackboard | 62×38 | 1 | frames | Hearthwick |  |
+| prop-boat | 66×30 | 1 | frames | Glass Hollow, The Lamp Road, Still Water |  |
+| prop-boat-bare | 66×30 | 1 | frames | The Undercroft, Where It Lay |  |
+| prop-boiler | 180×190 | 1 | frames | Cold Works | comes with boiler-alight |
+| prop-bridge-end | 56×46 | 1 | frames | The Lamp Road |  |
+| prop-cards | 54×46 | 1 | frames | Cold Works |  |
+| prop-cart | 74×46 | 1 | frames | First Frost, Glass Hollow, The Icebound Mill, The Lamp Road, 2 more |  |
+| prop-cart-bare | 74×46 | 1 | frames | Where It Lay |  |
+| prop-chimney | 34×44 | 1 | frames | The Keeper's House, Hearthwick |  |
+| prop-clock | 22×78 | 1 | frames | Cold Works, The Keeper's House |  |
+| prop-clock-bare | 22×78 | 1 | frames | Where It Lay |  |
+| prop-coal-heap | 76×30 | 1 | frames | First Frost, Cold Works |  |
+| prop-coats | 66×34 | 1 | frames | First Frost, Cold Works, Hearthwick |  |
+| prop-coats-bare | 66×34 | 1 | frames | The Undercroft |  |
+| prop-cot | 34×34 | 1 | frames | The Keeper's House |  |
+| prop-cot-bare | 34×34 | 1 | frames | The Undercroft, Where It Lay |  |
+| prop-counter | 76×26 | 1 | frames | Hearthwick |  |
+| prop-cradle | 34×24 | 1 | frames | The Keeper's House |  |
+| prop-cradle-bare | 34×24 | 1 | frames | Where It Lay |  |
+| prop-desk | 34×24 | 1 | frames | Hearthwick |  |
+| prop-dresser | 44×70 | 1 | frames | The Keeper's House |  |
+| prop-dresser-bare | 44×70 | 1 | frames | Where It Lay |  |
+| prop-fence | 88×24 | 1 | frames | First Frost, The Icebound Mill, The Keeper's House, The Lamp Road, 1 more |  |
+| prop-flowers | 72×26 | 1 | shape |  |  |
+| prop-flowers-bare | 72×26 | 1 | frames | Where It Lay |  |
+| prop-gauges | 60×88 | 1 | frames | Cold Works |  |
+| prop-grave | 60×30 | 1 | frames | First Frost, The Last Hearth, The Keeper's House, The Long Watch |  |
+| prop-great-bell | 96×104 | 1 | frames | Hearthwick |  |
+| prop-hearth-old | 84×104 | 1 | frames | The Keeper's House | the fire is put in its mouth |
+| prop-hearth-old-bare | 84×104 | 1 | frames | The Undercroft |  |
+| prop-heave-0 | 76×52 | 1 | frames | First Frost |  |
+| prop-heave-1 | 112×78 | 1 | frames | First Frost |  |
+| prop-hut | 108×84 | 1 | frames | The Bell Wood |  |
+| prop-ladder | 16×176 | 1 | frames | First Frost, Glass Hollow, The Icebound Mill, The Bell Wood, 3 more |  |
+| prop-ladder-bare | 16×176 | 1 | frames | The Undercroft |  |
+| prop-ladle | 72×120 | 1 | frames | Cold Works |  |
+| prop-lamps-hung | 92×34 | 1 | frames | First Frost, Cold Works, The Keeper's House |  |
+| prop-lamps-hung-bare | 92×34 | 1 | frames | The Undercroft |  |
+| prop-lantern | 16×24 | 1 | frames | The Long Watch, Still Water |  |
+| prop-logs | 70×40 | 1 | frames | First Frost |  |
+| prop-long-table | 132×26 | 1 | frames | Cold Works, Hearthwick |  |
+| prop-long-table-bare | 132×26 | 1 | frames | The Undercroft |  |
+| prop-lookout-down | 121×86 | 1 | frames | First Frost |  |
+| prop-milestone | 20×24 | 1 | frames | First Frost, The Lamp Road |  |
+| prop-milestone-bare | 20×24 | 1 | frames | Where It Lay |  |
+| prop-oven | 76×76 | 1 | frames | Hearthwick | the fire is put in its mouth |
+| prop-pine-dead | 144×126 | 1 | frames | The Keeper's House, The Lamp Road, Hearthwick, The Long Watch |  |
+| prop-pine-felled | 146×36 | 1 | frames | First Frost |  |
+| prop-pine-lean | 65×101 | 1 | frames | First Frost |  |
+| prop-pine-snapped | 46×82 | 1 | frames | First Frost |  |
+| prop-pine-snapped-tall | 46×120 | 1 | frames | First Frost |  |
+| prop-pine-whole | 61×112 | 1 | frames | First Frost |  |
+| prop-pots | 56×38 | 1 | frames | Cold Works, The Keeper's House |  |
+| prop-roof-low | 124×40 | 1 | frames | Hearthwick |  |
+| prop-roots-0 | 71×60 | 1 | frames | First Frost |  |
+| prop-roots-1 | 98×84 | 1 | frames | First Frost |  |
+| prop-scratches | 20×60 | 1 | shape |  |  |
+| prop-scratches-bare | 20×60 | 1 | frames | The Undercroft |  |
+| prop-shelves | 58×60 | 1 | frames | Cold Works, Hearthwick |  |
+| prop-signpost | 48×52 | 1 | frames | First Frost, The Crossing, The Icebound Mill, The Lamp Road, 2 more |  |
+| prop-spyglass | 34×34 | 1 | size | The Long Watch | it falls, and lands |
+| prop-spyglass-down | 38×24 | 1 | size | First Frost | it falls, and lands |
+| prop-stool | 16×14 | 1 | frames | First Frost, Cold Works, The Keeper's House |  |
+| prop-stool-bare | 16×14 | 1 | frames | The Undercroft |  |
+| prop-stove | 38×86 | 1 | frames | Hearthwick | the fire is put in its mouth |
+| prop-stump | 26×16 | 1 | frames | First Frost, The Crossing, The Keeper's House, The Lamp Road, 3 more |  |
+| prop-table | 56×26 | 1 | frames | First Frost, The Keeper's House |  |
+| prop-tally | 58×34 | 1 | shape |  |  |
+| prop-tally-bare | 58×34 | 1 | frames | The Undercroft |  |
+| prop-tower-hut | 150×156 | 1 | frames | The Long Watch |  |
+| prop-tree-green | 109×104 | 1 | shape |  |  |
+| prop-tree-green-bare | 109×104 | 1 | frames | Where It Lay |  |
+| prop-trunk | 36×22 | 1 | frames | First Frost, The Icebound Mill, The Keeper's House, The Lamp Road |  |
+| prop-trunk-bare | 36×22 | 1 | frames | The Undercroft, Where It Lay |  |
+| prop-trunk-great | 112×1184 | 1 | frames | The Bell Wood |  |
+| prop-washing | 84×30 | 1 | frames | The Keeper's House |  |
+| prop-washing-bare | 84×30 | 1 | frames | The Undercroft, Where It Lay |  |
+| prop-well | 50×58 | 1 | frames | Hearthwick |  |
+| prop-well-bare | 50×58 | 1 | frames | The Undercroft, Where It Lay |  |
+| prop-window-lamp | 48×50 | 1 | frames | First Frost |  |
+| prop-wreck | 84×30 | 1 | frames | First Frost, The Long Watch |  |
+
+## On the screen
+
+| Picture | One frame | Frames | Keeps | Seen in | |
+|---|---|---|---|---|---|
+| disc | 48×48 | 1 | shape | every area |  |
+| ember-out | 12×14 | 1 | shape | every area |  |
+| gift-claws | 24×24 | 1 | shape | First Frost, The Long Drip, Cold Works, The Undercroft, the map page |  |
+| gift-coat | 24×24 | 1 | shape | First Frost, The Long Drip, Cold Works, The Undercroft, the map page |  |
+| gift-dash | 24×24 | 1 | shape | First Frost, The Long Drip, Cold Works, The Undercroft, the map page |  |
+| gift-spark | 24×24 | 1 | shape | First Frost, The Long Drip, Cold Works, The Undercroft, the map page |  |
+| icon-dash | 24×24 | 1 | shape | every area | white: it is tinted |
+| icon-flare | 24×24 | 1 | shape | every area | white: it is tinted |
+| icon-jump | 24×24 | 1 | shape | every area | white: it is tinted |
+| icon-map | 24×24 | 1 | shape | every area | white: it is tinted |
+| icon-pause | 24×24 | 1 | shape | every area | white: it is tinted |
+| knob | 20×20 | 1 | shape | every area |  |
+| logo | 307×50 | 1 | shape | The Keeper's House, the title page |  |
+| vignette | 320×180 | 1 | size | every area |  |
+
+## Everything else
+
+| Picture | One frame | Frames | Keeps | Seen in | |
+|---|---|---|---|---|---|
+| bell | 26×30 | 1 | frames | The Bell Wood |  |
+| bell-great | 96×104 | 1 | frames | The Bell Wood |  |
+| boiler-alight | 180×190 | 1 | frames | Cold Works | comes with prop-boiler |
+| cloud | 704×224 | 1 | size | First Frost, The Long Watch |  |
+| cup | 24×16 | 1 | frames | First Frost, The Long Drip, Cold Works, The Undercroft |  |
+| eye | 48×24 | 1 | size | First Frost, The Crossing, The Icebound Mill, The Last Hearth, 1 more, the ending page |  |
+| frost-run | 28×20 | 1 | frames | Cold Works, The Icebound Mill |  |
+| grating | 64×10 | 1 | frames | Cold Works |  |
+| halo | 112×112 | 1 | frames | First Frost, The Long Watch, Still Water | white: it is tinted |
+| heart | 16×16 | 1 | frames | every area |  |
+| hud-cinder | 12×14 | 1 | shape | every area |  |
+| ice | 32×32 | 1 | size | First Frost, The Crossing, Glass Hollow, The Long Drip, 10 more |  |
+| keepsake-boot | 24×24 | 1 | shape | Where It Lay |  |
+| keepsake-candle | 24×24 | 1 | shape | The Undercroft |  |
+| keepsake-drawing | 24×24 | 1 | shape | Hearthwick |  |
+| keepsake-glass | 24×24 | 1 | shape | Still Water |  |
+| keepsake-lantern | 24×24 | 1 | shape | Glass Hollow |  |
+| keepsake-mittens | 24×24 | 1 | shape | The Keeper's House |  |
+| keepsake-pole | 24×24 | 1 | shape | The Lamp Road |  |
+| keepsake-recipe | 24×24 | 1 | shape | Hearthwick |  |
+| keepsake-rope | 24×24 | 1 | shape | Hearthwick |  |
+| keepsake-tongue | 24×24 | 1 | shape | The Bell Wood |  |
+| kiln | 150×84 | 1 | frames | First Frost | comes with kiln-glow |
+| kiln-glow | 150×84 | 1 | frames | First Frost | comes with kiln |
+| ledge-caves | 48×12 | 1 | size | Glass Hollow, The Long Drip, The Undercroft, Still Water |  |
+| ledge-frostwood | 48×12 | 1 | size | First Frost, The Crossing, The Icebound Mill, The Keeper's House, 4 more |  |
+| ledge-meadow | 48×12 | 1 | size | Where It Lay |  |
+| ledge-peak | 48×12 | 1 | size | The Last Hearth |  |
+| ledge-works | 48×12 | 1 | size | Cold Works |  |
+| looming | 432×1088 | 1 | size | The Last Hearth, The Long Watch | its eyes open at 138,402 and 294,402 |
+| map-hearth | 16×16 | 1 | frames | the map page |  |
+| memory-bread | 66×18 | 1 | frames | Hearthwick | greys only: a shader makes it light |
+| memory-bread-shelf | 58×60 | 1 | frames | Hearthwick | greys only: a shader makes it light |
+| memory-lamps-lit | 92×34 | 1 | frames | The Keeper's House | greys only: a shader makes it light |
+| memory-lesson | 62×38 | 1 | frames | Hearthwick | greys only: a shader makes it light |
+| memory-quilt | 50×14 | 1 | frames | The Keeper's House | greys only: a shader makes it light |
+| memory-supper | 56×24 | 1 | frames | The Keeper's House | greys only: a shader makes it light |
+| mill-alight | 176×216 | 1 | frames | The Icebound Mill | comes with mill-house |
+| mill-house | 176×216 | 1 | frames | The Icebound Mill | comes with mill-alight |
+| mill-wheel | 152×152 | 1 | frames | The Icebound Mill | comes with wheel-ice |
+| mountain | 736×432 | 1 | size | First Frost, The Crossing, The Icebound Mill, The Keeper's House, 4 more, the map page, the pause page, the settings page | its eyes open at 438,200 and 464,200 |
+| needle | 10×24 | 1 | frames | The Undercroft |  |
+| panel | 24×24 | 1 | size | First Frost, Glass Hollow, The Long Drip, Cold Works, 7 more, the pause page, the settings page |  |
+| pine | 41×76 | 1 | frames | The Crossing, The Icebound Mill |  |
+| plate | 16×16 | 1 | size | every area |  |
+| quilt-shadow | 112×12 | 1 | frames | The Undercroft |  |
+| resting | 896×400 | 1 | size | The Crossing, the ending page | its eyes open at 218,288 and 366,288 |
+| shade-baker | 56×66 | 1 | frames | The Icebound Mill, Hearthwick | greys only: a shader makes it light |
+| shade-bucket | 56×66 | 1 | frames | First Frost, Hearthwick, The Undercroft | greys only: a shader makes it light |
+| shade-cart-pull | 56×66 | 1 | frames | Cold Works, The Lamp Road | greys only: a shader makes it light |
+| shade-cart-push | 56×66 | 1 | frames | First Frost, Glass Hollow, Cold Works, The Lamp Road | greys only: a shader makes it light |
+| shade-child-shush | 56×66 | 1 | frames | The Bell Wood | greys only: a shader makes it light |
+| shade-child-sit | 56×66 | 1 | frames | First Frost, Cold Works, The Lamp Road, Hearthwick, 3 more | greys only: a shader makes it light |
+| shade-child-sleep | 56×66 | 1 | frames | The Keeper's House, The Undercroft | greys only: a shader makes it light |
+| shade-child-stand | 56×66 | 1 | frames | The Bell Wood, Hearthwick, The Undercroft, Still Water | greys only: a shader makes it light |
+| shade-child-wave | 56×66 | 1 | frames | The Lamp Road, Where It Lay | greys only: a shader makes it light |
+| shade-couple | 56×66 | 1 | frames | The Crossing, Cold Works, The Lamp Road, The Bell Wood, 4 more | greys only: a shader makes it light |
+| shade-keeper-kneel | 56×66 | 1 | frames | The Keeper's House, Still Water | greys only: a shader makes it light |
+| shade-keeper-stand | 56×66 | 1 | frames | The Crossing, The Last Hearth, The Keeper's House, Hearthwick, 1 more | greys only: a shader makes it light |
+| shade-keeper-window | 56×66 | 1 | frames | First Frost, The Keeper's House | greys only: a shader makes it light |
+| shade-keeper-work | 56×66 | 1 | frames | Cold Works, The Keeper's House | greys only: a shader makes it light |
+| shade-lamplighter | 56×66 | 1 | frames | The Lamp Road, Still Water | greys only: a shader makes it light |
+| shade-listen | 56×66 | 1 | frames | The Bell Wood | greys only: a shader makes it light |
+| shade-look-up | 56×66 | 1 | frames | First Frost, The Bell Wood, Hearthwick, The Undercroft, 1 more | greys only: a shader makes it light |
+| shade-ringer | 56×66 | 1 | frames | The Bell Wood, Hearthwick | greys only: a shader makes it light |
+| shade-ringer-stand | 56×66 | 1 | frames | Cold Works, Hearthwick, The Undercroft | greys only: a shader makes it light |
+| shade-shush | 56×66 | 1 | frames | The Bell Wood, Hearthwick, The Undercroft, Still Water | greys only: a shader makes it light |
+| shade-teacher | 56×66 | 1 | frames | Hearthwick, The Undercroft | greys only: a shader makes it light |
+| shade-tie-bell | 56×66 | 1 | frames | The Bell Wood | greys only: a shader makes it light |
+| shade-walk-bundle | 56×66 | 1 | frames | The Lamp Road, The Undercroft, Still Water | greys only: a shader makes it light |
+| shade-walk-hand | 56×66 | 1 | frames | The Lamp Road, The Long Watch, The Undercroft, Where It Lay, 1 more | greys only: a shader makes it light |
+| shade-walk-stick | 56×66 | 1 | frames | Glass Hollow, The Last Hearth, The Lamp Road, Hearthwick, 2 more | greys only: a shader makes it light |
+| shade-watcher | 56×66 | 1 | frames | The Long Watch | greys only: a shader makes it light |
+| slab | 48×14 | 1 | size | The Long Drip, Cold Works, The Last Hearth, The Lamp Road, 2 more |  |
+| speck-flake | 8×8 | 1 | shape |  | tinted by what lets it go |
+| speck-puff | 8×8 | 1 | shape | every area | tinted by what lets it go |
+| speck-shard | 8×8 | 1 | shape | First Frost, The Crossing, Glass Hollow, The Long Drip, 10 more | tinted by what lets it go |
+| speck-spark | 8×8 | 1 | shape | every area | tinted by what lets it go |
+| thin-ice | 48×12 | 1 | size | First Frost, Glass Hollow, The Last Hearth, The Lamp Road, 3 more |  |
+| toadstool | 24×16 | 1 | frames | The Icebound Mill, The Last Hearth, Where It Lay |  |
+| wheel-ice | 152×152 | 1 | frames | The Icebound Mill | comes with mill-wheel |
+
+## The ground
+
+Laid by `tools/land.py` for each area, from the pieces in `art/ground` if it has any.
+
+| Area | Ground | From pieces | Size in tiles |
+|---|---|---|---|
+| First Frost | frostwood | none: all drawn | 132×40 |
+| The Crossing | frostwood | none: all drawn | 56×76 |
+| Glass Hollow | caves | none: all drawn | 134×44 |
+| The Long Drip | caves | none: all drawn | 46×82 |
+| Cold Works | works | none: all drawn | 136×92 |
+| The Icebound Mill | frostwood | none: all drawn | 156×29 |
+| The Last Hearth | peak | none: all drawn | 40×120 |
+| The Keeper's House | house | none: all drawn | 128×72 |
+| The Lamp Road | snowfield | none: all drawn | 344×82 |
+| The Bell Wood | bellwood | none: all drawn | 204×72 |
+| Hearthwick | village | none: all drawn | 256×84 |
+| The Long Watch | watch | none: all drawn | 140×112 |
+| The Undercroft | undercroft | none: all drawn | 224×72 |
+| Where It Lay | meadow | none: all drawn | 492×60 |
+| Still Water | lake | none: all drawn | 204×84 |

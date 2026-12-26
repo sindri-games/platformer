@@ -11,6 +11,7 @@ from dataclasses import replace
 import numpy as np
 from PIL import Image, ImageDraw
 
+import hand
 from art import BAYER, EMBER, ICE, aurora, cavern, machines, pine, spikes, stars
 from pixels import TILE, blank, depth_in, ellipse, outline, paste, put, ramp, rgb, smooth_noise, stones
 
@@ -43,6 +44,7 @@ LOOKS = {
 def ground(level):
     """A whole area's ground, and its normal map: deep snow over stone, and old timber."""
     look = LOOKS[level.region]
+    kit = hand.pieces(level.ground)
     rng = np.random.default_rng(look["seed"])
     W, H = level.width * TILE, level.height * TILE
     big = lambda a: np.repeat(np.repeat(a, TILE, 0), TILE, 1)  # noqa: E731
@@ -91,6 +93,7 @@ def ground(level):
     at = 4.6 - below / np.maximum(thick, 1) * 4.2 + dither * 1.2
     image[snowy, :3] = lies[np.clip(np.floor(at), 0, 4).astype(int)][snowy]
     # Where something stood, the snow is ice, and what was under it is cracked.
+    stood = np.zeros((H, W), dtype=bool)
     for x0, x1, y in level.prints:
         there = np.zeros((H, W), dtype=bool)
         there[(level.height - y) * TILE : (level.height - y) * TILE + 20, x0 * TILE : x1 * TILE] = True
@@ -99,6 +102,7 @@ def ground(level):
         pressed = ramp("2c5288", "4478ad", "6ea6cf", "a5d2ea", "dff4fd")
         image[there, :3] = pressed[np.clip(np.floor(4.3 - below / 14 * 3.6 + dither * 1.1 - crack * 1.4), 0, 4).astype(int)][there]
         snowy |= there
+        stood |= there
     # A last glint along the edge.
     glint = earth & (below == 1) & (np.broadcast_to(smooth_noise(rng, W, 9), (H, W)) > 0.45)
     image[glint, :3] = (255, 255, 255) if lies is SNOW else tuple(int(v) for v in lies[4])
@@ -129,7 +133,8 @@ def ground(level):
         image[timber & crack, :3] = ice[3]
         image[timber, 3] = np.where(crack | (below < 3), 230, 128)[timber]
         image[timber & (below < 3), :3] = SNOW[4]
-    overhang(image, any_solid, top_indoors, thick, rng, lies)
+    if not any(name.startswith("top") for name in kit):
+        overhang(image, any_solid, top_indoors, thick, rng, lies)
 
     normal = np.zeros((H, W, 3))
     fade = np.clip(1.2 - depth / 26, 0.0, 1.0)
@@ -139,7 +144,14 @@ def ground(level):
     normal = np.round(normal * 6) / 6
     normal[deep_down] = 0
     normal[~any_solid] = 0
-    spikes(image, normal, level)
+    if kit:  # what was drawn by hand goes over it, but not over where something stood
+        if not any(name.startswith("top") for name in kit):  # nor over snow it has none of its own for
+            stood |= snowy | capped
+        was, leant = image[stood], normal[stood]
+        hand.lay(image, normal, kit, look["seed"], earth, timber, earth_t | timber_t, depth, below, thick, np.broadcast_to(cap, (H, W)), top_indoors, dither)
+        image[stood], normal[stood] = was, leant
+    if not hand.icicles(image, kit, level.rows):
+        spikes(image, normal, level)
     normal[..., 2] = np.sqrt(np.clip(1 - normal[..., 0] ** 2 - normal[..., 1] ** 2, 0.1, 1))
     bumps = blank(W, H)
     bumps[..., :3] = np.round(normal * 127 + 128).astype(np.uint8)
@@ -200,6 +212,8 @@ def rooms(level):
         there = image[(level.height - y - h) * TILE : (level.height - y) * TILE, x * TILE : x * TILE + pw]
         there[..., :3] = rock[np.clip((tone * 2.2 - (edge < 0.12) * 1.2 + BAYER[ys % 4, xs % 4] * 0.5).astype(int), 0, 1)]
         there[..., 3] = 255
+        if back := hand.pieces(level.ground).get("back"):
+            there[...] = back.image[ys % back.image.shape[0], xs % back.image.shape[1]]
     for i, (x, y, w, h) in enumerate(level.rooms):
         pw, ph = w * TILE, h * TILE
         room = blank(pw, ph)
@@ -269,6 +283,7 @@ def windows(room, rng, w, h):
 
 # --- The sky, and what stands under it -------------------------------------
 
+SKIES = (*LOOKS, "torn")  # what there is a sky drawn for
 W, H = 1280, 448  # a strip, eighty tiles by twenty-eight, that meets itself
 
 
