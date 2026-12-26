@@ -339,3 +339,26 @@ fn the_first_fire_out_of_doors_gives_the_flare_and_an_old_save_has_it() {
     old.wait(0.1);
     assert!(old.shared("can_flare") > 0.5);
 }
+
+#[test]
+fn a_slide_down_a_tall_wall_never_hangs_on_it() {
+    // The outside of the bell tower: twenty-six tiles of one wall, which a
+    // body pressed against it used to creep into, and then could not move.
+    for start in 0..8 {
+        let at = [158.35, 62.0 - f64::from(start) * 0.013, 0.0, 0.0];
+        let mut run = Run::open_area("wick", at, Found::default()).unwrap();
+        run.advance();
+        run.hold(Pad {
+            x: -1,
+            ..Pad::default()
+        });
+        let mut last = run.hare()[1];
+        let mut still = 0;
+        while run.hare()[1] > 38.0 {
+            run.advance();
+            still = if run.hare()[1] < last { 0 } else { still + 1 };
+            last = run.hare()[1];
+            assert!(still < 6, "from {at:?} it hangs at {:?}", run.hare());
+        }
+    }
+}

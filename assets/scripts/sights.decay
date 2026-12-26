@@ -58,11 +58,9 @@ script Eye {
 }
 
 // The sky and all that stands under it, each strip keeping pace with the camera
-// a little less than the last. It grows with what is seen, and in some places
-// something passes in front.
+// a little less than the last. It grows with what is seen.
 script Depths {
     @export let middle_y: number = 6.0;
-    @export let fore: bool = true;
 
     fn update(dt: number) {
         let camera = World.find("Camera").transform.position;
@@ -72,15 +70,7 @@ script Depths {
         let grown = max(1.0, Run.seen / 23.0);
         strip("far", camera.x, camera.y, 0.93, 0.94, grown);
         strip("mid", camera.x, camera.y, 0.82, 0.88, grown);
-        strip("near", camera.x, camera.y, 0.62, 0.78, grown);
-        if !this.fore { return; }
-        let size = Run.seen / 13.0;
-        let shift = camera.x * 0.45 / size;
-        let layer = World.find("fore");
-        layer.transform.position.x = camera.x - (shift - floor(shift / WIDE + 0.5) * WIDE) * size;
-        // It goes down out of the way where there is far to see.
-        layer.transform.position.y = camera.y - Run.seen * 0.5 - (size - 1.0) * 2.2;
-        layer.transform.scale = Vec3(size, size, 1.0);
+        strip("near", camera.x, camera.y, 0.62, 0.7, grown);
     }
 
     fn put(name: String, x: number, y: number, size: number) {
@@ -95,7 +85,7 @@ script Depths {
         let shift = x * (1.0 - keeps_x) / size;
         let layer = World.find(name);
         layer.transform.position.x = x - (shift - floor(shift / WIDE + 0.5) * WIDE) * size;
-        layer.transform.position.y = y + clamp((this.middle_y - y) * (1.0 - keeps_y), -5.0, 5.0) * size;
+        layer.transform.position.y = y + clamp((this.middle_y - y) * (1.0 - keeps_y), -7.0, 7.0) * size;
         // Never so far that its edge shows.
         let room = max(0.0, 13.8 * size - Run.seen * 0.5);
         layer.transform.position.y = clamp(layer.transform.position.y, y - room, y + room);
