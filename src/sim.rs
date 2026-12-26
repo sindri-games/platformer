@@ -708,6 +708,9 @@ impl Level {
             s.wall_coyote = 0.095;
             s.wall_side = s.wall;
             s.spark_ready = true;
+            if s.found.claws && s.dash_left <= 0.0 && s.dash_rest <= 0.0 {
+                s.dash_ready = true;
+            }
         }
         if x != 0.0 && s.dash_left <= 0.0 && s.lock <= 0.0 {
             s.facing = x;

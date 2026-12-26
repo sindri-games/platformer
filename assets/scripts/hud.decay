@@ -267,8 +267,8 @@ script Hud {
         this.read_for = 0.0;
         for i in 0..4 { World.set_active(World.find("gift-icon-" + i.fixed(0)), i == kind); }
         let names = ["EMBER DASH", "CLAWS", "SECOND SPARK", "WARM COAT"];
-        let what = ["A BURST OF HEAT, ANY OF EIGHT WAYS.", "HOP UP ONE WALL ALONE,", "JUMP AGAIN IN MID-AIR.", "BITTER AIR IS ONLY"];
-        let more = ["ICE DOES NOT STAND UP TO IT.", "AS OFTEN AS YOU LIKE.", "A WALL OR THE GROUND BRINGS IT BACK.", "WEATHER NOW."];
+        let what = ["A BURST OF HEAT, EIGHT WAYS.", "HOP UP ONE WALL ALONE,", "JUMP AGAIN IN MID-AIR.", "BITTER AIR IS ONLY"];
+        let more = ["ICE DOES NOT STAND UP TO IT.", "AND IT BRINGS THE DASH BACK.", "WALL OR GROUND BRINGS IT BACK.", "WEATHER NOW."];
         var how: String = "";
         if kind == 0.0 { how = "X, J OR SHIFT"; }
         if kind == 1.0 { how = "HOLD TO THE WALL, SPACE"; }
