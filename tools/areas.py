@@ -40,7 +40,7 @@ MOUNTAIN = {
     "road": dict(at_x=440, wide=30, low=0.2),
     "bells": dict(at_x=1000, wide=44, low=1.5, walks=-96, tint=[0.20, 0.42, 0.40, 1]),
     "wick": dict(at_x=400, wide=38, low=1.0, tint=[0.86, 0.78, 1, 1]),
-    "watch": dict(at_x=236, wide=46, low=1.6, tint=[0.92, 0.88, 1, 1]),
+    "watch": dict(at_x=236, wide=46, low=1.6, head=(451 - 368) / 16, tint=[0.92, 0.88, 1, 1]),
     "frost": dict(at_x=112, wide=22, low=1.6, tint=[0.62, 0.82, 0.92, 1], after=True, strides=True),
     "crossing": dict(at_x=130, wide=26, low=0.4, tint=[0.62, 0.82, 0.92, 1], after=True),
     "mill": dict(at_x=-40, wide=26, low=0.6, tint=[0.62, 0.82, 0.92, 1], after=True),
@@ -120,7 +120,7 @@ def mountain(slug, x=0.0, y=0.0, still=False):
     if slug == "watch":
         parts.update(flecks("speck-puff", rate=0, max=400, lifetime=3.2, speed=2.2, direction=270, spread=70, shape="box", shape_size=[24, 9], gravity=[0, -2.4], drag=0.4, size=0.26, size_end=0.42, layer=-27, colors=[[0.85, 0.9, 1, 0.9], [0.7, 0.76, 0.95, 0]]))
     if not still:
-        parts.update(script("sights", "Mountain", at_x=how["at_x"], low=how["low"], walks=how.get("walks", 0), after=how.get("after", False), strides=how.get("strides", False)))
+        parts.update(script("sights", "Mountain", at_x=how["at_x"], low=how["low"], walks=how.get("walks", 0), after=how.get("after", False), strides=how.get("strides", False), **({"head": how["head"]} if "head" in how else {})))
     tint = how.get("tint", [1, 1, 1, 1])
     mist = [a * b for a, b in zip((0.2747, 0.3325, 0.5520, 1), tint)]  # the colour of its foot, which goes on down
     out = [thing("mountain", parts, x, y), thing("mountain-foot", sprite("white.png", wide * 0.96, 16, -29, unlit=True, tint=mist), 0, -216 * k - 8 + 0.1, parent="mountain")]
