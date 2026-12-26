@@ -148,3 +148,20 @@ fn every_sound_there_is_ships() {
     made.sort_unstable();
     assert_eq!(listed, made);
 }
+
+#[test]
+fn the_mountain_is_still_going_when_it_is_come_down_after_and_not_later() {
+    let felt = |been: bool| {
+        let mut run = Run::open_area("frost", [10.0, 20.44, 0.0, 0.0], Found::default()).unwrap();
+        run.saved_before(&[("woken", Flag(true)), ("been_2", Flag(been))]);
+        let mut steps = 0;
+        for _ in 0..60 * 15 {
+            let before = run.shared("shake");
+            run.advance();
+            steps += u32::from(run.shared("shake") > before + 0.03);
+        }
+        steps
+    };
+    assert!((3..=6).contains(&felt(false)), "{}", felt(false));
+    assert_eq!(felt(true), 0);
+}

@@ -41,7 +41,7 @@ def sheet(name, names, image):
 
 def one_area(level):
     """An area's ground and houses, and the sky over it."""
-    return land.ground(level), land.rooms(level), {} if level.region == "house" else land.backdrop(level.region)
+    return land.ground(level), land.rooms(level), {} if level.region == "house" else land.backdrop(level.sky)
 
 
 def area_pictures(all_levels):
@@ -67,7 +67,7 @@ def area_pictures(all_levels):
                     out[f"{name}-{c}-{r}_n"] = bumps[cut]
         for layer, image in sky.items():
             if image is not None:
-                out[f"{level.region}-{layer}"] = image
+                out[f"{level.sky}-{layer}"] = image
     return out, {}
 
 

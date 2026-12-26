@@ -471,7 +471,13 @@ fn read_the_gift(run: &mut Run, state: &mut State, route: &mut Route) -> Result<
     }
     let [x, y] = run.hare().map(f64::from);
     state.stand(x, y, route.len() as u32);
-    state.found = run.found();
+    // With the dash comes the flare, for whoever had missed it; a route is still
+    // to do without one.
+    let flare = state.found.flare;
+    state.found = Found {
+        flare,
+        ..run.found()
+    };
     Ok(())
 }
 

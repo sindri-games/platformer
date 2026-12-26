@@ -135,9 +135,20 @@ script Cloud {
 script Drifts {
     @export let far: number = 1.5;
     @export let pace: number = 0.2;
+    // It closes over the way up when nobody is in it, and is out of the way.
+    @export let lifts: bool = false;
+    @export let thick: number = 1.0;
     var home_x: number = 0.0;
+    var here: number = 1.0;
 
     fn start() { this.home_x = this.transform.position.x; }
 
-    fn update(dt: number) { this.transform.position.x = this.home_x + sin(Run.clock * this.pace + this.home_x) * this.far; }
+    fn update(dt: number) {
+        this.transform.position.x = this.home_x + sin(Run.clock * this.pace + this.home_x) * this.far;
+        if !this.lifts { return; }
+        var wanted: number = 0.0;
+        if Run.mist > 0.0 { wanted = 1.0; }
+        this.here = lerp(this.here, wanted, 1.0 - exp(-(0.7 + wanted * 2.0) * dt));
+        this.sprite.tint.a = this.thick * this.here;
+    }
 }

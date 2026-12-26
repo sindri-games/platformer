@@ -9,7 +9,7 @@ from art import BAYER
 from land import LINE, bare_tree
 from pixels import blank, outline, paste, put, ramp, rgb, smooth_noise, strip
 from props import IRON, WOOD_, Pen
-from scenes import DUST, PX, clips, flecks, script, sprite, thing
+from scenes import clips, DUST, flecks, light, PX, script, sprite, thing, WARM
 
 BIRD = (26, 22)
 FLOCKS = {  # body, wing, light on it, beak
@@ -253,6 +253,15 @@ def about(level):
         out.append(thing("mill-wheel", {**sprite("mill-wheel.png", w, h, -5), **script("alive", "Wheel", **key)}, x, y))
         out.append(thing("wheel-ice", {**sprite("wheel-ice.png", w, h, -4, tint=[1, 1, 1, 0.9]), **script("alive", "WheelIce", **key), **flecks("speck-shard", max=90, lifetime=1.3, speed=2.5, gravity=[0, -13], shape="box", shape_size=[8, 7], size=0.32, size_end=0.1)}, x, y))
         out.append(thing("wheel-drip", flecks("speck-spark", max=60, lifetime=0.9, speed=0.8, direction=270, spread=40, shape="box", shape_size=[7, 1], gravity=[0, -14], size=0.12, size_end=0.1, layer=-4, colors=[[0.7, 0.9, 1, 0.9], [0.6, 0.85, 1, 0.5]]), x, y + 2))
+    for i, (x, y) in enumerate(level.kilns):
+        w, h = 150 * PX, 84 * PX
+        out.append(thing(f"kiln-{i}", sprite("kiln.png", w, h, -4, oy=h / 2 - PX), x, y))
+        out.append(thing(f"kiln-glow-{i}", {**sprite("kiln-glow.png", w, h, -3, oy=h / 2 - PX, unlit=True), **light(WARM, 1.5, 12, 1.4, 2.4), **script("alive", "Kiln"),
+                                            **flecks(glow=True, max=60, lifetime=2.4, speed=1.0, direction=90, spread=40, shape="box", shape_size=[3, 1], offset=[0, 2], gravity=[0, 0.8], size=0.16)}, x, y))
+        out.append(thing(f"kiln-smoke-{i}", flecks("speck-puff", playing=True, rate=5, max=90, lifetime=6, lifetime_spread=0.3, speed=1.1, direction=70, spread=14, shape="box", shape_size=[7, 0.4], gravity=[0.05, 0.12], drag=0.1,
+                                                   size=0.4, size_end=1.5, layer=-2, colors=[[0.62, 0.66, 0.8, 0], [0.62, 0.68, 0.82, 0.3], [0.6, 0.68, 0.85, 0]]), x + 12, y + 14))
+    for i, (x, y, wide) in enumerate(level.sifts):
+        out.append(thing(f"sift-{i}", {**script("alive", "Sheds", up=0), **flecks("speck-puff", max=60, lifetime=1.6, speed=0.4, direction=270, spread=30, shape="box", shape_size=[wide, 0.2], gravity=[0, -6], drag=0.3, size=0.2, size_end=0.1, colors=DUST)}, x, y))
     if level.rests:
         out += at_rest(*level.rests)
     if level.region == "village":

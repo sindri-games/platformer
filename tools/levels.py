@@ -4,6 +4,9 @@ A file is `key: value` lines, a line of dashes, the map, a line of dashes, and
 one line for each thing a character cannot say. Every place is in tiles from
 the bottom-left corner of the area; `at` says where that corner is in the world,
 and areas really do join there: an exit must meet its other half exactly.
+`sky` is for one that has another behind it than its region's; `trees: none`
+keeps the pines from coming up by themselves; and `prints` are where the
+mountain has stood, each FROM TO Y, trodden down to ice.
 
     #  ground            =  ice a dash melts      -  ledge, solid from above
     ~  thin ice          ^ v < >  icicles         w  freezing water
@@ -52,6 +55,8 @@ and areas really do join there: an exit must meet its other half exactly.
     bird X Y [FLAG]                         a bird, until something comes near; with a FLAG, one that has come to that fire
     smoke X Y FLAG                          from a chimney's top, once FLAG has been saved
     wheel X Y FLAG HX HY                    the mill's wheel, by its middle, and its house; it goes round again after FLAG
+    kiln X Y                                a charcoal burners' stack, still going under its earth
+    sift X Y WIDTH                          where something comes down off the roof whenever the mountain takes a step
     rests X Y                               the mountain, by the middle of its head, once all seven fires are lit
 """
 
@@ -125,6 +130,8 @@ class Level:
     smokes: list = field(default_factory=list)
     wheels: list = field(default_factory=list)
     rests: tuple = None
+    kilns: list = field(default_factory=list)
+    sifts: list = field(default_factory=list)
     dog: dict = None
     quilt: dict = None
     stoker: dict = None
@@ -136,6 +143,14 @@ class Level:
     def stove(self):
         """The fire that changes the place it is in: under Hearthwick, or in the works. Nought if there is none."""
         return next((f["house"] for f in self.fires if f["house"] in STOVES), 0)
+
+    @property
+    def sky(self):
+        return self.keys.get("sky", self.region)
+
+    @property
+    def prints(self):
+        return [tuple(int(v) for v in one.split()) for one in self.keys.get("prints", "").split(",") if one.strip()]
 
     @property
     def corner(self):
@@ -370,6 +385,10 @@ def standing(level, words):
         level.smokes.append(dict(x=float(rest[0]), y=float(rest[1]), when=rest[2]))
     elif kind == "wheel":
         level.wheels.append(dict(at=num(0, 1), when=rest[2], house=num(3, 4)))
+    elif kind == "kiln":
+        level.kilns.append(num(0, 1))
+    elif kind == "sift":
+        level.sifts.append(num(0, 1, 2))
     elif kind == "rests":
         level.rests = num(0, 1)
     else:

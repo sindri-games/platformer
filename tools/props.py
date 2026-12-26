@@ -10,8 +10,8 @@ import math
 import numpy as np
 from PIL import Image, ImageDraw
 
-from art import BAYER, EMBER, HARE, flame, hare
-from pixels import blank, outline, paste, put, rgb, strip
+from art import BAYER, EMBER, HARE, flame, hare, pine
+from pixels import blank, outline, paste, put, rgb, smooth_noise, strip
 from land import LINE, SNOW, bare_tree, green_tree
 
 WOOD_ = {"d": rgb("2d2028"), "m": rgb("553d3b"), "l": rgb("8a6650"), "h": rgb("b48c68")}
@@ -793,6 +793,193 @@ def wreck():
     return p.done()
 
 
+# --- Where it has been ----------------------------------------------------
+
+BARK, RAW = {"d": rgb("1b1d3a"), "m": rgb("2c3058"), "l": rgb("454c80")}, {"m": rgb("a8795a"), "l": rgb("dcb088"), "h": rgb("f6dcb4")}
+NEEDLES = ["1c2550", "2c3a70", "d3e2f8"]
+
+
+def turned(image, degrees, keep=1.0):
+    """A picture, tipped over, and as much of it as is out of the snow."""
+    out = np.array(Image.fromarray(image).rotate(degrees, 0, expand=True))
+    rows, columns = np.where(out[..., 3].any(1))[0], np.where(out[..., 3].any(0))[0]
+    out = out[rows[0] : rows[-1] + 1, columns[0] : columns[-1] + 1]
+    return out[: max(1, int(out.shape[0] * keep))]
+
+
+def pine_snapped(tall=58, seed=31):
+    """What is left standing of one: the wood is still white where it went."""
+    rng = np.random.default_rng(seed)
+    p = Pen(46, tall + 24)
+    for y in range(tall):
+        half = 7.5 - y / tall * 2.6 + (3 - y if y < 3 else 0)
+        for x in range(int(23 - half), int(23 + half) + 1):
+            side = (x - 23) / half
+            p.rect(x, y, 1, 1, BARK["l"] if side < -0.55 else BARK["d"] if side > 0.35 or (y * 5 + x * 3) % 13 == 0 else BARK["m"])
+    for x in range(18, 28):  # splinters
+        high = int(3 + rng.random() * 17 * (1 - abs(x - 21) / 9))
+        p.rect(x, tall - 3, 1, high, RAW["l"] if x % 3 else RAW["m"])
+        p.rect(x, tall - 3 + high, 1, 1, RAW["h"])
+    for y in range(14, tall - 6, 11):
+        way = 1 if rng.random() > 0.5 else -1
+        long_ = 6 + int(rng.random() * 9)
+        p.line(23 + way * 5, y, 23 + way * (6 + long_), y - 3, BARK["m"], 2)
+        p.snow(23 + way * (6 + long_) - (0 if way < 0 else long_ - 2), y - 2, long_ - 2, 1)
+    return p.done()
+
+
+def pine_felled(tall=132, seed=33):
+    """Laid flat, all of them away from the same place, and half of each driven in."""
+    rng = np.random.default_rng(seed)
+    tree = np.rot90(pine(tall, ["161d42", "2c3a70", "3a4a86"], rng), -1)[:, ::1]  # its tip to the right
+    high = int(tree.shape[0] * 0.66)
+    tree = np.array(Image.fromarray(tree).resize((tree.shape[1], high), 0))
+    tree = tree[: int(high * 0.74)]
+    there = tree[..., 3] > 0
+    for x in range(tree.shape[1]):  # snow has not had time to lie on it: only what it had on
+        rows = np.where(there[:, x])[0]
+        if len(rows) and rng.random() < 0.8:
+            tree[rows[0] : rows[0] + 2 + (x * 7 % 5 < 2), x, :3] = WHITE
+    p = Pen(tree.shape[1] + 14, tree.shape[0] + 2)
+    p.image.alpha_composite(Image.fromarray(tree), (14, 2))
+    for y in range(3, 14):
+        long_ = int(4 + rng.random() * 11)
+        p.rect(17 - long_, y, long_ + 8, 1, RAW["l"] if y % 3 else RAW["m"])
+        p.rect(17 - long_, y, 1, 1, RAW["h"])
+    return p.done()
+
+
+def pine_whole(tall=112):
+    return pine(tall, NEEDLES, np.random.default_rng(35))
+
+
+def heave(wide, tall, seed):
+    """Frozen ground, pushed up on its edge by something put down beside it."""
+    rng = np.random.default_rng(seed)
+    out = Image.new("RGBA", (wide, tall))
+    rock = [rgb(c) for c in ("162245", "21335c", "314a76", "456490", "5f82ab")]
+    many = 2
+    for k in range(many):  # slabs of it, as thick as they were deep, the snow still on what was their top
+        long_, thick = int(tall * (0.92 - k * 0.2 + rng.random() * 0.12)), int(tall * (0.46 + rng.random() * 0.1))
+        slab = Pen(long_, thick + 6)
+        edge = smooth_noise(rng, long_, 9) * 5
+        for x in range(long_):
+            for y in range(int(edge[x]), thick):
+                seam = (x + y * 0.4 + (y // 7) * 5) % 17 < 1.4 or (y + int(edge[x] * 0.6)) % 9 == 0
+                slab.rect(x, y, 1, 1, rock[0] if seam else rock[min(3, 1 + int(y / thick * 2.6 + (x * 13 + y * 7) % 10 / 16))])
+            slab.rect(x, thick - 1, 1, 2 + int(edge[x] / 3), WHITE)
+            slab.rect(x, thick - 3, 1, 2, BLUE)
+        leaning = np.array(Image.fromarray(slab.done()).rotate(30 + k * 20 + rng.random() * 8, 0, expand=True))
+        out.alpha_composite(Image.fromarray(leaning), (int(min(wide - leaning.shape[1], max(0, wide * (0.02 + k * 0.5 / many)))), max(0, tall - leaning.shape[0] + 8)))
+    p = Pen(wide, tall)
+    p.image, p.d = out, ImageDraw.Draw(out)
+    for _ in range(int(wide / 6)):  # and what broke small
+        x, r = 6 + rng.random() * (wide - 12), 2 + rng.random() * 4
+        p.oval(x, r * 0.5, r, r * 0.8, rock[2])
+        p.oval(x, r * 0.5 + 1.5, r * 0.8, r * 0.5, WHITE)
+    return p.done(None)
+
+
+def kiln():
+    """Wood, stacked, and earth over it, and a fire let in at the bottom to take all winter. It has been trodden on."""
+    p = Pen(150, 84)
+    rng = np.random.default_rng(37)
+    for x in range(150):
+        high = int(72 * max(0, 1 - abs((x - 75) / 72) ** 2.3) ** 0.62)
+        for y in range(high):
+            deep = (high - y) / 9 + rng.random() * 0.7
+            p.rect(x, y, 1, 1, rgb(("5b4a5c", "463a50", "352c44", "281f37")[min(3, int(deep))]))
+    for x in range(12, 139, 13):  # turfs
+        high = int(72 * max(0, 1 - abs((x - 75) / 72) ** 2.3) ** 0.62)
+        p.line(x, 2, 75 + (x - 75) * 0.7, high - 6, rgb("241c33"))
+    for y in range(5, 34, 7):  # where one side of it has come down: the stack
+        for x in range(56 + y // 5, 96 - y // 4, 8):
+            p.oval(x, y, 3.6, 3.2, rgb("17101f"))
+            p.oval(x, y, 2, 1.8, rgb("3a2430"))
+    return p.done()
+
+
+def kiln_glow():
+    """What is alight in it: the ends of the logs, and every crack."""
+    out = np.zeros((84, 150, 4), dtype=np.uint8)
+    rng = np.random.default_rng(38)
+    ys, xs = np.mgrid[0:84, 0:150]
+    for y in range(5, 34, 7):
+        for x in range(56 + y // 5, 96 - y // 4, 8):
+            hot = rng.random()
+            far = np.hypot(xs - x, (83 - ys) - y)
+            for r, c in ((3.4, "d"), (2.5, "r"), (1.7, "o"), (0.9, "y")):
+                out[far < r * (0.7 + hot * 0.4)] = (*EMBER[c], 255)
+    for start, way in ((58, -1), (92, 1), (70, -0.4), (84, 0.5)):
+        x, y = float(start), 34.0
+        while 3 < y < 66:
+            for k, c in ((-1, "d"), (1, "r"), (0, "o")):
+                put(out, int(x) + k, int(83 - y), EMBER[c])
+            x += way * rng.random() * 2.2 + (rng.random() - 0.5) * 2
+            y += 1 if rng.random() > 0.25 else 0
+            if abs(x - 75) > 60 or 83 - y < 14 + abs(x - 75) * 0.35:
+                break
+    return out
+
+
+def logs():
+    """Cut to a length, and split, and stacked to dry; for next time."""
+    p = Pen(70, 40)
+    rng = np.random.default_rng(39)
+    for x in (2, 63):
+        p.beam(x, 0, 5, 38)
+    for row in range(5):
+        for k in range(8 - (row == 4) * 3):
+            x, y = 11 + k * 6.6 + (row % 2) * 2.4, 3.5 + row * 6.3
+            if x > 61:
+                continue
+            p.oval(x, y, 3.4, 3.2, WOOD_["d"])
+            p.oval(x, y, 2.6, 2.4, WOOD_["l"] if rng.random() > 0.3 else WOOD_["m"])
+            p.oval(x, y, 1, 0.9, WOOD_["h"])
+    return p.done()
+
+
+def roots(tall=58, seed=40):
+    """From under a wood that is not standing any more."""
+    tree = bare_tree(np.random.default_rng(seed), tall, "3a3350", 0.1)
+    pale = bare_tree(np.random.default_rng(seed), tall, "5a5078", 0.1)
+    out = pale.copy()
+    lower = np.zeros_like(tree)
+    lower[:, 1:] = tree[:, :-1]
+    out[lower[..., 3] > 0] = lower[lower[..., 3] > 0]
+    return out[::-1]
+
+
+def window_lamp():
+    """The one pane in the north with no frost on it, and why."""
+    p = Pen(48, 50)
+    p.rect(3, 6, 42, 42, WOOD_["m"])
+    p.rect(6, 9, 36, 36, rgb("16254a"))
+    for x, y in ((12, 38), (34, 33), (28, 41), (9, 26), (38, 40)):
+        p.rect(x, y, 1, 1, rgb("9db4de"))
+    for x, y, r in ((6, 44, 6), (41, 44, 7), (41, 12, 5), (7, 11, 6)):
+        p.oval(x, y, r, r - 1, BLUE)
+    p.rect(0, 44, 3, 6, rgb("00000000"[:6]))
+    p.rect(23, 9, 2, 36, WOOD_["m"])
+    p.rect(6, 27, 36, 2, WOOD_["m"])
+    for y0, y1, x0, x1 in ((48, 50, 0, 48), (0, 6, 0, 48)):
+        p.rect(x0, y0, x1 - x0, y1 - y0, (0, 0, 0))
+    out = np.array(p.image)
+    out[:2, :, 3] = 0
+    out[-6:, :, 3] = 0
+    out[2:8, :3, 3] = 0
+    q = Pen(48, 50)
+    q.image = Image.fromarray(out)
+    q.d = ImageDraw.Draw(q.image)
+    q.beam(1, 4, 46, 4)
+    q.rect(20, 8, 9, 2, BRASS["m"])
+    q.rect(21, 10, 7, 9, EMBER["y"])
+    q.rect(23, 11, 3, 6, EMBER["w"])
+    q.rect(20, 19, 9, 2, BRASS["l"])
+    q.arc(24, 21, 4, 5, 180, 360, BRASS["m"])
+    return q.done()
+
+
 # --- As it was ------------------------------------------------------------
 
 LIT, PALE_, SOFT, DEEP = rgb("ffffff"), rgb("d8d8d8"), rgb("a4a4a4"), rgb("6c6c6c")
@@ -1144,6 +1331,9 @@ SCENERY = {  # what it is drawn by, and the layer it stands on unless told other
     "great-bell": (lambda: bell(True), -3), "beacon": (beacon, -3), "well": (well, -2), "long-table": (long_table, -3),
     "banners": (banners, -4), "tower-hut": (tower_hut, -5), "spyglass": (spyglass, -2), "spyglass-down": (spyglass_down, -2), "wreck": (wreck, -1), "tally": (tally, -5), "scratches": (scratches, -4),
     "coal-heap": (coal_heap, -2), "gauges": (gauges, -4), "ladle": (ladle, -4), "boiler": (boiler, -6), "cards": (cards, -4),
+    "pine-snapped": (pine_snapped, -2), "pine-snapped-tall": (lambda: pine_snapped(96, 32), -3), "pine-felled": (pine_felled, -1), "pine-lean": (lambda: turned(pine_whole(), -21, 0.94), -3), "pine-whole": (pine_whole, -4),
+    "heave-0": (lambda: heave(76, 52, 41), -1), "heave-1": (lambda: heave(112, 78, 42), -1), "lookout-down": (lambda: turned(hut(), 31, 0.8), -2), "beacon-down": (lambda: turned(beacon(), -104), -1),
+    "window-lamp": (window_lamp, -5), "logs": (logs, -3), "roots-0": (roots, -5), "roots-1": (lambda: roots(82, 43), -5),
     "lantern": (lantern_lit, -1), "flowers": (flowers, -1), "tree-green": (lambda: green_tree(np.random.default_rng(62), 104), -5),
 }
 MEMORIES = {"supper": supper, "quilt": quilt, "lamps-lit": lambda: lamps_hung(True), "bread": bread,
@@ -1160,5 +1350,6 @@ def everything(bare=()):
     out.update({f"shade-{name}": image for name, image in shades().items()})
     out.update({f"keepsake-{name}": image for name, image in keepsakes().items()})
     out["boiler-alight"] = boiler_alight()
+    out.update({"kiln": kiln(), "kiln-glow": kiln_glow()})
     out.update({"bell": bell(), "bell-great": bell(True)})
     return out, {"lamp": (strip([lamp_post(False), lamp_post(True)]), ["dead", "lit"]), "house-fire": (house_fire(), [f"lit-{i}" for i in range(4)])}

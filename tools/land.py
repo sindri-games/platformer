@@ -90,6 +90,15 @@ def ground(level):
     snowy = earth & (below < thick)
     at = 4.6 - below / np.maximum(thick, 1) * 4.2 + dither * 1.2
     image[snowy, :3] = lies[np.clip(np.floor(at), 0, 4).astype(int)][snowy]
+    # Where something stood, the snow is ice, and what was under it is cracked.
+    for x0, x1, y in level.prints:
+        there = np.zeros((H, W), dtype=bool)
+        there[(level.height - y) * TILE : (level.height - y) * TILE + 20, x0 * TILE : x1 * TILE] = True
+        there &= earth & (below < 11 + smooth_noise(rng, W, 19) * 7)
+        crack = np.abs(np.sin((xs - (x0 + x1) / 2 * TILE) * 0.075 + np.sin(ys * 0.5 + xs * 0.11) * 0.9)) < 0.09
+        pressed = ramp("2c5288", "4478ad", "6ea6cf", "a5d2ea", "dff4fd")
+        image[there, :3] = pressed[np.clip(np.floor(4.3 - below / 14 * 3.6 + dither * 1.1 - crack * 1.4), 0, 4).astype(int)][there]
+        snowy |= there
     # A last glint along the edge.
     glint = earth & (below == 1) & (np.broadcast_to(smooth_noise(rng, W, 9), (H, W)) > 0.45)
     image[glint, :3] = (255, 255, 255) if lies is SNOW else tuple(int(v) for v in lies[4])
@@ -437,9 +446,63 @@ def bank_up(image, hill, tops, light=None):
         rim(image, tops, light, 2)
 
 
+def trodden(image, x, y, wide, dark, floor, light, turn=0.0):
+    """One of its prints, from a long way off: a hollow, lit on the far side, with what was in it pushed out."""
+    tall = wide * 0.2
+    for j in range(int(y - tall * 1.6), int(y + tall * 1.6)):
+        for i in range(int(x - wide * 0.7), int(x + wide * 0.7)):
+            a, b = (i - x) / (wide / 2), (j - y - (i - x) * turn) / tall
+            # Longer than it is wide, and three toes to it, or something like toes.
+            edge = 1 + 0.07 * math.cos(math.atan2(b, a) * 3 + 0.6)
+            far = math.hypot(a, b) / edge
+            if far > 1.16 or not 0 <= j < H or not image[j, i % W, 3]:
+                continue
+            speck = BAYER[j % 4, i % 4]
+            if far > 1:
+                if b < 0.2 or speck > 0.4:
+                    image[j, i % W, :3] = rgb(light)
+            else:
+                image[j, i % W, :3] = rgb(dark if b < -0.25 + speck * 0.4 else floor)
+
+
+def flattened(rng, image, spots, many, colours, light):
+    """Trees laid down round a print, all pointing away from it."""
+    d = Image.fromarray(image)
+    pen = ImageDraw.Draw(d)
+    for x, y, wide in spots:
+        for _ in range(many):
+            way = rng.random() * math.tau
+            r = wide * (0.56 + rng.random() * 0.34)
+            long_ = wide * (0.1 + rng.random() * 0.1)
+            a, b = x + math.cos(way) * r, y + math.sin(way) * r * 0.36
+            c, e = a + math.cos(way) * long_, b + math.sin(way) * long_ * 0.4
+            pen.line([a, b, c, e], fill=(*rgb(colours), 255), width=max(2, int(wide / 40)))
+            pen.line([a, b - 1, c, e - 1], fill=(*rgb(light), 255), width=1)
+    image[:] = np.array(d)
+
+
+def splinters(rng, image, tops, spans, tall, gap, colour, light):
+    """What is left of a wood along where it went through."""
+    for start, end in spans:
+        x = float(start)
+        while x < end:
+            high, wide = int(tall * (0.14 + rng.random() ** 2 * 0.42)), max(2, int(tall / 26))
+            lean = (rng.random() - 0.5) * 0.5
+            foot = H - int(tops[int(x) % W]) + 4
+            for k in range(high):
+                at = int(x + lean * k)
+                w = wide - (k > high * 0.6)
+                for j in range(w):
+                    put(image, (at + j) % W, foot - k, rgb(light if j == 0 else colour))
+            for j in range(wide + 1):
+                for k in range(int(rng.random() * tall * 0.09) + 1):
+                    put(image, (int(x + lean * high) + j) % W, foot - high - k, rgb(light))
+            x += gap * (0.4 + rng.random())
+
+
 def backdrop(region):
     """A sky, and three strips under it, furthest first."""
-    rng = np.random.default_rng(LOOKS[region]["seed"] + 200)
+    rng = np.random.default_rng(LOOKS.get(region, LOOKS["frostwood"])["seed"] + 200)
     more = {}
     if region in ("house", "snowfield"):
         sky = wash(640, 400, ["070a20", "0c1130", "141b46", "202a5e", "35427c", "56649b", "8390ba", "a9b3d0"])
@@ -498,6 +561,60 @@ def backdrop(region):
         near = fall(c, "122844", "2f5470", 80)
         firs(rng, near, c, 128, 58, ["0c1c33", "12263f", "476c86"])
         bank_up(near, fall(c, "122844", "2f5470", 80), c, "2c5069")
+    elif region == "torn":
+        # The same north, the night something walked through it. Made to be seen
+        # from First Frost: what is where is by how far each strip goes along there.
+        sky = wash(640, 400, ["050c1e", "081329", "0d1f3a", "143150", "1f4a68", "34697f", "57898f", "86aaa4"])
+        stars(sky, rng, 380)
+        aurora(sky, rng)
+        x = np.arange(W)
+        gone = lambda at, half: np.clip(1 - np.abs(x - at) / half, 0, 1)  # noqa: E731
+        a, b, c = heights(rng, 214, 62, 160), heights(rng, 122, 26, 128), heights(rng, 58, 18, 160, 0.1)
+        # It did not go over the ridge.
+        notch = np.clip(gone(742, 112) * 1.7, 0, 1) ** 0.7
+        a = a * (1 - notch) + (128 + smooth_noise(rng, W, 13) * 9) * notch
+        a += (smooth_noise(rng, W, 34, True) - 0.5) * 40 + (smooth_noise(rng, W, 11, True) - 0.5) * 12
+        far = fall(a, "34597a", "7fa3ab", 150)
+        ys, xs = np.mgrid[0:H, 0:W]
+        down = ys - (H - a)[None, :]
+        fold = smooth_noise(rng, W, 32, True)[(xs + ys // 2) % W] + smooth_noise(rng, W, 11, True)[(xs + ys // 3) % W] * 0.5
+        faces = (down > 0) & (fold + BAYER[ys % 4, xs % 4] * 0.2 > 0.86 + down / 260)
+        far[faces, :3] = rgb("8fb4c2")
+        rim(far, a, "b9d8da", 3)
+        for side in (-1, 1):  # the broken faces of it, and what is still coming down off them
+            for k in range(104):
+                at = 742 + side * (18 + k * 0.92)
+                for j in range(int(10 + k * 0.35)):
+                    put(far, int(at + (rng.random() - 0.5) * 5), H - int(a[int(at) % W]) + j + 2, rgb("2b4c6b" if (j + k) % 3 else "50798f"))
+        b = b + (0.5 - 0.5 * np.cos(np.pi * gone(780, 420))) * 78
+        mid = fall(b, "2c5276", "5f8a99", 96)
+        way = (640, 960)
+        inside = lambda at, spare=0: way[0] - spare < at < way[1] + spare  # noqa: E731
+        wood = blank(W, H)
+        firs(rng, wood, b, 66, 15, ["1b3757", "234566", "7ea3b4"])
+        clear = np.array([inside(at + (rng.random() - 0.5) * 26) for at in range(W)])
+        wood[:, clear] = 0
+        seen = wood[..., 3] > 0
+        mid[seen] = wood[seen]
+        splinters(rng, mid, b, [(way[0] - 20, way[1] + 20)], 60, 9, "1b3757", "6f98ab")
+        bank_up(mid, fall(b, "2c5276", "5f8a99", 96), b, "5f8ba0")
+        tracks = [(752, 262, 34), (800, 278, 54), (742, 302, 84), (850, 340, 128)]
+        flattened(rng, mid, tracks, 46, "1b3757", "7ea3b4")
+        for i, (px, py, wide) in enumerate(tracks):
+            trodden(mid, px, py, wide, "1a3a5c", "3a6788", "93bccb", 0.03 * (-1) ** i)
+        near = fall(c + gone(1240, 300) ** 0.7 * 74, "15304f", "355b77", 90)
+        c = c + gone(1240, 300) ** 0.7 * 74
+        wood = blank(W, H)
+        firs(rng, wood, c, 128, 62, ["0c1c33", "12263f", "476c86"])
+        keep = np.array([(at < 560) or 1000 < at < 1050 for at in range(W)])
+        wood[:, ~keep] = 0
+        seen = wood[..., 3] > 0
+        near[seen] = wood[seen]
+        splinters(rng, near, c, [(570, 1010), (1050, 1130)], 150, 34, "0c1c33", "476c86")
+        bank_up(near, fall(c, "15304f", "355b77", 90), c, "3f6a84")
+        # It was going to come down here. It did not.
+        flattened(rng, near, [(1252, 350, 210)], 60, "0c1c33", "476c86")
+        trodden(near, 1252, 350, 210, "0e2440", "234a68", "7fa9bc", 0.02)
     elif region == "meadow":
         # The one place the winter has not been: the light before a morning.
         sky = wash(640, 400, ["2a3566", "3f4a80", "5f6398", "8a7ba6", "b793aa", "dcaeac", "f0c8ae", "f8dcb8"])
