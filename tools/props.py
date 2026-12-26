@@ -550,6 +550,18 @@ def ladder():
     return p.done()
 
 
+def plank_posts():
+    """What holds the plank up in front of the mill's wheel, out of the pond."""
+    p = Pen(48, 120)
+    for x in (5, 38):
+        p.beam(x, 0, 6, 120)
+    p.line(9, 74, 38, 108, WOOD_["m"], 3)
+    p.line(38, 74, 9, 108, WOOD_["m"], 3)
+    p.rect(3, 68, 42, 5, WOOD_["m"])
+    p.rect(3, 72, 42, 1, WOOD_["l"])
+    return p.done()
+
+
 def hut():
     """A watcher's shelter: three boards and a roof."""
     p = Pen(108, 84)
@@ -1326,7 +1338,7 @@ SCENERY = {  # what it is drawn by, and the layer it stands on unless told other
     "bed": (bed, -3), "cot": (lambda: bed(True), -3), "clock": (clock, -4), "washing": (washing, -4), "bench": (workbench, -3),
     "lamps-hung": (lamps_hung, -4), "trunk": (trunk, -3), "cradle": (cradle, -3), "fence": (fence, -2), "pine-dead": (pine_dead, -5),
     "stump": (stump, -2), "grave": (grave, -2), "milestone": (milestone, -2), "bridge-end": (bridge_end, -2), "boat": (boat, -2),
-    "cart": (cart, -2), "bench-out": (bench_out, -3), "signpost": (signpost, -2), "trunk-great": (trunk_great, -8), "ladder": (ladder, -4),
+    "cart": (cart, -2), "bench-out": (bench_out, -3), "signpost": (signpost, -2), "trunk-great": (trunk_great, -8), "ladder": (ladder, -4), "plank-posts": (plank_posts, -3),
     "hut": (hut, -5), "chimney": (chimney, -2), "roof-low": (roof_low, -2), "oven": (oven, -4), "counter": (counter, -3),
     "shelves": (shelves, -4), "desk": (desk, -3), "blackboard": (blackboard, -4), "stove": (stove, -4), "coats": (coats, -4),
     "great-bell": (lambda: bell(True), -3), "beacon": (beacon, -3), "well": (well, -2), "long-table": (long_table, -3),
