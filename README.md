@@ -61,7 +61,8 @@ turns; after, the same vents blow warm, and will carry a hare to the roof.
 What the feet do, for the curious: a jump is higher the longer it is held; it
 still counts a moment after the edge, and is remembered if pressed a moment
 before landing; the hare rounds corners it only just clips; falls are softer at
-the top of a held jump; and a spent dash comes back with the ground.
+the top of a held jump; and a spent dash comes back with the ground,
+or with a wall once the hare has claws.
 `tests/the_hare_handles_well.rs` measures these.
 
 ## How it is made
