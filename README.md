@@ -70,7 +70,8 @@ the top of a held jump; and a spent dash comes back with the ground.
   them and checks that every way out meets its way in.
 - `python3 tools/build.py` draws every picture and makes every scene from them:
   `tools/land.py` the ground and skies, `tools/props.py` what stands in them and
-  who used to, `tools/areas.py` the areas' scenes and `tools/pages.py` the title,
+  who used to, `tools/alive.py` what moves of itself and what the fires
+  change, `tools/areas.py` the areas' scenes and `tools/pages.py` the title,
   the map and the other pages.
 - `tools/sounds.py` makes the hare's sounds, and `tools/story_sounds.py` the
   world's, and its music: one lullaby, and what each place has left of it.

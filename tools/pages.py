@@ -2,14 +2,15 @@
 screen and the end. All but the map are the road at night, and whoever is on it."""
 
 import art
+from alive import at_rest
 from areas import LOOK, edges_dark, mountain, sky, world
 from levels import CELL, GIFTS, HEARTHS, KEEPSAKES, LAST
 from scenes import CREAM, EMBER_TEXT, PALE, PX, TEXT, WARM, bindings, button, camera, clips, light, panel, picture, scene, script, slider, sprite, thing, words
 
 
-def page(name, who, *parts, region="snowfield", near=7.5, big=1.0, source="shell", **properties):
+def page(name, who, *parts, region="snowfield", near=7.5, big=1.0, source="shell", hills=True, **properties):
     x, y = 10, 6.5
-    out = [camera(), *world(region), *sky(region, x, y + 1.2), *mountain("road", x + near, y + 1.6, still=True)]
+    out = [camera(), *world(region), *sky(region, x, y + 1.2), *(mountain("road", x + near, y + 1.6, still=True) if hills else [])]
     out[0]["transform_3d"]["position"][:2] = [x, y]
     out[0]["components"]["sindri.camera"]["vertical_size"] = 13
     for e in out:
@@ -21,8 +22,10 @@ def page(name, who, *parts, region="snowfield", near=7.5, big=1.0, source="shell
     return scene(name, out)
 
 
-def little_hare(x, pose="idle-0"):
+def little_hare(x, pose="idle-0", asleep=False):
     size = 30 * PX
+    if asleep:
+        return thing("page-hare", {**sprite("hare.png#doze-0", size, size, 6), **clips("doze", doze=(["doze-0", "doze-1"], 1.6)), **light(WARM, 1.3, 6.5)}, x, 2.0 + size / 2 - 0.1)
     return thing("page-hare", {**sprite(f"hare.png#{pose}", size, size, 6), **clips("idle", idle=(["idle-0", "idle-1", "idle-0", "idle-3", "idle-0", "idle-2"], 0.42)), **light(WARM, 1.3, 6.5)}, x, 2.0 + size / 2 - 0.1)
 
 
@@ -54,13 +57,14 @@ def pause():
 
 def ending(levels):
     """It has lain down by the fire. It fills the sky, and it is asleep."""
-    fire = thing("end-hearth", {**sprite("hearth.png#lit-0", 4, 4, 3), **clips("lit", lit=([f"lit-{k}" for k in range(4)], 0.1)), **light(WARM, 2.4, 11, 0, 2)}, 8.6, 3.92)
-    return page("Every hearth", "Ending", words("heading", "EVERY HEARTH IS LIT", 0.14, 0, 0.68, EMBER_TEXT),
-                [words(f"tale-{i}", line, 0.062, 0, 0.5 - i * 0.085, CREAM) for i, line in enumerate((
+    fire = thing("end-hearth", {**sprite("hearth.png#lit-0", 4, 4, 3), **clips("lit", lit=([f"lit-{k}" for k in range(4)], 0.1)), **light(WARM, 2.4, 11, 0, 2)}, 13.4, 3.92)
+    return page("Every hearth", "Ending", words("heading", "EVERY HEARTH IS LIT", 0.13, 0, 0.86, EMBER_TEXT),
+                [words(f"tale-{i}", line, 0.058, 0, 0.715 - i * 0.072, CREAM) for i, line in enumerate((
                     "IT NEVER HATED THE FIRES. IT WAS COLD.", "IT HAD COME ALL THAT WAY TO SIT BY ONE.", "NOW IT SLEEPS, WITH ITS BACK TO THE WIND,", "AND THE HARE SLEEPS IN THE LEE OF IT."))],
-                words("tally", "", 0.062, 0, 0.1, PALE), words("tally-hurts", "", 0.062, 0, 0.02, PALE),
-                button("title", "THE END", 0.6, 0.14, 0, -0.14, 0.07, first=True),
-                fire, little_hare(5.6, "idle-2"), lamp_at(1.6, True), lamp_at(18.4, True), near=2.0, big=1.35, hearts_in_all=sum(len(a.hearts) for a in levels), keepsakes_in_all=len(KEEPSAKES))
+                words("tally", "", 0.05, 0, 0.4, PALE), words("tally-hurts", "", 0.05, 0, 0.34, PALE),
+                button("title", "THE END", 0.6, 0.14, 0, -0.86, 0.07, first=True),
+                at_rest(7.6, 1.9, 0.4, "Sleeps", size=0.4, layer=-8), fire, little_hare(10.7, asleep=True), lamp_at(1.2, True), lamp_at(18.8, True), hills=False,
+                hearts_in_all=sum(len(a.hearts) for a in levels), keepsakes_in_all=len(KEEPSAKES))
 
 
 # --- The map --------------------------------------------------------------

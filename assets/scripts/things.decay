@@ -345,6 +345,7 @@ script Brazier {
         }
         let was_near = this.near;
         this.near = hare_within(p.x, p.y, 0.5, 0.9);
+        if this.lit && hare_within(p.x, p.y, 2.6, 0.9) { Run.warm_until = Run.clock + 0.2; }
         if !this.lit && flared(p.x, p.y, 0.9, 1.3) { light_up(); }
         if !this.near || was_near { return; }
         if !this.lit { light_up(); }
@@ -419,6 +420,7 @@ script Hearth {
         }
         let was_near = this.near;
         this.near = hare_within(p.x, p.y, 0.7, 0.9);
+        if this.lit && hare_within(p.x, p.y, 2.6, 0.9) { Run.warm_until = Run.clock + 0.2; }
         if !this.near || was_near { return; }
         if !this.lit || this.last { light_up(); }
         rest_at(p.x, p.y - 0.06);

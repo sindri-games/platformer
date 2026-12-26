@@ -374,8 +374,8 @@ def trunks(rng, colour, light, gap, wide, foot, haze):
     return image
 
 
-def roofs(rng, image, tops, colour, light, gap):
-    """A village a long way off, in snow to its window sills."""
+def roofs(rng, image, tops, colour, light, gap, chimneys):
+    """A village a long way off, in snow to its window sills. Where its chimneys end is added to `chimneys`."""
     x = 20.0
     while x < W - 60:
         wide, tall, wall = int(rng.integers(26, 52)), int(rng.integers(12, 24)), int(rng.integers(9, 14))
@@ -389,9 +389,43 @@ def roofs(rng, image, tops, colour, light, gap):
         cx = int(x + wide * (0.2 + rng.random() * 0.6))
         image[eaves - tall - 8 : eaves - 1, cx : cx + 5] = (*rgb(colour), 255)
         image[eaves - tall - 9 : eaves - tall - 7, cx - 1 : cx + 6] = (*rgb(light), 255)
+        chimneys.append((cx + 2, eaves - tall - 10))
         for at in range(int(x) + 8, int(x) + wide - 9, 11):
-            image[eaves + 3 : eaves + 7, at : at + 4, :3] = np.array(rgb(colour)) * 0.55 + np.array(rgb(light)) * 0.45
+            image[eaves + 3 : eaves + 7, at : at + 4, :3] = pane(colour, light)
         x += wide + rng.random() * gap
+
+
+def pane(colour, light):
+    """A window with nobody behind it."""
+    return (np.array(rgb(colour)) * 0.55 + np.array(rgb(light)) * 0.45).astype(np.uint8)
+
+
+def alight(image, colour, light):
+    """Only the windows of what `roofs` drew, with somebody behind them."""
+    out = blank(W, H)
+    seen = (image[..., :3] == pane(colour, light)).all(axis=-1) & (image[..., 3] > 0)
+    out[seen] = (*rgb("ffb64a"), 255)
+    out[seen & ~np.roll(seen, -2, axis=0)] = (*rgb("ff8432"), 255)
+    glow = sum(np.roll(np.roll(seen, dy, axis=0), dx, axis=1) for dx, dy in ((2, 0), (-2, 0), (0, 2), (0, -2), (3, 3), (-3, 3), (3, -3), (-3, -3)))
+    ys, xs = np.mgrid[0:H, 0:W]
+    out[(glow > 0) & ~seen & (BAYER[ys % 4, xs % 4] < 0.5)] = (*rgb("ff9a3c"), 90)
+    return out
+
+
+def smoke_over(chimneys, high):
+    """Smoke from each of them, going up as it does when there is no wind."""
+    rng = np.random.default_rng(83)
+    out = blank(W, H)
+    for cx, foot in chimneys:
+        tall, bend = high * (0.7 + rng.random() * 0.6), rng.random() * 6
+        for k in range(int(tall)):
+            t = k / tall
+            half, mid = 1.2 + 7 * t**1.3, cx + math.sin(t * 5 + bend) * 7 * t + 14 * t * t
+            for x in range(int(mid - half), int(mid + half) + 1):
+                y = foot - k
+                if 0 <= y < H and BAYER[y % 4, x % 4] < 1.05 - t - abs(x - mid) / half * 0.35:
+                    out[y, x % W] = (*rgb("b9aed6"), 150)
+    return out
 
 
 def bank_up(image, hill, tops, light=None):
@@ -406,6 +440,7 @@ def bank_up(image, hill, tops, light=None):
 def backdrop(region):
     """A sky, and three strips under it, furthest first."""
     rng = np.random.default_rng(LOOKS[region]["seed"] + 200)
+    more = {}
     if region in ("house", "snowfield"):
         sky = wash(640, 400, ["070a20", "0c1130", "141b46", "202a5e", "35427c", "56649b", "8390ba", "a9b3d0"])
         stars(sky, rng, 320)
@@ -440,13 +475,15 @@ def backdrop(region):
         far = fall(a, "574f8d", "8c7fb4", 110)
         rim(far, a, "a79bca", 3)
         mid = fall(b, "3b3570", "6a609a", 90)
-        roofs(rng, mid, b, "2c2759", "8d82bd", 40)
+        smoking = [], []
+        roofs(rng, mid, b, "2c2759", "8d82bd", 40, smoking[0])
         bank_up(mid, fall(b, "3b3570", "6a609a", 90), b, "5d5490")
         near = fall(c, "262152", "473f7c", 80)
-        roofs(rng, near, c, "17133a", "5f569a", 190)
+        roofs(rng, near, c, "17133a", "5f569a", 190, smoking[1])
         for x in (300, 760, 1100):
             paste(near, bare_tree(rng, 70, "17133a"), x, H - int(c[x + 30]) - 66)
         bank_up(near, fall(c, "262152", "473f7c", 80), c, "4a427c")
+        more = {"mid-lit": alight(mid, "2c2759", "8d82bd"), "near-lit": alight(near, "17133a", "5f569a"), "mid-smoke": smoke_over(smoking[0], 70), "near-smoke": smoke_over(smoking[1], 120)}
     elif region == "frostwood":
         # Under the watch, and behind the mountain: the north, with its lights.
         sky = wash(640, 400, ["050c1e", "081329", "0d1f3a", "143150", "1f4a68", "34697f", "57898f", "86aaa4"])
@@ -506,7 +543,7 @@ def backdrop(region):
         rim(far, a, "a9acd6", 3)
         mid = fall(b, "343970", "7d7fae", 80)
         near = clouds(rng, c)
-    return dict(zip(("sky", "far", "mid", "near"), (sky, far, mid, near)))
+    return {"sky": sky, "far": far, "mid": mid, "near": near, **more}
 
 
 def clouds(rng, tops):

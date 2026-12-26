@@ -25,6 +25,11 @@ how it is made.
   `the_quilt.rs` and `the_stoker.rs` play them by watching, as a person would. `the_fall.rs`
   watches the mountain go over the lookout, and falls with it.
   The mountain is never a fight.
+- What is said has to be there to be seen. If a line names a wheel, there is a
+  wheel; if a fire is lit, something nearby shows it (`smoke`, `bird … FLAG`,
+  `later` in `levels/`). `tests/the_world_answers.rs` holds it to that.
+- Nothing that is only there to be looked at may use `Random`: the fights are
+  thrown with the same dice. `chance` in `alive.decay` is for that.
 - What is lit changes the place it is in: the stove in the undercroft thaws
   doors, melts the cistern and starts the hoist, and the furnace in the works
   turns every cold vent into a way up. A fire that opens a short way

@@ -210,6 +210,14 @@
        "seconds_per_frame": 0.1,
        "looping": true
       },
+      "doze": {
+       "frames": [
+        "doze-0",
+        "doze-1"
+       ],
+       "seconds_per_frame": 1.2,
+       "looping": true
+      },
       "spent-idle": {
        "frames": [
         "spent-idle-0",
@@ -292,6 +300,14 @@
         "spent-flare"
        ],
        "seconds_per_frame": 0.1,
+       "looping": true
+      },
+      "spent-doze": {
+       "frames": [
+        "spent-doze-0",
+        "spent-doze-1"
+       ],
+       "seconds_per_frame": 1.2,
        "looping": true
       }
      },
@@ -5151,6 +5167,1306 @@
      "properties": {
       "kind": 8
      }
+    }
+   }
+  },
+  {
+   "id": "bird-0",
+   "name": "bird-0",
+   "transform_3d": {
+    "position": [
+     56.0,
+     18.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/finch.png#sit",
+     "size": [
+      1.625,
+      1.375
+     ],
+     "offset": [
+      0.0,
+      0.6875
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/alive.decay",
+     "script": "Bird",
+     "properties": {
+      "when": "",
+      "nerve": 2.6
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "sit": {
+       "frames": [
+        "sit"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "peck": {
+       "frames": [
+        "peck",
+        "sit",
+        "peck",
+        "sit"
+       ],
+       "seconds_per_frame": 0.16,
+       "looping": true
+      },
+      "doze": {
+       "frames": [
+        "doze"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "fly": {
+       "frames": [
+        "fly-0",
+        "fly-1",
+        "fly-2",
+        "fly-3"
+       ],
+       "seconds_per_frame": 0.07,
+       "looping": true
+      }
+     },
+     "playing": "sit",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.5,
+     "lifetime_spread": 0.4,
+     "speed": 1.4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.16,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "bird-1",
+   "name": "bird-1",
+   "transform_3d": {
+    "position": [
+     57.6,
+     18.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/finch.png#sit",
+     "size": [
+      1.625,
+      1.375
+     ],
+     "offset": [
+      0.0,
+      0.6875
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/alive.decay",
+     "script": "Bird",
+     "properties": {
+      "when": "",
+      "nerve": 2.6
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "sit": {
+       "frames": [
+        "sit"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "peck": {
+       "frames": [
+        "peck",
+        "sit",
+        "peck",
+        "sit"
+       ],
+       "seconds_per_frame": 0.16,
+       "looping": true
+      },
+      "doze": {
+       "frames": [
+        "doze"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "fly": {
+       "frames": [
+        "fly-0",
+        "fly-1",
+        "fly-2",
+        "fly-3"
+       ],
+       "seconds_per_frame": 0.07,
+       "looping": true
+      }
+     },
+     "playing": "sit",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.5,
+     "lifetime_spread": 0.4,
+     "speed": 1.4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.16,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "bird-2",
+   "name": "bird-2",
+   "transform_3d": {
+    "position": [
+     101.0,
+     16.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/finch.png#sit",
+     "size": [
+      1.625,
+      1.375
+     ],
+     "offset": [
+      0.0,
+      0.6875
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/alive.decay",
+     "script": "Bird",
+     "properties": {
+      "when": "",
+      "nerve": 2.6
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "sit": {
+       "frames": [
+        "sit"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "peck": {
+       "frames": [
+        "peck",
+        "sit",
+        "peck",
+        "sit"
+       ],
+       "seconds_per_frame": 0.16,
+       "looping": true
+      },
+      "doze": {
+       "frames": [
+        "doze"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "fly": {
+       "frames": [
+        "fly-0",
+        "fly-1",
+        "fly-2",
+        "fly-3"
+       ],
+       "seconds_per_frame": 0.07,
+       "looping": true
+      }
+     },
+     "playing": "sit",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.5,
+     "lifetime_spread": 0.4,
+     "speed": 1.4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.16,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "bird-3",
+   "name": "bird-3",
+   "transform_3d": {
+    "position": [
+     181.0,
+     9.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/finch.png#sit",
+     "size": [
+      1.625,
+      1.375
+     ],
+     "offset": [
+      0.0,
+      0.6875
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/alive.decay",
+     "script": "Bird",
+     "properties": {
+      "when": "",
+      "nerve": 2.6
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "sit": {
+       "frames": [
+        "sit"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "peck": {
+       "frames": [
+        "peck",
+        "sit",
+        "peck",
+        "sit"
+       ],
+       "seconds_per_frame": 0.16,
+       "looping": true
+      },
+      "doze": {
+       "frames": [
+        "doze"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "fly": {
+       "frames": [
+        "fly-0",
+        "fly-1",
+        "fly-2",
+        "fly-3"
+       ],
+       "seconds_per_frame": 0.07,
+       "looping": true
+      }
+     },
+     "playing": "sit",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.5,
+     "lifetime_spread": 0.4,
+     "speed": 1.4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.16,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "bird-4",
+   "name": "bird-4",
+   "transform_3d": {
+    "position": [
+     182.4,
+     9.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/finch.png#sit",
+     "size": [
+      1.625,
+      1.375
+     ],
+     "offset": [
+      0.0,
+      0.6875
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/alive.decay",
+     "script": "Bird",
+     "properties": {
+      "when": "",
+      "nerve": 2.6
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "sit": {
+       "frames": [
+        "sit"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "peck": {
+       "frames": [
+        "peck",
+        "sit",
+        "peck",
+        "sit"
+       ],
+       "seconds_per_frame": 0.16,
+       "looping": true
+      },
+      "doze": {
+       "frames": [
+        "doze"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "fly": {
+       "frames": [
+        "fly-0",
+        "fly-1",
+        "fly-2",
+        "fly-3"
+       ],
+       "seconds_per_frame": 0.07,
+       "looping": true
+      }
+     },
+     "playing": "sit",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.5,
+     "lifetime_spread": 0.4,
+     "speed": 1.4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.16,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "bird-5",
+   "name": "bird-5",
+   "transform_3d": {
+    "position": [
+     254.0,
+     8.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/finch.png#sit",
+     "size": [
+      1.625,
+      1.375
+     ],
+     "offset": [
+      0.0,
+      0.6875
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/alive.decay",
+     "script": "Bird",
+     "properties": {
+      "when": "",
+      "nerve": 2.6
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "sit": {
+       "frames": [
+        "sit"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "peck": {
+       "frames": [
+        "peck",
+        "sit",
+        "peck",
+        "sit"
+       ],
+       "seconds_per_frame": 0.16,
+       "looping": true
+      },
+      "doze": {
+       "frames": [
+        "doze"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "fly": {
+       "frames": [
+        "fly-0",
+        "fly-1",
+        "fly-2",
+        "fly-3"
+       ],
+       "seconds_per_frame": 0.07,
+       "looping": true
+      }
+     },
+     "playing": "sit",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.5,
+     "lifetime_spread": 0.4,
+     "speed": 1.4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.16,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "bird-6",
+   "name": "bird-6",
+   "transform_3d": {
+    "position": [
+     301.6,
+     8.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/finch.png#sit",
+     "size": [
+      1.625,
+      1.375
+     ],
+     "offset": [
+      0.0,
+      0.6875
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/alive.decay",
+     "script": "Bird",
+     "properties": {
+      "when": "",
+      "nerve": 2.6
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "sit": {
+       "frames": [
+        "sit"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "peck": {
+       "frames": [
+        "peck",
+        "sit",
+        "peck",
+        "sit"
+       ],
+       "seconds_per_frame": 0.16,
+       "looping": true
+      },
+      "doze": {
+       "frames": [
+        "doze"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "fly": {
+       "frames": [
+        "fly-0",
+        "fly-1",
+        "fly-2",
+        "fly-3"
+       ],
+       "seconds_per_frame": 0.07,
+       "looping": true
+      }
+     },
+     "playing": "sit",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.5,
+     "lifetime_spread": 0.4,
+     "speed": 1.4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.16,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "bird-7",
+   "name": "bird-7",
+   "transform_3d": {
+    "position": [
+     340.0,
+     11.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/finch.png#sit",
+     "size": [
+      1.625,
+      1.375
+     ],
+     "offset": [
+      0.0,
+      0.6875
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/alive.decay",
+     "script": "Bird",
+     "properties": {
+      "when": "",
+      "nerve": 2.6
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "sit": {
+       "frames": [
+        "sit"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "peck": {
+       "frames": [
+        "peck",
+        "sit",
+        "peck",
+        "sit"
+       ],
+       "seconds_per_frame": 0.16,
+       "looping": true
+      },
+      "doze": {
+       "frames": [
+        "doze"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "fly": {
+       "frames": [
+        "fly-0",
+        "fly-1",
+        "fly-2",
+        "fly-3"
+       ],
+       "seconds_per_frame": 0.07,
+       "looping": true
+      }
+     },
+     "playing": "sit",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.5,
+     "lifetime_spread": 0.4,
+     "speed": 1.4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.16,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "bird-8",
+   "name": "bird-8",
+   "transform_3d": {
+    "position": [
+     412.0,
+     18.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/finch.png#sit",
+     "size": [
+      1.625,
+      1.375
+     ],
+     "offset": [
+      0.0,
+      0.6875
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/alive.decay",
+     "script": "Bird",
+     "properties": {
+      "when": "",
+      "nerve": 2.6
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "sit": {
+       "frames": [
+        "sit"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "peck": {
+       "frames": [
+        "peck",
+        "sit",
+        "peck",
+        "sit"
+       ],
+       "seconds_per_frame": 0.16,
+       "looping": true
+      },
+      "doze": {
+       "frames": [
+        "doze"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "fly": {
+       "frames": [
+        "fly-0",
+        "fly-1",
+        "fly-2",
+        "fly-3"
+       ],
+       "seconds_per_frame": 0.07,
+       "looping": true
+      }
+     },
+     "playing": "sit",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.5,
+     "lifetime_spread": 0.4,
+     "speed": 1.4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.16,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "bird-9",
+   "name": "bird-9",
+   "transform_3d": {
+    "position": [
+     446.0,
+     22.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/finch.png#sit",
+     "size": [
+      1.625,
+      1.375
+     ],
+     "offset": [
+      0.0,
+      0.6875
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/alive.decay",
+     "script": "Bird",
+     "properties": {
+      "when": "",
+      "nerve": 2.6
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "sit": {
+       "frames": [
+        "sit"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "peck": {
+       "frames": [
+        "peck",
+        "sit",
+        "peck",
+        "sit"
+       ],
+       "seconds_per_frame": 0.16,
+       "looping": true
+      },
+      "doze": {
+       "frames": [
+        "doze"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "fly": {
+       "frames": [
+        "fly-0",
+        "fly-1",
+        "fly-2",
+        "fly-3"
+       ],
+       "seconds_per_frame": 0.07,
+       "looping": true
+      }
+     },
+     "playing": "sit",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.5,
+     "lifetime_spread": 0.4,
+     "speed": 1.4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.16,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ]
     }
    }
   },
@@ -16797,6 +18113,8 @@
       "area_x": 440,
       "area_y": 710,
       "song": 12,
+      "tread": 2,
+      "air": 6,
       "rows": 5,
       "named": true
      }

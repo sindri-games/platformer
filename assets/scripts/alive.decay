@@ -1,0 +1,334 @@
+// What is still about, and what has begun to go again: birds, the mill, smoke
+// over warm roofs, and the mountain once it has lain down.
+
+// None of it throws the dice the fights are thrown with: a bird in the yard is
+// not to change what the dog does. The same number gives the same chance.
+fn chance(seed: number) -> number {
+    let far = sin(seed * 12.9898 + 4.137) * 43758.5453;
+    return far - floor(far);
+}
+
+// A bird. It lets nothing near it; unless it has come for a fire, and then it
+// is asleep, and nothing would shift it.
+script Bird {
+    // The fire it has come for. It is not here before that has been lit.
+    @export let when: String = "";
+    // How near is too near.
+    @export let nerve: number = 4.0;
+    var home: Vec2 = Vec2(0.0, 0.0);
+    var here: bool = true;
+    var flown: number = -1.0;
+    // It is not off the moment it sees something, and no two are as quick.
+    var fright: number = 0.0;
+    var off_x: number = 1.0;
+    var next: number = 1.0;
+    var did: number = 0.0;
+
+    fn start() {
+        this.home = Vec2(this.transform.position.x, this.transform.position.y);
+        this.next = 0.6 + chance(this.home.x) * 2.4;
+        if chance(this.home.x + 0.5) < 0.5 { this.transform.scale.x = -1.0; }
+        if this.when == "" { return; }
+        this.here = Save.flag(this.when, false);
+        if this.here { Animation.play(this.entity, "doze"); } else { this.transform.position.y -= 400.0; }
+    }
+
+    fn update(dt: number) {
+        if !this.here { return; }
+        if this.when != "" {
+            // Breathing, about as fast as that size does.
+            this.transform.scale.y = 1.0 + sin(Run.clock * 2.6 + this.home.x) * 0.05;
+            return;
+        }
+        if this.flown >= 0.0 {
+            fly(dt);
+            return;
+        }
+        let near = abs(Run.x - this.home.x) < this.nerve && abs(Run.y - this.home.y) < this.nerve + 1.0;
+        if near || flared(this.home.x, this.home.y, 4.0, 4.0) { this.fright += dt; }
+        if this.fright > 0.05 + (this.home.x * 0.37 - floor(this.home.x * 0.37)) * 0.3 {
+            this.flown = 0.0;
+            this.off_x = sign(this.home.x - Run.x);
+            if this.off_x == 0.0 { this.off_x = 1.0; }
+            this.transform.scale.x = this.off_x;
+            Animation.play(this.entity, "fly");
+            Audio.play("audio/wings.wav", 0.3);
+            if this.nerve > 3.0 && chance(this.home.x + 0.7) < 0.4 { Audio.play("audio/caw.wav", 0.16); }
+            Effects.emit(this.entity, 6.0);
+            return;
+        }
+        this.next -= dt;
+        if this.next > 0.0 { return; }
+        this.did += 1.0;
+        this.next = 1.2 + chance(this.home.x + this.did) * 3.3;
+        let what = chance(this.home.x - this.did);
+        if what < 0.45 {
+            Animation.play(this.entity, "peck");
+            this.next = 0.66;
+        } else {
+            Animation.play(this.entity, "sit");
+            if what > 0.75 { this.transform.scale.x = -this.transform.scale.x; }
+        }
+    }
+
+    fn fly(dt: number) {
+        this.flown += dt;
+        let t = this.flown;
+        this.transform.position.x = this.home.x + this.off_x * (t * 4.0 + t * t * 1.6);
+        this.transform.position.y = this.home.y + t * 3.4 + t * t * 0.9 + sin(t * 9.0) * 0.12;
+        if t < 7.0 { return; }
+        this.here = false;
+        this.transform.position.y = -400.0;
+    }
+}
+
+// From a chimney that has a fire under it again.
+script Smoke {
+    @export let when: String = "";
+    var next: number = 0.0;
+
+    fn update(dt: number) {
+        this.next -= dt;
+        if this.next > 0.0 { return; }
+        this.next = 1.0;
+        if !Save.flag(this.when, false) { return; }
+        this.next = 0.3 + chance(Run.clock) * 0.16;
+        Effects.emit(this.entity, 1.0);
+    }
+}
+
+// The windows of Hearthwick, a long way off: a few for each house that is warm,
+// and when the hall is, all of them, and smoke going straight up.
+script Windows {
+    var lit: number = 0.0;
+    var first: bool = true;
+
+    fn update(dt: number) {
+        var wanted: number = 0.0;
+        for house in 1..4 { if fire_lit(house) { wanted += 0.18; } }
+        if fire_lit(4.0) { wanted = 1.0; }
+        if this.first { this.lit = wanted; }
+        if !this.first && this.lit == wanted { return; }
+        this.first = false;
+        this.lit = min(wanted, this.lit + dt * 0.25);
+        for i in 0..3 {
+            for strip in ["mid", "near"] {
+                World.find(strip + "-lit-" + i.fixed(0)).sprite.tint.a = this.lit;
+                World.find(strip + "-smoke-" + i.fixed(0)).sprite.tint.a = max(0.0, this.lit * 2.0 - 1.0);
+            }
+        }
+    }
+}
+
+// The mill's windows.
+script Alit {
+    @export let when: String = "";
+    var lit: number = 0.0;
+
+    fn start() { if Save.flag(this.when, false) { this.lit = 1.0; } }
+
+    fn update(dt: number) {
+        if this.lit < 1.0 && Save.flag(this.when, false) { this.lit = min(1.0, this.lit + dt * 0.4); }
+        this.sprite.tint.a = this.lit * (0.92 + sin(Run.clock * 6.0) * 0.05);
+    }
+}
+
+// Its wheel stopped in the middle of a turn. It starts as it would: not at once.
+script Wheel {
+    @export let when: String = "";
+    var speed: number = 0.0;
+    var turned: number = 0.0;
+    var creaked: number = 0.0;
+
+    fn start() { if Save.flag(this.when, false) { this.speed = 0.42; } }
+
+    fn update(dt: number) {
+        if !Save.flag(this.when, false) { return; }
+        this.speed = min(0.42, this.speed + dt * 0.07);
+        // Each paddle hangs a little before it lets go.
+        let step = this.speed * dt * (1.0 + sin(this.turned * 16.0) * 0.35);
+        this.turned += step;
+        this.creaked += step;
+        this.transform.rotation_z = -this.turned;
+        if chance(this.turned) < 0.35 { Effects.emit(World.find("wheel-drip"), 1.0); }
+        if this.creaked < 1.2 { return; }
+        this.creaked = 0.0;
+        let p = this.transform.position;
+        let far = abs(Run.x - p.x) + abs(Run.y - p.y);
+        if far < 26.0 { Audio.play("audio/creak.wav", 0.3 * (1.0 - far / 26.0)); }
+    }
+}
+
+script WheelIce {
+    @export let when: String = "";
+    var gone: bool = false;
+
+    fn update(dt: number) {
+        if this.gone || !Save.flag(this.when, false) { return; }
+        this.gone = true;
+        this.sprite.tint.a = 0.0;
+        Effects.emit(this.entity, 50.0);
+    }
+}
+
+// Boards underfoot, in a house, whatever lies outside it.
+script Boards {
+    @export let half_w: number = 1.0;
+    @export let half_h: number = 1.0;
+
+    fn update(dt: number) {
+        let p = this.transform.position;
+        if abs(Run.x - p.x) > this.half_w || abs(Run.y - p.y) > this.half_h { return; }
+        Run.boards_until = Run.clock + 0.1;
+    }
+}
+
+// Asleep, at that size: a breath in, and a while, and a breath out.
+const BREATH: number = 6.4;
+fn asleep(t: number) -> number {
+    let u = t / BREATH - floor(t / BREATH);
+    return 0.5 - 0.5 * cos(u * TAU);
+}
+
+fn eyes_open(name: String, much: number) {
+    for i in 0..2 {
+        let eye = World.find(name + "-eye-" + i.fixed(0));
+        eye.sprite.tint = Color(1.0, 1.0, 1.0, 0.3 + min(1.0, much * 2.0) * 0.6);
+        eye.transform.scale.y = 0.12 + much * 0.75;
+    }
+}
+
+// The mountain, by the crossing. It got there without a sound, unless somebody
+// was there to feel it.
+script Rests {
+    var home: Vec2 = Vec2(0.0, 0.0);
+    var clock: number = 0.0;
+    // How far it has yet to lie down.
+    var down: number = 1.0;
+    // It has one eye on the hare, for as long as it can keep it open.
+    var watching: number = 0.0;
+    var watched: number = 0.0;
+
+    fn start() {
+        this.home = Vec2(this.transform.position.x, this.transform.position.y);
+        if great_fires() >= 7.0 { this.down = 0.0; }
+        this.transform.position.y = -400.0;
+    }
+
+    fn update(dt: number) {
+        if !Run.called { return; }
+        let before = this.clock;
+        this.clock += dt;
+        if this.down > 0.0 {
+            this.down = max(0.0, this.down - dt / 9.0);
+            if floor(before / 1.5) != floor(this.clock / 1.5) {
+                Run.shake = max(Run.shake, 0.3 + this.down * 0.4);
+                Audio.play("audio/tread.wav", 0.5);
+            }
+            if this.down <= 0.0 {
+                Run.shake = 0.8;
+                Audio.play("audio/gives.wav", 0.5);
+                Effects.emit(World.find("resting-breath"), 40.0);
+            }
+        }
+        // It stands a little further off than it looks.
+        let camera = World.find("Camera").transform.position;
+        this.transform.position.x = this.home.x + (camera.x - this.home.x) * 0.22;
+        this.transform.position.y = this.home.y - this.down * this.down * 26.0;
+        let deep = asleep(this.clock);
+        this.transform.scale.y = 1.0 + deep * 0.014;
+        if floor(before / BREATH + 0.45) != floor(this.clock / BREATH + 0.45) && this.down <= 0.0 {
+            Effects.emit(World.find("resting-breath"), 26.0);
+            let far = abs(Run.x - this.home.x) + abs(Run.y - this.home.y);
+            if far < 44.0 { Audio.play("audio/sleeps.wav", 0.5 * (1.0 - far / 44.0)); }
+        }
+        let near = abs(Run.x - this.home.x) < 12.0 && Run.y > this.home.y - 1.0 && Run.y < this.home.y + 12.0;
+        if near && this.watched < 7.0 { this.watched += dt; } else if !near { this.watched = max(0.0, this.watched - dt * 0.3); }
+        var wanted: number = 0.0;
+        if near && this.watched > 0.8 && this.watched < 6.0 { wanted = 0.55; }
+        if this.down > 0.0 { wanted = 1.0; }
+        this.watching = lerp(this.watching, wanted, 1.0 - exp(-1.6 * dt));
+        eyes_open("resting", this.watching);
+    }
+}
+
+// The same, on the last page, where nobody is going to wake it.
+script Sleeps {
+    @export let size: number = 1.0;
+    var clock: number = 0.0;
+
+    fn update(dt: number) {
+        let before = this.clock;
+        this.clock += dt;
+        this.transform.scale.y = this.size * (1.0 + asleep(this.clock) * 0.014);
+        eyes_open("resting", 0.0);
+        if floor(before / BREATH + 0.45) == floor(this.clock / BREATH + 0.45) { return; }
+        Effects.emit(World.find("resting-breath"), 20.0);
+        Audio.play("audio/sleeps.wav", 0.35);
+    }
+}
+
+// The last hearth has been lit, a hand's breadth from the mountain's face. It
+// comes up to see. What it does then is what it came all that way for.
+script AtLast {
+    var since: number = -1.0;
+    var home: Vec2 = Vec2(0.0, 0.0);
+
+    fn start() {
+        this.home = Vec2(this.transform.position.x, this.transform.position.y);
+        this.transform.position.y = -400.0;
+    }
+
+    fn at(when: number, dt: number) -> bool { return this.since >= when && this.since - dt < when; }
+
+    fn update(dt: number) {
+        if this.since < 0.0 { return; }
+        this.since += dt;
+        let t = this.since;
+        let voice = Voice.on(World.find("voice"));
+        let camera = World.find("Camera").transform.position;
+        let up = clamp((t - 2.4) / 5.0, 0.0, 1.0);
+        let rise = up * up * (3.0 - 2.0 * up);
+        // And down again on its chin, when it has seen enough.
+        let down = clamp((t - 16.0) / 4.0, 0.0, 1.0);
+        let settle = down * down * (3.0 - 2.0 * down);
+        // Both its eyes, on a screen held upright too.
+        var beside: number = 0.3;
+        if Viewport.aspect < 1.0 { beside = 1.0; }
+        this.transform.position.x = this.home.x + (camera.x - this.home.x) * beside;
+        this.transform.position.y = this.home.y - (1.0 - rise) * 34.0 - settle * 3.4 + sin(t * 0.9) * 0.12 * rise;
+        if at(2.4, dt) { Audio.play("audio/answer.wav", 0.55); }
+        if up > 0.0 && up < 1.0 {
+            Run.shake = max(Run.shake, 0.16);
+            if chance(t) < 0.5 { Effects.emit(this.entity, 2.0); }
+        }
+        // Wide, and then not so wide, and then not at all.
+        var open: number = clamp((t - 5.4) / 1.4, 0.0, 1.0);
+        open = min(open, max(0.45, 1.0 - max(0.0, t - 11.5) * 0.4));
+        open = min(open, max(0.0, 1.0 - (t - 14.6) / 1.8));
+        if t > 9.7 && t < 9.9 { open = 0.1; }
+        for i in 0..2 {
+            let eye = World.find("near-eye-" + i.fixed(0));
+            eye.sprite.tint = Color(1.0, 1.0, 1.0, min(1.0, t - 5.4) * (0.35 + 0.65 * open));
+            eye.transform.scale.y = max(0.1, open);
+        }
+        if at(7.2, dt) { voice.say("IT COULD PUT IT OUT, FROM HERE.", "IT HOLDS ITS BREATH."); }
+        if at(13.2, dt) { voice.say("SOMEONE KEPT ONE BURNING.", ""); }
+        if at(16.2, dt) {
+            // The wind drops. It was only ever that.
+            hush();
+            Audio.play("audio/sleeps.wav", 0.9);
+            Effects.stop(World.find("weather"));
+            Run.dozes = true;
+        }
+    }
+
+    on HearthLit(last) {
+        if !last { return; }
+        this.since = 0.0;
+        Run.view = 25.0;
+        Run.view_up_to = 4.0;
+        hush();
+        play_song(10.0);
+    }
+}

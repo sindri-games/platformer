@@ -87,6 +87,7 @@ shared fn arrive() {
 shared fn to_the_last_fire() {
     Run.mist = 0.0;
     Run.tumbled = false;
+    Run.dozes = false;
     // The works have been dug out since, and where it last rested in there may
     // be rock: it gets up at the fire before them.
     if Save.number("rest_area", 8.0) == 5.0 && !Save.flag("dug", false) {
@@ -131,6 +132,7 @@ shared fn play_song(song: number) {
     if Shell.song == song { return; }
     Shell.song = song;
     Audio.stop_all();
+    air();
     if song == 1.0 { Audio.loop("audio/story-north.ogg", 0.6); }
     if song == 2.0 { Audio.loop("audio/story-caves.ogg", 0.6); }
     if song == 3.0 { Audio.loop("audio/story-works.ogg", 0.6); }
@@ -147,6 +149,14 @@ shared fn play_song(song: number) {
     if song == 14.0 { Audio.loop("audio/story-yard.ogg", 0.6); }
     if song == 15.0 { Audio.loop("audio/story-covers.ogg", 0.6); }
     if song == 16.0 { Audio.loop("audio/story-shift.ogg", 0.6); }
+}
+
+// What there is to be heard where the hare is, under the song: the wind, or
+// what drips, or what is left of the machinery.
+fn air() {
+    Audio.set_volume("air", Save.number("volume_effects", 0.9));
+    let airs = ["", "wind", "drips", "iron", "house", "wood", "meadow"];
+    if Run.air > 0.0 { Audio.loop_on("air", "audio/air-" + airs[Run.air] + ".ogg", 0.5); }
 }
 
 // Every song stops, and the next is begun afresh.
@@ -177,6 +187,8 @@ script Title {
 
     fn start() {
         join_saves();
+        Run.air = 0.0;
+        Run.dozes = false;
         play_song(5.0);
         // A page in a browser cannot close itself.
         World.set_active(World.find("quit"), Game.can_quit);
@@ -266,6 +278,7 @@ script Settings {
         if Ui.changed(effects) {
             Save.set_number("volume_effects", Ui.slider_value(effects));
             Audio.set_volume("effects", Ui.slider_value(effects));
+            Audio.set_volume("air", Ui.slider_value(effects));
             Audio.play("audio/choose.wav", 0.4);
             show();
         }
@@ -316,7 +329,14 @@ script Ending {
     @export let keepsakes_in_all: number = 0.0;
 
     fn start() {
+        Run.dozes = false;
         play_song(9.0);
+        if Viewport.aspect < 1.0 {
+            Ui.set_text(World.find("heading"), "ALL ARE LIT");
+            let lines = ["IT NEVER HATED THE FIRES.", "IT WAS COLD, AND IT CAME ALL", "THAT WAY TO SIT BY ONE. IT SLEEPS,", "AND THE HARE IN THE LEE OF IT."];
+            for i in 0..4 { Ui.set_text(World.find("tale-" + i.fixed(0)), lines[i]); }
+            World.find("Camera").transform.position.x += 1.6;
+        }
         let hearts = Save.number("hearts", 0.0).fixed(0) + " OF " + this.hearts_in_all.fixed(0) + " HEARTS   ";
         let kept = keepsakes_kept().fixed(0) + " OF " + this.keepsakes_in_all.fixed(0) + " KEEPSAKES   ";
         Ui.set_text(World.find("tally"), hearts + kept + clock_words(Save.number("time", 0.0)));

@@ -210,6 +210,14 @@
        "seconds_per_frame": 0.1,
        "looping": true
       },
+      "doze": {
+       "frames": [
+        "doze-0",
+        "doze-1"
+       ],
+       "seconds_per_frame": 1.2,
+       "looping": true
+      },
       "spent-idle": {
        "frames": [
         "spent-idle-0",
@@ -292,6 +300,14 @@
         "spent-flare"
        ],
        "seconds_per_frame": 0.1,
+       "looping": true
+      },
+      "spent-doze": {
+       "frames": [
+        "spent-doze-0",
+        "spent-doze-1"
+       ],
+       "seconds_per_frame": 1.2,
        "looping": true
       }
      },
@@ -5243,6 +5259,48 @@
    }
   },
   {
+   "id": "scenery-20",
+   "name": "scenery-20",
+   "transform_3d": {
+    "position": [
+     26.0,
+     56.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/prop-chimney.png",
+     "size": [
+      2.125,
+      2.75
+     ],
+     "offset": [
+      0.0,
+      1.3125
+     ],
+     "layer": -2,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
    "id": "memory-0",
    "name": "memory-0",
    "transform_3d": {
@@ -6177,6 +6235,599 @@
      "script": "Keepsake",
      "properties": {
       "kind": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "bird-0",
+   "name": "bird-0",
+   "transform_3d": {
+    "position": [
+     88.0,
+     41.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/crow.png#sit",
+     "size": [
+      1.625,
+      1.375
+     ],
+     "offset": [
+      0.0,
+      0.6875
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/alive.decay",
+     "script": "Bird",
+     "properties": {
+      "when": "",
+      "nerve": 4.2
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "sit": {
+       "frames": [
+        "sit"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "peck": {
+       "frames": [
+        "peck",
+        "sit",
+        "peck",
+        "sit"
+       ],
+       "seconds_per_frame": 0.16,
+       "looping": true
+      },
+      "doze": {
+       "frames": [
+        "doze"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "fly": {
+       "frames": [
+        "fly-0",
+        "fly-1",
+        "fly-2",
+        "fly-3"
+       ],
+       "seconds_per_frame": 0.07,
+       "looping": true
+      }
+     },
+     "playing": "sit",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.5,
+     "lifetime_spread": 0.4,
+     "speed": 1.4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.16,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "bird-1",
+   "name": "bird-1",
+   "transform_3d": {
+    "position": [
+     90.5,
+     41.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/crow.png#sit",
+     "size": [
+      1.625,
+      1.375
+     ],
+     "offset": [
+      0.0,
+      0.6875
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/alive.decay",
+     "script": "Bird",
+     "properties": {
+      "when": "",
+      "nerve": 4.2
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "sit": {
+       "frames": [
+        "sit"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "peck": {
+       "frames": [
+        "peck",
+        "sit",
+        "peck",
+        "sit"
+       ],
+       "seconds_per_frame": 0.16,
+       "looping": true
+      },
+      "doze": {
+       "frames": [
+        "doze"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "fly": {
+       "frames": [
+        "fly-0",
+        "fly-1",
+        "fly-2",
+        "fly-3"
+       ],
+       "seconds_per_frame": 0.07,
+       "looping": true
+      }
+     },
+     "playing": "sit",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.5,
+     "lifetime_spread": 0.4,
+     "speed": 1.4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.16,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "smoke-0",
+   "name": "smoke-0",
+   "transform_3d": {
+    "position": [
+     26.0,
+     59.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/alive.decay",
+     "script": "Smoke",
+     "properties": {
+      "when": "fire_5"
+     }
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 6,
+     "lifetime_spread": 0.3,
+     "speed": 0.9,
+     "speed_spread": 0.6,
+     "direction": 84,
+     "spread": 16,
+     "shape": "box",
+     "shape_size": [
+      0.7,
+      0.1
+     ],
+     "gravity": [
+      0.1,
+      0.05
+     ],
+     "drag": 0.15,
+     "size": 0.4,
+     "size_end": 1.5,
+     "space": "world",
+     "layer": -3,
+     "colors": [
+      [
+       0.78,
+       0.76,
+       0.9,
+       0
+      ],
+      [
+       0.74,
+       0.74,
+       0.9,
+       0.5
+      ],
+      [
+       0.66,
+       0.68,
+       0.88,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "boards-0",
+   "name": "boards-0",
+   "transform_3d": {
+    "position": [
+     32.0,
+     9.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/alive.decay",
+     "script": "Boards",
+     "properties": {
+      "half_w": 22.0,
+      "half_h": 4.5
+     }
+    }
+   }
+  },
+  {
+   "id": "boards-1",
+   "name": "boards-1",
+   "transform_3d": {
+    "position": [
+     32.0,
+     20.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/alive.decay",
+     "script": "Boards",
+     "properties": {
+      "half_w": 22.0,
+      "half_h": 4.5
+     }
+    }
+   }
+  },
+  {
+   "id": "boards-2",
+   "name": "boards-2",
+   "transform_3d": {
+    "position": [
+     32.0,
+     31.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/alive.decay",
+     "script": "Boards",
+     "properties": {
+      "half_w": 22.0,
+      "half_h": 4.5
+     }
+    }
+   }
+  },
+  {
+   "id": "boards-3",
+   "name": "boards-3",
+   "transform_3d": {
+    "position": [
+     32.0,
+     45.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/alive.decay",
+     "script": "Boards",
+     "properties": {
+      "half_w": 22.0,
+      "half_h": 7.5
+     }
+    }
+   }
+  },
+  {
+   "id": "boards-4",
+   "name": "boards-4",
+   "transform_3d": {
+    "position": [
+     31.0,
+     15.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/alive.decay",
+     "script": "Boards",
+     "properties": {
+      "half_w": 2.0,
+      "half_h": 1.0
+     }
+    }
+   }
+  },
+  {
+   "id": "boards-5",
+   "name": "boards-5",
+   "transform_3d": {
+    "position": [
+     48.0,
+     15.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/alive.decay",
+     "script": "Boards",
+     "properties": {
+      "half_w": 2.0,
+      "half_h": 1.0
+     }
+    }
+   }
+  },
+  {
+   "id": "boards-6",
+   "name": "boards-6",
+   "transform_3d": {
+    "position": [
+     13.0,
+     26.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/alive.decay",
+     "script": "Boards",
+     "properties": {
+      "half_w": 2.0,
+      "half_h": 1.0
+     }
+    }
+   }
+  },
+  {
+   "id": "boards-7",
+   "name": "boards-7",
+   "transform_3d": {
+    "position": [
+     49.0,
+     37.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/alive.decay",
+     "script": "Boards",
+     "properties": {
+      "half_w": 2.0,
+      "half_h": 1.0
      }
     }
    }
@@ -7976,6 +8627,8 @@
       "area_x": 0,
       "area_y": 600,
       "song": 5,
+      "tread": 0,
+      "air": 4,
       "rows": 6,
       "named": false
      }

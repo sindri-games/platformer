@@ -49,6 +49,10 @@ and areas really do join there: an exit must meet its other half exactly.
     lip X Y DEPTH,DEPTH,...                 ground that comes down when it does, a tile wide for each DEPTH, its top at Y
     cloud X Y FULL CLEAR                    a bank of it across a way down, by its middle; all white at a height of FULL, and clear at CLEAR
     lands KIND X Y AFTER                    scenery that came down with the hare, so many seconds behind
+    bird X Y [FLAG]                         a bird, until something comes near; with a FLAG, one that has come to that fire
+    smoke X Y FLAG                          from a chimney's top, once FLAG has been saved
+    wheel X Y FLAG HX HY                    the mill's wheel, by its middle, and its house; it goes round again after FLAG
+    rests X Y                               the mountain, by the middle of its head, once all seven fires are lit
 """
 
 from dataclasses import dataclass, field
@@ -117,6 +121,10 @@ class Level:
     lip: dict = None
     clouds: list = field(default_factory=list)
     lands: list = field(default_factory=list)
+    birds: list = field(default_factory=list)
+    smokes: list = field(default_factory=list)
+    wheels: list = field(default_factory=list)
+    rests: tuple = None
     dog: dict = None
     quilt: dict = None
     stoker: dict = None
@@ -356,6 +364,14 @@ def standing(level, words):
         level.clouds.append(num(0, 1, 2, 3))
     elif kind == "lands":
         level.lands.append(dict(kind=rest[0], x=float(rest[1]), y=float(rest[2]), after=float(rest[3])))
+    elif kind == "bird":
+        level.birds.append(dict(x=float(rest[0]), y=float(rest[1]), when=rest[2] if len(rest) > 2 else ""))
+    elif kind == "smoke":
+        level.smokes.append(dict(x=float(rest[0]), y=float(rest[1]), when=rest[2]))
+    elif kind == "wheel":
+        level.wheels.append(dict(at=num(0, 1), when=rest[2], house=num(3, 4)))
+    elif kind == "rests":
+        level.rests = num(0, 1)
     else:
         return False
     return True
