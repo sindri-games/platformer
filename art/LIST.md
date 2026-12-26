@@ -152,7 +152,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-pine-snapped | 46×82 | 1 | frames | First Frost | **by hand**  |
 | prop-pine-snapped-tall | 46×120 | 1 | frames | First Frost | **by hand**  |
 | prop-pine-whole | 61×112 | 1 | frames | First Frost | **by hand**  |
-| prop-plank-posts | 48×120 | 1 | frames | The Icebound Mill |  |
+| prop-plank-posts | 48×120 | 1 | frames | The Icebound Mill | **by hand**  |
 | prop-pots | 56×38 | 1 | frames | Cold Works, The Keeper's House |  |
 | prop-road-fir | 161×240 | 1 | frames | The Lamp Road | **by hand**  |
 | prop-road-sapling | 65×98 | 1 | frames | The Lamp Road | **by hand**  |
