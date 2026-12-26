@@ -253,8 +253,8 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | looming | 432×1088 | 1 | size | The Last Hearth, The Long Watch | **by hand** its eyes open at 138,402 and 294,402 |
 | map-hearth | 16×16 | 1 | frames | the map page |  |
 | memory-bread | 66×18 | 1 | frames | Hearthwick | greys only: a shader makes it light |
-| memory-bread-shelf | 58×60 | 1 | frames | Hearthwick | greys only: a shader makes it light |
-| memory-lamps-lit | 92×34 | 1 | frames | The Keeper's House | greys only: a shader makes it light |
+| memory-bread-shelf | 58×60 | 1 | frames | Hearthwick | **by hand** greys only: a shader makes it light |
+| memory-lamps-lit | 92×34 | 1 | frames | The Keeper's House | **by hand** greys only: a shader makes it light |
 | memory-lesson | 62×38 | 1 | frames | Hearthwick | greys only: a shader makes it light |
 | memory-quilt | 50×14 | 1 | frames | The Keeper's House | greys only: a shader makes it light |
 | memory-supper | 56×24 | 1 | frames | The Keeper's House | greys only: a shader makes it light |
