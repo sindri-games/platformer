@@ -198,7 +198,8 @@ script Title {
         World.set_active(World.find("new-label"), going);
         if going { Ui.set_text(World.find("play-label"), "CONTINUE"); }
         no_mountain();
-        if Viewport.aspect < 1.0 { Ui.set_text(World.find("tagline"), "ONE WARM HARE.\nA WINTER THAT GOT UP."); }
+        World.set_active(World.find("tagline"), Viewport.aspect >= 1.0);
+        World.set_active(World.find("tagline-tall"), Viewport.aspect < 1.0);
     }
 
     fn update(dt: number) {
