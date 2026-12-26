@@ -169,7 +169,10 @@ fn choices(level: &Level, state: &State) -> Vec<Pad> {
 
 #[allow(clippy::cast_possible_truncation)]
 fn key(level: &Level, s: &State, held: Pad) -> [i64; 6] {
-    let moving = !level.slabs.is_empty() || !level.foes.is_empty() || level.cold > 0.0;
+    let moving = !level.slabs.is_empty()
+        || !level.foes.is_empty()
+        || !level.breaths.is_empty()
+        || level.cold > 0.0;
     [
         (s.x * 4.0).floor() as i64,
         (s.y * 4.0).floor() as i64,
@@ -393,12 +396,15 @@ impl Visit {
     /// As [`Run::open_area`].
     pub fn open(&self) -> Result<Run, String> {
         let mut run = Run::open_area(&self.area, self.arrive, self.found)?;
-        // The way is planned past the dog and the quilt, not through them:
-        // tests/the_dog.rs and tests/the_quilt.rs are where they are met.
+        // The way is planned past the dog, the quilt and the stoker, not
+        // through them: tests/the_dog.rs, the_quilt.rs and the_stoker.rs are
+        // where they are met.
         run.saved_before(&[
             ("warmed_dog", SaveValue::Flag(true)),
             ("warmed_quilt", SaveValue::Flag(true)),
+            ("warmed_stoker", SaveValue::Flag(true)),
             ("fire_6", SaveValue::Flag(self.found.lit)),
+            ("fire_7", SaveValue::Flag(self.found.lit)),
         ]);
         Ok(run)
     }

@@ -5,6 +5,7 @@ import numpy as np
 
 import dog
 import quilt
+import stoker
 from land import CHUNK
 from levels import CELL, GIFTS, HEARTHS, KEEPSAKES, LAST
 from props import MEMORIES, SCENERY
@@ -145,7 +146,7 @@ def area_scene(level, areas):
     out.append(thing("ground", {"sindri.physics2d.collider": {"pieces": [box(x + a / 2, y + b / 2, a, b) for x, y, a, b in level.solids]}}))
     out += workings(level, LEDGE.get(region, "frostwood"))
     out += scenery(level) + people(level) + lights(level) + bells(level) + homes(level) + left_behind(level)
-    out += met(level) + the_dog(level) + the_quilt(level) + undercroft(level) + braziers(level) + ways_out(level, areas) + zones(level)
+    out += met(level) + the_dog(level) + the_quilt(level) + the_stoker(level) + undercroft(level) + braziers(level) + ways_out(level, areas) + zones(level)
     signs = [dict(s, when="") for s in level.signs]
     if level.hearth and level.slug != LAST:
         out.append(thing("travel", script("things", "Travel", key=f"hearth_{n}"), *level.hearth))
@@ -243,6 +244,40 @@ def the_quilt(level):
     return out
 
 
+def the_stoker(level):
+    """What the old works breathe by, and what has kept their fires."""
+    out = []
+    for i, b in enumerate(level.breaths):
+        x, y, w, h = b["box"]
+        out.append(thing(f"breath-{i}", {**sprite("white.png", w, h, 3, unlit=True, shader="shaders/draught.wgsl", shader_params=[w, h, 1, 1]), **script("works", "Breath", half_w=w / 2, half_h=h / 2, period=b["period"], phase=b["phase"]),
+                                         **flecks("speck-puff", shape="box", shape_size=[w - 0.8, 0.2], offset=[0, 0.4 - h / 2], direction=90, spread=24, speed=4, lifetime=0.5, gravity=[0, 1], size=0.24, size_end=0.4, colors=DUST)}, x + w / 2, y + h / 2))
+        if b["period"] and not any(d["box"][:3:2] == (x, w) and d["box"][1] + d["box"][3] == y for d in level.doors):
+            out.append(thing(f"grating-{i}", sprite("grating.png", w, 10 * PX, 1, oy=-5 * PX), x + w / 2, y))
+    if not level.stoker:
+        return out
+    (left, right), (x, y) = level.stoker["ends"], level.stoker["at"]
+    kinds = {}
+    for name in stoker.NAMES:
+        kinds.setdefault(name.rsplit("-", 1)[0], []).append(name)
+    pace = {"shovel": 0.7, "stand": 0.4, "walk": 0.13, "scoop": 0.36, "throw": 0.16, "raise": 0.3, "stuck": 0.3, "open": 0.4, "draw": 0.09, "bend": 0.12, "cough": 0.12, "home": 0.8}
+    out += [thing("stoker", {**sprite("stoker.png#cold-shovel-0", 8, 6, 5, ox=0.5, oy=3 - PX, color_transform={"multiply": [1, 1, 1, 1], "offset": [0, 0, 0, 0]}),
+                             **clips("cold-shovel", **{kind: (frames, pace[kind.split("-")[1]]) for kind, frames in kinds.items()}), **light((0.55, 0.8, 1.0), 0.5, 7, 2.2), **script("works", "Stoker", left=left, right=right)}, x, y),
+            thing("stoker-warmth", flecks(glow=True, max=120, speed=6, lifetime=0.9, shape_size=[0.6, 0.6], offset=[0, 2.3]), parent="stoker"),
+            thing("stoker-dust", flecks("speck-puff", max=90, speed=4, lifetime=0.6, shape="box", shape_size=[5, 0.2], offset=[0, 0.2], direction=90, spread=160, gravity=[0, -5], size=0.34, size_end=0.1, colors=DUST), parent="stoker"),
+            # Drawn in from all round: they are let go far off, and slow, and do not get there.
+            thing("stoker-draw", flecks("speck-puff", max=90, speed=1.5, lifetime=0.5, shape="box", shape_size=[7, 3], offset=[4.5, 2.2], direction=90, spread=360, gravity=[0, 0], size=0.12, size_end=0.3, colors=DUST), parent="stoker"),
+            # Down, it is in the ground, and behind it.
+            thing("rime-0", {**nine("ice", 2, 10, -1), "sindri.physics2d.collider": {"pieces": [box(0, 0, 2, 10)]}, **script("dog", "Rime", tall=10),
+                             **flecks("speck-shard", shape="box", shape_size=[2, 1], offset=[0, 4], speed=3, gravity=[0, -12], size=0.3, colors=FROST)}, right + 1, y - 5.02)]
+    for i in range(9):
+        out.append(thing(f"dead-coal-{i}", {**sprite("dead-coal.png#dead", 1.25, 1.25, 6), **clips("dead", dead=(["dead"], 1), lit=(["lit"], 1)), **light(WARM, 0.35, 3), **script("works", "DeadCoal"),
+                                            **flecks(glow=True, speed=4, lifetime=0.5)}, x, -400))
+    for i in range(2):
+        out.append(thing(f"ash-run-{i}", {**sprite("frost-run.png", 1.75, 1.25, 5, oy=0.6), **light((0.55, 0.8, 1.0), 0.9, 2.6, 0.5), **script("dog", "FrostRun"),
+                                          **flecks("speck-shard", speed=3, lifetime=0.4, offset=[0, 0.2], gravity=[0, -9], size=0.26, colors=FROST)}, x, y - 400))
+    return out
+
+
 def undercroft(level):
     """Lamps nobody lit and what goes round them, the rope of the hoist, and how far the stove is felt."""
     out = []
@@ -257,8 +292,11 @@ def undercroft(level):
                                            **light((0.62, 0.7, 1.0), 0.7, 2.4), **script("undercroft", "Moth", lamp=f["lamp"], wide=f["dx"], tall=f["dy"], period=f["period"], phase=f["phase"]),
                                            **flecks(glow=True, speed=3, lifetime=0.7)}, f["x"], f["y"]))
     if any(s["thaw"] for s in level.slabs):
-        out.append(thing("hoist-rope", {**sprite("white.png", 0.09, 1, -1, oy=0.5, tint=[0.42, 0.34, 0.3, 1]), **script("undercroft", "HoistRope", top=60)}))
-    if any(f["house"] == 6 for f in level.fires):
+        out.append(thing("hoist-rope", {**sprite("white.png", 0.09, 1, -1, oy=0.5, tint=[0.42, 0.34, 0.3, 1]), **script("undercroft", "HoistRope", top=60 if level.stove == 6 else 78)}))
+    if level.stove == 7:
+        for i, (x, y) in enumerate(((8, 55), (30, 58), (58, 58), (88, 58), (34, 32), (60, 30), (88, 32), (12, 16), (12, 36), (56, 11), (78, 11), (98, 9), (118, 9), (110, 58), (127, 62), (127, 82))):
+            out.append(thing(f"warmth-of-it-{i}", {**light((1.0, 0.56, 0.28), 0, 19, 0, 5, 1.0), **script("undercroft", "Warmth", by=7)}, x, y))
+    if level.stove == 6:
         for i, x in enumerate((74, 92, 110, 134, 154, 174)):
             out.append(thing(f"warmth-of-it-{i}", {**light((1.0, 0.62, 0.34), 0, 19, 0, 5, 1.0), **script("undercroft", "Warmth")}, x, 31))
         for i, (x, y) in enumerate(((58, 13), (84, 14), (16, 22), (16, 44))):
@@ -282,6 +320,9 @@ def scenery(level):
         more = dict(sway=0.012) if s["kind"] in ("pine-dead", "tree-green", "flowers") else {}
         if s["kind"] == "trunk-great":  # further off than the rest, and all alike
             more["tint"] = [0.95, 0.95, 1, 1]
+        if s["kind"] == "boiler":  # behind what goes on in front of it
+            more["tint"] = [0.62, 0.62, 0.72, 1]
+            out.append(thing(f"alight-{i}", {**sprite("boiler-alight.png", w, h, layer + 1, oy=h / 2 - PX, unlit=True, tint=[1, 1, 1, 0]), **light((1.0, 0.56, 0.28), 0, 8, 4, 2, 1.0), **script("works", "Alight")}, s["x"], s["y"]))
         if s["kind"] == "lantern":
             more["unlit"] = True
             out.append(thing(f"glow-{i}", {**sprite("halo.png", 7, 7, -2, unlit=True, tint=[1, 0.72, 0.36, 0.5]), **light(WARM, 1.2, 5.5)}, s["x"], s["y"] + 0.6))
@@ -327,15 +368,15 @@ def bells(level):
 
 
 BARE = ("meadow", "undercroft")  # where no snow lies on anything
-MOUTH = {1: 0.35, 2: 0.7, 3: 1.55, 5: 0.0, 6: 0.0}  # how high in each hearth its fire burns
+MOUTH = {1: 0.35, 2: 0.7, 3: 1.55, 5: 0.0, 6: 0.0, 7: 1.75}  # how high in each hearth its fire burns
 
 
 def homes(level):
     out = []
     for f in level.fires:
         n = f["house"]
-        wide = 3.0 if n != 2 else 1.5
-        out.append(thing(f"fire-{n}", {**sprite("house-fire.png#lit-0", wide, wide * 40 / 48, -1, oy=MOUTH[n] + wide * 20 / 48, unlit=True), **clips("lit", lit=([f"lit-{k}" for k in range(4)], 0.1)), **light(WARM, 0, 9.5, 1.3, 1.9),
+        wide = 1.5 if n == 2 else 1.1 if n == 7 else 3.0
+        out.append(thing(f"fire-{n}", {**sprite("house-fire.png#lit-0", wide, wide * 40 / 48, 6 if n == 7 else -1, ox=0.75 if n == 7 else 0, oy=MOUTH[n] + wide * 20 / 48, unlit=True), **clips("lit", lit=([f"lit-{k}" for k in range(4)], 0.1)), **light(WARM, 0, 9.5, 1.3, 1.9),
                                        **script("story", "HouseFire", house=n), **flecks(glow=True, max=90, speed=6, offset=[0, 1.2], lifetime=1.1)}, f["x"], f["y"]))
     if level.hearth and level.slug != "wick":
         x, y = level.hearth
@@ -347,7 +388,7 @@ def homes(level):
                                     **script("story", "GreatHearth", key=f"hearth_{level.number}"), **flecks(glow=True, max=120, speed=9, offset=[0, 0.4], lifetime=1.5)}, x, y))
     for i, d in enumerate(level.doors):
         x, y, a, b = d["box"]
-        out.append(thing(f"door-{i}", {"sindri.physics2d.collider": {"pieces": [box(0, 0, a, b, ICE_BIT)]}, **script("story", "Thaw", picture=f"door-ice-{i}", by=["fires", "hearth", "seven", "stove"].index(d["by"]), clear=0.62 if a > b and d["by"] == "stove" else 1.0),
+        out.append(thing(f"door-{i}", {"sindri.physics2d.collider": {"pieces": [box(0, 0, a, b, ICE_BIT)]}, **script("story", "Thaw", picture=f"door-ice-{i}", by=4 if d["by"] == "stove" and level.stove == 7 else ["fires", "hearth", "seven", "stove"].index(d["by"]), clear=0.62 if a > b and d["by"] == "stove" else 1.0),
                                        **flecks("speck-shard", max=120, lifetime=1.2, speed=2.5, gravity=[0, -12], drag=1, shape="box", shape_size=[a, b], size=0.35, size_end=0.15, colors=FROST)}, x + a / 2, y + b / 2))
         out.append(thing(f"door-ice-{i}", nine("ice", a, b, 2), x + a / 2, y + b / 2))
     return out

@@ -11,6 +11,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 import dog
 import quilt
+import stoker
 from pixels import (TILE, blank, depth_in, ellipse, line, outline, paste, picture, put, ramp, rect, rgb, save,
                     smooth_noise, stones, strip)
 
@@ -801,6 +802,9 @@ def everything(levels, fonts):
     sheet("quilt", quilt.sheet(), quilt.NAMES)
     sheet("moth", quilt.moth(), [f"{stage}-{i}" for stage in ("cold", "warm") for i in range(3)])
     sheet("moth-lamp", quilt.lamp(), ["dead", "lit"])
+    sheet("stoker", stoker.sheet(), stoker.NAMES)
+    sheet("dead-coal", stoker.dead_coal(), ["dead", "lit"])
+    out["grating"] = stoker.grating()
     out["needle"], out["quilt-shadow"] = quilt.needle(), quilt.shadow()
     sheet("cinder", cinder(), [f"burn-{i}" for i in range(6)])
     sheet("coal", coal(), [f"burn-{i}" for i in range(4)])

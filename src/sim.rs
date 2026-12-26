@@ -30,6 +30,8 @@ const BUFFER: f64 = 0.12;
 const COAL_REACH: f64 = 0.65;
 /// And how near a lamp it lights it.
 const LAMP_REACH: f64 = 0.5;
+/// How much of its time a cold vent is quiet.
+const BREATH_FROM: f64 = 0.6;
 
 #[derive(Clone, Copy, Debug, Deserialize)]
 pub struct Rect(pub f64, pub f64, pub f64, pub f64);
@@ -57,6 +59,22 @@ pub struct Slab {
     /// Hangs still until every household hearth in the area is lit.
     #[serde(default)]
     pub thaw: bool,
+}
+
+/// A vent in the floor. It breathes out cold, on and off, until every
+/// household hearth in the area is lit, and then warm, and all the time.
+#[derive(Clone, Debug, Deserialize)]
+pub struct Breath {
+    pub r#box: Rect,
+    /// Nought for one that is only ever warm.
+    pub period: f64,
+    pub phase: f64,
+}
+
+impl Breath {
+    fn cold(&self, clock: f64) -> bool {
+        self.period > 0.0 && (clock / self.period + self.phase).fract() > BREATH_FROM
+    }
 }
 
 #[derive(Clone, Debug, Deserialize)]
@@ -144,6 +162,8 @@ pub struct Level {
     #[serde(default)]
     pub lamps: Vec<[f64; 2]>,
     pub draughts: Vec<Rect>,
+    #[serde(default)]
+    pub breaths: Vec<Breath>,
     pub exits: Vec<Exit>,
     pub gifts: Vec<[f64; 2]>,
     /// Household hearths, lit in passing.
@@ -982,7 +1002,17 @@ impl Level {
             }
             s.foes |= 1 << i;
         }
-        for r in &self.draughts {
+        let warm = self.warm(s);
+        for breath in &self.breaths {
+            let r = &breath.r#box;
+            let (x, y) = (r.0 + r.2 / 2.0, r.1 + r.3 / 2.0);
+            if !warm && breath.cold(clock) && within(s, x, y, r.2 / 2.0 - 0.45, r.3 / 2.0 - 0.2) {
+                s.out = true;
+                return;
+            }
+        }
+        let warmed = self.breaths.iter().filter(|_| warm).map(|b| &b.r#box);
+        for r in self.draughts.iter().chain(warmed) {
             let (x, y) = (r.0 + r.2 / 2.0, r.1 + r.3 / 2.0);
             if within(s, x, y, r.2 / 2.0 - 0.2, r.3 / 2.0) && s.dash_left <= 0.0 && s.vy <= 9.5 {
                 s.vy = (s.vy + 95.0 * DT).min(9.5);

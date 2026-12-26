@@ -11,6 +11,8 @@
 //   told_flare                    how to use it has been on the screen
 //   warmed_dog                    the miller's dog
 //   warmed_quilt                  the quilt under Hearthwick
+//   warmed_stoker                 the stoker in the works
+//   dug                           it has rested since the works were dug out
 //   heart_A_I, hearts             each heart, and how many
 //   brazier_A_I, lamp_A_I         lit
 //   hearth_A, fire_H              a great hearth; a household's
@@ -83,6 +85,12 @@ shared fn arrive() {
 
 // A new game wakes by the cold hearth of the keeper's house.
 shared fn to_the_last_fire() {
+    // The works have been dug out since, and where it last rested in there may
+    // be rock: it gets up at the fire before them.
+    if Save.number("rest_area", 8.0) == 5.0 && !Save.flag("dug", false) {
+        leave_for(4.0, 12.5, 54.43, 0.0, 0.0);
+        return;
+    }
     leave_for(Save.number("rest_area", 8.0), Save.number("rest_x", 14.5), Save.number("rest_y", 5.43), 0.0, 0.0);
 }
 
@@ -136,6 +144,7 @@ shared fn play_song(song: number) {
     if song == 13.0 { Audio.loop("audio/story-lake.ogg", 0.6); }
     if song == 14.0 { Audio.loop("audio/story-yard.ogg", 0.6); }
     if song == 15.0 { Audio.loop("audio/story-covers.ogg", 0.6); }
+    if song == 16.0 { Audio.loop("audio/story-shift.ogg", 0.6); }
 }
 
 // Every song stops, and the next is begun afresh.

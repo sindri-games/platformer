@@ -84,8 +84,9 @@ script Slab {
     @export let to_y: number = 0.0;
     @export let period: number = 4.0;
     @export let phase: number = 0.0;
-    // Frozen where it hangs, until the stove under Hearthwick is lit.
-    @export let thaw: bool = false;
+    // Frozen where it hangs, until this fire is lit: the stove under
+    // Hearthwick, or the furnace of the works. Nought if it is not.
+    @export let thaw: number = 0.0;
 
     var home: Vec2 = Vec2(0.0, 0.0);
     var held: bool = false;
@@ -94,7 +95,7 @@ script Slab {
 
     fn start() {
         this.home = Vec2(this.transform.position.x, this.transform.position.y);
-        this.held = this.thaw && !fire_lit(6.0);
+        this.held = this.thaw > 0.0 && !fire_lit(this.thaw);
         this.transform.position.x = this.home.x + this.to_x * along(0.0);
         this.transform.position.y = this.home.y + this.to_y * along(0.0);
     }
@@ -113,7 +114,7 @@ script Slab {
     }
 
     on FireLit(house) {
-        if !this.held || house != 6.0 { return; }
+        if !this.held || house != this.thaw { return; }
         this.held = false;
     }
 }
@@ -309,6 +310,7 @@ event MapDrawn();
 // Rest: warm through, and this is where the hare gets up again.
 shared fn rest_at(x: number, y: number) {
     Run.warmth = Run.warmth_most;
+    Save.set_flag("dug", true);
     Save.set_number("rest_area", Run.area);
     Save.set_number("rest_x", x);
     Save.set_number("rest_y", y);

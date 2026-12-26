@@ -161,7 +161,7 @@ def workings(level, region):
         out.append(thing(f"slab-{i}", {**nine("slab", s["w"], 14 * PX, 1, oy=LEDGE_THICK / 2 + PX - 7 * PX), "sindri.tags": {"tags": ["ledge"]},
                                        "sindri.physics2d.collider": {"pieces": [box(0, 0, s["w"], LEDGE_THICK, LEDGE_BIT)]}, **one_way(),
                                        "sindri.physics2d.rigid_body": {"kind": "kinematic_velocity", "pose": {"position": [0, 0], "rotation": 0}, "linear_velocity": [0, 0], "angular_velocity": 0, "gravity_scale": 0, "linear_damping": 0, "angular_damping": 0, "lock_rotation": True, "continuous_collision": False},
-                                       **script("things", "Slab", to_x=s["dx"], to_y=s["dy"], period=s["period"], phase=s["phase"], thaw=s["thaw"])}, s["x"] + s["w"] / 2, s["y"] - LEDGE_THICK / 2))
+                                       **script("things", "Slab", to_x=s["dx"], to_y=s["dy"], period=s["period"], phase=s["phase"], thaw=level.stove if s["thaw"] else 0)}, s["x"] + s["w"] / 2, s["y"] - LEDGE_THICK / 2))
     return out
 
 

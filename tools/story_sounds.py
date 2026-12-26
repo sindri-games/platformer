@@ -9,8 +9,8 @@ the road has pieces of it; the wood has only its notes, on bells; the village
 has the tune with the bass gone; and the hall, once it is lit, has all of it
 back. In the north there is its bass, walking, and in the caves what is left of
 it between the drips; the undercroft hums it; and where it is green it is two
-steps up, and in the major. In the mill's yard its bass runs. One of them is
-only the wind.
+steps up, and in the major. In the mill's yard its bass runs, and in the works it is
+hammered. One of them is only the wind.
 """
 
 import subprocess
@@ -284,7 +284,30 @@ def music():
                     parts.append(((turn * 48 + at) * beat, felt(scale(step), long_ * beat + 0.6, 0.6)))
         return round_again(hall(mix(192 * beat + 4, *parts), 2.0, 0.28, 4400), 4.0) + wind(192 * beat, 0.25)
 
-    return dict(house=house, road=road, wood=wood, wick=wick, warm=warm, wind=windy, north=north, caves=caves, works=works, peak=peak, under=under, green=green, lake=lake, yard=yard, covers=covers)
+    def shift():
+        # Work goes better to a tune. Four to the bar, with a hammer in it.
+        beat = 0.27
+        fall = noise(0.32, 50, 210, 3.4, 0.004)
+        rake = noise(0.3, 900, 4200, 1.3, 0.1)
+        parts = []
+        for turn in range(4):
+            for bar, root in enumerate(BASS):
+                at = (turn * 64 + bar * 4) * beat
+                parts += [(at, fall * 1.0), (at + 2 * beat, fall * 0.6), (at, felt(scale(root - 14), 1.0, 1.0)), (at + 2 * beat, felt(scale(root - 14), 0.7, 0.6)), (at + 3 * beat, felt(scale(root - 10), 0.6, 0.45))]
+                parts.append((at + beat, struck(scale(root - 7), 0.7, 0.2, 1.4)))
+                if turn:
+                    parts += [(at + beat * 3, rake * 0.14), (at + beat * 3.5, struck(scale(root), 0.4, 0.09, 1.6))]
+                if turn > 1 and bar % 2 == 0:
+                    parts.append((at, bowed(scale(root - 7), 8 * beat + 1.0, 1.2)))
+            for at, step, long_ in TUNE:  # three beats of it to every four of theirs
+                when = (turn * 64 + at // 3 * 4 + at % 3) * beat
+                if turn % 2:
+                    parts.append((when, struck(scale(step), 1.6, 0.42)))
+                if turn > 1:
+                    parts.append((when, felt(scale(step + 7), long_ * beat + 0.5, 0.45)))
+        return round_again(hall(mix(256 * beat + 4, *parts), 2.4, 0.3, 3800), 4.0) + wind(256 * beat, 0.2)
+
+    return dict(house=house, road=road, wood=wood, wick=wick, warm=warm, wind=windy, north=north, caves=caves, works=works, peak=peak, under=under, green=green, lake=lake, yard=yard, covers=covers, shift=shift)
 
 
 def effects():
