@@ -362,9 +362,8 @@ def people(level):
 
 def lights(level):
     out = []
-    lamp = "road-lamp" if level.slug == "road" else "lamp"
     for i, (x, y) in enumerate(level.lamps):
-        out.append(thing(f"lamp-{i}", {**sprite(f"{lamp}.png#dead", 1.75, 4.75, 2, oy=2.375 - PX), **clips("dead", dead=(["dead"], 1), lit=(["lit"], 1)), **light(WARM, 0, 6.2, 3.6, 1.8),
+        out.append(thing(f"lamp-{i}", {**sprite("lamp.png#dead", 1.75, 4.75, 2, oy=2.375 - PX), **clips("dead", dead=(["dead"], 1), lit=(["lit"], 1)), **light(WARM, 0, 6.2, 3.6, 1.8),
                                        **script("story", "Lamp", key=f"lamp_{level.number}_{i}"), **flecks(glow=True, speed=2.4, offset=[0, 3.6], lifetime=0.9, gravity=[0, -2])}, x, y))
     return out
 

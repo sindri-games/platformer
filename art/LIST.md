@@ -32,14 +32,10 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | peak-mid | 1280×448 | 1 | size | The Last Hearth |  |
 | peak-near | 1280×448 | 1 | size | The Last Hearth |  |
 | peak-sky | 640×400 | 1 | size | The Last Hearth |  |
-| road-far | 1280×448 | 1 | size | The Lamp Road | **by hand**  |
-| road-mid | 1280×448 | 1 | size | The Lamp Road | **by hand**  |
-| road-near | 1280×448 | 1 | size | The Lamp Road | **by hand**  |
-| road-sky | 640×400 | 1 | size | The Lamp Road | **by hand**  |
-| snowfield-far | 1280×448 | 1 | size | The Keeper's House, the ending page, the pause page, the settings page |  |
-| snowfield-mid | 1280×448 | 1 | size | The Keeper's House, the ending page, the pause page, the settings page |  |
-| snowfield-near | 1280×448 | 1 | size | The Keeper's House, the ending page, the pause page, the settings page |  |
-| snowfield-sky | 640×400 | 1 | size | The Keeper's House, the ending page, the pause page, the settings page |  |
+| snowfield-far | 1280×448 | 1 | size | The Keeper's House, The Lamp Road, the ending page, the pause page, the settings page | **by hand**  |
+| snowfield-mid | 1280×448 | 1 | size | The Keeper's House, The Lamp Road, the ending page, the pause page, the settings page | **by hand**  |
+| snowfield-near | 1280×448 | 1 | size | The Keeper's House, The Lamp Road, the ending page, the pause page, the settings page | **by hand**  |
+| snowfield-sky | 640×400 | 1 | size | The Keeper's House, The Lamp Road, the ending page, the pause page, the settings page | **by hand**  |
 | torn-far | 1280×448 | 1 | size | First Frost |  |
 | torn-mid | 1280×448 | 1 | size | First Frost |  |
 | torn-near | 1280×448 | 1 | size | First Frost |  |
@@ -82,12 +78,11 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | hare | 32×32 | 23 × 2: idle-0 to 3, run-0 to 7, jump, hang, fall, land, dash, cling, proud, puff, doze-0 to 1, flare, spent-idle-0 to 3, spent-run-0 to 7, spent-jump, spent-hang, spent-fall, spent-land, spent-dash, spent-cling, spent-proud, spent-puff, spent-doze-0 to 1, spent-flare | size | every area | the hare: everything about how it moves is timed to it |
 | hearth | 64×64 | 5 × 1: cold, lit-0 to 3 | frames | The Crossing, Glass Hollow, The Long Drip, Cold Works, 4 more, the ending page |  |
 | house-fire | 48×40 | 4 × 1: lit-0 to 3 | frames | Cold Works, The Keeper's House, Hearthwick, The Undercroft |  |
-| lamp | 28×76 | 2 × 1: dead, lit | frames | The Keeper's House, Hearthwick, the ending page, the title page |  |
+| lamp | 112×110 | 2 × 1: dead, lit | frames | The Keeper's House, The Lamp Road, Hearthwick, the ending page, the title page | **by hand**  |
 | map | 16×12 | 16 × 45: 720 of them, named in assets/textures | size | the map page | one cell of each area to a frame |
 | moth | 12×12 | 6 × 1: cold-0 to 2, warm-0 to 2 | frames | The Undercroft |  |
 | moth-lamp | 16×40 | 2 × 1: dead, lit | frames | The Undercroft |  |
 | quilt | 128×96 | 28 × 3: 84 of them, named in assets/textures | frames | The Undercroft |  |
-| road-lamp | 112×110 | 2 × 1: dead, lit | frames | The Lamp Road | **by hand**  |
 | small | 32×32 | 11 × 1: grass-0 to 2, bush, crystal-0 to 1, valve, boulder, flower-0 to 1, turf | frames | every area | each stands on the ground by itself |
 | stoker | 128×96 | 28 × 3: 84 of them, named in assets/textures | frames | Cold Works |  |
 | wisp | 22×24 | 4 × 1: drift-0 to 3 | frames | Glass Hollow, The Long Drip, Cold Works, The Last Hearth |  |
