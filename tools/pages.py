@@ -33,9 +33,18 @@ def lamp_at(x, lit):
     return thing(f"page-lamp-{x}", {**sprite(f"lamp.png#{'lit' if lit else 'dead'}", 1.75, 4.75, 2, oy=2.375 - PX), **(light(WARM, 1.3, 7, 3.6, 1.8) if lit else {})}, x, 2.0)
 
 
+def shaded(id_, text, size, y, parent):
+    """Words over anything, however pale it is."""
+    shade = words(f"{id_}-shade", text, size, 0.007, y - 0.008, [0.03, 0.03, 0.1, 0.85], layer=99, parent=parent)
+    shade["components"]["sindri.ui.text"]["outline"]["color"] = [0.03, 0.03, 0.1, 0.85]
+    return [shade, words(id_, text, size, 0, y, parent=parent)]
+
+
 def title():
     return page("Tinderfoot", "Title", picture("logo", "logo", 1.62, 1.62 * 0.1445, 0, 0.56),
-                words("tagline", "ONE WARM HARE. A WINTER THAT GOT UP.", 0.062, 0, 0.34, PALE),
+                thing("tagline", {}), shaded("tagline-all", "ONE WARM HARE. A WINTER THAT GOT UP.", 0.068, 0.34, "tagline"),
+                # On a phone held upright.
+                thing("tagline-tall", {}, off=True), shaded("tagline-one", "ONE WARM HARE.", 0.074, 0.375, "tagline-tall"), shaded("tagline-two", "A WINTER THAT GOT UP.", 0.074, 0.29, "tagline-tall"),
                 button("play", "PLAY", 0.66, 0.16, 0, 0.1, 0.09, first=True),
                 button("settings", "SETTINGS", 0.66, 0.13, 0, -0.08, 0.066),
                 button("new", "NEW GAME", 0.9, 0.13, 0, -0.235, 0.066),

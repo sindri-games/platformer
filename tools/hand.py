@@ -396,12 +396,13 @@ def lay(image, normal, kit, seed, earth, timber, tiles, depth, below, thick, cap
         luck = rng.integers(len(tops), size=997)
         row = np.where(solid, ys - below, 0)
         which = luck[(xs // w * 31 + row // TILE * 17) % 997]
-        deep = np.where(timber, cap, np.where(thin, thick, h - surface))
+        deep = np.where(timber, cap * 0.45, thick) if thin else np.where(timber & (kind == "top"), cap, h - surface)
+        past = earth & timber[np.where(solid, ys - below, 0) % H, xs]  # the floor of a house ends with the house
         for i, one in enumerate(tops):
-            here = where & solid & (below < deep) & (which == i)
+            here = where & solid & (below < deep) & (which == i) & ~past
             over(image, one.image, surface + below, xs % w, here)
             normal[here & (below < h - surface)] = (0, 0.35, 0)
-            if surface:  # and what sticks up out of it
+            if surface and not thin:  # and what sticks up out of it
                 lifted = np.zeros((H, W), dtype=np.int32)
                 run = np.full(W, 9999)
                 for y in range(H - 2, -1, -1):

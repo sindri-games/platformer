@@ -327,6 +327,8 @@ script Hare {
             this.wall_coyote = WALL_COYOTE;
             this.wall_side = this.wall;
             this.spark_ready = true;
+            // With claws a wall is as good as the ground, once the last dash is over.
+            if Run.can_claws && this.dash_left <= 0.0 && this.dash_rest <= 0.0 { this.dash_ready = true; }
         } else {
             this.wall_coyote = max(0.0, this.wall_coyote - dt);
         }

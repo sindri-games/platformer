@@ -157,7 +157,8 @@ fn there_is_no_dash_until_it_is_found() {
 
 #[test]
 fn a_dash_is_spent_in_the_air_and_back_on_the_ground() {
-    let mut run = frost(98.0, 21.43, all());
+    // Well away from any wall, which would bring it back.
+    let mut run = frost(102.5, 21.43, all());
     hold(&mut run, JUMP, 12);
     hold(&mut run, REST, 1);
     let up = Pad {
@@ -172,6 +173,29 @@ fn a_dash_is_spent_in_the_air_and_back_on_the_ground() {
     until(&mut run, REST, "landed", grounded);
     hold(&mut run, REST, 2);
     assert!(run.shared("dash_ready") > 0.5, "back on the ground");
+}
+
+#[test]
+fn a_wall_brings_the_dash_back_only_with_claws() {
+    let on_a_wall = |claws: bool| {
+        let mut run = frost(4.6, 20.43, Found { claws, ..all() });
+        let up = Pad {
+            y: 1,
+            dash: true,
+            ..REST
+        };
+        let left = Pad { x: -1, ..REST };
+        hold(&mut run, JUMP, 8);
+        hold(&mut run, REST, 1);
+        hold(&mut run, up, 3);
+        assert!(run.shared("dash_ready") < 0.5, "spent");
+        // Longer than a dash has to rest, and still off the ground.
+        hold(&mut run, left, 24);
+        assert!(run.shared("grounded") < 0.5);
+        run.shared("dash_ready") > 0.5
+    };
+    assert!(on_a_wall(true));
+    assert!(!on_a_wall(false));
 }
 
 #[test]
