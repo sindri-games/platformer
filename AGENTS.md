@@ -53,6 +53,12 @@ how it is made.
 - Before pushing, run `cargo fmt --check`, `cargo clippy --all-targets`,
   `cargo test`, `python3 -m unittest discover -s tools`, `python3 tools/build.py --check`, and with the engine's tools
   at the pinned commit, `decay-lsp --check .` and `sindri project check .`.
+- When only pictures have changed, that is `art/`, `scenery` lines in `levels/`
+  and what the build writes, these are enough before pushing: a whole
+  `python3 tools/build.py`, then `python3 tools/build.py --check`,
+  `python3 -m unittest discover -s tools` and `sindri project check .`. Look at
+  it on a wide screen and an upright phone too. The rest is run in review and by
+  CI, before it is merged. Anything else changed, and it is all of them.
 - For engine behaviour, Decay and the scene format, read the engine's
   `AGENTS.md`, `docs/scripting.md` and `decay/LANGUAGE.md` at the pinned commit.
 - A gap the game hits is closed in vardirhq/sindri-engine as a general
