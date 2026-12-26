@@ -149,6 +149,25 @@ class Hand(unittest.TestCase):
         self.assertEqual(laid[3 * 16 - 1, 3 * 32 + 5].tolist(), [0, 250, 250, 255])
         self.assertEqual(laid[3 * 16 - 1, 3 * 32 + 6, 3], 0)
 
+    def test_floors_have_boards_of_their_own_and_thin_snow_without(self):
+        rows = [" " * 12] * 3 + ["   %%%%%%   "] * 3 + ["#" * 12] * 4
+        level = levels.Level(9, "road", "A PLACE", "snowfield", {}, rows)
+        under = lambda laid, colour: int((laid[3 * 16 : 6 * 16, 6 * 16, :3] == colour).all(axis=1).sum())  # noqa: E731
+        self.put("ground/snowfield/timber.png", np.full((8, 8, 4), (90, 40, 10, 255), dtype=np.uint8))
+        self.put("ground/snowfield/top-0.png", np.full((40, 32, 4), (250, 0, 250, 255), dtype=np.uint8))
+        outside, _ = land.ground(level)
+        level.rooms.append((3, 7, 6, 3))
+        inside, _ = land.ground(level)
+        self.assertLess(under(inside, (250, 0, 250)), under(outside, (250, 0, 250)))
+        # A floor is as deep as it was drawn, whatever it is laid on.
+        self.put("ground/snowfield/indoor-0.png", np.full((40, 32, 4), (0, 90, 250, 255), dtype=np.uint8))
+        laid, _ = land.ground(level)
+        self.assertEqual((under(laid, (0, 90, 250)), under(laid, (90, 40, 10))), (40, 8))
+        # But it ends where the house does.
+        self.put("ground/snowfield/indoor-0.png", np.full((60, 32, 4), (0, 90, 250, 255), dtype=np.uint8))
+        laid, _ = land.ground(level)
+        self.assertEqual(int((laid[3 * 16 :, 6 * 16, :3] == (0, 90, 250)).all(axis=1).sum()), 48)
+
     def test_ends_stick_out_over_a_drop_on_both_sides(self):
         self.put("ground/snowfield/end.png", np.full((6, 12, 4), (250, 0, 0, 255), dtype=np.uint8), {"over": 5})
         laid, _ = land.ground(self.a_place())

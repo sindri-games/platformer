@@ -70,7 +70,7 @@ the script draws them, so they can be drawn one at a time.
 | `deep.png` | what it goes over to further in, repeating. Without it, darkness |
 | `detail-….png` | single things in the rock here and there: a root, a bone. `{"often": 0.5}` |
 | `top-….png` | what lies on it. As many as you like, all one size, laid side by side in no order, so each has to meet every other at both ends |
-| `indoor-….png` | the same, under a roof. Without it, `top` and thinner |
+| `indoor-….png` | the same, under a roof: boards, flags, a rug. Draw it as deep as the floors are, since it covers `timber` as well. Without it, `top` and thinner |
 | `end.png` | where a top ends at a drop, for the right-hand side: turned round for the left. `{"over": 6}` is how many pixels of it stick out |
 | `wall.png` | down the right-hand face of it, repeating downwards: turned round for the left |
 | `under.png` | along the underside, repeating sideways |
