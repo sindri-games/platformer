@@ -6,6 +6,7 @@ make: an area's ambient light is low and blue, and only fire is warm.
 """
 
 import math
+from dataclasses import replace
 
 import numpy as np
 from PIL import Image, ImageDraw
@@ -573,6 +574,103 @@ def colossus():
     image[solid, :3] = faded[solid].astype(np.uint8)
     image[solid, 3] = 255
     return image
+
+
+def looming():
+    """The same mountain from beside it: a bowed head and as much neck as goes by, with the dead trees on it."""
+    wide, tall, crown = 432, 1088, 176
+    rng = np.random.default_rng(78)
+    ys, xs = np.mgrid[0:tall, 0:wide]
+    down = ys - crown
+    half = 196 * np.clip(np.maximum(down[:, 0], 0) / 250, 0, 1) ** 0.44
+    left = wide / 2 - half + (smooth_noise(rng, tall, 40) - 0.5) * 34 + (smooth_noise(rng, tall, 9) - 0.5) * 12
+    right = wide / 2 + half + (smooth_noise(rng, tall, 46) - 0.5) * 34 + (smooth_noise(rng, tall, 9) - 0.5) * 12
+    solid = (down >= 0) & (xs > left[:, None]) & (xs < right[:, None])
+    image = blank(wide, tall)
+    for at, lean, high in ((150, 0.44, 200), (278, -0.4, 188)):
+        tree = bare_tree(rng, high, "262d58", lean)
+        paste(image, tree, at - tree.shape[1] // 2, crown + 30 - high)
+    dither = BAYER[ys % 4, xs % 4]
+    fold = smooth_noise(rng, wide * 4, 30)[(xs + down // 3) % (wide * 4)] + smooth_noise(rng, wide * 4, 9)[(xs + down // 2) % (wide * 4)] * 0.5
+    crag = smooth_noise(rng, tall * 2, 34)[(ys + xs // 4) % (tall * 2)] * 0.55
+    lit = (xs - left[:, None]) / np.maximum(right - left, 1)[:, None]
+    tones = ramp("1c2148", "252b58", "30386a", "3e487f", "4e5a94")
+    image[solid, :3] = tones[np.clip(np.floor((fold + crag) * 1.7 + (1 - lit) * 1.3 + dither * 0.9 - 0.4), 0, 4).astype(int)][solid]
+    deep = np.where(solid, np.cumsum(solid, axis=0), 0)
+    white = solid & (deep < 10 + fold * 38)
+    # And in patches down one side of every fold.
+    slope = fold + crag * 1.6 + smooth_noise(rng, tall, 60)[:, None] * 0.7
+    white |= solid & (down > 60) & (slope + dither * 0.16 > 1.72)
+    image[white, :3] = rgb("8d9ace")
+    image[white & (deep < 5), :3] = rgb("c6d1ef")
+    pit = np.minimum(*(np.hypot((xs - at) / 62, (down - 226) / 30) for at in (138, 294)))
+    image[solid & (pit < 1 - dither * 0.35), :3] = tones[0]
+    image[solid, 3] = 255
+    # What grows on it was grown before it got up, and is as tall as a house.
+    for _ in range(210):
+        x, y = int(rng.random() * wide), int(crown + 70 + rng.random() ** 0.8 * (tall - crown - 150))
+        high = int(20 + rng.random() * 22)
+        if not solid[y, max(0, x - 8)] or not solid[y, min(wide - 1, x + 8)] or solid[y - high, x] and min(np.hypot((x - at) / 84, (y - high / 2 - crown - 222) / 62) for at in (138, 294)) < 1:
+            continue
+        for k in range(high):
+            reach = 0.8 + k * 0.24 + (k % 7) * 0.5
+            for j in range(-int(reach), int(reach) + 1):
+                put(image, x + j, y - high + k, rgb("b3c0e6") if j < -reach + 2 and k % 7 > 3 else rgb("141a3a" if j > 0 else "1b2249"))
+    out = np.clip((tall - ys) / 120, 0, 1)
+    image[..., 3] = np.where(out + dither * 0.3 > 0.55, image[..., 3], 0)
+    return image
+
+
+def cloud():
+    """A bank of it, to fall through."""
+    wide, tall = 704, 224
+    rng = np.random.default_rng(79)
+    ys, xs = np.mgrid[0:tall, 0:wide]
+    much = np.zeros((tall, wide))
+    for _ in range(170):
+        x, y = rng.random() * wide, tall / 2 + rng.normal() * tall * 0.17
+        r = (26 + rng.random() * 46) * (1 - abs(x / wide - 0.5) * 0.9)
+        much = np.maximum(much, 1 - np.hypot((xs - x) / 1.7, ys - y) / r + (tall / 2 - y) / tall * 0.2)
+    dither = BAYER[ys % 4, xs % 4]
+    tones = ramp("6f7db4", "8794c4", "a3aed6", "c0c9e8")
+    image = blank(wide, tall)
+    image[..., :3] = tones[np.clip(np.floor(1.2 + (tall / 2 - ys) / tall * 3.4 + much * 1.6 + dither), 0, 3).astype(int)]
+    side = np.clip(np.minimum(np.minimum(xs, wide - 1 - xs) / 60, np.minimum(ys, tall - 1 - ys) / 20), 0, 1)
+    image[..., 3] = (np.floor(np.clip(much * 2.6, 0, 1) * side * 4 + dither) / 4 * 235).clip(0, 235).astype(np.uint8)
+    return image
+
+
+LIP_CUTS = (-2, 2.5, 5, 7.5)  # where it comes apart, in tiles from where it starts
+
+
+def lip(level):
+    """The ground that is to come down, in the pieces it does it in: exactly as it was drawn, but for the breaks."""
+    x, y, wide, depths = (level.lip[k] for k in ("x", "y", "wide", "depths"))
+    rows = [list(row) for row in level.rows]
+    for i, deep in enumerate(depths):
+        for k in range(deep):
+            rows[level.height - y + k][x + i] = "#"
+    image, bumps = ground(replace(level, rows=["".join(row) for row in rows]))
+    tall = (max(depths) + 1) * TILE
+    top = (level.height - y - 1) * TILE + TILE // 2
+    out = {}
+    rng = np.random.default_rng(80)
+    jag = [(smooth_noise(rng, tall, 14) - 0.5) * 18 for _ in LIP_CUTS]
+    under = (smooth_noise(rng, level.width * TILE, 9) * 10).astype(int)
+    for i, start in enumerate(LIP_CUTS):
+        end = LIP_CUTS[i + 1] if i + 1 < len(LIP_CUTS) else wide + 0.5
+        a, b = int((x + start - 0.5) * TILE), int((x + end + 0.5) * TILE)
+        piece, bump = image[top : top + tall, a:b].copy(), bumps[top : top + tall, a:b].copy()
+        ys, xs = np.mgrid[0:tall, a:b]
+        keep = xs >= (x + start) * TILE + (jag[i][:, None] if i else 0)
+        if i + 1 < len(LIP_CUTS):
+            keep &= xs < (x + end) * TILE + jag[i + 1][:, None]
+        # What is under it hangs in rags, and not in steps.
+        column = np.clip(xs // TILE - x, 0, wide - 1)
+        keep &= ys + TILE // 2 - TILE < np.array(depths)[column] * TILE - under[xs]
+        piece[..., 3] = np.where(keep, piece[..., 3], 0)
+        out[f"lip-{i}"], out[f"lip-{i}_n"] = piece, bump
+    return out
 
 
 def eye():

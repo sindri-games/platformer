@@ -1,0 +1,143 @@
+// Down from the watch: the end of the lookout, what comes down with it, and the
+// cloud between there and the north.
+
+// The lookout's end has come away.
+event Gave();
+
+// What the end of the lookout stands on. It is there until the mountain is up.
+script Lip {
+    fn start() { if Save.flag("woken", false) { go(); } }
+
+    on Gave() { go(); }
+
+    fn go() { this.transform.position.y -= 400.0; }
+}
+
+// A piece of it, or something that stood on it.
+script Falls {
+    @export let vx: number = 0.0;
+    @export let spin: number = 0.0;
+    // As far as it goes, and what is to be seen of it after.
+    @export let floor: number = -40.0;
+    var vy: number = 0.0;
+    var gone: bool = false;
+    var falling: bool = false;
+    var home_x: number = 0.0;
+
+    fn start() {
+        this.home_x = this.transform.position.x;
+        if Save.flag("woken", false) { end(); }
+    }
+
+    fn end() {
+        this.gone = true;
+        this.transform.position.y = -400.0;
+    }
+
+    on Gave() {
+        if this.gone { return; }
+        this.falling = true;
+        this.vy = 3.0 + abs(this.vx) * 0.4;
+        Effects.emit(this.entity, 16.0);
+    }
+
+    fn update(dt: number) {
+        if this.gone { return; }
+        if !this.falling {
+            // It is felt to go before it goes.
+            this.transform.position.x = this.home_x + sin(Run.clock * 61.0 + this.home_x) * 0.05 * Finale.on(World.find("finale")).strain;
+            return;
+        }
+        this.vy = max(-16.0, this.vy - 38.0 * dt);
+        this.transform.position.x += this.vx * dt;
+        this.transform.position.y += this.vy * dt;
+        this.transform.rotation_z += this.spin * dt;
+        if this.transform.position.y > this.floor { return; }
+        if this.floor > 0.0 {
+            Effects.emit(this.entity, 24.0);
+            Run.shake = max(Run.shake, 0.3);
+        }
+        end();
+    }
+}
+
+// Something that lay here since, and had not fallen until now.
+script Since {
+    fn start() { if !Save.flag("woken", false) { this.sprite.tint.a = 0.0; } }
+
+    on Gave() { this.sprite.tint.a = 1.0; }
+}
+
+// The first time down, what came with the hare is still in the air. After that
+// it is lying where it fell, or is under the snow.
+script Lands {
+    @export let after: number = 0.0;
+    @export let spin: number = 2.0;
+    @export let stays: bool = true;
+    var wait: number = -1.0;
+    var home_y: number = 0.0;
+    var down: bool = true;
+    var since: number = 0.0;
+
+    fn start() {
+        this.home_y = this.transform.position.y;
+        if Run.tumbled {
+            this.down = false;
+            // It gets there on time at sixteen a second, less what it is late by.
+            this.wait = 1.35 + this.after;
+            place();
+            return;
+        }
+        if !this.stays { this.transform.position.y = -400.0; }
+    }
+
+    fn place() {
+        this.transform.position.y = this.home_y + this.wait * 16.0;
+        this.transform.rotation_z = this.wait * this.spin;
+    }
+
+    fn update(dt: number) {
+        if this.down {
+            if this.stays || this.since < 0.0 { return; }
+            // The snow closes over it.
+            this.since -= dt;
+            this.transform.position.y -= dt * 3.2;
+            if this.since < 0.0 { this.transform.position.y = -400.0; }
+            return;
+        }
+        this.wait = max(0.0, this.wait - dt);
+        place();
+        if this.wait > 0.0 { return; }
+        this.down = true;
+        this.since = 1.6;
+        Effects.emit(this.entity, 22.0);
+        Audio.play("audio/thud.wav", 0.5);
+        Run.shake = max(Run.shake, 0.35);
+    }
+}
+
+// A bank of cloud across a way down. In the thick of it there is nothing to
+// be seen, and one place can become another.
+script Cloud {
+    @export let full: number = 4.0;
+    @export let clear: number = 30.0;
+    @export let half_w: number = 20.0;
+
+    fn update(dt: number) {
+        Run.mist = 0.0;
+        let p = this.transform.position;
+        if abs(Run.x - p.x) > this.half_w || Run.home { return; }
+        let t = clamp((Run.y - this.clear) / (this.full - this.clear), 0.0, 1.0);
+        Run.mist = t * t * (3.0 - 2.0 * t);
+    }
+}
+
+script Drifts {
+    @export let far: number = 1.5;
+    @export let pace: number = 0.2;
+    var home_x: number = 0.0;
+
+    fn start() { this.home_x = this.transform.position.x; }
+
+    fn update(dt: number) { this.transform.position.x = this.home_x + sin(Run.clock * this.pace + this.home_x) * this.far; }
+}

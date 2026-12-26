@@ -4122,6 +4122,53 @@
    }
   },
   {
+   "id": "scenery-7",
+   "name": "scenery-7",
+   "transform_3d": {
+    "position": [
+     23.0,
+     21.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/fall.decay",
+     "script": "Since",
+     "properties": {}
+    },
+    "sindri.sprite": {
+     "texture": "textures/prop-wreck.png",
+     "size": [
+      5.25,
+      1.875
+     ],
+     "offset": [
+      0.0,
+      0.875
+     ],
+     "layer": -1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
    "id": "shade-0",
    "name": "shade-0",
    "transform_3d": {
@@ -9062,6 +9109,605 @@
       "size": 17.0,
       "up": 2.0
      }
+    }
+   }
+  },
+  {
+   "id": "cloud-0",
+   "name": "cloud-0",
+   "transform_3d": {
+    "position": [
+     17.0,
+     46.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/fall.decay",
+     "script": "Cloud",
+     "properties": {
+      "full": 39.0,
+      "clear": 29.0
+     }
+    }
+   }
+  },
+  {
+   "id": "bank-0-0",
+   "name": "bank-0-0",
+   "transform_3d": {
+    "position": [
+     14.0,
+     37.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/cloud.png",
+     "size": [
+      46,
+      14.63636
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -12,
+     "tint": [
+      1,
+      1,
+      1,
+      0.85
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/fall.decay",
+     "script": "Drifts",
+     "properties": {
+      "far": 1.2,
+      "pace": 0.13
+     }
+    }
+   }
+  },
+  {
+   "id": "bank-0-1",
+   "name": "bank-0-1",
+   "transform_3d": {
+    "position": [
+     21.0,
+     43.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/cloud.png",
+     "size": [
+      50,
+      15.90909
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 12,
+     "tint": [
+      1,
+      1,
+      1,
+      0.8
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/fall.decay",
+     "script": "Drifts",
+     "properties": {
+      "far": 1.6,
+      "pace": 0.18
+     }
+    }
+   }
+  },
+  {
+   "id": "bank-0-2",
+   "name": "bank-0-2",
+   "transform_3d": {
+    "position": [
+     15.0,
+     51.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/cloud.png",
+     "size": [
+      54,
+      17.18182
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 12,
+     "tint": [
+      1,
+      1,
+      1,
+      0.95
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/fall.decay",
+     "script": "Drifts",
+     "properties": {
+      "far": 2.0,
+      "pace": 0.23
+     }
+    }
+   }
+  },
+  {
+   "id": "bank-0-3",
+   "name": "bank-0-3",
+   "transform_3d": {
+    "position": [
+     20.0,
+     54.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/cloud.png",
+     "size": [
+      54,
+      17.18182
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -11,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/fall.decay",
+     "script": "Drifts",
+     "properties": {
+      "far": 2.4000000000000004,
+      "pace": 0.28
+     }
+    }
+   }
+  },
+  {
+   "id": "lands-0",
+   "name": "lands-0",
+   "transform_3d": {
+    "position": [
+     19.6,
+     21.6875,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/prop-spyglass-down.png",
+     "size": [
+      2.375,
+      1.5
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 2,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/fall.decay",
+     "script": "Lands",
+     "properties": {
+      "after": 0.8,
+      "spin": -3.0
+     }
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.5,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 130,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -9
+     ],
+     "drag": 1.5,
+     "size": 0.3,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "lands-with-0",
+   "name": "lands-with-0",
+   "transform_3d": {
+    "position": [
+     10.2,
+     22.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/lip-1.png",
+     "size": [
+      3.5,
+      10
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 2,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/fall.decay",
+     "script": "Lands",
+     "properties": {
+      "after": 0.0,
+      "spin": 1.1,
+      "stays": false
+     }
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 90,
+     "lifetime": 0.5,
+     "lifetime_spread": 0.4,
+     "speed": 6,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 140,
+     "shape": "box",
+     "shape_size": [
+      3.5,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -11
+     ],
+     "drag": 1.5,
+     "size": 0.42,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "lands-with-1",
+   "name": "lands-with-1",
+   "transform_3d": {
+    "position": [
+     24.8,
+     22.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/lip-3.png",
+     "size": [
+      4,
+      10
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 2,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/fall.decay",
+     "script": "Lands",
+     "properties": {
+      "after": 0.35,
+      "spin": -1.6,
+      "stays": false
+     }
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 90,
+     "lifetime": 0.5,
+     "lifetime_spread": 0.4,
+     "speed": 6,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 140,
+     "shape": "box",
+     "shape_size": [
+      4,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -11
+     ],
+     "drag": 1.5,
+     "size": 0.42,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "lands-with-2",
+   "name": "lands-with-2",
+   "transform_3d": {
+    "position": [
+     13.8,
+     22.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/lip-2.png",
+     "size": [
+      3.5,
+      10
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 2,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/fall.decay",
+     "script": "Lands",
+     "properties": {
+      "after": 1.2,
+      "spin": 2.0,
+      "stays": false
+     }
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 90,
+     "lifetime": 0.5,
+     "lifetime_spread": 0.4,
+     "speed": 6,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 140,
+     "shape": "box",
+     "shape_size": [
+      3.5,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -11
+     ],
+     "drag": 1.5,
+     "size": 0.42,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ]
     }
    }
   },

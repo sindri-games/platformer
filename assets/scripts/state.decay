@@ -65,6 +65,10 @@ state Run {
     // Asked of the camera: shake now, and jump to the hare rather than glide.
     var shake: number = 0.0;
     var cut: bool = true;
+    // How thick the cloud is that the hare is in, and whether it is on its way
+    // down with the end of the watch.
+    var mist: number = 0.0;
+    var tumbled: bool = false;
     // How far the hare's glow shows things, and what the camera is asked for:
     // how much to see, how far up, and until when.
     var reach: number = 0.0;

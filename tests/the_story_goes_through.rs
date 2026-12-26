@@ -43,8 +43,9 @@ fn the_opening_goes_from_waking_to_the_way_back_up_the_well() {
             }
             assert!(run.flag("hearth_11") && !run.found().dash);
             assert!(!run.flag("woken"), "not until it has been seen");
-            // The mountain gets up, which is only watched.
-            run.wait(24.0);
+            // The mountain gets up and comes over, which is only watched, and
+            // then it is a long way down.
+            run.wait(38.0);
         }
     }
     assert!(run.flag("woken"));

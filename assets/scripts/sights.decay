@@ -108,6 +108,8 @@ script Mountain {
     var gone_for: number = 0.0;
     var going: bool = false;
     var risen: number = 0.0;
+    // How long since it came over the watch.
+    var off_for: number = 20.0;
 
     fn start() {
         let up = Save.flag("woken", false);
@@ -115,8 +117,9 @@ script Mountain {
         if this.after {
             this.here = up && !Run.called;
             this.near = 1.0 + 0.16 * great_fires();
+            if Run.tumbled { this.off_for = 0.0; }
         }
-        if !this.here { this.sprite.tint = Color(1.0, 1.0, 1.0, 0.0); }
+        if !this.here { this.transform.position.y = -400.0; }
     }
 
     fn update(dt: number) {
@@ -125,14 +128,28 @@ script Mountain {
             return;
         }
         let camera = World.find("Camera").transform.position;
-        let size = max(1.0, Run.seen / 23.0) * this.near;
+        var size: number = max(1.0, Run.seen / 23.0) * this.near;
         if this.after { look(); }
+        // The first time it is seen from here it is still on its way.
+        var off: number = 0.0;
+        if this.off_for < 12.0 {
+            let before = this.off_for;
+            this.off_for += dt;
+            if this.off_for > 1.0 { Run.tumbled = false; }
+            off = (1.0 - this.off_for / 12.0) * (1.0 - this.off_for / 12.0);
+            if floor(before / 1.7) != floor(this.off_for / 1.7) {
+                Run.shake = max(Run.shake, 0.1 + off * 0.5);
+                Audio.play("audio/tread.wav", 0.15 + off * 0.5);
+            }
+        }
         if this.going { this.gone_for = min(1.0, this.gone_for + dt / 14.0); }
         let t = this.gone_for * this.gone_for * (3.0 - 2.0 * this.gone_for);
+        size = size * (1.0 + off * 1.9);
+        let trudge = abs(sin(this.off_for / 1.7 * PI)) * off * 2.0 - off * 1.0;
         // It goes as something that size would: a heave, and a wait.
         let heave = abs(sin(this.gone_for * PI * 6.0)) * 0.9;
         this.transform.position.x = camera.x + (this.at_x - camera.x) * (1.0 - this.keeps) * size + this.walks * t;
-        this.transform.position.y = camera.y + (this.low + this.risen + heave * abs(sign(this.walks))) * size;
+        this.transform.position.y = camera.y + (this.low + this.risen + trudge + heave * abs(sign(this.walks))) * size;
         this.transform.scale = Vec3(size, size, 1.0);
     }
 
