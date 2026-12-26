@@ -112,6 +112,9 @@ script Mountain {
     @export let after: bool = false;
     // Seen from right behind it: it is a good while going, the first time.
     @export let strides: bool = false;
+    // How far its head is from the middle of it, where that must be seen: there
+    // a narrow screen has it lie further in.
+    @export let head: number = 0.0;
     var gone_on: number = 1.0;
     var here: bool = true;
     var near: number = 1.0;
@@ -167,7 +170,9 @@ script Mountain {
         let trudge = abs(sin(this.off_for / 1.7 * PI)) * off * 2.0 - off * 1.0;
         // It goes as something that size would: a heave, and a wait.
         let heave = abs(sin(this.gone_for * PI * 6.0)) * 0.9;
-        this.transform.position.x = camera.x + (this.at_x - camera.x) * (1.0 - this.keeps) * size + this.walks * t;
+        var along: number = (this.at_x - camera.x) * (1.0 - this.keeps) * size;
+        if this.head > 0.0 { along = min(along, Run.seen * Viewport.aspect * 0.5 - (this.head + 3.4) * size); }
+        this.transform.position.x = camera.x + along + this.walks * t;
         this.transform.position.y = camera.y + (this.low + this.risen + trudge + heave * abs(sign(this.walks))) * size;
         this.transform.scale = Vec3(size, size, 1.0);
     }
