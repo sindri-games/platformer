@@ -4,11 +4,12 @@ be met there, and what is on the screen over it."""
 import numpy as np
 
 import dog
+import land
 import quilt
 import stoker
 from land import CHUNK
 from levels import CELL, GIFTS, HEARTHS, KEEPSAKES, LAST
-from props import MEMORIES, SCENERY
+from props import MEMORIES, SCENERY, spyglass
 from scenes import (CREAM, DUST, EMBER_TEXT, FROST, GROUND, ICE_BIT, PALE, PX, TEXT, WARM, bindings, box, braziers, button, camera, clips, flecks, hare, hints, light, nine, panel, picture, plate, scene,
                     script, sprite, thing, thumb_pads, ways_out, words, workings)
 
@@ -326,7 +327,8 @@ def scenery(level):
         if s["kind"] == "lantern":
             more["unlit"] = True
             out.append(thing(f"glow-{i}", {**sprite("halo.png", 7, 7, -2, unlit=True, tint=[1, 0.72, 0.36, 0.5]), **light(WARM, 1.2, 5.5)}, s["x"], s["y"] + 0.6))
-        out.append(thing(f"scenery-{i}", sprite(f"prop-{s['kind']}{'-bare' if level.region in BARE else ''}.png", w, h, layer, oy=h / 2 - PX, **more), s["x"], s["y"], sx=-1 if i % 2 and s["kind"] in ("pine-dead", "trunk-great", "tree-green") else 1))
+        also = script("fall", "Since") if s["kind"] == "wreck" else {}
+        out.append(thing(f"scenery-{i}", {**also, **sprite(f"prop-{s['kind']}{'-bare' if level.region in BARE else ''}.png", w, h, layer, oy=h / 2 - PX, **more)}, s["x"], s["y"], sx=-1 if i % 2 and s["kind"] in ("pine-dead", "trunk-great", "tree-green") else 1))
     return out
 
 
@@ -420,10 +422,47 @@ def zones(level):
             along, up = 5.5 + 16 * t + np.sin(t * 9) * 1.6, -11.0 + 6.4 * t**0.8 + rng.random() * 0.5
             out.append(thing(f"glint-{i}", {**sprite("eye.png", size * 7, size * 7, -24, unlit=True, tint=[1, 0.42, 0.1, 0.8])}, along, up, parent="valley"))
             out.append(thing(f"glint-heart-{i}", sprite("white.png", size * 0.8, size, -23, unlit=True, tint=[1, 0.78, 0.36, 1]), parent=f"glint-{i}"))
+        out.append(thing("looming", {**sprite("looming.png", 27, 68, -14, unlit=True), **flecks("speck-puff", max=300, lifetime=2.4, speed=2.4, direction=270, spread=80, shape="box", shape_size=[24, 40], gravity=[0, -3], drag=0.4, size=0.3, size_end=0.5, layer=-13, colors=DUST)}, 0, -400))
+        for i, along in enumerate((138, 294)):  # as `land.looming` has them, by the pixel
+            out.append(thing(f"near-eye-{i}", sprite("eye.png", 6.75, 3.375, -13, unlit=True, tint=[1, 1, 1, 0]), (along - 216) * PX, (544 - 176 - 226) * PX, parent="looming"))
         out.append(thing("finale", script("story", "Finale"), *level.finale))
+    if level.lip:
+        out += the_lip(level.lip)
+    out += clouds(level)
     # The voice comes last, so that a line begun this step is placed this step.
     out.append(thing("voice", script("voice", "Voice")))
     out += voice_lines()
+    return out
+
+
+def the_lip(lip):
+    """The end of the lookout, in the pieces `land.lip` made of it, and the spyglass that stood there."""
+    x, y, wide = lip["x"], lip["y"], lip["wide"]
+    out = [thing("lip", {"sindri.physics2d.collider": {"pieces": [box(a + c / 2, b + d / 2, c, d) for a, b, c, d in lip["solids"]]}, **script("fall", "Lip")})]
+    tall = max(lip["depths"]) + 1
+    ends = [*land.LIP_CUTS[1:], wide + 0.5]
+    for i, (start, end, vx, spin) in enumerate(zip(land.LIP_CUTS, ends, (1.2, 2.6, 7.5, 10.5), (0.25, -0.5, -0.9, 1.3))):
+        out.append(thing(f"lip-{i}", {**sprite(f"lip-{i}.png", end - start + 1, tall, 1, normal_map=f"textures/lip-{i}_n.png"), **script("fall", "Falls", vx=vx, spin=spin, floor=72 if i < 2 else -40),
+                                      **flecks("speck-puff", max=80, lifetime=1.1, shape="box", shape_size=[end - start, tall / 2], speed=3, gravity=[0, -9], size=0.4, colors=DUST)}, x + (start + end) / 2, y + 0.5 - tall / 2))
+    w, h = size_of(spyglass())
+    out.append(thing("lip-spyglass", {**sprite("prop-spyglass.png", w, h, 2), **script("fall", "Falls", vx=9.6, spin=-3.1), **flecks("speck-puff", colors=DUST)}, x + 7.6, y + h / 2 - PX))
+    return out
+
+
+def clouds(level):
+    out = []
+    for i, (x, y, full, clear) in enumerate(level.clouds):
+        out.append(thing(f"cloud-{i}", script("fall", "Cloud", full=full, clear=clear), x, y))
+        up = 1 if level.finale else -1  # the way it is come at from
+        for k, (dx, dy, layer, wide, thick) in enumerate(((-3, 9, -12, 46, 0.85), (4, 3, 12, 50, 0.8), (-2, -5, 12, 54, 0.95), (3, -8, -11, 54, 1))):
+            out.append(thing(f"bank-{i}-{k}", {**sprite("cloud.png", wide, wide * 14 / 44, layer, unlit=True, tint=[1, 1, 1, thick]), **script("fall", "Drifts", far=1.2 + k * 0.4, pace=0.13 + k * 0.05)}, x + dx, y + dy * up))
+    for i, s in enumerate(level.lands):
+        w, h = size_of(SCENERY[s["kind"]][0]())
+        out.append(thing(f"lands-{i}", {**sprite(f"prop-{s['kind']}.png", w, h, 2), **script("fall", "Lands", after=s["after"], spin=-3.0), **flecks("speck-puff", direction=90, spread=130, speed=4, gravity=[0, -9], size=0.3, colors=DUST)}, s["x"], s["y"] + h / 2 - PX))
+    if level.lands:
+        spot = level.lands[0]
+        for i, (dx, after, size, spin) in enumerate(((-9.4, 0.0, 3.5, 1.1), (5.2, 0.35, 4, -1.6), (-5.8, 1.2, 3.5, 2.0))):
+            out.append(thing(f"lands-with-{i}", {**sprite(f"lip-{(1, 3, 2)[i]}.png", size, 10, 2), **script("fall", "Lands", after=after, spin=spin, stays=False), **flecks("speck-puff", max=90, shape="box", shape_size=[size, 0.3], direction=90, spread=140, speed=6, gravity=[0, -11], size=0.42, colors=DUST)}, spot["x"] + dx, spot["y"] + 1.5))
     return out
 
 

@@ -762,6 +762,37 @@ def spyglass():
     return p.done()
 
 
+def spyglass_down():
+    """Where it came down, and as it came down."""
+    p = Pen(38, 24)
+    p.line(24, 3, 36, 9, WOOD_["m"], 2)
+    p.line(24, 3, 33, 1, WOOD_["d"], 2)
+    p.line(20, 4, 9, 1, WOOD_["m"], 2)
+    p.line(8, 5, 20, 13, BRASS["l"], 7)
+    p.line(20, 13, 32, 20, BRASS["m"], 5)
+    p.snow(4, 9, 8)
+    p.snow(22, 17, 6)
+    return p.done()
+
+
+def wreck():
+    """Some of what the watch was built on."""
+    p = Pen(84, 30)
+    stone = [rgb(c) for c in ("1f1d4a", "302e66", "444484")]
+    for x, y, r in ((12, 4, 11), (30, 6, 14), (52, 4, 12), (70, 3, 9), (42, 12, 9)):
+        p.oval(x, y, r, r * 0.8, stone[0])
+        p.oval(x - 1, y + 1, r - 2, r * 0.66, stone[1])
+        p.oval(x - 3, y + 3, r * 0.45, r * 0.3, stone[2])
+    p.line(4, 2, 26, 22, WOOD_["m"], 3)
+    p.line(40, 4, 72, 17, WOOD_["m"], 3)
+    p.line(58, 2, 50, 27, WOOD_["d"], 3)
+    p.snow(6, 11, 13)
+    p.snow(24, 17, 15)
+    p.snow(47, 13, 12)
+    p.snow(65, 9, 11)
+    return p.done()
+
+
 # --- As it was ------------------------------------------------------------
 
 LIT, PALE_, SOFT, DEEP = rgb("ffffff"), rgb("d8d8d8"), rgb("a4a4a4"), rgb("6c6c6c")
@@ -1111,7 +1142,7 @@ SCENERY = {  # what it is drawn by, and the layer it stands on unless told other
     "hut": (hut, -5), "chimney": (chimney, -2), "roof-low": (roof_low, -2), "oven": (oven, -4), "counter": (counter, -3),
     "shelves": (shelves, -4), "desk": (desk, -3), "blackboard": (blackboard, -4), "stove": (stove, -4), "coats": (coats, -4),
     "great-bell": (lambda: bell(True), -3), "beacon": (beacon, -3), "well": (well, -2), "long-table": (long_table, -3),
-    "banners": (banners, -4), "tower-hut": (tower_hut, -5), "spyglass": (spyglass, -2), "tally": (tally, -5), "scratches": (scratches, -4),
+    "banners": (banners, -4), "tower-hut": (tower_hut, -5), "spyglass": (spyglass, -2), "spyglass-down": (spyglass_down, -2), "wreck": (wreck, -1), "tally": (tally, -5), "scratches": (scratches, -4),
     "coal-heap": (coal_heap, -2), "gauges": (gauges, -4), "ladle": (ladle, -4), "boiler": (boiler, -6), "cards": (cards, -4),
     "lantern": (lantern_lit, -1), "flowers": (flowers, -1), "tree-green": (lambda: green_tree(np.random.default_rng(62), 104), -5),
 }

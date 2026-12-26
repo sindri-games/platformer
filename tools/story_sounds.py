@@ -336,7 +336,19 @@ def effects():
         high = sum(np.sin(2 * np.pi * hz * t + hz) for hz in (587.3, 622.3, 1174.7, 1244.5)) * 0.12
         return hall((high + np.sin(2 * np.pi * 55 * t) * 0.8) * shape, 4.0, 0.5)
 
+    def gives():
+        # What was holding, and then was not.
+        cracks = [(at, noise(0.09, 500, 5200, 2.6) * loud) for at, loud in ((0, 0.5), (0.16, 0.3), (0.31, 0.7), (0.38, 0.5), (0.52, 1.0))]
+        return hall(mix(4.6, *cracks, (0.5, noise(3.2, 45, 420, 1.3, 0.05) * 1.5), (0.55, noise(1.6, 500, 3000, 1.7, 0.03) * 0.5), *[(0.7 + i * 0.27 + 0.1 * (i % 3), noise(0.2, 160, 1800, 2.4) * (0.5 - i * 0.04)) for i in range(9)]), 3.0, 0.35, 2600)
+
+    def rush():
+        # A long way down.
+        t = span(6.0)
+        shape = np.clip(t / 2.2, 0, 1) ** 1.3 * np.clip((6.0 - t) / 0.9, 0, 1)
+        return (hiss(6.0, 240, 1500) * (0.8 + 0.2 * np.sin(t * 7.3 + np.sin(t * 2.1) * 2)) + hiss(6.0, 1500, 6000) * 0.25 * np.clip(t / 4, 0, 1)) * shape
+
     out["great-bell"], out["answer"], out["eyes"] = great, answer, eyes
+    out["gives"], out["rush"] = gives, rush
     # A burnt twig on bark: three strokes, and one back.
     out["draw"] = lambda: mix(0.9, *[(at, noise(long_, 900, 5200, 2.2, 0.03) * loud) for at, long_, loud in ((0, 0.16, 0.30), (0.19, 0.12, 0.22), (0.36, 0.22, 0.34), (0.62, 0.10, 0.16))])
     out["lamp"] = lambda: mix(1.4, (0, noise(0.3, 500, 3400, 1.8, 0.02) * 0.5), (0.03, struck(scale(7), 1.3, 0.8)), (0.12, struck(scale(11), 1.2, 0.5)))

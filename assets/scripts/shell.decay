@@ -85,6 +85,8 @@ shared fn arrive() {
 
 // A new game wakes by the cold hearth of the keeper's house.
 shared fn to_the_last_fire() {
+    Run.mist = 0.0;
+    Run.tumbled = false;
     // The works have been dug out since, and where it last rested in there may
     // be rock: it gets up at the fire before them.
     if Save.number("rest_area", 8.0) == 5.0 && !Save.flag("dug", false) {

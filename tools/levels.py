@@ -46,6 +46,9 @@ and areas really do join there: an exit must meet its other half exactly.
     quilt LEFT RIGHT X Y                    the quilt, as far as it goes, and the beds it belongs on
     stoker LEFT RIGHT X Y                   the stoker, as far as it goes, and where it stood its shift
     finale X Y                              from where the mountain is seen to get up
+    lip X Y DEPTH,DEPTH,...                 ground that comes down when it does, a tile wide for each DEPTH, its top at Y
+    cloud X Y FULL CLEAR                    a bank of it across a way down, by its middle; all white at a height of FULL, and clear at CLEAR
+    lands KIND X Y AFTER                    scenery that came down with the hare, so many seconds behind
 """
 
 from dataclasses import dataclass, field
@@ -111,6 +114,9 @@ class Level:
     lines: list = field(default_factory=list)
     views: list = field(default_factory=list)
     finale: tuple = None
+    lip: dict = None
+    clouds: list = field(default_factory=list)
+    lands: list = field(default_factory=list)
     dog: dict = None
     quilt: dict = None
     stoker: dict = None
@@ -343,6 +349,13 @@ def standing(level, words):
         level.moth_lamps.append((x, y))
     elif kind == "finale":
         level.finale = num(0, 1)
+    elif kind == "lip":
+        x, y, depths = int(rest[0]), int(rest[1]), [int(d) for d in rest[2].split(",")]
+        level.lip = dict(x=x, y=y, wide=len(depths), depths=depths, solids=rectangles([(x + i, y - 1 - k) for i, deep in enumerate(depths) for k in range(deep)]))
+    elif kind == "cloud":
+        level.clouds.append(num(0, 1, 2, 3))
+    elif kind == "lands":
+        level.lands.append(dict(kind=rest[0], x=float(rest[1]), y=float(rest[2]), after=float(rest[3])))
     else:
         return False
     return True
@@ -404,7 +417,7 @@ def for_the_solver(level):
     """What `src/sim.rs` reads: the same area with nothing in it but shapes."""
     return dict(
         name=level.name, number=level.number, width=level.width, height=level.height, start=level.start, hearth=level.hearth,
-        solids=level.solids + level.edges, ledges=level.ledges, thin=level.thin, ice=level.ice, hazards=level.hazards, bitter=level.bitter,
+        solids=level.solids + (level.lip["solids"] if level.lip else []) + level.edges, ledges=level.ledges, thin=level.thin, ice=level.ice, hazards=level.hazards, bitter=level.bitter,
         slabs=level.slabs, springs=level.springs, coals=level.coals, foes=level.foes, lamps=level.moth_lamps, draughts=level.draughts, breaths=level.breaths,
         exits=[dict(side=e["side"], low=e["low"], high=e["high"], to=e["to"], arrive=arrival(level, e)) for e in level.exits],
         gifts=[(g["x"], g["y"]) for g in level.gifts] + [(k["x"], k["y"] + 0.5) for k in level.keepsakes],

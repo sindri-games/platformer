@@ -45,10 +45,13 @@ def one_area(level):
 
 def area_pictures(all_levels):
     """Every area's ground and houses, cut up small enough for any phone, and the skies."""
-    out = {"mountain": land.colossus(), "eye": land.eye(), "vignette": land.vignette()}
+    out = {"mountain": land.colossus(), "eye": land.eye(), "vignette": land.vignette(), "looming": land.looming(), "cloud": land.cloud()}
     side = land.CHUNK * land.TILE
     with concurrent.futures.ProcessPoolExecutor() as hands:
+        lips = [hands.submit(land.lip, level) for level in all_levels if level.lip]
         drawn = list(hands.map(one_area, all_levels))
+        for made in lips:
+            out.update(made.result())
     for level, ((ground, bumps), rooms, sky) in zip(all_levels, drawn):
         whole = {f"ground-{level.number}": ground, f"rooms-{level.number}": rooms}
         for name, image in whole.items():

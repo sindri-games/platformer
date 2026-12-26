@@ -22,7 +22,8 @@ how it is made.
 - What is fought is not evil either: it froze while it was still doing what it
   loved. It is warmed, not killed, and is somewhere in the world afterwards.
   Everything it does is told by how it stands before it comes. `tests/the_dog.rs`,
-  `the_quilt.rs` and `the_stoker.rs` play them by watching, as a person would.
+  `the_quilt.rs` and `the_stoker.rs` play them by watching, as a person would. `the_fall.rs`
+  watches the mountain go over the lookout, and falls with it.
   The mountain is never a fight.
 - What is lit changes the place it is in: the stove in the undercroft thaws
   doors, melts the cistern and starts the hoist, and the furnace in the works

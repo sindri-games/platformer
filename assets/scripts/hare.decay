@@ -672,6 +672,16 @@ script Hare {
         queue_move();
     }
 
+    // Knocked off its feet, and not to be steered until it is let go.
+    fn flung(vx: number, vy: number) {
+        this.vx = vx;
+        this.vy = max(this.vy, vy);
+        this.dash_left = 0.0;
+        this.jumping = false;
+        publish();
+        queue_move();
+    }
+
     // Drawn along by one, whichever way it runs.
     fn drawn(speed: number) {
         if this.dash_left > 0.0 { return; }

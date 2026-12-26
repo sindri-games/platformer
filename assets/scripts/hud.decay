@@ -30,6 +30,7 @@ script Hud {
     var cell_c: number = -1.0;
     var cell_r: number = -1.0;
     var dark: number = 1.0;
+    var pale: bool = false;
     var read_for: number = 0.0;
     var home_for: number = 0.0;
     var watching: bool = false;
@@ -53,7 +54,19 @@ script Hud {
 
     fn darken(how: number) {
         this.dark = how;
-        World.find("hud-dark").ui_image.tint = Color(0.008, 0.008, 0.028, how);
+        veil();
+    }
+
+    // The dark between two places, or the cloud between them.
+    fn veil() {
+        if Run.mist > 0.4 { this.pale = true; }
+        if Run.mist <= 0.0 && this.dark <= 0.0 { this.pale = false; }
+        let cover = World.find("hud-dark");
+        if this.pale {
+            cover.ui_image.tint = Color(0.60, 0.66, 0.86, max(this.dark, Run.mist));
+        } else {
+            cover.ui_image.tint = Color(0.008, 0.008, 0.028, max(this.dark, Run.mist));
+        }
     }
 
     fn update(dt: number) {
@@ -70,6 +83,7 @@ script Hud {
         var pace: number = 1.8;
         if this.area == KEEPER && Run.y < 12.0 && !Save.flag("been_8", false) { pace = 0.32; }
         if this.dark > 0.0 { darken(max(0.0, this.dark - dt * pace)); }
+        veil();
         titles(dt);
         show_warmth(dt);
         mark_the_map();
