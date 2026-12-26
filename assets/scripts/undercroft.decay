@@ -131,12 +131,13 @@ script HoistRope {
 
 // The stove warms more of the place than can be seen to from its light.
 script Warmth {
+    @export let by: number = 6.0;
     var warm: number = 0.0;
 
-    fn start() { if fire_lit(STOVE) { this.warm = 1.0; } }
+    fn start() { if fire_lit(this.by) { this.warm = 1.0; } }
 
     fn update(dt: number) {
-        if fire_lit(STOVE) { this.warm = min(1.0, this.warm + dt * 0.4); }
+        if fire_lit(this.by) { this.warm = min(1.0, this.warm + dt * 0.4); }
         this.light2d.intensity = this.warm * 1.5;
     }
 }

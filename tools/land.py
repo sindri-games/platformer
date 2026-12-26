@@ -17,6 +17,7 @@ CHUNK = 64  # tiles to a picture: a phone's graphics take nothing over 2048 pixe
 
 SNOW = ramp("4d5f97", "7389c0", "9db4de", "cbdcf4", "f1f7ff")
 WOOD = ramp("241a24", "3a2a30", "553d3b", "735447", "926d55", "b48c68")
+PLATE = ramp("15131f", "231f30", "363043", "4e4553", "6f605f", "9a8272")  # what the works are floored with
 LINE = rgb("15132a")
 
 LOOKS = {
@@ -101,7 +102,7 @@ def ground(level):
     grain = np.sin(xs * 0.19 + tones[plank] * 40 + np.sin(ys * 1.7) * 1.4) * 0.35
     wood = 2.4 + (tones[plank] - 0.5) * 1.3 + grain * 0.8 + np.where(ys % 8 == 0, 0.9, 0) - np.where((ys % 8 == 7) | (along == 63), 1.7, 0)
     wood -= np.clip(depth - 12, 0, 20) * 0.09
-    image[timber, :3] = WOOD[np.clip(np.floor(wood + dither * 0.6), 0, 5).astype(int)][timber]
+    image[timber, :3] = (PLATE if level.region == "works" else WOOD)[np.clip(np.floor(wood + dither * 0.6), 0, 5).astype(int)][timber]
     nails = timber & ((along == 2) | (along == 60)) & (ys % 8 == 3)
     image[nails, :3] = rgb("1a1420")
     image[timber, 3] = 255

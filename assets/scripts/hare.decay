@@ -120,6 +120,8 @@ script Hare {
     // What the platform underfoot lends a jump.
     var lift_x: number = 0.0;
     var lift_y: number = 0.0;
+    // Air drawn past it, for this step.
+    var wind: number = 0.0;
     var sliding: bool = false;
     var out_for: number = 0.0;
     var spared: number = 0.0;
@@ -185,6 +187,7 @@ script Hare {
 
     fn update(dt: number) {
         this.dt = dt;
+        this.wind = 0.0;
         Run.clock += dt;
         Run.time += dt;
         if Run.leaving { return; }
@@ -614,7 +617,7 @@ script Hare {
     }
 
     fn queue_move() {
-        Physics.move_character(this.entity, Vec2(this.vx * this.dt, this.vy * this.dt), this.grounded && this.vy <= 0.0);
+        Physics.move_character(this.entity, Vec2((this.vx + this.wind) * this.dt, this.vy * this.dt), this.grounded && this.vy <= 0.0);
     }
 
     fn publish() {
@@ -666,6 +669,13 @@ script Hare {
         this.vy = min(most, this.vy + push * this.dt);
         this.jumping = false;
         publish();
+        queue_move();
+    }
+
+    // Drawn along by one, whichever way it runs.
+    fn drawn(speed: number) {
+        if this.dash_left > 0.0 { return; }
+        this.wind = speed;
         queue_move();
     }
 

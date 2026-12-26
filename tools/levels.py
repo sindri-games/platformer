@@ -18,10 +18,12 @@ and areas really do join there: an exit must meet its other half exactly.
     bitter X Y WIDTH HEIGHT                 air too cold to be in without the coat
     slab X Y WIDTH DX DY PERIOD [PHASE] [thaw]
                                             a moving slab, by its left end; one that is to `thaw` hangs still
-                                            until the stove is lit
+                                            until the area's stove or furnace is
     wisp X Y DX DY PERIOD [PHASE]           a chillwisp on a longer path
     moths X Y WIDE MANY PERIOD              a lamp nobody lit, and so many moths going round it, as WIDE as that
     draught X Y WIDTH HEIGHT                a column of rising air
+    breath X Y WIDTH HEIGHT PERIOD [PHASE]  the same, once the furnace is lit; until then it breathes out cold every
+                                            PERIOD seconds, or for a PERIOD of nought not at all
     sign X Y ACTION TEXT                    a hint; ACTION picks its key names
     room X Y WIDTH HEIGHT                   the inside of a house, seen as if cut open
     hollow X Y WIDTH HEIGHT                 the same, but only rock behind it
@@ -34,7 +36,7 @@ and areas really do join there: an exit must meet its other half exactly.
     toll X Y                                the great bell, and what answers it
     fire X Y HOUSE                          a household's hearth, to be lit
     door X Y WIDTH HEIGHT BY                ice that goes when the `fires` of the village are lit, or its
-                                            `hearth`, or all `seven` great ones, or the undercroft's `stove`
+                                            `hearth`, or all `seven` great ones, or the area's `stove`
     keepsake X Y KIND                       something left behind, to be read
     line X Y WIDTH HEIGHT TEXT              what is said, once, on coming here; `/` breaks it in two
     later FLAG X Y WIDTH HEIGHT TEXT        the same, but not before FLAG has been saved
@@ -42,6 +44,7 @@ and areas really do join there: an exit must meet its other half exactly.
     view X Y WIDTH HEIGHT SIZE [UP]         how much is seen from here, in tiles from top to bottom
     dog yard X Y LEFT RIGHT                 the miller's dog, and as far as it goes; `dog hearth X Y` once home
     quilt LEFT RIGHT X Y                    the quilt, as far as it goes, and the beds it belongs on
+    stoker LEFT RIGHT X Y                   the stoker, as far as it goes, and where it stood its shift
     finale X Y                              from where the mountain is seen to get up
 """
 
@@ -60,6 +63,8 @@ KEEPSAKES = ["mittens", "pole", "tongue", "recipe", "drawing", "rope", "lantern"
 HEARTHS = ["wick", "crossing", "hollow", "drip", "works", "mill", "still"]  # the seven that bring the mountain down; `things.decay` knows them too
 GIFTS = ["dash", "claws", "spark", "coat"]
 OPPOSITE = {"left": "right", "right": "left", "top": "bottom", "bottom": "top"}
+
+STOVES = (6, 7)  # among the household fires
 
 LEDGE_THICK = 0.3
 FROSTLING_PACE = 1.7
@@ -83,6 +88,7 @@ class Level:
     coals: list = field(default_factory=list)
     foes: list = field(default_factory=list)
     draughts: list = field(default_factory=list)
+    breaths: list = field(default_factory=list)
     cinders: list = field(default_factory=list)
     hearts: list = field(default_factory=list)
     braziers: list = field(default_factory=list)
@@ -107,9 +113,15 @@ class Level:
     finale: tuple = None
     dog: dict = None
     quilt: dict = None
+    stoker: dict = None
     moth_lamps: list = field(default_factory=list)
     start: tuple = None
     hearth: tuple = None
+
+    @property
+    def stove(self):
+        """The fire that changes the place it is in: under Hearthwick, or in the works. Nought if there is none."""
+        return next((f["house"] for f in self.fires if f["house"] in STOVES), 0)
 
     @property
     def corner(self):
@@ -268,6 +280,9 @@ def load(path):
         elif words[0] == "draught":
             x, y, w, h = map(float, words[1:])
             level.draughts.append((x, y, w, h))
+        elif words[0] == "breath":
+            x, y, w, h, period, *phase = map(float, words[1:])
+            level.breaths.append(dict(box=(x, y, w, h), period=period, phase=phase[0] if phase else 0.0))
         elif words[0] == "sign":
             level.signs.append(dict(x=float(words[1]), y=float(words[2]), action=words[3], text=" ".join(words[4:])))
         elif not standing(level, words):
@@ -319,6 +334,8 @@ def standing(level, words):
         level.dog = dict(at=num(1, 2), ends=num(3, 4) if rest[0] == "yard" else None)
     elif kind == "quilt":
         level.quilt = dict(ends=num(0, 1), at=num(2, 3))
+    elif kind == "stoker":
+        level.stoker = dict(ends=num(0, 1), at=num(2, 3))
     elif kind == "moths":
         x, y, wide, many, period = num(0, 1, 2, 3, 4)
         for i in range(int(many)):
@@ -388,7 +405,7 @@ def for_the_solver(level):
     return dict(
         name=level.name, number=level.number, width=level.width, height=level.height, start=level.start, hearth=level.hearth,
         solids=level.solids + level.edges, ledges=level.ledges, thin=level.thin, ice=level.ice, hazards=level.hazards, bitter=level.bitter,
-        slabs=level.slabs, springs=level.springs, coals=level.coals, foes=level.foes, lamps=level.moth_lamps, draughts=level.draughts,
+        slabs=level.slabs, springs=level.springs, coals=level.coals, foes=level.foes, lamps=level.moth_lamps, draughts=level.draughts, breaths=level.breaths,
         exits=[dict(side=e["side"], low=e["low"], high=e["high"], to=e["to"], arrive=arrival(level, e)) for e in level.exits],
         gifts=[(g["x"], g["y"]) for g in level.gifts] + [(k["x"], k["y"] + 0.5) for k in level.keepsakes],
         fires=[(f["x"], f["y"]) for f in level.fires], doors=[(d["box"], ["fires", "hearth", "seven"].index("fires" if d["by"] == "stove" else d["by"])) for d in level.doors],

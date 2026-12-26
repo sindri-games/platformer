@@ -7,6 +7,8 @@ const GREAT: number = 4.0;
 const FIRST: number = 5.0;
 // The one under the village, that they voted not to light.
 const UNDER: number = 6.0;
+// And the furnace of the works, which nobody told to stop.
+const FURNACE: number = 7.0;
 
 shared fn fire_lit(house: number) -> bool { return Save.flag(saved("fire", house), false); }
 
@@ -178,6 +180,7 @@ script HouseFire {
         // The first of all of them wants fire from under the house.
         if this.house == FIRST && !Save.flag("hearth_15", false) { return; }
         if this.house == UNDER && !Save.flag("warmed_quilt", false) { return; }
+        if this.house == FURNACE && !Stoker.on(World.find("stoker")).holds { return; }
         this.lit = true;
         this.flare = 1.0;
         this.sprite.tint = Color(1.0, 1.0, 1.0, 1.0);
@@ -195,6 +198,12 @@ script HouseFire {
             Run.shake = 0.5;
             Audio.play("audio/thaw.wav", 0.7);
             Voice.on(World.find("voice")).say("THE WOOD WAS DRY.", "IT HAD BEEN DRY THE WHOLE TIME.");
+            return;
+        }
+        if this.house == FURNACE {
+            Run.shake = 0.8;
+            Audio.play("audio/roar.wav", 0.8);
+            Voice.on(World.find("voice")).say("IT HAD SWEPT THE GRATE EVERY MORNING,", "IN CASE.");
             return;
         }
         let said = ["HE BAKED UNTIL THE FLOUR WAS GONE.", "SHE TOLD THEM IT WAS A GAME.", "HE RANG IT ONCE,"];
@@ -254,7 +263,7 @@ script GreatHearth {
 // through as soon as it begins to, and seen for a little longer.
 script Thaw {
     // Nought for the three houses, one for the hall, two for all seven hearths,
-    // three for the stove under the village.
+    // three for the stove under the village, four for the furnace.
     @export let by: number = 0.0;
     // How much of it is there to be seen: some can be seen through.
     @export let clear: number = 1.0;
@@ -265,6 +274,7 @@ script Thaw {
         if this.by == 1.0 { return fire_lit(GREAT); }
         if this.by == 2.0 { return Run.called; }
         if this.by == 3.0 { return fire_lit(UNDER); }
+        if this.by == 4.0 { return fire_lit(FURNACE); }
         for i in 1..4 { if !fire_lit(i) { return false; } }
         return true;
     }

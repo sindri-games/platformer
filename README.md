@@ -53,6 +53,11 @@ light it, and the ice goes from the doors and off the water, the lamps catch,
 and the hoist runs up the well again, which is the short way home. Until then
 there are moths going round the lamps. Light a lamp, and they leave off.
 
+The third is the stoker, in the Cold Works: a furnace that went out, and went
+on shovelling. Nothing warms iron from outside, so it is given back what it
+throws, alight. What the works breathe out is cold until then, and goes by
+turns; after, the same vents blow warm, and will carry a hare to the roof.
+
 What the feet do, for the curious: a jump is higher the longer it is held; it
 still counts a moment after the edge, and is remembered if pressed a moment
 before landing; the hare rounds corners it only just clips; falls are softer at

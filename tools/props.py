@@ -191,6 +191,126 @@ def workbench():
     return p.done()
 
 
+def coal_heap():
+    """There was plenty."""
+    p = Pen(76, 30)
+    rng = np.random.default_rng(31)
+    for i in range(120):
+        x = 38 + (rng.random() - 0.5) * 66
+        top = 25 * (1 - abs(x - 38) / 38) ** 0.8
+        y, r = rng.random() * top, 2.5 + rng.random() * 3
+        dark, plain, light = (rgb(c) for c in (("0d0e1c", "1b1d32", "3b4060") if i % 3 else ("121426", "252840", "4c5276")))
+        p.oval(x, max(y, r - 1), r, r * 0.85, dark)
+        p.oval(x - 0.5, max(y, r - 1) + 0.8, r * 0.7, r * 0.5, plain)
+        p.rect(int(x - r * 0.4), int(max(y, r - 1) + r * 0.4), 2, 1, light)
+    return p.done()
+
+
+def gauges():
+    """Pipes up a wall, and what they say, which is nothing."""
+    p = Pen(60, 88)
+    for x, w in ((8, 7), (26, 5), (46, 8)):
+        p.rect(x, 0, w, 88, IRON["m"])
+        p.rect(x + 1, 0, 2, 88, IRON["l"])
+        p.rect(x + w - 1, 0, 1, 88, IRON["d"])
+        for y in (14, 62):
+            p.rect(x - 2, y, w + 4, 4, IRON["l"])
+            p.rect(x - 2, y, w + 4, 1, IRON["d"])
+    p.rect(8, 36, 46, 5, IRON["m"])
+    p.rect(8, 39, 46, 1, IRON["l"])
+    for x, y, r in ((18, 40, 9), (40, 48, 7)):
+        p.oval(x, y, r, r, BRASS["d"])
+        p.oval(x, y, r - 1, r - 1, BRASS["l"])
+        p.oval(x, y, r - 3, r - 3, rgb("c9cfe4"))
+        p.line(x, y, x - r + 5, y - 2, rgb("7a2f3a"))
+    p.oval(49, 74, 7, 7, rgb("7a3b46"))  # a wheel to turn
+    p.oval(49, 74, 4, 4, IRON["d"])
+    p.line(43, 74, 55, 74, rgb("7a3b46"), 2)
+    p.line(49, 68, 49, 80, rgb("7a3b46"), 2)
+    return p.done()
+
+
+def boiler():
+    """The end of one, let into the wall, with everything on it shut."""
+    p = Pen(180, 190)
+    for y in range(0, 24, 8):
+        for x in range(-8 if y % 16 else 0, 180, 16):
+            p.rect(x, y, 15, 7, STONE_["m"] if (x + y) % 5 else STONE_["l"])
+            p.rect(x, y, 15, 1, STONE_["d"])
+    p.rect(0, 22, 180, 3, STONE_["l"])
+    for r, tone in ((84, "d"), (82, "l"), (78, "d"), (76, "m")):
+        p.oval(90, 104, r, r, IRON[tone])
+    p.arc(90, 104, 72, 72, 190, 285, IRON["l"], 3)
+    for k in range(40):
+        a = k * math.tau / 40
+        p.rect(round(90 + 80 * math.cos(a)) - 1, round(104 + 80 * math.sin(a)) - 1, 3, 3, IRON["h"])
+    p.rect(14, 102, 152, 4, IRON["d"])
+    p.rect(14, 106, 152, 1, IRON["l"])
+    for x in (50, 130):
+        p.oval(x, 66, 24, 24, IRON["d"])
+        p.oval(x, 66, 22, 22, IRON["l"])
+        p.oval(x, 66, 19, 19, IRON["m"])
+        for j in (-8, 0, 8):
+            p.rect(x - 11, 66 + j, 22, 3, rgb("0d0d1a"))
+        p.rect(x + 17, 63, 9, 6, IRON["h"])
+    p.oval(90, 142, 14, 14, BRASS["d"])
+    p.oval(90, 142, 12, 12, BRASS["l"])
+    p.oval(90, 142, 9, 9, rgb("c9cfe4"))
+    p.line(90, 142, 83, 137, rgb("7a2f3a"), 2)
+    for x in (30, 144):
+        p.rect(x, 170, 8, 20, IRON["m"])
+        p.rect(x + 1, 170, 2, 20, IRON["l"])
+    for x in range(20, 166, 9):
+        drop = 3 + x * 7 % 9
+        p.rect(x, 102 - drop, 2, drop, WHITE)
+    return p.done()
+
+
+def boiler_alight():
+    """What is seen of the fire in it, to be laid over it."""
+    p = Pen(180, 190)
+    for x in (50, 130):
+        for j, tone in ((-8, "ffce5c"), (0, "ff9a3c"), (8, "d9482a")):
+            p.rect(x - 11, 66 + j, 22, 3, rgb(tone))
+            p.rect(x - 8, 67 + j, 16, 1, rgb("fff0b0"))
+    p.oval(90, 142, 9, 9, rgb("f4e3b4"))
+    p.line(90, 142, 97, 148, rgb("a8343c"), 2)
+    return p.done(None)
+
+
+def ladle():
+    """What iron was poured from, tipped and left."""
+    p = Pen(72, 120)
+    for y in range(58, 120, 8):
+        p.arc(36, y + 4, 3, 5, 0, 360, IRON["l"], 2)
+    p.line(10, 36, 36, 60, IRON["l"], 3)
+    p.line(62, 36, 36, 60, IRON["l"], 3)
+    p.poly([(8, 40), (64, 40), (56, 6), (16, 6)], IRON["m"])
+    p.poly([(12, 38), (28, 38), (28, 8), (19, 8)], IRON["l"])
+    p.rect(6, 37, 60, 5, IRON["l"])
+    p.rect(6, 37, 60, 1, IRON["d"])
+    p.rect(13, 20, 46, 2, IRON["d"])
+    for x in range(16, 58, 7):
+        p.rect(x, 23, 2, 2, IRON["h"])
+    p.poly([(26, 37), (34, 37), (32, 14), (29, 12)], rgb("8a4a3c"))  # what is left of the last of it
+    p.snow(8, 42, 56, 2)
+    return p.done()
+
+
+def cards():
+    """A card for everybody, on a rack by the clock. They are all on the one side."""
+    p = Pen(54, 46)
+    p.rect(0, 0, 54, 46, WOOD_["m"])
+    p.rect(2, 2, 50, 42, WOOD_["d"])
+    p.beam(0, 43, 54, 3)
+    for row in range(4):
+        for k in range(4):
+            p.rect(4 + k * 6, 5 + row * 9, 4, 7, (rgb("c9bfa8"), rgb("b3a894"))[(row + k) % 2])
+            p.rect(30 + k * 6, 5 + row * 9, 4, 2, rgb("43353c"))
+    p.rect(26, 2, 2, 41, WOOD_["l"])
+    return p.done()
+
+
 def lamps_hung(lit=False):
     p = Pen(92, 34)
     p.beam(0, 31, 92, 3)
@@ -992,6 +1112,7 @@ SCENERY = {  # what it is drawn by, and the layer it stands on unless told other
     "shelves": (shelves, -4), "desk": (desk, -3), "blackboard": (blackboard, -4), "stove": (stove, -4), "coats": (coats, -4),
     "great-bell": (lambda: bell(True), -3), "beacon": (beacon, -3), "well": (well, -2), "long-table": (long_table, -3),
     "banners": (banners, -4), "tower-hut": (tower_hut, -5), "spyglass": (spyglass, -2), "tally": (tally, -5), "scratches": (scratches, -4),
+    "coal-heap": (coal_heap, -2), "gauges": (gauges, -4), "ladle": (ladle, -4), "boiler": (boiler, -6), "cards": (cards, -4),
     "lantern": (lantern_lit, -1), "flowers": (flowers, -1), "tree-green": (lambda: green_tree(np.random.default_rng(62), 104), -5),
 }
 MEMORIES = {"supper": supper, "quilt": quilt, "lamps-lit": lambda: lamps_hung(True), "bread": bread,
@@ -1007,5 +1128,6 @@ def everything(bare=()):
     out.update({f"memory-{name}": draw() for name, draw in MEMORIES.items()})
     out.update({f"shade-{name}": image for name, image in shades().items()})
     out.update({f"keepsake-{name}": image for name, image in keepsakes().items()})
+    out["boiler-alight"] = boiler_alight()
     out.update({"bell": bell(), "bell-great": bell(True)})
     return out, {"lamp": (strip([lamp_post(False), lamp_post(True)]), ["dead", "lit"]), "house-fire": (house_fire(), [f"lit-{i}" for i in range(4)])}
