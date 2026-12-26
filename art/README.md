@@ -87,3 +87,9 @@ is stood on is always the edge of the tile, so nothing should look solid above i
 Play the area, or take pictures of it, on a wide screen and on a phone held
 upright (`sindri play run . --scene road.scene --shots DIR`). Nothing may hide
 the hare, an icicle or a foe, and what hurts must stand out from what does not.
+
+A picture can be of any point in the story. Put what has been saved first, before
+anything that takes time: `assets/scripts/shell.decay` lists what there is, and
+the areas are numbered there.
+
+    --steps "save:found_dash=true save:hearth_6=true place:hare=61,6.43 wait:9 shot:lit"
