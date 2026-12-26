@@ -348,7 +348,22 @@ script Hare {
             run_and_fall(x, holding, dt);
         }
         help_corners(x);
+        ease_out();
         queue_move();
+    }
+
+    // The engine will not move a body that is inside something, not even out of
+    // it. If the hare is ever a hair into a wall, this is the way out.
+    fn ease_out() {
+        if this.grounded || !touches(this.solid, 0.0, 0.0, 0.0, 0.0) { return; }
+        for i in 1..5 {
+            for side in [1.0, -1.0] {
+                if !touches(this.solid, side * 0.02 * i, 0.0, 0.0, 0.0) {
+                    this.transform.position.x += side * (0.02 * i + 0.01);
+                    return;
+                }
+            }
+        }
     }
 
     fn feel_walls(x: number) {

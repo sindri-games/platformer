@@ -371,23 +371,36 @@ def trunks(rng, colour, light, gap, wide, foot, haze):
 
 
 def roofs(rng, image, tops, colour, light, gap):
-    """A village a long way off, up to its eaves."""
+    """A village a long way off, in snow to its window sills."""
     x = 20.0
     while x < W - 60:
-        wide, tall = int(rng.integers(26, 52)), int(rng.integers(12, 24))
-        base = H - int(tops[int(x) % W]) + 4
+        wide, tall, wall = int(rng.integers(26, 52)), int(rng.integers(12, 24)), int(rng.integers(9, 14))
+        # It stands at the lowest its hill comes under it; the hill is drawn over.
+        eaves = H - int(min(tops[(int(x) + i) % W] for i in range(wide))) - wall
+        image[eaves : eaves + wall + 24, int(x) + 3 : int(x) + wide - 3] = (*rgb(colour), 255)
         for i in range(wide):
             up = tall * (1 - abs(i / wide - 0.5) * 2)
-            image[int(base - up - 5) : base, int(x) + i] = (*rgb(colour), 255)
-            image[int(base - up - 5) : int(base - up - 2), int(x) + i, :3] = rgb(light)
+            image[int(eaves - up - 1) : eaves + 1, int(x) + i] = (*rgb(colour), 255)
+            image[int(eaves - up - 1) : int(eaves - up + 2), int(x) + i, :3] = rgb(light)
         cx = int(x + wide * (0.2 + rng.random() * 0.6))
-        image[base - tall - 12 : base - 4, cx : cx + 5] = (*rgb(colour), 255)
-        image[base - tall - 13 : base - tall - 11, cx - 1 : cx + 6] = (*rgb(light), 255)
+        image[eaves - tall - 8 : eaves - 1, cx : cx + 5] = (*rgb(colour), 255)
+        image[eaves - tall - 9 : eaves - tall - 7, cx - 1 : cx + 6] = (*rgb(light), 255)
+        for at in range(int(x) + 8, int(x) + wide - 9, 11):
+            image[eaves + 3 : eaves + 7, at : at + 4, :3] = np.array(rgb(colour)) * 0.55 + np.array(rgb(light)) * 0.45
         x += wide + rng.random() * gap
 
 
+def bank_up(image, hill, tops, light=None):
+    """The hill again, over the foot of everything that stands on it."""
+    ys = np.arange(H)[:, None]
+    under = ys >= (H - tops).astype(int)[None, :]
+    image[under] = hill[under]
+    if light:
+        rim(image, tops, light, 2)
+
+
 def backdrop(region):
-    """A sky, three strips under it, furthest first, and one that passes in front."""
+    """A sky, and three strips under it, furthest first."""
     rng = np.random.default_rng(LOOKS[region]["seed"] + 200)
     if region in ("house", "snowfield"):
         sky = wash(640, 400, ["070a20", "0c1130", "141b46", "202a5e", "35427c", "56649b", "8390ba", "a9b3d0"])
@@ -398,6 +411,7 @@ def backdrop(region):
         rim(far, a, "aab6d8", 3)
         mid = fall(b, "3c4a7c", "6f7eac", 90)
         firs(rng, mid, b, 34, 26, ["2c386a", "354376", "8b9bc8"])
+        bank_up(mid, fall(b, "3c4a7c", "6f7eac", 90), b)
         near = fall(c, "26315d", "4b5a8a", 80)
         rim(near, c, "5d6da0", 2)
         for x in range(60, W, 190):  # poles that once carried a line to the village
@@ -407,14 +421,13 @@ def backdrop(region):
         for x in (150, 520, 905, 1130):
             tree = bare_tree(rng, 78, "141b3b")
             paste(near, tree, x, H - int(c[x + 30]) - 74)
-        fore = rushes(rng, "080b1e")
+        bank_up(near, fall(c, "26315d", "4b5a8a", 80), c, "5d6da0")
     elif region == "bellwood":
         sky = wash(640, 400, ["0a1a26", "0f2533", "173443", "234856", "356070", "517d88", "7199a0", "8fb2b4"])
         moon(sky, 230, 96, 20, 6)
         far = trunks(rng, "5a838c", "7aa2a8", 26, 7, 60, "8fb2b4")
         mid = trunks(rng, "35596a", "537d88", 62, 14, 50, "6f969c")
         near = trunks(rng, "183340", "2f5563", 170, 30, 40, "44707a")
-        fore = rushes(rng, "050d14")
     elif region == "village":
         sky = wash(640, 400, ["0a0820", "110e30", "1b1746", "2a245e", "403879", "5f5395", "8674ac", "a994bd"])
         stars(sky, rng, 420)
@@ -424,11 +437,12 @@ def backdrop(region):
         rim(far, a, "a79bca", 3)
         mid = fall(b, "3b3570", "6a609a", 90)
         roofs(rng, mid, b, "2c2759", "8d82bd", 40)
+        bank_up(mid, fall(b, "3b3570", "6a609a", 90), b, "5d5490")
         near = fall(c, "262152", "473f7c", 80)
         roofs(rng, near, c, "17133a", "5f569a", 190)
         for x in (300, 760, 1100):
             paste(near, bare_tree(rng, 70, "17133a"), x, H - int(c[x + 30]) - 66)
-        fore = rushes(rng, "080620")
+        bank_up(near, fall(c, "262152", "473f7c", 80), c, "4a427c")
     elif region == "frostwood":
         # Under the watch, and behind the mountain: the north, with its lights.
         sky = wash(640, 400, ["050c1e", "081329", "0d1f3a", "143150", "1f4a68", "34697f", "57898f", "86aaa4"])
@@ -439,9 +453,10 @@ def backdrop(region):
         rim(far, a, "93b9bf", 3)
         mid = fall(b, "24476a", "557f90", 90)
         firs(rng, mid, b, 66, 17, ["1b3757", "234566", "7ea3b4"])
+        bank_up(mid, fall(b, "24476a", "557f90", 90), b)
         near = fall(c, "122844", "2f5470", 80)
         firs(rng, near, c, 128, 58, ["0c1c33", "12263f", "476c86"])
-        fore = rushes(rng, "050b18")
+        bank_up(near, fall(c, "122844", "2f5470", 80), c, "2c5069")
     elif region == "meadow":
         # The one place the winter has not been: the light before a morning.
         sky = wash(640, 400, ["2a3566", "3f4a80", "5f6398", "8a7ba6", "b793aa", "dcaeac", "f0c8ae", "f8dcb8"])
@@ -451,26 +466,24 @@ def backdrop(region):
         rim(far, a, "e6bfb4", 2)
         mid = fall(b, "5f8a80", "a8b8a0", 90)
         firs(rng, mid, b, 40, 24, ["44706a", "557f72", "8fb08c"])
+        bank_up(mid, fall(b, "5f8a80", "a8b8a0", 90), b)
         near = fall(c, "3c6a56", "6f9a72", 80)
         rim(near, c, "9cc47e", 3)
         for x in (90, 380, 640, 1010):
             leafy = green_tree(rng, 84, dim=True)
             paste(near, leafy, x, H - int(c[x + 30]) - 80)
-        fore = None
+        bank_up(near, fall(c, "3c6a56", "6f9a72", 80), c, "9cc47e")
     elif region == "lake":
         sky = wash(640, 400, ["030a18", "051022", "08182f", "0c2340", "123252", "1a4566"])
         far, mid, near = (cavern(rng, W, H, *shade, high, tall) for shade, high, tall in ((("0c2340", "1f4f78"), 74, 120), (("081a32", "2a6a94"), 52, 104), (("051022", "3f8fb8"), 30, 84)))
-        fore = None
     elif region in ("caves", "undercroft"):
         deep = region == "undercroft"
         sky = wash(640, 400, ["0b0a16", "0e0d1b", "131124", "19162e", "1f1b38"] if deep else ["04101c", "061725", "0a2233", "0f3142", "154250"])
         shades = (("1c1930", "2c2745"), ("16142a", "393152"), ("0f0e1e", "4a4063")) if deep else (("0f2c40", "1d4f62"), ("0b2032", "2a7082"), ("071522", "3f9fa8"))
         far, mid, near = (cavern(rng, W, H, *shades[i], high, tall) for i, (high, tall) in enumerate(((74, 120), (52, 104), (30, 84))))
-        fore = None
     elif region == "works":
         sky = wash(640, 400, ["0f0a18", "160f20", "20152a", "301d30", "472a35", "66393a", "7d4a3c"])
         far, mid, near = machines(rng, W, H, "3a2434", "573541", 150), machines(rng, W, H, "281a2a", "4a2e3b", 104), machines(rng, W, H, "170f1d", "51333c", 58)
-        fore = None
     elif region == "peak":
         sky = wash(640, 400, ["05051a", "0a0a2a", "12103f", "1e1a57", "30286f", "4a3b88", "6d569f", "987bb4"])
         stars(sky, rng, 700)
@@ -480,7 +493,6 @@ def backdrop(region):
         rim(far, a, "aca4da", 3)
         mid = fall(b, "332d70", "746aa9", 80)
         near = clouds(rng, c)
-        fore = None
     else:
         sky = wash(640, 400, ["06071c", "0b0d2c", "121541", "1c2058", "2c3270", "454b89", "6a6ca2", "9490ba"])
         stars(sky, rng, 700)
@@ -490,8 +502,7 @@ def backdrop(region):
         rim(far, a, "a9acd6", 3)
         mid = fall(b, "343970", "7d7fae", 80)
         near = clouds(rng, c)
-        fore = None
-    return dict(zip(("sky", "far", "mid", "near", "fore"), (sky, far, mid, near, fore)))
+    return dict(zip(("sky", "far", "mid", "near"), (sky, far, mid, near)))
 
 
 def clouds(rng, tops):
@@ -522,27 +533,6 @@ def green_tree(rng, tall, dim=False):
         lit = len(leaves) * (0.62 - ((ys - at[1]) + (xs - at[0]) * 0.5) / r * 0.3) + (BAYER[ys % 4, xs % 4] - 0.5) * 1.4
         image[far < r] = np.concatenate([leaves[np.clip(lit, 0, len(leaves) - 1).astype(int)], np.full((tall, wide, 1), 255)], axis=2).astype(np.uint8)[far < r]
     return image
-
-
-def rushes(rng, colour):
-    """Dead stalks along the bottom of the picture, nearer than the hare."""
-    image = Image.new("RGBA", (W, 96))
-    d = ImageDraw.Draw(image)
-    dark = (*rgb(colour), 255)
-    x = 0.0
-    while x < W:
-        for _ in range(int(rng.integers(4, 13))):
-            at, tall, lean = x + rng.random() * 40 - 20, 18 + rng.random() ** 2 * 62, (rng.random() - 0.35) * 26
-            for shift in (0, W, -W):
-                d.line([at + shift, 96, at + shift + lean * 0.4, 96 - tall * 0.6, at + shift + lean, 96 - tall], fill=dark, width=1 + (tall > 50))
-                if tall > 46:
-                    d.ellipse([at + shift + lean - 2, 92 - tall, at + shift + lean + 2, 100 - tall], fill=dark)
-        x += 60 + rng.random() * 150
-    out = np.array(image)
-    bank = (6 + smooth_noise(rng, W, 80, True) * 12).astype(int)
-    for x in range(W):
-        out[96 - bank[x] :, x] = dark
-    return out
 
 
 # --- The mountain ---------------------------------------------------------

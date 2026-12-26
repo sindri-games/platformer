@@ -89,17 +89,13 @@ def world(region):
     ]
 
 
-def sky(region, x=0.0, y=0.0, fore=True, falling=12):
+def sky(region, x=0.0, y=0.0, falling=12):
     region = SKY.get(region, region)
     out = [thing("sky", sprite(f"{region}-sky.png", 40, 25, -40, unlit=True), x, y)]
     for layer, strip in zip((-30, -28, -26), ("far", "mid", "near")):
         out.append(thing(strip, {}, x, y))
         for i in (-1, 0, 1):
             out.append(thing(f"{strip}-{i + 1}", sprite(f"{region}-{strip}.png", 80.02, 28, layer, ox=i * 80, unlit=True), parent=strip))
-    if fore:
-        out.append(thing("fore", {}, x, y))
-        for i in (-1, 0, 1):
-            out.append(thing(f"fore-{i + 1}", sprite(f"{region}-fore.png", 80.02, 6, 11, ox=i * 80, oy=0.8, unlit=True), parent="fore"))
     out.append(thing("weather", flecks("speck-spark" if region in ("caves", "works", "lake") else "speck-puff", playing=True, drag=0, layer=falling, glow=True, **WEATHER[region]), x, y))
     return out
 
@@ -132,14 +128,13 @@ def hanging(x, y, texture, w, h, layer, oy, who, **more):
 def area_scene(level, areas):
     region, w, h, n = level.region, level.width, level.height, level.number
     dug = bool(level.rooms) or region in UNDER or level.slug in ("crossing", "mill")
-    in_front = not dug and region in ("snowfield", "bellwood", "village", "frostwood")
     outdoors = h + (0 if region in ("bellwood", *UNDER) else 12 if region in ("frostwood", "peak") else 24)
     # The hare is first, so that everything else sees where it is this step.
     out = [*hare(level), camera([w, outdoors])]
     out[-1]["components"]["sindri.camera"]["vertical_size"] = 13
-    out += [*world(region), *sky(region, fore=in_front, falling=8 if region in UNDER else -12 if dug else 12)]  # it does not snow indoors
+    out += [*world(region), *sky(region, falling=8 if region in UNDER else -12 if dug else 12)]  # it does not snow indoors
     middle = h / 2 if region in UNDER else next(iter(level.braziers), level.hearth or (0, h / 2))[1] + 2.0
-    out.append(thing("depths", script("sights", "Depths", middle_y=middle, fore=in_front)))
+    out.append(thing("depths", script("sights", "Depths", middle_y=middle)))
     if level.slug in MOUNTAIN:
         out += mountain(level.slug)
     out.append(thing("eye", script("sights", "Eye")))

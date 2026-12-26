@@ -9,12 +9,10 @@ from scenes import CREAM, EMBER_TEXT, PALE, PX, TEXT, WARM, bindings, button, ca
 
 def page(name, who, *parts, region="snowfield", near=7.5, big=1.0, source="shell", **properties):
     x, y = 10, 6.5
-    out = [camera(), *world(region), *sky(region, x, y + 1.2, fore=region == "snowfield"), *mountain("road", x + near, y + 1.6, still=True)]
+    out = [camera(), *world(region), *sky(region, x, y + 1.2), *mountain("road", x + near, y + 1.6, still=True)]
     out[0]["transform_3d"]["position"][:2] = [x, y]
     out[0]["components"]["sindri.camera"]["vertical_size"] = 13
     for e in out:
-        if e["id"] == "fore":
-            e["transform_3d"]["position"][:2] = [x, 0.0]
         if e["id"] == "mountain":
             e["transform_3d"]["scale"] = [big, big, 1]
     out += [thing("snow", sprite("white.png", 60, 4, 0, tint=[0.62, 0.72, 0.95, 1]), x, 0.0), thing("menu", script(source, who, **properties)), edges_dark()]
