@@ -304,7 +304,7 @@ Laid by `tools/land.py` for each area, from the pieces in `art/ground` if it has
 | The Keeper's House | house | none: all drawn | 128×72 |
 | The Lamp Road | snowfield | none: all drawn | 344×82 |
 | The Bell Wood | bellwood | none: all drawn | 204×72 |
-| Hearthwick | village | end, rock, timber, top-0, top-1, top-2 | 256×84 |
+| Hearthwick | village | end, indoor-0, indoor-1, indoor-2, rock, timber, top-0, top-1, top-2 | 256×84 |
 | The Long Watch | watch | none: all drawn | 140×112 |
 | The Undercroft | undercroft | none: all drawn | 224×72 |
 | Where It Lay | meadow | none: all drawn | 492×60 |
