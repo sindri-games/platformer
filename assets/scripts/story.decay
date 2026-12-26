@@ -5,6 +5,8 @@
 // to 3 and its great one 4; 5 is the one the hare woke beside.
 const GREAT: number = 4.0;
 const FIRST: number = 5.0;
+// The one under the village, that they voted not to light.
+const UNDER: number = 6.0;
 
 shared fn fire_lit(house: number) -> bool { return Save.flag(saved("fire", house), false); }
 
@@ -175,6 +177,7 @@ script HouseFire {
         if !hare_within(p.x, p.y + 0.5, 0.7, 0.9) { return; }
         // The first of all of them wants fire from under the house.
         if this.house == FIRST && !Save.flag("hearth_15", false) { return; }
+        if this.house == UNDER && !Save.flag("warmed_quilt", false) { return; }
         this.lit = true;
         this.flare = 1.0;
         this.sprite.tint = Color(1.0, 1.0, 1.0, 1.0);
@@ -186,6 +189,12 @@ script HouseFire {
         FireLit.emit(this.house);
         if this.house == FIRST {
             Voice.on(World.find("voice")).say("THERE.", "SHE LEFT THE WOOD STACKED, FOR WHEN YOU CAME BACK.");
+            return;
+        }
+        if this.house == UNDER {
+            Run.shake = 0.5;
+            Audio.play("audio/thaw.wav", 0.7);
+            Voice.on(World.find("voice")).say("THE WOOD WAS DRY.", "IT HAD BEEN DRY THE WHOLE TIME.");
             return;
         }
         let said = ["HE BAKED UNTIL THE FLOUR WAS GONE.", "SHE TOLD THEM IT WAS A GAME.", "HE RANG IT ONCE,"];
@@ -241,40 +250,49 @@ script GreatHearth {
     }
 }
 
-// Ice across a doorway. It goes when the houses are warm.
+// Ice across a doorway. It goes when the houses are warm: it can be walked
+// through as soon as it begins to, and seen for a little longer.
 script Thaw {
-    // Nought for the three houses, one for the hall, two for all seven hearths.
+    // Nought for the three houses, one for the hall, two for all seven hearths,
+    // three for the stove under the village.
     @export let by: number = 0.0;
+    // How much of it is there to be seen: some can be seen through.
+    @export let clear: number = 1.0;
+    @export let picture: String = "";
     var going: number = -1.0;
-    var gone: bool = false;
 
     fn open() -> bool {
         if this.by == 1.0 { return fire_lit(GREAT); }
         if this.by == 2.0 { return Run.called; }
+        if this.by == 3.0 { return fire_lit(UNDER); }
         for i in 1..4 { if !fire_lit(i) { return false; } }
         return true;
     }
 
-    fn start() { if open() { leave(); } }
-
-    fn leave() {
-        this.gone = true;
+    fn start() {
+        if !open() {
+            seen(1.0);
+            return;
+        }
+        this.going = 1.0;
         this.transform.position.y -= 400.0;
+        seen(0.0);
     }
 
+    fn seen(much: number) { World.find(this.picture).sprite.tint.a = much * this.clear; }
+
     fn update(dt: number) {
-        if this.gone || this.going < 0.0 { return; }
-        this.going += dt;
-        this.sprite.tint = Color(1.0, 1.0, 1.0, max(0.0, 1.0 - this.going));
-        Effects.emit(this.entity, 1.0);
-        if this.going >= 1.0 { leave(); }
+        if this.going < 0.0 || this.going >= 1.0 { return; }
+        this.going = min(1.0, this.going + dt);
+        seen(1.0 - this.going);
     }
 
     on FireLit(house) {
-        if this.gone || this.going >= 0.0 || !open() { return; }
+        if this.going >= 0.0 || !open() { return; }
         this.going = 0.0;
         Audio.play("audio/thaw.wav", 0.6);
-        Effects.emit(this.entity, 30.0);
+        Effects.emit(this.entity, 60.0);
+        this.transform.position.y -= 400.0;
     }
 }
 

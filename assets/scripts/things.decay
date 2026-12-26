@@ -84,11 +84,17 @@ script Slab {
     @export let to_y: number = 0.0;
     @export let period: number = 4.0;
     @export let phase: number = 0.0;
+    // Frozen where it hangs, until the stove under Hearthwick is lit.
+    @export let thaw: bool = false;
 
     var home: Vec2 = Vec2(0.0, 0.0);
+    var held: bool = false;
+    // Its own time, so that it is the same whichever script goes first.
+    var clock: number = 0.0;
 
     fn start() {
         this.home = Vec2(this.transform.position.x, this.transform.position.y);
+        this.held = this.thaw && !fire_lit(6.0);
         this.transform.position.x = this.home.x + this.to_x * along(0.0);
         this.transform.position.y = this.home.y + this.to_y * along(0.0);
     }
@@ -99,9 +105,16 @@ script Slab {
 
     // Aims for where it should be one step on, so it never drifts.
     fn update(dt: number) {
-        let at = along(Run.clock + dt);
+        if this.held { return; }
+        this.clock += dt;
+        let at = along(this.clock + dt);
         let p = this.transform.position;
         Physics.set_velocity(this.entity, (this.home.x + this.to_x * at - p.x) / dt, (this.home.y + this.to_y * at - p.y) / dt);
+    }
+
+    on FireLit(house) {
+        if !this.held || house != 6.0 { return; }
+        this.held = false;
     }
 }
 
@@ -177,6 +190,8 @@ script Foe {
 
     var gone: bool = false;
     var home: Vec2 = Vec2(0.0, 0.0);
+    // Its own time, so that it is the same whichever script goes first.
+    var clock: number = 0.0;
 
     fn start() { this.home = Vec2(this.transform.position.x, this.transform.position.y); }
 
@@ -191,8 +206,9 @@ script Foe {
 
     fn update(dt: number) {
         if this.gone { return; }
-        let at = along(Run.clock);
-        let ahead = along(Run.clock + dt) - at;
+        this.clock += dt;
+        let at = along(this.clock);
+        let ahead = along(this.clock + dt) - at;
         let x = this.home.x + this.to_x * at;
         let y = this.home.y + this.to_y * at;
         this.transform.position.x = x;

@@ -6011,7 +6011,8 @@
       "to_x": 0.0,
       "to_y": 3.0,
       "period": 4.0,
-      "phase": 0.0
+      "phase": 0.0,
+      "thaw": false
      }
     }
    }
@@ -6122,7 +6123,8 @@
       "to_x": 5.0,
       "to_y": 0.0,
       "period": 5.0,
-      "phase": 0.0
+      "phase": 0.0,
+      "thaw": false
      }
     }
    }
@@ -9879,26 +9881,6 @@
     ]
    },
    "components": {
-    "sindri.sprite": {
-     "texture": "textures/ice.png",
-     "size": [
-      2,
-      5
-     ],
-     "offset": [
-      0.0,
-      0.0
-     ],
-     "layer": 2,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.0625
-    },
     "sindri.physics2d.collider": {
      "pieces": [
       {
@@ -9928,15 +9910,17 @@
      "source": "scripts/story.decay",
      "script": "Thaw",
      "properties": {
-      "by": 0
+      "picture": "door-ice-0",
+      "by": 0,
+      "clear": 1.0
      }
     },
     "sindri.particles": {
      "playing": false,
      "texture": "textures/speck-shard.png",
      "rate": 0,
-     "max": 90,
-     "lifetime": 0.9,
+     "max": 120,
+     "lifetime": 1.2,
      "lifetime_spread": 0.4,
      "speed": 2.5,
      "speed_spread": 0.6,
@@ -9980,6 +9964,50 @@
    }
   },
   {
+   "id": "door-ice-0",
+   "name": "door-ice-0",
+   "transform_3d": {
+    "position": [
+     185.0,
+     36.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/ice.png",
+     "size": [
+      2,
+      5
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 2,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "draw": "sliced",
+     "border_scale": 0.0625
+    }
+   }
+  },
+  {
    "id": "door-1",
    "name": "door-1",
    "transform_3d": {
@@ -10001,26 +10029,6 @@
     ]
    },
    "components": {
-    "sindri.sprite": {
-     "texture": "textures/ice.png",
-     "size": [
-      2,
-      6
-     ],
-     "offset": [
-      0.0,
-      0.0
-     ],
-     "layer": 2,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.0625
-    },
     "sindri.physics2d.collider": {
      "pieces": [
       {
@@ -10050,15 +10058,17 @@
      "source": "scripts/story.decay",
      "script": "Thaw",
      "properties": {
-      "by": 1
+      "picture": "door-ice-1",
+      "by": 1,
+      "clear": 1.0
      }
     },
     "sindri.particles": {
      "playing": false,
      "texture": "textures/speck-shard.png",
      "rate": 0,
-     "max": 90,
-     "lifetime": 0.9,
+     "max": 120,
+     "lifetime": 1.2,
      "lifetime_spread": 0.4,
      "speed": 2.5,
      "speed_spread": 0.6,
@@ -10098,6 +10108,50 @@
        0
       ]
      ]
+    }
+   }
+  },
+  {
+   "id": "door-ice-1",
+   "name": "door-ice-1",
+   "transform_3d": {
+    "position": [
+     231.0,
+     37.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/ice.png",
+     "size": [
+      2,
+      6
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 2,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "draw": "sliced",
+     "border_scale": 0.0625
     }
    }
   },

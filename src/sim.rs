@@ -28,6 +28,8 @@ const COYOTE: f64 = 0.095;
 const BUFFER: f64 = 0.12;
 /// How near a coal the hare catches it, dashing or not.
 const COAL_REACH: f64 = 0.65;
+/// And how near a lamp it lights it.
+const LAMP_REACH: f64 = 0.5;
 
 #[derive(Clone, Copy, Debug, Deserialize)]
 pub struct Rect(pub f64, pub f64, pub f64, pub f64);
@@ -52,6 +54,9 @@ pub struct Slab {
     pub dy: f64,
     pub period: f64,
     pub phase: f64,
+    /// Hangs still until every household hearth in the area is lit.
+    #[serde(default)]
+    pub thaw: bool,
 }
 
 #[derive(Clone, Debug, Deserialize)]
@@ -63,6 +68,10 @@ pub struct Foe {
     pub period: f64,
     pub phase: f64,
     pub walks: bool,
+    /// Which lamp a moth goes round, `dx` and `dy` off. It is no foe once that
+    /// is lit.
+    #[serde(default)]
+    pub lamp: Option<usize>,
 }
 
 /// A way out, and how the hare comes in by it: x, y, and its speed.
@@ -86,6 +95,8 @@ pub struct Found {
     pub coat: bool,
     /// Not a thing found, but as much of a key: all seven hearths are lit.
     pub fires: bool,
+    /// Nor is this: the area's household hearths were lit before.
+    pub lit: bool,
 }
 
 /// What an area's ice doors go at.
@@ -129,6 +140,9 @@ pub struct Level {
     pub springs: Vec<[f64; 2]>,
     pub coals: Vec<[f64; 2]>,
     pub foes: Vec<Foe>,
+    /// What moths go round.
+    #[serde(default)]
+    pub lamps: Vec<[f64; 2]>,
     pub draughts: Vec<Rect>,
     pub exits: Vec<Exit>,
     pub gifts: Vec<[f64; 2]>,
@@ -180,6 +194,9 @@ pub struct State {
     /// Which fires are lit, and whether the hearth is.
     pub fires: u8,
     pub hearth: bool,
+    /// The step the last of them was lit at.
+    thawed_at: u32,
+    pub lamps: u8,
     on_ledge: bool,
     coyote: f64,
     jump_buffer: f64,
@@ -258,6 +275,10 @@ impl Foe {
     pub fn at(&self, clock: f64) -> [f64; 2] {
         let turns = clock / self.period + self.phase;
         let u = turns - turns.floor();
+        if self.lamp.is_some() {
+            let (up, along) = (u * std::f64::consts::TAU).sin_cos();
+            return [self.x + self.dx * along, self.y + self.dy * up];
+        }
         let along = if !self.walks {
             0.5 - 0.5 * (u * std::f64::consts::TAU).cos()
         } else if u < 0.5 {
@@ -304,8 +325,14 @@ impl Level {
             cold_awake: false,
             ice: 0,
             foes: 0,
-            fires: 0,
+            fires: if found.lit {
+                !(u8::MAX << self.fires.len())
+            } else {
+                0
+            },
             hearth: false,
+            thawed_at: 0,
+            lamps: 0,
             on_ledge: false,
             coyote: 0.0,
             jump_buffer: 0.0,
@@ -360,6 +387,22 @@ impl Level {
         s.x < -0.1 || s.x > self.width as f64 + 0.1 || s.y < -0.1 || open && s.y > up
     }
 
+    /// Whether every household hearth here is lit.
+    fn warm(&self, s: &State) -> bool {
+        !self.fires.is_empty() && s.fires.count_ones() as usize == self.fires.len()
+    }
+
+    /// Where a slab is, one that is still frozen in place or not.
+    fn slab_at(&self, s: &State, slab: &Slab, clock: f64) -> [f64; 2] {
+        slab.at(if !slab.thaw {
+            clock
+        } else if self.warm(s) {
+            (clock - f64::from(s.thawed_at) * DT).max(0.0)
+        } else {
+            0.0
+        })
+    }
+
     fn solid_boxes<'a>(&'a self, s: &'a State) -> impl Iterator<Item = &'a Rect> {
         self.solids.iter().chain(
             self.ice
@@ -371,7 +414,7 @@ impl Level {
                     self.doors
                         .iter()
                         .filter(|(_, by)| match by {
-                            By::Fires => s.fires.count_ones() as usize != self.fires.len(),
+                            By::Fires => !self.warm(s),
                             By::Hearth => !s.hearth,
                             By::Seven => !s.found.fires,
                         })
@@ -404,7 +447,7 @@ impl Level {
                     .map(move |(i, l)| (ledge(l), Under::Thin(i as u8))),
             )
             .chain(self.slabs.iter().enumerate().map(move |(i, slab)| {
-                let [x, y] = slab.at(clock);
+                let [x, y] = self.slab_at(s, slab, clock);
                 (
                     Rect(x, y - LEDGE_THICK, slab.w, LEDGE_THICK),
                     Under::Slab(i as u8),
@@ -491,7 +534,7 @@ impl Level {
         s.lift = [0.0; 2];
         if let Some(i) = s.riding {
             let slab = &self.slabs[i as usize];
-            let (a, b) = (slab.at(before), slab.at(clock));
+            let (a, b) = (self.slab_at(s, slab, before), self.slab_at(s, slab, clock));
             let carry = [b[0] - a[0], b[1] - a[1]];
             s.x += carry[0];
             s.y += carry[1];
@@ -861,6 +904,9 @@ impl Level {
             && self.ice.iter().enumerate().any(|(i, boxes)| {
                 s.ice >> i & 1 == 0 && boxes.iter().any(|r| overlaps(s.x, s.y, 2.6, 2.6, r))
             })
+            || self.lamps.iter().enumerate().any(|(i, lamp)| {
+                s.lamps >> i & 1 == 0 && (s.x - lamp[0]).abs() < 3.0 && (s.y - lamp[1]).abs() < 3.0
+            })
             || self.foes.iter().enumerate().any(|(i, foe)| {
                 let [x, y] = foe.at(clock);
                 s.foes >> i & 1 == 0 && (s.x - x).abs() < 3.0 && (s.y - y).abs() < 3.0
@@ -876,8 +922,18 @@ impl Level {
             }
         }
         for (i, p) in self.fires.iter().enumerate() {
-            if within(s, p[0], p[1] + 0.5, 0.7, 0.9) {
+            if s.fires >> i & 1 == 0 && within(s, p[0], p[1] + 0.5, 0.7, 0.9) {
                 s.fires |= 1 << i;
+                s.thawed_at = s.step;
+            }
+        }
+        for (i, p) in self.lamps.iter().enumerate() {
+            let flared = s.flaring.is_some_and(|[a, b]| {
+                (a - p[0]).abs() < LAMP_REACH + FLARE_HALF
+                    && (b - p[1]).abs() < LAMP_REACH + FLARE_HALF
+            });
+            if flared || within(s, p[0], p[1], LAMP_REACH, LAMP_REACH) || self.warm(s) {
+                s.lamps |= 1 << i;
             }
         }
         if let (false, Some(p)) = (self.doors.is_empty(), self.hearth) {
@@ -900,7 +956,7 @@ impl Level {
             }
         }
         for (i, foe) in self.foes.iter().enumerate() {
-            if s.foes >> i & 1 == 1 {
+            if s.foes >> i & 1 == 1 || foe.lamp.is_some_and(|lamp| s.lamps >> lamp & 1 == 1) {
                 continue;
             }
             let [x, y] = foe.at(clock);

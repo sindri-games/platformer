@@ -22,8 +22,11 @@ how it is made.
 - What is fought is not evil either: it froze while it was still doing what it
   loved. It is warmed, not killed, and is somewhere in the world afterwards.
   Everything it does is told by how it stands before it comes. `tests/the_dog.rs`
-  plays the miller's dog by watching it, as a person would. The mountain is
-  never a fight.
+  and `tests/the_quilt.rs` play the first two by watching, as a person would.
+  The mountain is never a fight.
+- What is lit changes the place it is in: the stove in the undercroft thaws
+  doors, melts the cistern and starts the hoist. A fire that opens a short way
+  home is worth more than another gift.
 - After a change to `hare.decay` or to an area, run
   `cargo run --release --bin solve` to find the ways through again (name visits
   by number to do only those), and `cargo run --release --bin solve -- gates` to

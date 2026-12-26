@@ -25,6 +25,7 @@ fn all() -> Found {
         spark: true,
         coat: true,
         fires: true,
+        lit: true,
     }
 }
 

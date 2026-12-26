@@ -16,8 +16,11 @@ and areas really do join there: an exit must meet its other half exactly.
                                             need not meet its other half: there is a way between, in the dark
     gift X Y KIND                           dash, claws, spark or coat, found here
     bitter X Y WIDTH HEIGHT                 air too cold to be in without the coat
-    slab X Y WIDTH DX DY PERIOD [PHASE]     a moving slab, by its left end
+    slab X Y WIDTH DX DY PERIOD [PHASE] [thaw]
+                                            a moving slab, by its left end; one that is to `thaw` hangs still
+                                            until the stove is lit
     wisp X Y DX DY PERIOD [PHASE]           a chillwisp on a longer path
+    moths X Y WIDE MANY PERIOD              a lamp nobody lit, and so many moths going round it, as WIDE as that
     draught X Y WIDTH HEIGHT                a column of rising air
     sign X Y ACTION TEXT                    a hint; ACTION picks its key names
     room X Y WIDTH HEIGHT                   the inside of a house, seen as if cut open
@@ -31,12 +34,14 @@ and areas really do join there: an exit must meet its other half exactly.
     toll X Y                                the great bell, and what answers it
     fire X Y HOUSE                          a household's hearth, to be lit
     door X Y WIDTH HEIGHT BY                ice that goes when the `fires` of the village are lit, or its
-                                            `hearth`, or all `seven` great ones
+                                            `hearth`, or all `seven` great ones, or the undercroft's `stove`
     keepsake X Y KIND                       something left behind, to be read
     line X Y WIDTH HEIGHT TEXT              what is said, once, on coming here; `/` breaks it in two
     later FLAG X Y WIDTH HEIGHT TEXT        the same, but not before FLAG has been saved
     until FLAG X Y WIDTH HEIGHT TEXT        the same, but not once it has
     view X Y WIDTH HEIGHT SIZE [UP]         how much is seen from here, in tiles from top to bottom
+    dog yard X Y LEFT RIGHT                 the miller's dog, and as far as it goes; `dog hearth X Y` once home
+    quilt LEFT RIGHT X Y                    the quilt, as far as it goes, and the beds it belongs on
     finale X Y                              from where the mountain is seen to get up
 """
 
@@ -101,6 +106,8 @@ class Level:
     views: list = field(default_factory=list)
     finale: tuple = None
     dog: dict = None
+    quilt: dict = None
+    moth_lamps: list = field(default_factory=list)
     start: tuple = None
     hearth: tuple = None
 
@@ -246,8 +253,9 @@ def load(path):
         if not words or words[0] == "//":
             continue
         if words[0] == "slab":
-            x, y, w, dx, dy, period, *phase = map(float, words[1:])
-            level.slabs.append(dict(x=x, y=y, w=int(w), dx=dx, dy=dy, period=period, phase=phase[0] if phase else 0.0))
+            thaw = words[-1] == "thaw"
+            x, y, w, dx, dy, period, *phase = map(float, words[1:-1] if thaw else words[1:])
+            level.slabs.append(dict(x=x, y=y, w=int(w), dx=dx, dy=dy, period=period, phase=phase[0] if phase else 0.0, thaw=thaw))
         elif words[0] == "wisp":
             x, y, dx, dy, period, *phase = map(float, words[1:])
             level.foes.append(dict(x=x, y=y, dx=dx, dy=dy, period=period, phase=phase[0] if phase else 0.0, walks=False))
@@ -309,6 +317,13 @@ def standing(level, words):
         level.views.append(dict(box=num(0, 1, 2, 3), size=float(rest[4]), up=float(rest[5]) if len(rest) > 5 else 0.0))
     elif kind == "dog":
         level.dog = dict(at=num(1, 2), ends=num(3, 4) if rest[0] == "yard" else None)
+    elif kind == "quilt":
+        level.quilt = dict(ends=num(0, 1), at=num(2, 3))
+    elif kind == "moths":
+        x, y, wide, many, period = num(0, 1, 2, 3, 4)
+        for i in range(int(many)):
+            level.foes.append(dict(x=x, y=y, dx=wide, dy=round(wide * 0.8, 4), period=period, phase=round(i / many, 4), walks=False, lamp=len(level.moth_lamps)))
+        level.moth_lamps.append((x, y))
     elif kind == "finale":
         level.finale = num(0, 1)
     else:
@@ -373,9 +388,9 @@ def for_the_solver(level):
     return dict(
         name=level.name, number=level.number, width=level.width, height=level.height, start=level.start, hearth=level.hearth,
         solids=level.solids + level.edges, ledges=level.ledges, thin=level.thin, ice=level.ice, hazards=level.hazards, bitter=level.bitter,
-        slabs=level.slabs, springs=level.springs, coals=level.coals, foes=level.foes, draughts=level.draughts,
+        slabs=level.slabs, springs=level.springs, coals=level.coals, foes=level.foes, lamps=level.moth_lamps, draughts=level.draughts,
         exits=[dict(side=e["side"], low=e["low"], high=e["high"], to=e["to"], arrive=arrival(level, e)) for e in level.exits],
         gifts=[(g["x"], g["y"]) for g in level.gifts] + [(k["x"], k["y"] + 0.5) for k in level.keepsakes],
-        fires=[(f["x"], f["y"]) for f in level.fires], doors=[(d["box"], ["fires", "hearth", "seven"].index(d["by"])) for d in level.doors],
+        fires=[(f["x"], f["y"]) for f in level.fires], doors=[(d["box"], ["fires", "hearth", "seven"].index("fires" if d["by"] == "stove" else d["by"])) for d in level.doors],
         cold=float(level.keys.get("cold", 0)), cold_from=float(level.keys.get("cold_from", 0)),
     )

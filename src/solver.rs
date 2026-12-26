@@ -183,7 +183,11 @@ fn key(level: &Level, s: &State, held: Pad) -> [i64; 6] {
             + 128 * (s.wall_last as i64 + 1)
             + 512 * i64::from(s.spark_ready)
             + 1024 * i64::from(s.flare_rest > 0.0),
-        (s.ice ^ s.foes.rotate_left(32)).cast_signed(),
+        (s.ice
+            ^ s.foes.rotate_left(32)
+            ^ u64::from(s.lamps).rotate_left(48)
+            ^ u64::from(s.fires).rotate_left(56))
+        .cast_signed(),
         if moving { i64::from(s.step / 24) } else { 0 },
     ]
 }
@@ -341,6 +345,7 @@ impl Visit {
                 "spark" => found.spark = true,
                 "coat" => found.coat = true,
                 "fires" => found.fires = true,
+                "lit" => found.lit = true,
                 _ => panic!("{word} is not something the hare finds"),
             }
         }
@@ -388,9 +393,13 @@ impl Visit {
     /// As [`Run::open_area`].
     pub fn open(&self) -> Result<Run, String> {
         let mut run = Run::open_area(&self.area, self.arrive, self.found)?;
-        // The way is planned past the dog, not through it: tests/the_dog.rs
-        // is where it is met.
-        run.saved_before(&[("warmed_dog", SaveValue::Flag(true))]);
+        // The way is planned past the dog and the quilt, not through them:
+        // tests/the_dog.rs and tests/the_quilt.rs are where they are met.
+        run.saved_before(&[
+            ("warmed_dog", SaveValue::Flag(true)),
+            ("warmed_quilt", SaveValue::Flag(true)),
+            ("fire_6", SaveValue::Flag(self.found.lit)),
+        ]);
         Ok(run)
     }
 }

@@ -1,0 +1,142 @@
+// What is under Hearthwick: lamps nobody lit, the moths that still go round
+// them, and what comes back when somebody lights the stove.
+const STOVE: number = 6.0;
+const LAMP_REACH: number = 0.5;
+
+// Hung from the roof, and never lit. A flare does it, or touching it.
+script MothLamp {
+    var lit: bool = false;
+    var flare: number = 0.0;
+    var catches: number = -1.0;
+
+    fn start() { if fire_lit(STOVE) { light_up(0.0); } }
+
+    fn update(dt: number) {
+        let p = this.transform.position;
+        if this.lit {
+            this.flare = max(0.0, this.flare - dt * 0.8);
+            this.light2d.intensity = 1.3 + this.flare * 1.6 + sin(Run.clock * 7.0 + p.x) * 0.06;
+            return;
+        }
+        if flared(p.x, p.y, LAMP_REACH, LAMP_REACH) || hare_within(p.x, p.y, LAMP_REACH, LAMP_REACH) { light_up(1.0); }
+    }
+
+    fn light_up(flare: number) {
+        this.lit = true;
+        this.flare = flare;
+        Animation.play(this.entity, "lit");
+        if flare == 0.0 { return; }
+        Audio.play("audio/lamp.wav", 0.45);
+        Effects.emit(this.entity, 12.0);
+    }
+
+    // They all catch, once there is a fire in the house.
+    on FireLit(house) { if house == STOVE && !this.lit { light_up(1.0); } }
+}
+
+// It goes round a dead lamp because it once was not one. Light it, and that is
+// all a moth ever wanted.
+script Moth {
+    @export let lamp: number = 0.0;
+    @export let wide: number = 3.0;
+    @export let tall: number = 2.4;
+    @export let period: number = 6.0;
+    @export let phase: number = 0.0;
+    var home: Vec2 = Vec2(0.0, 0.0);
+    // How near the lamp it has come, and whether it has been warmed, and is off.
+    var drawn: number = 0.0;
+    var off: number = -1.0;
+    // Its own time, so that it is the same whichever script goes first.
+    var clock: number = 0.0;
+
+    fn start() { this.home = Vec2(this.transform.position.x, this.transform.position.y); }
+
+    fn update(dt: number) {
+        if this.off >= 0.0 {
+            fly_off(dt);
+            return;
+        }
+        this.clock += dt;
+        let turn = (this.clock / this.period + this.phase) * TAU;
+        if MothLamp.on(World.find("moth-lamp-" + this.lamp.fixed(0))).lit {
+            // In, and round and round it, close.
+            this.drawn = min(1.0, this.drawn + dt * 0.9);
+            let near = lerp(1.0, 0.4, this.drawn * (2.0 - this.drawn));
+            put(cos(turn) * this.wide * near, sin(turn) * this.tall * near + sin(Run.clock * 5.0 + this.phase * 9.0) * 0.12 * this.drawn);
+            Animation.play(this.entity, "warm");
+            return;
+        }
+        put(cos(turn) * this.wide, sin(turn) * this.tall);
+        let x = this.transform.position.x;
+        let y = this.transform.position.y;
+        if flared(x, y, 0.35, 0.35) {
+            Hare.on(World.find("hare")).off_the_flare(0.0);
+            warmed();
+            return;
+        }
+        if !hare_within(x, y, 0.3, 0.3) || Run.home || (Run.spared && !Run.dashing) { return; }
+        let hare = Hare.on(World.find("hare"));
+        if Run.dashing {
+            hare.rekindle_dash();
+            warmed();
+        } else if Run.vy < 0.5 && Run.y > y + 0.2 {
+            hare.thrown(12.0, 16.0);
+            warmed();
+        } else {
+            hare.knocked(x);
+        }
+    }
+
+    fn put(x: number, y: number) {
+        let was = this.transform.position.x;
+        this.transform.position.x = this.home.x + x;
+        this.transform.position.y = this.home.y + y;
+        if this.transform.position.x > was { this.transform.scale.x = 1.0; } else { this.transform.scale.x = -1.0; }
+    }
+
+    fn warmed() {
+        this.off = 0.0;
+        Audio.play("audio/lamp.wav", 0.3);
+        Effects.emit(this.entity, 12.0);
+        Animation.play(this.entity, "warm");
+        this.light2d.color = Color(1.0, 0.68, 0.36, 1.0);
+    }
+
+    // Up, and away, and gone.
+    fn fly_off(dt: number) {
+        this.off += dt;
+        this.transform.position.y += dt * (1.4 + this.off * 2.0);
+        this.transform.position.x += cos(this.off * 7.0) * dt * 2.4;
+        let left = max(0.0, 1.0 - this.off / 2.2);
+        this.sprite.tint = Color(1.0, 1.0, 1.0, left);
+        this.light2d.intensity = 0.7 * left;
+        if this.off > 2.2 {
+            this.off = -1.0;
+            World.despawn(this.entity);
+        }
+    }
+}
+
+// The rope the hoist hangs by.
+script HoistRope {
+    @export let top: number = 60.0;
+
+    fn update(dt: number) {
+        let hoist = World.find("slab-0").transform.position;
+        this.transform.position.x = hoist.x;
+        this.transform.position.y = hoist.y;
+        this.transform.scale.y = max(0.1, this.top - hoist.y);
+    }
+}
+
+// The stove warms more of the place than can be seen to from its light.
+script Warmth {
+    var warm: number = 0.0;
+
+    fn start() { if fire_lit(STOVE) { this.warm = 1.0; } }
+
+    fn update(dt: number) {
+        if fire_lit(STOVE) { this.warm = min(1.0, this.warm + dt * 0.4); }
+        this.light2d.intensity = this.warm * 1.5;
+    }
+}

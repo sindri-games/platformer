@@ -112,6 +112,7 @@ impl Run {
             spark: can("spark"),
             coat: can("coat"),
             fires: self.shared("called") > 0.5,
+            lit: false,
         }
     }
 
@@ -123,7 +124,8 @@ impl Run {
         ProjectRun::open_scene(&project(), scene, SCREEN).map(|run| Self(Box::new(run)))
     }
 
-    /// Has this already saved, as if by an earlier run. Before the first step.
+    /// Has this already saved, as if by an earlier run. Before whatever reads it
+    /// has started.
     pub fn saved_before(&mut self, values: &[(&str, SaveValue)]) {
         let mut document: SaveDocument = self.session.saves().to_document();
         for (key, value) in values {
@@ -158,6 +160,12 @@ impl Run {
     #[must_use]
     pub fn flag(&self, name: &str) -> bool {
         self.session.saves().flag(name, false)
+    }
+
+    /// A number that has been saved, or nought.
+    #[must_use]
+    pub fn number(&self, name: &str) -> f64 {
+        self.session.saves().number(name, 0.0)
     }
 
     /// One fixed step.

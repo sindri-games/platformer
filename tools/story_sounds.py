@@ -263,7 +263,28 @@ def music():
             parts.append(((96 + at * 2) * beat, felt(scale(step), long_ * beat * 2 + 0.6, 0.7)))
         return round_again(hall(mix(192 * beat + 4, *parts), 2.2, 0.3, 4200), 4.0) + wind(192 * beat, 0.3)
 
-    return dict(house=house, road=road, wood=wood, wick=wick, warm=warm, wind=windy, north=north, caves=caves, works=works, peak=peak, under=under, green=green, lake=lake, yard=yard)
+    def covers():
+        # Somebody turning a music box too fast, in a room full of people asleep.
+        beat = 0.3
+        sigh = noise(0.7, 200, 1500, 1.2, 0.3)
+        thump = noise(0.3, 45, 150, 4, 0.006)
+        parts = []
+        for turn in range(4):
+            for bar, root in enumerate(BASS):
+                at = (turn * 48 + bar * 3) * beat
+                parts += [(at, felt(scale(root - 14), 1.1, 1.0)), (at + beat, felt(scale(root - 5), 0.7, 0.42)), (at + 2 * beat, felt(scale(root - 3), 0.7, 0.42)), (at, thump * 0.8)]
+                if turn and bar % 2:
+                    parts.append((at + beat * 0.5, sigh * 0.12))
+                if turn > 1 and bar % 4 == 0:
+                    parts.append((at, bowed(scale(root - 7), 12 * beat + 1.0, 1.2)))
+            for at, step, long_ in TUNE:
+                high = 14 if turn % 2 else 7
+                parts.append(((turn * 48 + at) * beat, struck(scale(step + high), 1.3, 0.42)))
+                if turn == 3:
+                    parts.append(((turn * 48 + at) * beat, felt(scale(step), long_ * beat + 0.6, 0.6)))
+        return round_again(hall(mix(192 * beat + 4, *parts), 2.0, 0.28, 4400), 4.0) + wind(192 * beat, 0.25)
+
+    return dict(house=house, road=road, wood=wood, wick=wick, warm=warm, wind=windy, north=north, caves=caves, works=works, peak=peak, under=under, green=green, lake=lake, yard=yard, covers=covers)
 
 
 def effects():

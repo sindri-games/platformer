@@ -10,6 +10,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 import dog
+import quilt
 from pixels import (TILE, blank, depth_in, ellipse, line, outline, paste, picture, put, ramp, rect, rgb, save,
                     smooth_noise, stones, strip)
 
@@ -797,6 +798,10 @@ def everything(levels, fonts):
     sheet("flare", flare(), [f"burn-{i}" for i in range(4)])
     out["frost-run"] = frost_run()
     sheet("dog", dog.sheet(), dog.NAMES)
+    sheet("quilt", quilt.sheet(), quilt.NAMES)
+    sheet("moth", quilt.moth(), [f"{stage}-{i}" for stage in ("cold", "warm") for i in range(3)])
+    sheet("moth-lamp", quilt.lamp(), ["dead", "lit"])
+    out["needle"], out["quilt-shadow"] = quilt.needle(), quilt.shadow()
     sheet("cinder", cinder(), [f"burn-{i}" for i in range(6)])
     sheet("coal", coal(), [f"burn-{i}" for i in range(4)])
     sheet("frostling", frostling(), [f"walk-{i}" for i in range(4)])

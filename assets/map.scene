@@ -31989,6 +31989,56 @@
    }
   },
   {
+   "id": "cell-13-9-3",
+   "name": "cell-13-9-3",
+   "transform_3d": {
+    "position": [
+     98.8,
+     59.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#undercroft-9-3",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_13_9_3"
+     }
+    }
+   }
+  },
+  {
    "id": "cell-13-10-3",
    "name": "cell-13-10-3",
    "transform_3d": {
@@ -33593,57 +33643,6 @@
    "name": "map-heart-13-0",
    "transform_3d": {
     "position": [
-     100.15,
-     59.95,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/heart.png",
-     "size": [
-      0.42,
-      0.42
-     ],
-     "offset": [
-      0.0,
-      0.0
-     ],
-     "layer": 5,
-     "tint": [
-      1,
-      1,
-      1,
-      0
-     ],
-     "unlit": true
-    },
-    "sindri.script": {
-     "source": "scripts/map.decay",
-     "script": "Mark",
-     "properties": {
-      "seen": "seen_13_10_3",
-      "gone": "heart_13_0"
-     }
-    }
-   }
-  },
-  {
-   "id": "map-heart-13-1",
-   "name": "map-heart-13-1",
-   "transform_3d": {
-    "position": [
      86.15,
      58.75,
      0.0
@@ -33685,6 +33684,57 @@
      "script": "Mark",
      "properties": {
       "seen": "seen_13_1_2",
+      "gone": "heart_13_0"
+     }
+    }
+   }
+  },
+  {
+   "id": "map-heart-13-1",
+   "name": "map-heart-13-1",
+   "transform_3d": {
+    "position": [
+     99.65,
+     56.35,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/heart.png",
+     "size": [
+      0.42,
+      0.42
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_13_10_0",
       "gone": "heart_13_1"
      }
     }
