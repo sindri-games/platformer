@@ -1,0 +1,500 @@
+// The quilt. Every house in Hearthwick sewed a piece of it, the winter they
+// all slept in one room, and it never did go round. It is still trying to
+// cover whoever comes. It is not killed: every flare that finds it thaws it a
+// little, and once it is dry and warm it goes back on the beds.
+//
+// Everything it does is told first by how it hangs. It holds its corners up
+// before it goes over, winds itself up before it rolls, and twists before it
+// shakes the ice out.
+const DRY: number = 18.0;
+const SHAKES_AT: number = 9.0;
+// How high it goes over, and how far down its picture the cloth is then.
+const OVER: number = 7.6;
+const CLOTH_LOW: number = 3.6;
+const HALF_WIDE: number = 3.4;
+const FALLS: number = 21.0;
+const ROLLS: number = 12.5;
+const NEEDLES: number = 8.0;
+
+script Quilt {
+    // As far as it goes to either side, and the beds it belongs on.
+    @export let left: number = 0.0;
+    @export let right: number = 0.0;
+    var doing: String = "heap";
+    var since: number = 0.0;
+    var floor_y: number = 0.0;
+    var home_x: number = 0.0;
+    var x: number = 0.0;
+    var up: number = 0.0;
+    var vx: number = 0.0;
+    var facing: number = 1.0;
+    var warm: number = 0.0;
+    var flare_seen: number = 0.0;
+    var glow: number = 0.0;
+    var shaken: bool = false;
+    var last: String = "";
+    var again: number = 0.0;
+    var gone_for: number = 0.0;
+    var crowded: number = 0.0;
+    var rolls_left: number = 0.0;
+    var from_x: number = 0.0;
+    var to_x: number = 0.0;
+    var shed: number = 0.0;
+    var near: number = 0.0;
+
+    fn start() {
+        this.x = this.transform.position.x;
+        this.home_x = this.x;
+        this.floor_y = this.transform.position.y;
+        this.flare_seen = Run.flares;
+        if Save.flag("warmed_quilt", false) { begin("home"); }
+        show();
+    }
+
+    fn begin(doing: String) {
+        this.doing = doing;
+        this.since = 0.0;
+    }
+
+    // Quicker once it hangs loose.
+    fn pace() -> number {
+        if this.warm >= SHAKES_AT { return 0.78; }
+        return 1.0;
+    }
+
+    fn in_the_room() -> bool {
+        return Run.x > this.left && Run.x < this.right && Run.y < this.floor_y + 14.0;
+    }
+
+    fn over_the_hare() -> bool { return this.doing == "over" || this.doing == "hold" || this.doing == "fall"; }
+    fn done() -> bool { return this.doing == "thaw" || this.doing == "tuck_in" || this.doing == "to_bed" || this.doing == "home"; }
+
+    fn update(dt: number) {
+        if Run.leaving { return; }
+        this.since += dt;
+        this.glow = max(0.0, this.glow - dt * 3.0);
+        if this.doing == "home" {
+            at_home(dt);
+            show();
+            return;
+        }
+        if !done() {
+            keep_watch(dt);
+            felt_a_flare();
+        }
+        act(dt);
+        this.x = clamp(this.x + this.vx * dt, this.left + 2.0, this.right - 2.0);
+        show();
+        if !Run.out { meet_the_hare(); }
+    }
+
+    // The hare may always go. It does not leave the room after it.
+    fn keep_watch(dt: number) {
+        if this.doing == "heap" || this.doing == "back" { return; }
+        if in_the_room() {
+            this.gone_for = 0.0;
+            return;
+        }
+        this.gone_for += dt;
+        if this.gone_for < 0.8 { return; }
+        Rime.on(World.find("rime-0")).up = false;
+        play_song(11.0);
+        begin("back");
+    }
+
+    fn act(dt: number) {
+        let t = this.since;
+        this.vx = 0.0;
+        if this.doing == "heap" {
+            this.up = 0.0;
+            this.warm = max(0.0, this.warm - dt * 2.0);
+            if in_the_room() && Run.x < this.right - 2.2 && abs(Run.x - this.x) < 14.0 && !Run.out { wake(); }
+        } else if this.doing == "rise" {
+            settle_at(0.5, dt);
+            if t >= 1.5 { begin("stand"); }
+        } else if this.doing == "stand" {
+            // It follows whoever is about, a little way off, as someone does
+            // who wants to see them warm.
+            settle_at(0.5 + sin(t * 3.0) * 0.12, dt);
+            let off = Run.x - this.x;
+            if abs(off) > 5.0 { this.vx = sign(off) * 3.2; }
+            if t >= 0.75 * pace() { choose(); }
+        } else if this.doing == "gather" {
+            settle_at(1.4, dt);
+            if t >= 0.62 * pace() {
+                Audio.play("audio/flap.wav", 0.6);
+                this.up += CLOTH_LOW * 0.4;
+                begin("over");
+            }
+        } else if this.doing == "over" {
+            settle_at(OVER - CLOTH_LOW, dt);
+            follow_over(dt);
+            if t >= 0.85 * pace() && (abs(Run.x - this.x) < 1.6 || t > 1.7) { begin("hold"); }
+        } else if this.doing == "hold" {
+            // Where it stops is where it comes down.
+            if t >= 0.3 { begin("fall"); }
+        } else if this.doing == "fall" {
+            this.up -= FALLS * dt;
+            if this.up <= 0.35 - CLOTH_LOW { land(); }
+        } else if this.doing == "flat" {
+            if t >= 1.3 * pace() { begin("stand"); }
+        } else if this.doing == "curl" {
+            settle_at(0.0, dt);
+            if t < 0.4 * pace() { face_the_hare(); }
+            if t >= 0.75 * pace() {
+                Audio.play("audio/dash.wav", 0.4);
+                begin("roll");
+            }
+        } else if this.doing == "roll" {
+            this.up = 0.0;
+            this.vx = this.facing * ROLLS * min(1.0, 0.3 + t * 3.0);
+            shed_frost(dt);
+            let far_end = this.x >= this.right - 2.05 && this.facing > 0.0;
+            let near_end = this.x <= this.left + 2.05 && this.facing < 0.0;
+            // Well past whoever it was for, it comes undone.
+            if far_end || near_end || (this.x - Run.x) * this.facing > 8.0 { run_out(); }
+        } else if this.doing == "dazed" {
+            if t >= 1.45 * (0.4 + 0.6 * pace()) { begin("stand"); }
+        } else if this.doing == "twist" {
+            settle_at(2.4, dt);
+            if t >= 0.7 * pace() { shake_out(); }
+        } else if this.doing == "shake" {
+            settle_at(2.4, dt);
+            shed_frost(dt);
+            if t >= 1.5 { begin("stand"); }
+        } else if this.doing == "drift" {
+            let u = min(1.0, t / 0.55);
+            this.x = lerp(this.from_x, this.to_x, u);
+            this.up = 0.5 + 4.0 * 4.0 * u * (1.0 - u);
+            if u >= 1.0 { begin("stand"); }
+        } else if this.doing == "back" {
+            settle_at(0.3, dt);
+            this.vx = clamp((this.home_x - this.x) / dt, -6.5, 6.5);
+            if abs(this.x - this.home_x) < 0.2 { begin("heap"); }
+        } else if this.doing == "thaw" {
+            thaw(dt);
+        } else if this.doing == "tuck_in" {
+            tuck_in(dt);
+        } else if this.doing == "to_bed" {
+            this.up = lerp(this.up, 1.2, 1.0 - exp(-4.0 * dt));
+            this.vx = clamp((this.home_x - this.x) / dt, -5.0, 5.0);
+            if abs(this.x - this.home_x) < 0.1 {
+                this.up = 0.0;
+                Audio.play("audio/flap.wav", 0.3);
+                begin("home");
+            }
+        }
+    }
+
+    fn settle_at(up: number, dt: number) { this.up = lerp(this.up, up, 1.0 - exp(-7.0 * dt)); }
+
+    fn follow_over(dt: number) {
+        let off = Run.x - this.x;
+        this.vx = clamp(off * 7.0, -11.5, 11.5);
+    }
+
+    fn face_the_hare() {
+        if Run.x > this.x { this.facing = 1.0; } else { this.facing = -1.0; }
+    }
+
+    fn wake() {
+        Audio.play("audio/rustle.wav", 0.7);
+        play_song(15.0);
+        Run.shake = max(Run.shake, 0.2);
+        Rime.on(World.find("rime-0")).up = true;
+        this.flare_seen = Run.flares;
+        this.gone_for = 0.0;
+        begin("rise");
+    }
+
+    fn choose() {
+        this.crowded = 0.0;
+        if this.warm >= SHAKES_AT && !this.shaken {
+            this.shaken = true;
+            this.last = "twist";
+            Audio.play("audio/rustle.wav", 0.6);
+            begin("twist");
+            return;
+        }
+        var next: String = "gather";
+        if Random.range(0.0, 1.0) < 0.45 { next = "curl"; }
+        if this.shaken && Random.range(0.0, 1.0) < 0.36 { next = "twist"; }
+        if next == this.last { this.again += 1.0; } else { this.again = 0.0; }
+        if this.again >= 2.0 {
+            this.again = 0.0;
+            if next == "gather" { next = "curl"; } else { next = "gather"; }
+        }
+        this.last = next;
+        this.rolls_left = 0.0;
+        if this.warm >= SHAKES_AT { this.rolls_left = 1.0; }
+        Audio.play("audio/rustle.wav", 0.45);
+        begin(next);
+    }
+
+    fn land() {
+        this.up = 0.0;
+        Audio.play("audio/whump.wav", 0.6);
+        Run.shake = max(Run.shake, 0.45);
+        Effects.emit(World.find("quilt-dust"), 26.0);
+        begin("flat");
+    }
+
+    // Once it is loose it comes back the other way.
+    fn run_out() {
+        Audio.play("audio/whump.wav", 0.55);
+        Run.shake = max(Run.shake, 0.5);
+        Effects.emit(this.entity, 16.0);
+        if this.rolls_left > 0.0 {
+            this.rolls_left -= 1.0;
+            this.facing = -this.facing;
+            begin("roll");
+            return;
+        }
+        begin("dazed");
+    }
+
+    // What has frozen into it comes out, and there is room between.
+    fn shake_out() {
+        Audio.play("audio/flap.wav", 0.7);
+        Audio.play("audio/crack.wav", 0.5);
+        Run.shake = max(Run.shake, 0.3);
+        let apart: number = 3.3;
+        let first = Run.x - apart * (NEEDLES - 1.0) * 0.5 + Random.range(-0.5, 0.5) * apart;
+        for i in 0..NEEDLES {
+            let at = first + i * apart;
+            if at < this.left + 0.5 || at > this.right - 0.5 { continue; }
+            Needle.on(World.find("needle-" + i.fixed(0))).hang(at, this.floor_y + 10.5, this.floor_y, 0.7 + (i % 2.0) * 0.22);
+        }
+        begin("shake");
+    }
+
+    // Up, and over whoever is crowding it.
+    fn drift_off() {
+        this.crowded = 0.0;
+        this.from_x = this.x;
+        var way: number = 1.0;
+        if Run.x > this.x { way = -1.0; }
+        if (way > 0.0 && this.right - this.x < 6.0) || (way < 0.0 && this.x - this.left < 6.0) { way = -way; }
+        this.to_x = clamp(this.x + way * 7.5, this.left + 2.0, this.right - 2.0);
+        Audio.play("audio/flap.wav", 0.35);
+        begin("drift");
+    }
+
+    fn shed_frost(dt: number) {
+        this.shed += dt;
+        if this.shed < 0.08 { return; }
+        this.shed = 0.0;
+        Effects.emit(this.entity, 3.0);
+    }
+
+    // Where most of it is, over its lowest edge, and how much of it there is.
+    fn middle() -> number {
+        if over_the_hare() { return this.floor_y + this.up + CLOTH_LOW + 0.2; }
+        if lies_low() { return this.floor_y + 0.45; }
+        if this.doing == "roll" || this.doing == "curl" { return this.floor_y + 1.2; }
+        return this.floor_y + this.up + 2.3;
+    }
+    fn half_tall() -> number {
+        if over_the_hare() { return 0.5; }
+        if lies_low() { return 0.5; }
+        if this.doing == "roll" || this.doing == "curl" { return 0.95; }
+        return 1.9;
+    }
+    fn half_wide() -> number {
+        if over_the_hare() || lies_low() { return HALF_WIDE; }
+        if this.doing == "roll" { return 0.95; }
+        return 1.35;
+    }
+    fn lies_low() -> bool { return this.doing == "flat" || this.doing == "dazed" || this.doing == "heap"; }
+
+    fn felt_a_flare() {
+        if Run.flares == this.flare_seen || !flared(this.x, middle(), half_wide(), half_tall()) { return; }
+        this.flare_seen = Run.flares;
+        var away: number = 5.0;
+        if Run.x < this.x { away = -5.0; }
+        Hare.on(World.find("hare")).off_the_flare(away);
+        if this.doing == "heap" { wake(); }
+        this.warm += 1.0;
+        this.glow = 1.0;
+        Run.shake = max(Run.shake, 0.25);
+        Audio.play("audio/warmed.wav", 0.55);
+        Effects.emit(World.find("quilt-warmth"), 9.0);
+        CinderTaken.emit(Run.flare_x, Run.flare_y);
+        if this.warm < DRY {
+            if this.doing != "stand" { return; }
+            this.crowded += 1.0;
+            if this.crowded >= 2.0 { drift_off(); }
+            return;
+        }
+        Rime.on(World.find("rime-0")).up = false;
+        hush();
+        for i in 0..NEEDLES { Needle.on(World.find("needle-" + i.fixed(0))).melt(); }
+        Audio.play("audio/thaw.wav", 0.6);
+        begin("thaw");
+    }
+
+    fn meet_the_hare() {
+        // Lying down it is only a quilt.
+        if lies_low() || done() || this.doing == "rise" || this.doing == "back" || this.doing == "drift" || this.doing == "curl" { return; }
+        if this.doing == "over" || this.doing == "hold" { return; }
+        let half_w = half_wide() - 0.35;
+        if !hare_within(this.x, middle(), half_w, half_tall() - 0.3) || Run.home || Run.spared || Run.dashing { return; }
+        let hare = Hare.on(World.find("hare"));
+        if this.doing != "fall" && this.doing != "roll" && Run.vy < 0.5 && Run.y > middle() + 1.4 {
+            hare.thrown(12.0, 16.0);
+            Audio.play("audio/flap.wav", 0.4);
+            return;
+        }
+        hare.knocked(this.x);
+    }
+
+    // The winter comes out of it.
+    fn thaw(dt: number) {
+        settle_at(0.4, dt);
+        this.shed += dt;
+        if this.shed > 0.05 {
+            this.shed = 0.0;
+            Effects.emit(this.entity, 5.0);
+            Effects.emit(World.find("quilt-warmth"), 2.0);
+        }
+        if this.since < 1.8 { return; }
+        Audio.play("audio/heart.wav", 0.5);
+        Save.set_flag("warmed_quilt", true);
+        this.from_x = this.x;
+        begin("tuck_in");
+    }
+
+    // It has been trying to do this the whole time.
+    fn tuck_in(dt: number) {
+        let t = this.since;
+        let before = t - dt;
+        if t < 1.8 {
+            settle_at(1.2, dt);
+            this.vx = clamp((Run.x - this.x) * 4.0, -7.0, 7.0);
+            return;
+        }
+        if before < 1.8 {
+            Audio.play("audio/flap.wav", 0.3);
+            play_song(9.0);
+        }
+        this.up = max(0.0, this.up - dt * 2.2);
+        if before < 2.6 && t >= 2.6 {
+            Run.warmth = Run.warmth_most;
+            Audio.play("audio/lamp.wav", 0.4);
+            Effects.emit(World.find("quilt-warmth"), 20.0);
+        }
+        if before < 3.0 && t >= 3.0 { Voice.on(World.find("voice")).say("IT NEVER DID GO ROUND ALL OF THEM.", ""); }
+        if t >= 6.0 { begin("to_bed"); }
+    }
+
+    // On the beds it was made for. Whoever stands by them is let in.
+    fn at_home(dt: number) {
+        this.x = this.home_x;
+        this.up = 0.0;
+        let by = hare_within(this.x + 1.0, this.floor_y + 1.0, 2.6, 1.2) && Run.grounded && abs(Run.vx) < 0.5;
+        if !by {
+            this.near = max(0.0, this.near - dt * 1.6);
+            return;
+        }
+        let before = this.near;
+        this.near = min(1.0, this.near + dt * 1.6);
+        if before >= 0.6 || this.near < 0.6 { return; }
+        Audio.play("audio/lamp.wav", 0.35);
+        Effects.emit(World.find("quilt-warmth"), 14.0);
+        rest_at(Run.x, this.floor_y + 0.43);
+    }
+
+    fn show() {
+        var trembling: number = 0.0;
+        if this.doing == "thaw" { trembling = sin(this.since * 70.0) * 0.08; }
+        if this.doing == "hold" { trembling = sin(this.since * 90.0) * 0.06; }
+        if this.doing == "curl" { trembling = sin(this.since * 60.0) * 0.03; }
+        this.transform.position.x = this.x + trembling;
+        this.transform.position.y = this.floor_y + this.up;
+        var way: number = 1.0;
+        if this.doing == "curl" || this.doing == "roll" { way = this.facing; }
+        this.transform.scale.x = way;
+        var warmth = this.warm / DRY;
+        if done() { warmth = 1.0; }
+        this.sprite.color_offset = Color(this.glow * 0.5, this.glow * 0.3, this.glow * 0.1, 0.0);
+        this.light2d.intensity = 0.5 + warmth * 0.7 + this.glow * 1.4;
+        this.light2d.color = Color(lerp(0.55, 1.0, warmth), lerp(0.8, 0.68, warmth), lerp(1.0, 0.36, warmth), 1.0);
+        var stage: String = "cold-";
+        if this.warm >= DRY * 0.4 { stage = "half-"; }
+        if done() && this.doing != "thaw" { stage = "warm-"; }
+        Animation.play(this.entity, stage + pose());
+        shadow();
+    }
+
+    // What it will come down on.
+    fn shadow() {
+        let dark = World.find("quilt-shadow");
+        dark.transform.position.x = this.x;
+        var deep: number = 0.0;
+        if over_the_hare() { deep = 0.75; } else if this.up > 1.0 { deep = 0.3; }
+        dark.sprite.tint.a = lerp(dark.sprite.tint.a, deep, 0.2);
+    }
+
+    fn pose() -> String {
+        if this.doing == "rise" {
+            if this.since < 0.45 { return "low"; }
+            if this.since < 0.9 { return "rise"; }
+            return "stand";
+        }
+        if this.doing == "gather" { return "up"; }
+        if over_the_hare() { return "spread"; }
+        if this.doing == "twist" || this.doing == "shake" { return "shake"; }
+        if this.doing == "back" || this.doing == "drift" || this.doing == "thaw" || this.doing == "to_bed" { return "stand"; }
+        if this.doing == "tuck_in" {
+            if this.since < 1.8 { return "stand"; }
+            if this.up > 0.25 { return "rise"; }
+            return "low";
+        }
+        if this.doing == "home" { if this.near > 0.3 { return "tuck"; } else { return "drape"; } }
+        return this.doing;
+    }
+}
+
+// Ice shaken out of the quilt: it hangs a moment, and then it falls.
+script Needle {
+    var falling: number = -1.0;
+    var ground: number = 0.0;
+    var x: number = 0.0;
+
+    fn hang(x: number, y: number, ground: number, wait: number) {
+        this.transform.position.x = x;
+        this.transform.position.y = y;
+        this.x = x;
+        this.ground = ground;
+        this.falling = wait;
+    }
+
+    fn melt() {
+        if this.falling < 0.0 { return; }
+        this.falling = -1.0;
+        Effects.emit(this.entity, 10.0);
+        this.transform.position.y = -400.0;
+    }
+
+    fn update(dt: number) {
+        if this.falling < 0.0 { return; }
+        let p = this.transform.position;
+        if this.falling > 0.0 {
+            this.falling = max(0.0, this.falling - dt);
+            this.transform.position.x = this.x + sin(this.falling * 60.0) * 0.05;
+            return;
+        }
+        this.transform.position.y -= 13.0 * dt;
+        if flared(p.x, p.y, 0.3, 0.7) {
+            Audio.play("audio/melt.wav", 0.3);
+            melt();
+            return;
+        }
+        if p.y < this.ground + 0.6 {
+            Audio.play("audio/shatter.wav", 0.12);
+            melt();
+            return;
+        }
+        if hare_within(p.x, p.y, 0.16, 0.6) && !Run.spared && !Run.dashing { Hare.on(World.find("hare")).knocked(p.x); }
+    }
+}

@@ -31,6 +31,10 @@ fn the_opening_goes_from_waking_to_the_way_back_up_the_well() {
     run.wait(0.2);
     run.press("play");
     for (i, area) in OPENING.iter().enumerate() {
+        if *area == "undercroft" {
+            // Nor is the quilt met here, but in tests/the_quilt.rs.
+            run.saved_before(&[("warmed_quilt", Flag(true))]);
+        }
         run.until_in(&format!("{area}.scene"));
         run.play(i + 1);
         if *area == "watch" {
@@ -60,6 +64,7 @@ fn the_last_of_seven_fires_brings_the_mountain_down_to_the_crossing() {
         spark: true,
         coat: true,
         fires: false,
+        lit: false,
     };
     let mut run = Run::open_area("crossing", [30.5, 40.44, 0.0, 0.0], all).unwrap();
     let lit = ["hearth_11", "hearth_3", "hearth_4", "hearth_5", "hearth_6"];

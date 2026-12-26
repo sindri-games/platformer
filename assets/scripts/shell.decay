@@ -10,6 +10,7 @@
 //   found_flare, _dash, _claws, _spark, _coat
 //   told_flare                    how to use it has been on the screen
 //   warmed_dog                    the miller's dog
+//   warmed_quilt                  the quilt under Hearthwick
 //   heart_A_I, hearts             each heart, and how many
 //   brazier_A_I, lamp_A_I         lit
 //   hearth_A, fire_H              a great hearth; a household's
@@ -134,6 +135,7 @@ shared fn play_song(song: number) {
     if song == 12.0 { Audio.loop("audio/story-green.ogg", 0.6); }
     if song == 13.0 { Audio.loop("audio/story-lake.ogg", 0.6); }
     if song == 14.0 { Audio.loop("audio/story-yard.ogg", 0.6); }
+    if song == 15.0 { Audio.loop("audio/story-covers.ogg", 0.6); }
 }
 
 // Every song stops, and the next is begun afresh.

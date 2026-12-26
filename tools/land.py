@@ -82,6 +82,8 @@ def ground(level):
     top_indoors = np.zeros((H, W), dtype=bool)
     for y in range(H):  # whether the top this pixel hangs from is under a roof
         top_indoors[y] = np.where(below[y] == 0, indoors[y] | (indoors[y - 1] if y else False), top_indoors[y - 1] if y else False)
+    if level.region == "undercroft":  # it does not snow on what is under a village
+        top_indoors = np.ones_like(top_indoors)
     thick = np.where(top_indoors, thick * 0.45, thick)
     snowy = earth & (below < thick)
     at = 4.6 - below / np.maximum(thick, 1) * 4.2 + dither * 1.2

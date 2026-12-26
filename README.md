@@ -45,7 +45,13 @@ more warmth, and ten cinders bring one back.
 Some of what is out there froze while it was still doing what it loved. Nothing
 of that kind is killed: it is warmed through, and afterwards it is somewhere in
 the world, changed. The first is the miller's dog, in the yard of the Icebound
-Mill.
+Mill. The second is the quilt, under Hearthwick, where they all slept in one
+room the last winter: it never did go round, and it is still trying to.
+
+A place can be warmed as well. Under Hearthwick there is a stove nobody lit;
+light it, and the ice goes from the doors and off the water, the lamps catch,
+and the hoist runs up the well again, which is the short way home. Until then
+there are moths going round the lamps. Light a lamp, and they leave off.
 
 What the feet do, for the curious: a jump is higher the longer it is held; it
 still counts a moment after the edge, and is remembered if pressed a moment
