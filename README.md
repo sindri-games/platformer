@@ -73,6 +73,8 @@ the top of a held jump; and a spent dash comes back with the ground.
   who used to, `tools/alive.py` what moves of itself and what the fires
   change, `tools/areas.py` the areas' scenes and `tools/pages.py` the title,
   the map and the other pages.
+- `art/` is for pictures drawn by hand, which go over the drawn ones, and for
+  ground laid from pieces: see [art/README.md](art/README.md).
 - `tools/sounds.py` makes the hare's sounds, and `tools/story_sounds.py` the
   world's, and its music: one lullaby, and what each place has left of it.
 - `src/sim.rs` is the hare's rules a second time, fast enough to search.

@@ -4,6 +4,9 @@ picture, every scene, and what the solver reads.
 
     python3 tools/build.py            # write it all
     python3 tools/build.py --check    # fail if what is there is not what this makes
+    python3 tools/build.py --area road     # only one area's ground and sky: quicker, to look at while drawing
+
+What is in `art/` was drawn by hand, and goes over what is drawn here: see art/README.md.
 """
 
 import argparse
@@ -18,6 +21,7 @@ from PIL import Image
 import alive
 import areas
 import art
+import hand
 import land
 import levels
 import pages
@@ -29,11 +33,17 @@ BORDERS = {"panel": [6, 6, 6, 6], "ice": [6, 6, 6, 6], "thin-ice": [6, 0, 6, 0],
            **{f"ledge-{r}": [8, 0, 8, 0] for r in art.LEDGES}}
 
 
+def grid(name, names):
+    """How many frames across, and down."""
+    rows = 2 if name == "hare" else 3 if name in ("dog", "quilt", "stoker") else len(names) // 16 if name == "map" else 1
+    return len(names) // rows, rows
+
+
 def sheet(name, names, image):
     height, width = image.shape[:2]
-    rows = 2 if name == "hare" else 3 if name in ("dog", "quilt", "stoker") else len(names) // 16 if name == "map" else 1
+    columns, rows = grid(name, names)
     out = {"format_version": 1, "size": [width, height], "anchor": "center",
-           "grid": {"columns": len(names) // rows, "rows": rows, "names": names}}
+           "grid": {"columns": columns, "rows": rows, "names": names}}
     if name in BORDERS:
         out["borders"] = {"": BORDERS[name]}
     return out
@@ -41,18 +51,18 @@ def sheet(name, names, image):
 
 def one_area(level):
     """An area's ground and houses, and the sky over it."""
-    return land.ground(level), land.rooms(level), {} if level.region == "house" else land.backdrop(level.sky)
+    return land.ground(level), land.rooms(level), {} if level.region == "house" else land.backdrop(level.sky) if level.sky in land.SKIES else hand.new_sky(level.sky)
 
 
-def area_pictures(all_levels):
+def area_pictures(hands, all_levels, only=None):
     """Every area's ground and houses, cut up small enough for any phone, and the skies."""
     out = {"mountain": land.colossus(), "eye": land.eye(), "vignette": land.vignette(), "looming": land.looming(), "cloud": land.cloud()}
     side = land.CHUNK * land.TILE
-    with concurrent.futures.ProcessPoolExecutor() as hands:
-        lips = [hands.submit(land.lip, level) for level in all_levels if level.lip]
-        drawn = list(hands.map(one_area, all_levels))
-        for made in lips:
-            out.update(made.result())
+    all_levels = [level for level in all_levels if only in (None, level.slug)]
+    lips = [hands.submit(land.lip, level) for level in all_levels if level.lip]
+    drawn = list(hands.map(one_area, all_levels))
+    for made in lips:
+        out.update(made.result())
     for level, ((ground, bumps), rooms, sky) in zip(all_levels, drawn):
         whole = {f"ground-{level.number}": ground, f"rooms-{level.number}": rooms}
         for name, image in whole.items():
@@ -71,20 +81,31 @@ def area_pictures(all_levels):
     return out, {}
 
 
-def make():
+def make(only=None):
     all_levels = levels.every()
-    pictures, sheets = art.everything(all_levels, ASSETS / "fonts")
-    for made in (area_pictures(all_levels), alive.pictures(), props.everything({s["kind"] for level in all_levels if level.region in areas.BARE for s in level.scenery})):
+    hand.check_ground({level.ground for level in all_levels})
+    with concurrent.futures.ProcessPoolExecutor() as hands:
+        everything = hands.submit(art.everything, all_levels, ASSETS / "fonts")
+        of_areas = area_pictures(hands, all_levels, only)
+        pictures, sheets = everything.result()
+    for made in (of_areas, alive.pictures(), props.everything({s["kind"] for level in all_levels if level.region in areas.BARE for s in level.scenery})):
         pictures.update(made[0])
         for name, (image, names) in made[1].items():
             pictures[name], sheets[name] = image, names
-    pictures["hud-cinder"] = pictures["cinder"][:, :12]
     for name in BORDERS:
         sheets[name] = [name]
+    documents = {**pages.all_pages(all_levels), **{level.slug: areas.area_scene(level, all_levels) for level in all_levels}}
+    grids = {name: grid(name, names) for name, names in sheets.items()}
+    pictures["hud-cinder"] = pictures["cinder"][:, :12]
+    taken = hand.take(pictures, sheets, grids, documents, BORDERS, partly=only is not None)
+    if "cinder" in taken and "hud-cinder" not in taken:
+        pictures["hud-cinder"] = pictures["cinder"][:, : pictures["cinder"].shape[1] // grids["cinder"][0]]
     words = {}
+    if only is None:
+        words["art/LIST.md"] = hand.listing(pictures, grids, sheets, documents, BORDERS, taken, all_levels)
     for name, names in sheets.items():
         words[f"assets/textures/{name}.sheet"] = json.dumps(sheet(name, names, pictures[name]), indent=1) + "\n"
-    for name, document in {**pages.all_pages(all_levels), **{level.slug: areas.area_scene(level, all_levels) for level in all_levels}}.items():
+    for name, document in documents.items():
         words[f"assets/{name}.scene"] = json.dumps(document, indent=1) + "\n"
     for level in all_levels:
         words[f"tests/routes/{level.slug}.json"] = json.dumps(levels.for_the_solver(level)) + "\n"
@@ -102,12 +123,17 @@ def same_picture(path, image):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--check", action="store_true")
-    check = parser.parse_args().check
-    pictures, words = make()
+    parser.add_argument("--area", choices=levels.AREAS, help="only this one's ground and sky; run it whole before committing")
+    asked = parser.parse_args()
+    check = asked.check
+    try:
+        pictures, words = make(asked.area)
+    except hand.Misfit as wrong:
+        sys.exit(f"What is in art/ does not fit:\n{wrong}")
     made = set(pictures) | set(words)
     there = {str(p.relative_to(ROOT)) for folder, kinds in ((ASSETS, ("*.scene", "textures/*")), (ROOT / "tests/routes", ("*.json",)))
              for kind in kinds for p in folder.glob(kind)}
-    stale = sorted(there - made)
+    stale = sorted(there - made) if asked.area is None else []
     if check:
         wrong = [name for name, image in pictures.items() if not same_picture(ROOT / name, image)]
         wrong += [name for name, text in words.items() if not (ROOT / name).exists() or (ROOT / name).read_text() != text]

@@ -11,7 +11,12 @@ how it is made.
   is right and the copy is wrong when they differ.
 - Pictures and scenes are generated: areas are drawn as text in `levels/`, and
   `python3 tools/build.py` makes every picture and scene. Change the source and
-  run it again rather than editing its output.
+  run it again rather than editing its output: anything drawn straight into
+  `assets/textures` is lost the next time.
+- Pictures drawn by hand go in `art/`, and always win over the drawn ones there.
+  Read `art/README.md` before drawing any; `art/LIST.md` is every picture there
+  is. Drawing one there is never a reason to change the script that drew it, a
+  level's shape, or anything in `src/` or `assets/scripts/`.
 - It is one world and one save. What is saved is listed at the top of
   `shell.decay`; `join_saves` there carries over saves from when there were two
   games, and must keep doing so. The opening has nothing to fight and few words, and is
@@ -46,7 +51,7 @@ how it is made.
 - Build against the engine commit in `.sindri-engine`. Move it only with
   `python3 tools/pin_engine.py <commit>`, which updates Cargo.toml too.
 - Before pushing, run `cargo fmt --check`, `cargo clippy --all-targets`,
-  `cargo test`, `python3 tools/build.py --check`, and with the engine's tools
+  `cargo test`, `python3 -m unittest discover -s tools`, `python3 tools/build.py --check`, and with the engine's tools
   at the pinned commit, `decay-lsp --check .` and `sindri project check .`.
 - For engine behaviour, Decay and the scene format, read the engine's
   `AGENTS.md`, `docs/scripting.md` and `decay/LANGUAGE.md` at the pinned commit.

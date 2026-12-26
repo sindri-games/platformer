@@ -4,7 +4,8 @@ A file is `key: value` lines, a line of dashes, the map, a line of dashes, and
 one line for each thing a character cannot say. Every place is in tiles from
 the bottom-left corner of the area; `at` says where that corner is in the world,
 and areas really do join there: an exit must meet its other half exactly.
-`sky` is for one that has another behind it than its region's; `trees: none`
+`sky` is for one that has another behind it than its region's, and `ground` for
+one laid from other pieces in `art/ground`; `trees: none`
 keeps the pines from coming up by themselves; and `prints` are where the
 mountain has stood, each FROM TO Y, trodden down to ice.
 
@@ -147,6 +148,10 @@ class Level:
     @property
     def sky(self):
         return self.keys.get("sky", self.region)
+
+    @property
+    def ground(self):
+        return self.keys.get("ground", self.region)
 
     @property
     def prints(self):

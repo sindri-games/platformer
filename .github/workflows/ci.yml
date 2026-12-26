@@ -83,6 +83,7 @@ jobs:
         working-directory: game
         run: |
           python3 -m pip install --disable-pip-version-check 'pillow==13.0.0' 'numpy==2.5.3'
+          python3 -m unittest discover -s tools
           python3 tools/build.py --check
       - name: Format, lint and test the harness
         working-directory: game
