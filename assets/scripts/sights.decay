@@ -4,6 +4,13 @@ const NARROW: number = 13.0;
 // How wide a strip of the distance is before it meets itself.
 const WIDE: number = 80.0;
 
+// How long the mountain is to be seen going, and how long it is over a step.
+const GOING: number = 95.0;
+const STRIDE: number = 3.4;
+
+// It has put a foot down, this near.
+event Trod(much: number);
+
 // The great bell has rung, and after it something else.
 event Answered();
 
@@ -103,6 +110,9 @@ script Mountain {
     // It is in the south until it gets up, and then in the north, until it has
     // come all the way.
     @export let after: bool = false;
+    // Seen from right behind it: it is a good while going, the first time.
+    @export let strides: bool = false;
+    var gone_on: number = 1.0;
     var here: bool = true;
     var near: number = 1.0;
     var gone_for: number = 0.0;
@@ -118,6 +128,11 @@ script Mountain {
             this.here = up && !Run.called;
             this.near = 1.0 + 0.16 * great_fires();
             if Run.tumbled { this.off_for = 0.0; }
+            if this.strides && !Save.flag("been_2", false) {
+                this.gone_on = 0.4;
+                if Run.tumbled { this.gone_on = 0.0; }
+            }
+            if this.strides { this.off_for = 20.0; }
         }
         if !this.here { this.transform.position.y = -400.0; }
     }
@@ -129,7 +144,7 @@ script Mountain {
         }
         let camera = World.find("Camera").transform.position;
         var size: number = max(1.0, Run.seen / 23.0) * this.near;
-        if this.after { look(); }
+        if this.after && this.gone_on >= 1.0 { look(); }
         // The first time it is seen from here it is still on its way.
         var off: number = 0.0;
         if this.off_for < 12.0 {
@@ -142,6 +157,10 @@ script Mountain {
                 Audio.play("audio/tread.wav", 0.15 + off * 0.5);
             }
         }
+        if this.gone_on < 1.0 {
+            stride(camera, size, dt);
+            return;
+        }
         if this.going { this.gone_for = min(1.0, this.gone_for + dt / 14.0); }
         let t = this.gone_for * this.gone_for * (3.0 - 2.0 * this.gone_for);
         size = size * (1.0 + off * 1.9);
@@ -151,6 +170,31 @@ script Mountain {
         this.transform.position.x = camera.x + (this.at_x - camera.x) * (1.0 - this.keeps) * size + this.walks * t;
         this.transform.position.y = camera.y + (this.low + this.risen + trudge + heave * abs(sign(this.walks))) * size;
         this.transform.scale = Vec3(size, size, 1.0);
+    }
+
+    // Off through the wood, and the ridge, a step at a time. What it treads on
+    // feels it, and so does everything that was standing on that.
+    fn stride(camera: Vec3, size: number, dt: number) {
+        let before = this.gone_on;
+        this.gone_on = min(1.0, this.gone_on + dt / GOING);
+        if before > 0.012 { Run.tumbled = false; }
+        let left = 1.0 - this.gone_on;
+        let t = this.gone_on * GOING / STRIDE;
+        if floor(before * GOING / STRIDE) != floor(t) {
+            let much = 0.12 + left * left * 0.88;
+            Run.shake = max(Run.shake, much * 0.5);
+            Audio.play("audio/tread.wav", 0.1 + much * 0.6);
+            Trod.emit(much);
+        }
+        let near = left * left * left;
+        let grown = size * (1.0 + near * 2.4);
+        // It leans on one side and then on the other.
+        let sway = sin(t * PI);
+        let heave = abs(sway) * (0.3 + near * 1.4) - near * 2.0;
+        this.transform.position.x = camera.x + (this.at_x - camera.x) * (1.0 - this.keeps) * size + (sway * 0.5 - left * 3.0) * grown;
+        this.transform.position.y = camera.y + (this.low + heave) * size;
+        this.transform.rotation_z = sway * 0.018;
+        this.transform.scale = Vec3(grown, grown, 1.0);
     }
 
     // It is looking for the fires, and now and then it blinks.

@@ -41,7 +41,7 @@ MOUNTAIN = {
     "bells": dict(at_x=1000, wide=44, low=1.5, walks=-96, tint=[0.20, 0.42, 0.40, 1]),
     "wick": dict(at_x=400, wide=38, low=1.0, tint=[0.86, 0.78, 1, 1]),
     "watch": dict(at_x=236, wide=46, low=1.6, tint=[0.92, 0.88, 1, 1]),
-    "frost": dict(at_x=-60, wide=26, low=0.6, tint=[0.62, 0.82, 0.92, 1], after=True),
+    "frost": dict(at_x=112, wide=22, low=1.6, tint=[0.62, 0.82, 0.92, 1], after=True, strides=True),
     "crossing": dict(at_x=130, wide=26, low=0.4, tint=[0.62, 0.82, 0.92, 1], after=True),
     "mill": dict(at_x=-40, wide=26, low=0.6, tint=[0.62, 0.82, 0.92, 1], after=True),
 }
@@ -95,13 +95,14 @@ def world(region):
     ]
 
 
-def sky(region, x=0.0, y=0.0, falling=12):
+def sky(region, x=0.0, y=0.0, falling=12, behind=""):
     region = SKY.get(region, region)
-    out = [thing("sky", sprite(f"{region}-sky.png", 40, 25, -40, unlit=True), x, y)]
+    behind = behind or region
+    out = [thing("sky", sprite(f"{behind}-sky.png", 40, 25, -40, unlit=True), x, y)]
     for layer, strip in zip((-30, -28, -26), ("far", "mid", "near")):
         out.append(thing(strip, {}, x, y))
         for i in (-1, 0, 1):
-            out.append(thing(f"{strip}-{i + 1}", sprite(f"{region}-{strip}.png", 80.02, 28, layer, ox=i * 80, unlit=True), parent=strip))
+            out.append(thing(f"{strip}-{i + 1}", sprite(f"{behind}-{strip}.png", 80.02, 28, layer, ox=i * 80, unlit=True), parent=strip))
     if region == "village":  # its windows, and what comes out of its chimneys, once there is a fire under them
         for strip, layer in (("mid", -27), ("near", -25)):
             for what in ("lit", "smoke"):
@@ -119,7 +120,7 @@ def mountain(slug, x=0.0, y=0.0, still=False):
     if slug == "watch":
         parts.update(flecks("speck-puff", rate=0, max=400, lifetime=3.2, speed=2.2, direction=270, spread=70, shape="box", shape_size=[24, 9], gravity=[0, -2.4], drag=0.4, size=0.26, size_end=0.42, layer=-27, colors=[[0.85, 0.9, 1, 0.9], [0.7, 0.76, 0.95, 0]]))
     if not still:
-        parts.update(script("sights", "Mountain", at_x=how["at_x"], low=how["low"], walks=how.get("walks", 0), after=how.get("after", False)))
+        parts.update(script("sights", "Mountain", at_x=how["at_x"], low=how["low"], walks=how.get("walks", 0), after=how.get("after", False), strides=how.get("strides", False)))
     tint = how.get("tint", [1, 1, 1, 1])
     mist = [a * b for a, b in zip((0.2747, 0.3325, 0.5520, 1), tint)]  # the colour of its foot, which goes on down
     out = [thing("mountain", parts, x, y), thing("mountain-foot", sprite("white.png", wide * 0.96, 16, -29, unlit=True, tint=mist), 0, -216 * k - 8 + 0.1, parent="mountain")]
@@ -143,7 +144,7 @@ def area_scene(level, areas):
     # The hare is first, so that everything else sees where it is this step.
     out = [*hare(level), camera([w, outdoors])]
     out[-1]["components"]["sindri.camera"]["vertical_size"] = 13
-    out += [*world(region), *sky(region, falling=8 if region in UNDER else -12 if dug else 12)]  # it does not snow indoors
+    out += [*world(region), *sky(region, falling=8 if region in UNDER else -12 if dug else 12, behind=SKY.get(level.sky, level.sky))]  # it does not snow indoors
     middle = h / 2 if region in UNDER else next(iter(level.braziers), level.hearth or (0, h / 2))[1] + 2.0
     out.append(thing("depths", script("sights", "Depths", middle_y=middle)))
     if level.slug in MOUNTAIN:
@@ -318,6 +319,9 @@ def size_of(image):
     return width * PX, height * PX
 
 
+SHEDS = ("pine-snapped", "pine-snapped-tall", "pine-lean", "pine-whole")  # and what is on them comes off, when the ground shakes
+
+
 def scenery(level):
     out = []
     made = {}
@@ -335,7 +339,11 @@ def scenery(level):
         if s["kind"] == "lantern":
             more["unlit"] = True
             out.append(thing(f"glow-{i}", {**sprite("halo.png", 7, 7, -2, unlit=True, tint=[1, 0.72, 0.36, 0.5]), **light(WARM, 1.2, 5.5)}, s["x"], s["y"] + 0.6))
-        also = script("fall", "Since") if s["kind"] == "wreck" else {}
+        also = script("fall", "Since") if s["kind"] in ("wreck", "lookout-down", "beacon-down") else {}
+        if s["kind"] in SHEDS:
+            also = {**script("alive", "Sheds", up=h * 0.7), **flecks("speck-puff", max=70, lifetime=1.5, speed=0.8, direction=270, spread=70, shape="box", shape_size=[w * 0.7, h * 0.4], offset=[0, h * 0.2], gravity=[0, -5], drag=0.6, size=0.3, size_end=0.14, colors=DUST)}
+        if s["kind"] == "window-lamp":
+            out.append(thing(f"glow-{i}", {**sprite("halo.png", 9, 9, 1, unlit=True, tint=[1, 0.72, 0.36, 0.34]), **light(WARM, 1.7, 9)}, s["x"], s["y"] + 0.9))
         out.append(thing(f"scenery-{i}", {**also, **sprite(f"prop-{s['kind']}{'-bare' if level.region in BARE else ''}.png", w, h, layer, oy=h / 2 - PX, **more)}, s["x"], s["y"], sx=-1 if i % 2 and s["kind"] in ("pine-dead", "trunk-great", "tree-green") else 1))
     return out
 
@@ -471,7 +479,7 @@ def clouds(level):
         out.append(thing(f"cloud-{i}", script("fall", "Cloud", full=full, clear=clear), x, y))
         up = 1 if level.finale else -1  # the way it is come at from
         for k, (dx, dy, layer, wide, thick) in enumerate(((-3, 9, -12, 46, 0.85), (4, 3, 12, 50, 0.8), (-2, -5, 12, 54, 0.95), (3, -8, -11, 54, 1))):
-            out.append(thing(f"bank-{i}-{k}", {**sprite("cloud.png", wide, wide * 14 / 44, layer, unlit=True, tint=[1, 1, 1, thick]), **script("fall", "Drifts", far=1.2 + k * 0.4, pace=0.13 + k * 0.05)}, x + dx, y + dy * up))
+            out.append(thing(f"bank-{i}-{k}", {**sprite("cloud.png", wide, wide * 14 / 44, layer, unlit=True, tint=[1, 1, 1, thick]), **script("fall", "Drifts", far=1.2 + k * 0.4, pace=0.13 + k * 0.05, lifts=up < 0, thick=thick)}, x + dx, y + dy * up))
     for i, s in enumerate(level.lands):
         w, h = size_of(SCENERY[s["kind"]][0]())
         out.append(thing(f"lands-{i}", {**sprite(f"prop-{s['kind']}.png", w, h, 2), **script("fall", "Lands", after=s["after"], spin=-3.0), **flecks("speck-puff", direction=90, spread=130, speed=4, gravity=[0, -9], size=0.3, colors=DUST)}, s["x"], s["y"] + h / 2 - PX))
@@ -498,7 +506,7 @@ def small_things(level):
              "undercroft": ["grass-1"], "meadow": ["turf", "flower-0", "flower-1", "turf", "turf"], "lake": ["crystal-0", "crystal-1", "grass-1"]}[level.region]
     taken = [(s["x"], s["y"]) for s in level.scenery if s["kind"] != "trunk-great"] + level.lamps + level.braziers + [at for at in [level.hearth] if at] + [(g["x"], g["y"]) for g in level.gifts]
     thick = {"meadow": 0.85, "undercroft": 0.06}.get(level.region, 0.34)
-    trees = level.region == "frostwood"
+    trees = level.region == "frostwood" and level.keys.get("trees") != "none"
     out, last, last_tree = [], -9, -9
     for r in range(1, level.height):
         for c in range(level.width):

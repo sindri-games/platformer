@@ -1,7 +1,7 @@
 //! What a player feels in their thumbs, measured on the game itself: how a
 //! jump answers, what is forgiven, and what each thing found adds.
 //!
-//! Most of it is tried on the last flat of the frostwood, by tiles 90 to 103.
+//! Most of it is tried in First Frost, in the yard of the house, by tiles 98 to 105.
 
 use platformer::Run;
 use platformer::sim::{Found, Pad};
@@ -98,7 +98,7 @@ fn a_tap_is_a_hop_and_a_held_jump_is_a_leap() {
 
 #[test]
 fn it_is_at_full_speed_in_a_tenth_of_a_second_and_stops_in_as_little() {
-    let mut run = frost(92.0, 20.43, Found::default());
+    let mut run = frost(99.0, 21.43, Found::default());
     let to_speed = until(&mut run, RIGHT, "at a run", |r| r.shared("vx") > 7.9);
     let to_rest = until(&mut run, REST, "stopped", |r| r.shared("vx") < 0.1);
     assert!(
@@ -109,9 +109,9 @@ fn it_is_at_full_speed_in_a_tenth_of_a_second_and_stops_in_as_little() {
 
 #[test]
 fn a_jump_just_after_the_edge_still_counts_but_not_long_after() {
-    // Off the brink above the first pit, at tile 26.
+    // Off the rim of the first footprint, at tile 34.
     let late = |steps: u32| {
-        let mut run = frost(24.5, 23.43, Found::default());
+        let mut run = frost(32.4, 26.43, Found::default());
         until(&mut run, RIGHT, "off the edge", |r| !grounded(r));
         hold(&mut run, RIGHT, steps);
         let before = run.shared("vy");
@@ -147,10 +147,10 @@ fn there_is_no_dash_until_it_is_found() {
         dash: true,
         ..RIGHT
     };
-    let mut without = frost(92.0, 20.43, Found::default());
+    let mut without = frost(99.0, 21.43, Found::default());
     hold(&mut without, dash, 6);
     assert!(without.shared("vx") < 8.1);
-    let mut with = frost(92.0, 20.43, all());
+    let mut with = frost(99.0, 21.43, all());
     hold(&mut with, dash, 6);
     assert!(with.shared("vx") > 19.0);
 }
@@ -233,15 +233,15 @@ fn the_second_spark_is_one_more_jump_in_the_air() {
 
 #[test]
 fn icicles_cost_warmth_and_give_back_firm_ground() {
-    // Into the icicles at tile 33.
-    let mut run = frost(30.5, 22.43, Found::default());
+    // Off the rim, and into the icicles at tile 35.
+    let mut run = frost(32.4, 26.43, Found::default());
     let warm = run.shared("warmth");
     until(&mut run, RIGHT, "hurt", |r| r.shared("out") > 0.5);
     assert!((run.shared("warmth") - (warm - 1.0)).abs() < 0.01);
     let steps = until(&mut run, REST, "back", |r| r.shared("out") < 0.5);
     assert!(steps < 30, "back in {steps} steps");
     let [x, _] = run.hare();
-    assert!((29.0..33.0).contains(&x), "at {x}");
+    assert!((31.0..35.0).contains(&x), "at {x}");
     hold(&mut run, REST, 60);
     assert!(
         (run.shared("warmth") - (warm - 1.0)).abs() < 0.01,
@@ -262,9 +262,9 @@ fn out_of_warmth_it_gets_up_at_the_last_fire() {
     while run.shared("falls") < 0.5 {
         beat += 1;
         assert!(beat < 3000, "never burnt out");
-        // Over the ledge, then to and fro across the icicles.
-        let x = if run.hare()[0] > 34.0 { -1 } else { 1 };
-        let jump = beat % 30 < 12 && run.hare()[0] > 38.0;
+        // Up out of the footprint, then to and fro across the icicles.
+        let x = if run.hare()[0] > 36.5 { -1 } else { 1 };
+        let jump = beat % 30 < 12 && run.hare()[0] > 43.0;
         hold(&mut run, Pad { x, jump, ..REST }, 1);
     }
     assert!((run.shared("hurts") - hits).abs() < 0.01);
@@ -276,7 +276,7 @@ fn out_of_warmth_it_gets_up_at_the_last_fire() {
 
 #[test]
 fn a_flare_lights_a_fire_from_further_off_than_it_is_lit_by_touch() {
-    // The frostwood's brazier is at 100; its ledge ends short of it.
+    // The brazier in the yard is at 100; this is the door.
     let lit = |found: Found| {
         let mut run = frost(97.9, 21.43, found);
         hold(&mut run, flare(1, 0), 6);

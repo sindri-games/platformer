@@ -28,6 +28,9 @@ how it is made.
 - What is said has to be there to be seen. If a line names a wheel, there is a
   wheel; if a fire is lit, something nearby shows it (`smoke`, `bird … FLAG`,
   `later` in `levels/`). `tests/the_world_answers.rs` holds it to that.
+- Embers lie where there was a fire, not in rows to be collected. First Frost is
+  the pattern: its ground is the mountain's footprints, and what is found there
+  is what its feet uncovered or went round.
 - Nothing that is only there to be looked at may use `Random`: the fights are
   thrown with the same dice. `chance` in `alive.decay` is for that.
 - What is lit changes the place it is in: the stove in the undercroft thaws

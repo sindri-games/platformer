@@ -97,6 +97,40 @@ script Smoke {
     }
 }
 
+// Snow on a bough, or dust on a roof, until the ground jumps.
+script Sheds {
+    @export let up: number = 2.0;
+    var due: number = -1.0;
+    var much: number = 0.0;
+
+    on Trod(much) {
+        // It is felt here a little after it is felt there.
+        this.due = 0.1 + chance(this.transform.position.x) * 0.5;
+        this.much = much;
+    }
+
+    fn update(dt: number) {
+        if this.due < 0.0 { return; }
+        this.due -= dt;
+        if this.due < 0.0 { Effects.emit(this.entity, 4.0 + this.much * 22.0); }
+    }
+}
+
+// Banked, and burning yet. There is less of it once the hare has some.
+script Kiln {
+    var heat: number = 1.0;
+
+    fn update(dt: number) {
+        var wanted: number = 1.0;
+        if Run.can_dash { wanted = 0.55; }
+        this.heat = lerp(this.heat, wanted, 1.0 - exp(-0.8 * dt));
+        let beat = 0.82 + sin(Run.clock * 1.3) * 0.12 + sin(Run.clock * 5.1) * 0.05;
+        this.sprite.tint.a = this.heat * beat;
+        this.light2d.intensity = 1.5 * this.heat * beat;
+        if chance(Run.clock) < 0.05 * this.heat { Effects.emit(this.entity, 1.0); }
+    }
+}
+
 // The windows of Hearthwick, a long way off: a few for each house that is warm,
 // and when the hall is, all of them, and smoke going straight up.
 script Windows {
