@@ -181,8 +181,9 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-walkway-remains | 116×84 | 1 | frames | The Bell Wood | **by hand**  |
 | prop-washing | 84×30 | 1 | frames | The Keeper's House |  |
 | prop-washing-bare | 84×30 | 1 | frames | The Undercroft, Where It Lay |  |
-| prop-well | 50×58 | 1 | frames | Hearthwick | **by hand**  |
+| prop-well | 50×58 | 1 | shape |  | **by hand**  |
 | prop-well-bare | 50×58 | 1 | frames | The Undercroft, Where It Lay |  |
+| prop-well-square | 108×88 | 1 | frames | Hearthwick | **by hand**  |
 | prop-window-lamp | 48×50 | 1 | frames | First Frost | **by hand**  |
 | prop-wreck | 84×30 | 1 | frames | First Frost, The Long Watch | **by hand**  |
 
