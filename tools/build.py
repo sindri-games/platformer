@@ -51,7 +51,9 @@ def sheet(name, names, image):
 
 def one_area(level):
     """An area's ground and houses, and the sky over it."""
-    return land.ground(level), land.rooms(level), {} if level.region == "house" else land.backdrop(level.sky) if level.sky in land.SKIES else hand.new_sky(level.sky)
+    # The house and menu pages still see the snowfield when the road has a sky of its own.
+    sky = areas.SKY.get(level.sky, level.sky)
+    return land.ground(level), land.rooms(level), land.backdrop(sky) if sky in land.SKIES else hand.new_sky(sky)
 
 
 def area_pictures(hands, all_levels, only=None):
@@ -77,7 +79,7 @@ def area_pictures(hands, all_levels, only=None):
                     out[f"{name}-{c}-{r}_n"] = bumps[cut]
         for layer, image in sky.items():
             if image is not None:
-                out[f"{level.sky}-{layer}"] = image
+                out[f"{areas.SKY.get(level.sky, level.sky)}-{layer}"] = image
     return out, {}
 
 
@@ -92,6 +94,9 @@ def make(only=None):
         pictures.update(made[0])
         for name, (image, names) in made[1].items():
             pictures[name], sheets[name] = image, names
+    # Let the road have its own lantern without changing the house or village.
+    pictures["road-lamp"] = pictures["lamp"]
+    sheets["road-lamp"] = sheets["lamp"]
     for name in BORDERS:
         sheets[name] = [name]
     documents = {**pages.all_pages(all_levels), **{level.slug: areas.area_scene(level, all_levels) for level in all_levels}}
