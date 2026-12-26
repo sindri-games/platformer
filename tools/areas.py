@@ -3,6 +3,7 @@ be met there, and what is on the screen over it."""
 
 import numpy as np
 
+import alive
 import dog
 import land
 import quilt
@@ -28,6 +29,8 @@ LOOK = {  # what falls on everything, the colour behind it all, and which song
     "lake": dict(ambient=[0.34, 0.46, 0.76], background=[0.01, 0.03, 0.09, 1], song=13),
 }
 SKY = {"house": "snowfield"}  # the house stands in the snowfield
+TREAD = {"caves": 1, "undercroft": 1, "lake": 1, "works": 3, "meadow": 2}  # snow, stone, grass or iron underfoot, by number
+AIR = {"snowfield": 1, "village": 1, "frostwood": 1, "caves": 2, "undercroft": 2, "lake": 2, "works": 3, "house": 4, "bellwood": 5, "meadow": 6}  # `shell.decay` has their names
 LEDGE = {"caves": "caves", "undercroft": "caves", "lake": "caves", "works": "works", "peak": "peak", "meadow": "meadow"}
 UNDER = ("caves", "works", "undercroft", "lake")  # no sky, and nothing falling out of it
 # Where the mountain is from each place, how big, how low, and how it moves.
@@ -99,6 +102,11 @@ def sky(region, x=0.0, y=0.0, falling=12):
         out.append(thing(strip, {}, x, y))
         for i in (-1, 0, 1):
             out.append(thing(f"{strip}-{i + 1}", sprite(f"{region}-{strip}.png", 80.02, 28, layer, ox=i * 80, unlit=True), parent=strip))
+    if region == "village":  # its windows, and what comes out of its chimneys, once there is a fire under them
+        for strip, layer in (("mid", -27), ("near", -25)):
+            for what in ("lit", "smoke"):
+                for i in (-1, 0, 1):
+                    out.append(thing(f"{strip}-{what}-{i + 1}", sprite(f"{region}-{strip}-{what}.png", 80.02, 28, layer, ox=i * 80, unlit=True, tint=[1, 1, 1, 0]), parent=strip))
     out.append(thing("weather", flecks("speck-spark" if region in ("caves", "works", "lake") else "speck-puff", playing=True, drag=0, layer=falling, glow=True, **WEATHER[region]), x, y))
     return out
 
@@ -146,7 +154,7 @@ def area_scene(level, areas):
     out += cut(level, "ground", 0, lambda c, r: solid_in(level, c, r), normal_map="textures/{}_n.png")
     out.append(thing("ground", {"sindri.physics2d.collider": {"pieces": [box(x + a / 2, y + b / 2, a, b) for x, y, a, b in level.solids]}}))
     out += workings(level, LEDGE.get(region, "frostwood"))
-    out += scenery(level) + people(level) + lights(level) + bells(level) + homes(level) + left_behind(level)
+    out += scenery(level) + people(level) + lights(level) + bells(level) + homes(level) + left_behind(level) + alive.about(level)
     out += met(level) + the_dog(level) + the_quilt(level) + the_stoker(level) + undercroft(level) + braziers(level) + ways_out(level, areas) + zones(level)
     signs = [dict(s, when="") for s in level.signs]
     if level.hearth and level.slug != LAST:
@@ -422,16 +430,24 @@ def zones(level):
             along, up = 5.5 + 16 * t + np.sin(t * 9) * 1.6, -11.0 + 6.4 * t**0.8 + rng.random() * 0.5
             out.append(thing(f"glint-{i}", {**sprite("eye.png", size * 7, size * 7, -24, unlit=True, tint=[1, 0.42, 0.1, 0.8])}, along, up, parent="valley"))
             out.append(thing(f"glint-heart-{i}", sprite("white.png", size * 0.8, size, -23, unlit=True, tint=[1, 0.78, 0.36, 1]), parent=f"glint-{i}"))
-        out.append(thing("looming", {**sprite("looming.png", 27, 68, -14, unlit=True), **flecks("speck-puff", max=300, lifetime=2.4, speed=2.4, direction=270, spread=80, shape="box", shape_size=[24, 40], gravity=[0, -3], drag=0.4, size=0.3, size_end=0.5, layer=-13, colors=DUST)}, 0, -400))
-        for i, along in enumerate((138, 294)):  # as `land.looming` has them, by the pixel
-            out.append(thing(f"near-eye-{i}", sprite("eye.png", 6.75, 3.375, -13, unlit=True, tint=[1, 1, 1, 0]), (along - 216) * PX, (544 - 176 - 226) * PX, parent="looming"))
+        out += looming(0, -400)
         out.append(thing("finale", script("story", "Finale"), *level.finale))
+    if level.slug == LAST:  # behind the last hearth, and a head taller
+        out += looming(level.width / 2 - 1, level.hearth[1] + 1.4, **script("alive", "AtLast"))
     if level.lip:
         out += the_lip(level.lip)
     out += clouds(level)
     # The voice comes last, so that a line begun this step is placed this step.
     out.append(thing("voice", script("voice", "Voice")))
     out += voice_lines()
+    return out
+
+
+def looming(x, y, **who):
+    """The mountain from beside it, and its eyes, wide open."""
+    out = [thing("looming", {**sprite("looming.png", 27, 68, -14, unlit=True), **who, **flecks("speck-puff", max=300, lifetime=2.4, speed=2.4, direction=270, spread=80, shape="box", shape_size=[24, 40], gravity=[0, -3], drag=0.4, size=0.3, size_end=0.5, layer=-13, colors=DUST)}, x, y)]
+    for i, along in enumerate((138, 294)):  # as `land.looming` has them, by the pixel
+        out.append(thing(f"near-eye-{i}", sprite("eye.png", 6.75, 3.375, -13, unlit=True, tint=[1, 1, 1, 0]), (along - 216) * PX, (544 - 176 - 226) * PX, parent="looming"))
     return out
 
 
@@ -516,7 +532,7 @@ def hud(level):
     left = dict(anchor="top_left")
     x, y = level.corner
     out = [
-        thing("hud", script("hud", "Hud", area=level.number, area_x=x, area_y=y, song=LOOK[level.region]["song"], rows=-(-level.height // CELL[1]), named=level.slug != "keeper")),
+        thing("hud", script("hud", "Hud", area=level.number, area_x=x, area_y=y, song=LOOK[level.region]["song"], tread=TREAD.get(level.region, 0), air=AIR.get(level.region, 0), rows=-(-level.height // CELL[1]), named=level.slug != "keeper")),
         thing("thumbs", script("hud", "Thumbs")),
         edges_dark(),
         picture("hud-dark", "white", 6, 2.4, layer=120, tint=[0.008, 0.008, 0.028, 1]),

@@ -15,6 +15,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+import alive
 import areas
 import art
 import land
@@ -73,7 +74,7 @@ def area_pictures(all_levels):
 def make():
     all_levels = levels.every()
     pictures, sheets = art.everything(all_levels, ASSETS / "fonts")
-    for made in (area_pictures(all_levels), props.everything({s["kind"] for level in all_levels if level.region in areas.BARE for s in level.scenery})):
+    for made in (area_pictures(all_levels), alive.pictures(), props.everything({s["kind"] for level in all_levels if level.region in areas.BARE for s in level.scenery})):
         pictures.update(made[0])
         for name, (image, names) in made[1].items():
             pictures[name], sheets[name] = image, names

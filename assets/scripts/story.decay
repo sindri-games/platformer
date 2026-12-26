@@ -174,6 +174,7 @@ script HouseFire {
         if this.lit {
             this.flare = max(0.0, this.flare - dt * 0.35);
             this.light2d.intensity = 1.7 + this.flare * 1.8 + sin(Run.clock * 8.0 + p.x) * 0.1;
+            if hare_within(p.x, p.y + 0.5, 2.6, 0.9) { Run.warm_until = Run.clock + 0.2; }
             return;
         }
         if !hare_within(p.x, p.y + 0.5, 0.7, 0.9) { return; }
@@ -237,6 +238,7 @@ script GreatHearth {
             this.light2d.radius = 13.0 + this.flare * 9.0;
             let was_near = this.near;
             this.near = hare_within(p.x, p.y, 0.7, 0.9);
+            if hare_within(p.x, p.y, 2.6, 0.9) { Run.warm_until = Run.clock + 0.2; }
             if this.near && !was_near { rest_at(p.x, p.y - 0.06); }
             if before < 3.0 && this.since >= 3.0 { Voice.on(World.find("voice")).say("NO FIRE IN HEARTHWICK EVER WENT OUT.", ""); }
             if before < 7.5 && this.since >= 7.5 { Voice.on(World.find("voice")).say("THEY PUT THEM OUT.", ""); }

@@ -69,6 +69,17 @@ state Run {
     // down with the end of the watch.
     var mist: number = 0.0;
     var tumbled: bool = false;
+    // What is underfoot: nought snow, one stone, two grass, three iron; and
+    // until when it is boards instead.
+    var tread: number = 0.0;
+    var boards_until: number = -1.0;
+    // Whether a fire is near enough to fall asleep by, until when; and asleep
+    // whatever the hare may be told.
+    var warm_until: number = -1.0;
+    // Which air this area has; `air` in `shell.decay` has their names.
+    var air: number = 0.0;
+    var dozes: bool = false;
+    var asleep: bool = false;
     // How far the hare's glow shows things, and what the camera is asked for:
     // how much to see, how far up, and until when.
     var reach: number = 0.0;

@@ -20,6 +20,9 @@ script HarePicture {
     var light: Entity = null;
     var flash: number = 0.0;
     var was_ready: bool = true;
+    var foot: number = 0.0;
+    var dozing: number = 0.0;
+    var breath: number = 0.0;
     // Seconds stood still, which is how the glow spreads.
     var still: number = 0.0;
 
@@ -35,7 +38,8 @@ script HarePicture {
         kick(-min(speed, 17.0) * 0.36);
         this.landing = 0.09;
         Effects.emit(this.entity, floor(speed * 0.6));
-        Audio.play("audio/land.wav", min(0.4, speed * 0.022));
+        Audio.play("audio/land.wav", min(0.34, speed * 0.018));
+        Audio.play(underfoot() + "0.wav", min(0.4, speed * 0.026));
         if speed > 16.0 { Run.shake = max(Run.shake, 0.16); }
     }
 
@@ -119,12 +123,29 @@ script HarePicture {
         this.light.light2d.intensity = this.light.light2d.intensity + 0.25;
     }
 
+    // What the hare is running on, as a sound without its number.
+    fn underfoot() -> String {
+        if Run.clock < Run.boards_until { return "audio/step-wood-"; }
+        let kinds = ["snow", "stone", "grass", "iron"];
+        return "audio/step-" + kinds[Run.tread] + "-";
+    }
+
     fn pose(dt: number) {
+        // Left alone by a fire, it does what anything would.
+        if this.still > 0.0 && Run.clock < Run.warm_until && !Run.reading { this.dozing += dt; } else { this.dozing = 0.0; }
         this.landing = max(0.0, this.landing - dt);
         this.flaring = max(0.0, this.flaring - dt);
         let hare = Hare.on(World.find("hare"));
         var clip: String = "idle";
-        if Run.home && Run.grounded {
+        Run.asleep = Run.dozes || this.dozing > 9.0;
+        if Run.asleep {
+            clip = "doze";
+            this.breath += dt;
+            if this.breath > 2.4 {
+                this.breath = 0.0;
+                Effects.emit(World.find("hare-smoke"), 1.0);
+            }
+        } else if Run.home && Run.grounded {
             clip = "proud";
         } else if Run.dashing {
             clip = "dash";
@@ -142,7 +163,8 @@ script HarePicture {
             this.stride += abs(Run.vx) * dt;
             if this.stride > 1.5 {
                 this.stride = 0.0;
-                Audio.play("audio/step.wav", 0.12);
+                this.foot = 1.0 - this.foot;
+                Audio.play(underfoot() + this.foot.fixed(0) + ".wav", 0.15);
                 Effects.emit(this.entity, 1.0);
             }
         } else if this.landing > 0.0 {

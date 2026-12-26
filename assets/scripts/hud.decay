@@ -7,12 +7,18 @@ const WICK: number = 11.0;
 const PEAK: number = 7.0;
 const HARDIEST: number = 14.0;
 
+// How long the end takes, from the last hearth being lit.
+const SEEN_OUT: number = 21.5;
+
 script Hud {
     @export let area: number = 1.0;
     @export let area_x: number = 0.0;
     @export let area_y: number = 0.0;
     @export let song: number = 1.0;
     @export let rows: number = 3.0;
+    // What is underfoot, and what is in the air.
+    @export let tread: number = 0.0;
+    @export let air: number = 0.0;
     // The keeper's house is not named. Coming out of it is, and is the title.
     @export let named: bool = true;
 
@@ -36,6 +42,8 @@ script Hud {
     var watching: bool = false;
 
     fn start() {
+        Run.tread = this.tread;
+        Run.air = this.air;
         var song: number = this.song;
         if this.area == WICK && fire_lit(4.0) { song = 9.0; }
         play_song(song);
@@ -136,8 +144,10 @@ script Hud {
 
     fn go_home(dt: number) {
         this.home_for += dt;
-        if this.home_for > 2.6 { darken(min(1.0, (this.home_for - 2.6) * 1.5)); }
-        if this.home_for > 3.4 {
+        // It may be seen out, or not.
+        if this.home_for > 3.0 && this.home_for < SEEN_OUT && (Action.pressed("jump") || Action.pressed("back")) { this.home_for = SEEN_OUT; }
+        if this.home_for > SEEN_OUT { darken(min(1.0, (this.home_for - SEEN_OUT) * 0.7)); }
+        if this.home_for > SEEN_OUT + 1.8 {
             keep_time();
             Save.set_flag("over", true);
             Scene.unload(area_scene(this.area));

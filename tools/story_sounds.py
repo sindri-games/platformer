@@ -20,7 +20,7 @@ import wave
 
 import numpy as np
 
-from sounds import OUT, RATE, fade, hiss, mix, noise, note, span
+from sounds import OUT, RATE, fade, hiss, mix, noise, note, span, tone
 
 RNG = np.random.default_rng(12)
 
@@ -310,6 +310,47 @@ def music():
     return dict(house=house, road=road, wood=wood, wick=wick, warm=warm, wind=windy, north=north, caves=caves, works=works, peak=peak, under=under, green=green, lake=lake, yard=yard, covers=covers, shift=shift)
 
 
+def airs():
+    """What is to be heard in a place besides its song. Each meets itself."""
+    def now_and_then(long_, sounds):
+        return round_again(hall(mix(long_ + 4, *sounds), 2.6, 0.5, 3200), 4.0)
+
+    def drips():
+        rng = np.random.default_rng(41)
+        falls = [(at, tone(900 * k, 1500 * k, 0.05, 1.4, 1.0) * loud) for at, k, loud in ((float(rng.uniform(0, 25)), float(rng.uniform(0.7, 1.5)), float(rng.uniform(0.15, 0.6))) for _ in range(17))]
+        return now_and_then(26, falls) + circle_noise(26 * RATE, 60, 200) * 0.10
+
+    def iron():
+        # Settling: it has been getting cold for years.
+        ticks = [(at, struck(hz, 0.5, loud)) for at, hz, loud in ((1.3, 1900, 0.12), (1.9, 1700, 0.08), (6.2, 410, 0.2), (9.5, 2100, 0.1), (13.1, 300, 0.24), (13.7, 1500, 0.07), (18.8, 1800, 0.12), (21.0, 520, 0.15))]
+        t = np.arange(24 * RATE) / RATE
+        hum = sum(np.sin(2 * np.pi * hz * t) * k for hz, k in ((55, 0.10), (82.5, 0.05), (110.25, 0.03)))
+        return now_and_then(24, ticks) + hum * (0.8 + 0.2 * np.sin(2 * np.pi * t / 12)) + circle_noise(24 * RATE, 70, 260) * 0.12
+
+    def house():
+        # The wind, from inside; and the boards.
+        t = lambda hz, long_: tone(hz, hz * 1.25, long_, 0.9, 4.0, 1.4) * noise(long_, 9, 40, 0.5, 0.1)[: int(long_ * RATE)]  # noqa: E731
+        return now_and_then(28, [(3.4, t(120, 0.6) * 0.3), (12.0, t(96, 0.9) * 0.35), (12.8, noise(0.1, 200, 1200, 2.4) * 0.12), (22.5, t(140, 0.5) * 0.22)]) + wind(28.0, 1.0, 420) * 0.8
+
+    def wood():
+        # Boughs, and now and then a load of snow off one.
+        t = lambda hz, long_: tone(hz, hz * 0.8, long_, 0.8, 3.0, 1.2) * noise(long_, 8, 30, 0.5, 0.1)[: int(long_ * RATE)]  # noqa: E731
+        return now_and_then(30, [(4.0, t(88, 1.2) * 0.35), (11.6, noise(0.9, 500, 3000, 1.4, 0.2) * 0.16), (12.3, noise(0.3, 90, 600, 2.0, 0.02) * 0.3), (19.3, t(74, 1.5) * 0.35), (25.0, t(102, 0.8) * 0.2)]) + wind(30.0, 0.8, 700)
+
+    def meadow():
+        rng = np.random.default_rng(43)
+        t = np.arange(24 * RATE) / RATE
+        crickets = np.sin(2 * np.pi * 4200 * t) * np.clip(np.sin(2 * np.pi * 19 * t), 0, 1) ** 2 * np.clip(np.sin(2 * np.pi * t / 1.5), 0, 1) ** 3 * 0.035
+        songs = []
+        for at in (2.0, 6.5, 9.0, 14.5, 17.2, 21.0):
+            for k in range(int(rng.integers(2, 6))):
+                hz = float(rng.uniform(2300, 3700))
+                songs.append((at + k * 0.13, tone(hz, hz * float(rng.uniform(0.8, 1.25)), 0.08, 1.2, 1.0) * 0.16))
+        return now_and_then(24, songs) + crickets + wind(24.0, 0.45, 900)
+
+    return dict(wind=lambda: wind(30.0, 1.0, 1000), drips=drips, iron=iron, house=house, wood=wood, meadow=meadow)
+
+
 def effects():
     out = {}
     for i, step in enumerate((0, 2, 3, 4, 7, 9)):
@@ -348,7 +389,14 @@ def effects():
         return (hiss(6.0, 240, 1500) * (0.8 + 0.2 * np.sin(t * 7.3 + np.sin(t * 2.1) * 2)) + hiss(6.0, 1500, 6000) * 0.25 * np.clip(t / 4, 0, 1)) * shape
 
     out["great-bell"], out["answer"], out["eyes"] = great, answer, eyes
-    out["gives"], out["rush"] = gives, rush
+    def sleeps():
+        # In, and a while, and out. It is the size of a mountain and it is not worried about anything.
+        t = span(6.0)
+        drawn = np.clip(np.sin(np.pi * np.clip(t / 2.3, 0, 1)), 0, 1) ** 1.6 * 0.4
+        let_go = np.where(t > 2.7, np.minimum(1, (t - 2.7) / 0.5) * np.clip((6.0 - t) / 2.8, 0, 1) ** 1.6, 0)
+        return hall(hiss(6.0, 110, 700) * drawn + hiss(6.0, 60, 380) * let_go * 1.5 + np.sin(2 * np.pi * np.cumsum(46 - 5 * t / 6) / RATE) * let_go * 0.22, 3.0, 0.3, 1500)
+
+    out["gives"], out["rush"], out["sleeps"] = gives, rush, sleeps
     # A burnt twig on bark: three strokes, and one back.
     out["draw"] = lambda: mix(0.9, *[(at, noise(long_, 900, 5200, 2.2, 0.03) * loud) for at, long_, loud in ((0, 0.16, 0.30), (0.19, 0.12, 0.22), (0.36, 0.22, 0.34), (0.62, 0.10, 0.16))])
     out["lamp"] = lambda: mix(1.4, (0, noise(0.3, 500, 3400, 1.8, 0.02) * 0.5), (0.03, struck(scale(7), 1.3, 0.8)), (0.12, struck(scale(11), 1.2, 0.5)))
@@ -374,12 +422,12 @@ def main():
     for name, make in effects().items():
         if not wanted or name in wanted:
             save(OUT / f"{name}.wav", level_off(make(), 0.85))
-    for name, make in music().items():
-        if wanted and f"story-{name}" not in wanted:
+    for name, make in {**{f"story-{k}": v for k, v in music().items()}, **{f"air-{k}": v for k, v in airs().items()}}.items():
+        if wanted and name not in wanted:
             continue
         with tempfile.NamedTemporaryFile(suffix=".wav") as raw:
-            save(raw.name, level_off(make(), 0.8 if name != "wind" else 0.5))
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw.name, "-map_metadata", "-1", "-fflags", "+bitexact", "-c:a", "libvorbis", "-q:a", "2", str(OUT / f"story-{name}.ogg")], check=True)
+            save(raw.name, level_off(make(), 0.5 if name == "story-wind" or name.startswith("air-") else 0.8))
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw.name, "-map_metadata", "-1", "-fflags", "+bitexact", "-c:a", "libvorbis", "-q:a", "2", str(OUT / f"{name}.ogg")], check=True)
 
 
 __all__ = ["fade", "note"]

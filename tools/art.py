@@ -278,6 +278,8 @@ def hare_poses(lit):
         ("cling", hare(lit, body=(14, 16.5), head=(16.8, 11), stretch=(4.6, 5.4), ears=((-4, -7), (-6, -5)), legs=((2, 3, 5.4, 6), (0, 4, 4.6, 8)), arms=((2.5, -1.5, 6.4, -4), (2, 0, 6, -1)), tail=(-5, 3))),
         ("proud", hare(lit, body=(13, 17), head=(17, 11), ears=((0, -8), (-3, -8)), legs=((1.5, 3, 1.5, 7.5), (-2.5, 3, -3, 7.5)), arms=((3.2, -0.5, 6.5, -5), (-3, -1, -6, -5)), eye="shut")),
         ("puff", puff()),
+        # Down, with its ears along its back and its chin on its feet.
+        *((f"doze-{i}", hare(lit, body=(13, 21.6 - i * 0.6), head=(18.6, 20.4 - i * 0.3), stretch=(6.8, 3.9 + i * 0.6), ears=((-9, 1 - i), (-10, 3 - i)), legs=((2.5, 2, 5, 3.4), (-3, 2, -4, 3.4)), tail=(-7, 0.6), eye="shut")) for i in range(2)),
         # Ears thrown forward, and the fire goes where they point.
         ("flare", hare(lit, body=(12.6, 17.2), head=(18.2, 12.6), stretch=(5.9, 4.2), ears=((8, -5), (7, -2)), legs=((1.5, 3, 2.5, 7), (-3, 3, -5, 7)), arms=((3.5, 1, 7.5, 0.5),), tail=(-6.6, 1), **air)),
     ]

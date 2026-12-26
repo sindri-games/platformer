@@ -103,6 +103,7 @@ def hare(level):
     poses = {"idle": (["idle-0", "idle-1", "idle-0", "idle-1", "idle-0", "idle-3", "idle-0", "idle-2"], 0.42), "run": (run, 0.045)}
     for one in ("jump", "hang", "fall", "land", "dash", "cling", "proud", "flare"):
         poses[one] = ([one], 0.1)
+    poses["doze"] = (["doze-0", "doze-1"], 1.2)
     for key, (frames, pace) in list(poses.items()):
         poses[f"spent-{key}"] = ([f"spent-{f}" for f in frames], pace)
     size = HARE * PX

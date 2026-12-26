@@ -210,6 +210,14 @@
        "seconds_per_frame": 0.1,
        "looping": true
       },
+      "doze": {
+       "frames": [
+        "doze-0",
+        "doze-1"
+       ],
+       "seconds_per_frame": 1.2,
+       "looping": true
+      },
       "spent-idle": {
        "frames": [
         "spent-idle-0",
@@ -292,6 +300,14 @@
         "spent-flare"
        ],
        "seconds_per_frame": 0.1,
+       "looping": true
+      },
+      "spent-doze": {
+       "frames": [
+        "spent-doze-0",
+        "spent-doze-1"
+       ],
+       "seconds_per_frame": 1.2,
        "looping": true
       }
      },
@@ -8375,6 +8391,182 @@
    }
   },
   {
+   "id": "looming",
+   "name": "looming",
+   "transform_3d": {
+    "position": [
+     19.0,
+     107.9,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/looming.png",
+     "size": [
+      27,
+      68
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -14,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/alive.decay",
+     "script": "AtLast",
+     "properties": {}
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 300,
+     "lifetime": 2.4,
+     "lifetime_spread": 0.4,
+     "speed": 2.4,
+     "speed_spread": 0.6,
+     "direction": 270,
+     "spread": 80,
+     "shape": "box",
+     "shape_size": [
+      24,
+      40
+     ],
+     "gravity": [
+      0,
+      -3
+     ],
+     "drag": 0.4,
+     "size": 0.3,
+     "size_end": 0.5,
+     "space": "world",
+     "layer": -13,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "near-eye-0",
+   "name": "near-eye-0",
+   "transform_3d": {
+    "position": [
+     -4.875,
+     8.875,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/eye.png",
+     "size": [
+      6.75,
+      3.375
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -13,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    }
+   },
+   "parent": "looming"
+  },
+  {
+   "id": "near-eye-1",
+   "name": "near-eye-1",
+   "transform_3d": {
+    "position": [
+     4.875,
+     8.875,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/eye.png",
+     "size": [
+      6.75,
+      3.375
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -13,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    }
+   },
+   "parent": "looming"
+  },
+  {
    "id": "voice",
    "name": "voice",
    "transform_3d": {
@@ -9390,6 +9582,8 @@
       "area_x": 1218,
       "area_y": 661,
       "song": 4,
+      "tread": 0,
+      "air": 0,
       "rows": 10,
       "named": true
      }

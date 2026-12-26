@@ -56,6 +56,8 @@ script Hint {
         let p = this.transform.position;
         var wanted: number = 0.0;
         if this.when != "" && !Save.flag(this.when, false) { return; }
+        // Nobody who has come this far has to be told how to walk.
+        if (this.action == "run" || this.action == "jump") && Run.can_dash { return; }
         if abs(Run.x - p.x) < 5.5 && abs(Run.y - p.y) < 6.0 { wanted = 1.0; }
         this.shown = lerp(this.shown, wanted, 1.0 - exp(-7.0 * dt));
         // It is written out as the hare comes near.
