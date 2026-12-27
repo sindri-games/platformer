@@ -260,7 +260,8 @@ script Title {
         Run.called = false;
         Run.undrawn = false;
         Run.warmth = 0.0;
-        Run.cinders = 0.0;
+        Run.fire = Run.fire_most;
+        Run.mending = 0.0;
         Run.time = 0.0;
         to_the_last_fire();
         // Nothing of a place is here, whatever was left to get here.

@@ -76,7 +76,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | blue-flame | 48×28 | 3 × 1: burn-0 to 2 | frames | every area | **by hand**  |
 | brazier | 24×40 | 5 × 1: cold, lit-0 to 3 | frames | First Frost, The Crossing, Glass Hollow, The Long Drip, 11 more | **by hand**  |
 | cat | 30×22 | 6 × 1: wash-0 to 1, creep-0 to 1, crouch-0, pounce-0 | frames | Hearthwick | **by hand**  |
-| cinder | 12×14 | 6 × 1: burn-0 to 5 | frames | First Frost, The Crossing, Glass Hollow, The Long Drip, 11 more | **by hand**  |
+| cinder | 12×14 | 6 × 1: burn-0 to 5 | frames | First Frost, The Crossing, Glass Hollow, The Long Drip, 10 more | **by hand**  |
 | clinker | 30×20 | 9 × 1: walk-0 to 3, ring-0, rush-0 to 1, over-0 to 1 | frames | Cold Works | **by hand**  |
 | coal | 20×20 | 4 × 1: burn-0 to 3 | frames | Glass Hollow, The Long Drip, The Last Hearth | **by hand**  |
 | coal-pile | 60×32 | 3 × 1: dead, lit-0 to 1 | frames | Cold Works | **by hand**  |
@@ -100,7 +100,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | kite | 24×44 | 2 × 1: fly-0 to 1 | frames | The Long Watch | **by hand**  |
 | lamp | 112×110 | 2 × 1: dead, lit | frames | The Keeper's House, The Lamp Road, Hearthwick, the ending page, the title page | **by hand**  |
 | look | 11×11 | 5 × 1: glint-0 to 1, up-0 to 1, more | frames | every area |  |
-| map | 16×12 | 16 × 57: 912 of them, named in assets/textures | size | the map page | one cell of each area to a frame |
+| map | 16×12 | 16 × 56: 896 of them, named in assets/textures | size | the map page | one cell of each area to a frame |
 | moth | 12×12 | 6 × 1: cold-0 to 2, warm-0 to 2 | frames | The Undercroft | **by hand**  |
 | moth-lamp | 16×40 | 2 × 1: dead, lit | frames | The Undercroft | **by hand**  |
 | owl | 34×26 | 7 × 1: sit-0, hark-0, alert-0, fly-0 to 3 | frames | The Bell Wood | **by hand**  |
@@ -256,6 +256,8 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | gift-coat | 24×24 | 1 | shape | First Frost, The Long Drip, Cold Works, The Undercroft, the map page | **by hand**  |
 | gift-dash | 24×24 | 1 | shape | First Frost, The Long Drip, Cold Works, The Undercroft, the map page | **by hand**  |
 | gift-spark | 24×24 | 1 | shape | First Frost, The Long Drip, Cold Works, The Undercroft, the map page | **by hand**  |
+| heart-empty | 16×16 | 1 | shape | every area |  |
+| hud-lantern | 12×16 | 1 | shape | every area |  |
 | icon-dash | 24×24 | 1 | shape | every area | white: it is tinted |
 | icon-flare | 24×24 | 1 | shape | every area | white: it is tinted |
 | icon-jump | 24×24 | 1 | shape | every area | white: it is tinted |
@@ -294,7 +296,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | gift-blue | 24×24 | 1 | shape | First Frost, The Long Drip, Cold Works, The Undercroft, the map page | **by hand**  |
 | grating | 64×10 | 1 | frames | Cold Works | **by hand**  |
 | halo | 112×112 | 1 | frames | every area | white: it is tinted |
-| heart | 16×16 | 1 | frames | every area | **by hand**  |
+| heart | 16×16 | 1 | shape | every area | **by hand**  |
 | heave | 64×224 | 1 | frames | The Last Hearth | **by hand**  |
 | hud-cinder | 12×14 | 1 | shape | every area | **by hand**  |
 | ice | 32×32 | 1 | size | First Frost, The Crossing, Glass Hollow, Cold Works, 9 more | **by hand**  |

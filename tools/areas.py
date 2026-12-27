@@ -288,8 +288,8 @@ def met(level):
     for i, (x, y, a, b) in enumerate(level.draughts):
         out.append(thing(f"draught-{i}", {**sprite("white.png", a, b, 3, unlit=True, shader="shaders/draught.wgsl", shader_params=[a, b, 0, 0]), **script("things", "Draught", half_w=a / 2, half_h=b / 2)}, x + a / 2, y + b / 2))
     for i, (x, y) in enumerate(level.cinders):
-        out.append(thing(f"cinder-{i}", {**sprite("cinder.png#burn-0", 0.75, 0.875, 3, unlit=True), **clips("burn", burn=([f"burn-{(k + i) % 6}" for k in range(6)], 0.09)), "sindri.tags": {"tags": ["cinder"]}, **script("things", "Cinder")}, x, y))
-    out.append(thing("cinder-burst", flecks(glow=True, speed=2.6, lifetime=0.4, size=0.2)))
+        out.append(thing(f"ember-{i}", {**sprite("cinder.png#burn-0", 0.75, 0.875, 3, unlit=True), **clips("burn", burn=([f"burn-{(k + i) % 6}" for k in range(6)], 0.09)), "sindri.tags": {"tags": ["ember"]}, **light(WARM, 0.8, 2.6), **script("things", "Ember", key=f"ember_{level.number}_{i}")}, x, y))
+    out.append(thing("ember-burst", flecks(glow=True, speed=2.6, lifetime=0.4, size=0.2)))
     for i, (x, y) in enumerate(level.hearts):
         out.append(thing(f"heart-{i}", {**sprite("heart.png", 1, 1, 4, unlit=True), **light((1, 0.5, 0.3), 0.9, 3), **script("things", "Heart", key=f"heart_{level.number}_{i}"), **flecks(glow=True, speed=5, lifetime=0.8)}, x, y))
     for i, g in enumerate(level.gifts):
@@ -861,8 +861,11 @@ def hud(level):
         thing("thumbs", script("hud", "Thumbs")),
         edges_dark(),
         picture("hud-dark", "white", 6, 2.4, layer=120, tint=[0.008, 0.008, 0.028, 1]),
-        picture("cinder-track", "white", 0.3, 0.03, 0.205, -0.17, off=True, **left, tint=[0.03, 0.03, 0.1, 0.9]),
-        picture("cinder-bar", "white", 0.29, 0.02, 0.205, -0.17, off=True, **left, tint=[1, 0.42, 0.1, 1]),
+        picture("lantern", "hud-lantern", 0.075, 0.1, 0.09, -0.2, off=True, **left),
+        *(picture(f"lantern-back-{i}", "white", 0.1, 0.034, 0.19 + i * 0.108, -0.205, off=True, **left, tint=[0.03, 0.03, 0.1, 0.9]) for i in range(5)),
+        *(picture(f"lantern-bar-{i}", "white", 0.092, 0.024, 0.19 + i * 0.108, -0.205, layer=100, off=True, **left) for i in range(5)),
+        picture("pieces-back", "heart-empty", 0.24, 0.24, 0, 0.62, off=True),
+        picture("pieces", "heart", 0.24, 0.24, 0, 0.62, layer=100, off=True),
         words("hud-note", "", 0.062, 0, 0.8, EMBER_TEXT, off=True),
         thing("area-title", {}, off=True),
     ]

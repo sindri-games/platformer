@@ -1,7 +1,9 @@
 // What is on the screen over an area, which is as little as can be: warmth when
 // some of it is gone, what has just been found, the name of a place come to for
 // the first time, and the dark between one place and the next.
-const CINDERS_A_WARMTH: number = 10.0;
+// How much of its fire one bar of the lantern is, and how many bars there can be.
+const A_BAR: number = 4.0;
+const BARS: number = 5.0;
 const KEEPER: number = 8.0;
 const WICK: number = 11.0;
 const PEAK: number = 7.0;
@@ -9,6 +11,8 @@ const HARDIEST: number = 14.0;
 
 // How long the end takes, from the last hearth being lit.
 const SEEN_OUT: number = 21.5;
+// How long a heart is shown for, once some of it has been found.
+const PIECES_SEEN: number = 3.4;
 
 script Hud {
     @export let area: number = 1.0;
@@ -26,7 +30,9 @@ script Hud {
     var chime_left: number = 0.0;
     var shown_warmth: number = -1.0;
     var shown_most: number = -1.0;
-    var shown_cinders: number = -1.0;
+    var shown_fire: number = -1.0;
+    var pieces_left: number = 0.0;
+    var told_mend: bool = false;
     var warmth_for: number = 0.0;
     var title_in: number = -1.0;
     var title_left: number = 0.0;
@@ -55,7 +61,7 @@ script Hud {
             this.title_in = 1.4;
         }
         this.shown_warmth = Run.warmth;
-        this.shown_cinders = Run.cinders;
+        this.shown_fire = Run.fire;
         darken(1.0);
     }
 
@@ -192,12 +198,11 @@ script Hud {
 
     // It is only there to be seen when it is not whole, or has just changed.
     fn show_warmth(dt: number) {
-        if this.shown_warmth != Run.warmth || this.shown_most != Run.warmth_most || this.shown_cinders != Run.cinders {
+        if this.shown_warmth != Run.warmth || this.shown_most != Run.warmth_most || this.shown_fire != Run.fire {
             if this.shown_most >= 0.0 { this.warmth_for = 2.5; }
             this.shown_warmth = Run.warmth;
             this.shown_most = Run.warmth_most;
-            this.shown_cinders = Run.cinders;
-            Ui.set_fill(World.find("cinder-bar"), Run.cinders / CINDERS_A_WARMTH);
+            this.shown_fire = Run.fire;
         }
         this.warmth_for = max(0.0, this.warmth_for - dt);
         let shown = !Run.home && !Ashes.flame && (Run.warmth < Run.warmth_most || this.warmth_for > 0.0);
@@ -205,8 +210,43 @@ script Hud {
             World.set_active(World.find("warmth-" + i.fixed(0)), shown && i < Run.warmth);
             World.set_active(World.find("cooled-" + i.fixed(0)), shown && i >= Run.warmth && i < Run.warmth_most);
         }
-        World.set_active(World.find("cinder-track"), shown);
-        World.set_active(World.find("cinder-bar"), shown);
+        show_fire(shown && Run.can_flare);
+        show_pieces(dt);
+        if !shown || this.told_mend || !Run.can_flare || !Run.grounded || Run.fire < A_BAR || Run.warmth >= Run.warmth_most || Run.spared || this.note_left > 0.0 { return; }
+        this.told_mend = true;
+        if Save.flag("mended", false) { return; }
+        if Run.touch { note("STAND AND HOLD FLARE: MEND"); } else { note("STAND AND HOLD C: MEND"); }
+    }
+
+    // The lantern: a bar of it is a warmth, once it is a whole one.
+    fn show_fire(shown: bool) {
+        World.set_active(World.find("lantern"), shown);
+        for i in 0..BARS {
+            let there = shown && i * A_BAR < Run.fire_most;
+            let bar = World.find("lantern-bar-" + i.fixed(0));
+            World.set_active(World.find("lantern-back-" + i.fixed(0)), there);
+            World.set_active(bar, there);
+            if there {
+                let full = clamp((Run.fire - i * A_BAR) / A_BAR, 0.0, 1.0);
+                Ui.set_fill(bar, full);
+                if full >= 1.0 { bar.ui_image.tint = Color(1.0, 0.72, 0.28, 1.0); } else { bar.ui_image.tint = Color(0.78, 0.3, 0.14, 1.0); }
+            }
+        }
+    }
+
+    // A heart is found in thirds, and the third is seen to go in.
+    fn show_pieces(dt: number) {
+        this.pieces_left = max(0.0, this.pieces_left - dt);
+        let shown = this.pieces_left > 0.0;
+        World.set_active(World.find("pieces-back"), shown);
+        World.set_active(World.find("pieces"), shown);
+        if !shown { return; }
+        let up = World.find("hud-note").transform.position.y - 0.18;
+        World.find("pieces-back").transform.position.y = up;
+        World.find("pieces").transform.position.y = up;
+        let had = Run.hearts - 1.0 - floor((Run.hearts - 1.0) / 3.0) * 3.0;
+        let now = clamp((PIECES_SEEN - this.pieces_left - 0.5) * 2.5, 0.0, 1.0);
+        Ui.set_fill(World.find("pieces"), (had + now) / 3.0);
     }
 
     // Squares of sixteen tiles by twelve, as `tools/art.py` cuts the map.
@@ -244,40 +284,37 @@ script Hud {
     }
 
     fn note(words: String) {
-        Ui.set_text(World.find("hud-note"), words);
+        let it = World.find("hud-note");
+        Ui.set_text(it, words);
+        // Clear of the lantern, where the screen is no wider than both.
+        if Viewport.aspect < 1.0 { it.transform.position.y = 0.66; } else { it.transform.position.y = 0.8; }
         this.note_left = 3.2;
     }
 
     fn note_no_more() { this.note_left = min(this.note_left, 0.2); }
 
-    // Cinders taken one after another climb a scale.
-    on CinderTaken(x, y) {
+    // One after another, they climb a scale.
+    on FireBack(x, y, much) {
         this.chime = min(this.chime + 1.0, 8.0);
         this.chime_left = 1.1;
         Audio.play("audio/cinder-" + this.chime.fixed(0) + ".wav", 0.35);
-        let burst = World.find("cinder-burst");
+        let burst = World.find("ember-burst");
         burst.transform.position.x = x;
         burst.transform.position.y = y;
-        Effects.emit(burst, 7.0);
-        if Run.warmth >= Run.warmth_most && Run.cinders >= CINDERS_A_WARMTH - 1.0 { return; }
-        Run.cinders += 1.0;
-        if Run.cinders >= CINDERS_A_WARMTH {
-            Run.cinders = 0.0;
-            Run.warmth = min(Run.warmth_most, Run.warmth + 1.0);
-            Audio.play("audio/rekindle.wav", 0.5);
-        }
+        Effects.emit(burst, 5.0 + much * 2.0);
+        if Run.can_flare { Run.fire = min(Run.fire_most, Run.fire + much); }
     }
 
     on HeartFound() {
+        this.pieces_left = PIECES_SEEN;
         let most = most_warmth();
         if most > Run.warmth_most {
             Run.warmth_most = most;
             Run.warmth = most;
-            note("A HARDIER HARE: ONE MORE BIT OF WARMTH");
+            note("A WHOLE HEART: ONE MORE BIT OF WARMTH");
             return;
         }
-        let more = 3.0 - (Run.hearts - floor(Run.hearts / 3.0) * 3.0);
-        note("A HEART. " + more.fixed(0) + " MORE FOR ANOTHER BIT OF WARMTH");
+        note("A THIRD OF A HEART");
     }
 
     on HearthLit(last) {

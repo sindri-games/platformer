@@ -71,6 +71,7 @@ script Moth {
         let y = this.transform.position.y;
         if flared(x, y, 0.35, 0.35) {
             Hare.on(World.find("hare")).off_the_flare(0.0);
+            FireBack.emit(x, y, OF_A_FOE);
             warmed();
             return;
         }

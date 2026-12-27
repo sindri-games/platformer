@@ -523,9 +523,9 @@ script Stoker {
         var away: number = 6.0;
         if Run.x < this.x { away = -6.0; }
         Hare.on(World.find("hare")).off_the_flare(away);
-        CinderTaken.emit(Run.flare_x, Run.flare_y);
         let open = (this.doing == "draw" && (Run.x - this.x) * this.facing > 0.0) || this.doing == "choke";
         if open && this.swallowed < 3.0 {
+            FireBack.emit(Run.flare_x, Run.flare_y, OF_A_BLOW);
             fed(1.0);
             this.swallowed += 1.0;
             if this.swallowed >= 3.0 && this.doing == "draw" {

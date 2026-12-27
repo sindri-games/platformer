@@ -11,7 +11,7 @@ mountain has stood, each FROM TO Y, trodden down to ice.
 
     #  ground            =  ice a dash melts      -  ledge, solid from above
     ~  thin ice          ^ v < >  icicles         w  freezing water
-    o  cinder            *  heart                 S  spring
+    o  ember             *  heart                 S  spring
     c  coal, a dash back E  frostling             F  chillwisp
     B  brazier           H  the area's hearth     P  where the hare first stands
     %  timber, as solid as the ground            |  ground under a frozen fall, which nothing can hold on to

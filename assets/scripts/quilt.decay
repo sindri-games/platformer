@@ -756,7 +756,7 @@ script Quilt {
             if Run.flares == this.flare_seen || !flared(this.x, middle(), half_wide(), half_tall()) { return; }
             this.flare_seen = Run.flares;
             away_from(this.x);
-            CinderTaken.emit(Run.flare_x, Run.flare_y);
+            FireBack.emit(Run.flare_x, Run.flare_y, OF_A_BLOW);
             warmer(1.0);
             // On its feet, it does not stay to be warmed twice.
             if Bed.part > 1.0 || this.doing != "stand" && this.doing != "gather" { return; }
@@ -773,7 +773,7 @@ script Quilt {
             this.flare_seen = Bed.flare;
             this.had = Bed.warmed;
             away_from(Bed.x);
-            CinderTaken.emit(Run.flare_x, Run.flare_y);
+            FireBack.emit(Run.flare_x, Run.flare_y, OF_A_BLOW);
             warmer(1.0);
             // Twice, and the rest of them are off.
             if this.doing == "rests" { this.more = min(this.more, this.since + 0.55); }
@@ -880,7 +880,7 @@ script Quilt {
         }
         this.up = max(0.0, this.up - dt * 2.2);
         if at(2.4) {
-            Run.warmth = Run.warmth_most;
+            warm_through();
             Audio.play("audio/lamp.wav", 0.4);
             Effects.emit(World.find("quilt-warmth"), 20.0);
         }

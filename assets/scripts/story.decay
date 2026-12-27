@@ -459,7 +459,7 @@ script Finale {
         Save.set_number("rest_x", 8.5);
         Save.set_number("rest_y", 20.43);
         keep_time();
-        Run.warmth = Run.warmth_most;
+        warm_through();
         Run.shake = 1.0;
         Run.tumbled = true;
         Audio.play("audio/rush.wav", 0.7);

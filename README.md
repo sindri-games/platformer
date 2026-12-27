@@ -41,7 +41,13 @@ frost, lights lamps and braziers from a way off, and, aimed below at something,
 throws the hare back up. Once the hare has its dash, a flare melts ice as well.
 
 Touching ice spikes, cold water or a foe costs warmth. Every three hearts is one
-more warmth, and ten cinders bring one back.
+more warmth.
+
+The hare carries its fire in a lantern, and it is what mends it: stand still and
+hold the flare, and a bar of the lantern goes for one warmth. Every fire rested at
+fills it, a flare that warms something gives a little back, and there are embers
+still alight in the snow, a few to a place, that are back after a rest. Going out
+empties it.
 
 Out of warmth, the fire goes home and the hare does not. What wakes at the last
 fire is a flame: it flies, it goes through the dark with little to see by, and it
