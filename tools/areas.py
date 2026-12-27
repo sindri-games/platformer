@@ -233,6 +233,19 @@ def small_one(i, f):
         look["sindri.sprite"]["layer"] = 5
         return [thing(f"{name}-bough", sprite("owl-bough.png", 34 * PX, 10 * PX, -1, oy=-3 * PX), x, y),
                 thing(name, {**look, **feathers, **light((1.0, 0.85, 0.5), 0.3, 1.8, 0.8), **script("foes", "Owl", range=more[0])}, x, y)]
+    if kind == "skates":
+        return [thing(name, {**look, **shards, **script("foes", "Skates", left=more[0], right=more[1])}, x, y)]
+    if kind == "drop":
+        # Its place is the middle of its picture: it hangs under that, and stands on it.
+        look["sindri.sprite"]["offset"][1] = 0
+        return [thing(name, {**look, **shards, **script("foes", "Drop", floor_y=more[0], phase=more[1])}, x, y)]
+    if kind == "snuffer":
+        look["sindri.sprite"]["layer"] = 5
+        soot = flecks("speck-puff", max=50, speed=3, lifetime=0.7, offset=[0, 0.2], direction=90, spread=160, gravity=[0, -2], size=0.3, colors=DUST)
+        return [thing(name, {**look, **soot, **script("foes", "Snuffer", range=more[0])}, x, y)]
+    if kind == "bellows":
+        blast = flecks("speck-puff", max=120, speed=13, lifetime=0.6, direction=0 if more[0] > 0 else 180, spread=16, offset=[more[0] * 1.1, 0.7], gravity=[0, 0], drag=1.2, size=0.3, size_end=0.6, colors=[[0.9, 0.95, 1, 0.5], [0.8, 0.9, 1, 0]])
+        return [thing(name, {**look, **blast, **script("foes", "Bellows", way=more[0], reach=more[1])}, x, y)]
     if kind == "cat":
         return [thing(name, {**look, **shards, **script("foes", "Cat", left=more[0], right=more[1])}, x, y)]
     if kind == "goat":

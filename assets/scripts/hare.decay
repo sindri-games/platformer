@@ -692,6 +692,14 @@ script Hare {
         queue_move();
     }
 
+    // Blown along. A dash goes through it.
+    fn blown(speed: number) {
+        if Run.out || Run.home || this.dash_left > 0.0 { return; }
+        this.vx = speed;
+        publish();
+        queue_move();
+    }
+
     // Borne up by a draught, up to a speed.
     fn borne(push: number, most: number) {
         if this.dash_left > 0.0 || this.vy > most { return; }

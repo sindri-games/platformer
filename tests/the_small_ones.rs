@@ -199,10 +199,10 @@ fn iron_is_not_warmed_from_the_front_but_from_underneath() {
 
 #[test]
 fn flour_goes_up_and_takes_the_next_sack_with_it() {
-    let mut run = there("mill", 144.0, 9.0);
+    let mut run = there("mill", 128.9, 9.0);
     let sacks: Vec<String> = (0..4)
         .map(|i| format!("sack-{i}"))
-        .filter(|name| at(&run, name)[0] > 130.0)
+        .filter(|name| at(&run, name)[0] > 120.0)
         .collect();
     assert_eq!(sacks.len(), 2);
     // Only once one of them has come hopping up.
@@ -216,7 +216,8 @@ fn flour_goes_up_and_takes_the_next_sack_with_it() {
     // There is time to get away from it, and no more than that.
     run.wait(0.2);
     assert!(!gone(&run, &sacks[1]));
-    hold(&mut run, 14, Pad { x: 1, ..STILL });
+    hold(&mut run, 11, Pad { x: 1, ..STILL });
+    run.hold(STILL);
     run.wait(1.2);
     assert!(gone(&run, &sacks[0]), "{:?}", at(&run, &sacks[0]));
     assert!(gone(&run, &sacks[1]), "{:?}", at(&run, &sacks[1]));
@@ -392,4 +393,100 @@ fn the_owl_goes_for_where_it_heard_somebody() {
         flew |= at(&run, &owl)[1] < home[1] - 2.0;
     }
     assert!(flew, "it never flew");
+}
+
+#[test]
+fn the_skates_leap_in_the_middle_and_can_be_let_by_underneath() {
+    // Waiting where they leap: they go over.
+    let mut run = there("crossing", 39.9, 6.0);
+    let (skates, home) = nearest(&run, "skates");
+    let mut high: f32 = 0.0;
+    for _ in 0..60 * 3 {
+        run.advance();
+        let [x, y] = at(&run, &skates);
+        high = high.max(y - home[1]);
+        if x > 42.0 {
+            break;
+        }
+    }
+    assert!(high > 1.5 && !hurt(&run), "{high}");
+    // Anywhere else they do not.
+    let mut run = there("crossing", 34.0, 6.0);
+    run.wait(4.0);
+    assert!(hurt(&run));
+}
+
+#[test]
+fn a_drop_swells_then_stands_where_it_fell_and_goes() {
+    let mut run = there("drip", 38.0, 36.0);
+    let (drop, home) = nearest(&run, "drop");
+    let mut fell = 0.0;
+    for step in 0..60 * 6 {
+        run.advance();
+        if at(&run, &drop)[1] < home[1] - 0.2 {
+            fell = f64::from(step) / 60.0;
+            break;
+        }
+    }
+    assert!(fell > 1.0, "{fell}");
+    run.wait(0.5);
+    assert!(hurt(&run));
+    // Stood clear of, it does nothing, and is gone again.
+    let mut run = there("drip", 39.3, 36.0);
+    run.wait(8.0);
+    assert!(!hurt(&run));
+}
+
+#[test]
+fn the_snuffer_claps_where_the_light_was() {
+    let mut run = later("road", 60.0, 12.0);
+    let (snuffer, _) = nearest(&run, "snuffer");
+    run.wait(1.15);
+    assert!(!hurt(&run), "it did not aim first");
+    run.wait(1.0);
+    assert!(hurt(&run));
+    // Told, and out from under it: then it is down, and can be warmed.
+    let mut run = later("road", 60.0, 12.0);
+    let mut aimed = false;
+    for step in 0..60 * 6 {
+        let [x, y] = at(&run, &snuffer);
+        let down = y < 12.6;
+        aimed |= step > 50;
+        run.hold(Pad {
+            x: if down {
+                i8::from(x > run.hare()[0]) * 2 - 1
+            } else {
+                i8::from(aimed && (x - run.hare()[0]).abs() < 1.6)
+            },
+            flare: down,
+            ..STILL
+        });
+        run.advance();
+        if gone(&run, &snuffer) {
+            assert!(!hurt(&run));
+            return;
+        }
+    }
+    panic!("still there, {:?} {:?}", run.hare(), at(&run, &snuffer));
+}
+
+#[test]
+fn the_bellows_blow_along_and_swallow_a_flare() {
+    let mut run = there("works", 86.5, 4.0);
+    let (bellows, _) = nearest(&run, "bellows");
+    let from = run.hare()[0];
+    run.wait(1.0);
+    assert!((run.hare()[0] - from).abs() < 0.1);
+    run.wait(1.6);
+    assert!(
+        run.hare()[0] > from + 2.0 && !hurt(&run),
+        "{:?}",
+        run.hare()
+    );
+    // A flare in its face as it draws.
+    let mut run = there("works", 85.7, 4.0);
+    run.wait(1.2);
+    flare(&mut run, -1, 0);
+    run.wait(0.2);
+    assert!(gone(&run, &bellows));
 }

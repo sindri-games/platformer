@@ -69,6 +69,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 
 | Picture | One frame | Frames | Keeps | Seen in | |
 |---|---|---|---|---|---|
+| bellows | 38×26 | 5 × 1: rest-0, draw-0 to 1, blow-0 to 1 | frames | Cold Works |  |
 | brazier | 24×40 | 5 × 1: cold, lit-0 to 3 | frames | every area | **by hand**  |
 | cat | 30×22 | 6 × 1: wash-0 to 1, creep-0 to 1, crouch-0, pounce-0 | frames | Hearthwick |  |
 | cinder | 12×14 | 6 × 1: burn-0 to 5 | frames | First Frost, The Crossing, Glass Hollow, The Long Drip, 10 more | **by hand**  |
@@ -79,6 +80,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | crow | 26×22 | 7 × 1: sit, peck, doze, fly-0 to 3 | frames | First Frost, The Crossing, The Icebound Mill, The Keeper's House, 4 more | **by hand**  |
 | dead-coal | 20×20 | 2 × 1: dead, lit | frames | Cold Works | **by hand**  |
 | dog | 64×48 | 24 × 3: 72 of them, named in assets/textures | frames | The Icebound Mill, The Last Hearth, Hearthwick |  |
+| drop | 12×40 | 3 × 1: swell-0, fall-0, stand-0 | frames | The Long Drip |  |
 | finch | 26×22 | 7 × 1: sit, peck, doze, fly-0 to 3 | frames | The Crossing, Glass Hollow, The Long Drip, The Icebound Mill, 3 more | **by hand**  |
 | flare | 40×40 | 4 × 1: burn-0 to 3 | frames | every area | **by hand**  |
 | frostling | 22×20 | 4 × 1: walk-0 to 3 | frames | First Frost, The Crossing, Glass Hollow, The Long Drip, 3 more | **by hand**  |
@@ -98,7 +100,9 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | pike | 28×52 | 3 × 1: swim-0 to 1, leap-0 | frames | Still Water |  |
 | quilt | 128×96 | 28 × 3: 84 of them, named in assets/textures | frames | The Last Hearth, The Undercroft |  |
 | sack | 24×26 | 4 × 1: slump-0, hop-0, lit-0 to 1 | frames | The Icebound Mill |  |
+| skates | 26×20 | 4 × 1: glide-0 to 1, dip-0, leap-0 | frames | The Crossing |  |
 | small | 32×32 | 11 × 1: grass-0 to 2, bush, crystal-0 to 1, valve, boulder, flower-0 to 1, turf | frames | every area | **by hand** each stands on the ground by itself |
+| snuffer | 26×44 | 4 × 1: hang-0, aim-0, clap-0, down-0 | frames | The Lamp Road |  |
 | spirit | 24×28 | 4 × 1: burn-0 to 3 | frames | every area |  |
 | stoker | 128×96 | 28 × 3: 84 of them, named in assets/textures | frames | Cold Works, The Last Hearth |  |
 | wisp | 22×24 | 4 × 1: drift-0 to 3 | frames | Glass Hollow, The Long Drip, Cold Works | **by hand**  |
