@@ -341,8 +341,11 @@ def runs(solid, axis, back):
     return np.moveaxis(out[::-1] if back else out, 0, axis)
 
 
-def lay(image, normal, kit, seed, earth, timber, tiles, depth, below, thick, cap, indoors, dither):
-    """Lays an area's ground from pieces, over what was drawn of it. What there is no piece for stays drawn."""
+def lay(image, normal, kit, seed, earth, timber, tiles, depth, below, thick, cap, indoors, dither, glass=False):
+    """Lays an area's ground from pieces, over what was drawn of it. What there is no piece for stays drawn.
+
+    With `glass`, its timber is the ice of a lake: a picture from the surface down, with nothing lying on it.
+    """
     H, W = earth.shape
     ys, xs = np.mgrid[0:H, 0:W]
     rng = np.random.default_rng(seed + 300)
@@ -375,7 +378,8 @@ def lay(image, normal, kit, seed, earth, timber, tiles, depth, below, thick, cap
         normal[gone] = 0
     if "timber" in kit:
         image[timber, 3] = 0
-        tile(kit["timber"].image, timber)
+        pane = kit["timber"].image
+        over(image, pane, (below if glass else ys) % pane.shape[0], xs % pane.shape[1], timber)
         normal[timber] = 0
     if "wall" in kit:
         wall = kit["wall"].image
@@ -399,14 +403,14 @@ def lay(image, normal, kit, seed, earth, timber, tiles, depth, below, thick, cap
         deep = np.where(timber, cap * 0.45, thick) if thin else np.where(timber & (kind == "top"), cap, h - surface)
         past = earth & timber[np.where(solid, ys - below, 0) % H, xs]  # the floor of a house ends with the house
         for i, one in enumerate(tops):
-            here = where & solid & (below < deep) & (which == i) & ~past
+            here = where & (earth if glass else solid) & (below < deep) & (which == i) & ~past
             over(image, one.image, surface + below, xs % w, here)
             normal[here & (below < h - surface)] = (0, 0.35, 0)
             if surface and not thin:  # and what sticks up out of it
                 lifted = np.zeros((H, W), dtype=np.int32)
                 run = np.full(W, 9999)
                 for y in range(H - 2, -1, -1):
-                    run = np.where(solid[y], 9999, np.where(solid[y + 1] & where[y + 1], 1, np.minimum(run + 1, 9999)))
+                    run = np.where(solid[y], 9999, np.where((earth if glass else solid)[y + 1] & where[y + 1], 1, np.minimum(run + 1, 9999)))
                     lifted[y] = run
                 over(image, one.image, surface - lifted, xs % w, ~solid & (lifted <= surface) & (luck[(xs // w * 31 + (ys + lifted) // TILE * 17) % 997] == i))
     if "end" in kit:
