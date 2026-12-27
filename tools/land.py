@@ -32,7 +32,7 @@ LOOKS = {
     "caves": dict(rock=ramp("081626", "0e2338", "15354b", "214f64", "326f80", "50949c"), stone=15, seed=47, lies=ramp("214f64", "3a7f8c", "6fb3b6", "a9dcd6", "e2f8f0"), deep=0.5),
     "works": dict(rock=ramp("17101f", "24182b", "362436", "4d3441", "694a4b", "8b665a"), stone=12, seed=48, lies=ramp("4d3441", "6d4e4e", "94705f", "bd9a80", "e0c6a8"), deep=0.34),
     "peak": dict(rock=ramp("130f2c", "1e1842", "2e2660", "433a80", "5f55a2", "857ac4"), stone=17, seed=49),
-    "meadow": dict(rock=ramp("1c2433", "2b3643", "3f4c54", "566563", "708073", "8f9d86"), stone=16, seed=51, lies=ramp("2f5a45", "437a4c", "5f9c55", "86bd63", "b4da83")),
+    "meadow": dict(rock=ramp("0d1418", "161f22", "232d2c", "343d36", "4a5142", "646650"), stone=16, seed=51, lies=ramp("16281f", "243d2a", "3a5631", "5a6f38", "87904a")),
     "lake": dict(rock=ramp("07142a", "0d2140", "14335a", "1f4b76", "2f6a92", "4b8fb0"), stone=17, seed=52, glass=True, deep=0.7),
     "undercroft": dict(rock=ramp("0f0e1e", "1a182f", "282442", "3a3459", "514870", "6d6289"), stone=13, seed=50, lies=ramp("2c2647", "3d3560", "544a78", "6f6394", "9186b4"), deep=0.3),
 }
@@ -52,12 +52,17 @@ def ground(level):
     timber_t = np.array([[ch == "%" for ch in row] for row in level.rows])
     earth, timber = big(earth_t), big(timber_t)
     any_solid = earth | timber
-    soften(earth, earth_t | timber_t)
+    soften(earth, earth_t | timber_t, any(e["side"] == "top" for e in level.exits))
     ys, xs = np.mgrid[0:H, 0:W]
     dither = BAYER[ys % 4, xs % 4] - 0.5
 
+    # Over a way up and out the rock goes on; anywhere else it ends at the sky.
+    goes_on = np.zeros(W, dtype=bool)
+    for e in level.exits:
+        if e["side"] == "top":
+            goes_on[max(0, int(e["low"]) - 24) * TILE : (int(e["high"]) + 24) * TILE] = True
     padded = np.pad(any_solid, 40, mode="edge")
-    padded[:40] = False
+    padded[:40] &= np.pad(goes_on, 40, mode="edge")
     depth = depth_in(padded, 34)[40:-40, 40:-40]
     which, edge, lean = stones(rng, W, H, look["stone"], 0.85)
     tone = rng.random(which.max() + 1)[which]
@@ -74,7 +79,7 @@ def ground(level):
     below = np.full((H, W), 999, dtype=np.int32)  # pixels under the nearest open top
     run = np.full(W, 999, dtype=np.int32)
     for y in range(H):
-        open_above = ~any_solid[y - 1] if y else np.ones(W, dtype=bool)
+        open_above = ~any_solid[y - 1] if y else ~goes_on
         run = np.where(any_solid[y], np.where(open_above, 0, np.minimum(run + 1, 999)), 999)
         below[y] = run
     indoors = np.zeros((H, W), dtype=bool)
@@ -150,8 +155,12 @@ def ground(level):
         was, leant = image[stood], normal[stood]
         hand.lay(image, normal, kit, look["seed"], earth, timber, earth_t | timber_t, depth, below, thick, np.broadcast_to(cap, (H, W)), top_indoors, dither)
         image[stood], normal[stood] = was, leant
+    if level.region == "meadow":
+        roots(image, any_solid, rng)
     if not hand.icicles(image, kit, level.rows):
         spikes(image, normal, level)
+    for m in level.meets:
+        turn(image, normal, level, m, earth, below, rng)
     normal[..., 2] = np.sqrt(np.clip(1 - normal[..., 0] ** 2 - normal[..., 1] ** 2, 0.1, 1))
     bumps = blank(W, H)
     bumps[..., :3] = np.round(normal * 127 + 128).astype(np.uint8)
@@ -159,13 +168,30 @@ def ground(level):
     return image, bumps
 
 
-def soften(mask, solid):
+def turn(image, normal, level, meets, earth, below, rng):
+    """What lies on the ground near a way out goes over, in patches, to what lies on the other side of it."""
+    H, W = below.shape
+    lies = LOOKS[meets["region"]].get("lies", SNOW)
+    ys, xs = np.mgrid[0:H, 0:W]
+    a, b, w, h = (n * TILE for n in meets["box"])
+    x, y = xs - a, H - ys - b
+    much = {"left": (w - x) / w, "right": x / w, "top": y / h, "bottom": (h - y) / h}[meets["side"]]
+    inside = (x >= 0) & (x < w) & (y >= 0) & (y < h)
+    patch = smooth_noise(rng, W, 15) * 0.6 + smooth_noise(rng, W, 5) * 0.25 + BAYER[ys % 4, xs % 4] * 0.15
+    thick = 9 + smooth_noise(rng, W, 11) * 8
+    there = inside & earth & (below < thick) & (much * 1.7 > patch)
+    shade = 4.6 - below / thick * 4.2 + (BAYER[ys % 4, xs % 4] - 0.5) * 1.2
+    image[there, :3] = lies[np.clip(np.floor(shade), 0, 4).astype(int)][there]
+    normal[there] = (0, 0.35, 0)
+
+
+def soften(mask, solid, goes_on=False):
     """Rounds the corners of earth, wide at the top as snow lies."""
     rows, columns = solid.shape
     there = lambda r, c: r >= 0 and bool(solid[min(r, rows - 1), min(max(c, 0), columns - 1)])  # noqa: E731
     for r in range(rows):
         for c in range(columns):
-            if not solid[r, c] or there(r - 1, c):
+            if not solid[r, c] or there(r - 1, c) or (goes_on and r == 0):
                 continue
             for side in (-1, 1):
                 if there(r, c + side):
@@ -173,6 +199,23 @@ def soften(mask, solid):
                 for y, wide in enumerate((8, 6, 4, 3, 2, 2, 1, 1)):
                     for x in range(wide):
                         mask[r * TILE + y, c * TILE + (x if side < 0 else 15 - x)] = False
+
+
+def roots(image, solid, rng):
+    """What the ground is held together by, let down over every edge of it."""
+    H, W = solid.shape
+    tops = solid.copy()
+    tops[1:] &= ~solid[:-1]
+    for side in (-1, 1):
+        for y, x in np.argwhere(tops & ~np.roll(solid, -side, axis=1)):
+            if y < TILE or not 12 < x < W - 12:
+                continue
+            for _ in range(9):
+                at, down = x - side * rng.random() * 9, y + 5 + rng.random() * 8
+                colour = rgb(("3a3230", "55463a", "2a4030")[int(rng.random() * 3)])
+                for k in range(int(12 + rng.random() * 40)):
+                    at += side * (0.24 if k < 9 else 0) + (rng.random() - 0.5) * 0.9
+                    put(image, int(at), int(down + k), colour)
 
 
 def overhang(image, solid, indoors, thick, rng, lies):
@@ -214,6 +257,15 @@ def rooms(level):
         there[..., 3] = 255
         if back := hand.pieces(level.ground).get("back"):
             there[...] = back.image[ys % back.image.shape[0], xs % back.image.shape[1]]
+        # Where it opens on the night it has been broken off, not cut.
+        for side, step in ((-1, x - 1), (1, x + w)):
+            if not 0 <= step < level.width:
+                continue
+            torn = np.random.default_rng(x * 100 + y + side)
+            bite = 2 + smooth_noise(torn, ph, 24) * 20 + smooth_noise(torn, ph, 7) * 9
+            shut = np.array([level.rows[level.height - y - h + r][step] in "#%" for r in range(h)]).repeat(TILE)
+            far = xs if side < 0 else pw - 1 - xs
+            there[(far < bite[:, None]) & ~shut[:, None], 3] = 0
     for i, (x, y, w, h) in enumerate(level.rooms):
         pw, ph = w * TILE, h * TILE
         room = blank(pw, ph)
@@ -336,9 +388,9 @@ def rim(image, tops, colour, deep=2):
         image[max(y, 0) : y + deep, x, :3] = rgb(colour)
 
 
-def bare_tree(rng, tall, colour, lean=0.0):
+def bare_tree(rng, tall, colour, lean=0.0, wide=1.1):
     """A dead tree, all its boughs reaching up."""
-    image = Image.new("RGBA", (int(tall * 1.1) + 8, tall + 2))
+    image = Image.new("RGBA", (int(tall * wide) + 8, tall + 2))
     d = ImageDraw.Draw(image)
     colour = (*rgb(colour), 255)
 
@@ -631,21 +683,30 @@ def backdrop(region):
         flattened(rng, near, [(1252, 350, 210)], 60, "0c1c33", "476c86")
         trodden(near, 1252, 350, 210, "0e2440", "234a68", "7fa9bc", 0.02)
     elif region == "meadow":
-        # The one place the winter has not been: the light before a morning.
-        sky = wash(640, 400, ["2a3566", "3f4a80", "5f6398", "8a7ba6", "b793aa", "dcaeac", "f0c8ae", "f8dcb8"])
-        stars(sky, rng, 90)
-        a, b, c = heights(rng, 176, 60, 256), heights(rng, 128, 34, 160), heights(rng, 74, 30, 160, 0.1)
-        far = fall(a, "6b6a98", "c0a4b4", 120)
-        rim(far, a, "e6bfb4", 2)
-        mid = fall(b, "5f8a80", "a8b8a0", 90)
-        firs(rng, mid, b, 40, 24, ["44706a", "557f72", "8fb08c"])
-        bank_up(mid, fall(b, "5f8a80", "a8b8a0", 90), b)
-        near = fall(c, "3c6a56", "6f9a72", 80)
-        rim(near, c, "9cc47e", 3)
-        for x in (90, 380, 640, 1010):
-            leafy = green_tree(rng, 84, dim=True)
-            paste(near, leafy, x, H - int(c[x + 30]) - 80)
-        bank_up(near, fall(c, "3c6a56", "6f9a72", 80), c, "9cc47e")
+        # Where it slept: a bed pressed into the hills, the same night over it,
+        # snow on the rim all round, and what came up in the dark underneath.
+        sky = wash(640, 400, ["070d1c", "0a1526", "102334", "1a3842", "2b5150", "456d5c", "688a68", "8aa474"])
+        stars(sky, rng, 260)
+        moon(sky, 470, 96, 15, 5)
+        a, b, c = heights(rng, 226, 64, 160), heights(rng, 168, 44, 128), heights(rng, 104, 34, 160, 0.2)
+        far = fall(a, "1d3344", "3d5f57", 120)
+        # Snow on the shoulders of it, coming down in the folds as far as the warmth lets it.
+        ys, xs = np.mgrid[0:H, 0:W]
+        down = ys - (H - a)[None, :]
+        reach = 3 + smooth_noise(rng, W, 32, True)[(xs + ys // 2) % W] * 22 + smooth_noise(rng, W, 11, True)[(xs - ys // 3) % W] * 12 - 8
+        snow = (down >= 0) & (down + BAYER[ys % 4, xs % 4] * 5 < reach)
+        far[snow, :3] = rgb("7f9bb0")
+        far[snow & (down < reach * 0.4), :3] = rgb("a9bfd0")
+        firs(rng, far, a, 24, 34, ["15273a", "1d3344", "6f8a9e"])
+        mid = fall(b, "142a2f", "35563f", 100)
+        splinters(rng, mid, b, [(40, 420), (620, 1180)], 64, 30, "10232a", "3b5a4c")
+        bank_up(mid, fall(b, "142a2f", "35563f", 100), b, "3f5f3f")
+        near = fall(c, "0a181c", "1f3a2c", 90)
+        for x, lean in ((70, 0.5), (330, 0.7), (560, -0.6), (840, 0.45), (1080, -0.75)):
+            tree = bare_tree(rng, 96, "0c191d", lean)
+            shaggy(rng, tree, ("1d3a2c", "2f5237"))
+            paste(near, tree, x, H - int(c[(x + 40) % W]) - 88)
+        bank_up(near, fall(c, "0a181c", "1f3a2c", 90), c, "33502f")
     elif region == "lake":
         sky = wash(640, 400, ["030a18", "051022", "08182f", "0c2340", "123252", "1a4566"])
         far, mid, near = (cavern(rng, W, H, *shade, high, tall) for shade, high, tall in ((("0c2340", "1f4f78"), 74, 120), (("081a32", "2a6a94"), 52, 104), (("051022", "3f8fb8"), 30, 84)))
@@ -689,22 +750,41 @@ def clouds(rng, tops):
     return image
 
 
-def green_tree(rng, tall, dim=False):
-    """A tree with its leaves on, of which there are not many."""
-    wide = int(tall * 1.05)
-    image = blank(wide, tall)
-    bark = rgb("3d4a44" if dim else "4a3438")
-    leaves = ramp("3f6f58", "528468", "6b9a78") if dim else ramp("2f5f48", "3f7d4e", "5f9f55", "8cc268", "c0e08c")
-    mid = wide / 2
-    for y in range(int(tall * 0.42), tall):
-        half = 1.4 + tall / 26 * (0.6 + ((y / tall) - 0.42) ** 2 * 3)
-        image[y, int(mid - half) : int(mid + half) + 1] = (*bark, 255)
-    ys, xs = np.mgrid[0:tall, 0:wide]
-    for _ in range(26):
-        at, r = (mid + (rng.random() - 0.5) * wide * 0.62, tall * (0.12 + rng.random() * 0.42)), tall * (0.1 + rng.random() * 0.08)
-        far = np.hypot(xs - at[0], (ys - at[1]) * 1.15)
-        lit = len(leaves) * (0.62 - ((ys - at[1]) + (xs - at[0]) * 0.5) / r * 0.3) + (BAYER[ys % 4, xs % 4] - 0.5) * 1.4
-        image[far < r] = np.concatenate([leaves[np.clip(lit, 0, len(leaves) - 1).astype(int)], np.full((tall, wide, 1), 255)], axis=2).astype(np.uint8)[far < r]
+def shaggy(rng, image, mosses):
+    """Moss on the upper side of every bough, and hanging in threads from under it."""
+    tall, wide = image.shape[:2]
+    wood = image[..., 3] > 0
+    tops = np.argwhere(wood & ~np.roll(wood, 1, axis=0))
+    for y, x in tops:
+        if rng.random() < 0.6:
+            image[max(y - 1, 0) : y + 1, x] = (*rgb(mosses[int(rng.random() * len(mosses))]), 255)
+    unders = np.argwhere(wood & ~np.roll(wood, -1, axis=0))
+    for y, x in unders:
+        if rng.random() < 0.13:
+            for k in range(1, 3 + int(rng.random() * 11)):
+                if y + k < tall and not wood[y + k, x]:
+                    image[y + k, x] = (*rgb(mosses[0]), 255)
+
+
+def green_tree(rng, tall):
+    """One that was lain on, and grew anyway: bent over, bare for the most part, and what is green on it is not leaves."""
+    image = bare_tree(rng, tall, "2b2a33", 0.3, 2.2)
+    wood = image[..., 3] > 0
+    lit = wood & ~np.roll(wood, 1, axis=1)
+    image[lit, :3] = rgb("4d4a50")
+    shaggy(rng, image, ("35532f", "4f6d38", "71833f"))
+    high, wide = image.shape[:2]
+    ys, xs = np.mgrid[0:high, 0:wide]
+    ends = np.argwhere(wood & (ys < high * 0.62))
+    leaves = ramp("1b3329", "2a4a30", "3f6236", "61793b", "8b9549")
+    for _ in range(11):
+        y, x = ends[int(rng.random() * len(ends))]
+        r = tall * (0.045 + rng.random() * 0.05)
+        far = np.hypot((xs - x) * 0.62, ys - y) + (BAYER[ys % 4, xs % 4] - 0.5) * 3
+        shade = np.clip(2.4 - (ys - y) / r * 1.7 + (BAYER[ys % 4, xs % 4] - 0.5) * 1.6, 0, 4).astype(int)
+        there = far < r
+        image[there, :3] = leaves[shade][there]
+        image[there, 3] = 255
     return image
 
 

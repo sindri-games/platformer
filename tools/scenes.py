@@ -2,7 +2,7 @@
 them, and `pages.py` the title, the map and the rest."""
 
 from art import HARE
-from levels import AREAS, LEDGE_THICK, arrival, groups
+from levels import AREAS, LEDGE_THICK, arrival, groups, met_at
 
 PX = 1 / 16
 GROUND, HARE_BIT, ICE_BIT, LEDGE_BIT = 1, 2, 8, 16
@@ -131,6 +131,15 @@ def nine(texture, w, h, layer, **more):
     return sprite(f"{texture}.png", w, h, layer, draw="sliced", border_scale=PX, **more)
 
 
+LEDGE = {"caves": "caves", "undercroft": "caves", "lake": "caves", "works": "works", "peak": "peak", "meadow": "meadow"}
+
+
+def ledge_of(level, x, y, usual):
+    """What a ledge there is made of, which by a way out may be what they are made of beyond it."""
+    met = met_at(level, x, y)
+    return LEDGE.get(met, "frostwood") if met else usual
+
+
 def workings(level, region):
     """What there is to stand on, slip off and fall into, but for the ground itself."""
     out = []
@@ -144,7 +153,7 @@ def workings(level, region):
     for i, (x, y, a, b) in enumerate(water_bodies(level)):
         out.append(thing(f"water-{i}", sprite("white.png", a, b, 7, shader="shaders/water.wgsl", shader_params=[a, b, 0, 0]), x + a / 2, y + b / 2))
     for i, (x, y, a) in enumerate(level.ledges):
-        out.append(thing(f"ledge-{i}", {**nine(f"ledge-{region}", a, 0.75, 1, oy=LEDGE_THICK / 2 + 1.5 * PX - 0.375), "sindri.tags": {"tags": ["ledge"]},
+        out.append(thing(f"ledge-{i}", {**nine(f"ledge-{ledge_of(level, x + a / 2, y, region)}", a, 0.75, 1, oy=LEDGE_THICK / 2 + 1.5 * PX - 0.375), "sindri.tags": {"tags": ["ledge"]},
                                         "sindri.physics2d.collider": {"pieces": [box(0, 0, a, LEDGE_THICK, LEDGE_BIT)]}, **one_way()}, x + a / 2, y - LEDGE_THICK / 2))
     for i, (x, y, a) in enumerate(level.thin):
         out.append(thing(f"thin-{i}", {**nine("thin-ice", a, 0.75, 1, oy=LEDGE_THICK / 2 - 0.375), "sindri.tags": {"tags": ["ledge"]},

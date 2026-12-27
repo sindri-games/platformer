@@ -23,13 +23,13 @@ ICE = {"w": rgb("f4fdff"), "l": rgb("c4ecf7"), "m": rgb("86c9e6"), "b": rgb("4f8
 LEDGES = {
     "frostwood": ("6d4a4a", "9a6c5a", "3f2a3c", "f2f8ff"), "caves": ("3f7d8c", "6fb6b8", "1f4458", "dff6f6"),
     "works": ("a8623f", "e09a58", "5a3034", "e8d3c4"), "peak": ("6a5fae", "9d94dc", "3b3272", "fbf6ff"),
-    "meadow": ("7a5a48", "ab8262", "46323a", "8fbf6a"),
+    "meadow": ("4e4038", "75614c", "2a2428", "5a6f38"),
 }
 # On the map: rock, its edge, and the air.
 TONES = {
     "frostwood": ("5a6796", "cfdcf5", "232a52"), "caves": ("2f6b78", "9adbe0", "10283a"), "works": ("7d5350", "d8b08c", "2f1f33"), "peak": ("6d61ab", "f2ecff", "2a2354"),
     "house": ("4c5a92", "d6e0f8", "20264c"), "snowfield": ("4c5a92", "d6e0f8", "20264c"), "bellwood": ("3f6f80", "bfe0e0", "16303e"), "village": ("5b569c", "dcd4f6", "26214a"),
-    "watch": ("5c5ca4", "e2defa", "24224e"), "undercroft": ("554a78", "a99cc4", "1c1830"), "meadow": ("5c7a58", "c3e39a", "24382f"), "lake": ("2c5f86", "a5e4f4", "0f2440"),
+    "watch": ("5c5ca4", "e2defa", "24224e"), "undercroft": ("554a78", "a99cc4", "1c1830"), "meadow": ("4a5e44", "a3b06a", "17251f"), "lake": ("2c5f86", "a5e4f4", "0f2440"),
 }
 
 
@@ -613,6 +613,15 @@ def speck(kind):
     return image
 
 
+def seep():
+    """Another place's light coming in by a way out, as fine as everything else is."""
+    ys, xs = np.mgrid[0:512, 0:512]
+    glow = np.clip(1 - np.hypot(xs - 255.5, ys - 255.5) / 256, 0, 1) ** 1.6
+    image = np.full((512, 512, 4), 255, dtype=np.uint8)
+    image[..., 3] = np.clip(np.floor(glow * 14 + (BAYER[ys % 4, xs % 4])) / 14 * 255, 0, 255)
+    return image
+
+
 def halo():
     """A glow, going out in rings of fewer and fewer specks."""
     image = blank(112, 112)
@@ -814,7 +823,7 @@ def everything(levels, fonts):
     sheet("wisp", wisp(), [f"drift-{i}" for i in range(4)])
     sheet("small", small_things(), ["grass-0", "grass-1", "grass-2", "bush", "crystal-0", "crystal-1", "valve", "boulder", "flower-0", "flower-1", "turf"])
     out.update({"heart": heart(), "toadstool": toadstool(), "ice": ice_block(),
-                "thin-ice": thin_ice(), "slab": slab(), "halo": halo(), "panel": panel(),
+                "thin-ice": thin_ice(), "slab": slab(), "halo": halo(), "seep": seep(), "panel": panel(),
                 "logo": logo(fonts / "PixelifySans.ttf")})
     rng = np.random.default_rng(12)
     out["pine"] = pine(76, ["1c2550", "2c3a70", "d3e2f8"], rng)

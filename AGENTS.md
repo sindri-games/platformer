@@ -33,6 +33,11 @@ how it is made.
   everything there keeps one breath, `BREATH` in `tools/levels.py`, `BREATHS` in
   `peak.decay` and again in `src/sim.rs`, and each of the three helpers has a
   way round for whoever left them frozen. `journey.txt` goes up both ways.
+- One area turns into the next: `meets` in `levels/` lets the snow, the light and
+  what grows over a border from both sides of it. A way up or down is a hole in
+  something, never open sky. `tools/test_levels.py` holds the world to both.
+- Where It Lay is a place, not a dream: the bed of the mountain, wet, dark and
+  green under the same night as everywhere else.
 - What is far away keeps still. The strips of a sky give a little up and down
   and never slide when the camera sees more; `tests/the_distance_keeps_still.rs`
   measures it over whole climbs.
