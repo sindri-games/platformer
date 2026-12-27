@@ -8,7 +8,7 @@ import math
 
 import numpy as np
 
-from pixels import blank, line, outline, put, rect, rgb
+from pixels import blank, ellipse, line, outline, put, rect, rgb
 
 WIDE, TALL = 64, 48
 LINE = {"cold": rgb("22376e"), "half": rgb("2c2a4e"), "warm": rgb("33202f")}
@@ -156,6 +156,72 @@ def poses(stage):
     out["look-0"] = d(**lying, head=(48, 27), ear=(-3, 7), tail=((12, 38), (4, 34)))
     out["look-1"] = d(**lying, head=(48, 27.6), jaw=1, ear=(-3, 7), tail=((12, 38), (3, 42)))
     return out
+
+
+def link():
+    """Two links of what it is tied with, one seen from its edge."""
+    dark, plain, lit = rgb("23284a"), rgb("8a93b8"), rgb("dfe8fb")
+    image = blank(12, 7)
+    rect(image, 1, 1, 6, 5, plain)
+    rect(image, 1, 1, 6, 1, lit)
+    image[2:5, 3:6] = 0
+    rect(image, 5, 3, 6, 1, lit)
+    return outline(image, dark)
+
+
+def post():
+    """What it is tied to, as far up as it breaks."""
+    image = blank(16, 18)
+    rect(image, 3, 4, 10, 14, rgb("6b4a4c"))
+    rect(image, 3, 4, 3, 14, rgb("946860"))
+    rect(image, 10, 4, 3, 14, rgb("452f40"))
+    for x, up in ((3, 2), (5, 4), (7, 1), (9, 3), (11, 2)):
+        rect(image, x, 4 - up, 2, up, rgb("d9b98c"))
+    rect(image, 2, 9, 12, 3, rgb("7d86ab"))  # the ring's band
+    rect(image, 2, 9, 12, 1, rgb("dfe8fb"))
+    return outline(image, rgb("1b1a33"))
+
+
+def post_top():
+    image = blank(16, 26)
+    rect(image, 3, 5, 10, 19, rgb("6b4a4c"))
+    rect(image, 3, 5, 3, 19, rgb("946860"))
+    rect(image, 10, 5, 3, 19, rgb("452f40"))
+    for x, down in ((3, 1), (6, 2), (9, 1)):
+        rect(image, x, 23, 2, down, rgb("d9b98c"))
+    rect(image, 2, 2, 12, 4, rgb("dce9fb"))
+    rect(image, 2, 5, 12, 1, rgb("9db6df"))
+    for y in (12, 13, 17, 18):  # gnawed, on the one side, for a long time
+        rect(image, 11, y, 2, 1, rgb("d9b98c"))
+    return outline(image, rgb("1b1a33"))
+
+
+def eyes():
+    image = blank(16, 9)
+    for x in (2, 9):
+        rect(image, x, 3, 5, 3, rgb("7fd8ff"))
+        rect(image, x + 1, 3, 3, 3, rgb("f4ffff"))
+        line(image, x, 2, x + 4, 3 if x == 2 else 2, rgb("7fd8ff"), 1)
+    return image
+
+
+def bowl():
+    """What it was fed from, with the snow in it."""
+    image = blank(22, 11)
+    rect(image, 3, 4, 16, 6, rgb("6f7aa3"))
+    rect(image, 2, 7, 18, 3, rgb("59628c"))
+    rect(image, 3, 4, 16, 1, rgb("aab6d8"))
+    ellipse(image, 11, 4, 7, 2.6, rgb("eef6ff"))
+    return outline(image, rgb("1b1a33"))
+
+
+def clawed():
+    """Where it stood up against something, more than once."""
+    image = blank(30, 30)
+    for i, (x, y, long_) in enumerate(((3, 2, 17), (8, 0, 21), (13, 1, 20), (18, 4, 15), (9, 14, 14), (14, 13, 16), (20, 15, 12))):
+        line(image, x, y, x + 5 + i % 2, y + long_, rgb("0e0f24"), 2)
+        line(image, x + 1, y, x + 6 + i % 2, y + long_, rgb("7f8bb4"), 1)
+    return image
 
 
 KINDS = list(poses("warm"))

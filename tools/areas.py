@@ -268,6 +268,19 @@ def the_dog(level):
            thing("dog-warmth", flecks(glow=True, max=90, speed=5, lifetime=0.8, shape_size=[1.2, 0.7], offset=[0, 1.1]), parent="dog"),
            thing("frost-run", {**sprite("frost-run.png", 1.75, 1.25, 5, oy=0.6), **light((0.55, 0.8, 1.0), 0.9, 2.6, 0.5), **script("dog", "FrostRun"),
                                **flecks("speck-shard", speed=3, lifetime=0.4, offset=[0, 0.2], gravity=[0, -9], size=0.26, colors=FROST)}, x, y - 400)]
+    post = level.dog["post"]
+    dust = flecks("speck-puff", max=90, direction=90, spread=120, speed=4, lifetime=0.6, shape="box", shape_size=[0.8, 0.2], offset=[0, 0.2], gravity=[0, -7], size=0.32, size_end=0.1, colors=DUST)
+    splinters = flecks("speck-shard", max=60, direction=90, spread=130, speed=5, lifetime=0.8, shape_size=[0.6, 0.8], offset=[0, 1], gravity=[0, -14], size=0.26, colors=[[0.85, 0.72, 0.55, 1], [0.42, 0.29, 0.27, 0]])
+    out += [{**out[2], "id": "frost-run-1", "name": "frost-run-1"},
+            thing("dog-breath", flecks("speck-puff", speed=0.7, lifetime=1.1, direction=70, spread=30, offset=[1.4, 0.6], gravity=[0, 0.6], size=0.2, size_end=0.44, colors=[[0.8, 0.88, 1, 0.5], [0.7, 0.8, 1, 0]]), parent="dog"),
+            thing("dog-eyes", {**sprite("dog-eyes.png", 16 * PX, 9 * PX, 12, unlit=True, tint=[1, 1, 1, 0]), **light((0.5, 0.85, 1.0), 0, 4, 1.0)}, x, -400),
+            thing("dog-post", {**sprite("dog-post.png", 16 * PX, 18 * PX, 3, oy=9 * PX - PX), **splinters, **script("chain", "Post")}, post, y),
+            thing("dog-post-top", sprite("dog-post-top.png", 16 * PX, 26 * PX, 3), 0, 1 + 13 * PX - PX, parent="dog-post"),
+            thing("chain-dust", dust, x, -400),
+            thing("chain", script("chain", "Chain", floor_y=y + 0.1, ring_y=y + 0.62)),
+            thing("whiteout", {**sprite("white.png", 1, 1, 10, unlit=True, shader="shaders/storm.wgsl", shader_params=[0, 0, 7.4, 0]), **script("chain", "Whiteout")}, x, y),
+            words("foe-name", "THE MILLER'S DOG", 0.1, 0, 0.46, PALE, off=True)]
+    out += [thing(f"link-{i}", sprite("chain-link.png", 12 * PX, 7 * PX, 6), post, y) for i in range(14)]
     for i, (at, wide, tall) in enumerate(((left + 0.5, 1, 6), (right + 1, 2, 9))):
         # Down, it is in the ground, and behind it.
         out.append(thing(f"rime-{i}", {**nine("ice", wide, tall, -1), "sindri.physics2d.collider": {"pieces": [box(0, 0, wide, tall)]}, **script("dog", "Rime", tall=tall),
@@ -397,6 +410,8 @@ def on_the_mountain(level):
     for x, y, w, h in level.storms:
         out.append(thing("storm-at", {}, x + w / 2, y + h / 2))
         out.append(thing("storm", {**sprite("white.png", 1, 1, 10, unlit=True, shader="shaders/storm.wgsl", shader_params=[0, 0, 6.5, 0]), **script("peak", "Storm", half_w=w / 2, half_h=h / 2)}, x, y))
+    for i, (x, y, w, h, loud) in enumerate(level.howls):
+        out.append(thing(f"howl-{i}", script("chain", "FarHowl", half_w=w / 2, half_h=h / 2, loud=loud), x + w / 2, y + h / 2))
     for i, (x, y) in enumerate(level.guides):
         out.append(thing(f"guide-{i}", {}, x, y))
     if level.guides:

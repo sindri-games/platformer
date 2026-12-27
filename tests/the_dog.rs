@@ -44,9 +44,15 @@ const CAREFUL: Hands = Hands {
     stand_off: 6.5,
 };
 
+/// What is known of the yard besides where things are: how the dog stands,
+/// how the chain is swung.
+fn yard(run: &Run, name: &str) -> f32 {
+    run.board(&format!("Yard.{name}"))
+}
+
 /// Plays as a careful person would, on nothing but what can be seen: keeps a
 /// little way off, jumps what comes along the ground, walks out from under
-/// what comes from above, and flares when the dog is near and still.
+/// what comes from above, and flares when the dog has missed.
 fn play_the_yard(run: &mut Run, seconds: u32, hands: Hands) -> bool {
     let mut was = dog(run);
     let mut jump_for = 0;
@@ -57,49 +63,71 @@ fn play_the_yard(run: &mut Run, seconds: u32, hands: Hands) -> bool {
         }
         let [x, y] = run.hare();
         let [dog_x, dog_y] = dog(run);
-        let (speed, high) = ((dog_x - was[0]) * 60.0, dog_y > 5.1);
+        let speed = (dog_x - was[0]) * 60.0;
         was = [dog_x, dog_y];
         let off = dog_x - x;
-        let coming = speed * off < -3.0;
+        let stands = run.shared("grounded") > 0.5;
+        let high = dog_y > 5.1;
+        let to_it = towards(x, dog_x);
         let mut pad = Pad::default();
-        if high {
-            // Under it and past, or on away from where it will come down.
-            pad.x = if speed.abs() < 1.0 {
-                -towards(x, dog_x)
-            } else {
-                -towards(0.0, speed)
-            };
-        } else if coming && off.abs() < 6.0 || speed.abs() > 3.0 && off.abs() < 1.6 {
-            if off.abs() < hands.jump_at && jump_for == 0 && run.shared("grounded") > 0.5 {
-                jump_for = 22;
-            }
-            pad.x = towards(x, dog_x);
-        } else {
-            // In close only while it is getting up from a miss.
-            let ends = (dog_x - 17.7).abs() < 0.9 || (dog_x - 40.3).abs() < 0.9;
-            let near = if ends && speed.abs() < 1.0 && run.shared("clock") > 6.0 {
-                2.3
-            } else {
-                hands.stand_off
-            };
+        let mut jump = 0;
+        let mut keep = |near: f32, pad: &mut Pad| {
             if off.abs() > near + 0.4 {
-                pad.x = towards(x, dog_x);
+                pad.x = to_it;
             } else if off.abs() < near - 0.4 {
-                pad.x = -towards(x, dog_x);
+                pad.x = -to_it;
+            }
+        };
+        match yard(run, "stance") as i32 {
+            // Along the ground, and out of the white.
+            1 | 9 => {
+                if speed * off < -3.0 && off.abs() < 6.5 {
+                    if off.abs() < hands.jump_at {
+                        jump = 22;
+                    }
+                    pad.x = to_it;
+                } else {
+                    keep(hands.stand_off, &mut pad);
+                }
+            }
+            // From above: under it, and past.
+            2 if high => pad.x = -towards(0.0, speed),
+            7 => pad.x = to_it,
+            10 => pad.x = if x > 29.5 { -1 } else { 1 },
+            // Over it: not where it comes down, nor up in its way.
+            3 => {
+                let lands = if dog_x > 29.5 { 22.9 } else { 36.1 };
+                pad.x = if yard(run, "swing_for") < 1.2 && yard(run, "swing") > 0.5 {
+                    towards(lands, x)
+                } else {
+                    0
+                };
+            }
+            // The chain, along the ground or round about.
+            4 => {
+                if off.abs() < 5.2 && yard(run, "swing") > 0.5 {
+                    jump = 20;
+                }
+                pad.x = -to_it;
+            }
+            8 => keep(2.2, &mut pad),
+            _ => keep(hands.stand_off, &mut pad),
+        }
+        if (yard(run, "swing") - 1.0).abs() < 0.1 && yard(run, "swing_for") > 0.86 {
+            jump = 20;
+        }
+        for name in ["frost-run", "frost-run-1"] {
+            let [frost_x, frost_y] = run.position(run.find(name).expect(name));
+            if frost_y > 0.0 && (frost_x - x).abs() < 2.4 {
+                jump = 18;
             }
         }
         // Not into the ice at either end.
         if x < YARD[0] + 0.6 && pad.x < 0 || x > YARD[1] - 0.6 && pad.x > 0 {
             pad.x = 0;
         }
-        // What a bark sends along the ground.
-        let frost = run.find("frost-run").map(|id| run.position(id));
-        if let Some([frost_x, frost_y]) = frost
-            && frost_y > 0.0
-            && (frost_x - x).abs() < 2.4
-            && run.shared("grounded") > 0.5
-        {
-            jump_for = 18;
+        if jump_for == 0 && stands {
+            jump_for = jump;
         }
         if jump_for > 0 {
             jump_for -= 1;
@@ -111,11 +139,15 @@ fn play_the_yard(run: &mut Run, seconds: u32, hands: Hands) -> bool {
             if y > dog_y + 1.8 {
                 pad.y = -1;
             } else if !high {
-                pad.x = towards(x, dog_x);
+                pad.x = to_it;
             }
         }
         run.hold(pad);
         run.advance();
+        if std::env::var("WATCH").is_ok() {
+            let hurts = run.shared("hurts");
+            println!("{step} part {} stance {} hare {x:.1},{y:.1} dog {dog_x:.1},{dog_y:.1} hurts {hurts} warmth {}", yard(run, "part"), yard(run, "stance"), run.shared("warmth"));
+        }
         if run.shared("leaving") > 0.5 {
             return false;
         }
@@ -129,7 +161,10 @@ fn it_can_be_warmed_through_and_then_the_yard_is_open() {
     run.wait(0.3);
     assert!(play_the_yard(&mut run, 150, CAREFUL), "still guarding");
     run.hold(Pad::default());
-    run.wait(4.0);
+    run.wait(8.5);
+    // It has gone up to whoever warmed it, and what it was tied with has not.
+    assert!((dog(&run)[0] - run.hare()[0]).abs() < 4.5);
+    assert!(yard(&run, "broken") > 0.5 && yard(&run, "dropped") > 0.5 && yard(&run, "storm") < 0.1);
     // The ice has gone back into the ground, and the dog comes along.
     let wall = run.find("rime-1").expect("ice");
     assert!(run.position(wall)[1] < 1.0);
@@ -159,7 +194,7 @@ fn crowding_it_is_quicker_and_hurts_more() {
         stand_off: 2.4,
         ..CAREFUL
     };
-    assert!(play_the_yard(&mut run, 60, close), "still guarding");
+    assert!(play_the_yard(&mut run, 90, close), "still guarding");
     assert!(run.shared("hurts") > 0.5, "not even once");
 }
 
@@ -181,7 +216,7 @@ fn it_has_the_better_of_whoever_does_nothing_and_is_as_it_was() {
     assert!(run.shared("falls") > 0.5, "never out of warmth");
     run.wait(1.5);
     assert!((run.hare()[0] - 8.5).abs() < 0.2, "{:?}", run.hare());
-    assert!((dog(&run)[0] - 31.0).abs() < 0.1, "{:?}", dog(&run));
+    assert!((dog(&run)[0] - 34.0).abs() < 0.1, "{:?}", dog(&run));
     assert!(!run.flag("warmed_dog"));
 }
 
