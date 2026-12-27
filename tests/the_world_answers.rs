@@ -196,6 +196,35 @@ fn the_ground_there_rises_as_it_breathes_out() {
 }
 
 #[test]
+fn what_the_great_bell_wakes_goes_by_a_step_at_a_time() {
+    let mut run = Run::open_area("bells", [106.0, 46.6, 0.0, 0.0], ALL).unwrap();
+    run.wait(1.0);
+    walk(&mut run, 1, 0.5);
+    // The bell, and then the answer, and then a while before it is there at all.
+    run.wait(6.0);
+    let (mut stood, mut most, mut last) = (0, 0.0_f32, place(&run, "mountain")[0]);
+    let first = last;
+    for _ in 0..240 {
+        run.wait(0.25);
+        let at = place(&run, "mountain")[0];
+        most = most.max((at - last).abs());
+        stood += i32::from((at - last).abs() < 0.02);
+        last = at;
+    }
+    assert!(
+        run.shared("hurts") < 0.5,
+        "it is to be watched from the ledge"
+    );
+    let gone = first - last;
+    assert!((50.0..85.0).contains(&gone), "in a minute: {gone}");
+    assert!(most < 0.9, "{most} in a quarter of a second");
+    assert!(
+        stood > 60,
+        "it stands between one step and the next: {stood}"
+    );
+}
+
+#[test]
 fn birds_go_when_they_are_come_near_and_stay_by_a_fire() {
     let mut run = Run::open_area("road", [45.0, 13.44, 0.0, 0.0], ALL).unwrap();
     run.wait(1.0);
