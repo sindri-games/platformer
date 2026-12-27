@@ -4,17 +4,25 @@
 //! cargo run --bin solve            # every visit of tests/routes/journey.txt
 //! cargo run --bin solve -- 3 5     # just these, counting from one
 //! cargo run --bin solve -- gates   # that tests/routes/gates.txt stay shut
+//! cargo run --bin solve -- tops    # where the hare gets out over the top of an area
 //! ```
 
-use platformer::{area, project, solver, solver::Visit};
+use platformer::{AREAS, area, project, sim::Found, solver, solver::Visit};
 
 /// Moments a search may try before it gives up on finding a way.
 const MOST: usize = 1_200_000;
 /// And before a gate is taken to be shut.
 const SHUT: usize = 500_000;
 
+/// And before a top is taken to be out of reach.
+const OVER: usize = 60_000;
+
 fn main() {
     let wanted: Vec<String> = std::env::args().skip(1).collect();
+    if wanted.first().is_some_and(|w| w == "tops") {
+        tops(&wanted[1..]);
+        return;
+    }
     let gates = wanted.first().is_some_and(|w| w == "gates");
     let routes = project().join("tests/routes");
     let file = if gates { "gates.txt" } else { "journey.txt" };
@@ -84,4 +92,62 @@ fn main() {
     if stuck.into_inner() {
         std::process::exit(1);
     }
+}
+
+/// With everything found, tries to climb up out of sight, all along each area.
+#[allow(clippy::cast_precision_loss)]
+fn tops(only: &[String]) {
+    let found = Found {
+        flare: true,
+        dash: true,
+        claws: true,
+        spark: true,
+        coat: true,
+        fires: true,
+        lit: true,
+        friends: true,
+    };
+    let mut tries = Vec::new();
+    for name in AREAS {
+        if !only.is_empty() && !only.iter().any(|o| o == name) {
+            continue;
+        }
+        let level = area(name);
+        let over = level.height as f64 + 2.5;
+        for way in &level.exits {
+            for column in (4..level.width).step_by(16) {
+                let x = column as f64 + 0.5;
+                let up = |e: &platformer::sim::Exit| {
+                    e.side == "top" && x > e.low - 3.0 && x < e.high + 3.0
+                };
+                if !level.exits.iter().any(up) {
+                    tries.push((level.clone(), way.to.clone(), way.arrive, [x, over]));
+                }
+            }
+        }
+    }
+    let next = std::sync::Mutex::new(tries.into_iter());
+    let hands = std::thread::available_parallelism().map_or(2, usize::from);
+    std::thread::scope(|scope| {
+        for _ in 0..hands {
+            scope.spawn(|| {
+                loop {
+                    let Some((level, from, arrive, goal)) = next.lock().expect("the list").next()
+                    else {
+                        return;
+                    };
+                    let start = level.begin(arrive, found);
+                    if let Ok((route, _)) =
+                        solver::reach(&level, &start, &solver::Goal::Place(goal), OVER)
+                    {
+                        println!(
+                            "OVER {} from {from} at {goal:?}: by {:.0?}",
+                            level.name,
+                            solver::places(&level, start, &route)
+                        );
+                    }
+                }
+            });
+        }
+    });
 }

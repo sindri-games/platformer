@@ -48,11 +48,11 @@ def ground(level):
     rng = np.random.default_rng(look["seed"])
     W, H = level.width * TILE, level.height * TILE
     big = lambda a: np.repeat(np.repeat(a, TILE, 0), TILE, 1)  # noqa: E731
-    earth_t = np.array([[ch == "#" for ch in row] for row in level.rows])
+    earth_t = np.array([[ch in "#|" for ch in row] for row in level.rows])
     timber_t = np.array([[ch == "%" for ch in row] for row in level.rows])
     earth, timber = big(earth_t), big(timber_t)
     any_solid = earth | timber
-    soften(earth, earth_t | timber_t, any(e["side"] == "top" for e in level.exits))
+    soften(earth, earth_t | timber_t)
     ys, xs = np.mgrid[0:H, 0:W]
     dither = BAYER[ys % 4, xs % 4] - 0.5
 
@@ -61,6 +61,7 @@ def ground(level):
     for e in level.exits:
         if e["side"] == "top":
             goes_on[max(0, int(e["low"]) - 24) * TILE : (int(e["high"]) + 24) * TILE] = True
+    goes_on |= np.array([ch in "#%|" for ch in level.rows[0]]).repeat(TILE)
     padded = np.pad(any_solid, 40, mode="edge")
     padded[:40] &= np.pad(goes_on, 40, mode="edge")
     depth = depth_in(padded, 34)[40:-40, 40:-40]
@@ -159,6 +160,7 @@ def ground(level):
         roots(image, any_solid, rng)
     if not hand.icicles(image, kit, level.rows):
         spikes(image, normal, level)
+    frozen_fall(image, normal, big(np.array([[ch == "|" for ch in row] for row in level.rows])) & earth, any_solid)
     for m in level.meets:
         turn(image, normal, level, m, earth, below, rng)
     normal[..., 2] = np.sqrt(np.clip(1 - normal[..., 0] ** 2 - normal[..., 1] ** 2, 0.1, 1))
@@ -166,6 +168,27 @@ def ground(level):
     bumps[..., :3] = np.round(normal * 127 + 128).astype(np.uint8)
     bumps[..., 3] = 255
     return image, bumps
+
+
+def frozen_fall(image, normal, there, solid):
+    """Water that came down over a cliff and stayed: flutes of ice, thick at the face of it and gone a few feet in."""
+    if not there.any():
+        return
+    H, W = there.shape
+    ys, xs = np.mgrid[0:H, 0:W]
+    rng = np.random.default_rng(815)
+    deep = depth_in(np.pad(solid, 40, mode="edge"), 40)[40:-40, 40:-40]
+    wave = np.sin(ys * 0.021 + smooth_noise(rng, W, 40)[None, :] * 9) * 2.5
+    across = (xs + wave).astype(int) % W
+    flute = smooth_noise(rng, W, 9, True)[across] * 0.75 + smooth_noise(rng, W, 4, True)[across] * 0.45
+    bulge = smooth_noise(rng, H, 38)[(ys + across * 7) % H] * 0.6 + smooth_noise(rng, H, 13)[(ys + across * 23) % H] * 0.35
+    reach = 20 + smooth_noise(rng, H, 30)[:, None] * 24
+    dither = BAYER[ys % 4, xs % 4] - 0.5
+    ice = ramp("142a4a", "234872", "3f73a0", "6ea6c8", "a8d4e6", "e2f5fb")
+    lit = 5.2 - deep / reach * 4.6 + (flute - 0.6) * 3.4 + (bulge - 0.48) * 1.8 + dither
+    cold = there & (deep + dither * 14 < reach)
+    image[cold, :3] = ice[np.clip(np.floor(lit), 0, 5).astype(int)][cold]
+    normal[cold] = np.stack([np.clip((np.roll(flute, 1, 1) - flute) * 3, -0.5, 0.5), np.zeros((H, W)), np.zeros((H, W))], axis=2)[cold]
 
 
 def turn(image, normal, level, meets, earth, below, rng):
@@ -185,13 +208,13 @@ def turn(image, normal, level, meets, earth, below, rng):
     normal[there] = (0, 0.35, 0)
 
 
-def soften(mask, solid, goes_on=False):
+def soften(mask, solid):
     """Rounds the corners of earth, wide at the top as snow lies."""
     rows, columns = solid.shape
     there = lambda r, c: r >= 0 and bool(solid[min(r, rows - 1), min(max(c, 0), columns - 1)])  # noqa: E731
     for r in range(rows):
         for c in range(columns):
-            if not solid[r, c] or there(r - 1, c) or (goes_on and r == 0):
+            if not solid[r, c] or there(r - 1, c) or r == 0:
                 continue
             for side in (-1, 1):
                 if there(r, c + side):
@@ -263,7 +286,7 @@ def rooms(level):
                 continue
             torn = np.random.default_rng(x * 100 + y + side)
             bite = 2 + smooth_noise(torn, ph, 24) * 20 + smooth_noise(torn, ph, 7) * 9
-            shut = np.array([level.rows[level.height - y - h + r][step] in "#%" for r in range(h)]).repeat(TILE)
+            shut = np.array([level.rows[level.height - y - h + r][step] in "#%|" for r in range(h)]).repeat(TILE)
             far = xs if side < 0 else pw - 1 - xs
             there[(far < bite[:, None]) & ~shut[:, None], 3] = 0
     for i, (x, y, w, h) in enumerate(level.rooms):

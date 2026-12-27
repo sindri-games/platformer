@@ -174,6 +174,9 @@ pub struct Level {
     pub start: Option<[f64; 2]>,
     pub hearth: Option<[f64; 2]>,
     pub solids: Vec<Rect>,
+    /// As solid, but nothing can hold on to it.
+    #[serde(default)]
+    pub sheer: Vec<Rect>,
     pub ledges: Vec<[f64; 3]>,
     pub thin: Vec<[f64; 3]>,
     pub ice: Vec<Vec<Rect>>,
@@ -457,6 +460,10 @@ impl Level {
     }
 
     fn solid_boxes<'a>(&'a self, s: &'a State) -> impl Iterator<Item = &'a Rect> {
+        self.sheer.iter().chain(self.held_boxes(s))
+    }
+
+    fn held_boxes<'a>(&'a self, s: &'a State) -> impl Iterator<Item = &'a Rect> {
         self.solids.iter().chain(
             self.ice
                 .iter()
@@ -479,6 +486,12 @@ impl Level {
     fn touches(&self, s: &State, x: f64, y: f64, thin_x: f64, thin_y: f64) -> bool {
         self.solid_boxes(s)
             .any(|r| overlaps(s.x + x, s.y + y, HALF_W - thin_x, HALF_H - thin_y, r))
+    }
+
+    /// Whether there is something to hold on to so far to one side.
+    fn grips(&self, s: &State, x: f64) -> bool {
+        self.held_boxes(s)
+            .any(|r| overlaps(s.x + x, s.y, HALF_W, HALF_H - 0.12, r))
     }
 
     fn thin_there(s: &State, i: usize) -> bool {
@@ -755,11 +768,11 @@ impl Level {
         }
         s.wall = 0.0;
         if !s.grounded {
-            if x != 0.0 && self.touches(s, x * 0.09, 0.0, 0.0, 0.12) {
+            if x != 0.0 && self.grips(s, x * 0.09) {
                 s.wall = x;
-            } else if self.touches(s, 0.09, 0.0, 0.0, 0.12) {
+            } else if self.grips(s, 0.09) {
                 s.wall = 1.0;
-            } else if self.touches(s, -0.09, 0.0, 0.0, 0.12) {
+            } else if self.grips(s, -0.09) {
                 s.wall = -1.0;
             }
         }

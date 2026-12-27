@@ -735,8 +735,8 @@ def map_of(areas, cell):
         down = whole.shape[0] - area.height
         for r, line in enumerate(area.rows):
             for c, ch in enumerate(line):
-                solid = ch in "#%"
-                near = any(area.at(c + dx, r + dy) not in "#%" for dx in (-1, 0, 1) for dy in (-1, 0, 1))
+                solid = ch in "#%|"
+                near = any(area.at(c + dx, r + dy) not in "#%|" for dx in (-1, 0, 1) for dy in (-1, 0, 1))
                 colour = (edge if near else rock) if solid else ICE["m"] if ch == "=" else edge if ch in "-~" else rgb("3a6fc0") if ch == "w" else air
                 put(whole, c, r + down, colour)
         for c, r in map_cells(area, cell):

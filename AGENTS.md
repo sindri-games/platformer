@@ -36,6 +36,10 @@ how it is made.
 - One area turns into the next: `meets` in `levels/` lets the snow, the light and
   what grows over a border from both sides of it. A way up or down is a hole in
   something, never open sky. `tools/test_levels.py` holds the world to both.
+- The world never just stops. Where there is no way on there is something to see
+  that says why, mostly `|`, a cliff under a frozen fall that nothing can hold on
+  to, and where there is only sky there is no wall. `cargo run --release --bin solve -- tops`
+  looks for ways out over the top of an area and should print nothing.
 - Where It Lay is a place, not a dream: the bed of the mountain, wet, dark and
   green under the same night as everywhere else.
 - What is far away keeps still. The strips of a sky give a little up and down

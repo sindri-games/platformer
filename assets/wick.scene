@@ -44,7 +44,7 @@
        "sensor": false,
        "layers": {
         "memberships": 2,
-        "filter": 25
+        "filter": 57
        },
        "friction": 0,
        "restitution": 0
@@ -1106,7 +1106,8 @@
       "hare",
       "hazard",
       "ice",
-      "ledge"
+      "ledge",
+      "sheer"
      ]
     },
     "sindri.input.actions": {
@@ -4234,6 +4235,27 @@
        "shape": {
         "shape": "box",
         "half_extents": [
+         17.0,
+         57.0
+        ]
+       },
+       "offset": [
+        239.0,
+        141.0
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 32,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      },
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
          1.0,
          19.0
         ]
@@ -4245,28 +4267,7 @@
        "rotation": 0,
        "sensor": false,
        "layers": {
-        "memberships": 1,
-        "filter": 2
-       },
-       "friction": 0,
-       "restitution": 0
-      },
-      {
-       "shape": {
-        "shape": "box",
-        "half_extents": [
-         1.0,
-         79.0
-        ]
-       },
-       "offset": [
-        -1.0,
-        119.0
-       ],
-       "rotation": 0,
-       "sensor": false,
-       "layers": {
-        "memberships": 1,
+        "memberships": 32,
         "filter": 2
        },
        "friction": 0,
@@ -4287,7 +4288,7 @@
        "rotation": 0,
        "sensor": false,
        "layers": {
-        "memberships": 1,
+        "memberships": 32,
         "filter": 2
        },
        "friction": 0,
@@ -4308,7 +4309,7 @@
        "rotation": 0,
        "sensor": false,
        "layers": {
-        "memberships": 1,
+        "memberships": 32,
         "filter": 2
        },
        "friction": 0,
@@ -14751,7 +14752,7 @@
       "side": 0,
       "line": 0,
       "low": 34,
-      "high": 40,
+      "high": 1000,
       "to": 10,
       "to_x": 203.4,
       "to_y": 21.43,

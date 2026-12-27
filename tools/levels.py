@@ -14,10 +14,11 @@ mountain has stood, each FROM TO Y, trodden down to ice.
     o  cinder            *  heart                 S  spring
     c  coal, a dash back E  frostling             F  chillwisp
     B  brazier           H  the area's hearth     P  where the hare first stands
-    %  timber, as solid as the ground
+    %  timber, as solid as the ground            |  ground under a frozen fall, which nothing can hold on to
 
     exit SIDE FROM TO AREA [far]            a way out; FROM and TO are tiles along that side. A `far` one
-                                            need not meet its other half: there is a way between, in the dark
+                                            need not meet its other half: there is a way between, in the dark.
+                                            One with nothing but sky over it, on both sides, has no top to it
     gift X Y KIND                           dash, claws, spark or coat, found here
     bitter X Y WIDTH HEIGHT                 air too cold to be in without the coat
     slab X Y WIDTH DX DY PERIOD [PHASE] [thaw]
@@ -98,6 +99,9 @@ BREATH = 6.4  # how long the mountain takes over one; `alive.decay` and `src/sim
 FROSTLING_PACE = 1.7
 
 
+SOLID = "#%|"  # what nothing goes through
+
+
 @dataclass
 class Level:
     number: int
@@ -107,6 +111,7 @@ class Level:
     keys: dict
     rows: list
     solids: list = field(default_factory=list)
+    sheer: list = field(default_factory=list)
     ledges: list = field(default_factory=list)
     thin: list = field(default_factory=list)
     ice: list = field(default_factory=list)
@@ -187,15 +192,33 @@ class Level:
 
     @property
     def edges(self):
-        """The walls round the area, as high as anyone could climb, open where there is a way out."""
+        """What stops anything that gets past the ground on the way round. There is always something to see in front of it,
+        nothing can hold on to it, and it is open where there is a way out, and over that if there is only sky."""
         w, h, tall = self.width, self.height, 2 * self.height + 30
         out = []
         for side, x in (("left", -2), ("right", w)):
             y = -4
-            for low, high in sorted((e["low"], e["high"]) for e in self.exits if e["side"] == side):
-                out.append((x, y, 2, low - y))
-                y = high
-            out.append((x, y, 2, tall - y))
+            for e in sorted((e for e in self.exits if e["side"] == side), key=lambda e: e["low"]):
+                out.append((x, y, 2, e["low"] - y))
+                y = tall if self.open_above(e) else e["high"]
+            if y < tall:
+                out.append((x, y, 2, tall - y))
+        return out
+
+    def open_above(self, way):
+        """Whether there is nothing over this way out but the sky."""
+        if way["side"] not in ("left", "right"):
+            return False
+        return all(row[0 if way["side"] == "left" else -1] not in SOLID for row in self.rows[: self.height - way["high"]])
+
+    def bare_sides(self):
+        """Where air comes to the side of the area and there is no way out: (side, y)."""
+        out = []
+        for side, column in (("left", 0), ("right", -1)):
+            ways = [e for e in self.exits if e["side"] == side]
+            for y in range(self.height):
+                if self.rows[self.height - 1 - y][column] not in SOLID and not any(e["low"] <= y and (y < e["high"] or self.open_above(e)) for e in ways):
+                    out.append((side, y))
         return out
 
     @property
@@ -277,11 +300,15 @@ def load(path):
     level = Level(AREAS.index(path.stem) + 1, path.stem, keys["name"], keys["region"], keys, rows)
     height = level.height
     solid = [(c, r) for r, line in enumerate(rows) for c, ch in enumerate(line) if ch in "#%"]
+    sheer = [(c, r) for r, line in enumerate(rows) for c, ch in enumerate(line) if ch == "|"]
 
     def rect(c, r, w, h):
         return (c, height - r - h, w, h)
 
     level.solids = [rect(*box) for box in rectangles(solid)]
+    level.sheer = [rect(*box) for box in rectangles(sheer)]
+    # What goes out of the top of the picture goes on, too smooth to be followed.
+    level.sheer += [(c, height, w, height + 30) for c, _, w, _ in rectangles([(c, 0) for c, ch in enumerate(rows[0]) if ch in SOLID])]
     level.ledges = [(c, height - r, w) for c, r, w in runs(level, "-")]
     level.thin = [(c, height - r, w) for c, r, w in runs(level, "~")]
     level.ice = [[rect(*box) for box in rectangles(group)] for group in groups(level, "=")]
@@ -502,7 +529,7 @@ def for_the_solver(level):
     """What `src/sim.rs` reads: the same area with nothing in it but shapes."""
     return dict(
         name=level.name, number=level.number, width=level.width, height=level.height, start=level.start, hearth=level.hearth,
-        solids=level.solids + (level.lip["solids"] if level.lip else []) + level.edges, ledges=level.ledges, thin=level.thin, ice=level.ice, hazards=level.hazards, bitter=level.bitter,
+        solids=level.solids + (level.lip["solids"] if level.lip else []), sheer=level.sheer + level.edges, ledges=level.ledges, thin=level.thin, ice=level.ice, hazards=level.hazards, bitter=level.bitter,
         slabs=level.slabs, springs=level.springs, coals=level.coals, foes=level.foes, lamps=level.moth_lamps, draughts=level.draughts, breaths=level.breaths,
         exits=[dict(side=e["side"], low=e["low"], high=e["high"], to=e["to"], arrive=arrival(level, e)) for e in level.exits],
         gifts=[(g["x"], g["y"]) for g in level.gifts] + [(k["x"], k["y"] + 0.5) for k in level.keepsakes],

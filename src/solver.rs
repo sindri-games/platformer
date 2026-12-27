@@ -57,7 +57,7 @@ impl Distances {
         for r in &level.hazards {
             paint(r.0, r.1, r.2, r.3, 6.0);
         }
-        for r in &level.solids {
+        for r in level.solids.iter().chain(&level.sheer) {
             paint(r.0, r.1, r.2, r.3, f64::INFINITY);
         }
         let mut steps = vec![f64::INFINITY; width * height];

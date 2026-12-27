@@ -19,8 +19,22 @@ class WaysOut(unittest.TestCase):
                     continue
                 row = level.rows[0 if e["side"] == "top" else -1]
                 with self.subTest(area=slug, to=e["to"]):
-                    self.assertIn(row[int(e["low"]) - 1], "#%", "nothing on the left of it")
-                    self.assertIn(row[int(e["high"])], "#%", "nothing on the right of it")
+                    self.assertIn(row[int(e["low"]) - 1], levels.SOLID, "nothing on the left of it")
+                    self.assertIn(row[int(e["high"])], levels.SOLID, "nothing on the right of it")
+
+    def test_the_world_does_not_just_stop(self):
+        """There is always something to see that is in the way. What the hare would bump into with nothing there is a mistake."""
+        for slug, level in LEVELS.items():
+            with self.subTest(area=slug):
+                self.assertEqual(level.bare_sides(), [])
+
+    def test_open_sky_is_open_from_both_sides(self):
+        for slug, level in LEVELS.items():
+            for e in level.exits:
+                back = next(b for b in LEVELS[e["to"]].exits if b["to"] == slug)
+                if not e["far"]:
+                    with self.subTest(area=slug, to=e["to"]):
+                        self.assertEqual(level.open_above(e), LEVELS[e["to"]].open_above(back))
 
     def test_where_two_kinds_of_weather_meet_both_sides_know(self):
         for slug, level in LEVELS.items():

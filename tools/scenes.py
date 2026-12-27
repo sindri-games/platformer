@@ -5,7 +5,7 @@ from art import HARE
 from levels import AREAS, LEDGE_THICK, arrival, groups, met_at
 
 PX = 1 / 16
-GROUND, HARE_BIT, ICE_BIT, LEDGE_BIT = 1, 2, 8, 16
+GROUND, HARE_BIT, ICE_BIT, LEDGE_BIT, SHEER_BIT = 1, 2, 8, 16, 32
 TITLE, TEXT = "fonts/PixelifySans.ttf", "fonts/Jersey10.ttf"
 CREAM, EMBER_TEXT, PALE = [1.0, 0.95, 0.84, 1], [1.0, 0.72, 0.36, 1], [0.72, 0.77, 0.95, 1]
 INK = [0.08, 0.075, 0.16, 1]
@@ -110,7 +110,7 @@ def hare(level):
     out = [
         thing("hare", {
             "sindri.physics2d.collider": {"pieces": [{"shape": {"shape": "box", "half_extents": [0.3, 0.42]}, "offset": [0, 0], "rotation": 0, "sensor": False,
-                                                      "layers": {"memberships": HARE_BIT, "filter": GROUND | ICE_BIT | LEDGE_BIT}, "friction": 0, "restitution": 0}]},
+                                                      "layers": {"memberships": HARE_BIT, "filter": GROUND | ICE_BIT | LEDGE_BIT | SHEER_BIT}, "friction": 0, "restitution": 0}]},
             "sindri.physics2d.character": {"skin": 0.01, "max_iterations": 8, "up": [0, 1], "max_slope_angle": 0.7853982, "snap_distance": 0.12, "step_height": 0, "carry_platforms": True},
             **script("hare", "Hare")}, x, y),
         thing("hare-picture", {**sprite("hare.png#idle-0", size, size, 6, color_transform={"multiply": [1, 1, 1, 1], "offset": [0, 0, 0, 0]}), **clips("idle", **poses),
@@ -143,7 +143,7 @@ def ledge_of(level, x, y, usual):
 def workings(level, region):
     """What there is to stand on, slip off and fall into, but for the ground itself."""
     out = []
-    out.append(thing("edges", {"sindri.physics2d.collider": {"pieces": [box(x + a / 2, y + b / 2, a, b) for x, y, a, b in level.edges]}}))
+    out.append(thing("edges", {"sindri.physics2d.collider": {"pieces": [box(x + a / 2, y + b / 2, a, b, SHEER_BIT) for x, y, a, b in level.sheer + level.edges]}}))
     if level.hazards:
         pieces = [box(x + a / 2, y + b / 2, a, b, 4) for x, y, a, b in level.hazards]
         for piece in pieces:
@@ -189,7 +189,7 @@ def ways_out(level, areas):
         there = areas[AREAS.index(e["to"])]
         x, y, vx, vy = arrival(there, e["back"])
         side = ["left", "right", "top", "bottom"].index(e["side"])
-        out.append(thing(f"exit-{i}", script("things", "Exit", side=side, line=[0, w, h, 0][side], low=e["low"], high=e["high"], to=there.number, to_x=x, to_y=y, to_vx=vx, to_vy=vy)))
+        out.append(thing(f"exit-{i}", script("things", "Exit", side=side, line=[0, w, h, 0][side], low=e["low"], high=1000 if level.open_above(e) else e["high"], to=there.number, to_x=x, to_y=y, to_vx=vx, to_vy=vy)))
     return out
 
 
