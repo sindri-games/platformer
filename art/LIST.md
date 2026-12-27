@@ -114,7 +114,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-chimney | 34×44 | 1 | frames | The Keeper's House, Hearthwick | **by hand**  |
 | prop-clock | 22×78 | 1 | frames | Cold Works, The Last Hearth, The Keeper's House | **by hand**  |
 | prop-clock-bare | 22×78 | 1 | frames | Where It Lay |  |
-| prop-coal-heap | 76×30 | 1 | frames | First Frost, Cold Works | **by hand**  |
+| prop-coal-heap | 76×30 | 1 | frames | First Frost, The Long Drip, Cold Works | **by hand**  |
 | prop-coal-wagon | 96×45 | 1 | frames | Cold Works | **by hand**  |
 | prop-coats | 66×34 | 1 | frames | First Frost, Cold Works, Hearthwick | **by hand**  |
 | prop-coats-bare | 66×34 | 1 | frames | The Undercroft |  |
@@ -127,7 +127,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-desk | 34×24 | 1 | frames | Hearthwick |  |
 | prop-dresser | 44×70 | 1 | frames | The Keeper's House |  |
 | prop-dresser-bare | 44×70 | 1 | frames | Where It Lay |  |
-| prop-fence | 88×24 | 1 | frames | First Frost, The Icebound Mill, The Last Hearth, The Keeper's House, 2 more | **by hand**  |
+| prop-fence | 88×24 | 1 | frames | First Frost, The Icebound Mill, The Last Hearth, The Keeper's House, 3 more | **by hand**  |
 | prop-flowers | 72×26 | 1 | shape |  |  |
 | prop-flowers-bare | 72×26 | 1 | frames | Where It Lay |  |
 | prop-gauges | 60×88 | 1 | frames | Cold Works | **by hand**  |
@@ -156,8 +156,8 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-oven | 76×76 | 1 | frames | Hearthwick | **by hand** the fire is put in its mouth |
 | prop-pine-dead | 144×126 | 1 | frames | The Last Hearth, The Keeper's House, The Lamp Road, Hearthwick, 1 more |  |
 | prop-pine-felled | 146×36 | 1 | frames | First Frost | **by hand**  |
-| prop-pine-lean | 65×101 | 1 | frames | First Frost | **by hand**  |
-| prop-pine-snapped | 46×82 | 1 | frames | First Frost | **by hand**  |
+| prop-pine-lean | 65×101 | 1 | frames | First Frost, Hearthwick | **by hand**  |
+| prop-pine-snapped | 46×82 | 1 | frames | First Frost, The Last Hearth | **by hand**  |
 | prop-pine-snapped-tall | 46×120 | 1 | frames | First Frost | **by hand**  |
 | prop-pine-whole | 61×112 | 1 | frames | First Frost | **by hand**  |
 | prop-plank-posts | 48×120 | 1 | frames | The Icebound Mill | **by hand**  |
@@ -179,7 +179,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-stool | 16×14 | 1 | frames | First Frost, Cold Works, The Keeper's House | **by hand**  |
 | prop-stool-bare | 16×14 | 1 | frames | The Undercroft |  |
 | prop-stove | 38×86 | 1 | frames | Hearthwick | the fire is put in its mouth |
-| prop-stump | 26×16 | 1 | frames | First Frost, The Crossing, The Keeper's House, The Lamp Road, 3 more | **by hand**  |
+| prop-stump | 26×16 | 1 | frames | First Frost, The Crossing, The Keeper's House, The Lamp Road, 4 more | **by hand**  |
 | prop-table | 56×26 | 1 | frames | First Frost, The Last Hearth, The Keeper's House |  |
 | prop-tally | 58×34 | 1 | shape |  |  |
 | prop-tally-bare | 58×34 | 1 | frames | The Undercroft |  |
@@ -246,11 +246,11 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | keepsake-tongue | 24×24 | 1 | shape | The Bell Wood |  |
 | kiln | 150×84 | 1 | frames | First Frost | **by hand** comes with kiln-glow |
 | kiln-glow | 150×84 | 1 | frames | First Frost | **by hand** comes with kiln |
-| ledge-caves | 48×12 | 1 | size | Glass Hollow, The Long Drip, The Undercroft, Still Water | **by hand**  |
-| ledge-frostwood | 48×12 | 1 | size | First Frost, The Crossing, The Icebound Mill, The Keeper's House, 5 more |  |
+| ledge-caves | 48×12 | 1 | size | The Crossing, Glass Hollow, The Long Drip, The Undercroft, 1 more | **by hand**  |
+| ledge-frostwood | 48×12 | 1 | size | First Frost, The Crossing, The Icebound Mill, The Keeper's House, 4 more |  |
 | ledge-meadow | 48×12 | 1 | size | Where It Lay |  |
 | ledge-peak | 48×12 | 1 | size | The Last Hearth |  |
-| ledge-works | 48×12 | 1 | size | Cold Works | **by hand**  |
+| ledge-works | 48×12 | 1 | size | Cold Works, The Icebound Mill | **by hand**  |
 | looming | 432×1088 | 1 | size | The Last Hearth, The Long Watch | **by hand** its eyes open at 138,402 and 294,402 |
 | map-hearth | 16×16 | 1 | frames | Hearthwick, the map page |  |
 | memory-bread | 66×18 | 1 | frames | Hearthwick | greys only: a shader makes it light |
@@ -269,7 +269,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | plate | 16×16 | 1 | size | every area |  |
 | quilt-shadow | 112×12 | 1 | frames | The Undercroft |  |
 | resting | 896×400 | 1 | size | The Crossing, the ending page | **by hand** its eyes open at 218,288 and 366,288 |
-| seep | 512×512 | 1 | frames | The Lamp Road, The Long Watch, Where It Lay |  |
+| seep | 512×512 | 1 | frames | The Crossing, Glass Hollow, The Long Drip, Cold Works, 9 more |  |
 | shade-baker | 56×66 | 1 | frames | The Icebound Mill, The Last Hearth, Hearthwick | greys only: a shader makes it light |
 | shade-bucket | 56×66 | 1 | frames | First Frost, Hearthwick, The Undercroft | greys only: a shader makes it light |
 | shade-cart-pull | 56×66 | 1 | frames | Cold Works, The Lamp Road | greys only: a shader makes it light |

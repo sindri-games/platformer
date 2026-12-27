@@ -2094,6 +2094,48 @@
    }
   },
   {
+   "id": "rooms-2-0",
+   "name": "rooms-2-0",
+   "transform_3d": {
+    "position": [
+     142.0,
+     19.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/rooms-6-2-0.png",
+     "size": [
+      28,
+      38
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -10,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
    "id": "ground-0-0",
    "name": "ground-0-0",
    "transform_3d": {
@@ -3410,7 +3452,7 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/ledge-frostwood.png",
+     "texture": "textures/ledge-works.png",
      "size": [
       4,
       0.75
@@ -9277,6 +9319,137 @@
      "offset": [
       0,
       4.0
+     ]
+    }
+   }
+  },
+  {
+   "id": "through-0-light",
+   "name": "through-0-light",
+   "transform_3d": {
+    "position": [
+     149.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/seep.png",
+     "size": [
+      32,
+      32
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -9,
+     "tint": [
+      0.62,
+      0.347,
+      0.174,
+      0.38
+     ],
+     "unlit": true
+    }
+   }
+  },
+  {
+   "id": "through-0",
+   "name": "through-0",
+   "transform_3d": {
+    "position": [
+     149.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.56,
+      0.28,
+      1
+     ],
+     "intensity": 1.1,
+     "radius": 11.2,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      0.0
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    },
+    "sindri.particles": {
+     "playing": true,
+     "texture": "textures/speck-puff.png",
+     "rate": 11,
+     "max": 130,
+     "lifetime": 7,
+     "lifetime_spread": 0.4,
+     "speed": 1.5,
+     "speed_spread": 0.5,
+     "direction": 90,
+     "spread": 50,
+     "shape": "box",
+     "shape_size": [
+      4,
+      0.4
+     ],
+     "gravity": [
+      0,
+      0.1
+     ],
+     "drag": 0.1,
+     "size": 0.15,
+     "size_end": 0.1,
+     "space": "world",
+     "layer": 7,
+     "colors": [
+      [
+       1,
+       0.6,
+       0.3,
+       0
+      ],
+      [
+       1,
+       0.6,
+       0.3,
+       0.7
+      ],
+      [
+       0.8,
+       0.3,
+       0.2,
+       0
+      ]
      ]
     }
    }

@@ -70,8 +70,8 @@ and on the mountain itself, which breathes, all of it at once:
     guide X Y                               where the miller's dog waits next, if it was warmed
     quilted X Y WIDTH                       where the quilt lies, if it was, over whatever is there
     stoked X Y WIDTH HEIGHT                 what the stoker blows up, by the middle of the foot of it, if it was
-    meets REGION X Y WIDTH HEIGHT SIDE      where the weather of another region gets in by a way out on that SIDE: what
-                                            lies on the ground turns into what lies there, and its light comes with it
+    meets REGION AREA REACH                 the way to AREA leads into that REGION, and so many tiles on this side of it
+                                            are between the two: ground, light and weather. Both sides say so
     gathered KIND X Y FACING [KEEPSAKE]     one who is seen by the last fire, if that was found
     vista FROM                              above this height the wind drops, and the valley and its fires are seen
 """
@@ -463,7 +463,7 @@ def standing(level, words):
     elif kind == "stoked":
         level.stoked.append(num(0, 1, 2, 3))
     elif kind == "meets":
-        level.meets.append(dict(region=rest[0], box=tuple(map(int, rest[1:5])), side=rest[5]))
+        level.meets.append(dict(region=rest[0], to=rest[1], reach=int(rest[2])))
     elif kind == "gathered":
         level.gathered.append(dict(kind=rest[0], x=float(rest[1]), y=float(rest[2]), facing=int(rest[3]), keepsake=KEEPSAKES.index(rest[4]) if len(rest) > 4 else -1))
     elif kind == "vista":
@@ -493,6 +493,12 @@ def every():
     for area in areas:
         for way in area.exits:
             way["back"] = other_half(areas, area, way)
+        for meets in area.meets:
+            there = areas[AREAS.index(meets["to"])]
+            back = next((m for m in there.meets if m["to"] == area.slug), None)
+            if back is None or there.region != meets["region"]:
+                raise ValueError(f"{area.slug} says it meets {meets['to']}, which is {there.region} and does not say so")
+            meets["back"] = back["reach"]  # how far the same stretch goes on over there
     return areas
 
 
@@ -536,16 +542,3 @@ def for_the_solver(level):
         fires=[(f["x"], f["y"]) for f in level.fires], doors=[(d["box"], ["fires", "hearth", "seven"].index("fires" if d["by"] == "stove" else d["by"])) for d in level.doors],
         sighs=level.sighs, dreams=[dict(zip(("from", "to", "speed"), d)) for d in level.dreams], quilted=level.quilted, stoked=[(x - w / 2, y, w, h) for x, y, w, h in level.stoked],
     )
-
-
-def turned(meets, x, y):
-    """How far what is at X, Y has gone over to the region it meets there: nought to one, by the way out."""
-    a, b, w, h = meets["box"]
-    if not (a <= x <= a + w and b <= y <= b + h):
-        return 0.0
-    return {"left": (a + w - x) / w, "right": (x - a) / w, "top": (y - b) / h, "bottom": (b + h - y) / h}[meets["side"]]
-
-
-def met_at(level, x, y, enough=0.45):
-    """The region that has got the better of the level's own there, if one has."""
-    return next((m["region"] for m in level.meets if turned(m, x, y) > enough), None)

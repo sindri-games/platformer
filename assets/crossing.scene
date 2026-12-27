@@ -3107,7 +3107,7 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/ledge-frostwood.png",
+     "texture": "textures/ledge-caves.png",
      "size": [
       4,
       0.75
@@ -3188,7 +3188,7 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/ledge-frostwood.png",
+     "texture": "textures/ledge-caves.png",
      "size": [
       4,
       0.75
@@ -6870,6 +6870,274 @@
    }
   },
   {
+   "id": "through-0-light",
+   "name": "through-0-light",
+   "transform_3d": {
+    "position": [
+     56.0,
+     71.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/seep.png",
+     "size": [
+      32,
+      32
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -9,
+     "tint": [
+      0.347,
+      0.273,
+      0.608,
+      0.38
+     ],
+     "unlit": true
+    }
+   }
+  },
+  {
+   "id": "through-0",
+   "name": "through-0",
+   "transform_3d": {
+    "position": [
+     56.0,
+     71.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.light2d": {
+     "color": [
+      0.56,
+      0.44,
+      0.98,
+      1
+     ],
+     "intensity": 1.1,
+     "radius": 16.799999999999997,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      0.0
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    },
+    "sindri.particles": {
+     "playing": true,
+     "texture": "textures/speck-puff.png",
+     "rate": 11,
+     "max": 130,
+     "lifetime": 7,
+     "lifetime_spread": 0.4,
+     "speed": 1.5,
+     "speed_spread": 0.5,
+     "direction": 180,
+     "spread": 50,
+     "shape": "box",
+     "shape_size": [
+      0.4,
+      6
+     ],
+     "gravity": [
+      0,
+      -0.12
+     ],
+     "drag": 0.1,
+     "size": 0.15,
+     "size_end": 0.1,
+     "space": "world",
+     "layer": 7,
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       0
+      ],
+      [
+       1,
+       1,
+       1,
+       0.8
+      ],
+      [
+       1,
+       1,
+       1,
+       0.8
+      ],
+      [
+       1,
+       1,
+       1,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "through-1-light",
+   "name": "through-1-light",
+   "transform_3d": {
+    "position": [
+     28.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/seep.png",
+     "size": [
+      32,
+      32
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -9,
+     "tint": [
+      0.211,
+      0.496,
+      0.533,
+      0.38
+     ],
+     "unlit": true
+    }
+   }
+  },
+  {
+   "id": "through-1",
+   "name": "through-1",
+   "transform_3d": {
+    "position": [
+     28.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.light2d": {
+     "color": [
+      0.34,
+      0.8,
+      0.86,
+      1
+     ],
+     "intensity": 1.1,
+     "radius": 11.2,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      0.0
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    },
+    "sindri.particles": {
+     "playing": true,
+     "texture": "textures/speck-puff.png",
+     "rate": 11,
+     "max": 130,
+     "lifetime": 7,
+     "lifetime_spread": 0.4,
+     "speed": 1.5,
+     "speed_spread": 0.5,
+     "direction": 90,
+     "spread": 50,
+     "shape": "box",
+     "shape_size": [
+      4,
+      0.4
+     ],
+     "gravity": [
+      0,
+      0.1
+     ],
+     "drag": 0.1,
+     "size": 0.15,
+     "size_end": 0.1,
+     "space": "world",
+     "layer": 7,
+     "colors": [
+      [
+       0.4,
+       0.95,
+       0.95,
+       0
+      ],
+      [
+       0.5,
+       1,
+       0.95,
+       0.5
+      ],
+      [
+       0.4,
+       0.9,
+       1,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  {
    "id": "brazier-0",
    "name": "brazier-0",
    "transform_3d": {
@@ -7787,7 +8055,7 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/small.png#grass-0",
+     "texture": "textures/small.png#boulder",
      "size": [
       2,
       2
@@ -7796,14 +8064,14 @@
       0.0,
       0.97
      ],
-     "layer": 5,
+     "layer": -1,
      "tint": [
       1,
       1,
       1,
       1
      ],
-     "sway": 0.05
+     "sway": 0
     }
    }
   },
@@ -8561,7 +8829,7 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/small.png#grass-2",
+     "texture": "textures/small.png#crystal-1",
      "size": [
       2,
       2
@@ -8570,14 +8838,14 @@
       0.0,
       0.97
      ],
-     "layer": 5,
+     "layer": -1,
      "tint": [
       1,
       1,
       1,
       1
      ],
-     "sway": 0.05
+     "sway": 0
     }
    }
   },
@@ -8604,7 +8872,7 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/small.png#grass-1",
+     "texture": "textures/small.png#crystal-0",
      "size": [
       2,
       2
@@ -8613,14 +8881,14 @@
       0.0,
       0.97
      ],
-     "layer": 5,
+     "layer": -1,
      "tint": [
       1,
       1,
       1,
       1
      ],
-     "sway": 0.05
+     "sway": 0
     }
    }
   },

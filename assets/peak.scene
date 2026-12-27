@@ -5768,6 +5768,99 @@
    }
   },
   {
+   "id": "scenery-14",
+   "name": "scenery-14",
+   "transform_3d": {
+    "position": [
+     2.6,
+     4.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/alive.decay",
+     "script": "Sheds",
+     "properties": {
+      "up": 3.5875
+     }
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 70,
+     "lifetime": 1.5,
+     "lifetime_spread": 0.4,
+     "speed": 0.8,
+     "speed_spread": 0.6,
+     "direction": 270,
+     "spread": 70,
+     "shape": "box",
+     "shape_size": [
+      2.0124999999999997,
+      2.0500000000000003
+     ],
+     "gravity": [
+      0,
+      -5
+     ],
+     "drag": 0.6,
+     "size": 0.3,
+     "size_end": 0.14,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      1.0250000000000001
+     ]
+    },
+    "sindri.sprite": {
+     "texture": "textures/prop-pine-snapped.png",
+     "size": [
+      2.875,
+      5.125
+     ],
+     "offset": [
+      0.0,
+      2.5
+     ],
+     "layer": -2,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
    "id": "shade-0",
    "name": "shade-0",
    "transform_3d": {
@@ -13432,6 +13525,143 @@
    "parent": "vista"
   },
   {
+   "id": "through-0-light",
+   "name": "through-0-light",
+   "transform_3d": {
+    "position": [
+     0.0,
+     7.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/seep.png",
+     "size": [
+      32,
+      32
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -9,
+     "tint": [
+      0.273,
+      0.434,
+      0.546,
+      0.38
+     ],
+     "unlit": true
+    }
+   }
+  },
+  {
+   "id": "through-0",
+   "name": "through-0",
+   "transform_3d": {
+    "position": [
+     0.0,
+     7.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.light2d": {
+     "color": [
+      0.44,
+      0.7,
+      0.88,
+      1
+     ],
+     "intensity": 1.1,
+     "radius": 16.799999999999997,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      0.0
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    },
+    "sindri.particles": {
+     "playing": true,
+     "texture": "textures/speck-puff.png",
+     "rate": 11,
+     "max": 130,
+     "lifetime": 7,
+     "lifetime_spread": 0.4,
+     "speed": 1.5,
+     "speed_spread": 0.5,
+     "direction": 0,
+     "spread": 50,
+     "shape": "box",
+     "shape_size": [
+      0.4,
+      6
+     ],
+     "gravity": [
+      0,
+      -0.12
+     ],
+     "drag": 0.1,
+     "size": 0.15,
+     "size_end": 0.1,
+     "space": "world",
+     "layer": 7,
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       0
+      ],
+      [
+       1,
+       1,
+       1,
+       0.8
+      ],
+      [
+       1,
+       1,
+       1,
+       0.8
+      ],
+      [
+       1,
+       1,
+       1,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  {
    "id": "brazier-0",
    "name": "brazier-0",
    "transform_3d": {
@@ -16853,7 +17083,7 @@
    "name": "small-43",
    "transform_3d": {
     "position": [
-     5.5,
+     8.5,
      4.0,
      0.0
     ],

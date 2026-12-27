@@ -33,9 +33,11 @@ how it is made.
   everything there keeps one breath, `BREATH` in `tools/levels.py`, `BREATHS` in
   `peak.decay` and again in `src/sim.rs`, and each of the three helpers has a
   way round for whoever left them frozen. `journey.txt` goes up both ways.
-- One area turns into the next: `meets` in `levels/` lets the snow, the light and
-  what grows over a border from both sides of it. A way up or down is a hole in
-  something, never open sky. `tools/test_levels.py` holds the world to both.
+- Between two kinds of place there is a stretch that is neither, laid across the
+  border: `meets` in `levels/`, said on both sides. It goes from all of one to all
+  of the other, half and half at the way through, in one pattern. A way up or
+  down is a hole in something, never open sky. `tools/test_levels.py` holds the
+  world to both.
 - The world never just stops. Where there is no way on there is something to see
   that says why, mostly `|`, a cliff under a frozen fall that nothing can hold on
   to, and where there is only sky there is no wall. `cargo run --release --bin solve -- tops`
