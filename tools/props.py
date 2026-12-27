@@ -1236,9 +1236,9 @@ def flowers():
     for i in range(64):
         x, tall = 3 + rng.random() * 66, 5 + rng.random() * 12
         lean = (rng.random() - 0.5) * 8
-        p.line(x, 0, x + lean, tall, rgb(("3f7d4e", "5f9f55", "8cc268")[i % 3]))
+        p.line(x, 0, x + lean, tall, rgb(("2f4a30", "45602f", "6f7440")[i % 3]))
         if i % 2 == 0:
-            c = ("f0d060", "e58aa6", "f4f0ff", "b79ae8")[i // 2 % 4]
+            c = ("c9cfae", "8f86ad", "e9ecd2", "6f6a90")[i // 2 % 4]
             p.rect(int(x + lean) - 1, int(tall), 3, 2, rgb(c))
             p.rect(int(x + lean), int(tall) + 2, 1, 1, rgb(c))
     return p.done(None)

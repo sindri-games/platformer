@@ -342,11 +342,11 @@ def airs():
         t = np.arange(24 * RATE) / RATE
         crickets = np.sin(2 * np.pi * 4200 * t) * np.clip(np.sin(2 * np.pi * 19 * t), 0, 1) ** 2 * np.clip(np.sin(2 * np.pi * t / 1.5), 0, 1) ** 3 * 0.035
         songs = []
-        for at in (2.0, 6.5, 9.0, 14.5, 17.2, 21.0):
+        for at in (6.5, 17.2):
             for k in range(int(rng.integers(2, 6))):
                 hz = float(rng.uniform(2300, 3700))
                 songs.append((at + k * 0.13, tone(hz, hz * float(rng.uniform(0.8, 1.25)), 0.08, 1.2, 1.0) * 0.16))
-        return now_and_then(24, songs) + crickets + wind(24.0, 0.45, 900)
+        return now_and_then(24, songs) + crickets + wind(24.0, 0.7, 500)
 
     return dict(wind=lambda: wind(30.0, 1.0, 1000), drips=drips, iron=iron, house=house, wood=wood, meadow=meadow)
 
