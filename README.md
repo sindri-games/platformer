@@ -146,4 +146,11 @@ cargo editor ../platformer
 
 `docs/export.md` there says how to put it in a page.
 
-The two fonts are under the SIL Open Font License; see `assets/fonts`.
+## Licence
+
+The code is under [MIT](LICENSE-MIT) or [Apache 2.0](LICENSE-APACHE), whichever
+you prefer. The art, sound, levels and story are not open:
+[all rights are reserved](LICENSE-CONTENT.md), and you are welcome to play the
+game, to record it and to learn from it. The name Tinderfoot is not licensed. The
+two fonts are under the SIL Open Font License. [LICENSE.md](LICENSE.md) says what
+is which.

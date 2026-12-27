@@ -119,3 +119,6 @@ how it is made.
   `AGENTS.md`, `docs/scripting.md` and `decay/LANGUAGE.md` at the pinned commit.
 - A gap the game hits is closed in vardirhq/sindri-engine as a general
   capability, never shaped around this game. Then move the pin.
+- The code is open and the content is not: LICENSE.md says which is which. Bring in
+  nothing made by somebody else, a picture, a sound or a font, unless its licence
+  lets the game be sold, and keep that licence beside it.
