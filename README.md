@@ -55,7 +55,10 @@ Some of what is out there froze while it was still doing what it loved. Nothing
 of that kind is killed: it is warmed through, and afterwards it is somewhere in
 the world, changed. The first is the miller's dog, in the yard of the Icebound
 Mill, still tied to the post he tied it to. The second is the quilt, under Hearthwick, where they all slept in one
-room the last winter: it never did go round, and it is still trying to.
+room the last winter: it never did go round, and it is still trying to. Being
+under it does no harm at once: it is dark, it gets cold, and there is a stitch
+that was never pulled tight. After that it comes apart, and then it sews itself
+to the room; what a flare has warmed can be stood on, and threads burn through.
 
 A place can be warmed as well. Under Hearthwick there is a stove nobody lit;
 light it, and there is steam: the gratings over the cistern drop, the lamps catch,

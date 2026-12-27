@@ -1,0 +1,565 @@
+// What the quilt is made of, and what it can make of itself and of the room:
+// the inside of it, the forty patches, the threads and the lining. When it
+// does which is in quilt.decay.
+
+// What they say to each other.
+state Bed {
+    // One while it is whole, two once it has come apart, three when it has
+    // sewn itself to the room.
+    var part: number = 1.0;
+    // How warm it is by now, out of DRY in quilt.decay.
+    var warm: number = 0.0;
+    var floor_y: number = 0.0;
+    var left: number = 0.0;
+    var right: number = 0.0;
+    // How much of the inside of it there is to be seen, about where, and for
+    // how long the hare has been there.
+    var covered: number = 0.0;
+    var cover_x: number = 0.0;
+    var under_for: number = 0.0;
+    // Stitches found by a flare, in there.
+    var undone: number = 0.0;
+    // How much of the room it is sewn to.
+    var lined: number = 0.0;
+    // What the patches make, since when, and where.
+    var shape: number = 0.0;
+    var turn: number = 0.0;
+    var x: number = 0.0;
+    var y: number = 0.0;
+    var way: number = 1.0;
+    var gap: number = 0.0;
+    var hurts: bool = false;
+    // Patches that are cold still; that are warm; and that can be seen at all.
+    var cold: number = 40.0;
+    var warmed: number = 0.0;
+    var seen: number = 0.0;
+    // The last flare that found any, how many it has, and how many it may.
+    var flare: number = -1.0;
+    var took: number = 0.0;
+    var most: number = 3.0;
+    // Threads burnt through.
+    var burnt: number = 0.0;
+    // Two swells in the floor, and how high.
+    var swell_0: number = 0.0;
+    var swell_1: number = 0.0;
+    var swell: number = 0.0;
+    // It goes over every bed there is.
+    var round: number = 0.0;
+    // What it can be seen to be about, for whoever plays it in the tests.
+    var stance: number = 0.0;
+}
+
+shared const PATCHES: number = 40.0;
+
+shared const ON_BEDS: number = 1.0;
+shared const SWIRL: number = 2.0;
+shared const HAND: number = 3.0;
+shared const WAVE: number = 4.0;
+shared const HIGH: number = 5.0;
+shared const WALL: number = 6.0;
+shared const SPENT: number = 7.0;
+shared const TOGETHER: number = 8.0;
+shared const CANOPY: number = 9.0;
+shared const ALL_ROUND: number = 10.0;
+
+// One of them has been warmed, and those behind it move up.
+event Taken(rank: number);
+// All of them as they were.
+event Cooled();
+
+shared fn make(shape: number) {
+    Bed.shape = shape;
+    Bed.turn += 1.0;
+}
+
+// The middle of each bed in the room, from the door.
+shared fn bed_at(number: number) -> number { return [113.0, 108.0, 103.0, 94.0, 89.5, 86.5, 79.0][number]; }
+shared const BEDS: number = 7.0;
+
+const STEPS: number = 8.0;
+shared fn step_x(number: number) -> number { return [93.0, 83.5, 102.5, 74.0, 112.0, 88.2, 97.8, 78.8][number]; }
+shared fn step_up(number: number) -> number { return [2.5, 2.7, 2.6, 2.5, 2.5, 5.2, 5.1, 5.2][number]; }
+
+// One patch. It has a place in whatever they are making, and goes there; warm,
+// it is a third of a step that can be stood on.
+script Patch {
+    @export let number: number = 0.0;
+    var rank: number = 0.0;
+    var place: number = -1.0;
+    var x: number = 0.0;
+    var y: number = 0.0;
+    var off: Vec2 = Vec2(0.0, 0.0);
+    var turn: number = -1.0;
+    var quick: number = 1.0;
+    var own: number = 0.0;
+    var clip: String = "";
+    var glow: number = 0.0;
+    var shown: number = 0.0;
+
+    fn start() {
+        this.rank = this.number;
+        // As good as any two others.
+        let some = sin(this.number * 12.9) * 437.5;
+        this.own = some - floor(some);
+        this.quick = 0.8 + this.own * 0.45;
+        put_away();
+    }
+
+    fn put_away() {
+        this.x = bed_at(this.number % BEDS) + (this.own - 0.5) * 2.0;
+        this.y = Bed.floor_y + 0.9;
+    }
+
+    on Taken(rank) {
+        if this.place < 0.0 && this.rank > rank {
+            this.rank -= 1.0;
+            this.turn = -1.0;
+        }
+    }
+
+    on Cooled() {
+        this.rank = this.number;
+        this.place = -1.0;
+        this.turn = -1.0;
+    }
+
+    fn update(dt: number) {
+        this.shown = lerp(this.shown, Bed.seen, 1.0 - exp(-9.0 * dt));
+        this.glow = max(0.0, this.glow - dt * 2.0);
+        if Bed.seen == 0.0 && this.shown < 0.02 {
+            this.sprite.tint.a = 0.0;
+            this.light2d.intensity = 0.0;
+            put_away();
+            return;
+        }
+        if this.turn != Bed.turn {
+            this.turn = Bed.turn;
+            learn();
+        }
+        go(dt);
+        if this.place < 0.0 { meet(); }
+        show();
+    }
+
+    // Its place in the shape, from the middle of it.
+    fn learn() {
+        let n = this.rank;
+        let many = max(1.0, Bed.cold);
+        if Bed.shape == HAND { this.off = in_the_hand(n); }
+        if Bed.shape == WAVE {
+            // Long behind, steep before, and hanging over.
+            let along = (n % 8.0 - 3.5) / 3.5;
+            let share = (floor(n / 8.0) + 0.5) / ceil(many / 8.0);
+            let crest = (along - 0.35) / (0.9 - 0.45 * along);
+            this.off = Vec2((along * 2.3 + share * share * 0.9) * Bed.way, (0.5 + 1.65 * exp(-crest * crest * 1.8)) * share + 0.1);
+        }
+        if Bed.shape == HIGH {
+            let rows = ceil(many / 8.0);
+            this.off = Vec2((n % 8.0 - 3.5) * 0.62, 2.1 + 2.5 * floor(n / 8.0) / rows);
+        }
+        if Bed.shape == WALL {
+            let rows = ceil(many / 3.0);
+            var up: number = 0.4 + 6.8 * floor(n / 3.0) / rows;
+            if up > Bed.gap - 0.2 { up += 2.7; }
+            this.off = Vec2((n % 3.0 - 1.0) * 0.6, up);
+        }
+        if Bed.shape == SPENT {
+            let along = this.own * 2.0 - 1.0;
+            this.off = Vec2(along * 2.3, 0.35 + (1.0 - abs(along)) * (n % 5.0) * 0.28);
+        }
+        if Bed.shape == CANOPY {
+            this.off = Vec2(((n + 0.5) / many - 0.5) * 17.0, (n % 2.0) * 0.6);
+        }
+    }
+
+    fn go(dt: number) {
+        var to_x: number = Bed.x + this.off.x;
+        var to_y: number = Bed.y + this.off.y;
+        var fast: number = 9.0;
+        if this.place >= 0.0 && Bed.shape != TOGETHER && Bed.shape != ALL_ROUND {
+            let step = floor(this.place / 3.0);
+            if step < STEPS {
+                to_x = step_x(step) + (this.place % 3.0 - 1.0) * 0.95;
+                to_y = Bed.floor_y + step_up(step) - 0.42;
+            } else {
+                // No more steps are wanted; these hang under the ceiling.
+                to_x = lerp(Bed.left + 3.0, Bed.right - 3.0, (this.place - 24.0) / 15.0);
+                to_y = Bed.floor_y + 12.6 + sin(Run.clock + this.place) * 0.2;
+            }
+            fast = 5.0;
+        } else if Bed.shape == SWIRL {
+            let a = Run.clock * (2.1 + this.own * 0.8) + this.own * TAU;
+            let wide = 0.55 + (this.rank % 4.0) * 0.17;
+            to_x = Bed.x + cos(a) * 3.7 * wide;
+            to_y = Bed.y + sin(a) * 1.7 * wide + sin(Run.clock * 1.3 + this.own * 9.0) * 0.3;
+            fast = 5.0;
+        } else if Bed.shape == ON_BEDS {
+            to_x = bed_at(this.number % BEDS) + (this.own - 0.5) * 2.0;
+            to_y = Bed.floor_y + 0.9;
+            fast = 3.5;
+        } else if Bed.shape == TOGETHER {
+            to_x = Bed.x + ((this.number % 8.0) - 3.5) * 0.72;
+            to_y = Bed.y + (floor(this.number / 8.0) - 2.0) * 0.72;
+            fast = 4.0;
+        } else if Bed.shape == ALL_ROUND {
+            let on = floor(this.number / BEDS) - 2.5;
+            to_x = bed_at(this.number % BEDS) + 0.3 + on * 0.36;
+            to_y = Bed.floor_y + 0.95 + sin(Run.clock * 1.4 + this.number % BEDS) * 0.04;
+            fast = 2.6;
+        } else if Bed.shape == HAND {
+            // It closes as it comes.
+            to_x = Bed.x + this.off.x * (1.0 - Bed.gap * 0.35);
+            to_y = max(Bed.floor_y + 0.35, to_y);
+            fast = 13.0;
+            if Bed.hurts { fast = 32.0; }
+        } else if Bed.hurts {
+            fast = 20.0;
+            to_y += sin(Run.clock * 9.0 + this.off.x * 2.0) * 0.12;
+        }
+        let near = 1.0 - exp(-fast * this.quick * dt);
+        this.x = lerp(this.x, to_x, near);
+        this.y = lerp(this.y, to_y, near);
+    }
+
+    fn meet() {
+        if flared(this.x, this.y, 0.25, 0.25) {
+            if Bed.flare != Run.flares {
+                Bed.flare = Run.flares;
+                Bed.took = 0.0;
+            }
+            if Bed.took < Bed.most && Bed.cold > 0.0 {
+                Bed.took += 1.0;
+                Bed.cold -= 1.0;
+                this.place = Bed.warmed;
+                Bed.warmed += 1.0;
+                this.glow = 1.0;
+                Taken.emit(this.rank);
+                return;
+            }
+        }
+        if Bed.hurts && !Run.spared && !Run.dashing && !Run.home && hare_within(this.x, this.y, 0.2, 0.2) { Hare.on(World.find("hare")).knocked(this.x); }
+    }
+
+    fn show() {
+        this.transform.position.x = this.x;
+        this.transform.position.y = this.y;
+        // Turning over and over in the air, and flat when it is in something.
+        var turned: number = 1.0;
+        var tilt: number = sin(Run.clock * 2.0 + this.own * 30.0) * 0.12;
+        if this.place < 0.0 && (Bed.shape == SWIRL || Bed.shape == ON_BEDS) {
+            turned = cos(Run.clock * (3.0 + this.own * 3.0) + this.own * TAU);
+            tilt = sin(Run.clock * 2.3 + this.own * 17.0) * 0.8;
+        }
+        // A wave turns over, and what is in it with it.
+        if Bed.shape == WAVE && Bed.hurts && this.place < 0.0 { tilt = -Run.clock * 7.0 * Bed.way + this.own * 6.0; }
+        if this.place >= 0.0 { tilt *= 0.3; }
+        this.transform.scale.x = turned;
+        this.transform.rotation_z = tilt;
+        var clip: String = "cold";
+        if this.place >= 0.0 || Bed.stance == 14.0 { clip = "warm"; }
+        if clip != this.clip {
+            this.clip = clip;
+            Animation.play(this.entity, clip);
+        }
+        this.sprite.tint.a = this.shown;
+        this.sprite.color_offset = Color(this.glow * 0.5, this.glow * 0.3, this.glow * 0.1, 0.0);
+        if clip == "warm" { this.light2d.intensity = (0.55 + this.glow) * this.shown; } else { this.light2d.intensity = 0.0; }
+    }
+
+    // Held out over whoever it is for, with its fingers down. However few
+    // there are of them, there is a hand.
+    fn in_the_hand(n: number) -> Vec2 {
+        let xs = [-2.00, -0.70, 0.65, 1.90, -2.14, -0.75, 0.70, 2.03, -1.30, -0.40, 0.50, 1.40, 2.35, 3.10, -0.70, 0.70, -2.28, -0.80, 0.74, 2.17, 3.75, -1.50, 1.50, 0.00, -2.42, -0.85, 0.79, 2.30, 4.00, -0.90, 0.90, 0.00, -0.45, 0.45, -0.45, 0.45, -0.50, 0.50, -0.55, 0.55];
+        let ys = [2.97, 2.97, 2.97, 2.97, 2.14, 1.98, 2.00, 2.19, 3.97, 3.97, 3.97, 3.97, 4.52, 3.97, 4.87, 4.87, 1.31, 0.99, 1.04, 1.40, 3.22, 4.87, 4.87, 5.77, 0.48, 0.00, 0.07, 0.62, 2.32, 5.77, 5.77, 4.87, 6.62, 6.62, 7.47, 7.47, 8.32, 8.32, 9.17, 9.17];
+        return Vec2(xs[n] * 0.95, ys[n] * 0.9);
+    }
+}
+
+// Three warm patches side by side.
+script PatchStep {
+    @export let number: number = 0.0;
+    var up: bool = false;
+    var since: number = 0.0;
+
+    fn update(dt: number) {
+        let there = Bed.warmed >= this.number * 3.0 + 3.0 && Bed.seen > 0.0 && Bed.shape != TOGETHER && Bed.shape != ALL_ROUND;
+        if !there {
+            this.since = 0.0;
+            if this.up {
+                this.up = false;
+                this.transform.position.y = -400.0;
+            }
+            return;
+        }
+        this.since += dt;
+        if this.up || this.since < 0.7 { return; }
+        this.up = true;
+        this.transform.position.x = step_x(this.number);
+        this.transform.position.y = Bed.floor_y + step_up(this.number);
+        Effects.emit(this.entity, 12.0);
+        Audio.play("audio/lamp.wav", 0.25);
+    }
+}
+
+// Under it: nothing but the inside of a quilt, by the hare's own light.
+script Under {
+    fn update(dt: number) {
+        let camera = World.find("Camera").transform.position;
+        this.transform.position.x = camera.x;
+        this.transform.position.y = camera.y;
+        // Before whatever else is as near as it: what grows there is not there.
+        this.transform.position.z = 0.5;
+        let size = Run.seen * 1.1;
+        this.transform.scale = Vec3(size * max(1.0, Viewport.aspect), size, 1.0);
+        this.sprite.shader_params.x = Run.x;
+        this.sprite.shader_params.y = Run.y;
+        // It closes in, as it gets colder.
+        this.sprite.shader_params.z = max(3.4, 7.0 - Bed.under_for * 0.3) + sin(Run.clock * 1.7) * 0.15;
+        // The floor and how much of it there is, in one.
+        this.sprite.shader_params.w = Bed.floor_y * 2.0 + Bed.covered * 0.99;
+        this.sprite.tint.a = min(1.0, Bed.covered * 100.0);
+    }
+}
+
+// As far as there is anything, in there.
+shared const FOLDS_AT: number = 7.0;
+script Fold {
+    @export let way: number = 1.0;
+
+    fn update(dt: number) {
+        if Bed.covered < 0.5 {
+            this.transform.position.y = -400.0;
+            return;
+        }
+        this.transform.position.x = Bed.cover_x + this.way * (FOLDS_AT + 1.0);
+        this.transform.position.y = Bed.floor_y + 7.0;
+    }
+}
+
+// A stitch that was never pulled tight. A flare finds it, and it all comes
+// undone from there. It can only be seen from close by; from further off there
+// is a little daylight comes through it, now and then.
+script Stitch {
+    @export let number: number = 0.0;
+    var there: bool = false;
+    var alight: number = 0.0;
+
+    fn hide_at(x: number, y: number) {
+        this.there = true;
+        this.alight = 0.0;
+        this.transform.position.x = x;
+        this.transform.position.y = y;
+    }
+
+    fn put_by() {
+        this.there = false;
+        this.transform.position.y = -400.0;
+    }
+
+    fn update(dt: number) {
+        if !this.there { return; }
+        let p = this.transform.position;
+        let far = sqrt((Run.x - p.x) * (Run.x - p.x) + (Run.y - p.y) * (Run.y - p.y));
+        var bright: number = clamp((4.0 - far) / 1.6, 0.0, 1.0);
+        bright = max(bright, 0.5 * max(0.0, sin(Run.clock * 2.6 + this.number * 2.1) - 0.45));
+        this.sprite.tint.a = bright * Bed.covered;
+        this.light2d.intensity = bright * 0.8 * Bed.covered;
+        if Bed.covered < 0.8 || !flared(p.x, p.y, 0.35, 0.35) { return; }
+        Audio.play("audio/flap.wav", 0.4);
+        Audio.play("audio/warmed.wav", 0.6);
+        Effects.emit(this.entity, 24.0);
+        Bed.undone += 1.0;
+        put_by();
+    }
+}
+
+// What sews. It comes through looking, and where it will is dented first.
+script BigNeedle {
+    var wait: number = -1.0;
+    var x: number = 0.0;
+    var down: number = 0.0;
+
+    fn look_for(x: number, wait: number) {
+        this.x = x;
+        this.wait = wait;
+        this.down = 0.0;
+        Audio.play("audio/snap.wav", 0.35);
+    }
+
+    fn put_by() {
+        this.wait = -1.0;
+        this.transform.position.y = -400.0;
+        World.find("dent").transform.position.y = -400.0;
+    }
+
+    fn update(dt: number) {
+        if this.wait < 0.0 && this.down <= 0.0 { return; }
+        let dent = World.find("dent");
+        if this.wait >= 0.0 {
+            this.wait -= dt;
+            dent.transform.position.x = this.x;
+            dent.transform.position.y = Bed.floor_y + 0.06;
+            dent.sprite.tint.a = 0.9;
+            this.transform.position.x = this.x + sin(this.wait * 70.0) * 0.04;
+            this.transform.position.y = Bed.floor_y + 9.4 - max(0.0, 0.25 - this.wait) * 4.0;
+            if this.wait > 0.0 { return; }
+            this.wait = -1.0;
+            this.down = 0.5;
+            Audio.play("audio/shatter.wav", 0.25);
+            Run.shake = max(Run.shake, 0.2);
+            Effects.emit(dent, 8.0);
+        }
+        this.down -= dt;
+        // Down at once, a moment, and out again.
+        var up: number = 2.9;
+        if this.down < 0.22 { up += (0.22 - this.down) * 40.0; }
+        this.transform.position.x = this.x;
+        this.transform.position.y = Bed.floor_y + up;
+        if this.down <= 0.0 {
+            put_by();
+            return;
+        }
+        if up < 4.0 && !Run.spared && !Run.dashing && hare_within(this.x, Bed.floor_y + up, 0.12, 2.9) { Hare.on(World.find("hare")).knocked(this.x); }
+    }
+}
+
+// A thread pulled tight through the room. First a hair of light where it will
+// be, then the needle, then it is there; and a flare burns it through.
+const SEWN_IN: number = 0.12;
+const LASTS: number = 4.2;
+script Seam {
+    var wait: number = -1.0;
+    var lasts: number = 0.0;
+    var from: Vec2 = Vec2(0.0, 0.0);
+    var to: Vec2 = Vec2(0.0, 0.0);
+    var long: number = 1.0;
+
+    fn lay(x1: number, y1: number, x2: number, y2: number, wait: number) {
+        this.from = Vec2(x1, y1);
+        this.to = Vec2(x2, y2);
+        this.long = sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1));
+        this.wait = wait;
+        this.lasts = 0.0;
+        this.transform.rotation_z = atan2(y2 - y1, x2 - x1);
+    }
+
+    fn put_by() {
+        this.wait = -1.0;
+        this.lasts = 0.0;
+        this.transform.position.y = -400.0;
+    }
+
+    fn at(share: number) {
+        this.transform.position.x = lerp(this.from.x, this.to.x, share * 0.5);
+        this.transform.position.y = lerp(this.from.y, this.to.y, share * 0.5);
+        this.transform.scale.x = this.long * share;
+    }
+
+    // How far a point is from it.
+    fn away(x: number, y: number) -> number {
+        let dx = (this.to.x - this.from.x) / this.long;
+        let dy = (this.to.y - this.from.y) / this.long;
+        let along = clamp((x - this.from.x) * dx + (y - this.from.y) * dy, 0.0, this.long);
+        let ax = x - this.from.x - dx * along;
+        let ay = y - this.from.y - dy * along;
+        return sqrt(ax * ax + ay * ay);
+    }
+
+    fn update(dt: number) {
+        if this.wait >= 0.0 {
+            this.wait -= dt;
+            at(1.0);
+            this.transform.scale.y = 0.3;
+            this.sprite.tint = Color(0.6, 0.85, 1.0, 0.25 + 0.2 * sin(Run.clock * 30.0));
+            if this.wait > 0.0 { return; }
+            this.wait = -1.0;
+            this.lasts = LASTS;
+            Audio.play("audio/dash.wav", 0.3);
+            return;
+        }
+        if this.lasts <= 0.0 { return; }
+        this.lasts -= dt;
+        if this.lasts <= 0.0 {
+            put_by();
+            return;
+        }
+        at(min(1.0, (LASTS - this.lasts) / SEWN_IN));
+        this.transform.scale.y = 1.0;
+        this.sprite.tint = Color(1.0, 1.0, 1.0, min(1.0, this.lasts * 2.0));
+        if this.lasts < 0.4 { return; }
+        if Run.flaring && away(Run.flare_x, Run.flare_y) < 0.8 {
+            Bed.burnt += 1.0;
+            Audio.play("audio/melt.wav", 0.4);
+            let ash = World.find("seam-ash");
+            ash.transform.position.x = Run.flare_x;
+            ash.transform.position.y = Run.flare_y;
+            Effects.emit(ash, 18.0);
+            put_by();
+            return;
+        }
+        if !Run.out && !Run.home && !Run.spared && !Run.dashing && away(Run.x, Run.y) < 0.42 { Hare.on(World.find("hare")).knocked(Run.x - Run.vx * 0.01); }
+    }
+}
+
+// The room, sewn into it: the wall behind, and the floor.
+script Lining {
+    fn update(dt: number) {
+        this.sprite.shader_params.x = Bed.lined;
+        this.sprite.tint.a = min(1.0, Bed.lined * 100.0);
+    }
+}
+script Rolling {
+    fn update(dt: number) {
+        this.sprite.shader_params.x = Bed.swell_0;
+        this.sprite.shader_params.y = Bed.swell_1;
+        this.sprite.shader_params.z = Bed.swell;
+        // Under it there is only the one floor.
+        var much: number = Bed.lined;
+        if Bed.covered > 0.5 { much = 0.0; }
+        this.sprite.shader_params.w = much;
+    }
+}
+
+// Something under the covers. It is always one bed further off.
+script Lump {
+    var at: number = 0.0;
+    var x: number = 0.0;
+    var still: number = 0.0;
+
+    fn start() {
+        this.x = bed_at(0.0);
+        if Save.flag("warmed_quilt", false) { this.at = -1.0; }
+    }
+
+    fn update(dt: number) {
+        if this.at < 0.0 || Bed.stance != 0.0 || Bed.part > 1.0 {
+            this.sprite.tint.a = max(0.0, this.sprite.tint.a - dt * 6.0);
+            return;
+        }
+        let to = bed_at(this.at);
+        let off = to - this.x;
+        let going = abs(off) > 0.05;
+        this.x += clamp(off, -8.5 * dt, 8.5 * dt);
+        // Up and down between the beds, along the floor.
+        var bump: number = 0.0;
+        if going { bump = abs(sin(Run.clock * 17.0)) * 0.12; }
+        this.transform.position.x = this.x;
+        this.transform.position.y = Bed.floor_y + 0.62 + bump;
+        this.transform.scale.y = 1.0 + sin(Run.clock * 1.6) * 0.06;
+        let about = Run.x > Bed.left && Run.x < Bed.right + 2.0 && Run.y < Bed.floor_y + 9.0;
+        if about { this.sprite.tint.a = 1.0; }
+        if !about || going || this.at >= 3.0 || Run.x > this.x + 5.0 { return; }
+        this.at += 1.0;
+        Audio.play("audio/rustle.wav", 0.4);
+    }
+}
+
+// Whoever slept there. All of them, once it goes round.
+script Sleeper {
+    fn update(dt: number) {
+        this.sprite.shader_params.x = Run.x;
+        this.sprite.shader_params.y = Run.y;
+        this.sprite.shader_params.z = 0.0;
+        this.sprite.shader_params.w = Bed.round;
+    }
+}

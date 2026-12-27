@@ -98,6 +98,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | moth | 12×12 | 6 × 1: cold-0 to 2, warm-0 to 2 | frames | The Undercroft | **by hand**  |
 | moth-lamp | 16×40 | 2 × 1: dead, lit | frames | The Undercroft | **by hand**  |
 | owl | 34×26 | 7 × 1: sit-0, hark-0, alert-0, fly-0 to 3 | frames | The Bell Wood |  |
+| patch | 16×16 | 16 × 1: cold-0 to 7, warm-0 to 7 | frames | The Undercroft |  |
 | pike | 28×52 | 3 × 1: swim-0 to 1, leap-0 | frames | Still Water |  |
 | quilt | 128×96 | 28 × 3: 84 of them, named in assets/textures | frames | The Last Hearth, The Undercroft |  |
 | sack | 24×26 | 4 × 1: slump-0, hop-0, lit-0 to 1 | frames | The Icebound Mill |  |
@@ -305,14 +306,18 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | mill-wheel | 152×152 | 1 | frames | The Icebound Mill | **by hand** comes with wheel-ice |
 | mountain | 736×432 | 1 | size | First Frost, The Crossing, The Icebound Mill, The Keeper's House, 4 more, the map page, the pause page, the settings page | **by hand** its eyes open at 438,200 and 464,200 |
 | needle | 10×24 | 1 | frames | The Undercroft |  |
+| needle-big | 14×100 | 1 | frames | The Undercroft |  |
+| needle-dent | 28×10 | 1 | frames | The Undercroft |  |
 | owl-bough | 34×10 | 1 | frames | The Bell Wood |  |
 | page | 416×72 | 1 | frames | every area |  |
 | panel | 24×24 | 1 | size | First Frost, Glass Hollow, The Long Drip, Cold Works, 7 more, the pause page, the settings page |  |
 | pine | 41×76 | 1 | frames | The Crossing, The Icebound Mill | **by hand**  |
 | plate | 16×16 | 1 | size | every area |  |
 | print | 8×8 | 1 | frames | every area |  |
+| quilt-lump | 34×18 | 1 | frames | The Undercroft |  |
 | quilt-shadow | 112×12 | 1 | frames | The Undercroft |  |
 | resting | 896×400 | 1 | size | The Crossing, the ending page | **by hand** its eyes open at 218,288 and 366,288 |
+| seam | 16×8 | 1 | frames | The Undercroft |  |
 | seep | 512×512 | 1 | frames | The Crossing, Glass Hollow, The Long Drip, Cold Works, 9 more |  |
 | shade-baker | 56×66 | 1 | frames | The Icebound Mill, The Last Hearth, Hearthwick | greys only: a shader makes it light |
 | shade-bucket | 56×66 | 1 | frames | First Frost, Hearthwick, The Undercroft | greys only: a shader makes it light |
@@ -345,6 +350,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | speck-puff | 8×8 | 1 | shape | every area | tinted by what lets it go |
 | speck-shard | 8×8 | 1 | shape | every area | tinted by what lets it go |
 | speck-spark | 8×8 | 1 | shape | every area | tinted by what lets it go |
+| stitch | 20×20 | 1 | frames | The Undercroft |  |
 | thin-ice | 48×12 | 1 | size | First Frost, Glass Hollow, The Last Hearth, The Lamp Road, 3 more | **by hand**  |
 | toadstool | 24×16 | 1 | frames | The Icebound Mill, Where It Lay | **by hand**  |
 | wheel-ice | 152×152 | 1 | frames | The Icebound Mill | **by hand** comes with mill-wheel |

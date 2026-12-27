@@ -269,3 +269,26 @@ fn once_warm_it_is_at_home_and_not_in_the_yard() {
         assert_eq!(dog(&run)[1] > 0.0, there);
     }
 }
+
+#[test]
+fn a_chain_that_has_been_broken_is_broken_after_a_fall_as_well() {
+    let mut run = at_the_yard(30.0);
+    run.saved_before(&[
+        ("dog_loose", SaveValue::Flag(true)),
+        ("rest_area", SaveValue::Number(6.0)),
+        ("rest_x", SaveValue::Number(6.0)),
+        ("rest_y", SaveValue::Number(5.44)),
+    ]);
+    // Nobody to fight it: it has them, and the yard is as it was left.
+    for _ in 0..90 * 60 {
+        run.advance();
+        if run.shared("falls") > 0.5 {
+            break;
+        }
+    }
+    assert!(run.shared("falls") > 0.5, "never out of warmth");
+    run.wait(3.0);
+    assert!(yard(&run, "broken") > 0.5);
+    assert!((yard(&run, "part") - 2.0).abs() < 0.1);
+    assert!((yard(&run, "warm") - 9.0).abs() < 0.1);
+}

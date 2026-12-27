@@ -371,9 +371,39 @@ def the_quilt(level):
            # Down, it is in the ground, and behind it.
            thing("rime-0", {**nine("ice", 2, 7, -1), "sindri.physics2d.collider": {"pieces": [box(0, 0, 2, 7)]}, **script("dog", "Rime", tall=7),
                             **flecks("speck-shard", shape="box", shape_size=[2, 1], offset=[0, 3], speed=3, gravity=[0, -12], size=0.3, colors=FROST)}, right + 1, y - 3.52)]
+    out += quilt_pieces(left, right, y)
     for i in range(8):
         out.append(thing(f"needle-{i}", {**sprite("needle.png", 10 * PX, 1.5, 5), **light((0.55, 0.8, 1.0), 0.7, 1.8), **script("quilt", "Needle"),
                                          **flecks("speck-shard", speed=3, lifetime=0.4, gravity=[0, -9], size=0.24, colors=FROST)}, x, -400))
+    return out
+
+
+def quilt_pieces(left, right, y):
+    """What it comes apart into, the inside of it, and what it sews the room up with."""
+    cold = (0.55, 0.8, 1.0)
+    middle, wide = (left + right) / 2, right - left + 4
+    out = [thing("lining", {**sprite("white.png", wide, 15.4, -2, oy=7.7, shader="shaders/lining.wgsl", shader_params=[0, 0, 0, 0], tint=[1, 1, 1, 0]), **script("patches", "Lining")}, middle, y - 0.1),
+           thing("rolling", {**sprite("white.png", wide - 4, 3, 7, oy=1, shader="shaders/rolling.wgsl", shader_params=[0, 0, 0, 0]), **script("patches", "Rolling")}, middle, y),
+           thing("under", {**sprite("white.png", 1, 1, 5, unlit=True, shader="shaders/covered.wgsl", shader_params=[0, 0, 7, 0], tint=[1, 1, 1, 0]), **script("patches", "Under")}, middle, y),
+           thing("lump", {**sprite("quilt-lump.png", 34 * PX, 18 * PX, 3, oy=8 * PX, tint=[1, 1, 1, 0]), **script("patches", "Lump")}, 113, y + 0.62),
+           thing("dent", {**sprite("needle-dent.png", 28 * PX, 10 * PX, 6, unlit=True), **flecks("speck-puff", max=60, speed=3, lifetime=0.4, direction=90, spread=120, gravity=[0, -6], size=0.24, size_end=0.1, colors=DUST)}, middle, -400),
+           thing("big-needle", {**sprite("needle-big.png", 14 * PX, 100 * PX, 7), **light(cold, 0.8, 3), **script("patches", "BigNeedle")}, middle, -400),
+           thing("seam-ash", flecks(glow=True, max=90, speed=6, lifetime=0.6), middle, -400),
+           words("foe-name", "WHAT FORTY HOUSES SEWED", 0.1, 0, 0.46, PALE, off=True)]
+    for i, way in enumerate((-1, 1)):
+        out.append(thing(f"fold-{i}", {"sindri.physics2d.collider": {"pieces": [box(0, 0, 2, 18)]}, **script("patches", "Fold", way=way)}, middle, -400))
+    for i in range(3):
+        out.append(thing(f"stitch-{i}", {**sprite("stitch.png", 20 * PX, 20 * PX, 6, unlit=True, tint=[1, 1, 1, 0]), **light(WARM, 0, 3), **script("patches", "Stitch", number=i), **flecks(glow=True, max=60, speed=6, lifetime=0.7)}, middle, -400))
+    for i in range(6):
+        out.append(thing(f"seam-{i}", {**sprite("seam.png", 1, 0.5, 8, unlit=True), **script("patches", "Seam")}, middle, -400))
+    for i in range(40):
+        out.append(thing(f"patch-{i}", {**sprite(f"patch.png#cold-{i * 5 % 8}", 1, 1, 7, tint=[1, 1, 1, 0], color_transform={"multiply": [1, 1, 1, 1], "offset": [0, 0, 0, 0]}),
+                                        **clips("cold", cold=([f"cold-{i * 5 % 8}"], 1), warm=([f"warm-{i * 5 % 8}"], 1)), **light(WARM, 0, 2.6), **script("patches", "Patch", number=i)}, middle, y + 1))
+    for i in range(8):
+        out.append(thing(f"patch-step-{i}", {"sindri.physics2d.collider": {"pieces": [box(0, -LEDGE_THICK / 2, 2.95, LEDGE_THICK, LEDGE_BIT)]}, **one_way(), **flecks(glow=True, max=40, speed=4, lifetime=0.6, shape="box", shape_size=[2.6, 0.3]), **script("patches", "PatchStep", number=i)}, middle, -400))
+    asleep = {"unlit": True, "shader": "shaders/shade.wgsl", "shader_params": [0, 0, 0, 0]}
+    for i, x in enumerate((113, 108, 103, 94, 89.5, 86.5, 79)):
+        out.append(thing(f"sleeper-{i}", {**sprite("shade-child-sleep.png", 3.5, 4.125, 4, oy=4.125 / 2 - PX, **asleep), **script("patches", "Sleeper")}, x, y + 0.9, sx=1))
     return out
 
 

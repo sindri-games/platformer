@@ -922,6 +922,8 @@ def everything(levels, fonts):
     sheet("dead-coal", stoker.dead_coal(), ["dead", "lit"])
     out["grating"] = stoker.grating()
     out.update(gates.pictures())
+    sheet("patch", quilt.patches(), [f"{stage}-{i}" for stage in ("cold", "warm") for i in range(8)])
+    out["needle-big"], out["needle-dent"], out["stitch"], out["seam"], out["quilt-lump"] = quilt.big_needle(), quilt.dent(), quilt.stitch(), quilt.seam(), quilt.lump()
     out["needle"], out["quilt-shadow"] = quilt.needle(), quilt.shadow()
     sheet("cinder", cinder(), [f"burn-{i}" for i in range(6)])
     sheet("coal", coal(), [f"burn-{i}" for i in range(4)])

@@ -13,8 +13,9 @@
 //                                 the hare is out, and only its fire is about, or it
 //                                 got up with half of it: where it was left, and what it did last
 //   ashes_way                     the way it came from the last fire
-//   warmed_dog                    the miller's dog
-//   warmed_quilt                  the quilt under Hearthwick
+//   warmed_dog, dog_loose         the miller's dog; and it has broken its chain
+//   warmed_quilt, quilt_apart     the quilt under Hearthwick; and it has come apart
+//   tucked_in                     and it has gone round all of the beds
 //   warmed_stoker                 the stoker in the works
 //   dug                           it has rested since the works were dug out
 //   heart_A_I, hearts             each heart, and how many
@@ -157,6 +158,7 @@ shared fn play_song(song: number) {
     // 17 is only the air.
     if song == 19.0 { Audio.loop("audio/story-tied.ogg", 0.6); }
     if song == 20.0 { Audio.loop("audio/story-whiteout.ogg", 0.7); }
+    if song == 21.0 { Audio.loop("audio/story-seams.ogg", 0.65); }
     if song == 18.0 { Audio.loop("audio/story-ashes.ogg", 0.6); }
 }
 
