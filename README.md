@@ -2,7 +2,7 @@
 
 The fires of the valley have gone out. One hare still has embers for feet.
 
-A platformer in one connected world: sixteen areas, forty-two hearts, four
+A platformer in one connected world: sixteen areas, forty-two hearts, five
 things to find that open the way on, and a mountain that gets up. Play it at
 <https://sindri-games.github.io/platformer/>.
 
