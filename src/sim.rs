@@ -142,7 +142,7 @@ pub struct Found {
     pub friends: bool,
 }
 
-/// What an area's ice doors go at.
+/// What an area's gates open for.
 #[derive(Clone, Copy, Debug, Deserialize, PartialEq, Eq)]
 #[serde(from = "u8")]
 pub enum By {
@@ -197,7 +197,7 @@ pub struct Level {
     /// Household hearths, lit in passing.
     #[serde(default)]
     pub fires: Vec<[f64; 2]>,
-    /// Ice that goes when something is lit.
+    /// What stands in the way until something is lit.
     #[serde(default)]
     pub doors: Vec<(Rect, By)>,
     #[serde(default)]
@@ -801,7 +801,7 @@ impl Level {
             if x == 0.0 && y == 0.0 {
                 s.dash_x = s.facing;
             }
-            if s.grounded && y < 0.0 {
+            if s.grounded && y < 0.0 && !self.on_ice(s) {
                 (s.dash_x, s.dash_y) = (s.facing, 0.0);
             }
             if s.dash_x != 0.0 && s.dash_y != 0.0 {
@@ -921,6 +921,15 @@ impl Level {
         s.grounded = false;
         s.coyote = 0.0;
         s.jump_buffer = 0.0;
+    }
+
+    fn on_ice(&self, s: &State) -> bool {
+        self.ice.iter().enumerate().any(|(i, boxes)| {
+            s.ice >> i & 1 == 0
+                && boxes
+                    .iter()
+                    .any(|r| overlaps(s.x, s.y - 0.2, HALF_W, HALF_H - 0.06, r))
+        })
     }
 
     fn melt_ahead(&self, s: &mut State) {

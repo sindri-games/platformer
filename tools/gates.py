@@ -1,0 +1,150 @@
+"""What stands in the way until something is lit, and why it does.
+
+Iron is worked by steam, and has a gauge beside it: nothing moves it until the
+fire of that place is lit. Wood is barred, and somebody has to be home to lift
+the bar. And one stone, that came off the mountain. None of it is ice, for a
+dash goes through all the ice there is.
+"""
+
+import numpy as np
+
+from pixels import blank, ellipse, line, outline, put, ramp, rect, rgb
+from stoker import IRON
+
+HATCH, GRATE, DOOR, STONE = range(4)
+BY = ["fires", "hearth", "seven", "stove"]
+TIMBER = ramp("2a1720", "43242a", "5f3632", "7c4b3c", "9a6549")
+RUST = ramp("3a1f26", "5e3230", "8a4c38")
+PLATE = ramp("17132a", "262138", "343049", "443f5a", "5d5872", "8a8294")
+ROCK = ramp("1b2140", "272f58", "38426f", "4d5a88", "6d7ca6")
+
+# What is said to whoever comes up to one: from the left or above, and from the right.
+SAID = {
+    HATCH: ("THE NEEDLE IS AT NOTHING.", "THE FURNACE MUST BE OUT."),
+    GRATE: ("THE NEEDLE IS AT NOTHING.", "THE STOVE MUST BE OUT."),
+    "bolt": ("BOLTED, ON THE OTHER SIDE.", "", "THE BOLT IS TOO HIGH FOR A HARE.", "SOMEBODY HAS TO BE HOME."),
+    "bar": ("THE BAR IS TOO HEAVY FOR A HARE.", "SOMEBODY HAS TO BE HOME."),
+}
+
+
+def hatch():
+    """Half of an iron hatch, the edge that meets the other half to the right."""
+    image, tones = blank(32, 32), PLATE
+    rect(image, 0, 0, 32, 32, tones[2])
+    rect(image, 0, 0, 32, 2, tones[4])
+    rect(image, 0, 2, 32, 1, tones[3])
+    rect(image, 0, 29, 32, 3, tones[1])
+    rect(image, 7, 6, 17, 1, tones[1])
+    rect(image, 7, 7, 17, 18, tones[3])
+    rect(image, 7, 25, 17, 1, tones[4])
+    rect(image, 26, 0, 6, 32, RUST[1])
+    rect(image, 26, 0, 1, 32, RUST[0])
+    rect(image, 30, 0, 1, 32, RUST[2])
+    rect(image, 31, 0, 1, 32, tones[0])
+    for x, y in ((2, 4), (2, 26), (22, 4), (22, 26)):
+        rect(image, x, y, 2, 2, tones[5])
+        put(image, x + 1, y + 1, tones[1])
+    return image
+
+
+def grate():
+    """Half of an iron grating over deep water, or where there was some; hung by its left end."""
+    image, tones = blank(80, 14), IRON["half"]
+    for x in range(6, 78, 6):
+        rect(image, x, 2, 3, 10, tones[2])
+        rect(image, x, 2, 1, 10, tones[4])
+    rect(image, 0, 0, 80, 3, tones[4])
+    rect(image, 0, 2, 80, 1, tones[2])
+    rect(image, 0, 10, 80, 3, tones[3])
+    rect(image, 0, 12, 80, 1, tones[1])
+    rect(image, 0, 0, 5, 14, RUST[1])
+    rect(image, 0, 0, 1, 14, RUST[0])
+    ellipse(image, 2, 6, 1.5, 1.5, tones[5])
+    rect(image, 77, 0, 3, 13, tones[2])
+    return outline(image, tones[0])
+
+
+def door():
+    """Planks and two straps. The middle of it stretches to any height."""
+    image, iron = blank(32, 48), IRON["cold"]
+    for k in range(4):
+        x = k * 8
+        rect(image, x, 0, 8, 48, TIMBER[2])
+        rect(image, x, 0, 1, 48, TIMBER[3])
+        rect(image, x + 7, 0, 1, 48, TIMBER[0])
+        rect(image, x + 3 + k % 2, 0, 1, 48, TIMBER[1])
+    for y in (5, 38):
+        rect(image, 0, y, 32, 4, iron[2])
+        rect(image, 0, y, 32, 1, iron[4])
+        for x in range(3, 32, 8):
+            put(image, x, y + 2, iron[5])
+    rect(image, 0, 0, 32, 2, TIMBER[1])
+    rect(image, 0, 46, 32, 2, TIMBER[0])
+    rect(image, 0, 0, 2, 48, TIMBER[0])
+    rect(image, 30, 0, 2, 48, TIMBER[0])
+    return image
+
+
+def bar():
+    """A beam across a door, longer than the door is wide, in its two hooks."""
+    image, iron = blank(44, 12), IRON["cold"]
+    rect(image, 1, 3, 42, 6, TIMBER[3])
+    rect(image, 1, 3, 42, 1, TIMBER[4])
+    rect(image, 1, 8, 42, 1, TIMBER[1])
+    for x in (8, 32):
+        rect(image, x, 1, 4, 10, iron[3])
+        rect(image, x, 1, 4, 1, iron[5])
+    return outline(image, TIMBER[0])
+
+
+def gauge():
+    image, tones = blank(18, 18), IRON["half"]
+    ellipse(image, 8.5, 8.5, 7.5, 7.5, RUST[1])
+    ellipse(image, 8.5, 8.5, 6, 6, tones[0])
+    ellipse(image, 8.5, 8.5, 5.2, 5.2, rgb("d8d3c0"))
+    for x, y, c in ((5, 11, "3c3a52"), (4, 8, "3c3a52"), (6, 5, "3c3a52"), (9, 4, "3c3a52"), (12, 6, "d9432f"), (13, 9, "d9432f"), (12, 11, "d9432f")):
+        put(image, x, y, rgb(c))
+    return outline(image, tones[0])
+
+
+def stone():
+    """A splinter of the mountain, fallen on its thick end and leaning a little."""
+    wide, tall = 64, 136
+    image, rng = blank(wide, tall), np.random.default_rng(5)
+    # Its two edges, as few long slopes; and the ridge between, where it turns from the moon.
+    down = [0, 14, 34, 58, 84, 110, 135]
+    left = np.interp(range(tall), down, [27, 15, 17, 10, 12, 4, 1])
+    right = np.interp(range(tall), down, [36, 47, 52, 50, 57, 56, 62])
+    ridge = np.interp(range(tall), down, [31, 27, 35, 24, 33, 22, 30])
+    second = np.interp(range(tall), down, [36, 41, 44, 46, 45, 50, 47])
+    for y in range(tall):
+        for x in range(int(left[y]), int(right[y])):
+            tone = 3 if x < ridge[y] else 1 if x < second[y] else 0
+            if x < left[y] + 1.5:
+                tone = 4
+            elif abs(x - ridge[y]) < 1:
+                tone = 2
+            elif rng.random() < 0.05:
+                tone = max(tone - 1, 0)
+            put(image, x, y, ROCK[tone])
+    for y, x0, x1, fall in ((22, 18, 33, 9), (47, 14, 27, -8), (70, 27, 50, 12), (92, 10, 26, 7), (118, 24, 58, -10)):  # where it cracked
+        line(image, x0, y, (x0 + x1) / 2, y + fall * 0.7, ROCK[0])
+        line(image, (x0 + x1) / 2, y + fall * 0.7, x1, y + fall, ROCK[0])
+    solid = image[..., 3] > 0
+    for x in range(wide):  # snow, on whatever faces up
+        run = 0
+        for y in range(tall):
+            if solid[y, x] and (y == 0 or not solid[y - 1, x]):
+                run = 4 + (x * 7 % 5) // 2
+            if run and solid[y, x]:
+                put(image, x, y, rgb("e8f1ff") if run > 1 else rgb("a9bfe6"))
+                run -= 1
+        if solid[tall - 1, x]:
+            for y in range(tall - 3 - (x * 5 % 7) // 2, tall):
+                put(image, x, y, rgb("d3e2f8"))
+    image[~solid] = 0
+    return outline(image, rgb("10152e"))
+
+
+def pictures():
+    return {"gate-hatch": hatch(), "gate-grate": grate(), "gate-door": door(), "gate-bar": bar(), "gauge": gauge(), "gate-stone": stone()}

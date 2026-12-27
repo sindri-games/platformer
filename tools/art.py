@@ -10,6 +10,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 import dog
+import gates
 import quilt
 import stoker
 from pixels import (TILE, blank, depth_in, ellipse, line, outline, paste, picture, put, ramp, rect, rgb, save,
@@ -876,6 +877,7 @@ def everything(levels, fonts):
     sheet("stoker", stoker.sheet(), stoker.NAMES)
     sheet("dead-coal", stoker.dead_coal(), ["dead", "lit"])
     out["grating"] = stoker.grating()
+    out.update(gates.pictures())
     out["needle"], out["quilt-shadow"] = quilt.needle(), quilt.shadow()
     sheet("cinder", cinder(), [f"burn-{i}" for i in range(6)])
     sheet("coal", coal(), [f"burn-{i}" for i in range(4)])

@@ -6534,6 +6534,48 @@
    }
   },
   {
+   "id": "door-0-0",
+   "name": "door-0-0",
+   "transform_3d": {
+    "position": [
+     51.0,
+     72.1,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/gate-stone.png",
+     "size": [
+      4,
+      8.5
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 2,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
    "id": "door-0",
    "name": "door-0",
    "transform_3d": {
@@ -6581,12 +6623,16 @@
      ]
     },
     "sindri.script": {
-     "source": "scripts/story.decay",
-     "script": "Thaw",
+     "source": "scripts/gates.decay",
+     "script": "Gate",
      "properties": {
-      "picture": "door-ice-0",
+      "kind": 3,
       "by": 2,
-      "clear": 1.0
+      "number": 0,
+      "parts": 1,
+      "half_w": 1.0,
+      "half_h": 4.0,
+      "barred": false
      }
     },
     "sindri.particles": {
@@ -6594,7 +6640,7 @@
      "texture": "textures/speck-shard.png",
      "rate": 0,
      "max": 120,
-     "lifetime": 1.2,
+     "lifetime": 1.1,
      "lifetime_spread": 0.4,
      "speed": 2.5,
      "speed_spread": 0.6,
@@ -6607,10 +6653,10 @@
      ],
      "gravity": [
       0,
-      -12
+      -8
      ],
      "drag": 1,
-     "size": 0.35,
+     "size": 0.4,
      "size_end": 0.15,
      "space": "world",
      "layer": 9,
@@ -6634,50 +6680,6 @@
        0
       ]
      ]
-    }
-   }
-  },
-  {
-   "id": "door-ice-0",
-   "name": "door-ice-0",
-   "transform_3d": {
-    "position": [
-     51.0,
-     72.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/ice.png",
-     "size": [
-      2,
-      8
-     ],
-     "offset": [
-      0.0,
-      0.0
-     ],
-     "layer": 2,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.0625
     }
    }
   },
@@ -10270,7 +10272,7 @@
      "source": "scripts/voice.decay",
      "script": "Says",
      "properties": {
-      "words": "THERE IS NOTHING PAST THIS.",
+      "words": "ONLY A MOUNTAIN COULD MOVE THIS.",
       "more": "NOT YET.",
       "key": "line_2_1",
       "half_w": 4.0,

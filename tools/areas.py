@@ -5,6 +5,7 @@ import numpy as np
 
 import alive
 import dog
+import gates
 import land
 import quilt
 import stoker
@@ -514,16 +515,50 @@ def homes(level):
         x, y = level.hearth
         out.append(thing("hearth", {**sprite("hearth.png#cold", 5, 5, 2, oy=1.97), **clips("cold", cold=(["cold"], 1), lit=([f"lit-{k}" for k in range(4)], 0.1)), **light(WARM, 0, 13, 0.8, 2.4),
                                     **script("story", "GreatHearth", key=f"hearth_{level.number}"), **flecks(glow=True, max=120, speed=9, offset=[0, 0.4], lifetime=1.5)}, x, y))
-    for i, d in enumerate(level.doors):
+    out += shut(level)
+    for d in level.doors:
         x, y, a, b = d["box"]
-        out.append(thing(f"door-{i}", {"sindri.physics2d.collider": {"pieces": [box(0, 0, a, b, ICE_BIT)]}, **script("story", "Thaw", picture=f"door-ice-{i}", by=4 if d["by"] == "stove" and level.stove == 7 else ["fires", "hearth", "seven", "stove"].index(d["by"]), clear=0.62 if a > b and d["by"] == "stove" else 1.0),
-                                       **flecks("speck-shard", max=120, lifetime=1.2, speed=2.5, gravity=[0, -12], drag=1, shape="box", shape_size=[a, b], size=0.35, size_end=0.15, colors=FROST)}, x + a / 2, y + b / 2))
-        out.append(thing(f"door-ice-{i}", nine("ice", a, b, 2), x + a / 2, y + b / 2))
         if d["by"] == "fires":
             out.append(thing("houses", script("story", "Houses"), x + a / 2, y + b / 2))
             for k in range(1, 4):
                 out.append(thing(f"house-glow-{k}", sprite("halo.png", 2.6, 2.6, 3, unlit=True, tint=[1, 0.66, 0.3, 0]), 0, (k - 2) * 1.4, parent="houses"))
                 out.append(thing(f"house-mark-{k}", sprite("map-hearth.png", 1.25, 1.25, 4, unlit=True, tint=[0.12, 0.2, 0.42, 0.7]), 0, (k - 2) * 1.4, parent="houses"))
+    return out
+
+
+def shut(level):
+    out = []
+    for i, d in enumerate(level.doors):
+        x, y, a, b = d["box"]
+        by = 4 if d["by"] == "stove" and level.stove == 7 else gates.BY.index(d["by"])
+        kind = gates.STONE if d["by"] == "seven" else gates.DOOR if b > a else gates.GRATE if a > 5 else gates.HATCH
+        name, said = f"door-{i}", ()
+        parts = 1
+        if kind == gates.HATCH:
+            parts = 2
+            said = gates.SAID[gates.HATCH]
+            for k, (at, way) in enumerate(((x, 1), (x + a, -1))):
+                out.append(thing(f"{name}-{k}", nine("gate-hatch", a / 2, b, 2, ox=a / 4), at, y + b / 2, sx=way))
+        elif kind == gates.GRATE:
+            parts = 2
+            said = gates.SAID[gates.GRATE]
+            for k, (at, way) in enumerate(((x, 1), (x + a, -1))):
+                out.append(thing(f"{name}-{k}", sprite("gate-grate.png", a / 2, 0.875, 2, ox=a / 4), at, y + b - 0.44, sx=way))
+        elif kind == gates.DOOR:
+            said = gates.SAID["bolt"] if d["by"] == "stove" else gates.SAID["bar"] if d["by"] == "hearth" else ()
+            out.append(thing(f"{name}-0", nine("gate-door", a, b, 2, ox=a / 2), x, y + b / 2))
+            if d["by"] == "hearth":
+                out.append(thing(f"{name}-bar", sprite("gate-bar.png", 2.75, 0.75, 3), x + a / 2, y + b * 0.45))
+        else:
+            out.append(thing(f"{name}-0", sprite("gate-stone.png", 4, 8.5, 2), x + a / 2, y + b / 2 + 0.1))
+        if kind in (gates.HATCH, gates.GRATE):  # its gauge, on the wall or the pier beside it
+            at, up = x + a + 1.5, y + b - 1.1
+            out.append(thing(f"{name}-pipe", sprite("white.png", 1.5, 0.2, 2, tint=[0.17, 0.12, 0.15, 1]), at - 0.75, up))
+            out.append(thing(f"{name}-gauge", sprite("gauge.png", 1.125, 1.125, 3), at, up))
+            out.append(thing(f"{name}-needle", sprite("white.png", 0.34, 0.1, 4, ox=0.12, unlit=True, tint=[0.12, 0.09, 0.16, 1]), at, up))
+        said = dict(zip(("words", "more", "other", "other_more"), said))
+        specks = flecks("speck-puff" if kind != gates.STONE else "speck-shard", max=120, lifetime=1.1, speed=2.5, gravity=[0, 2 if kind in (gates.HATCH, gates.GRATE) else -8], drag=1, shape="box", shape_size=[a, b], size=0.4, size_end=0.15, colors=FROST if kind == gates.STONE else DUST)
+        out.append(thing(name, {"sindri.physics2d.collider": {"pieces": [box(0, 0, a, b, ICE_BIT)]}, **script("gates", "Gate", kind=kind, by=by, number=i, parts=parts, half_w=a / 2, half_h=b / 2, barred=d["by"] == "hearth", **said), **specks}, x + a / 2, y + b / 2))
     return out
 
 

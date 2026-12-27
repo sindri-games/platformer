@@ -57,8 +57,8 @@ how it is made.
   is what its feet uncovered or went round.
 - Nothing that is only there to be looked at may use `Random`: the fights are
   thrown with the same dice. `chance` in `alive.decay` is for that.
-- What is lit changes the place it is in: the stove in the undercroft thaws
-  doors, melts the cistern and starts the hoist, and the furnace in the works
+- What is lit changes the place it is in: the stove in the undercroft
+  drops the gratings and starts the hoist, and the furnace in the works
   turns every cold vent into a way up. A fire that opens a short way
   home is worth more than another gift.
 - After a change to `hare.decay` or to an area, run

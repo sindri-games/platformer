@@ -57,7 +57,7 @@ Mill. The second is the quilt, under Hearthwick, where they all slept in one
 room the last winter: it never did go round, and it is still trying to.
 
 A place can be warmed as well. Under Hearthwick there is a stove nobody lit;
-light it, and the ice goes from the doors and off the water, the lamps catch,
+light it, and there is steam: the gratings over the cistern drop, the lamps catch,
 and the hoist runs up the well again, which is the short way home. Until then
 there are moths going round the lamps. Light a lamp, and they leave off.
 
