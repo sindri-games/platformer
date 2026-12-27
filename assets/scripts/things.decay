@@ -19,9 +19,13 @@ shared fn as_a_flame(x: number, y: number, half_w: number, half_h: number) -> bo
     return Ashes.flame && Ashes.meeting < 0.0 && abs(Run.x - x) < half_w && abs(Run.y - y) < half_h;
 }
 
-// Whether the hare's flare is on something.
+// Whether the hare's flare is on something, or an ember it threw. Only what
+// has a use for fire asks: an ember is spent on whatever gets a yes.
 shared fn flared(x: number, y: number, half_w: number, half_h: number) -> bool {
-    return Run.flaring && abs(Run.flare_x - x) < half_w + 0.75 && abs(Run.flare_y - y) < half_h + 0.75;
+    if Run.flaring && abs(Run.flare_x - x) < half_w + 0.75 && abs(Run.flare_y - y) < half_h + 0.75 { return true; }
+    if !ember_near(x, y, half_w, half_h) { return false; }
+    Throw.struck = true;
+    return true;
 }
 
 // A block of ice: solid until a dash goes through it or a flare finds it, and back when the hare
@@ -228,7 +232,7 @@ script Foe {
         }
         if flared(x, y, 0.35, 0.35) {
             Hare.on(World.find("hare")).off_the_flare(0.0);
-            FireBack.emit(x, y, OF_A_FOE);
+            gives_back(x, y, OF_A_FOE);
             burst("audio/melt.wav");
             return;
         }
@@ -313,6 +317,8 @@ script Ember {
 script Heart {
     @export let key: String = "";
     var got: bool = false;
+    // In a basket with its lid on: `throw.decay`.
+    var shut: bool = false;
 
     fn start() {
         if !Save.flag(this.key, false) { return; }
@@ -321,7 +327,7 @@ script Heart {
     }
 
     fn update(dt: number) {
-        if this.got { return; }
+        if this.got || this.shut { return; }
         let p = this.transform.position;
         this.transform.rotation_z = sin(Run.clock * 1.7 + p.x) * 0.12;
         if !hare_within(p.x, p.y, 0.4, 0.4) { return; }
@@ -522,6 +528,7 @@ script Gift {
         if this.kind == 2.0 { Run.can_spark = true; }
         if this.kind == 3.0 { Run.can_coat = true; }
         if this.kind == 4.0 { Run.can_blue = true; }
+        if this.kind == 5.0 { Run.can_throw = true; }
         warm_through();
         Run.reading = true;
         Run.shake = 0.4;

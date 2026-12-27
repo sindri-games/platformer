@@ -10,9 +10,10 @@ const STILL: Pad = Pad {
     jump: false,
     dash: false,
     flare: false,
+    lantern: false,
 };
-const FLARE: Pad = Pad {
-    flare: true,
+const LANTERN: Pad = Pad {
+    lantern: true,
     ..STILL
 };
 
@@ -38,9 +39,9 @@ fn is(run: &Run, name: &str, much: f32) -> bool {
 }
 
 #[test]
-fn standing_still_with_the_flare_held_mends_one_warmth() {
+fn standing_still_with_the_lantern_held_mends_one_warmth() {
     let mut run = hurt(5.0);
-    run.hold(FLARE);
+    run.hold(LANTERN);
     run.wait(0.9);
     assert!(is(&run, "warmth", 2.0) && is(&run, "fire", 5.0));
     run.wait(0.4);
@@ -55,7 +56,7 @@ fn standing_still_with_the_flare_held_mends_one_warmth() {
 fn it_goes_on_mending_for_as_long_as_there_is_fire() {
     let mut run = hurt(8.0);
     run.set_board("Run.warmth", 1.0);
-    run.hold(FLARE);
+    run.hold(LANTERN);
     run.wait(2.4);
     assert!(is(&run, "warmth", 3.0) && is(&run, "fire", 0.0));
 }
@@ -63,19 +64,19 @@ fn it_goes_on_mending_for_as_long_as_there_is_fire() {
 #[test]
 fn it_costs_nothing_to_stop_and_takes_a_whole_bar() {
     for (fire, pad) in [
-        (3.0, FLARE),
-        (12.0, Pad { x: 1, ..FLARE }),
+        (3.0, LANTERN),
+        (12.0, Pad { x: 1, ..LANTERN }),
         (
             12.0,
             Pad {
                 jump: true,
-                ..FLARE
+                ..LANTERN
             },
         ),
         (12.0, STILL),
     ] {
         let mut run = hurt(fire);
-        run.hold(FLARE);
+        run.hold(LANTERN);
         run.wait(0.7);
         // It lets go, or goes, or there was never enough.
         run.hold(pad);
@@ -139,4 +140,137 @@ fn an_ember_fills_a_bar_and_is_back_after_a_rest() {
     assert!((past_an_ember(0.0, Some(2.0)) - 4.0).abs() < 0.01);
     // It is left for when there is room for it.
     assert!(past_an_ember(12.0, None).abs() < 0.01);
+}
+
+/// On a flat, with something to throw and somewhere for it to go.
+fn thrower(area: &str, x: f64, y: f64) -> Run {
+    let found = Found {
+        flare: true,
+        throw: true,
+        ..Found::default()
+    };
+    Run::open_area(area, [x, y, 0.0, 0.0], found).unwrap()
+}
+
+fn tap(run: &mut Run) {
+    run.hold(LANTERN);
+    run.wait(0.05);
+    run.hold(STILL);
+}
+
+#[test]
+fn a_tap_throws_an_ember_and_costs_a_bar() {
+    let mut run = thrower("watch", 63.8, 50.43);
+    run.wait(0.3);
+    tap(&mut run);
+    run.wait(0.1);
+    assert!(is(&run, "fire", 8.0));
+    // One at a time.
+    tap(&mut run);
+    run.wait(0.1);
+    assert!(is(&run, "fire", 8.0));
+    // And with less than a bar, none.
+    run.wait(2.0);
+    run.set_board("Run.fire", 3.0);
+    tap(&mut run);
+    run.wait(0.1);
+    assert!(is(&run, "fire", 3.0));
+}
+
+#[test]
+fn hurt_a_tap_still_throws_and_holding_still_mends() {
+    let mut run = thrower("watch", 63.8, 50.43);
+    run.wait(0.3);
+    run.set_board("Run.warmth", 2.0);
+    tap(&mut run);
+    run.wait(0.2);
+    assert!(is(&run, "fire", 8.0) && is(&run, "warmth", 2.0));
+    run.wait(1.0);
+    run.hold(LANTERN);
+    run.wait(1.2);
+    run.hold(STILL);
+    run.wait(0.3);
+    assert!(is(&run, "fire", 4.0) && is(&run, "warmth", 3.0));
+}
+
+#[test]
+fn without_having_found_it_there_is_nothing_to_throw() {
+    let mut run = there("watch", 63.8, 50.43);
+    run.wait(0.3);
+    run.set_board("Run.fire", 12.0);
+    tap(&mut run);
+    run.wait(0.8);
+    assert!(is(&run, "fire", 12.0), "{}", run.shared("fire"));
+    assert!(!run.flag("signal_12_1"));
+}
+
+/// Lights the bowl from where the hare stands, and has what was in the basket.
+fn line(area: &str, from: [f64; 2], way: i8, key: &str, heart: &str, post: f32) {
+    let mut run = thrower(area, from[0], from[1]);
+    run.wait(0.3);
+    run.hold(Pad { x: way, ..STILL });
+    run.advance();
+    run.hold(STILL);
+    run.advance();
+    tap(&mut run);
+    run.wait(7.0);
+    assert!(run.flag(key), "{key} was never lit");
+    for _ in 0..180 {
+        let off = post - run.hare()[0];
+        run.hold(Pad {
+            x: if off.abs() > 0.3 {
+                i8::from(off > 0.0) * 2 - 1
+            } else {
+                0
+            },
+            ..STILL
+        });
+        run.advance();
+    }
+    assert!(run.flag(heart), "{heart} is still in its basket");
+}
+
+#[test]
+fn a_bowl_lit_from_far_off_lets_a_basket_go() {
+    line(
+        "watch",
+        [130.6, 52.43],
+        -1,
+        "signal_12_0",
+        "heart_12_2",
+        131.6,
+    );
+    line("watch", [63.6, 50.43], 1, "signal_12_1", "heart_12_3", 61.5);
+    line(
+        "bells",
+        [106.3, 64.43],
+        1,
+        "signal_10_0",
+        "heart_10_2",
+        101.6,
+    );
+}
+
+#[test]
+fn an_ember_warms_a_foe_and_nothing_comes_back() {
+    let mut run = thrower("frost", 74.0, 30.43);
+    run.wait(0.1);
+    let heap = (0..9)
+        .filter_map(|i| run.find(&format!("heap-{i}")))
+        .min_by(|a, b| {
+            let off = |e| (run.position(e)[0] - 74.0).abs();
+            off(*a).total_cmp(&off(*b))
+        })
+        .expect("a heap");
+    let way = i8::from(run.position(heap)[0] > 74.0) * 2 - 1;
+    run.hold(Pad { x: way, ..STILL });
+    run.advance();
+    run.hold(STILL);
+    run.advance();
+    for _ in 0..3 {
+        tap(&mut run);
+        run.wait(1.2);
+    }
+    assert!(run.position(heap)[1] < 0.0, "it was never warmed");
+    assert!(run.shared("fire") < 9.0, "{}", run.shared("fire"));
 }

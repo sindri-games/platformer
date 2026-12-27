@@ -19,11 +19,15 @@ mountain has stood, each FROM TO Y, trodden down to ice.
     exit SIDE FROM TO AREA [far]            a way out; FROM and TO are tiles along that side. A `far` one
                                             need not meet its other half: there is a way between, in the dark.
                                             One with nothing but sky over it, on both sides, has no top to it
-    gift X Y KIND                           dash, claws, spark, coat or blue, found here
+    gift X Y KIND                           dash, claws, spark, coat, blue or throw, found here
     bitter X Y WIDTH HEIGHT                 air too cold to be in without the coat
     slab X Y WIDTH DX DY PERIOD [PHASE] [thaw]
                                             a moving slab, by its left end; one that is to `thaw` hangs still
                                             until the area's stove or furnace is
+    signal X Y FROM_X FROM_Y TO_X TO_Y [post] [by X Y]
+                                            a fire bowl, by its foot, and the line it is tied to: a basket with a heart in it, at FROM until
+                                            the bowl is lit, from a way off, and then at TO, which is where a post stands; and another at FROM, if it is said.
+                                            Straight under FROM, it is let down on its own rope. BY is a ring the tie goes through
     wisp X Y DX DY PERIOD [PHASE]           a chillwisp on a longer path
     moths X Y WIDE MANY PERIOD              a lamp nobody lit, and so many moths going round it, as WIDE as that
     draught X Y WIDTH HEIGHT                a column of rising air
@@ -110,13 +114,14 @@ LAST = "peak"
 CELL = (16, 12)  # a square of the map, in tiles; `hud.decay` marks the same ones
 KEEPSAKES = ["mittens", "pole", "tongue", "recipe", "drawing", "rope", "lantern", "candle", "boot", "glass", "loaf", "names"]
 HEARTHS = ["wick", "crossing", "hollow", "drip", "works", "mill", "lakebed"]  # the seven that bring the mountain down; `things.decay` knows them too
-GIFTS = ["dash", "claws", "spark", "coat", "blue"]
+GIFTS = ["dash", "claws", "spark", "coat", "blue", "throw"]
 BARS = ["grate", "window", "stove"]
 OPPOSITE = {"left": "right", "right": "left", "top": "bottom", "bottom": "top"}
 
 STOVES = (6, 7)  # among the household fires
 
 LEDGE_THICK = 0.3
+LINE = 2.0  # how high over its foot a post holds its line
 BREATH = 6.4  # how long the mountain takes over one; `alive.decay` and `src/sim.rs` know it too
 FROSTLING_PACE = 1.7
 
@@ -180,6 +185,7 @@ class Level:
     quilt: dict = None
     stoker: dict = None
     hall: dict = field(default_factory=lambda: dict(belts=None, lift=[], tip=[], furnace=None, embers=[], ashfall=[]))
+    signals: list = field(default_factory=list)
     moth_lamps: list = field(default_factory=list)
     sighs: list = field(default_factory=list)
     dreams: list = field(default_factory=list)
@@ -404,6 +410,10 @@ def load(path):
         elif words[0] == "breath":
             x, y, w, h, period, *phase = map(float, words[1:])
             level.breaths.append(dict(box=(x, y, w, h), period=period, phase=phase[0] if phase else 0.0))
+        elif words[0] == "signal":
+            at = [float(v) for v in words[1:7]]
+            level.signals.append(dict(at=tuple(at[:2]), start=tuple(at[2:4]), end=(at[4], at[5] + LINE), heart=len(level.hearts), post="post" in words, by=[tuple(float(v) for v in words[-2:])] if "by" in words else []))
+            level.hearts.append((at[2], at[3] - 0.82))
         elif words[0] == "sign":
             level.signs.append(dict(x=float(words[1]), y=float(words[2]), action=words[3], text=" ".join(words[4:])))
         elif not standing(level, words):

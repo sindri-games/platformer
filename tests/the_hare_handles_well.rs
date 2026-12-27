@@ -12,6 +12,7 @@ const REST: Pad = Pad {
     jump: false,
     dash: false,
     flare: false,
+    lantern: false,
 };
 const RIGHT: Pad = Pad { x: 1, ..REST };
 const LEFT: Pad = Pad { x: -1, ..REST };
@@ -25,6 +26,7 @@ fn all() -> Found {
         spark: true,
         coat: true,
         blue: false,
+        throw: false,
         fires: true,
         lit: true,
         friends: false,
@@ -463,6 +465,7 @@ const DOWN: Pad = Pad {
     jump: false,
     dash: true,
     flare: false,
+    lantern: false,
 };
 
 #[test]

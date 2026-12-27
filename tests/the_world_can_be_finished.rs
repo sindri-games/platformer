@@ -44,6 +44,7 @@ fn every_visit_goes_as_planned_and_between_them_they_find_everything() {
             .flat_map(|thread| thread.join().expect("a visit"))
             .collect();
         let count = |what: &str| kept.iter().filter(|key| key.starts_with(what)).count();
+        // All but the three that come over on a line, which `the_inner_fire` sends for.
         assert_eq!(count("heart_"), 42, "{kept:?}");
         // The seven, and the last.
         assert_eq!(count("hearth_"), 8, "{kept:?}");

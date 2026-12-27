@@ -202,6 +202,16 @@
        ]
       },
       {
+       "name": "lantern",
+       "kind": "button",
+       "bindings": [
+        "key.V",
+        "key.I",
+        "gamepad.north",
+        "gamepad.left_trigger"
+       ]
+      },
+      {
        "name": "back",
        "kind": "button",
        "bindings": [
@@ -29379,6 +29389,56 @@
    }
   },
   {
+   "id": "cell-10-8-4",
+   "name": "cell-10-8-4",
+   "transform_3d": {
+    "position": [
+     60.8,
+     69.2,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#bells-8-4",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_10_8_4"
+     }
+    }
+   }
+  },
+  {
    "id": "cell-10-0-5",
    "name": "cell-10-0-5",
    "transform_3d": {
@@ -29474,6 +29534,106 @@
      "script": "Mark",
      "properties": {
       "seen": "seen_10_6_5"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-10-7-5",
+   "name": "cell-10-7-5",
+   "transform_3d": {
+    "position": [
+     59.2,
+     70.4,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#bells-7-5",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_10_7_5"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-10-8-5",
+   "name": "cell-10-8-5",
+   "transform_3d": {
+    "position": [
+     60.8,
+     70.4,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#bells-8-5",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_10_8_5"
      }
     }
    }
@@ -29581,6 +29741,57 @@
    }
   },
   {
+   "id": "map-heart-10-2",
+   "name": "map-heart-10-2",
+   "transform_3d": {
+    "position": [
+     60.7,
+     70.418,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/heart.png",
+     "size": [
+      0.42,
+      0.42
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_10_8_5",
+      "gone": "heart_10_2"
+     }
+    }
+   }
+  },
+  {
    "id": "map-name-10",
    "name": "map-name-10",
    "transform_3d": {
@@ -29682,7 +29893,7 @@
      "properties": {
       "seen": "named_10",
       "found": "heart_10_0",
-      "along": -0.5
+      "along": -1.0
      }
     }
    }
@@ -29734,7 +29945,59 @@
      "properties": {
       "seen": "named_10",
       "found": "heart_10_1",
-      "along": 0.5
+      "along": 0.0
+     }
+    }
+   }
+  },
+  {
+   "id": "pip-10-2",
+   "name": "pip-10-2",
+   "transform_3d": {
+    "position": [
+     57.4,
+     71.35,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/heart.png",
+     "size": [
+      0.27,
+      0.27
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Pip",
+     "properties": {
+      "seen": "named_10",
+      "found": "heart_10_2",
+      "along": 1.0
      }
     }
    }
@@ -37101,6 +37364,108 @@
    }
   },
   {
+   "id": "map-heart-12-2",
+   "name": "map-heart-12-2",
+   "transform_3d": {
+    "position": [
+     139.26,
+     73.718,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/heart.png",
+     "size": [
+      0.42,
+      0.42
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_12_6_4",
+      "gone": "heart_12_2"
+     }
+    }
+   }
+  },
+  {
+   "id": "map-heart-12-3",
+   "name": "map-heart-12-3",
+   "transform_3d": {
+    "position": [
+     135.35,
+     74.578,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/heart.png",
+     "size": [
+      0.42,
+      0.42
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_12_3_5",
+      "gone": "heart_12_3"
+     }
+    }
+   }
+  },
+  {
    "id": "map-name-12",
    "name": "map-name-12",
    "transform_3d": {
@@ -37202,7 +37567,7 @@
      "properties": {
       "seen": "named_12",
       "found": "heart_12_0",
-      "along": -0.5
+      "along": -1.5
      }
     }
    }
@@ -37254,7 +37619,111 @@
      "properties": {
       "seen": "named_12",
       "found": "heart_12_1",
+      "along": -0.5
+     }
+    }
+   }
+  },
+  {
+   "id": "pip-12-2",
+   "name": "pip-12-2",
+   "transform_3d": {
+    "position": [
+     136.2,
+     79.55,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/heart.png",
+     "size": [
+      0.27,
+      0.27
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Pip",
+     "properties": {
+      "seen": "named_12",
+      "found": "heart_12_2",
       "along": 0.5
+     }
+    }
+   }
+  },
+  {
+   "id": "pip-12-3",
+   "name": "pip-12-3",
+   "transform_3d": {
+    "position": [
+     136.2,
+     79.55,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/heart.png",
+     "size": [
+      0.27,
+      0.27
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Pip",
+     "properties": {
+      "seen": "named_12",
+      "found": "heart_12_3",
+      "along": 1.5
      }
     }
    }
@@ -50516,7 +50985,7 @@
      "script": "Map",
      "properties": {
       "tile": 0.1,
-      "hearts_in_all": 42,
+      "hearts_in_all": 45,
       "areas": 16
      }
     }
@@ -51898,6 +52367,91 @@
     }
    },
    "parent": "can-4"
+  },
+  {
+   "id": "can-5",
+   "name": "can-5",
+   "transform_3d": {
+    "position": [
+     0.99,
+     0.16,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     0.13,
+     0.13,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.image": {
+     "texture": "textures/gift-throw.png",
+     "anchor": "bottom_left",
+     "layer": 96,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "can-label-5",
+   "name": "can-label-5",
+   "transform_3d": {
+    "position": [
+     0.0,
+     -0.085,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "anchor": "center",
+     "font": "fonts/Jersey10.ttf",
+     "font_size": 0.0488,
+     "line_height": 0.05,
+     "layer": 97,
+     "text": "THROW",
+     "color": [
+      0.72,
+      0.77,
+      0.95,
+      1
+     ],
+     "bold": false,
+     "line_align": "center",
+     "outline": {
+      "color": [
+       0.08,
+       0.075,
+       0.16,
+       1
+      ],
+      "width": 0.0036
+     }
+    }
+   },
+   "parent": "can-5"
   },
   {
    "id": "back",

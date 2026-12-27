@@ -524,6 +524,89 @@ def heart(empty=False):
     return outline(image, NIGHT if empty else rgb("5a1f2c"))
 
 
+def thrown():
+    """An ember on its way: a hot head, going to the right, and what it leaves behind."""
+    frames = []
+    for i in range(3):
+        image = blank(20, 12)
+        for x in range(13):
+            half = 0.4 + x * 0.2
+            sway = math.sin(x * 0.9 + i * 2.1) * (13 - x) * 0.13
+            for y in range(12):
+                if abs(y - 5.5 - sway) <= half and (x > 4 or (x + i) % 3):
+                    put(image, x, y, rgb("f0592b") if x < 7 else rgb("ffb03a"))
+        ellipse(image, 14.5, 6, 4.2, 4.2, rgb("f0592b"))
+        ellipse(image, 14.7, 6, 3.2, 3.2, rgb("ffb03a"))
+        ellipse(image, 15, 6, 1.9, 1.9, rgb("fff6c8"))
+        frames.append(image)
+    return strip(frames)
+
+
+def signal():
+    """A fire bowl on a post, cold and then lit: what a line is tied over."""
+    frames = []
+    iron, light, dark = rgb("4a4258"), rgb("756a86"), rgb("2a2338")
+    for i in range(5):
+        image = blank(24, 40)
+        rect(image, 11, 20, 3, 18, iron)
+        rect(image, 11, 20, 1, 18, light)
+        rect(image, 7, 37, 11, 2, iron)
+        for y in range(6):
+            half = 8 - y * 0.9
+            rect(image, round(12.5 - half), 14 + y, round(half * 2), 1, light if y == 0 else iron)
+        # Slats, to let it breathe.
+        for x in (7, 11, 15):
+            rect(image, x, 15, 1, 3, dark)
+        if i:
+            flame(image, 12, 14, 13, 6, i * math.pi / 2)
+        else:
+            rect(image, 6, 13, 13, 1, ICE["l"])
+            rect(image, 8, 12, 8, 1, ICE["l"])
+        frames.append(outline(image, NIGHT))
+    return strip(frames)
+
+
+def of_the_line():
+    """The post a line ends at, the hook it starts from, the basket and the rope."""
+    wood, lit, dark = rgb("6b4a3c"), rgb("936a50"), rgb("44303a")
+    post = blank(16, 48)
+    rect(post, 6, 8, 4, 39, wood)
+    rect(post, 6, 8, 1, 39, lit)
+    rect(post, 3, 10, 10, 3, wood)
+    rect(post, 3, 10, 10, 1, lit)
+    line(post, 4, 13, 7, 18, dark, 1)
+    rect(post, 5, 6, 6, 2, (236, 242, 255))
+    hook = blank(12, 12)
+    ellipse(hook, 6, 6, 4.2, 4.2, rgb("4a4258"))
+    ellipse(hook, 6, 6, 2.4, 2.4, rgb("756a86"))
+    ellipse(hook, 6, 6, 1.0, 1.0, rgb("2a2338"))
+    basket = blank(24, 28)
+    line(basket, 11, 2, 4, 15, dark, 1)
+    line(basket, 12, 2, 19, 15, dark, 1)
+    for y in range(10):
+        half = 9 - (y > 6) - 2 * (y > 8)
+        for x in range(12 - half, 12 + half):
+            put(basket, x, 15 + y, (lit if (x // 2 + y // 2) % 2 else wood) if y else lit)
+    # The lid is on for the way over, and lies back once it is there.
+    lidded = [row[:] for row in basket] if isinstance(basket, list) else basket.copy()
+    rect(lidded, 3, 13, 18, 3, lit)
+    rect(lidded, 3, 13, 18, 1, rgb("c08d69"))
+    rect(lidded, 11, 12, 2, 1, dark)
+    rect(lidded, 11, 15, 2, 3, rgb("ffce5c"))
+    for x in (6, 9, 14, 17):
+        rect(lidded, x, 18, 1, 1, rgb("ffb03a"))
+        rect(lidded, x, 21, 1, 1, rgb("d9432f"))
+    cord = blank(20, 4)
+    for x in range(20):
+        for y in range(4):
+            put(cord, x, y, dark if y in (0, 3) else rgb("d3ab7c") if (x + y) % 4 < 2 else rgb("96694f"))
+    wire = blank(8, 2)
+    rect(wire, 0, 0, 8, 1, rgb("8d88a8"))
+    rect(wire, 0, 1, 8, 1, rgb("3b3654"))
+    alone = {"line-post": outline(post, NIGHT), "line-hook": outline(hook, NIGHT), "line-cord": cord, "line-wire": wire}
+    return alone, [outline(lidded, NIGHT), outline(basket, NIGHT)]
+
+
 def desktop_icon(hare):
     """The game among a desktop's others: the hare, in the snow, in front of the moon."""
     image = blank(32, 32)
@@ -836,6 +919,9 @@ def icon(kind):
     elif kind == "flare":
         rows = ["....#.....", "....##....", "...###....", "...####...", "..#####.#.", ".######.##", ".#########", "##########", "####..####", "###....###", "###....###", ".###..###.", "..######.."]
         paste(image, picture(rows, {"#": w}), 7, 5)
+    elif kind == "lantern":
+        rows = ["....##....", "...#..#...", "..######..", ".########.", ".#......#.", ".#..#...#.", ".#..##..#.", ".#.####.#.", ".#.####.#.", ".#..##..#.", ".########.", "..######.."]
+        paste(image, picture(rows, {"#": w}), 7, 6)
     elif kind == "pause":
         rect(image, 7, 5, 3, 14, w)
         rect(image, 14, 5, 3, 14, w)
@@ -846,7 +932,9 @@ def icon(kind):
     return image
 
 
+ALONE = ("blue", "throw")  # came after the sheet was drawn, and have a picture each
 GIFT_PICTURES = {
+    "throw": ["..........rr....", ".........royr...", "........royyor..", ".......royywyor.", ".......royywwyr.", "......rroyywyor.", "....rr.rroyyor..", "...r..r.rrrrr...", "..ddddd.........", ".d.....d........", "dddddddd........", ".d.ry.d.........", ".droyrd.........", ".doyyod.........", "dddddddd........"],
     "blue": [".......1........", "......11....1...", "..1...121...1...", "..11.1221..11...", "..121122211121..", "..122222222221..", ".1222233222221..", ".12223333322221.", ".12233343332221.", ".12233444332221.", ".12233444433221.", "..122344443221..", "..112334433211..", "...1122332211...", ".....111111....."],
     "dash": ["......rr........", "...rrroor.......", "..rooooyor......", "rrooyyyyyorr....", "..rroyywwwyorr..", "....rryywwwwyor.", "..rroyywwwyorr..", "rrooyyyyyorr....", "..rooooyor......", "...rrroor.......", "......rr........"],
     "claws": ["..w.....w.....w.", ".ww....ww....ww.", ".wl...wwl...wwl.", ".wl...wl....wl..", "wwl..wwl...wwl..", "wl...wl....wl...", "wl...wl....wl...", "oo...oo....oo...", "oro..oro...oro..", ".oooooooooooo...", "..orroorroor....", "...oooooooo....."],
@@ -966,6 +1054,11 @@ def everything(levels, fonts):
     out["print"] = print_of_it()
     flames = ["cold", "lit-0", "lit-1", "lit-2", "lit-3"]
     sheet("brazier", brazier(), flames)
+    sheet("signal", signal(), flames)
+    sheet("thrown", thrown(), [f"burn-{i}" for i in range(3)])
+    line_pictures = of_the_line()
+    out.update(line_pictures[0])
+    sheet("line-basket", strip(line_pictures[1]), ["shut", "open"])
     sheet("hearth", hearth(), flames)
     sheet("flare", flare(), [f"burn-{i}" for i in range(4)])
     out["frost-run"] = frost_run()
@@ -1009,7 +1102,7 @@ def everything(levels, fonts):
         out[f"speck-{kind}"] = speck(kind)
     out["plate"] = plate()
     out["disc"], out["knob"] = disc(48, 110), disc(20, 190)
-    sheet("gifts", strip([gift(kind) for kind in GIFT_PICTURES if kind != "blue"]), [kind for kind in GIFT_PICTURES if kind != "blue"])
+    sheet("gifts", strip([gift(kind) for kind in GIFT_PICTURES if kind not in ALONE]), [kind for kind in GIFT_PICTURES if kind not in ALONE])
     for kind in GIFT_PICTURES:
         out[f"gift-{kind}"] = gift(kind)
     out["cup"], out["map-hearth"] = cup(), map_hearth()
@@ -1018,7 +1111,7 @@ def everything(levels, fonts):
     grey = ember[..., :3].mean(axis=-1, keepdims=True) * 0.3
     ember[..., :3] = np.round(grey + np.array([22, 24, 52])).astype(np.uint8)
     out["ember-out"] = ember
-    for kind in ("jump", "dash", "flare", "pause", "map"):
+    for kind in ("jump", "dash", "flare", "lantern", "pause", "map"):
         out[f"icon-{kind}"] = icon(kind)
     return out, sheets
 

@@ -12,6 +12,7 @@ const REST: Pad = Pad {
     jump: false,
     dash: false,
     flare: false,
+    lantern: false,
 };
 
 fn found() -> Found {

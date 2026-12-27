@@ -78,6 +78,7 @@ def bindings():
         {"name": "jump", "kind": "button", "bindings": ["key.Space", "key.Z", "key.K", "gamepad.south"]},
         {"name": "dash", "kind": "button", "bindings": ["key.X", "key.J", "key.ShiftLeft", "key.ShiftRight", "gamepad.west", "gamepad.right_bumper"]},
         {"name": "flare", "kind": "button", "bindings": ["key.C", "key.L", "gamepad.east", "gamepad.right_trigger"]},
+        {"name": "lantern", "kind": "button", "bindings": ["key.V", "key.I", "gamepad.north", "gamepad.left_trigger"]},
         {"name": "back", "kind": "button", "bindings": ["key.Escape", "key.P", "gamepad.start"]},
         {"name": "map", "kind": "button", "bindings": ["key.M", "key.Tab", "gamepad.select"]},
     ]}}
@@ -126,6 +127,8 @@ def hare(level):
         thing("flare", {**sprite("flare.png#burn-0", 2.5, 2.5, 7, unlit=True, tint=[1, 1, 1, 0]), **clips("burn-0", **{f"burn-{i}": ([f"burn-{i}"], 1) for i in range(4)}), **light(WARM, 0, 6.5), **script("hare-picture", "Flare")}, x, y),
         thing("blue-flame", {**sprite("blue-flame.png#burn-0", 3, 1.75, 7, unlit=True, tint=[1, 1, 1, 0]), **clips("burn", burn=([f"burn-{i}" for i in range(3)], 0.035)), **light(BLUE, 0, 8),
                              **flecks(glow=True, speed=2.5, lifetime=0.5, gravity=[0, 1.5], shape_size=[0.4, 0.4], size=0.24, layer=6, colors=BLUE_SPARKS), **script("hare-picture", "BlueFlame")}, x, y),
+        thing("thrown", {**sprite("thrown.png#burn-0", 1.25, 0.75, 7, ox=-0.25, unlit=True, tint=[1, 1, 1, 0]), **clips("burn", burn=([f"burn-{i}" for i in range(3)], 0.04)), **light(WARM, 0, 6),
+                         **flecks(glow=True, speed=2.2, lifetime=0.45, gravity=[0, -2], shape_size=[0.12, 0.12], size=0.2, layer=6), **script("throw", "Thrown")}, x, y),
         thing("lookout", script("view", "Lookout"), x, y),
     ]
     cold = {key: v for key, v in poses.items() if not key.startswith(("spent-", "blue-"))}
@@ -263,7 +266,7 @@ def thumb_pads():
         picture("stick-ring", "disc", 0.42, 0.42, -1.3, -0.56, layer=96, off=True, tint=[0.8, 0.85, 1, 0.45]),
         picture("stick-knob", "knob", 0.18, 0.18, -1.3, -0.56, layer=97, off=True, tint=[1, 0.95, 0.85, 0.8]),
     ]
-    for name, icon, x, y, size in (("pad-jump", "jump", -0.27, 0.27, 0.38), ("pad-dash", "dash", -0.67, 0.38, 0.32), ("pad-flare", "flare", -0.33, 0.67, 0.3)):
+    for name, icon, x, y, size in (("pad-jump", "jump", -0.27, 0.27, 0.38), ("pad-dash", "dash", -0.67, 0.38, 0.32), ("pad-flare", "flare", -0.33, 0.67, 0.3), ("pad-lantern", "lantern", -0.7, 0.74, 0.26)):
         out.append(thing(name, {"sindri.ui.image": {"texture": "textures/disc.png", "anchor": "bottom_right", "layer": 96, "tint": [1, 0.55, 0.3, 0.55]},
                                 "sindri.ui.button": {"label": icon.title(), "autofocus": False, "disabled": False}}, x, y, size, size, off=True))
         out.append(picture(f"{name}-icon", f"icon-{icon}", size * 0.5, size * 0.5, x, y, "bottom_right", 97, off=True))

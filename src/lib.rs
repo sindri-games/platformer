@@ -96,6 +96,7 @@ impl Run {
             ("can_spark", f32::from(u8::from(found.spark))),
             ("can_coat", f32::from(u8::from(found.coat))),
             ("can_blue", f32::from(u8::from(found.blue))),
+            ("can_throw", f32::from(u8::from(found.throw))),
             ("called", f32::from(u8::from(found.fires))),
         ] {
             run.set_board(&format!("Run.{name}"), value);
@@ -114,6 +115,7 @@ impl Run {
             spark: can("spark"),
             coat: can("coat"),
             blue: can("blue"),
+            throw: can("throw"),
             fires: self.shared("called") > 0.5,
             lit: false,
             friends: false,
@@ -201,6 +203,7 @@ impl Run {
         self.key(Key::Space, pad.jump);
         self.key(Key::X, pad.dash);
         self.key(Key::C, pad.flare);
+        self.key(Key::V, pad.lantern);
     }
 
     /// The scene being played.

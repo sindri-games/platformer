@@ -1,0 +1,223 @@
+// An ember out of the hare's lantern: it goes in an arc, and is spent on the
+// first thing with a use for fire, or on whatever it falls against. There is
+// one at a time. The hare lets go of it with `throw_ember`; what it meets asks
+// `flared`, in things.decay, as it does about a flare.
+const FALLS: number = 14.0;
+const ROUND: number = 0.32;
+const LASTS: number = 2.4;
+
+state Throw {
+    var going: bool = false;
+    // Something has had it, this step.
+    var struck: bool = false;
+    var x: number = 0.0;
+    var y: number = 0.0;
+    var vx: number = 0.0;
+    var vy: number = 0.0;
+    var left: number = 0.0;
+}
+
+shared fn ember_near(x: number, y: number, half_w: number, half_h: number) -> bool {
+    return Throw.going && abs(Throw.x - x) < half_w + ROUND && abs(Throw.y - y) < half_h + ROUND;
+}
+
+shared fn throw_ember(vx: number, vy: number) {
+    Throw.going = true;
+    Throw.struck = false;
+    Throw.x = Run.x + sign(vx) * 0.2;
+    Throw.y = Run.y + 0.15;
+    Throw.vx = vx;
+    Throw.vy = vy;
+    Throw.left = LASTS;
+    // It counts as a flare for whatever takes each only once.
+    Run.flares += 1.0;
+    Audio.play("audio/dash.wav", 0.3);
+    Audio.play("audio/flare.wav", 0.2);
+}
+
+// A flare that warms something gives a little back. An ember is spent.
+shared fn gives_back(x: number, y: number, much: number) {
+    if Run.flaring { FireBack.emit(x, y, much); }
+}
+
+// As warm as two flares: it cost something.
+shared fn how_warm() -> number {
+    if Run.flaring { return 1.0; }
+    return 2.0;
+}
+
+script Thrown {
+    var solid: number = 0.0;
+    var ice: number = 0.0;
+    var counted: number = 0.0;
+    var was: bool = false;
+    var glow: number = 0.0;
+
+    fn start() {
+        this.solid = Physics.mask(["ground", "ice", "sheer"]);
+        this.ice = Physics.layer("ice");
+    }
+
+    fn update(dt: number) {
+        this.glow = max(0.0, this.glow - dt * 5.0);
+        if Throw.going { fly(dt); }
+        this.sprite.tint.a = 0.0;
+        if Throw.going { this.sprite.tint.a = 1.0; }
+        this.light2d.intensity = this.glow * 2.6;
+        this.was = Throw.going;
+    }
+
+    fn fly(dt: number) {
+        if !this.was { this.counted = Run.flares; }
+        // A flare since it was thrown must not be taken for this.
+        if !Run.flaring && this.counted != Run.flares {
+            Run.flares += 1.0;
+            this.counted = Run.flares;
+        }
+        if Throw.struck {
+            burst();
+            return;
+        }
+        Throw.vy -= FALLS * dt;
+        Throw.x += Throw.vx * dt;
+        Throw.y += Throw.vy * dt;
+        Throw.left -= dt;
+        this.glow = 1.0;
+        this.transform.position.x = Throw.x;
+        this.transform.position.y = Throw.y;
+        this.transform.rotation_z = atan2(Throw.vy, Throw.vx);
+        Effects.emit(this.entity, 1.0);
+        if Physics.overlap_box(Vec2(Throw.x, Throw.y), Vec2(0.14, 0.14), 0.0, this.solid, false, this.entity).length == 0 && Throw.left > 0.0 { return; }
+        // Hot enough for ice, as a flare is.
+        for block in Physics.overlap_box(Vec2(Throw.x, Throw.y), Vec2(0.4, 0.4), 0.0, this.ice, false, this.entity) {
+            let ice = IceBody.on(block);
+            if ice != null { ice.melt(); }
+        }
+        burst();
+    }
+
+    fn burst() {
+        Throw.going = false;
+        this.glow = 1.6;
+        Audio.play("audio/lamp.wav", 0.3);
+        Effects.emit(this.entity, 16.0);
+    }
+}
+
+// The lines they sent things across by. The basket is tied up at the far end,
+// and the tie runs over a fire bowl: lit, it burns through, and the basket
+// comes down the line with what was in it, and stays there.
+const BURNS: number = 0.9;
+const RUNS: number = 9.0;
+const SETTLES: number = 1.2;
+
+script Signal {
+    @export let key: String = "";
+    @export let number: number = 0.0;
+    // How many pieces the tie is in.
+    @export let ties: number = 1.0;
+    // The heart in it, by number, and from where to where it goes.
+    @export let heart: number = 0.0;
+    @export let from_x: number = 0.0;
+    @export let from_y: number = 0.0;
+    @export let to_x: number = 0.0;
+    @export let to_y: number = 0.0;
+    var lit: bool = false;
+    var since: number = 0.0;
+    var takes: number = 1.0;
+    var there: bool = false;
+
+    fn part(name: String) -> Entity { return World.find("line-" + name + "-" + this.number.fixed(0)); }
+
+    fn start() {
+        let x = this.to_x - this.from_x;
+        let y = this.to_y - this.from_y;
+        this.takes = max(0.8, sqrt(x * x + y * y) / RUNS);
+        if Save.flag(this.key, false) {
+            this.lit = true;
+            this.there = true;
+            Animation.play(part("basket"), "open");
+            this.since = BURNS + this.takes + SETTLES;
+            Animation.play(this.entity, "lit");
+            part_ways();
+        }
+        hang();
+    }
+
+    fn update(dt: number) {
+        let p = this.transform.position;
+        if this.lit {
+            let before = this.since;
+            this.since += dt;
+            var flare: number = max(0.0, 1.0 - this.since * 0.8);
+            if this.there { flare = 0.0; }
+            this.light2d.intensity = 1.5 + flare * 2.6 + sin(Run.clock * 9.0 + p.x) * 0.08;
+            if !this.there { go(before); }
+        } else if flared(p.x, p.y + 1.3, 0.7, 0.9) || (Run.can_flare && as_a_flame(p.x, p.y + 1.2, 0.8, 1.3)) {
+            this.lit = true;
+            Save.set_flag(this.key, true);
+            Animation.play(this.entity, "lit");
+            Audio.play("audio/brazier.wav", 0.5);
+            Effects.emit(this.entity, 24.0);
+        }
+        hang();
+    }
+
+    fn tie(i: number) -> Entity { return World.find("line-tie-" + this.number.fixed(0) + "-" + i.fixed(0)); }
+
+    fn part_ways() { for i in 0..this.ties { tie(i).sprite.tint.a = 0.0; } }
+
+    fn go(before: number) {
+        if this.since < BURNS {
+            // It glows before it gives.
+            tie(this.ties - 1.0).sprite.color_offset = Color(this.since * 0.6, this.since * 0.2, 0.0, 0.0);
+            return;
+        }
+        let basket = part("basket");
+        if before < BURNS {
+            part_ways();
+            Audio.play("audio/snap.wav", 0.5);
+            Audio.play("audio/rush.wav", 0.35);
+            Effects.emit(basket, 10.0);
+        }
+        if this.since < BURNS + this.takes { return; }
+        this.there = true;
+        Audio.play("audio/thud.wav", 0.5);
+        Audio.play("audio/creak.wav", 0.4);
+        Effects.emit(basket, 16.0);
+        Run.shake = max(Run.shake, 0.15);
+        Animation.play(basket, "open");
+    }
+
+    // Where the basket is on its line, and what is in it with it.
+    fn hang() {
+        var along: number = clamp((this.since - BURNS) / this.takes, 0.0, 1.0);
+        along = along * along;
+        let x = lerp(this.from_x, this.to_x, along);
+        let y = lerp(this.from_y, this.to_y, along);
+        let over = this.since - BURNS - this.takes;
+        var swing: number = sin(Run.clock * 1.3 + this.number) * 0.04;
+        if along > 0.0 && along < 1.0 { swing = -sign(this.to_x - this.from_x) * 0.35 * along; }
+        if over >= 0.0 && over < SETTLES { swing = sign(this.to_x - this.from_x) * sin(over * 9.0) * 0.4 * (1.0 - over / SETTLES); }
+        let basket = part("basket");
+        basket.transform.position.x = x;
+        basket.transform.position.y = y;
+        basket.transform.rotation_z = swing;
+        // Straight down, there is as much rope as it takes.
+        if this.from_x == this.to_x {
+            let rope = part("rope");
+            let much = max(0.05, this.from_y - y);
+            rope.transform.position.y = this.from_y - much * 0.5;
+            rope.transform.scale.x = much;
+        }
+        let heart = World.find("heart-" + this.heart.fixed(0));
+        if Heart.on(heart).got { return; }
+        Heart.on(heart).shut = !this.there;
+        // What light gets out between the weave, until the lid is off.
+        heart.sprite.tint.a = 0.0;
+        if this.there { heart.sprite.tint.a = 1.0; }
+        // It hangs from the line, so it is what is in it that goes to and fro.
+        heart.transform.position.x = x + sin(swing) * 0.82;
+        heart.transform.position.y = y - cos(swing) * 0.82;
+    }
+}

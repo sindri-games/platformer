@@ -370,6 +370,7 @@ impl Visit {
                 "spark" => found.spark = true,
                 "coat" => found.coat = true,
                 "blue" => found.blue = true,
+                "throw" => found.throw = true,
                 "fires" => found.fires = true,
                 "lit" => found.lit = true,
                 "friends" => found.friends = true,
@@ -627,6 +628,7 @@ pub fn read(text: &str) -> Route {
                     jump: next() == 1,
                     dash: next() == 1,
                     flare: false,
+                    lantern: false,
                 },
             )
         })

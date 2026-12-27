@@ -71,9 +71,18 @@ const FLARE_AWAY: number = 1.1;
 const FLARE_HALF: number = 0.75;
 
 // Mending: how much of what is in the lantern one warmth costs, and how long
-// the flare is held for it, standing still.
+// the lantern is held for it, standing still.
 const MEND: number = 4.0;
 const MEND_TIME: number = 0.995;
+
+// Let go of sooner than this, it was a throw that was meant; how soon there can
+// be another; and how one leaves: straight on, or down past the hare's feet.
+const TAP: number = 0.215;
+const THROW_REST: number = 0.395;
+const THROW_X: number = 21.0;
+const THROW_Y: number = 5.5;
+const DROP_X: number = 10.0;
+const DROP_Y: number = -9.0;
 
 const COYOTE: number = 0.095;
 const BUFFER: number = 0.12;
@@ -129,6 +138,10 @@ script Hare {
     var flare_buffer: number = 0.0;
     var flare_left: number = 0.0;
     var flare_rest: number = 0.0;
+    // The lantern: its button, whether it went down to mend, and the next throw.
+    var lantern_held: bool = false;
+    var tapped: bool = false;
+    var throw_rest: number = 0.0;
     var flare_x: number = 1.0;
     var flare_y: number = 0.0;
     // What the platform underfoot lends a jump.
@@ -146,6 +159,7 @@ script Hare {
     var pad_jump: Entity = null;
     var pad_dash: Entity = null;
     var pad_flare: Entity = null;
+    var pad_lantern: Entity = null;
     var pad_jump_held: bool = false;
     var pad_dash_held: bool = false;
     var pad_flare_held: bool = false;
@@ -170,6 +184,7 @@ script Hare {
         this.pad_jump = World.find("pad-jump");
         this.pad_dash = World.find("pad-dash");
         this.pad_flare = World.find("pad-flare");
+        this.pad_lantern = World.find("pad-lantern");
         // Coming in from the next area, or getting up at a fire.
         if Run.arrive {
             this.transform.position.x = Run.arrive_x;
@@ -187,6 +202,7 @@ script Hare {
         if Save.flag("found_spark", false) { Run.can_spark = true; }
         if Save.flag("found_coat", false) { Run.can_coat = true; }
         if Save.flag("found_blue", false) { Run.can_blue = true; }
+        if Save.flag("found_throw", false) { Run.can_throw = true; }
         if great_fires() >= 7.0 { Run.called = true; }
         Run.hearts = Save.number("hearts", 0.0);
         Run.warmth_most = most_warmth();
@@ -204,6 +220,7 @@ script Hare {
         Run.home = false;
         Run.reading = false;
         Run.flaring = false;
+        Throw.going = false;
         Run.mending = 0.0;
         Run.clock = 0.0;
         Run.shake = 0.0;
@@ -341,7 +358,7 @@ script Hare {
         // Nor does the press that puts a page away do anything else, whichever
         // of the two hears of it first.
         let read = Run.reading || this.was_reading;
-        let mending = (Action.held("flare") || thumb_flare) && x == 0.0 && !Run.home && !read;
+        let lantern = (Action.held("lantern") || Ui.is_held(this.pad_lantern)) && !Run.home && !read;
         this.was_reading = Run.reading;
         if Run.home || read {
             x = 0.0;
@@ -379,7 +396,7 @@ script Hare {
         this.flare_rest = max(0.0, this.flare_rest - dt);
         if this.flare_buffer > 0.0 && this.flare_rest <= 0.0 && Run.can_flare { begin_flare(x, y); }
         burn(dt);
-        mend(mending, dt);
+        use_lantern(lantern, x, y, dt);
 
         if this.dash_buffer > 0.0 && this.dash_ready && Run.can_dash { begin_dash(x, y); }
 
@@ -469,17 +486,54 @@ script Hare {
         }
     }
 
-    // What is in its lantern, into itself. It has to stand there for it, and
-    // whatever stops it standing there costs it only the time.
-    fn mend(holding: bool, dt: number) {
-        if !holding || !this.grounded || abs(this.vx) > 0.5 || this.flare_left > 0.0 || this.dash_left > 0.0 || Run.fire < MEND || Run.warmth >= Run.warmth_most {
+    // The lantern's own button: held, standing still, it mends; and otherwise
+    // it throws. Only where it could be either does a throw wait to be let go.
+    fn use_lantern(holding: bool, x: number, y: number, dt: number) {
+        this.throw_rest = max(0.0, this.throw_rest - dt);
+        let mends = x == 0.0 && this.grounded && abs(this.vx) <= 0.5 && this.flare_left <= 0.0 && this.dash_left <= 0.0 && Run.fire >= MEND && Run.warmth < Run.warmth_most;
+        let pressed = holding && !this.lantern_held;
+        this.lantern_held = holding;
+        if pressed {
+            this.tapped = true;
+            if !mends { begin_throw(x, y); }
+        }
+        if this.tapped && Run.mending > 0.0 && Run.mending < TAP && (!holding || !mends) { begin_throw(x, y); }
+        if !holding || !mends || !this.tapped {
             Run.mending = 0.0;
+            if !holding { this.tapped = false; }
             return;
         }
-        if Run.mending == 0.0 { Audio.play("audio/kindle.wav", 0.35); }
+        mend(dt);
+    }
+
+    // An ember out of the lantern. Nothing pushes back, so it is let go of on a
+    // wall and in the air as on the ground.
+    fn begin_throw(x: number, y: number) {
+        this.tapped = false;
+        if !Run.can_throw || Throw.going || this.throw_rest > 0.0 || this.dash_left > 0.0 { return; }
+        this.throw_rest = THROW_REST;
+        if Run.fire < MEND {
+            // Shaken, and nothing comes out.
+            Audio.play("audio/out.wav", 0.12);
+            Effects.emit(World.find("hare-smoke"), 3.0);
+            return;
+        }
+        Run.fire -= MEND;
+        var way: number = this.facing;
+        if this.sliding { way = -this.wall; }
+        if y < 0.0 && !this.grounded { throw_ember(way * DROP_X, DROP_Y); } else { throw_ember(way * THROW_X, THROW_Y); }
+        HarePicture.on(World.find("hare-picture")).flared();
+    }
+
+    // What is in its lantern, into itself. It has to stand there for it, and
+    // whatever stops it standing there costs it only the time.
+    fn mend(dt: number) {
+        let before = Run.mending;
         Run.mending += dt;
+        if before < TAP && Run.mending >= TAP { Audio.play("audio/kindle.wav", 0.35); }
         if Run.mending < MEND_TIME { return; }
-        Run.mending = 0.0;
+        // Straight on to the next, which cannot be a tap any more.
+        Run.mending = TAP;
         Run.fire -= MEND;
         Run.warmth += 1.0;
         Save.set_flag("mended", true);
@@ -752,6 +806,8 @@ script Hare {
     // Its flare has met something: up, if it was aimed below, or else pushed
     // along by `push`, which is nothing for whatever is small.
     fn off_the_flare(push: number) {
+        // What was thrown does not push back.
+        if !Run.flaring { return; }
         if !this.grounded && this.flare_y < 0.0 {
             thrown(12.0, 16.0);
             return;

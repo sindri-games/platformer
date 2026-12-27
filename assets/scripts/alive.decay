@@ -45,7 +45,7 @@ script Bird {
             return;
         }
         let near = abs(Run.x - this.home.x) < this.nerve && abs(Run.y - this.home.y) < this.nerve + 1.0;
-        if near || flared(this.home.x, this.home.y, 4.0, 4.0) { this.fright += dt; }
+        if near || Run.flaring && abs(Run.flare_x - this.home.x) < 4.75 && abs(Run.flare_y - this.home.y) < 4.75 || ember_near(this.home.x, this.home.y, 4.0, 4.0) { this.fright += dt; }
         if this.fright > 0.05 + (this.home.x * 0.37 - floor(this.home.x * 0.37)) * 0.3 {
             this.flown = 0.0;
             this.off_x = sign(this.home.x - Run.x);

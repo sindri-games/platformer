@@ -253,7 +253,7 @@ fn play_the_room(run: &mut Run, seconds: u32, until: f32, hands: Hands) -> bool 
         // Nothing to do and nothing coming: what there is in the lantern.
         let hurt = run.shared("warmth") < run.shared("warmth_most");
         if hurt && target.is_none() && grounded && !hurts && pad == Pad::default() {
-            pad.flare = true;
+            pad.lantern = true;
         }
         run.hold(pad);
         run.advance();
