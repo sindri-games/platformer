@@ -83,7 +83,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | hearth | 64×64 | 5 × 1: cold, lit-0 to 3 | frames | The Crossing, Glass Hollow, The Long Drip, Cold Works, 4 more, the ending page | **by hand**  |
 | house-fire | 48×40 | 4 × 1: lit-0 to 3 | frames | Cold Works, The Keeper's House, Hearthwick, The Undercroft |  |
 | lamp | 112×110 | 2 × 1: dead, lit | frames | The Keeper's House, The Lamp Road, Hearthwick, the ending page, the title page | **by hand**  |
-| map | 16×12 | 16 × 49: 784 of them, named in assets/textures | size | the map page | one cell of each area to a frame |
+| map | 16×12 | 16 × 50: 800 of them, named in assets/textures | size | the map page | one cell of each area to a frame |
 | moth | 12×12 | 6 × 1: cold-0 to 2, warm-0 to 2 | frames | The Undercroft |  |
 | moth-lamp | 16×40 | 2 × 1: dead, lit | frames | The Undercroft |  |
 | quilt | 128×96 | 28 × 3: 84 of them, named in assets/textures | frames | The Last Hearth, The Undercroft |  |
@@ -316,7 +316,7 @@ Laid by `tools/land.py` for each area, from the pieces in `art/ground` if it has
 | Glass Hollow | caves | deep, end, icicle-0, icicle-1, rock, top-0, top-1, top-2, top-3, under, wall | 134×44 |
 | The Long Drip | caves | deep, end, icicle-0, icicle-1, rock, top-0, top-1, top-2, top-3, under, wall | 46×82 |
 | Cold Works | works | back, deep, end, icicle-0, icicle-1, rock, timber, top-0, top-1, top-2, top-3, under, wall | 136×92 |
-| The Icebound Mill | frostwood | back, end, indoor-0, indoor-1, indoor-2, rock, timber, top-0, top-1, top-2, wall | 156×29 |
+| The Icebound Mill | frostwood | back, end, indoor-0, indoor-1, indoor-2, rock, timber, top-0, top-1, top-2, wall | 156×38 |
 | The Last Hearth | peak | none: all drawn | 168×132 |
 | The Keeper's House | house | none: all drawn | 128×72 |
 | The Lamp Road | snowfield | none: all drawn | 344×82 |

@@ -539,6 +539,9 @@ script Exit {
             if this.side == 3.0 { past = this.line - Run.y; }
         }
         if past < 0.1 || along < this.low - 0.5 || along > this.high + 0.5 { return; }
-        leave_for(this.to, this.to_x, this.to_y, this.to_vx, this.to_vy);
+        // Over open country it comes in as high up as it left.
+        var up: number = 0.0;
+        if this.high > 900.0 { up = max(Run.y - this.low - 0.43, 0.0); }
+        leave_for(this.to, this.to_x, this.to_y + up, this.to_vx, this.to_vy);
     }
 }

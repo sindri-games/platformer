@@ -78,7 +78,7 @@ def cut(level, name, layer, has, **more):
 
 
 def solid_in(level, c, r):
-    return any(ch in "#%^v<>" for row in level.rows[r * CHUNK : (r + 1) * CHUNK] for ch in row[c * CHUNK : (c + 1) * CHUNK])
+    return any(ch in "#%|^v<>" for row in level.rows[r * CHUNK : (r + 1) * CHUNK] for ch in row[c * CHUNK : (c + 1) * CHUNK])
 
 
 def room_in(level, c, r):
@@ -90,7 +90,7 @@ def world(region):
     look = LOOK[region]
     return [
         thing("environment", {"sindri.environment": {"background": look["background"], "shadows": {"enabled": False, "map_size": 1024, "distance": 48, "bias": 0.002}, "lighting_2d": {"enabled": True, "ambient": look["ambient"]}}}),
-        thing("physics", {"sindri.physics2d.world": {"gravity": [0, -30], "layers": ["ground", "hare", "hazard", "ice", "ledge"]}, **bindings()}),
+        thing("physics", {"sindri.physics2d.world": {"gravity": [0, -30], "layers": ["ground", "hare", "hazard", "ice", "ledge", "sheer"]}, **bindings()}),
     ]
 
 

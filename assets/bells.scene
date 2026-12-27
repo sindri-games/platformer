@@ -44,7 +44,7 @@
        "sensor": false,
        "layers": {
         "memberships": 2,
-        "filter": 25
+        "filter": 57
        },
        "friction": 0,
        "restitution": 0
@@ -1106,7 +1106,8 @@
       "hare",
       "hazard",
       "ice",
-      "ledge"
+      "ledge",
+      "sheer"
      ]
     },
     "sindri.input.actions": {
@@ -2730,6 +2731,174 @@
        "shape": {
         "shape": "box",
         "half_extents": [
+         2.0,
+         3.0
+        ]
+       },
+       "offset": [
+        2.0,
+        69.0
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 32,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      },
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
+         1.5,
+         20.0
+        ]
+       },
+       "offset": [
+        1.5,
+        46.0
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 32,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      },
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
+         0.5,
+         2.5
+        ]
+       },
+       "offset": [
+        3.5,
+        55.5
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 32,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      },
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
+         0.5,
+         10.0
+        ]
+       },
+       "offset": [
+        3.5,
+        36.0
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 32,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      },
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
+         0.5,
+         7.0
+        ]
+       },
+       "offset": [
+        4.5,
+        34.0
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 32,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      },
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
+         1.0,
+         2.0
+        ]
+       },
+       "offset": [
+        6.0,
+        30.0
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 32,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      },
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
+         0.5,
+         0.5
+        ]
+       },
+       "offset": [
+        5.5,
+        27.5
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 32,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      },
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
+         2.0,
+         51.0
+        ]
+       },
+       "offset": [
+        2.0,
+        123.0
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 32,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      },
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
          1.0,
          12.0
         ]
@@ -2741,7 +2910,7 @@
        "rotation": 0,
        "sensor": false,
        "layers": {
-        "memberships": 1,
+        "memberships": 32,
         "filter": 2
        },
        "friction": 0,
@@ -2762,7 +2931,7 @@
        "rotation": 0,
        "sensor": false,
        "layers": {
-        "memberships": 1,
+        "memberships": 32,
         "filter": 2
        },
        "friction": 0,
@@ -2783,28 +2952,7 @@
        "rotation": 0,
        "sensor": false,
        "layers": {
-        "memberships": 1,
-        "filter": 2
-       },
-       "friction": 0,
-       "restitution": 0
-      },
-      {
-       "shape": {
-        "shape": "box",
-        "half_extents": [
-         1.0,
-         73.5
-        ]
-       },
-       "offset": [
-        205.0,
-        100.5
-       ],
-       "rotation": 0,
-       "sensor": false,
-       "layers": {
-        "memberships": 1,
+        "memberships": 32,
         "filter": 2
        },
        "friction": 0,
@@ -8650,7 +8798,7 @@
       "side": 1,
       "line": 204,
       "low": 21,
-      "high": 27,
+      "high": 1000,
       "to": 11,
       "to_x": 0.6,
       "to_y": 34.43,

@@ -388,3 +388,40 @@ fn a_slide_down_a_tall_wall_never_hangs_on_it() {
         }
     }
 }
+
+#[test]
+fn nothing_can_hold_on_to_a_frozen_fall() {
+    // By the house, where the world ends in a cliff.
+    let start = [5.0, 41.43, 0.0, 0.0];
+    let claws = Found {
+        claws: true,
+        ..Found::default()
+    };
+    let mut run = Run::open_area("keeper", start, claws).unwrap();
+    hold(&mut run, LEFT, 40);
+    let [x, floor] = run.hare();
+    assert!(x > 4.0 && grounded(&run), "stopped by the cliff, at {x}");
+    let high = rise(&mut run, 400, |i| Pad {
+        x: -1,
+        jump: i % 24 < 16,
+        ..REST
+    });
+    assert!(high < 5.0, "{high} up it from {floor}");
+}
+
+#[test]
+fn over_open_country_there_is_no_wall() {
+    // Out of the wood toward the village, from well over the way out.
+    let mut run = Run::open_area("bells", [202.0, 35.0, 8.0, 0.0], all()).unwrap();
+    for _ in 0..240 {
+        run.hold(RIGHT);
+        run.advance();
+        if run.scene().contains("wick") {
+            break;
+        }
+    }
+    assert!(run.scene().contains("wick"), "still in {}", run.scene());
+    hold(&mut run, REST, 2);
+    let [_, y] = run.hare();
+    assert!(y > 38.0, "as high up as it left, not at {y}");
+}

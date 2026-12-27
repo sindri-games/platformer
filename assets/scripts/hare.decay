@@ -136,6 +136,7 @@ script Hare {
     var pad_dash_held: bool = false;
     var pad_flare_held: bool = false;
     var solid: number = 0.0;
+    var grip: number = 0.0;
     var ground: number = 0.0;
     var hazard: number = 0.0;
     var ice: number = 0.0;
@@ -143,7 +144,8 @@ script Hare {
     var settled: number = 0.0;
 
     fn start() {
-        this.solid = Physics.mask(["ground", "ice"]);
+        this.solid = Physics.mask(["ground", "ice", "sheer"]);
+        this.grip = Physics.mask(["ground", "ice"]);
         this.ground = Physics.layer("ground");
         this.hazard = Physics.layer("hazard");
         this.ice = Physics.layer("ice");
@@ -375,11 +377,11 @@ script Hare {
         this.wall = 0.0;
         if this.grounded { return; }
         // The wall being pushed against first, then either.
-        if x != 0.0 && touches(this.solid, x * WALL_REACH, 0.0, 0.0, 0.12) {
+        if x != 0.0 && touches(this.grip, x * WALL_REACH, 0.0, 0.0, 0.12) {
             this.wall = x;
-        } else if touches(this.solid, WALL_REACH, 0.0, 0.0, 0.12) {
+        } else if touches(this.grip, WALL_REACH, 0.0, 0.0, 0.12) {
             this.wall = 1.0;
-        } else if touches(this.solid, -WALL_REACH, 0.0, 0.0, 0.12) {
+        } else if touches(this.grip, -WALL_REACH, 0.0, 0.0, 0.12) {
             this.wall = -1.0;
         }
     }
