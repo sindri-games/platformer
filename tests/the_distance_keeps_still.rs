@@ -91,6 +91,7 @@ fn what_comes_in_from_beyond_is_what_is_there() {
         coat: true,
         blue: false,
         throw: false,
+        great: false,
         fires: true,
         lit: true,
         friends: true,

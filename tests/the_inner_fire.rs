@@ -147,6 +147,7 @@ fn thrower(area: &str, x: f64, y: f64) -> Run {
     let found = Found {
         flare: true,
         throw: true,
+        great: false,
         ..Found::default()
     };
     Run::open_area(area, [x, y, 0.0, 0.0], found).unwrap()
@@ -273,4 +274,84 @@ fn an_ember_warms_a_foe_and_nothing_comes_back() {
     }
     assert!(run.position(heap)[1] < 0.0, "it was never warmed");
     assert!(run.shared("fire") < 9.0, "{}", run.shared("fire"));
+}
+
+const GREAT: Pad = Pad { y: 1, ..LANTERN };
+
+/// By the old ice at the foot of the shaft in First Frost, able to do it all.
+fn by_old_ice() -> Run {
+    let found = Found {
+        flare: true,
+        dash: true,
+        throw: true,
+        great: true,
+        ..Found::default()
+    };
+    let mut run = Run::open_area("frost", [85.8, 5.43, 0.0, 0.0], found).unwrap();
+    run.wait(0.3);
+    run
+}
+
+fn great(run: &mut Run) {
+    run.hold(GREAT);
+    run.wait(0.05);
+    run.hold(STILL);
+    run.wait(0.5);
+}
+
+#[test]
+fn a_great_flare_opens_old_ice_and_costs_two_bars() {
+    let mut run = by_old_ice();
+    great(&mut run);
+    assert!(is(&run, "fire", 4.0), "{}", run.shared("fire"));
+    assert!(run.flag("old_1_0"));
+    // And what was in it is there to be had.
+    let hearts = run.shared("hearts");
+    run.hold(Pad { x: 1, ..STILL });
+    run.wait(1.0);
+    assert!(is(&run, "hearts", hearts + 1.0));
+}
+
+#[test]
+fn nothing_less_opens_old_ice() {
+    let mut run = by_old_ice();
+    for pad in [
+        LANTERN,
+        Pad {
+            flare: true,
+            ..STILL
+        },
+        Pad {
+            dash: true,
+            x: 1,
+            ..STILL
+        },
+    ] {
+        run.hold(pad);
+        run.wait(0.05);
+        run.hold(STILL);
+        run.wait(1.2);
+    }
+    // Nor is there a great one in less than two bars.
+    run.set_board("Run.fire", 7.0);
+    great(&mut run);
+    assert!(is(&run, "fire", 7.0));
+    run.hold(Pad { x: 1, ..STILL });
+    run.wait(1.0);
+    assert!(!run.flag("old_1_0") && run.shared("x") < 87.0);
+}
+
+#[test]
+fn a_flask_of_oil_is_a_bar_more_for_good() {
+    let mut run = there("still", 36.0, 1.43);
+    run.set_board("Run.fire", 2.0);
+    run.hold(Pad { x: -1, ..STILL });
+    run.wait(0.6);
+    assert!(is(&run, "fire_most", 16.0) && is(&run, "fire", 16.0));
+    // And in the next place, by what was saved.
+    let mut run = there("crossing", 27.0, 40.43);
+    run.saved_before(&[("oils", Number(2.0))]);
+    run.advance();
+    run.wait(0.2);
+    assert!(is(&run, "fire_most", 20.0), "{}", run.shared("fire_most"));
 }

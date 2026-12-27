@@ -35,14 +35,76 @@ shared fn throw_ember(vx: number, vy: number) {
     Audio.play("audio/flare.wav", 0.2);
 }
 
+// Two bars of the lantern at once: a ring of fire that goes out from the hare,
+// as far as GREAT_REACH, and is on whatever it has got to.
+const GREAT_REACH: number = 3.4;
+const GREAT_GROWS: number = 0.16;
+const GREAT_OVER: number = 0.3;
+const GREAT_SEEN: number = 0.75;
+
+state Great {
+    var since: number = 9.0;
+    var x: number = 0.0;
+    var y: number = 0.0;
+}
+
+shared fn great_burns() -> bool { return Great.since < GREAT_OVER; }
+
+shared fn great_on(x: number, y: number, half_w: number, half_h: number) -> bool {
+    if !great_burns() { return false; }
+    let far_x = max(0.0, abs(Great.x - x) - half_w);
+    let far_y = max(0.0, abs(Great.y - y) - half_h);
+    let reach = GREAT_REACH * min(1.0, Great.since / GREAT_GROWS);
+    return far_x * far_x + far_y * far_y < reach * reach;
+}
+
+shared fn great_flare() {
+    Great.since = 0.0;
+    Great.x = Run.x;
+    Great.y = Run.y + 0.1;
+    Run.flares += 1.0;
+    Run.shake = max(Run.shake, 0.35);
+    Audio.play("audio/great.wav", 0.7);
+}
+
+script GreatFlare {
+    var ice: number = 0.0;
+
+    fn start() { this.ice = Physics.layer("ice"); }
+
+    fn update(dt: number) {
+        let before = Great.since;
+        Great.since += dt;
+        let t = Great.since / GREAT_SEEN;
+        this.sprite.tint.a = 0.0;
+        this.light2d.intensity = 0.0;
+        if t >= 1.0 { return; }
+        this.sprite.tint.a = 1.0;
+        this.light2d.intensity = 4.2 * (1.0 - t) * (1.0 - t);
+        this.transform.position.x = Great.x;
+        this.transform.position.y = Great.y;
+        this.sprite.shader_params.x = t;
+        this.sprite.shader_params.y = GREAT_REACH;
+        this.sprite.shader_params.z = Great.x;
+        this.sprite.shader_params.w = Great.y;
+        if before <= 0.0 { Effects.emit(this.entity, 40.0); }
+        if !great_burns() { return; }
+        for block in Physics.overlap_box(Vec2(Great.x, Great.y), Vec2(GREAT_REACH * 0.8, GREAT_REACH * 0.8), 0.0, this.ice, false, this.entity) {
+            let ice = IceBody.on(block);
+            if ice != null { ice.melt(); }
+        }
+    }
+}
+
 // A flare that warms something gives a little back. An ember is spent.
 shared fn gives_back(x: number, y: number, much: number) {
     if Run.flaring { FireBack.emit(x, y, much); }
 }
 
-// As warm as two flares: it cost something.
+// As warm as two flares, or a great one as three: it cost something.
 shared fn how_warm() -> number {
     if Run.flaring { return 1.0; }
+    if great_burns() { return 3.0; }
     return 2.0;
 }
 

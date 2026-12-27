@@ -735,6 +735,45 @@ def ice_block():
     return image
 
 
+def old_ice():
+    """The same way, but blue all through, and what is in it to be seen a little."""
+    image = blank(48, 48)
+    tones = [rgb(c) for c in ("101f5c", "18307c", "21459c", "2f63bd", "6fa8e6", "cfeaff")]
+    rng = np.random.default_rng(77)
+    cloud = smooth_noise(rng, 48, 7, True)
+    for y in range(48):
+        for x in range(48):
+            edge = min(x, y, 47 - x, 47 - y)
+            lean = (x * 2 + y + int(cloud[x] * 9)) % 41
+            tone = 1 if lean < 24 else 2
+            if lean in (30, 31):
+                tone = 0
+            if edge < 5:
+                tone = 2 if edge > 2 else 3
+            if edge < 2:
+                tone = 5 if (x < 2 or y < 2) and x + y < 70 else 3
+            put(image, x, y, tones[tone], 255 if edge < 2 else 226 if edge < 5 else 196)
+    for x, y in [(0, 0), (47, 0), (0, 47), (47, 47)]:
+        image[y, x] = 0
+    return image
+
+
+def oil():
+    """A tin flask of lamp oil, with a rag round its neck."""
+    image = blank(16, 20)
+    tin = ramp("4a2a24", "7d4a2c", "b9793a", "e8b560", "fff0b8")
+    ellipse(image, 7.5, 13, 6, 6, tin[1])
+    ellipse(image, 7, 12.5, 4.6, 4.8, tin[2])
+    rect(image, 4, 9, 2, 6, tin[3])
+    rect(image, 4, 10, 1, 3, tin[4])
+    rect(image, 5, 4, 6, 4, tin[1])
+    rect(image, 5, 4, 2, 4, tin[3])
+    rect(image, 4, 6, 8, 2, EMBER["r"])
+    rect(image, 11, 7, 2, 4, EMBER["r"])
+    rect(image, 6, 2, 4, 2, tin[0])
+    return outline(image, NIGHT)
+
+
 def ledge(region):
     """Three tiles: a left end, a middle and a right end."""
     image = blank(48, 12)
@@ -932,8 +971,9 @@ def icon(kind):
     return image
 
 
-ALONE = ("blue", "throw")  # came after the sheet was drawn, and have a picture each
+ALONE = ("blue", "throw", "great")  # came after the sheet was drawn, and have a picture each
 GIFT_PICTURES = {
+    "great": ["y......oo......y", ".o....oyyo....o.", "..o..oywwyo..o..", "...ooywwwwyoo...", "...oywwwwwwyo...", "..oywwyyyywwyo..", ".oywwyo..oywwyo.", "oywwyo....oywwyo", "oywwyo....oywwyo", ".oywwyo..oywwyo.", "..oywwyyyywwyo..", "...oywwwwwwyo...", "...ooywwwwyoo...", "..o..oywwyo..o..", ".o....oyyo....o.", "y......oo......y"],
     "throw": ["..........rr....", ".........royr...", "........royyor..", ".......royywyor.", ".......royywwyr.", "......rroyywyor.", "....rr.rroyyor..", "...r..r.rrrrr...", "..ddddd.........", ".d.....d........", "dddddddd........", ".d.ry.d.........", ".droyrd.........", ".doyyod.........", "dddddddd........"],
     "blue": [".......1........", "......11....1...", "..1...121...1...", "..11.1221..11...", "..121122211121..", "..122222222221..", ".1222233222221..", ".12223333322221.", ".12233343332221.", ".12233444332221.", ".12233444433221.", "..122344443221..", "..112334433211..", "...1122332211...", ".....111111....."],
     "dash": ["......rr........", "...rrroor.......", "..rooooyor......", "rrooyyyyyorr....", "..rroyywwwyorr..", "....rryywwwwyor.", "..rroyywwwyorr..", "rrooyyyyyorr....", "..rooooyor......", "...rrroor.......", "......rr........"],
@@ -1092,7 +1132,7 @@ def everything(levels, fonts):
     sheet("look", look(), ["glint-0", "glint-1", "up-0", "up-1", "more"])
     sheet("wisp", wisp(), [f"drift-{i}" for i in range(4)])
     sheet("small", small_things(), ["grass-0", "grass-1", "grass-2", "bush", "crystal-0", "crystal-1", "valve", "boulder", "flower-0", "flower-1", "turf"])
-    out.update({"heart": heart(), "heart-empty": heart(empty=True), "hud-lantern": hud_lantern(), "toadstool": toadstool(), "ice": ice_block(),
+    out.update({"heart": heart(), "heart-empty": heart(empty=True), "hud-lantern": hud_lantern(), "toadstool": toadstool(), "ice": ice_block(), "old-ice": old_ice(), "oil": oil(),
                 "thin-ice": thin_ice(), "slab": slab(), "halo": halo(), "seep": seep(), "panel": panel(),
                 "logo": logo(fonts / "PixelifySans.ttf")})
     rng = np.random.default_rng(12)

@@ -170,6 +170,7 @@ def sounds():
     # Fire with all the air it wants: gone, through iron, and taking again.
     out["blue"] = mix(0.42, (0, noise(0.4, 900, 7600, 1.5, 0.008) * 0.8), (0, tone(300, 1240, 0.24, 1.5, 1.2, 1.3) * 0.55), (0.02, bell(note(19), 0.3, 0.4) * 0.3))
     out["through"] = mix(0.8, *[(i * 0.03, bell(hz, 0.7 - i * 0.1, 0.5) * 0.26) for i, hz in enumerate((622, 932, 1244, 1865))], (0, noise(0.3, 2600, 9000, 1.6, 0.02) * 0.5))
+    out["great"] = mix(1.3, (0, noise(1.1, 90, 2600, 1.6, 0.02) * 1.0), (0, tone(190, 38, 0.7, 1.6, 1.8) * 1.0), (0.02, noise(0.25, 1800, 8000, 2.2, 0.01) * 0.45), *[(0.05 + i * 0.05, bell(note(s), 0.9, 0.4) * 0.2) for i, s in enumerate((3, 10, 15))])
     out["kindle"] = mix(0.5, (0, noise(0.24, 400, 3400, 1.4, 0.06) * 0.6), (0.05, bell(note(15), 0.4, 0.4) * 0.4), (0.13, bell(note(22), 0.32, 0.4) * 0.3))
     return out
 

@@ -19,10 +19,11 @@ shared fn as_a_flame(x: number, y: number, half_w: number, half_h: number) -> bo
     return Ashes.flame && Ashes.meeting < 0.0 && abs(Run.x - x) < half_w && abs(Run.y - y) < half_h;
 }
 
-// Whether the hare's flare is on something, or an ember it threw. Only what
+// Whether the hare's flare is on something, or a great one, or an ember it threw. Only what
 // has a use for fire asks: an ember is spent on whatever gets a yes.
 shared fn flared(x: number, y: number, half_w: number, half_h: number) -> bool {
     if Run.flaring && abs(Run.flare_x - x) < half_w + 0.75 && abs(Run.flare_y - y) < half_h + 0.75 { return true; }
+    if great_on(x, y, half_w, half_h) { return true; }
     if !ember_near(x, y, half_w, half_h) { return false; }
     Throw.struck = true;
     return true;
@@ -41,6 +42,112 @@ script IceBody {
         this.transform.position.y -= AWAY;
     }
 }
+
+// Ice so old that it has gone blue. A dash or a flare, or an ember, only leaves
+// it steaming; a great flare opens it, and it does not come back.
+const HISSES: number = 0.7;
+
+script OldIce {
+    @export let key: String = "";
+    @export let half_w: number = 1.0;
+    @export let half_h: number = 1.0;
+    // What is in it, by number, if there is.
+    @export let heart: number = -1.0;
+    var gone: bool = false;
+    var warm: number = 0.0;
+    var stood: number = 0.0;
+
+    fn start() {
+        if Save.flag(this.key, false) {
+            this.gone = true;
+            this.transform.position.y -= AWAY;
+        }
+        hold(!this.gone);
+    }
+
+    fn hold(shut: bool) {
+        if this.heart >= 0.0 { Heart.on(World.find("heart-" + this.heart.fixed(0))).shut = shut; }
+    }
+
+    fn update(dt: number) {
+        if this.gone { return; }
+        let p = this.transform.position;
+        if great_on(p.x, p.y, this.half_w, this.half_h) {
+            open_up();
+            return;
+        }
+        this.warm = max(0.0, this.warm - dt);
+        let glow = this.warm / HISSES;
+        this.sprite.color_offset = Color(glow * 0.26, glow * 0.16, glow * 0.06, 0.0);
+        let beside = hare_within(p.x, p.y, this.half_w + 0.35, this.half_h + 0.35);
+        if this.warm <= 0.0 && ((beside && Run.dashing) || flared(p.x, p.y, this.half_w, this.half_h)) { steam(); }
+        if beside && Run.grounded && abs(Run.vx) < 0.5 { this.stood += dt; } else { this.stood = 0.0; }
+        if this.stood > 0.8 { say(20.0); }
+    }
+
+    fn steam() {
+        this.warm = HISSES;
+        Audio.play("audio/out.wav", 0.3);
+        let steam = World.find("old-steam");
+        steam.transform.position.x = clamp(Run.x, this.transform.position.x - this.half_w, this.transform.position.x + this.half_w);
+        steam.transform.position.y = clamp(Run.y, this.transform.position.y - this.half_h, this.transform.position.y + this.half_h);
+        Effects.emit(steam, 14.0);
+        say(6.0);
+    }
+
+    // Until it is known how.
+    fn say(quiet: number) {
+        if Run.can_great || Run.out || Run.reading || abs(Run.clock - Run.told_at) < quiet { return; }
+        Run.told_at = Run.clock;
+        Voice.on(World.find("voice")).say("OLD ICE, BLUE ALL THROUGH.", "IT WANTS MORE FIRE THAN THIS.");
+    }
+
+    fn open_up() {
+        this.gone = true;
+        Save.set_flag(this.key, true);
+        this.sprite.color_offset = Color(0.0, 0.0, 0.0, 0.0);
+        Audio.play("audio/melt.wav", 0.7);
+        Audio.play("audio/shatter.wav", 0.6);
+        Effects.emit(this.entity, 80.0);
+        Run.shake = max(Run.shake, 0.45);
+        this.transform.position.y -= AWAY;
+        hold(false);
+    }
+}
+
+// A flask of what the lamps burnt: the lantern holds a bar more, for good.
+script Oil {
+    @export let key: String = "";
+    var got: bool = false;
+    var home_y: number = 0.0;
+
+    fn start() {
+        this.home_y = this.transform.position.y;
+        this.got = Save.flag(this.key, false);
+        if this.got { this.transform.position.y -= AWAY; }
+    }
+
+    fn update(dt: number) {
+        if this.got { return; }
+        let p = this.transform.position;
+        this.light2d.intensity = 0.75 + sin(Run.clock * 2.3) * 0.2;
+        if !hare_within(p.x, p.y, 0.4, 0.5) { return; }
+        this.got = true;
+        Save.set_flag(this.key, true);
+        Save.set_number("oils", Save.number("oils", 0.0) + 1.0);
+        Run.fire_most = lantern_holds();
+        Run.fire = Run.fire_most;
+        Audio.play("audio/gift.wav", 0.5);
+        Effects.emit(this.entity, 30.0);
+        OilFound.emit();
+        this.transform.position.y -= AWAY;
+    }
+}
+
+event OilFound();
+
+// Three bars, and one for every flask.
+shared fn lantern_holds() -> number { return 12.0 + 4.0 * Save.number("oils", 0.0); }
 
 // Ice too thin to stand on for long: it cracks, drops, and freezes over again.
 script ThinIce {
@@ -529,6 +636,7 @@ script Gift {
         if this.kind == 3.0 { Run.can_coat = true; }
         if this.kind == 4.0 { Run.can_blue = true; }
         if this.kind == 5.0 { Run.can_throw = true; }
+        if this.kind == 6.0 { Run.can_great = true; }
         warm_through();
         Run.reading = true;
         Run.shake = 0.4;

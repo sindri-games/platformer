@@ -141,6 +141,8 @@ pub struct Found {
     pub blue: bool,
     /// Opens no way the solver has to know of.
     pub throw: bool,
+    /// The old ice is as good as gone: there is nothing it is ever short of.
+    pub great: bool,
     /// Not a thing found, but as much of a key: all seven hearths are lit.
     pub fires: bool,
     /// Nor is this: the area's household hearths, and what they open to, were lit before.
@@ -212,6 +214,9 @@ pub struct Level {
     /// What only a dash that is all flame goes through.
     #[serde(default)]
     pub bars: Vec<Rect>,
+    /// Ice that only a great flare opens, and that nothing holds on to.
+    #[serde(default)]
+    pub old: Vec<Rect>,
     #[serde(default)]
     pub sighs: Vec<Sigh>,
     #[serde(default)]
@@ -520,7 +525,10 @@ impl Level {
     }
 
     fn solid_boxes<'a>(&'a self, s: &'a State) -> impl Iterator<Item = &'a Rect> {
-        self.sheer.iter().chain(self.held_boxes(s))
+        self.sheer
+            .iter()
+            .chain(self.old.iter().filter(|_| !s.found.great))
+            .chain(self.held_boxes(s))
     }
 
     fn held_boxes<'a>(&'a self, s: &'a State) -> impl Iterator<Item = &'a Rect> {

@@ -298,8 +298,10 @@ def met(level):
         out.append(thing(f"heart-{i}", {**sprite("heart.png", 1, 1, 4, unlit=True), **light((1, 0.5, 0.3), 0.9, 3), **script("things", "Heart", key=f"heart_{level.number}_{i}"), **flecks(glow=True, speed=5, lifetime=0.8)}, x, y))
     for i, g in enumerate(level.gifts):
         out.append(thing(f"gift-cup-{i}", sprite("cup.png", 1.5, 1, 2), g["x"], g["y"]))
-        out.append(thing(f"gift-{i}", {**sprite(f"gift-{g['kind']}.png" if g["kind"] in ("blue", "throw") else f"gifts.png#{g['kind']}", 1.5, 1.5, 5, unlit=True), **light(BLUE if g["kind"] == "blue" else WARM, 1.6, 5), **script("things", "Gift", kind=GIFTS.index(g["kind"])),
+        out.append(thing(f"gift-{i}", {**sprite(f"gift-{g['kind']}.png" if g["kind"] in ("blue", "throw", "great") else f"gifts.png#{g['kind']}", 1.5, 1.5, 5, unlit=True), **light(BLUE if g["kind"] == "blue" else WARM, 1.6, 5), **script("things", "Gift", kind=GIFTS.index(g["kind"])),
                                        **flecks(glow=True, max=90, speed=8, lifetime=1.1)}, g["x"], g["y"] + 1.1))
+    for i, (x, y) in enumerate(level.oils):
+        out.append(thing(f"oil-{i}", {**sprite("oil.png", 1, 1.25, 4), **light(WARM, 0.75, 3.2), **script("things", "Oil", key=f"oil_{level.number}_{i}"), **flecks(glow=True, speed=5, lifetime=0.9)}, x, y + 0.6))
     for i, (x, y, a, b) in enumerate(level.bitter):
         out.append(thing(f"bitter-{i}", {**sprite("white.png", a, b, 8, unlit=True, shader="shaders/bitter.wgsl", shader_params=[a, b, 0, 0]), **script("things", "Bitter", half_w=a / 2, half_h=b / 2)}, x + a / 2, y + b / 2))
     return out
@@ -906,8 +908,8 @@ def hud(level):
         edges_dark(),
         picture("hud-dark", "white", 6, 2.4, layer=120, tint=[0.008, 0.008, 0.028, 1]),
         picture("lantern", "hud-lantern", 0.075, 0.1, 0.09, -0.2, off=True, **left),
-        *(picture(f"lantern-back-{i}", "white", 0.1, 0.034, 0.19 + i * 0.108, -0.205, off=True, **left, tint=[0.03, 0.03, 0.1, 0.9]) for i in range(5)),
-        *(picture(f"lantern-bar-{i}", "white", 0.092, 0.024, 0.19 + i * 0.108, -0.205, layer=100, off=True, **left) for i in range(5)),
+        *(picture(f"lantern-back-{i}", "white", 0.1, 0.034, 0.19 + i * 0.108, -0.205, off=True, **left, tint=[0.03, 0.03, 0.1, 0.9]) for i in range(6)),
+        *(picture(f"lantern-bar-{i}", "white", 0.092, 0.024, 0.19 + i * 0.108, -0.205, layer=100, off=True, **left) for i in range(6)),
         picture("pieces-back", "heart-empty", 0.24, 0.24, 0, 0.62, off=True),
         picture("pieces", "heart", 0.24, 0.24, 0, 0.62, layer=100, off=True),
         words("hud-note", "", 0.062, 0, 0.8, EMBER_TEXT, off=True),
@@ -928,7 +930,7 @@ def hud(level):
     return out + thumb_pads() + gift_panel(level) + keep_panel(level)
 
 
-HARDIEST = 18  # as many bits of warmth as every heart there is could make
+HARDIEST = 19  # as many bits of warmth as every heart there is could make
 
 
 def gift_panel(level):

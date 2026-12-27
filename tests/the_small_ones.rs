@@ -13,6 +13,7 @@ const FOUND: Found = Found {
     coat: false,
     blue: false,
     throw: false,
+    great: false,
     fires: false,
     lit: false,
     friends: false,

@@ -46,7 +46,7 @@ shared fn area_scene(number: number) -> String {
 }
 
 shared fn gift_key(kind: number) -> String {
-    let names = ["found_dash", "found_claws", "found_spark", "found_coat", "found_blue", "found_throw"];
+    let names = ["found_dash", "found_claws", "found_spark", "found_coat", "found_blue", "found_throw", "found_great"];
     return names[kind];
 }
 
@@ -259,6 +259,8 @@ script Title {
         Run.can_coat = false;
         Run.can_blue = false;
         Run.can_throw = false;
+        Run.can_great = false;
+        Run.fire_most = 12.0;
         Run.called = false;
         Run.undrawn = false;
         Run.warmth = 0.0;

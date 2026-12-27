@@ -129,6 +129,7 @@ def hare(level):
                              **flecks(glow=True, speed=2.5, lifetime=0.5, gravity=[0, 1.5], shape_size=[0.4, 0.4], size=0.24, layer=6, colors=BLUE_SPARKS), **script("hare-picture", "BlueFlame")}, x, y),
         thing("thrown", {**sprite("thrown.png#burn-0", 1.25, 0.75, 7, ox=-0.25, unlit=True, tint=[1, 1, 1, 0]), **clips("burn", burn=([f"burn-{i}" for i in range(3)], 0.04)), **light(WARM, 0, 6),
                          **flecks(glow=True, speed=2.2, lifetime=0.45, gravity=[0, -2], shape_size=[0.12, 0.12], size=0.2, layer=6), **script("throw", "Thrown")}, x, y),
+        thing("great-flare", {**sprite("white.png", 10, 10, 7, unlit=True, tint=[1, 1, 1, 0], shader="shaders/great.wgsl", shader_params=[1, 3.4, 0, 0]), **light(WARM, 0, 13), **flecks(glow=True, max=80, speed=11, lifetime=0.8, drag=2.5, gravity=[0, 2], size=0.26), **script("throw", "GreatFlare")}, x, y),
         thing("lookout", script("view", "Lookout"), x, y),
     ]
     cold = {key: v for key, v in poses.items() if not key.startswith(("spent-", "blue-"))}
@@ -151,6 +152,7 @@ def nine(texture, w, h, layer, **more):
     return sprite(f"{texture}.png", w, h, layer, draw="sliced", border_scale=PX, **more)
 
 
+OLD = [[0.8, 0.92, 1, 1], [0.2, 0.42, 0.85, 0]]
 LEDGE = {"caves": "caves", "undercroft": "caves", "lake": "caves", "works": "works", "peak": "peak", "meadow": "meadow"}
 
 
@@ -187,6 +189,13 @@ def workings(level, region):
         out.append(thing(f"ice-{i}", {**nine("ice", a, b, 2), "sindri.physics2d.collider": {"pieces": [box(0, 0, a, b, ICE_BIT)]}, **script("things", "IceBody"),
                                       **flecks("speck-shard", max=80, lifetime=0.7, speed=6, gravity=[0, -14], drag=1, shape="box", shape_size=[a, b], size=0.4, size_end=0.15, colors=FROST)},
                          x + a / 2, y + b / 2))
+    for i, o in enumerate(level.old):
+        x, y, a, b = o["box"]
+        out.append(thing(f"old-{i}", {**nine("old-ice", a, b, 5, color_transform={"multiply": [1, 1, 1, 1], "offset": [0, 0, 0, 0]}), "sindri.physics2d.collider": {"pieces": [box(0, 0, a, b, SHEER_BIT)]},
+                                      **light((0.3, 0.55, 1.0), 0.55, max(a, b) + 2.5), **script("things", "OldIce", key=f"old_{level.number}_{i}", half_w=a / 2, half_h=b / 2, heart=o["heart"]),
+                                      **flecks("speck-shard", max=120, lifetime=0.9, speed=9, gravity=[0, -14], drag=1, shape="box", shape_size=[a, b], size=0.5, size_end=0.15, colors=OLD)}, x + a / 2, y + b / 2))
+    if level.old:
+        out.append(thing("old-steam", flecks("speck-puff", lifetime=0.9, speed=1.6, direction=90, spread=70, shape="box", shape_size=[0.5, 0.8], gravity=[0, 2.5], drag=2, size=0.24, size_end=0.6, layer=7, colors=[[0.86, 0.92, 1, 0.8], [0.6, 0.7, 0.95, 0]])))
     for i, s in enumerate(level.slabs):
         out.append(thing(f"slab-{i}", {**(sprite("heave.png", s["w"], 14, -1, oy=LEDGE_THICK / 2 - 6) if s.get("heaves") else nine("slab", s["w"], 14 * PX, 1, oy=LEDGE_THICK / 2 + PX - 7 * PX)), "sindri.tags": {"tags": ["ledge"]},
                                        "sindri.physics2d.collider": {"pieces": [box(0, 0, s["w"], LEDGE_THICK, LEDGE_BIT)]}, **one_way(),

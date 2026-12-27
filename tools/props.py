@@ -647,6 +647,52 @@ def shelves(full=False):
     return p.done(None if full else LINE)
 
 
+def glass_furnace():
+    """Where they blew the lamps: a dome of brick, with a mouth in each side to put the pipe in at."""
+    p = Pen(112, 92)
+    brick(p, 4, 108, 0, 34)
+    for y in range(34, 78):
+        half = 52 * math.sqrt(max(0.0, 1 - ((y - 34) / 46) ** 2))
+        brick(p, int(56 - half), int(56 + half), y, y + 1)
+    p.rect(46, 74, 20, 18, rgb("3a2a3a"))
+    p.rect(44, 88, 24, 4, rgb("5a4152"))
+    for x in (28, 84):
+        p.oval(x, 42, 11, 10, rgb("5a4152"))
+        p.oval(x, 42, 8, 7, rgb("140f22"))
+    p.rect(42, 0, 28, 22, rgb("5a4152"))
+    p.rect(46, 0, 20, 18, rgb("140f22"))
+    for x in range(0, 112, 8):
+        p.rect(x, 33, 7, 3, rgb("6d5364"))
+    return p.done()
+
+
+def lamp_glasses(whole=(0, 1, 3)):
+    """What came out of it, along a plank: a chimney for every lamp in the valley, and some of them whole."""
+    p, glass = Pen(64, 34), rgb("9fc4e8")
+    p.beam(0, 8, 64, 3)
+    p.rect(4, 0, 3, 9, WOOD_["m"])
+    p.rect(57, 0, 3, 9, WOOD_["m"])
+    for i, x in enumerate(range(5, 60, 12)):
+        tall = 18 if i in whole else 6
+        p.oval(x + 4, 16, 4, 5, rgb("5b83b4"))
+        p.rect(x + 2, 11, 5, tall, rgb("5b83b4"))
+        p.rect(x + 2, 12, 1, tall - 2, glass)
+        if i not in whole:
+            p.rect(x + 5, 17, 1, 3, glass)
+    return p.done()
+
+
+def barrel():
+    p = Pen(26, 32)
+    p.oval(13, 16, 12, 16, WOOD_["d"])
+    p.oval(12, 16, 9, 15, WOOD_["m"])
+    p.rect(6, 4, 3, 24, WOOD_["l"])
+    p.rect(1, 7, 24, 2, STONE_["d"])
+    p.rect(1, 22, 24, 2, STONE_["d"])
+    p.rect(4, 29, 18, 2, WOOD_["l"])
+    return p.done()
+
+
 def desk():
     p = Pen(34, 24)
     p.poly([(2, 16), (30, 19), (30, 22), (2, 19)], WOOD_["l"])
@@ -1422,6 +1468,7 @@ SCENERY = {  # what it is drawn by, and the layer it stands on unless told other
     "pine-snapped": (pine_snapped, -2), "pine-snapped-tall": (lambda: pine_snapped(96, 32), -3), "pine-felled": (pine_felled, -1), "pine-lean": (lambda: turned(pine_whole(), -21, 0.94), -3), "pine-whole": (pine_whole, -4),
     "heave-0": (lambda: heave(76, 52, 41), -1), "heave-1": (lambda: heave(112, 78, 42), -1), "lookout-down": (lambda: turned(hut(), 31, 0.8), -2), "beacon-down": (lambda: turned(beacon(), -104), -1),
     "window-lamp": (window_lamp, -5), "logs": (logs, -3), "roots-0": (roots, -5), "roots-1": (lambda: roots(82, 43), -5),
+    "glass-furnace": (glass_furnace, -5), "barrel": (barrel, -3), "lamp-glasses": (lamp_glasses, -3),
     "lantern": (lantern_lit, -1), "ice-lamp": (ice_lamp, 1), "flowers": (flowers, -1), "tree-green": (lambda: green_tree(np.random.default_rng(62), 104), -5),
 }
 SCENERY["dog-bowl"] = (dog.bowl, -1)

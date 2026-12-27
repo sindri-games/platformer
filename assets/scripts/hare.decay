@@ -79,6 +79,8 @@ const MEND_TIME: number = 0.995;
 // be another; and how one leaves: straight on, or down past the hare's feet.
 const TAP: number = 0.215;
 const THROW_REST: number = 0.395;
+const GREAT_REST: number = 0.795;
+const GREAT_LIFT: number = 5.0;
 const THROW_X: number = 21.0;
 const THROW_Y: number = 5.5;
 const DROP_X: number = 10.0;
@@ -203,7 +205,10 @@ script Hare {
         if Save.flag("found_coat", false) { Run.can_coat = true; }
         if Save.flag("found_blue", false) { Run.can_blue = true; }
         if Save.flag("found_throw", false) { Run.can_throw = true; }
+        if Save.flag("found_great", false) { Run.can_great = true; }
         if great_fires() >= 7.0 { Run.called = true; }
+        Run.fire_most = lantern_holds();
+        Run.fire = min(Run.fire, Run.fire_most);
         Run.hearts = Save.number("hearts", 0.0);
         Run.warmth_most = most_warmth();
         Run.warmth = min(Run.warmth, Run.warmth_most);
@@ -221,6 +226,7 @@ script Hare {
         Run.reading = false;
         Run.flaring = false;
         Throw.going = false;
+        Great.since = 9.0;
         Run.mending = 0.0;
         Run.clock = 0.0;
         Run.shake = 0.0;
@@ -490,12 +496,13 @@ script Hare {
     // it throws. Only where it could be either does a throw wait to be let go.
     fn use_lantern(holding: bool, x: number, y: number, dt: number) {
         this.throw_rest = max(0.0, this.throw_rest - dt);
-        let mends = x == 0.0 && this.grounded && abs(this.vx) <= 0.5 && this.flare_left <= 0.0 && this.dash_left <= 0.0 && Run.fire >= MEND && Run.warmth < Run.warmth_most;
+        let great = y > 0.0 && Run.can_great;
+        let mends = !great && x == 0.0 && this.grounded && abs(this.vx) <= 0.5 && this.flare_left <= 0.0 && this.dash_left <= 0.0 && Run.fire >= MEND && Run.warmth < Run.warmth_most;
         let pressed = holding && !this.lantern_held;
         this.lantern_held = holding;
         if pressed {
-            this.tapped = true;
-            if !mends { begin_throw(x, y); }
+            this.tapped = !great;
+            if great { begin_great(); } else if !mends { begin_throw(x, y); }
         }
         if this.tapped && Run.mending > 0.0 && Run.mending < TAP && (!holding || !mends) { begin_throw(x, y); }
         if !holding || !mends || !this.tapped {
@@ -504,6 +511,22 @@ script Hare {
             return;
         }
         mend(dt);
+    }
+
+    // Two bars of it at once, all round.
+    fn begin_great() {
+        if this.throw_rest > 0.0 || this.dash_left > 0.0 { return; }
+        this.throw_rest = GREAT_REST;
+        if Run.fire < MEND * 2.0 {
+            Audio.play("audio/out.wav", 0.12);
+            Effects.emit(World.find("hare-smoke"), 3.0);
+            return;
+        }
+        Run.fire -= MEND * 2.0;
+        // It hangs in the middle of it for a moment.
+        if !this.grounded { this.vy = max(this.vy, GREAT_LIFT); }
+        great_flare();
+        HarePicture.on(World.find("hare-picture")).flared();
     }
 
     // An ember out of the lantern. Nothing pushes back, so it is let go of on a

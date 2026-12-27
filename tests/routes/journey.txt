@@ -28,7 +28,7 @@ undercroft from wick with dash claws lit: 5,36 25,34 24,8 97,8 160,10 178,24 126
 // The floor ends, and the world opens. In any order from here, though this is one.
 drip from undercroft with dash claws: 24,84 14,84 80,72 92,80 exit:works
 drip from works with dash claws: 38,77 14,27 hearth exit:hollow
-hollow from drip with dash claws: 99,22 110,3 85,30 71,23 54,21 49,33 31,31 hearth gift exit:drip
+hollow from drip with dash claws: 99,22 110,3 85,30 71,23 54,21 49,33 31,31 hearth gift:1 exit:drip
 drip from hollow with dash claws: 38,77 92,80 exit:works
 works from drip with dash claws: 38,27 24,24 14,17 5,10 14,17 24,24 63,24 74,24 86,24 90,8 98,4 49,4 42,30 58,75 gift hearth 131,76 exit:mill
 mill from works with dash claws spark: hearth 119,14 91,3 100,3 59,6 49,13 exit:still
@@ -70,3 +70,12 @@ lakebed from still with dash claws spark coat blue: 8,10 hearth
 undercroft from wick with dash claws spark blue: 26,52 47,57 gift:2 91,46 73,46 exit:wick
 // Across the shaft, and up the face of it to the other half of the watch.
 watch from 101,60 with claws: gift
+// The great flare, in the furnace it was; and what it opens.
+hollow from drip with dash claws spark blue: gift:0 exit:drip
+frost from lay with dash claws great: 89,6 exit:crossing
+crossing from frost with dash claws great: 52,7
+drip from hollow with dash claws spark great: 4,61
+// Oil: in the hut, down the well, and under the boat.
+road from keeper with dash claws spark blue: gift:1 exit:bells
+wick from bells with dash claws great: gift:4 164,34
+still from wick with dash: gift:0 exit:wick
