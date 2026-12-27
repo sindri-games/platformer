@@ -17,9 +17,13 @@ LOOK = {  # kind: one frame's size, and its frames, by what it is doing
     "kite": ((24, 44), dict(fly=2)),
     "coat": ((44, 44), dict(hang=1, stir=2, hug=1, warm=1)),
     "goat": ((40, 34), dict(stand=1, paw=2, charge=2, skid=1)),
+    "skates": ((26, 20), dict(glide=2, dip=1, leap=1)),
+    "drop": ((12, 40), dict(swell=1, fall=1, stand=1)),
+    "snuffer": ((26, 44), dict(hang=1, aim=1, clap=1, down=1)),
+    "bellows": ((38, 26), dict(rest=1, draw=2, blow=2)),
     "pike": ((28, 52), dict(swim=2, leap=1)),
 }
-PACE = dict(wake=0.09, pant=0.22, walk=0.13, rush=0.06, over=0.18, lit=0.08, fly=0.09, swim=0.3, wash=0.35, creep=0.12, stir=0.1, paw=0.14, charge=0.1)
+PACE = dict(wake=0.09, pant=0.22, walk=0.13, rush=0.06, over=0.18, lit=0.08, fly=0.09, swim=0.3, wash=0.35, creep=0.12, stir=0.1, paw=0.14, charge=0.1, glide=0.28, draw=0.4, blow=0.2)
 
 
 def heap(doing, i):
@@ -316,7 +320,101 @@ def goat(doing, i):
     return outline(image, rgb("23305e"))
 
 
-DRAWN = dict(cat=cat, kite=kite, coat=coat, goat=goat, heap=heap, hanger=hanger, clinker=clinker, sack=sack, owl=owl, pike=pike)
+def skates(doing, i):
+    image = blank(26, 20)
+    leather, dark, steel = rgb("8d5f52"), rgb("5b3d44"), rgb("dcecff")
+    down = dict(glide=0, dip=3, leap=0)[doing]
+    for k, x in enumerate((2, 13)):
+        lift = (3 if (k == i) else 0) if doing == "glide" else 0
+        if doing == "leap":
+            lift = 2 if k else 5
+        colour = dark if k == 0 else leather
+        top = 4 + down - lift + 3
+        rect(image, x + 1, top, 5, 13 - lift - top + 0 if 13 - lift > top else 1, colour)
+        rect(image, x + 1, 12 - lift, 9, 4, colour)
+        rect(image, x + 1, top, 5, 2, W)
+        for y in range(top + 3, 13 - lift, 2):
+            put(image, x + 5, y, W)
+        rect(image, x, 17 - lift, 11, 1, steel)
+        put(image, x + 11, 16 - lift, steel)
+        rect(image, x + 2, 16 - lift, 1, 1, B)
+        rect(image, x + 8, 16 - lift, 1, 1, B)
+    return outline(image, rgb("23264e"))
+
+
+def drop(doing, i):
+    whole = blank(12, 40)  # stands in the upper half, and hangs in the lower
+    image = blank(12, 20)
+    if doing == "stand":
+        for y in range(2, 20):
+            half = 0.6 + (y - 2) * 0.23
+            for x in range(math.floor(6 - half), math.ceil(6 + half)):
+                put(image, x, y, W if x < 6 - half * 0.2 else L if x < 6 + half * 0.5 else M)
+        whole[:20] = outline(image, B)
+        return whole
+    long = 11 if doing == "swell" else 8
+    for y in range(long + 1):  # hangs from the top of its picture
+        half = 0.5 + 2.6 * (y / long) ** 1.6
+        for x in range(math.floor(6 - half), math.ceil(6 + half)):
+            put(image, x, y, W if x < 6 - half * 0.1 else L)
+    rect(image, 4, long + 1, 4, 1, M)
+    whole[20:] = outline(image, B)
+    return whole
+
+
+def snuffer(doing, i):
+    image = blank(26, 44)
+    brass, pale, dark = rgb("c99a4e"), rgb("f3d791"), rgb("7c5638")
+    rect(image, 12, 0, 2, 26, rgb("5d4a52"))  # its pole, and nobody at the end
+    rect(image, 11, 2, 4, 2, brass)
+    open_ = dict(hang=0, aim=2, clap=1, down=0)[doing]
+    for y in range(24, 42):
+        half = 2 + (y - 24) * (0.44 + open_ * 0.03)
+        for x in range(math.floor(13 - half), math.ceil(13 + half)):
+            u = (x - 13) / half
+            put(image, x, y, pale if -0.65 < u < -0.3 else brass if u < 0.35 else dark)
+    rect(image, 4 if open_ else 5, 41, 18 if open_ else 16, 2, dark)
+    ellipse(image, 13, 24, 2.6, 2.6, pale)
+    line(image, 14, 27, 20, 21 if doing != "hang" else 23, dark, 2)  # the arm that lifts
+    if doing == "aim":
+        rect(image, 9, 34, 2, 3, INK)
+        rect(image, 15, 34, 2, 3, INK)
+    elif doing == "down":
+        rect(image, 9, 35, 3, 1, INK)
+        rect(image, 15, 35, 3, 1, INK)
+    else:
+        rect(image, 9, 34, 2, 2, INK)
+        rect(image, 15, 34, 2, 2, INK)
+    return outline(image, rgb("2a1f33"))
+
+
+def bellows(doing, i):
+    image = blank(38, 26)
+    wood, light_, hide, fold = rgb("8a5c48"), rgb("b98560"), rgb("6c3f49"), rgb("472c3b")
+    full = dict(rest=5, draw=8 + i * 2, blow=8 - i * 4)[doing]
+    for y in range(-full, full + 1):  # the leather between its two boards
+        for x in range(4, 24):
+            if abs(y) <= full * min(1, (26 - x) / 12):
+                put(image, x, 14 + y, fold if (x + abs(y)) % 5 == 0 else hide)
+    for side in (-1, 1):
+        for x in range(2, 27):
+            y = 14 + side * full * min(1, (28 - x) / 14)
+            rect(image, x, round(y) - (1 if side < 0 else 0), 1, 2, light_ if side < 0 else wood)
+    rect(image, 0, 14 - full - 1, 4, 3, light_)
+    rect(image, 26, 12, 4, 5, rgb("6d6f82"))
+    rect(image, 30, 13, 6, 3, rgb("9fa3b8"))  # its snout
+    if doing == "rest":
+        rect(image, 19, 12, 4, 1, W)
+    else:
+        rect(image, 19, 11, 3, 3, W)
+        rect(image, 21, 12, 1, 1, INK)
+    rect(image, 6, 23, 3, 3, wood)
+    rect(image, 20, 21, 3, 5, wood)
+    rect(image, 6, 14 + full, 3, max(1, 11 - full), wood)
+    return outline(image, rgb("21172a"))
+
+
+DRAWN = dict(skates=skates, drop=drop, snuffer=snuffer, bellows=bellows, cat=cat, kite=kite, coat=coat, goat=goat, heap=heap, hanger=hanger, clinker=clinker, sack=sack, owl=owl, pike=pike)
 
 
 def names(kind):

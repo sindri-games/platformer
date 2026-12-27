@@ -54,10 +54,13 @@ mountain has stood, each FROM TO Y, trodden down to ice.
                                             heap, clinker, sack X Y RANGE, as far as it goes either way
                                             hanger X Y FLOOR, by what it hangs from, over that floor
                                             owl X Y RANGE, where it sits, and how far it hears
-                                            pike, cat, goat X Y LEFT RIGHT, and as far as they go; a pike is under the ice at Y
+                                            pike, cat, goat, skates X Y LEFT RIGHT, and as far as they go; a pike is under the ice at Y
                                             mirrored X Y RANGE, where the two hares meet, and how far off the other is seen
                                             kite X Y RANGE, by the foot of its string
                                             coat X Y, by its peg
+                                            drop X Y FLOOR PHASE, by what it hangs from, over that floor
+                                            snuffer X Y RANGE, where it hangs, and how far it goes after a light
+                                            bellows X Y WAY REACH, 1 to the right or -1, and how far it blows
     howl X Y WIDTH HEIGHT LOUD              where the miller's dog is heard, for as long as it is left out there
     quilt LEFT RIGHT X Y                    the quilt, as far as it goes, and the beds it belongs on
     stoker LEFT RIGHT X Y                   the stoker, as far as it goes, and where it stood its shift

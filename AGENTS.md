@@ -43,7 +43,8 @@ how it is made.
   does it, and is warmed, never killed. Recorded routes are walked with them
   asleep (`Small.asleep`), so every new kind needs its own test in
   `tests/the_small_ones.rs`: that it warns, and that it can be passed or warmed.
-  Never one where the hare arrives.
+  Never one where the hare comes in or sits down, which `tools/test_levels.py`
+  looks after.
 - **The people of the memories have no faces.** `art/awake/` keeps drawn ones for
   when they look back.
 - Between two kinds of place there is a stretch that is neither, laid across the

@@ -84,5 +84,29 @@ class WaysOut(unittest.TestCase):
                     self.assertLess(max(np.mean(one) for one in far), 0.02, "it is still going over where it ends")
 
 
+def goes(f):
+    """From where to where along the ground one of the small ones can be met."""
+    x, more = f["at"][0], f["more"]
+    if f["kind"] in ("pike", "cat", "goat", "skates"):
+        return more[0], more[1]
+    if f["kind"] == "bellows":
+        return min(x, x + more[0] * more[1]), max(x, x + more[0] * more[1])
+    reach = more[0] if f["kind"] in ("heap", "clinker", "sack", "snuffer", "mirrored", "kite") else 1
+    return x - reach, x + reach
+
+
+class SmallOnes(unittest.TestCase):
+    def test_none_is_where_the_hare_comes_in_or_sits_down(self):
+        for slug, level in LEVELS.items():
+            quiet = [("the hearth", *level.hearth)] if level.hearth else []
+            quiet += [(f"the way in from {e['to']}", *levels.arrival(level, e)[:2]) for e in level.exits if e["side"] in ("left", "right")]
+            for f in level.small:
+                low, high = goes(f)
+                for name, x, y in quiet:
+                    if abs(y - f["at"][1] - 0.5) < 4:
+                        with self.subTest(area=slug, small=f["kind"], at=f["at"], by=name, x=x):
+                            self.assertFalse(low - 3 < x < high + 3)
+
+
 if __name__ == "__main__":
     unittest.main()
