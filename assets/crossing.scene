@@ -4971,17 +4971,17 @@
      1
     ],
     "scale": [
-     1.0,
-     1.0,
+     1,
+     1,
      1
     ]
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/eye.png",
+     "texture": "textures/eye-far.png",
      "size": [
-      1.04,
-      0.52
+      0.77717,
+      0.42391
      ],
      "offset": [
       0.0,
@@ -5015,17 +5015,17 @@
      1
     ],
     "scale": [
-     1.0,
-     1.0,
+     -1,
+     1,
      1
     ]
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/eye.png",
+     "texture": "textures/eye-far.png",
      "size": [
-      1.04,
-      0.52
+      0.77717,
+      0.42391
      ],
      "offset": [
       0.0,
@@ -8325,7 +8325,7 @@
       9.75,
       12.5
      ],
-     "layer": -14,
+     "layer": -19,
      "tint": [
       1,
       1,
@@ -8342,8 +8342,8 @@
    }
   },
   {
-   "id": "resting-eye-0",
-   "name": "resting-eye-0",
+   "id": "resting-ball-0",
+   "name": "resting-ball-0",
    "transform_3d": {
     "position": [
      -4.625,
@@ -8364,20 +8364,332 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/eye.png",
+     "texture": "textures/eye-ball.png",
      "size": [
-      6,
-      3
+      6.0,
+      4.0
      ],
      "offset": [
       0.0,
       0.0
      ],
-     "layer": -13,
+     "layer": -18,
      "tint": [
       1,
       1,
       1,
+      1
+     ],
+     "unlit": true
+    }
+   },
+   "parent": "resting"
+  },
+  {
+   "id": "resting-iris-0",
+   "name": "resting-iris-0",
+   "transform_3d": {
+    "position": [
+     -4.625,
+     7.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/eye-iris.png",
+     "size": [
+      2.75,
+      2.75
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -17,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    }
+   },
+   "parent": "resting"
+  },
+  {
+   "id": "resting-spark-0",
+   "name": "resting-spark-0",
+   "transform_3d": {
+    "position": [
+     -4.625,
+     7.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/white.png",
+     "size": [
+      0.1875,
+      0.25
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -16,
+     "tint": [
+      1,
+      0.62,
+      0.2,
+      0
+     ],
+     "unlit": true
+    }
+   },
+   "parent": "resting"
+  },
+  {
+   "id": "resting-eye-0",
+   "name": "resting-eye-0",
+   "transform_3d": {
+    "position": [
+     -4.625,
+     7.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/eye-lids.png#lid-0",
+     "size": [
+      6.0,
+      4.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -15,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "lid-0": {
+       "frames": [
+        "lid-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "lid-1": {
+       "frames": [
+        "lid-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "lid-2": {
+       "frames": [
+        "lid-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "lid-3": {
+       "frames": [
+        "lid-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "lid-4": {
+       "frames": [
+        "lid-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "lid-5": {
+       "frames": [
+        "lid-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "lid-0",
+     "speed": 1
+    }
+   },
+   "parent": "resting"
+  },
+  {
+   "id": "resting-ball-1",
+   "name": "resting-ball-1",
+   "transform_3d": {
+    "position": [
+     4.625,
+     7.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/eye-ball.png",
+     "size": [
+      6.0,
+      4.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -18,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    }
+   },
+   "parent": "resting"
+  },
+  {
+   "id": "resting-iris-1",
+   "name": "resting-iris-1",
+   "transform_3d": {
+    "position": [
+     4.625,
+     7.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/eye-iris.png",
+     "size": [
+      2.75,
+      2.75
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -17,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    }
+   },
+   "parent": "resting"
+  },
+  {
+   "id": "resting-spark-1",
+   "name": "resting-spark-1",
+   "transform_3d": {
+    "position": [
+     4.625,
+     7.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/white.png",
+     "size": [
+      0.1875,
+      0.25
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -16,
+     "tint": [
+      1,
+      0.62,
+      0.2,
       0
      ],
      "unlit": true
@@ -8401,30 +8713,78 @@
      1
     ],
     "scale": [
-     1.0,
-     1.0,
+     -1,
+     1,
      1
     ]
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/eye.png",
+     "texture": "textures/eye-lids.png#lid-0",
      "size": [
-      6,
-      3
+      6.0,
+      4.0
      ],
      "offset": [
       0.0,
       0.0
      ],
-     "layer": -13,
+     "layer": -15,
      "tint": [
       1,
       1,
       1,
-      0
+      1
      ],
      "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "lid-0": {
+       "frames": [
+        "lid-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "lid-1": {
+       "frames": [
+        "lid-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "lid-2": {
+       "frames": [
+        "lid-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "lid-3": {
+       "frames": [
+        "lid-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "lid-4": {
+       "frames": [
+        "lid-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "lid-5": {
+       "frames": [
+        "lid-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "lid-0",
+     "speed": 1
     }
    },
    "parent": "resting"
@@ -8475,7 +8835,7 @@
      "size": 0.9,
      "size_end": 2.8,
      "space": "world",
-     "layer": -12,
+     "layer": -14,
      "colors": [
       [
        0.86,

@@ -28,7 +28,7 @@ TOGETHER = [
 # What other things are placed on by the pixel, or are put where they are by their size.
 EXACT = {
     "hare": "the hare: everything about how it moves is timed to it", "cold-hare": "the hare, when it has gone out: pose for pose the same", "mountain": "its eyes open at 438,200 and 464,200", "looming": "its eyes open at 138,402 and 294,402",
-    "resting": "its eyes open at 218,288 and 366,288", "eye": "", "vignette": "", "cloud": "", "map": "one cell of each area to a frame",
+    "resting": "its eyes open at 218,288 and 366,288", "eye": "", "eye-lids": "six frames, from shut to open, of the left one: the other is it turned round", "eye-ball": "behind the lids", "eye-iris": "it goes about behind the lids, and the hare is put in the middle of it", "eye-far": "the left one: the other is it turned round", "vignette": "", "cloud": "", "map": "one cell of each area to a frame",
     "prop-spyglass": "it falls, and lands", "prop-spyglass-down": "it falls, and lands", "lip": "cut out of the ground of The Watch", "white": "used for plain colour: not to be replaced",
 }
 NOTES = {

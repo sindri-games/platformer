@@ -20,6 +20,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | drip-mid | 1280×448 | 1 | size | The Long Drip | **by hand**  |
 | drip-near | 1280×448 | 1 | size | The Long Drip | **by hand**  |
 | drip-sky | 640×400 | 1 | size | The Long Drip | **by hand**  |
+| eye-far | 22×12 | 1 | size | First Frost, The Crossing, The Icebound Mill, The Long Watch | the left one: the other is it turned round |
 | frostwood-far | 1280×448 | 1 | size | The Crossing, The Icebound Mill, The Last Hearth, The Long Watch, 1 more | **by hand**  |
 | frostwood-mid | 1280×448 | 1 | size | The Crossing, The Icebound Mill, The Last Hearth, The Long Watch, 1 more | **by hand**  |
 | frostwood-near | 1280×448 | 1 | size | The Crossing, The Icebound Mill, The Last Hearth, The Long Watch, 1 more | **by hand**  |
@@ -87,6 +88,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | dog | 64×48 | 24 × 3: 72 of them, named in assets/textures | frames | The Icebound Mill, The Last Hearth, Hearthwick | **by hand**  |
 | drop | 12×40 | 3 × 1: swell-0, fall-0, stand-0 | frames | The Long Drip | **by hand**  |
 | embers | 56×24 | 7 × 1: cold, lit-0 to 2, blue-0 to 2 | frames | Cold Works | **by hand**  |
+| eye-lids | 96×64 | 6 × 1: lid-0 to 5 | size | The Crossing, The Last Hearth, The Long Watch, the ending page | six frames, from shut to open, of the left one: the other is it turned round |
 | finch | 26×22 | 7 × 1: sit, peck, doze, fly-0 to 3 | frames | The Crossing, Glass Hollow, The Long Drip, The Icebound Mill, 4 more | **by hand**  |
 | flare | 40×40 | 4 × 1: burn-0 to 3 | frames | every area | **by hand**  |
 | frostling | 22×20 | 4 × 1: walk-0 to 3 | frames | First Frost, The Crossing, Glass Hollow, Cold Works, 2 more | **by hand**  |
@@ -289,7 +291,9 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | dog-eyes | 16×9 | 1 | frames | The Icebound Mill | **by hand**  |
 | dog-post | 16×18 | 1 | frames | The Icebound Mill | **by hand**  |
 | dog-post-top | 16×26 | 1 | frames | The Icebound Mill | **by hand**  |
-| eye | 48×24 | 1 | size | First Frost, The Crossing, The Icebound Mill, The Last Hearth, 1 more, the ending page |  |
+| eye | 48×24 | 1 | size | The Long Watch |  |
+| eye-ball | 96×64 | 1 | size | The Crossing, The Last Hearth, The Long Watch, the ending page | behind the lids |
+| eye-iris | 44×44 | 1 | size | The Crossing, The Last Hearth, The Long Watch, the ending page | it goes about behind the lids, and the hare is put in the middle of it |
 | frost-run | 28×20 | 1 | frames | Cold Works, The Icebound Mill |  |
 | gate-bar | 44×12 | 1 | frames | Hearthwick | **by hand**  |
 | gate-door | 32×48 | 1 | size | Cold Works, Hearthwick, The Undercroft | **by hand**  |

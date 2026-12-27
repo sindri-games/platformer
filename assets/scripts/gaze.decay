@@ -1,0 +1,33 @@
+// The mountain's eyes, up close. Whoever has the mountain in hand says how far
+// they are open; where they look, they decide for themselves.
+
+// How far a lake goes from the middle of its well, to see something.
+const ASIDE: number = 0.72;
+const UP_OR_DOWN: number = 0.26;
+const LIDS: number = 5.0;
+
+shared fn gaze(name: String, open: number, dt: number) {
+    let body = World.find(name);
+    let size = body.transform.scale.x;
+    let lid = "lid-" + clamp(floor(open * LIDS + 0.5), 0.0, LIDS).fixed(0);
+    for i in 0..2 {
+        let n = i.fixed(0);
+        let eye = World.find(name + "-eye-" + n);
+        Animation.play(eye, lid);
+        let at = eye.transform.position;
+        // It has seen the hare, and does not look at anything else.
+        let x = Run.x - body.transform.position.x - at.x * size;
+        let y = Run.y - body.transform.position.y - at.y * body.transform.scale.y;
+        let far = max(4.0, sqrt(x * x + y * y));
+        let iris = World.find(name + "-iris-" + n);
+        let soon = 1.0 - exp(-2.6 * dt);
+        iris.transform.position.x = lerp(iris.transform.position.x, at.x + x / far * ASIDE, soon);
+        iris.transform.position.y = lerp(iris.transform.position.y, at.y + 0.2 + y / far * UP_OR_DOWN, soon);
+        // And there it is, in the middle of the dark, about as big as it is.
+        let spark = World.find(name + "-spark-" + n);
+        spark.transform.position.x = iris.transform.position.x + x / far * 0.16;
+        spark.transform.position.y = iris.transform.position.y - 0.1;
+        spark.transform.scale.y = 1.0 + sin(Run.clock * 11.0 + i) * 0.25;
+        spark.sprite.tint.a = clamp(open * 2.0 - 0.6, 0.0, 1.0);
+    }
+}

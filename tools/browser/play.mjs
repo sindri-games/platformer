@@ -75,26 +75,39 @@ try {
     }
     throw new Error(`never ${what}: ${JSON.stringify(await saved())}`);
   };
+  // A key that comes and goes within one frame is never seen, and a frame can
+  // take longer than any press: it is held for some of them as well as a time.
+  const frames = (count) =>
+    page.evaluate(
+      (left) =>
+        new Promise((done) => {
+          const next = () => (left-- > 0 ? requestAnimationFrame(next) : done());
+          next();
+        }),
+      count,
+    );
   const hold = async (key, time) => {
     await page.keyboard.down(key);
-    await page.waitForTimeout(time);
+    await Promise.all([page.waitForTimeout(time), frames(3)]);
     await page.keyboard.up(key);
-    await page.waitForTimeout(250);
+    await Promise.all([page.waitForTimeout(250), frames(3)]);
   };
   // The grate the hare wakes by, looked at; then a few steps at a time, looking
   // at whatever there is on the way, as far as the plates in the dresser. Space
   // puts away what is being read.
   const look = async () => {
     await hold('ArrowUp', 150);
-    await page.waitForTimeout(500);
+    await Promise.all([page.waitForTimeout(500), frames(3)]);
     await hold('Space', 150);
   };
   await until('awake in the cold hearth', 'look_8_0', async () => {
     await hold('Enter', 150);
     await look();
   });
+  // A step can be a long one, and go past them: then it is back the other way.
+  let steps = 0;
   await until('through the kitchen', 'look_8_3', async () => {
-    await hold('ArrowRight', 150);
+    await hold(Math.floor(steps++ / 24) % 2 ? 'ArrowLeft' : 'ArrowRight', 150);
     await look();
   });
   await page.waitForTimeout(1500);
