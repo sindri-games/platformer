@@ -1,0 +1,162 @@
+// What stands in the way until something is lit. Nothing here is ice: a dash
+// goes through all the ice there is, and through none of this.
+//
+// Iron waits for steam, so its needle climbs first. Wood waits for somebody to
+// be home, and once the fires are lit there is. The stone waits for the
+// mountain. See tools/gates.py for how they are drawn, and what they say.
+const HATCH: number = 0.0;
+const GRATE: number = 1.0;
+const DOOR: number = 2.0;
+const STONE: number = 3.0;
+// Seconds from the fire to the first of it moving, and from there to open.
+const STEAM: number = 1.1;
+const OPENS: number = 0.9;
+// Somebody dashing into it gets the same answer as somebody waiting by it.
+const QUIET: number = 25.0;
+
+script Gate {
+    @export let kind: number = 0.0;
+    // Nought for the three houses, one for the hall, two for all seven hearths,
+    // three for the stove under the village, four for the furnace.
+    @export let by: number = 0.0;
+    @export let number: number = 0.0;
+    @export let parts: number = 1.0;
+    @export let half_w: number = 1.0;
+    @export let half_h: number = 1.0;
+    @export let barred: bool = false;
+    // From the left or on top; and from the right, if that is something else.
+    @export let words: String = "";
+    @export let more: String = "";
+    @export let other: String = "";
+    @export let other_more: String = "";
+    var at_x: number = 0.0;
+    var at_y: number = 0.0;
+    var bar_y: number = 0.0;
+    // Below nought while it is shut, then seconds since it was let go.
+    var going: number = -1.0;
+    var clear: bool = false;
+    var shaking: number = 0.0;
+    var stood: number = 0.0;
+
+    fn open() -> bool {
+        if this.by == 1.0 { return fire_lit(4.0); }
+        if this.by == 2.0 { return Run.called; }
+        if this.by == 3.0 { return fire_lit(6.0); }
+        if this.by == 4.0 { return fire_lit(7.0); }
+        for i in 1..4 { if !fire_lit(i) { return false; } }
+        return true;
+    }
+
+    fn part(name: String) -> Entity { return World.find("door-" + this.number.fixed(0) + "-" + name); }
+
+    fn start() {
+        this.at_x = this.transform.position.x;
+        this.at_y = this.transform.position.y;
+        if this.barred { this.bar_y = part("bar").transform.position.y; }
+        if open() {
+            this.going = STEAM + OPENS;
+            get_out_of_the_way();
+        }
+        look();
+    }
+
+    fn get_out_of_the_way() {
+        this.clear = true;
+        this.transform.position.y = this.at_y - 400.0;
+    }
+
+    fn near() -> number { return max(0.0, 1.0 - abs(Run.x - this.at_x) / 34.0); }
+
+    fn update(dt: number) {
+        if this.going < 0.0 {
+            if open() {
+                this.going = 0.0;
+                if this.kind < DOOR { Audio.play("audio/wheeze.wav", 0.4 * near()); }
+                return;
+            }
+            answer(dt);
+            return;
+        }
+        if this.going >= STEAM + OPENS { return; }
+        let before = this.going;
+        this.going = min(STEAM + OPENS, this.going + dt);
+        if before < STEAM && this.going >= STEAM {
+            Effects.emit(this.entity, 60.0);
+            if this.kind == HATCH { Audio.play("audio/scrape.wav", 0.6 * near()); }
+            if this.kind == GRATE { Audio.play("audio/hinge.wav", 0.6 * near()); }
+            if this.kind == DOOR { Audio.play("audio/creak.wav", 0.7 * near()); }
+            if this.kind == STONE { Audio.play("audio/thaw.wav", 0.7 * near()); }
+            get_out_of_the_way();
+        }
+        if this.kind == GRATE && before < STEAM + OPENS * 0.45 && this.going >= STEAM + OPENS * 0.45 {
+            Audio.play("audio/clang.wav", 0.5 * near());
+            Run.shake = max(Run.shake, 0.3 * near());
+        }
+        look();
+    }
+
+    // Where every part of it is, for how far it has got.
+    fn look() {
+        let steam = clamp(this.going / STEAM, 0.0, 1.0);
+        let gone = clamp((this.going - STEAM) / OPENS, 0.0, 1.0);
+        for i in 0..this.parts {
+            let leaf = part(i.fixed(0));
+            let way = 1.0 - i * 2.0;
+            // Into the walls it came out of, but for the edge.
+            if this.kind == HATCH { leaf.transform.scale.x = way * (1.0 - 0.9 * smooth(gone)); }
+            // It hangs by one end, falls, and knocks once against the pier.
+            if this.kind == GRATE {
+                var fall: number = min(1.0, gone / 0.45);
+                fall = fall * fall;
+                if gone > 0.45 { fall = 1.0 - sin((gone - 0.45) / 0.55 * PI) * 0.12; }
+                leaf.transform.rotation_z = -way * fall * PI / 2.0;
+            }
+            if this.kind == DOOR { leaf.transform.scale.x = 1.0 - 0.84 * smooth(gone); }
+            if this.kind == STONE { leaf.sprite.tint.a = 1.0 - gone; }
+        }
+        if this.kind < DOOR { part("needle").transform.rotation_z = -2.4 - 2.6 * smooth(steam); }
+        if this.barred {
+            let bar = part("bar");
+            bar.transform.position.y = this.bar_y + smooth(steam) * 1.5;
+            bar.sprite.tint.a = 1.0 - gone;
+        }
+    }
+
+    fn smooth(t: number) -> number { return t * t * (3.0 - 2.0 * t); }
+
+    // Shut, and knocked at.
+    fn answer(dt: number) {
+        let off_x = Run.x - this.at_x;
+        let level = abs(Run.y - this.at_y) < this.half_h + 1.0;
+        let beside = level && abs(off_x) < this.half_w + 2.2;
+        if level && abs(off_x) < this.half_w + 0.8 && Run.dashing && this.shaking <= 0.0 {
+            this.shaking = 0.35;
+            Run.shake = max(Run.shake, 0.3);
+            if this.kind < DOOR { Audio.play("audio/clang.wav", 0.45); } else { Audio.play("audio/thud.wav", 0.5); }
+            tell(6.0);
+        }
+        if this.shaking > 0.0 {
+            this.shaking = max(0.0, this.shaking - dt);
+            shudder();
+        }
+        if beside && Run.grounded { this.stood += dt; } else { this.stood = 0.0; }
+        if this.stood > 0.5 { tell(QUIET); }
+    }
+
+    // It gives a little, and that is all.
+    fn shudder() {
+        let much = sin(this.shaking * 60.0) * this.shaking * 0.12;
+        for i in 0..this.parts {
+            let leaf = part(i.fixed(0));
+            if this.kind == GRATE { leaf.transform.rotation_z = (1.0 - i * 2.0) * much * 0.3; } else { leaf.transform.scale.y = 1.0 + much * 0.2; }
+        }
+        if this.kind < DOOR { part("needle").transform.rotation_z = -2.4 + much * 6.0; }
+    }
+
+    fn tell(quiet: number) {
+        if this.words == "" || Run.out || Run.reading || abs(Run.clock - Run.told_at) < quiet { return; }
+        Run.told_at = Run.clock;
+        let voice = Voice.on(World.find("voice"));
+        if this.other != "" && Run.x > this.at_x { voice.say(this.other, this.other_more); } else { voice.say(this.words, this.more); }
+    }
+}

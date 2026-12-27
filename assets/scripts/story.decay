@@ -261,55 +261,8 @@ script GreatHearth {
     }
 }
 
-// Ice across a doorway. It goes when the houses are warm: it can be walked
-// through as soon as it begins to, and seen for a little longer.
-script Thaw {
-    // Nought for the three houses, one for the hall, two for all seven hearths,
-    // three for the stove under the village, four for the furnace.
-    @export let by: number = 0.0;
-    // How much of it is there to be seen: some can be seen through.
-    @export let clear: number = 1.0;
-    @export let picture: String = "";
-    var going: number = -1.0;
-
-    fn open() -> bool {
-        if this.by == 1.0 { return fire_lit(GREAT); }
-        if this.by == 2.0 { return Run.called; }
-        if this.by == 3.0 { return fire_lit(UNDER); }
-        if this.by == 4.0 { return fire_lit(FURNACE); }
-        for i in 1..4 { if !fire_lit(i) { return false; } }
-        return true;
-    }
-
-    fn start() {
-        if !open() {
-            seen(1.0);
-            return;
-        }
-        this.going = 1.0;
-        this.transform.position.y -= 400.0;
-        seen(0.0);
-    }
-
-    fn seen(much: number) { World.find(this.picture).sprite.tint.a = much * this.clear; }
-
-    fn update(dt: number) {
-        if this.going < 0.0 || this.going >= 1.0 { return; }
-        this.going = min(1.0, this.going + dt);
-        seen(1.0 - this.going);
-    }
-
-    on FireLit(house) {
-        if this.going >= 0.0 || !open() { return; }
-        this.going = 0.0;
-        Audio.play("audio/thaw.wav", 0.6);
-        Effects.emit(this.entity, 60.0);
-        this.transform.position.y -= 400.0;
-    }
-}
-
-// What is in the ice over the hall door: a mark for each house, alight once that
-// house is. Whoever comes up to it is told which are not, every time.
+// The lamps on the hall door: one for each house, alight once somebody is home
+// there. Whoever comes up to it is told where nobody is, every time.
 script Houses {
     var stood: number = 0.0;
     var told: bool = false;
@@ -330,7 +283,7 @@ script Houses {
             }
         }
         if cold == 0.0 {
-            // They go with the ice.
+            // They go in with the door.
             this.transform.position.y = -400.0;
             return;
         }

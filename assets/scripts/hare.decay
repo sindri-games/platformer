@@ -454,8 +454,8 @@ script Hare {
         this.dash_x = x;
         this.dash_y = y;
         if x == 0.0 && y == 0.0 { this.dash_x = this.facing; }
-        // Down into the ground you stand on is a slide along it.
-        if this.grounded && y < 0.0 {
+        // Down into the ground you stand on is a slide along it. Ice gives.
+        if this.grounded && y < 0.0 && !on_ice() {
             this.dash_y = 0.0;
             this.dash_x = this.facing;
         }
@@ -467,6 +467,13 @@ script Hare {
         Run.shake = max(Run.shake, 0.25);
         Audio.play("audio/dash.wav", 0.5);
         HarePicture.on(World.find("hare-picture")).dashed(this.dash_x, this.dash_y);
+    }
+
+    fn on_ice() -> bool {
+        for block in Physics.overlap_box(Vec2(Run.x, Run.y - 0.2), Vec2(HALF_W, HALF_H - 0.06), 0.0, this.ice, false, this.entity) {
+            if IceBody.on(block) != null { return true; }
+        }
+        return false;
     }
 
     fn finish_dash() {
@@ -624,7 +631,8 @@ script Hare {
         let reach = DASH * this.dt + 0.08;
         for block in Physics.overlap_box(Vec2(Run.x + sign(this.dash_x) * reach, Run.y + sign(this.dash_y) * reach), Vec2(HALF_W, HALF_H - 0.06), 0.0, this.ice, false, this.entity) {
             let ice = IceBody.on(block);
-            if ice != null { ice.melt(); }
+            if ice == null { continue; }
+            ice.melt();
             this.dash_ready = true;
             Run.shake = max(Run.shake, 0.4);
         }

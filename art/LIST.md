@@ -242,6 +242,12 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | cup | 24×16 | 1 | frames | First Frost, The Long Drip, Cold Works, The Undercroft |  |
 | eye | 48×24 | 1 | size | First Frost, The Crossing, The Icebound Mill, The Last Hearth, 1 more, the ending page |  |
 | frost-run | 28×20 | 1 | frames | Cold Works, The Icebound Mill |  |
+| gate-bar | 44×12 | 1 | frames | Hearthwick |  |
+| gate-door | 32×48 | 1 | size | Cold Works, Hearthwick, The Undercroft |  |
+| gate-grate | 80×14 | 1 | frames | The Undercroft |  |
+| gate-hatch | 32×32 | 1 | size | Cold Works |  |
+| gate-stone | 64×136 | 1 | frames | The Crossing |  |
+| gauge | 18×18 | 1 | frames | Cold Works, The Undercroft |  |
 | grating | 64×10 | 1 | frames | Cold Works | **by hand**  |
 | halo | 112×112 | 1 | frames | every area | white: it is tinted |
 | heart | 16×16 | 1 | frames | every area |  |

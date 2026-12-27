@@ -27,6 +27,8 @@ state Run {
     var flares: number = 0.0;
     // The seven hearths are lit, and the mountain has come to them.
     var called: bool = false;
+    // When something that will not open last said why.
+    var told_at: number = -99.0;
     // Somewhere has been seen that is not on the map yet.
     var undrawn: bool = false;
     // Hits left, out of how many. Hearts found add to the most.

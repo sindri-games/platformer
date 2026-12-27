@@ -8912,6 +8912,221 @@
    }
   },
   {
+   "id": "door-0-0",
+   "name": "door-0-0",
+   "transform_3d": {
+    "position": [
+     40.0,
+     22.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/gate-hatch.png",
+     "size": [
+      2.0,
+      4
+     ],
+     "offset": [
+      1.0,
+      0.0
+     ],
+     "layer": 2,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "draw": "sliced",
+     "border_scale": 0.0625
+    }
+   }
+  },
+  {
+   "id": "door-0-1",
+   "name": "door-0-1",
+   "transform_3d": {
+    "position": [
+     44.0,
+     22.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/gate-hatch.png",
+     "size": [
+      2.0,
+      4
+     ],
+     "offset": [
+      1.0,
+      0.0
+     ],
+     "layer": 2,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "draw": "sliced",
+     "border_scale": 0.0625
+    }
+   }
+  },
+  {
+   "id": "door-0-pipe",
+   "name": "door-0-pipe",
+   "transform_3d": {
+    "position": [
+     44.75,
+     22.9,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/white.png",
+     "size": [
+      1.5,
+      0.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 2,
+     "tint": [
+      0.17,
+      0.12,
+      0.15,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "door-0-gauge",
+   "name": "door-0-gauge",
+   "transform_3d": {
+    "position": [
+     45.5,
+     22.9,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/gauge.png",
+     "size": [
+      1.125,
+      1.125
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "door-0-needle",
+   "name": "door-0-needle",
+   "transform_3d": {
+    "position": [
+     45.5,
+     22.9,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/white.png",
+     "size": [
+      0.34,
+      0.1
+     ],
+     "offset": [
+      0.12,
+      0.0
+     ],
+     "layer": 4,
+     "tint": [
+      0.12,
+      0.09,
+      0.16,
+      1
+     ],
+     "unlit": true
+    }
+   }
+  },
+  {
    "id": "door-0",
    "name": "door-0",
    "transform_3d": {
@@ -8959,20 +9174,26 @@
      ]
     },
     "sindri.script": {
-     "source": "scripts/story.decay",
-     "script": "Thaw",
+     "source": "scripts/gates.decay",
+     "script": "Gate",
      "properties": {
-      "picture": "door-ice-0",
+      "kind": 0,
       "by": 4,
-      "clear": 1.0
+      "number": 0,
+      "parts": 2,
+      "half_w": 2.0,
+      "half_h": 2.0,
+      "barred": false,
+      "words": "THE NEEDLE IS AT NOTHING.",
+      "more": "THE FURNACE MUST BE OUT."
      }
     },
     "sindri.particles": {
      "playing": false,
-     "texture": "textures/speck-shard.png",
+     "texture": "textures/speck-puff.png",
      "rate": 0,
      "max": 120,
-     "lifetime": 1.2,
+     "lifetime": 1.1,
      "lifetime_spread": 0.4,
      "speed": 2.5,
      "speed_spread": 0.6,
@@ -8985,30 +9206,24 @@
      ],
      "gravity": [
       0,
-      -12
+      2
      ],
      "drag": 1,
-     "size": 0.35,
+     "size": 0.4,
      "size_end": 0.15,
      "space": "world",
      "layer": 9,
      "colors": [
       [
-       1,
-       1,
-       1,
-       1
-      ],
-      [
-       0.7,
-       0.9,
+       0.93,
+       0.96,
        1,
        0.9
       ],
       [
-       0.4,
-       0.65,
-       0.9,
+       0.75,
+       0.84,
+       1,
        0
       ]
      ]
@@ -9016,12 +9231,12 @@
    }
   },
   {
-   "id": "door-ice-0",
-   "name": "door-ice-0",
+   "id": "door-1-0",
+   "name": "door-1-0",
    "transform_3d": {
     "position": [
-     42.0,
-     22.0,
+     11.0,
+     50.0,
      0.0
     ],
     "rotation": [
@@ -9038,13 +9253,13 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/ice.png",
+     "texture": "textures/gate-hatch.png",
      "size": [
-      4,
+      2.0,
       4
      ],
      "offset": [
-      0.0,
+      1.0,
       0.0
      ],
      "layer": 2,
@@ -9056,6 +9271,177 @@
      ],
      "draw": "sliced",
      "border_scale": 0.0625
+    }
+   }
+  },
+  {
+   "id": "door-1-1",
+   "name": "door-1-1",
+   "transform_3d": {
+    "position": [
+     15.0,
+     50.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/gate-hatch.png",
+     "size": [
+      2.0,
+      4
+     ],
+     "offset": [
+      1.0,
+      0.0
+     ],
+     "layer": 2,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "draw": "sliced",
+     "border_scale": 0.0625
+    }
+   }
+  },
+  {
+   "id": "door-1-pipe",
+   "name": "door-1-pipe",
+   "transform_3d": {
+    "position": [
+     15.75,
+     50.9,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/white.png",
+     "size": [
+      1.5,
+      0.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 2,
+     "tint": [
+      0.17,
+      0.12,
+      0.15,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "door-1-gauge",
+   "name": "door-1-gauge",
+   "transform_3d": {
+    "position": [
+     16.5,
+     50.9,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/gauge.png",
+     "size": [
+      1.125,
+      1.125
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "door-1-needle",
+   "name": "door-1-needle",
+   "transform_3d": {
+    "position": [
+     16.5,
+     50.9,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/white.png",
+     "size": [
+      0.34,
+      0.1
+     ],
+     "offset": [
+      0.12,
+      0.0
+     ],
+     "layer": 4,
+     "tint": [
+      0.12,
+      0.09,
+      0.16,
+      1
+     ],
+     "unlit": true
     }
    }
   },
@@ -9107,20 +9493,26 @@
      ]
     },
     "sindri.script": {
-     "source": "scripts/story.decay",
-     "script": "Thaw",
+     "source": "scripts/gates.decay",
+     "script": "Gate",
      "properties": {
-      "picture": "door-ice-1",
+      "kind": 0,
       "by": 4,
-      "clear": 1.0
+      "number": 1,
+      "parts": 2,
+      "half_w": 2.0,
+      "half_h": 2.0,
+      "barred": false,
+      "words": "THE NEEDLE IS AT NOTHING.",
+      "more": "THE FURNACE MUST BE OUT."
      }
     },
     "sindri.particles": {
      "playing": false,
-     "texture": "textures/speck-shard.png",
+     "texture": "textures/speck-puff.png",
      "rate": 0,
      "max": 120,
-     "lifetime": 1.2,
+     "lifetime": 1.1,
      "lifetime_spread": 0.4,
      "speed": 2.5,
      "speed_spread": 0.6,
@@ -9133,30 +9525,24 @@
      ],
      "gravity": [
       0,
-      -12
+      2
      ],
      "drag": 1,
-     "size": 0.35,
+     "size": 0.4,
      "size_end": 0.15,
      "space": "world",
      "layer": 9,
      "colors": [
       [
-       1,
-       1,
-       1,
-       1
-      ],
-      [
-       0.7,
-       0.9,
+       0.93,
+       0.96,
        1,
        0.9
       ],
       [
-       0.4,
-       0.65,
-       0.9,
+       0.75,
+       0.84,
+       1,
        0
       ]
      ]
@@ -9164,12 +9550,12 @@
    }
   },
   {
-   "id": "door-ice-1",
-   "name": "door-ice-1",
+   "id": "door-2-0",
+   "name": "door-2-0",
    "transform_3d": {
     "position": [
-     13.0,
-     50.0,
+     125.0,
+     67.5,
      0.0
     ],
     "rotation": [
@@ -9186,13 +9572,13 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/ice.png",
+     "texture": "textures/gate-hatch.png",
      "size": [
-      4,
-      4
+      2.0,
+      3
      ],
      "offset": [
-      0.0,
+      1.0,
       0.0
      ],
      "layer": 2,
@@ -9204,6 +9590,177 @@
      ],
      "draw": "sliced",
      "border_scale": 0.0625
+    }
+   }
+  },
+  {
+   "id": "door-2-1",
+   "name": "door-2-1",
+   "transform_3d": {
+    "position": [
+     129.0,
+     67.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/gate-hatch.png",
+     "size": [
+      2.0,
+      3
+     ],
+     "offset": [
+      1.0,
+      0.0
+     ],
+     "layer": 2,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "draw": "sliced",
+     "border_scale": 0.0625
+    }
+   }
+  },
+  {
+   "id": "door-2-pipe",
+   "name": "door-2-pipe",
+   "transform_3d": {
+    "position": [
+     129.75,
+     67.9,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/white.png",
+     "size": [
+      1.5,
+      0.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 2,
+     "tint": [
+      0.17,
+      0.12,
+      0.15,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "door-2-gauge",
+   "name": "door-2-gauge",
+   "transform_3d": {
+    "position": [
+     130.5,
+     67.9,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/gauge.png",
+     "size": [
+      1.125,
+      1.125
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "door-2-needle",
+   "name": "door-2-needle",
+   "transform_3d": {
+    "position": [
+     130.5,
+     67.9,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/white.png",
+     "size": [
+      0.34,
+      0.1
+     ],
+     "offset": [
+      0.12,
+      0.0
+     ],
+     "layer": 4,
+     "tint": [
+      0.12,
+      0.09,
+      0.16,
+      1
+     ],
+     "unlit": true
     }
    }
   },
@@ -9255,20 +9812,26 @@
      ]
     },
     "sindri.script": {
-     "source": "scripts/story.decay",
-     "script": "Thaw",
+     "source": "scripts/gates.decay",
+     "script": "Gate",
      "properties": {
-      "picture": "door-ice-2",
+      "kind": 0,
       "by": 4,
-      "clear": 0.62
+      "number": 2,
+      "parts": 2,
+      "half_w": 2.0,
+      "half_h": 1.5,
+      "barred": false,
+      "words": "THE NEEDLE IS AT NOTHING.",
+      "more": "THE FURNACE MUST BE OUT."
      }
     },
     "sindri.particles": {
      "playing": false,
-     "texture": "textures/speck-shard.png",
+     "texture": "textures/speck-puff.png",
      "rate": 0,
      "max": 120,
-     "lifetime": 1.2,
+     "lifetime": 1.1,
      "lifetime_spread": 0.4,
      "speed": 2.5,
      "speed_spread": 0.6,
@@ -9281,30 +9844,24 @@
      ],
      "gravity": [
       0,
-      -12
+      2
      ],
      "drag": 1,
-     "size": 0.35,
+     "size": 0.4,
      "size_end": 0.15,
      "space": "world",
      "layer": 9,
      "colors": [
       [
-       1,
-       1,
-       1,
-       1
-      ],
-      [
-       0.7,
-       0.9,
+       0.93,
+       0.96,
        1,
        0.9
       ],
       [
-       0.4,
-       0.65,
-       0.9,
+       0.75,
+       0.84,
+       1,
        0
       ]
      ]
@@ -9312,12 +9869,12 @@
    }
   },
   {
-   "id": "door-ice-2",
-   "name": "door-ice-2",
+   "id": "door-3-0",
+   "name": "door-3-0",
    "transform_3d": {
     "position": [
-     127.0,
-     67.5,
+     129.0,
+     50.0,
      0.0
     ],
     "rotation": [
@@ -9334,13 +9891,13 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/ice.png",
+     "texture": "textures/gate-door.png",
      "size": [
-      4,
-      3
+      3,
+      4
      ],
      "offset": [
-      0.0,
+      1.5,
       0.0
      ],
      "layer": 2,
@@ -9403,20 +9960,28 @@
      ]
     },
     "sindri.script": {
-     "source": "scripts/story.decay",
-     "script": "Thaw",
+     "source": "scripts/gates.decay",
+     "script": "Gate",
      "properties": {
-      "picture": "door-ice-3",
+      "kind": 2,
       "by": 4,
-      "clear": 1.0
+      "number": 3,
+      "parts": 1,
+      "half_w": 1.5,
+      "half_h": 2.0,
+      "barred": false,
+      "words": "BOLTED, ON THE OTHER SIDE.",
+      "more": "",
+      "other": "THE BOLT IS TOO HIGH FOR A HARE.",
+      "other_more": "SOMEBODY HAS TO BE HOME."
      }
     },
     "sindri.particles": {
      "playing": false,
-     "texture": "textures/speck-shard.png",
+     "texture": "textures/speck-puff.png",
      "rate": 0,
      "max": 120,
-     "lifetime": 1.2,
+     "lifetime": 1.1,
      "lifetime_spread": 0.4,
      "speed": 2.5,
      "speed_spread": 0.6,
@@ -9429,77 +9994,27 @@
      ],
      "gravity": [
       0,
-      -12
+      -8
      ],
      "drag": 1,
-     "size": 0.35,
+     "size": 0.4,
      "size_end": 0.15,
      "space": "world",
      "layer": 9,
      "colors": [
       [
-       1,
-       1,
-       1,
-       1
-      ],
-      [
-       0.7,
-       0.9,
+       0.93,
+       0.96,
        1,
        0.9
       ],
       [
-       0.4,
-       0.65,
-       0.9,
+       0.75,
+       0.84,
+       1,
        0
       ]
      ]
-    }
-   }
-  },
-  {
-   "id": "door-ice-3",
-   "name": "door-ice-3",
-   "transform_3d": {
-    "position": [
-     130.5,
-     50.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/ice.png",
-     "size": [
-      3,
-      4
-     ],
-     "offset": [
-      0.0,
-      0.0
-     ],
-     "layer": 2,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.0625
     }
    }
   },

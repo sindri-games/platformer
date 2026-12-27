@@ -40,8 +40,9 @@ mountain has stood, each FROM TO Y, trodden down to ice.
     chime X Y NOTE                          a small one, that rings in passing
     toll X Y                                the great bell, and what answers it
     fire X Y HOUSE                          a household's hearth, to be lit
-    door X Y WIDTH HEIGHT BY                ice that goes when the `fires` of the village are lit, or its
-                                            `hearth`, or all `seven` great ones, or the area's `stove`
+    door X Y WIDTH HEIGHT BY                a gate that opens when the `fires` of the village are lit, or its
+                                            `hearth`, or all `seven` great ones, or the area's `stove`; what
+                                            it is made of, and why it opens, is in tools/gates.py
     keepsake X Y KIND                       something left behind, to be read
     line X Y WIDTH HEIGHT TEXT              what is said, once, on coming here; `/` breaks it in two
     later FLAG X Y WIDTH HEIGHT TEXT        the same, but not before FLAG has been saved

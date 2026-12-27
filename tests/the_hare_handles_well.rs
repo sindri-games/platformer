@@ -447,3 +447,57 @@ fn the_step_on_the_road_is_not_jumped_before_the_dash() {
     assert!(!over(false, 60_000));
     assert!(over(true, 60_000));
 }
+
+/// Down, and dash: what is asked of ice by somebody standing on it.
+const DOWN: Pad = Pad {
+    x: 0,
+    y: -1,
+    jump: false,
+    dash: true,
+    flare: false,
+};
+
+#[test]
+fn a_dash_down_goes_through_the_ice_it_is_stood_on() {
+    // Every block of it that has nothing on top, and room underneath.
+    for (area, x, top) in [
+        ("still", 24.0, 35.0),
+        ("still", 84.0, 35.0),
+        ("undercroft", 52.0, 26.0),
+        ("wick", 174.0, 34.0),
+        ("works", 90.0, 24.0),
+    ] {
+        let mut run = Run::open_area(area, [x, top + 0.43, 0.0, 0.0], all()).unwrap();
+        hold(&mut run, REST, 10);
+        assert!(run.shared("grounded") > 0.5, "{area} {x}");
+        hold(&mut run, DOWN, 20);
+        assert!(
+            f64::from(run.hare()[1]) < top - 1.0,
+            "{area} {x}: {:?}",
+            run.hare()
+        );
+    }
+}
+
+#[test]
+fn a_gate_is_not_ice_and_says_what_it_waits_for() {
+    // The hatch at the top of the works, before the furnace is lit.
+    let mut run = Run::open_area("works", [127.0, 69.43, 0.0, 0.0], all()).unwrap();
+    // It is told by waiting there, and again by dashing at it.
+    hold(&mut run, REST, 60 * 7);
+    let told = run.shared("told_at");
+    assert!(told > 0.0 && run.shared("clock") - told > 6.0, "{told}");
+    hold(&mut run, DOWN, 20);
+    assert!(f64::from(run.hare()[1]) > 69.0, "{:?}", run.hare());
+    assert!(run.shared("told_at") > told);
+    // Nor does it give the dash back, as ice does: in the air, one is all.
+    hold(&mut run, REST, 30);
+    let up = Pad {
+        jump: true,
+        ..Pad::default()
+    };
+    hold(&mut run, up, 4);
+    hold(&mut run, REST, 1);
+    hold(&mut run, DOWN, 2);
+    assert!(run.shared("dash_ready") < 0.5);
+}

@@ -13910,6 +13910,50 @@
    }
   },
   {
+   "id": "door-0-0",
+   "name": "door-0-0",
+   "transform_3d": {
+    "position": [
+     184.0,
+     36.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/gate-door.png",
+     "size": [
+      2,
+      5
+     ],
+     "offset": [
+      1.0,
+      0.0
+     ],
+     "layer": 2,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "draw": "sliced",
+     "border_scale": 0.0625
+    }
+   }
+  },
+  {
    "id": "door-0",
    "name": "door-0",
    "transform_3d": {
@@ -13957,20 +14001,24 @@
      ]
     },
     "sindri.script": {
-     "source": "scripts/story.decay",
-     "script": "Thaw",
+     "source": "scripts/gates.decay",
+     "script": "Gate",
      "properties": {
-      "picture": "door-ice-0",
+      "kind": 2,
       "by": 0,
-      "clear": 1.0
+      "number": 0,
+      "parts": 1,
+      "half_w": 1.0,
+      "half_h": 2.5,
+      "barred": false
      }
     },
     "sindri.particles": {
      "playing": false,
-     "texture": "textures/speck-shard.png",
+     "texture": "textures/speck-puff.png",
      "rate": 0,
      "max": 120,
-     "lifetime": 1.2,
+     "lifetime": 1.1,
      "lifetime_spread": 0.4,
      "speed": 2.5,
      "speed_spread": 0.6,
@@ -13983,30 +14031,24 @@
      ],
      "gravity": [
       0,
-      -12
+      -8
      ],
      "drag": 1,
-     "size": 0.35,
+     "size": 0.4,
      "size_end": 0.15,
      "space": "world",
      "layer": 9,
      "colors": [
       [
-       1,
-       1,
-       1,
-       1
-      ],
-      [
-       0.7,
-       0.9,
+       0.93,
+       0.96,
        1,
        0.9
       ],
       [
-       0.4,
-       0.65,
-       0.9,
+       0.75,
+       0.84,
+       1,
        0
       ]
      ]
@@ -14014,12 +14056,12 @@
    }
   },
   {
-   "id": "door-ice-0",
-   "name": "door-ice-0",
+   "id": "door-1-0",
+   "name": "door-1-0",
    "transform_3d": {
     "position": [
-     185.0,
-     36.5,
+     230.0,
+     37.0,
      0.0
     ],
     "rotation": [
@@ -14036,13 +14078,13 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/ice.png",
+     "texture": "textures/gate-door.png",
      "size": [
       2,
-      5
+      6
      ],
      "offset": [
-      0.0,
+      1.0,
       0.0
      ],
      "layer": 2,
@@ -14054,6 +14096,152 @@
      ],
      "draw": "sliced",
      "border_scale": 0.0625
+    }
+   }
+  },
+  {
+   "id": "door-1-bar",
+   "name": "door-1-bar",
+   "transform_3d": {
+    "position": [
+     231.0,
+     36.7,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/gate-bar.png",
+     "size": [
+      2.75,
+      0.75
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "door-1",
+   "name": "door-1",
+   "transform_3d": {
+    "position": [
+     231.0,
+     37.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.physics2d.collider": {
+     "pieces": [
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
+         1.0,
+         3.0
+        ]
+       },
+       "offset": [
+        0,
+        0
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 8,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      }
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/gates.decay",
+     "script": "Gate",
+     "properties": {
+      "kind": 2,
+      "by": 1,
+      "number": 1,
+      "parts": 1,
+      "half_w": 1.0,
+      "half_h": 3.0,
+      "barred": true,
+      "words": "THE BAR IS TOO HEAVY FOR A HARE.",
+      "more": "SOMEBODY HAS TO BE HOME."
+     }
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 120,
+     "lifetime": 1.1,
+     "lifetime_spread": 0.4,
+     "speed": 2.5,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "box",
+     "shape_size": [
+      2,
+      6
+     ],
+     "gravity": [
+      0,
+      -8
+     ],
+     "drag": 1,
+     "size": 0.4,
+     "size_end": 0.15,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ]
     }
    }
   },
@@ -14349,154 +14537,6 @@
     }
    },
    "parent": "houses"
-  },
-  {
-   "id": "door-1",
-   "name": "door-1",
-   "transform_3d": {
-    "position": [
-     231.0,
-     37.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.physics2d.collider": {
-     "pieces": [
-      {
-       "shape": {
-        "shape": "box",
-        "half_extents": [
-         1.0,
-         3.0
-        ]
-       },
-       "offset": [
-        0,
-        0
-       ],
-       "rotation": 0,
-       "sensor": false,
-       "layers": {
-        "memberships": 8,
-        "filter": 2
-       },
-       "friction": 0,
-       "restitution": 0
-      }
-     ]
-    },
-    "sindri.script": {
-     "source": "scripts/story.decay",
-     "script": "Thaw",
-     "properties": {
-      "picture": "door-ice-1",
-      "by": 1,
-      "clear": 1.0
-     }
-    },
-    "sindri.particles": {
-     "playing": false,
-     "texture": "textures/speck-shard.png",
-     "rate": 0,
-     "max": 120,
-     "lifetime": 1.2,
-     "lifetime_spread": 0.4,
-     "speed": 2.5,
-     "speed_spread": 0.6,
-     "direction": 90,
-     "spread": 360,
-     "shape": "box",
-     "shape_size": [
-      2,
-      6
-     ],
-     "gravity": [
-      0,
-      -12
-     ],
-     "drag": 1,
-     "size": 0.35,
-     "size_end": 0.15,
-     "space": "world",
-     "layer": 9,
-     "colors": [
-      [
-       1,
-       1,
-       1,
-       1
-      ],
-      [
-       0.7,
-       0.9,
-       1,
-       0.9
-      ],
-      [
-       0.4,
-       0.65,
-       0.9,
-       0
-      ]
-     ]
-    }
-   }
-  },
-  {
-   "id": "door-ice-1",
-   "name": "door-ice-1",
-   "transform_3d": {
-    "position": [
-     231.0,
-     37.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/ice.png",
-     "size": [
-      2,
-      6
-     ],
-     "offset": [
-      0.0,
-      0.0
-     ],
-     "layer": 2,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.0625
-    }
-   }
   },
   {
    "id": "keepsake-0",
@@ -19521,8 +19561,8 @@
      "source": "scripts/voice.decay",
      "script": "Says",
      "properties": {
-      "words": "THREE HEARTHS TO THAW THE HALL.",
-      "more": "",
+      "words": "BARRED, FROM INSIDE.",
+      "more": "THREE HOUSES, AND NOBODY HOME.",
       "key": "line_11_1",
       "half_w": 10.0,
       "half_h": 4.0,
