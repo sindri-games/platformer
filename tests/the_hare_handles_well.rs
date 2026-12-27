@@ -31,6 +31,13 @@ fn all() -> Found {
     }
 }
 
+/// At the foot of the well under Hearthwick, by its wall.
+fn well(found: Found) -> Run {
+    let mut run = Run::open_area("undercroft", [4.6, 8.43, 0.0, 0.0], found).unwrap();
+    hold(&mut run, REST, 1);
+    run
+}
+
 fn frost(x: f64, y: f64, found: Found) -> Run {
     let mut run = Run::open_area("frost", [x, y, 0.0, 0.0], found).unwrap();
     hold(&mut run, REST, 20);
@@ -180,7 +187,7 @@ fn a_dash_is_spent_in_the_air_and_back_on_the_ground() {
 #[test]
 fn a_wall_brings_the_dash_back_only_with_claws() {
     let on_a_wall = |claws: bool| {
-        let mut run = frost(4.6, 20.43, Found { claws, ..all() });
+        let mut run = well(Found { claws, ..all() });
         let up = Pad {
             y: 1,
             dash: true,
@@ -218,9 +225,9 @@ fn a_coal_is_caught_in_the_middle_of_a_dash() {
     assert!(run.shared("dashing") > 0.5, "while still dashing");
 }
 
-/// Hops up the lone wall at the start of the game, for five seconds.
+/// Hops up the wall of the well, which has nothing across from it, for five seconds.
 fn climb(found: Found) -> f32 {
-    let mut run = frost(4.6, 20.43, found);
+    let mut run = well(found);
     rise(&mut run, 300, |i| Pad {
         x: -1,
         jump: i % 24 < 16,
@@ -462,8 +469,7 @@ const DOWN: Pad = Pad {
 fn a_dash_down_goes_through_the_ice_it_is_stood_on() {
     // Every block of it that has nothing on top, and room underneath.
     for (area, x, top) in [
-        ("still", 24.0, 35.0),
-        ("still", 84.0, 35.0),
+        ("still", 81.0, 4.0),
         ("undercroft", 52.0, 26.0),
         ("wick", 174.0, 34.0),
         ("works", 90.0, 24.0),

@@ -1,32 +1,43 @@
 // What must not be reachable yet: `cargo run --bin solve -- gates`.
-frost from watch with flare: 100,21
-crossing from frost with flare: exit:hollow
-mill from crossing with flare: 20,5
+// Before the dash.
+still from wick with flare: exit:lakebed
+mill from still with flare: 24,5
+lay from 70,36 with flare: exit:watch
+wick from bells with flare: exit:undercroft
+frost from lay with flare: 100,21
+crossing from frost with flare: 8,6
+lay from watch with flare: 20,36
+watch from mill with flare: 96,61
+// Before the claws: down the well there is no way out but through the Quilt.
+undercroft from 24,8 with dash flare: exit:wick
+undercroft from wick with dash flare: 52,26
+undercroft from 150,8 with dash flare lit: exit:drip
+lay from 70,36 with dash claws spark coat flare: exit:watch
+lakebed from still with dash flare: exit:drip
 crossing from frost with dash flare: 3,54
-hollow from crossing with dash flare: exit:drip
-mill from crossing with dash flare: 110,11
-undercroft from hollow with dash flare: exit:wick
-undercroft from hollow with dash flare: 84,45
-undercroft from wick with dash claws flare: exit:hollow
-road from keeper with dash flare: exit:lay
-drip from hollow with dash claws flare: 12,36
-drip from hollow with dash claws flare: exit:still
-bells from wick with dash claws spark flare: exit:still
-crossing from frost with dash claws spark coat flare: exit:peak
+// Before the spark: the big room is easier to fall into than to get out of.
+drip from 20,84 with dash claws flare: exit:undercroft
+drip from undercroft with dash claws flare: exit:lakebed
+drip from works with dash claws flare: 92,29
 works from drip with dash claws flare: 89,52
-works from drip with dash claws spark coat flare: exit:mill
-works from mill with dash claws spark flare: 112,52
+works from drip with dash claws flare: exit:mill
+// Before every fire is lit.
+crossing from frost with dash claws spark coat flare: exit:peak
+// Before the coat.
+drip from works with dash claws spark flare: 91,100
+lakebed from still with dash claws spark flare: 32,18
+// And before the blue flame.
 works from drip with dash claws spark coat flare: 22,5
-drip from works with dash claws spark coat flare: 27,30
+drip from works with dash claws spark coat flare: 9,48
 hollow from drip with dash claws spark coat flare: 18,5
-keeper from still with dash claws spark coat flare: 68,7
+keeper from road with dash claws spark coat flare: 68,7
 road from keeper with dash claws spark coat flare: 280,27
 bells from road with dash claws spark coat flare: 10,11
 wick from bells with dash claws spark coat flare: 70,22
-watch from frost with dash claws spark coat flare: 86,61
-frost from watch with dash claws spark coat flare: 22,7
-crossing from hollow with dash claws spark coat flare: 49,28
+watch from mill with dash claws spark coat flare: 86,61
+frost from lay with dash claws spark coat flare: 22,7
+crossing from frost with dash claws spark coat flare: 49,28
 mill from works with dash claws spark coat flare: 140,5
-still from bells with dash claws spark coat flare: 8,20
-undercroft from hollow with dash claws spark coat flare lit: 47,57
-undercroft from hollow with dash claws spark coat flare lit: 73,46
+lakebed from still with dash claws spark coat flare: 8,10
+undercroft from wick with dash claws spark coat flare lit: 47,57
+undercroft from wick with dash claws spark coat flare lit: 73,46

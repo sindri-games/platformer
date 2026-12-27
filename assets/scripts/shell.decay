@@ -40,7 +40,7 @@ state Shell {
 }
 
 shared fn area_scene(number: number) -> String {
-    let names = ["frost", "crossing", "hollow", "drip", "works", "mill", "peak", "keeper", "road", "bells", "wick", "watch", "undercroft", "lay", "still"];
+    let names = ["frost", "crossing", "hollow", "drip", "works", "mill", "peak", "keeper", "road", "bells", "wick", "watch", "undercroft", "lay", "still", "lakebed"];
     return names[number - 1.0] + ".scene";
 }
 
@@ -98,7 +98,7 @@ shared fn to_the_last_fire() {
     // The works have been dug out since, and where it last rested in there may
     // be rock: it gets up at the fire before them.
     if Save.number("rest_area", 8.0) == 5.0 && !Save.flag("dug", false) {
-        leave_for(4.0, 12.5, 54.43, 0.0, 0.0);
+        leave_for(4.0, 92.5, 80.43, 0.0, 0.0);
         return;
     }
     leave_for(Save.number("rest_area", 8.0), Save.number("rest_x", 14.5), Save.number("rest_y", 5.43), 0.0, 0.0);

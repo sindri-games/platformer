@@ -1,24 +1,16 @@
 //! The opening, played as one: from the title, by the ways `cargo run --bin
-//! solve` found, up to the watch, over its edge into the north, and round
-//! under Hearthwick until the hare climbs up out of its well. And what comes of
+//! solve` found, up to the watch, over its edge into the north, home
+//! through the ice and down the well; and on from there to where the world opens. And what comes of
 //! the seven hearths, and of saves from when there were two games here.
 
-use platformer::Run;
 use platformer::sim::Found;
+use platformer::{Run, area, project, solver::Visit};
 use sindri_core::SaveValue::{Flag, Number};
 
-/// Visits 1 to 10 of `tests/routes/journey.txt`, and where each is.
-const OPENING: [&str; 10] = [
-    "keeper",
-    "road",
-    "bells",
-    "wick",
-    "watch",
-    "frost",
-    "crossing",
-    "hollow",
-    "undercroft",
-    "wick",
+/// Visits 1 to 16 of `tests/routes/journey.txt`, and where each is.
+const OPENING: [&str; 16] = [
+    "keeper", "road", "bells", "wick", "still", "mill", "watch", "lay", "frost", "crossing",
+    "frost", "lay", "watch", "mill", "still", "wick",
 ];
 
 fn number(run: &Run, name: &str) -> f64 {
@@ -26,18 +18,19 @@ fn number(run: &Run, name: &str) -> f64 {
 }
 
 #[test]
-fn the_opening_goes_from_waking_to_the_way_back_up_the_well() {
+fn the_opening_goes_from_waking_to_the_bottom_of_the_well() {
     let mut run = Run::open().unwrap();
     run.wait(0.2);
     run.press("play");
     for (i, area) in OPENING.iter().enumerate() {
-        if *area == "undercroft" {
-            // Nor is the quilt met here, but in tests/the_quilt.rs.
-            run.saved_before(&[("warmed_quilt", Flag(true))]);
+        if i == 13 {
+            // The way home is through the miller's yard. The dog there is not
+            // met here, but in tests/the_dog.rs.
+            run.saved_before(&[("warmed_dog", Flag(true))]);
         }
         run.until_in(&format!("{area}.scene"));
         run.play(i + 1);
-        if *area == "watch" {
+        if i == 6 {
             for keepsake in 0..6 {
                 assert!(run.flag(&format!("keep_{keepsake}")), "{keepsake}");
             }
@@ -50,10 +43,26 @@ fn the_opening_goes_from_waking_to_the_way_back_up_the_well() {
     }
     assert!(run.flag("woken"));
     let found = run.found();
-    assert!(found.dash && found.claws && !found.spark && !found.coat);
+    assert!(found.dash && !found.claws && !found.spark && !found.coat);
+    run.until_in("undercroft.scene");
     assert!((f64::from(run.shared("hearts")) - number(&run, "hearts")).abs() < 0.01);
     assert!(number(&run, "hearts") > 4.5, "{}", number(&run, "hearts"));
     assert!(run.shared("warmth_most") > 3.5);
+}
+
+#[test]
+fn the_floor_ends_under_the_village_and_the_world_opens() {
+    let journey = std::fs::read_to_string(project().join("tests/routes/journey.txt")).unwrap();
+    let line = journey
+        .lines()
+        .filter(|l| !l.is_empty() && !l.starts_with("//"))
+        .nth(20)
+        .unwrap();
+    let mut run = Visit::read(line, &area).open().unwrap();
+    run.play(21);
+    run.until_in("drip.scene");
+    run.play(22);
+    run.until_in("works.scene");
 }
 
 #[test]
@@ -94,7 +103,7 @@ fn the_last_of_seven_fires_brings_the_mountain_down_to_the_crossing() {
     assert!(run.shared("called") < 0.5);
 
     let mut run = Run::open_area("crossing", [30.5, 40.44, 0.0, 0.0], all).unwrap();
-    before.push(("hearth_15", Flag(true)));
+    before.push(("hearth_16", Flag(true)));
     run.saved_before(&before);
     run.wait(0.3);
     assert!(run.shared("called") < 0.5);
@@ -106,7 +115,7 @@ fn the_last_of_seven_fires_brings_the_mountain_down_to_the_crossing() {
 fn the_fire_it_woke_by_waits_for_the_one_under_the_house() {
     let up_to_it = |before: bool| {
         let mut run = Run::open_area("keeper", [17.5, 5.44, 0.0, 0.0], Found::default()).unwrap();
-        run.saved_before(&[("hearth_15", Flag(before))]);
+        run.saved_before(&[("hearth_16", Flag(before))]);
         run.hold(platformer::sim::Pad {
             x: -1,
             ..Default::default()

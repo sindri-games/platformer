@@ -382,7 +382,7 @@ script Brazier {
 // lake. Every one of them lit brings the mountain down to the last.
 shared fn great_fires() -> number {
     var lit: number = 0.0;
-    for area in [2.0, 3.0, 4.0, 5.0, 6.0, 11.0, 15.0] { if Save.flag(saved("hearth", area), false) { lit += 1.0; } }
+    for area in [2.0, 3.0, 4.0, 5.0, 6.0, 11.0, 16.0] { if Save.flag(saved("hearth", area), false) { lit += 1.0; } }
     return lit;
 }
 
