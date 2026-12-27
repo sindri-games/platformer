@@ -44,10 +44,10 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | torn-mid | 1280×448 | 1 | size | First Frost | **by hand**  |
 | torn-near | 1280×448 | 1 | size | First Frost | **by hand**  |
 | torn-sky | 640×400 | 1 | size | First Frost | **by hand**  |
-| undercroft-far | 1280×448 | 1 | size | Glass Hollow, The Undercroft |  |
-| undercroft-mid | 1280×448 | 1 | size | Glass Hollow, The Undercroft |  |
-| undercroft-near | 1280×448 | 1 | size | Glass Hollow, The Undercroft |  |
-| undercroft-sky | 640×400 | 1 | size | Glass Hollow, The Undercroft |  |
+| undercroft-far | 1280×448 | 1 | size | Glass Hollow, The Undercroft | **by hand**  |
+| undercroft-mid | 1280×448 | 1 | size | Glass Hollow, The Undercroft | **by hand**  |
+| undercroft-near | 1280×448 | 1 | size | Glass Hollow, The Undercroft | **by hand**  |
+| undercroft-sky | 640×400 | 1 | size | Glass Hollow, The Undercroft | **by hand**  |
 | village-far | 1280×448 | 1 | size | The Bell Wood, Hearthwick, The Long Watch | **by hand**  |
 | village-mid | 1280×448 | 1 | size | The Bell Wood, Hearthwick, The Long Watch | **by hand** comes with village-mid-lit, village-mid-smoke |
 | village-mid-lit | 1280×448 | 1 | size | The Bell Wood, Hearthwick, The Long Watch | **by hand** comes with village-mid, village-mid-smoke |
@@ -85,7 +85,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | lamp | 112×110 | 2 × 1: dead, lit | frames | The Keeper's House, The Lamp Road, Hearthwick, the ending page, the title page | **by hand**  |
 | map | 16×12 | 16 × 50: 800 of them, named in assets/textures | size | the map page | one cell of each area to a frame |
 | moth | 12×12 | 6 × 1: cold-0 to 2, warm-0 to 2 | frames | The Undercroft |  |
-| moth-lamp | 16×40 | 2 × 1: dead, lit | frames | The Undercroft |  |
+| moth-lamp | 16×40 | 2 × 1: dead, lit | frames | The Undercroft | **by hand**  |
 | quilt | 128×96 | 28 × 3: 84 of them, named in assets/textures | frames | The Last Hearth, The Undercroft |  |
 | small | 32×32 | 11 × 1: grass-0 to 2, bush, crystal-0 to 1, valve, boulder, flower-0 to 1, turf | frames | every area | **by hand** each stands on the ground by itself |
 | stoker | 128×96 | 28 × 3: 84 of them, named in assets/textures | frames | Cold Works, The Last Hearth |  |
@@ -99,28 +99,29 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-beacon | 44×40 | 1 | frames | Hearthwick |  |
 | prop-beacon-down | 35×42 | 1 | frames | First Frost | **by hand**  |
 | prop-bed | 62×34 | 1 | frames | First Frost, The Last Hearth, The Keeper's House |  |
-| prop-bed-bare | 62×34 | 1 | frames | The Undercroft |  |
+| prop-bed-bare | 62×34 | 1 | frames | The Undercroft | **by hand**  |
 | prop-bench | 70×44 | 1 | frames | Cold Works, The Keeper's House | **by hand**  |
 | prop-bench-out | 44×22 | 1 | frames | First Frost, The Crossing, The Lamp Road, The Long Watch, 1 more | **by hand**  |
 | prop-bench-out-bare | 44×22 | 1 | frames | Where It Lay |  |
 | prop-blackboard | 62×38 | 1 | frames | Hearthwick |  |
 | prop-boat | 66×30 | 1 | frames | Glass Hollow, The Lamp Road, Still Water | **by hand**  |
-| prop-boat-bare | 66×30 | 1 | frames | The Undercroft, Where It Lay |  |
+| prop-boat-bare | 66×30 | 1 | frames | The Undercroft, Where It Lay | **by hand**  |
 | prop-boiler | 180×190 | 1 | frames | Cold Works | **by hand** comes with boiler-alight |
 | prop-bridge-end | 56×46 | 1 | frames | The Lamp Road |  |
 | prop-cards | 54×46 | 1 | frames | Cold Works | **by hand**  |
 | prop-cart | 74×46 | 1 | frames | First Frost, Glass Hollow, The Icebound Mill, The Lamp Road, 2 more | **by hand**  |
 | prop-cart-bare | 74×46 | 1 | frames | Where It Lay |  |
+| prop-chalk-home | 48×30 | 1 | frames | The Undercroft | **by hand**  |
 | prop-chimney | 34×44 | 1 | frames | The Keeper's House, Hearthwick | **by hand**  |
 | prop-clock | 22×78 | 1 | frames | Cold Works, The Last Hearth, The Keeper's House | **by hand**  |
 | prop-clock-bare | 22×78 | 1 | frames | Where It Lay |  |
 | prop-coal-heap | 76×30 | 1 | frames | First Frost, The Long Drip, Cold Works | **by hand**  |
 | prop-coal-wagon | 96×45 | 1 | frames | Cold Works | **by hand**  |
 | prop-coats | 66×34 | 1 | frames | First Frost, Cold Works, Hearthwick | **by hand**  |
-| prop-coats-bare | 66×34 | 1 | frames | The Undercroft |  |
+| prop-coats-bare | 66×34 | 1 | frames | The Undercroft | **by hand**  |
 | prop-cold-lantern | 16×32 | 1 | frames | The Last Hearth, The Bell Wood | **by hand**  |
 | prop-cot | 34×34 | 1 | frames | The Keeper's House |  |
-| prop-cot-bare | 34×34 | 1 | frames | The Undercroft, Where It Lay |  |
+| prop-cot-bare | 34×34 | 1 | frames | The Undercroft, Where It Lay | **by hand**  |
 | prop-counter | 76×26 | 1 | frames | Hearthwick |  |
 | prop-cradle | 34×24 | 1 | frames | The Last Hearth, The Keeper's House |  |
 | prop-cradle-bare | 34×24 | 1 | frames | Where It Lay |  |
@@ -130,11 +131,12 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-fence | 88×24 | 1 | frames | First Frost, The Icebound Mill, The Last Hearth, The Keeper's House, 3 more | **by hand**  |
 | prop-flowers | 72×26 | 1 | shape |  |  |
 | prop-flowers-bare | 72×26 | 1 | frames | Where It Lay |  |
+| prop-folded-quilts | 37×19 | 1 | frames | The Undercroft | **by hand**  |
 | prop-gauges | 60×88 | 1 | frames | Cold Works | **by hand**  |
 | prop-grave | 60×30 | 1 | frames | First Frost, The Last Hearth, The Keeper's House, The Long Watch |  |
 | prop-great-bell | 96×104 | 1 | frames | Hearthwick | **by hand**  |
 | prop-hearth-old | 84×104 | 1 | frames | The Keeper's House | the fire is put in its mouth |
-| prop-hearth-old-bare | 84×104 | 1 | frames | The Undercroft |  |
+| prop-hearth-old-bare | 84×104 | 1 | frames | The Undercroft | **by hand**  |
 | prop-heave-0 | 76×52 | 1 | frames | First Frost | **by hand**  |
 | prop-heave-1 | 112×78 | 1 | frames | First Frost | **by hand**  |
 | prop-hut | 108×84 | 1 | frames | The Bell Wood | **by hand**  |
@@ -142,14 +144,14 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-ice-sledge | 72×23 | 1 | frames | Glass Hollow | **by hand**  |
 | prop-ice-tongs | 36×42 | 1 | frames | Glass Hollow | **by hand**  |
 | prop-ladder | 16×176 | 1 | frames | First Frost, Glass Hollow, The Icebound Mill, The Bell Wood, 3 more |  |
-| prop-ladder-bare | 16×176 | 1 | frames | The Undercroft |  |
+| prop-ladder-bare | 16×176 | 1 | frames | The Undercroft | **by hand**  |
 | prop-ladle | 72×120 | 1 | frames | Cold Works | **by hand**  |
 | prop-lamps-hung | 92×34 | 1 | frames | First Frost, Cold Works, The Keeper's House | **by hand**  |
-| prop-lamps-hung-bare | 92×34 | 1 | frames | The Undercroft |  |
+| prop-lamps-hung-bare | 92×34 | 1 | frames | The Undercroft | **by hand**  |
 | prop-lantern | 16×24 | 1 | frames | The Long Watch, Still Water |  |
 | prop-logs | 70×40 | 1 | frames | First Frost | **by hand**  |
 | prop-long-table | 132×26 | 1 | frames | Cold Works, Hearthwick | **by hand**  |
-| prop-long-table-bare | 132×26 | 1 | frames | The Undercroft |  |
+| prop-long-table-bare | 132×26 | 1 | frames | The Undercroft | **by hand**  |
 | prop-lookout-down | 121×86 | 1 | frames | First Frost | **by hand**  |
 | prop-milestone | 20×24 | 1 | frames | First Frost, The Lamp Road |  |
 | prop-milestone-bare | 20×24 | 1 | frames | Where It Lay |  |
@@ -162,13 +164,15 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-pine-whole | 61×112 | 1 | frames | First Frost | **by hand**  |
 | prop-plank-posts | 48×120 | 1 | frames | The Icebound Mill | **by hand**  |
 | prop-pots | 56×38 | 1 | frames | Cold Works, The Keeper's House | **by hand**  |
+| prop-preserves | 40×32 | 1 | frames | The Undercroft | **by hand**  |
 | prop-road-fir | 161×240 | 1 | frames | The Lamp Road | **by hand**  |
 | prop-road-sapling | 65×98 | 1 | frames | The Lamp Road | **by hand**  |
 | prop-roof-low | 124×40 | 1 | frames | Hearthwick | **by hand**  |
 | prop-roots-0 | 71×60 | 1 | frames | First Frost | **by hand**  |
 | prop-roots-1 | 98×84 | 1 | frames | First Frost | **by hand**  |
 | prop-scratches | 20×60 | 1 | shape |  |  |
-| prop-scratches-bare | 20×60 | 1 | frames | The Undercroft |  |
+| prop-scratches-bare | 20×60 | 1 | frames | The Undercroft | **by hand**  |
+| prop-shared-pot | 34×18 | 1 | frames | The Undercroft | **by hand**  |
 | prop-shelves | 58×60 | 1 | frames | Cold Works, Hearthwick | **by hand**  |
 | prop-signpost | 48×52 | 1 | frames | First Frost, The Crossing, The Icebound Mill, The Last Hearth, 3 more | **by hand**  |
 | prop-smith-anvil | 49×33 | 1 | frames | Cold Works | **by hand**  |
@@ -177,23 +181,23 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-spyglass | 34×34 | 1 | size | The Long Watch | **by hand** it falls, and lands |
 | prop-spyglass-down | 38×24 | 1 | size | First Frost | **by hand** it falls, and lands |
 | prop-stool | 16×14 | 1 | frames | First Frost, Cold Works, The Keeper's House | **by hand**  |
-| prop-stool-bare | 16×14 | 1 | frames | The Undercroft |  |
+| prop-stool-bare | 16×14 | 1 | frames | The Undercroft | **by hand**  |
 | prop-stove | 38×86 | 1 | frames | Hearthwick | the fire is put in its mouth |
 | prop-stump | 26×16 | 1 | frames | First Frost, The Crossing, The Keeper's House, The Lamp Road, 4 more | **by hand**  |
 | prop-table | 56×26 | 1 | frames | First Frost, The Last Hearth, The Keeper's House |  |
 | prop-tally | 58×34 | 1 | shape |  |  |
-| prop-tally-bare | 58×34 | 1 | frames | The Undercroft |  |
+| prop-tally-bare | 58×34 | 1 | frames | The Undercroft | **by hand**  |
 | prop-tower-hut | 150×156 | 1 | frames | The Long Watch | **by hand**  |
 | prop-tree-green | 236×106 | 1 | shape |  |  |
 | prop-tree-green-bare | 236×106 | 1 | frames | Where It Lay |  |
 | prop-trunk | 36×22 | 1 | frames | First Frost, The Icebound Mill, The Keeper's House, The Lamp Road | **by hand**  |
-| prop-trunk-bare | 36×22 | 1 | frames | The Undercroft, Where It Lay |  |
+| prop-trunk-bare | 36×22 | 1 | frames | The Undercroft, Where It Lay | **by hand**  |
 | prop-trunk-great | 112×1184 | 1 | frames | The Bell Wood | **by hand**  |
 | prop-walkway-remains | 116×84 | 1 | frames | The Bell Wood | **by hand**  |
 | prop-washing | 84×30 | 1 | frames | The Keeper's House |  |
-| prop-washing-bare | 84×30 | 1 | frames | The Undercroft, Where It Lay |  |
+| prop-washing-bare | 84×30 | 1 | frames | The Undercroft, Where It Lay | **by hand**  |
 | prop-well | 50×58 | 1 | shape |  | **by hand**  |
-| prop-well-bare | 50×58 | 1 | frames | The Undercroft, Where It Lay |  |
+| prop-well-bare | 50×58 | 1 | frames | The Undercroft, Where It Lay | **by hand**  |
 | prop-well-square | 108×88 | 1 | frames | Hearthwick | **by hand**  |
 | prop-window-lamp | 48×50 | 1 | frames | First Frost | **by hand**  |
 | prop-wreck | 84×30 | 1 | frames | First Frost, The Last Hearth, The Long Watch | **by hand**  |
@@ -323,6 +327,6 @@ Laid by `tools/land.py` for each area, from the pieces in `art/ground` if it has
 | The Bell Wood | bellwood | end, rock, timber, top-0, top-1, top-2 | 204×72 |
 | Hearthwick | village | end, indoor-0, indoor-1, indoor-2, rock, timber, top-0, top-1, top-2 | 256×84 |
 | The Long Watch | watch | end, rock, top-0, top-1, top-2, wall | 140×112 |
-| The Undercroft | undercroft | none: all drawn | 224×72 |
+| The Undercroft | undercroft | back, deep, end, icicle-0, icicle-1, rock, timber, top-0, top-1, top-2, top-3, top-4, under, wall | 224×72 |
 | Where It Lay | meadow | none: all drawn | 492×60 |
 | Still Water | lake | none: all drawn | 204×84 |
