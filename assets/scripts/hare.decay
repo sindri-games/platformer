@@ -674,6 +674,14 @@ script Hare {
         queue_move();
     }
 
+    // Drawn down by air going in. Standing, it is not to be moved.
+    fn drawn_down(pull: number) {
+        if this.dash_left > 0.0 { return; }
+        if !this.grounded { this.vy = max(-17.0, this.vy - pull * this.dt); }
+        publish();
+        queue_move();
+    }
+
     // Knocked off its feet, and not to be steered until it is let go.
     fn flung(vx: number, vy: number) {
         this.vx = vx;

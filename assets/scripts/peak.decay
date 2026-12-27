@@ -1,0 +1,319 @@
+// The mountain, from on top of it. It is asleep, and sleeps badly: it breathes,
+// all of it at once, and now and then it dreams, and the cold comes up.
+//
+// Whoever was warmed on the way here has come along. Any of them may not have
+// been, and then there is another way, and nobody on it.
+const BREATHS: number = 6.4;
+
+// Whether it is breathing out. `t` is a script's own time: `src/sim.rs` counts
+// it the same way.
+fn out_of_it(t: number, phase: number) -> bool {
+    let turns = t / BREATHS + phase;
+    return turns - floor(turns) < 0.5;
+}
+
+// A cleft it breathes by. Out, it lifts, and in, it draws down.
+script Sigh {
+    @export let half_w: number = 2.0;
+    @export let half_h: number = 6.0;
+    @export let phase: number = 0.0;
+    var clock: number = 0.0;
+    // One, all of it going up, and nought, all of it going down.
+    var way: number = 0.0;
+
+    fn update(dt: number) {
+        let p = this.transform.position;
+        let was = out_of_it(this.clock, this.phase);
+        this.clock += dt;
+        let out = out_of_it(this.clock, this.phase);
+        var wanted: number = 0.0;
+        if out { wanted = 1.0; }
+        this.way = lerp(this.way, wanted, 1.0 - exp(-5.0 * dt));
+        // It is still for a moment between the one and the other.
+        this.sprite.shader_params.z = 0.0;
+        if this.way < 0.5 { this.sprite.shader_params.z = -1.0; }
+        this.sprite.shader_params.w = 1.0 - abs(this.way * 2.0 - 1.0);
+        let far = abs(Run.x - p.x) + max(0.0, abs(Run.y - p.y) - this.half_h);
+        if out && !was && far < 26.0 { Audio.play("audio/sleeps.wav", 0.5 * (1.0 - far / 26.0)); }
+        // A little comes out first, for whoever is waiting for it.
+        if !out && out_of_it(this.clock + 0.9, this.phase) { Effects.emit(this.entity, 1.0); }
+        if !hare_within(p.x, p.y, this.half_w - 0.2, this.half_h) { return; }
+        if out { Hare.on(World.find("hare")).borne(95.0, 9.5); } else { Hare.on(World.find("hare")).drawn_down(24.0); }
+    }
+}
+
+// It has begun to dream, or has left off.
+event Dreams(badly: bool);
+
+// The cold that comes up when it dreams. It keeps its own pace, and never falls
+// so far behind that it can be forgotten; and it lies down again once the hare
+// is high enough.
+const COLD_UNDER: number = 10.0;
+script Cold {
+    @export let speed: number = 1.6;
+    @export let from: number = 10.0;
+    @export let to: number = 60.0;
+    var awake: bool = false;
+    var over: bool = false;
+    var since: number = 0.0;
+
+    // Until it wakes it lies out of sight.
+    fn start() { away(); }
+    fn away() { this.transform.position.y = -200.0; }
+
+    fn update(dt: number) {
+        this.transform.position.x = Run.x;
+        if this.over || Run.home {
+            this.transform.position.y -= dt * 6.0;
+            if this.transform.position.y < Run.y - 30.0 { away(); }
+            return;
+        }
+        if !this.awake {
+            if Run.out || Run.y <= this.from || Run.y >= this.to { return; }
+            this.awake = true;
+            this.since = 0.0;
+            this.transform.position.y = this.from - COLD_UNDER;
+            Run.shake = 0.7;
+            Audio.play("audio/answer.wav", 0.55);
+            play_song(4.0);
+            Dreams.emit(true);
+        }
+        if Run.y >= this.to {
+            this.awake = false;
+            this.over = true;
+            Audio.play("audio/sleeps.wav", 0.8);
+            play_song(17.0);
+            Dreams.emit(false);
+            return;
+        }
+        if Run.out { return; }
+        // It turns over, and over.
+        let before = this.since;
+        this.since += dt;
+        if floor(before / 1.7) != floor(this.since / 1.7) {
+            Run.shake = max(Run.shake, 0.22);
+            Audio.play("audio/tread.wav", 0.3);
+        }
+        this.transform.position.y = max(this.transform.position.y + this.speed * dt, Run.y - COLD_UNDER);
+        if Run.y - 0.42 < this.transform.position.y { Hare.on(World.find("hare")).singe(); }
+    }
+
+    // Back at the last fire: it has gone down, and will wake again above.
+    on Rekindled() {
+        if !this.awake { return; }
+        this.awake = false;
+        away();
+    }
+}
+
+// Where there is nothing to be seen but white. The hare has its own light to
+// see by, and nobody else's.
+script Storm {
+    @export let half_w: number = 20.0;
+    @export let half_h: number = 20.0;
+    var much: number = 0.0;
+
+    fn update(dt: number) {
+        let p = World.find("storm-at").transform.position;
+        let camera = World.find("Camera").transform.position;
+        this.transform.position.x = camera.x;
+        this.transform.position.y = camera.y;
+        let size = Run.seen * 1.1;
+        this.transform.scale = Vec3(size * max(1.0, Viewport.aspect), size, 1.0);
+        // It thickens over a few steps, and thins again.
+        let in_x = this.half_w - abs(Run.x - p.x);
+        let in_y = this.half_h - abs(Run.y - p.y);
+        let wanted = clamp(min(in_x, in_y) / 5.0, 0.0, 1.0);
+        this.much = lerp(this.much, wanted, 1.0 - exp(-1.6 * dt));
+        this.sprite.shader_params.x = Run.x;
+        this.sprite.shader_params.y = Run.y;
+        this.sprite.shader_params.z = 6.5;
+        this.sprite.shader_params.w = this.much;
+        if this.much > 0.3 && Shell.song == 17.0 { play_song(10.0); }
+        if this.much < 0.2 && Shell.song == 10.0 && !Run.home { play_song(17.0); }
+    }
+}
+
+// The miller's dog has been this way before. It waits where the footing is, and
+// barks, and goes on when it has been found.
+script Guide {
+    @export let stops: number = 1.0;
+    var at: number = 0.0;
+    var since: number = 0.0;
+    var going: number = -1.0;
+    var from: Vec2 = Vec2(0.0, 0.0);
+    var doing: String = "";
+
+    fn stop(i: number) -> Vec3 { return World.find("guide-" + i.fixed(0)).transform.position; }
+
+    fn start() {
+        if !Save.flag("warmed_dog", false) {
+            this.transform.position.y = -400.0;
+            return;
+        }
+        // One come back to is not gone through again from the beginning.
+        for i in 0..this.stops - 1.0 { if this.at == i && Run.y > stop(i).y + 5.0 { this.at = i + 1.0; } }
+        put(stop(this.at));
+        does("warm-sit");
+    }
+
+    fn put(p: Vec3) {
+        this.transform.position.x = p.x;
+        this.transform.position.y = p.y;
+    }
+
+    fn does(what: String) {
+        if this.doing == what { return; }
+        this.doing = what;
+        Animation.play(this.entity, what);
+    }
+
+    fn update(dt: number) {
+        if !Save.flag("warmed_dog", false) { return; }
+        let before = this.since;
+        this.since += dt;
+        // In front of the snow, or it could not be followed; but only a shape in
+        // it until the hare is near enough to see by its own light.
+        let here = this.transform.position;
+        let off = Vec2(Run.x - here.x, Run.y - here.y - 1.0).length;
+        let snow = World.find("storm").sprite.shader_params.w;
+        this.sprite.tint.a = 1.0 - snow * clamp((off - 3.5) / 4.0, 0.0, 1.0) * 0.66;
+        if this.going >= 0.0 {
+            let there = stop(this.at);
+            let far = abs(there.x - this.from.x) + abs(there.y - this.from.y);
+            this.going = min(1.0, this.going + dt * 15.0 / max(4.0, far));
+            let t = this.going;
+            this.transform.position.x = lerp(this.from.x, there.x, t);
+            // Up first, and then along, as it would be jumped.
+            this.transform.position.y = lerp(this.from.y, there.y, 1.0 - (1.0 - t) * (1.0 - t)) + sin(t * PI) * (1.0 + far * 0.08);
+            if t < 1.0 { return; }
+            this.going = -1.0;
+            this.since = 0.0;
+            put(there);
+            does("warm-sit");
+            return;
+        }
+        let p = this.transform.position;
+        let way = Run.x - p.x;
+        if way != 0.0 { this.transform.scale.x = sign(way); }
+        let far = abs(way) + abs(Run.y - p.y);
+        if far < 5.0 && this.at < this.stops - 1.0 && !Run.out {
+            this.at += 1.0;
+            this.from = Vec2(p.x, p.y);
+            this.going = 0.0;
+            this.transform.scale.x = sign(stop(this.at).x - p.x);
+            does("warm-run");
+            Audio.play("audio/bark.wav", 0.3);
+            return;
+        }
+        // Not all the time: it is listening, too.
+        let beat = 2.7;
+        if far < 30.0 && floor(before / beat) != floor(this.since / beat) {
+            does("warm-bark");
+            Audio.play("audio/bark.wav", 0.42 * (1.0 - far / 38.0));
+            Effects.emit(this.entity, 6.0);
+        }
+        if this.since / beat - floor(this.since / beat) > 0.2 { does("warm-sit"); }
+    }
+}
+
+// Something of somebody's that is only here if they were warmed.
+script Came {
+    @export let key: String = "";
+    fn start() { if !Save.flag(this.key, false) { this.transform.position.y -= 400.0; } }
+}
+
+// What the stoker blows up the side of the mountain, for as long as it is asked.
+script Stoked {
+    @export let half_w: number = 2.0;
+    @export let half_h: number = 6.0;
+    var here: bool = false;
+
+    fn start() {
+        this.here = Save.flag("warmed_stoker", false);
+        if !this.here { this.transform.position.y -= 400.0; }
+    }
+
+    fn update(dt: number) {
+        if !this.here { return; }
+        let p = this.transform.position;
+        if hare_within(p.x, p.y, this.half_w - 0.2, this.half_h) { Hare.on(World.find("hare")).borne(95.0, 9.5); }
+    }
+}
+
+// The valley, from the top of everything. The wind drops, and every fire there
+// is can be seen: the seven, and each lamp that was lit in passing.
+const FIRES_BELOW: number = 7.0;
+const LAMPS_BELOW: number = 23.0;
+script Vista {
+    @export let from: number = 100.0;
+    var much: number = 0.0;
+    var quiet: bool = false;
+
+    fn start() {
+        for i in 0..LAMPS_BELOW { if !lamp_lit(i) { World.set_active(World.find("far-lamp-" + i.fixed(0)), false); } }
+        // Closer together, on a screen held upright: it is not wide enough for the valley.
+        if Viewport.aspect >= 1.0 { return; }
+        for i in 0..FIRES_BELOW {
+            draw_in(World.find("far-fire-" + i.fixed(0)));
+            draw_in(World.find("far-heart-" + i.fixed(0)));
+        }
+        for i in 0..LAMPS_BELOW { draw_in(World.find("far-lamp-" + i.fixed(0))); }
+    }
+
+    fn draw_in(what: Entity) { what.transform.position.x = what.transform.position.x * 0.3 + 1.6; }
+
+    fn update(dt: number) {
+        let camera = World.find("Camera").transform.position;
+        let grown = max(1.0, Run.seen / 23.0);
+        this.transform.position.x = camera.x - (camera.x - 130.0) * 0.06;
+        this.transform.position.y = camera.y;
+        this.transform.scale = Vec3(grown, grown, 1.0);
+        let wanted = clamp((Run.y - this.from) / 3.0, 0.0, 1.0);
+        this.much = lerp(this.much, wanted, 1.0 - exp(-0.8 * dt));
+        for i in 0..FIRES_BELOW {
+            let glow = this.much * (0.75 + sin(Run.clock * 3.0 + i * 1.9) * 0.15);
+            World.find("far-fire-" + i.fixed(0)).sprite.tint.a = glow;
+            World.find("far-heart-" + i.fixed(0)).sprite.tint.a = this.much;
+        }
+        for i in 0..LAMPS_BELOW {
+            if lamp_lit(i) { World.find("far-lamp-" + i.fixed(0)).sprite.tint.a = this.much * 0.9; }
+        }
+        if this.quiet || Run.home || !Run.grounded || Run.y < this.from { return; }
+        this.quiet = true;
+        hush();
+        Effects.stop(World.find("weather"));
+    }
+}
+
+// Whoever left something behind that has been found. They are here for the last
+// fire; nobody comes for what was not.
+script Gathered {
+    // Whose this is, or less than nought for one who was always coming.
+    @export let keepsake: number = 0.0;
+    @export let after: number = 1.0;
+    var since: number = -1.0;
+    var home: number = 0.0;
+
+    // Until there is a light to stand in they are not here at all.
+    fn start() {
+        this.sprite.shader_params.z = 0.0;
+        this.home = this.transform.position.y;
+        this.transform.position.y = -400.0;
+    }
+
+    fn update(dt: number) {
+        if this.since < 0.0 { return; }
+        this.since += dt;
+        this.sprite.shader_params.w = clamp((this.since - this.after) * 0.9, 0.0, 1.0);
+        // It comes up on that side, and they all look.
+        if this.since > 5.0 { this.transform.scale.x = -1.0; }
+    }
+
+    on HearthLit(last) {
+        if !last { return; }
+        if this.keepsake >= 0.0 && !Save.flag(saved("keep", this.keepsake), false) { return; }
+        this.transform.position.y = this.home;
+        this.since = 0.0;
+    }
+}

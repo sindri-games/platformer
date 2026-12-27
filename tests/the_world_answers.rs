@@ -13,6 +13,7 @@ const ALL: Found = Found {
     coat: true,
     fires: false,
     lit: false,
+    friends: false,
 };
 const SEVEN: [&str; 7] = [
     "hearth_2",
@@ -71,7 +72,7 @@ fn the_mountain_is_by_the_crossing_once_it_is_said_to_be() {
 #[test]
 fn the_end_is_seen_out_and_can_be_left() {
     for (leaves, least, most) in [(false, 20.0, 26.0), (true, 4.0, 8.0)] {
-        let mut run = Run::open_area("peak", [27.0, 106.44, 0.0, 0.0], ALL).unwrap();
+        let mut run = Run::open_area("peak", [149.0, 117.44, 0.0, 0.0], ALL).unwrap();
         run.saved_before(&flags(&SEVEN));
         run.wait(0.3);
         run.hold(Pad {
@@ -86,7 +87,7 @@ fn the_end_is_seen_out_and_can_be_left() {
         while run.scene() == "peak.scene" {
             assert!(watched < most, "still there: {watched} {leaves}");
             if !leaves && (9.0..9.05).contains(&watched) {
-                let high = place(&run, "looming")[1] - 107.9;
+                let high = place(&run, "looming")[1] - 118.9;
                 assert!(high.abs() < 0.5, "it has come up to see: {high}");
             }
             run.hold(Pad {
@@ -101,6 +102,97 @@ fn the_end_is_seen_out_and_can_be_left() {
         assert_eq!(run.scene(), "ending.scene");
         assert!(run.flag("over"));
     }
+}
+
+/// The keepsake each of those round the last fire left behind.
+const WHOSE: [u8; 10] = [1, 3, 0, 4, 8, 5, 2, 9, 7, 6];
+
+/// The last hearth, five seconds after it is lit, with these things found.
+fn lit_with(found: &[&'static str]) -> Run {
+    let mut run = Run::open_area("peak", [149.0, 117.44, 0.0, 0.0], ALL).unwrap();
+    run.saved_before(&flags(found));
+    run.wait(0.3);
+    run.hold(Pad {
+        x: 1,
+        ..Pad::default()
+    });
+    while run.shared("home") < 0.5 {
+        run.advance();
+    }
+    run.hold(Pad::default());
+    run.wait(5.0);
+    run
+}
+
+#[test]
+fn who_is_round_the_last_fire_is_whose_things_were_found() {
+    for found in [&[][..], &["keep_0", "keep_4"]] {
+        let run = lit_with(found);
+        for (i, whose) in WHOSE.iter().enumerate() {
+            let here = place(&run, &format!("gathered-{i}"))[1] > 0.0;
+            let key = format!("keep_{whose}");
+            assert_eq!(here, found.contains(&key.as_str()), "{key}");
+        }
+    }
+}
+
+#[test]
+fn it_dreams_where_it_dreams_and_leaves_off_above() {
+    let cold = |run: &Run| place(run, "cold-0")[1];
+    // Below it, and above it, there is none.
+    for at in [[95.0, 25.44], [32.0, 70.44]] {
+        let mut run = Run::open_area("peak", [at[0], at[1], 0.0, 0.0], ALL).unwrap();
+        run.wait(2.0);
+        assert!(cold(&run) < -100.0, "{at:?}");
+    }
+    // Stood still in, it comes up, and is too much; and at the fire it is gone.
+    let mut run = Run::open_area("peak", [83.0, 56.44, 0.0, 0.0], ALL).unwrap();
+    run.wait(1.0);
+    let first = cold(&run);
+    assert!((40.0..56.0).contains(&first), "{first}");
+    run.wait(2.0);
+    assert!(cold(&run) > first + 1.5);
+    let mut waited = 0.0;
+    while run.shared("out") < 0.5 {
+        run.wait(0.1);
+        waited += 0.1;
+        assert!(waited < 14.0, "it never came up as far as the hare");
+    }
+    run.wait(3.0);
+    assert!(cold(&run) < -100.0 || run.hare()[1] > 48.0);
+}
+
+#[test]
+fn whoever_was_warmed_has_come_up_the_mountain() {
+    // What the quilt lies over, and what the stoker blows up.
+    for warm in [true, false] {
+        let open = |at: [f64; 2]| {
+            let mut run = Run::open_area("peak", [at[0], at[1], 0.0, 0.0], ALL).unwrap();
+            if warm {
+                run.saved_before(&flags(&["warmed_dog", "warmed_quilt", "warmed_stoker"]));
+            }
+            run.wait(1.6);
+            run
+        };
+        let run = open([65.0, 77.5]);
+        assert_eq!(run.hare()[1] > 76.0 && run.shared("hurts") < 0.5, warm);
+        assert_eq!(place(&run, "guide")[1] > 0.0, warm);
+        let run = open([98.0, 79.0]);
+        assert_eq!(run.hare()[1] > 86.0, warm, "{:?}", run.hare());
+    }
+}
+
+#[test]
+fn the_ground_there_rises_as_it_breathes_out() {
+    let mut run = Run::open_area("peak", [34.0, 13.5, 0.0, 0.0], ALL).unwrap();
+    let (mut low, mut high) = (f32::MAX, f32::MIN);
+    for _ in 0..70 {
+        run.wait(0.1);
+        let at = place(&run, "slab-0")[1];
+        (low, high) = (low.min(at), high.max(at));
+        assert!((run.hare()[1] - at).abs() < 7.0);
+    }
+    assert!(high - low > 4.5, "{low} {high}");
 }
 
 #[test]

@@ -59,6 +59,18 @@ mountain has stood, each FROM TO Y, trodden down to ice.
     kiln X Y                                a charcoal burners' stack, still going under its earth
     sift X Y WIDTH                          where something comes down off the roof whenever the mountain takes a step
     rests X Y                               the mountain, by the middle of its head, once all seven fires are lit
+
+and on the mountain itself, which breathes, all of it at once:
+
+    sigh X Y WIDTH HEIGHT [PHASE]           a cleft it breathes by: out, it lifts, and in, it draws down
+    heave X Y WIDTH DY [PHASE]              ground that comes up DY as it breathes in, by its left end
+    dream FROM TO SPEED                     between these heights it sleeps badly, and the cold comes up after the hare
+    storm X Y WIDTH HEIGHT                  where there is nothing to be seen but white
+    guide X Y                               where the miller's dog waits next, if it was warmed
+    quilted X Y WIDTH                       where the quilt lies, if it was, over whatever is there
+    stoked X Y WIDTH HEIGHT                 what the stoker blows up, by the middle of the foot of it, if it was
+    gathered KIND X Y FACING [KEEPSAKE]     one who is seen by the last fire, if that was found
+    vista FROM                              above this height the wind drops, and the valley and its fires are seen
 """
 
 from dataclasses import dataclass, field
@@ -80,6 +92,7 @@ OPPOSITE = {"left": "right", "right": "left", "top": "bottom", "bottom": "top"}
 STOVES = (6, 7)  # among the household fires
 
 LEDGE_THICK = 0.3
+BREATH = 6.4  # how long the mountain takes over one; `alive.decay` and `src/sim.rs` know it too
 FROSTLING_PACE = 1.7
 
 
@@ -137,6 +150,14 @@ class Level:
     quilt: dict = None
     stoker: dict = None
     moth_lamps: list = field(default_factory=list)
+    sighs: list = field(default_factory=list)
+    dreams: list = field(default_factory=list)
+    storms: list = field(default_factory=list)
+    guides: list = field(default_factory=list)
+    quilted: list = field(default_factory=list)
+    stoked: list = field(default_factory=list)
+    gathered: list = field(default_factory=list)
+    vista: float = None
     start: tuple = None
     hearth: tuple = None
 
@@ -396,6 +417,25 @@ def standing(level, words):
         level.sifts.append(num(0, 1, 2))
     elif kind == "rests":
         level.rests = num(0, 1)
+    elif kind == "sigh":
+        level.sighs.append(dict(box=num(0, 1, 2, 3), phase=float(rest[4]) if len(rest) > 4 else 0.0))
+    elif kind == "heave":
+        x, y, wide, dy = num(0, 1, 2, 3)
+        level.slabs.append(dict(x=x, y=y, w=int(wide), dx=0.0, dy=dy, period=BREATH, phase=float(rest[4]) if len(rest) > 4 else 0.5, thaw=False, heaves=True))
+    elif kind == "dream":
+        level.dreams.append(num(0, 1, 2))
+    elif kind == "storm":
+        level.storms.append(num(0, 1, 2, 3))
+    elif kind == "guide":
+        level.guides.append(num(0, 1))
+    elif kind == "quilted":
+        level.quilted.append(num(0, 1, 2))
+    elif kind == "stoked":
+        level.stoked.append(num(0, 1, 2, 3))
+    elif kind == "gathered":
+        level.gathered.append(dict(kind=rest[0], x=float(rest[1]), y=float(rest[2]), facing=int(rest[3]), keepsake=KEEPSAKES.index(rest[4]) if len(rest) > 4 else -1))
+    elif kind == "vista":
+        level.vista = num(0)[0]
     else:
         return False
     return True
@@ -462,5 +502,5 @@ def for_the_solver(level):
         exits=[dict(side=e["side"], low=e["low"], high=e["high"], to=e["to"], arrive=arrival(level, e)) for e in level.exits],
         gifts=[(g["x"], g["y"]) for g in level.gifts] + [(k["x"], k["y"] + 0.5) for k in level.keepsakes],
         fires=[(f["x"], f["y"]) for f in level.fires], doors=[(d["box"], ["fires", "hearth", "seven"].index("fires" if d["by"] == "stove" else d["by"])) for d in level.doors],
-        cold=float(level.keys.get("cold", 0)), cold_from=float(level.keys.get("cold_from", 0)),
+        sighs=level.sighs, dreams=[dict(zip(("from", "to", "speed"), d)) for d in level.dreams], quilted=level.quilted, stoked=[(x - w / 2, y, w, h) for x, y, w, h in level.stoked],
     )

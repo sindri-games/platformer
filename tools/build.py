@@ -57,6 +57,7 @@ def one_area(level):
 def area_pictures(hands, all_levels, only=None):
     """Every area's ground and houses, cut up small enough for any phone, and the skies."""
     out = {"mountain": land.colossus(), "eye": land.eye(), "vignette": land.vignette(), "looming": land.looming(), "cloud": land.cloud()}
+    out.update({"heave": land.heave(level) for level in all_levels if any(s.get("heaves") for s in level.slabs)})
     side = land.CHUNK * land.TILE
     all_levels = [level for level in all_levels if only in (None, level.slug)]
     lips = [hands.submit(land.lip, level) for level in all_levels if level.lip]

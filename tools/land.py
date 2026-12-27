@@ -711,6 +711,17 @@ def green_tree(rng, tall, dim=False):
 # --- The mountain ---------------------------------------------------------
 
 
+HEAVE = (4, 13)  # wide and tall, in tiles: the most of it is in the ground
+
+
+def heave(level):
+    """A piece of the mountain's back that comes up as it breathes, of the same stuff as the ground there."""
+    wide, tall = HEAVE
+    rows = [" " * (wide + 8)] * 4 + ["    " + "#" * wide + "    "] * (tall + 4)
+    ground_, _ = ground(replace(level, slug="heave", rows=rows, keys={"name": level.name, "region": level.region}, hazards=[], exits=[], rooms=[], hollows=[]))
+    return ground_[3 * TILE : (4 + tall) * TILE, 4 * TILE : (4 + wide) * TILE]
+
+
 def colossus():
     """A mountain, if it is not looked at for long: a back, shoulders, a bowed head, and dead trees on the crown of it."""
     wide, tall = 736, 432

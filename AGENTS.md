@@ -29,7 +29,10 @@ how it is made.
   Everything it does is told by how it stands before it comes. `tests/the_dog.rs`,
   `the_quilt.rs` and `the_stoker.rs` play them by watching, as a person would. `the_fall.rs`
   watches the mountain go over the lookout, and falls with it.
-  The mountain is never a fight.
+  The mountain is never a fight. The Last Hearth is climbed while it sleeps:
+  everything there keeps one breath, `BREATH` in `tools/levels.py`, `BREATHS` in
+  `peak.decay` and again in `src/sim.rs`, and each of the three helpers has a
+  way round for whoever left them frozen. `journey.txt` goes up both ways.
 - What is said has to be there to be seen. If a line names a wheel, there is a
   wheel; if a fire is lit, something nearby shows it (`smoke`, `bird … FLAG`,
   `later` in `levels/`). `tests/the_world_answers.rs` holds it to that.

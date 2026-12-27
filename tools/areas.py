@@ -9,9 +9,9 @@ import land
 import quilt
 import stoker
 from land import CHUNK
-from levels import CELL, GIFTS, HEARTHS, KEEPSAKES, LAST
+from levels import CELL, GIFTS, HEARTHS, KEEPSAKES, LAST, LEDGE_THICK
 from props import MEMORIES, NEW, SCENERY, spyglass
-from scenes import (CREAM, DUST, EMBER_TEXT, FROST, GROUND, ICE_BIT, PALE, PX, TEXT, WARM, bindings, box, braziers, button, camera, clips, flecks, hare, hints, light, nine, panel, picture, plate, scene,
+from scenes import (CREAM, DUST, EMBER_TEXT, FROST, GROUND, ICE_BIT, LEDGE_BIT, PALE, PX, TEXT, WARM, bindings, box, braziers, button, camera, clips, flecks, hare, hints, light, nine, one_way, panel, picture, plate, scene,
                     script, sprite, thing, thumb_pads, ways_out, words, workings)
 
 LOOK = {  # what falls on everything, the colour behind it all, and which song
@@ -23,7 +23,7 @@ LOOK = {  # what falls on everything, the colour behind it all, and which song
     "frostwood": dict(ambient=[0.50, 0.58, 0.88], background=[0.02, 0.05, 0.12, 1], song=1),
     "caves": dict(ambient=[0.40, 0.54, 0.70], background=[0.02, 0.05, 0.09, 1], song=2),
     "works": dict(ambient=[0.60, 0.50, 0.62], background=[0.06, 0.04, 0.09, 1], song=3),
-    "peak": dict(ambient=[0.54, 0.52, 0.88], background=[0.03, 0.03, 0.13, 1], song=4),
+    "peak": dict(ambient=[0.54, 0.52, 0.88], background=[0.03, 0.03, 0.13, 1], song=17),
     "undercroft": dict(ambient=[0.36, 0.35, 0.58], background=[0.02, 0.02, 0.06, 1], song=11),
     "meadow": dict(ambient=[0.92, 0.84, 0.86], background=[0.30, 0.28, 0.40, 1], song=12),
     "lake": dict(ambient=[0.34, 0.46, 0.76], background=[0.01, 0.03, 0.09, 1], song=13),
@@ -156,7 +156,7 @@ def area_scene(level, areas):
     out.append(thing("ground", {"sindri.physics2d.collider": {"pieces": [box(x + a / 2, y + b / 2, a, b) for x, y, a, b in level.solids]}}))
     out += workings(level, LEDGE.get(region, "frostwood"))
     out += scenery(level) + people(level) + lights(level) + bells(level) + homes(level) + left_behind(level) + alive.about(level)
-    out += met(level) + the_dog(level) + the_quilt(level) + the_stoker(level) + undercroft(level) + braziers(level) + ways_out(level, areas) + zones(level)
+    out += met(level) + the_dog(level) + the_quilt(level) + the_stoker(level) + undercroft(level) + on_the_mountain(level) + braziers(level) + ways_out(level, areas) + zones(level)
     signs = [dict(s, when="") for s in level.signs]
     if level.hearth and level.slug != LAST:
         out.append(thing("travel", script("things", "Travel", key=f"hearth_{n}"), *level.hearth))
@@ -195,9 +195,6 @@ def met(level):
                                        **flecks(glow=True, max=90, speed=8, lifetime=1.1)}, g["x"], g["y"] + 1.1))
     for i, (x, y, a, b) in enumerate(level.bitter):
         out.append(thing(f"bitter-{i}", {**sprite("white.png", a, b, 8, unlit=True, shader="shaders/bitter.wgsl", shader_params=[a, b, 0, 0]), **script("things", "Bitter", half_w=a / 2, half_h=b / 2)}, x + a / 2, y + b / 2))
-    if float(level.keys.get("cold", 0)):
-        wakes = float(level.keys["cold_from"])
-        out.append(thing("cold", {**sprite("white.png", 60, 16, 11, oy=-8 + 1.0, unlit=True, shader="shaders/cold.wgsl", shader_params=[60, 16, 0, 0]), **script("cold", "Cold", speed=float(level.keys["cold"]), **{"from": wakes})}, 20, wakes - 9))
     return out
 
 
@@ -314,6 +311,46 @@ def undercroft(level):
     return out
 
 
+def on_the_mountain(level):
+    """What it does in its sleep, who has come along to help, and what is to be seen from the top of it."""
+    out = []
+    for i, s in enumerate(level.sighs):
+        x, y, w, h = s["box"]
+        out.append(thing(f"sigh-{i}", {**sprite("white.png", w, h, 3, unlit=True, shader="shaders/draught.wgsl", shader_params=[w, h, 0, 1]), **script("peak", "Sigh", half_w=w / 2, half_h=h / 2, phase=s["phase"]),
+                                       **flecks("speck-puff", shape="box", shape_size=[w - 0.8, 0.2], offset=[0, 0.4 - h / 2], direction=90, spread=24, speed=4, lifetime=0.7, gravity=[0, 1], size=0.24, size_end=0.4, colors=DUST)}, x + w / 2, y + h / 2))
+    for i, (low, high, speed) in enumerate(level.dreams):
+        out.append(thing(f"cold-{i}", {**sprite("white.png", 76, 16, 11, oy=-8 + 1.0, unlit=True, shader="shaders/cold.wgsl", shader_params=[76, 16, 0, 0]), **script("peak", "Cold", speed=speed, to=high, **{"from": low})}, 20, -200))
+    for x, y, w, h in level.storms:
+        out.append(thing("storm-at", {}, x + w / 2, y + h / 2))
+        out.append(thing("storm", {**sprite("white.png", 1, 1, 10, unlit=True, shader="shaders/storm.wgsl", shader_params=[0, 0, 6.5, 0]), **script("peak", "Storm", half_w=w / 2, half_h=h / 2)}, x, y))
+    for i, (x, y) in enumerate(level.guides):
+        out.append(thing(f"guide-{i}", {}, x, y))
+    if level.guides:
+        kinds = {what: [n for n in dog.NAMES if n.startswith(f"warm-{what}-")] for what in ("sit", "run", "bark")}
+        out.append(thing("guide", {**sprite("dog.png#warm-sit-0", 4, 3, 12, oy=1.5 - PX, unlit=True), **clips("warm-sit", **{f"warm-{what}": (frames, 0.075 if what == "run" else 0.3) for what, frames in kinds.items()}),
+                                   **light(WARM, 1.5, 6.5, 1.0), **script("peak", "Guide", stops=len(level.guides)), **flecks(glow=True, speed=3, lifetime=0.9, offset=[0, 1.2], layer=12)}, *level.guides[0]))
+    for i, (x, y, w) in enumerate(level.quilted):
+        out.append(thing(f"quilted-{i}", {**sprite("quilt.png#warm-flat-0", 8, 6, 4, oy=3 - PX + LEDGE_THICK / 2 - 0.5), **clips("lies", lies=([n for n in quilt.NAMES if n.startswith("warm-flat-")], 0.9)), **light(WARM, 0.8, 6, 0.6),
+                                          "sindri.physics2d.collider": {"pieces": [box(0, 0, w, LEDGE_THICK, LEDGE_BIT)]}, **one_way(), **script("peak", "Came", key="warmed_quilt")}, x + w / 2, y - LEDGE_THICK / 2))
+    for i, (x, y, w, h) in enumerate(level.stoked):
+        out.append(thing(f"stoked-{i}", {**sprite("white.png", w, h, 3, unlit=True, shader="shaders/draught.wgsl", shader_params=[w, h, 0, 0]), **script("peak", "Stoked", half_w=w / 2, half_h=h / 2)}, x, y + h / 2))
+        out.append(thing(f"stokes-{i}", {**sprite("stoker.png#warm-open-0", 8, 6, 5, ox=0.5, oy=3 - PX), **clips("blows", blows=([n for n in stoker.NAMES if n.startswith("warm-open-")], 0.4)), **light(WARM, 2.0, 11, 2.2), **script("peak", "Came", key="warmed_stoker"),
+                                         **flecks(glow=True, playing=True, rate=14, max=60, speed=5, direction=80, spread=30, lifetime=1.2, offset=[3.4, 2.0])}, x - 3.6, y))
+    shader = dict(unlit=True, shader="shaders/shade.wgsl", shader_params=[0, 0, 0, 0])
+    for i, g in enumerate(level.gathered):
+        out.append(thing(f"gathered-{i}", {**sprite(f"shade-{g['kind']}.png", 3.5, 4.125, 1, oy=4.125 / 2 - PX, **shader), **script("peak", "Gathered", keepsake=g["keepsake"], after=round(0.7 + abs(g["x"] - level.hearth[0]) * 0.3, 3))}, g["x"], g["y"], sx=g["facing"]))
+    if level.vista is not None:
+        out.append(thing("vista", script("peak", "Vista", **{"from": level.vista}), 130, level.vista))
+        # As they lie from here: the village in the middle of them, and the road to it.
+        for i, (x, y, k) in enumerate(((-3, -6.2, 1.5), (9.5, -4.4, 0.8), (13.5, -6.6, 0.9), (17, -8.4, 0.9), (6.5, -8.6, 1.1), (15.5, -4.0, 0.7), (-11, -8.8, 0.9))):
+            out.append(thing(f"far-fire-{i}", sprite("halo.png", 3.4 * k, 3.4 * k, -24, unlit=True, tint=[1, 0.5, 0.16, 0]), x, y, parent="vista"))
+            out.append(thing(f"far-heart-{i}", sprite("white.png", 0.26 * k, 0.32 * k, -23, unlit=True, tint=[1, 0.8, 0.42, 0]), x, y, parent="vista"))
+        for i in range(23):
+            t = i / 22
+            out.append(thing(f"far-lamp-{i}", sprite("white.png", 0.2, 0.24, -23, unlit=True, tint=[1, 0.74, 0.36, 0]), round(-19 + 15.4 * t + np.sin(t * 8) * 0.7, 3), round(-4.6 - 1.7 * t + np.sin(t * 11) * 0.45, 3), parent="vista"))
+    return out
+
+
 def size_of(image):
     height, width = image.shape[:2]
     return width * PX, height * PX
@@ -355,7 +392,7 @@ def people(level):
         w, h = size_of(MEMORIES[m["kind"]]())
         out.append(thing(f"memory-{i}", {**sprite(f"memory-{m['kind']}.png", w, h, -1, oy=h / 2 - PX, **shader), **script("shades", "Shade", house=m["house"])}, m["x"], m["y"]))
     for i, s in enumerate(level.shades):
-        walks = s["facing"] if s["kind"].startswith("walk") and level.slug == "road" else 0
+        walks = s["facing"] if s["kind"].startswith("walk") and level.slug in ("road", LAST) else 0
         out.append(thing(f"shade-{i}", {**sprite(f"shade-{s['kind']}.png", 3.5, 4.125, 4, oy=4.125 / 2 - PX, **shader), **script("shades", "Shade", house=s["house"], walks=walks)}, s["x"], s["y"], sx=s["facing"]))
     return out
 
@@ -441,7 +478,7 @@ def zones(level):
         out += looming(0, -400)
         out.append(thing("finale", script("story", "Finale"), *level.finale))
     if level.slug == LAST:  # behind the last hearth, and a head taller
-        out += looming(level.width / 2 - 1, level.hearth[1] + 1.4, **script("alive", "AtLast"))
+        out += looming(level.hearth[0] - 14.5, level.hearth[1] + 1.4, **script("alive", "AtLast"))
     if level.lip:
         out += the_lip(level.lip)
     out += clouds(level)

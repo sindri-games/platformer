@@ -58,6 +58,14 @@ on shovelling. Nothing warms iron from outside, so it is given back what it
 throws, alight. What the works breathe out is cold until then, and goes by
 turns; after, the same vents blow warm, and will carry a hare to the roof.
 
+The last of it is the mountain itself, which is climbed while it sleeps. It
+breathes, all of it at once: out, and its clefts lift a hare and the ground
+comes up; in, and they draw it down. Now and then it dreams, and the cold comes
+up from below until it has settled. Whoever was warmed on the way has come
+along: the dog goes ahead in the snow and barks, the quilt lies over the ice,
+the stoker blows warm up the cliff. Whoever was not, has not, and the way up is
+harder. Round the last fire stand the ones whose things were found.
+
 What the feet do, for the curious: a jump is higher the longer it is held; it
 still counts a moment after the edge, and is remembered if pressed a moment
 before landing; the hare rounds corners it only just clips; falls are softer at
