@@ -25,6 +25,7 @@ script HarePicture {
     var foot: number = 0.0;
     var dozing: number = 0.0;
     var breath: number = 0.0;
+    var glimmer: number = 0.0;
     // Seconds stood still, which is how the glow spreads.
     var still: number = 0.0;
 
@@ -90,6 +91,14 @@ script HarePicture {
         Audio.play("audio/rekindle.wav", 0.35);
     }
 
+    // A little warmer than it was.
+    fn mended() {
+        this.flash = 1.0;
+        kick(3.0);
+        Effects.emit(World.find("hare-sparks"), 18.0);
+        Audio.play("audio/rekindle.wav", 0.5);
+    }
+
     fn kick(speed: number) { this.squash_speed += speed; }
 
     fn update(dt: number) {
@@ -124,7 +133,7 @@ script HarePicture {
         if Run.out { wanted = 0.15; }
         this.glow = lerp(this.glow, wanted, 1.0 - exp(-10.0 * dt));
         if burns_blue() { this.light.light2d.color = Color(0.62, 0.8, 1.0, 1.0); } else { this.light.light2d.color = Color(1.0, 0.68, 0.36, 1.0); }
-        this.light.light2d.intensity = 1.15 * this.glow + sin(Run.clock * 11.0) * 0.03 + this.flash * 0.5;
+        this.light.light2d.intensity = 1.15 * this.glow + sin(Run.clock * 11.0) * 0.03 + this.flash * 0.5 + Run.mending * 1.1;
 
         spread(dt);
 
@@ -175,6 +184,14 @@ script HarePicture {
             clip = "dash";
         } else if this.flaring > 0.0 {
             clip = "flare";
+        } else if Run.mending > 0.0 {
+            // Eyes shut, and everything it has drawn in.
+            clip = "doze";
+            this.glimmer += dt;
+            if this.glimmer > 0.12 {
+                this.glimmer = 0.0;
+                Effects.emit(World.find("hare-sparks"), 1.0);
+            }
         } else if hare.sliding {
             clip = "cling";
             if Random.range(0.0, 1.0) < 0.25 { Effects.emit(World.find("hare-smoke"), 1.0); }

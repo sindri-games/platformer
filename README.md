@@ -2,16 +2,17 @@
 
 The fires of the valley have gone out. One hare still has embers for feet.
 
-A platformer in one connected world: fifteen areas, thirty-four hearts, four
+A platformer in one connected world: sixteen areas, forty-two hearts, five
 things to find that open the way on, and a mountain that gets up. Play it at
 <https://sindri-games.github.io/platformer/>.
 
 It wakes in a cold house at the end of an empty road, with nothing to its name
 but a jump. The first half hour is lamps to light, a wood hung with bells and a
 village under the snow, and the people who were there, who can only be seen by
-the light of the hare. Stand still and it reaches further. Then the north, and
-the way back under the village, and from there the world is open: seven great
-hearths to light in any order, and with each the mountain comes nearer.
+the light of the hare. Stand still and it reaches further. Then out over the
+lake, and north, and home through the ice, and down under the village; and there
+the floor ends, and the world is open: seven great hearths to light in any order,
+and with each the mountain comes nearer.
 
 It is the platformer genre showcase of the
 [Sindri engine](https://github.com/vardirhq/sindri-engine), and all of it,
@@ -40,7 +41,13 @@ frost, lights lamps and braziers from a way off, and, aimed below at something,
 throws the hare back up. Once the hare has its dash, a flare melts ice as well.
 
 Touching ice spikes, cold water or a foe costs warmth. Every three hearts is one
-more warmth, and ten cinders bring one back.
+more warmth.
+
+The hare carries its fire in a lantern, and it is what mends it: stand still and
+hold the flare, and a bar of the lantern goes for one warmth. Every fire rested at
+fills it, a flare that warms something gives a little back, and there are embers
+still alight in the snow, a few to a place, that are back after a rest. Going out
+empties it.
 
 Out of warmth, the fire goes home and the hare does not. What wakes at the last
 fire is a flame: it flies, it goes through the dark with little to see by, and it
@@ -93,6 +100,23 @@ the top of a held jump; and a spent dash comes back with the ground,
 or with a wall once the hare has claws.
 `tests/the_hare_handles_well.rs` measures these.
 
+## How it lies
+
+There is a map of it at <https://sindri-games.github.io/platformer/map/>, behind
+a warning, because it gives everything away.
+
+Along the top, under the sky, from the west: the keeper's house, the Lamp Road,
+the Bell Wood, Hearthwick, Still Water, the mill, the Long Watch, the hollow
+where the mountain lay, First Frost, the Crossing, and the mountain. Whatever has
+one of those over it is underground, and has a roof. Under Hearthwick is the
+Undercroft. Under Still Water is the Lake Bed, and under that the Long Drip, the
+largest room there is, which everything else below opens from: Glass Hollow at
+its foot, and the Cold Works, whose chimney comes up by the mill.
+
+The way in is one path. It falls twice, off the Watch and out of the Undercroft,
+and neither can be climbed again until something is found that does it; there is
+always a fire near where a way has shut.
+
 ## How it is made
 
 - `levels/*.txt` are the areas, drawn in letters. `tools/levels.py` explains
@@ -110,6 +134,9 @@ or with a wall once the hare has claws.
   `cargo run --release --bin solve` finds a way through the whole game with it,
   as `tests/routes/journey.txt` lays it out, checking every step against the
   engine. `cargo test` then plays those ways, key by key.
+- `python3 tools/worldmap/draw.py` draws the map at `/map`, and
+  `python3 tools/worldmap/page.py` puts what is on it over it, into `site/`,
+  which goes up beside the game.
 - `cargo run --release --bin solve -- gates` looks for ways round: past each gate
   in `tests/routes/gates.txt` without what is meant to open it.
 
@@ -125,4 +152,11 @@ cargo editor ../platformer
 
 `docs/export.md` there says how to put it in a page.
 
-The two fonts are under the SIL Open Font License; see `assets/fonts`.
+## Licence
+
+The code is under [MIT](LICENSE-MIT) or [Apache 2.0](LICENSE-APACHE), whichever
+you prefer. The art, sound, levels and story are not open:
+[all rights are reserved](LICENSE-CONTENT.md), and you are welcome to play the
+game, to record it and to learn from it. The name Tinderfoot is not licensed. The
+two fonts are under the SIL Open Font License. [LICENSE.md](LICENSE.md) says what
+is which.

@@ -178,7 +178,7 @@ script HouseFire {
         }
         if !hare_within(p.x, p.y + 0.5, 0.7, 0.9) { return; }
         // The first of all of them wants fire from under the house.
-        if this.house == FIRST && !Save.flag("hearth_15", false) { return; }
+        if this.house == FIRST && !Save.flag("hearth_16", false) { return; }
         if this.house == UNDER && !Save.flag("warmed_quilt", false) { return; }
         if this.house == FURNACE && !Stoker.on(World.find("stoker")).holds { return; }
         this.lit = true;
@@ -459,7 +459,7 @@ script Finale {
         Save.set_number("rest_x", 8.5);
         Save.set_number("rest_y", 20.43);
         keep_time();
-        Run.warmth = Run.warmth_most;
+        warm_through();
         Run.shake = 1.0;
         Run.tumbled = true;
         Audio.play("audio/rush.wav", 0.7);

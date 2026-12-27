@@ -250,6 +250,11 @@ fn play_the_room(run: &mut Run, seconds: u32, until: f32, hands: Hands) -> bool 
                 pad.x = towards(x, tx);
             }
         }
+        // Nothing to do and nothing coming: what there is in the lantern.
+        let hurt = run.shared("warmth") < run.shared("warmth_most");
+        if hurt && target.is_none() && grounded && !hurts && pad == Pad::default() {
+            pad.flare = true;
+        }
         run.hold(pad);
         run.advance();
         if run.shared("leaving") > 0.5 || run.shared("falls") > 0.5 {
@@ -444,7 +449,7 @@ fn the_stove_waits_for_it_and_then_thaws_the_place() {
     run.wait(3.0);
     assert!(run.flag("fire_6"));
     // The door is out of the way, so is the ice on the water, and the hoist runs.
-    for i in 0..5 {
+    for i in 0..4 {
         assert!(place(&run, &format!("door-{i}"))[1] < 0.0, "door {i}");
     }
     assert!(place(&run, "slab-0")[1] > hoist + 1.0);

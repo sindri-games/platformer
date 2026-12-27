@@ -42,7 +42,7 @@ script Map {
         cold.transform.position.x = (Ashes.map_x + Ashes.x) * this.tile;
         cold.transform.position.y = (Ashes.map_y + Ashes.y) * this.tile;
         if Ashes.flame || Ashes.half { seen(cold.transform.position.x, cold.transform.position.y); }
-        for area in [2.0, 3.0, 4.0, 5.0, 6.0, 11.0, 15.0] {
+        for area in [2.0, 3.0, 4.0, 5.0, 6.0, 11.0, 16.0] {
             let n = area.fixed(0);
             // Only where there is a fire to travel to.
             let known = Shell.travel && Save.flag(saved("hearth", area), false) && area != Run.area;
@@ -60,6 +60,7 @@ script Map {
         Ui.set_text(World.find("heading"), words);
         keep_time();
         Ui.set_text(World.find("map-time"), clock_words(Save.number("time", 0.0)) + "   " + Run.hearts.fixed(0) + " OF " + this.hearts_in_all.fixed(0) + " HEARTS");
+        Ui.set_fill(World.find("map-pieces"), (Run.hearts - floor(Run.hearts / 3.0) * 3.0) / 3.0);
         var how: String = "ARROWS OR DRAG TO LOOK ABOUT";
         if Run.touch { how = "DRAG TO LOOK ABOUT"; }
         if Viewport.aspect < 1.0 { how = ""; }
@@ -102,12 +103,12 @@ script Map {
         let beat = (1.0 + sin(Time.elapsed * 6.0) * 0.18) * sqrt(this.size / NEAR);
         hare.transform.scale = Vec3(beat, beat, 1.0);
         if Shell.travel {
-            for area in [2.0, 3.0, 4.0, 5.0, 6.0, 11.0, 15.0] {
+            for area in [2.0, 3.0, 4.0, 5.0, 6.0, 11.0, 16.0] {
                 if Save.flag(saved("hearth", area), false) && area != Run.area && chosen("go-" + area.fixed(0)) {
                     let there = TravelTo.on(World.find("go-" + area.fixed(0)));
                     Scene.unload(area_scene(Run.area));
                     leave_for(area, there.x, there.y, 0.0, 0.0);
-                    Run.warmth = Run.warmth_most;
+                    warm_through();
                     arrive();
                     return;
                 }
@@ -195,5 +196,32 @@ script Name {
         // No smaller, when all of it is looked at at once.
         let grown = sqrt(Map.on(World.find("map")).size / 13.0);
         this.world_text.font_size = 0.5 * clamp(grown * sqrt(grown), 1.0, 2.6);
+    }
+}
+
+// One of a place's hearts, under its name: warm once it has been found. Where
+// it is, is for looking.
+script Pip {
+    @export let seen: String = "";
+    @export let found: String = "";
+    // How far along the row it is, from the middle.
+    @export let along: number = 0.0;
+    var x: number = 0.0;
+    var y: number = 0.0;
+
+    fn start() {
+        this.x = this.transform.position.x;
+        this.y = this.transform.position.y;
+        World.set_active(this.entity, drawn(this.seen));
+        if !Save.flag(this.found, false) { this.sprite.tint = Color(0.16, 0.17, 0.34, 0.9); }
+    }
+
+    // With the name, as it grows.
+    fn update(dt: number) {
+        let grown = sqrt(Map.on(World.find("map")).size / 13.0);
+        let much = clamp(grown * sqrt(grown), 1.0, 2.6);
+        this.transform.position.x = this.x + this.along * 0.3 * much;
+        this.transform.position.y = this.y - 0.42 * much;
+        this.transform.scale = Vec3(much, much, 1.0);
     }
 }

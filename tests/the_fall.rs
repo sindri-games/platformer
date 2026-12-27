@@ -1,5 +1,5 @@
 //! The end of the lookout, before and after the mountain has gone over it, and
-//! the way down from there into the north.
+//! the way down from there to where it lay.
 
 use platformer::Run;
 use platformer::sim::{Found, Pad};
@@ -50,10 +50,10 @@ fn the_end_of_the_lookout_goes_from_under_it_and_it_is_let_go_in_the_air() {
         assert!(run.hare()[0] > at + 2.0);
         run.hold(Pad::default());
         run.wait(3.5);
-        run.until_in("frost.scene");
+        run.until_in("lay.scene");
         run.wait(4.0);
         assert!(run.shared("grounded") > 0.5 && run.shared("hurts") < 0.5);
-        assert!((run.hare()[1] - 21.0).abs() < 2.0, "{:?}", run.hare());
+        assert!((run.hare()[1] - 36.0).abs() < 2.0, "{:?}", run.hare());
         assert!(run.shared("mist") < 0.01);
     }
 }
@@ -75,5 +75,5 @@ fn once_it_has_gone_it_stays_gone_and_is_still_a_way_down() {
         }
     }
     assert!(run.shared("leaving") > 0.5, "{:?}", run.hare());
-    run.until_in("frost.scene");
+    run.until_in("lay.scene");
 }

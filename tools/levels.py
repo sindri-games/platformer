@@ -11,7 +11,7 @@ mountain has stood, each FROM TO Y, trodden down to ice.
 
     #  ground            =  ice a dash melts      -  ledge, solid from above
     ~  thin ice          ^ v < >  icicles         w  freezing water
-    o  cinder            *  heart                 S  spring
+    o  ember             *  heart                 S  spring
     c  coal, a dash back E  frostling             F  chillwisp
     B  brazier           H  the area's hearth     P  where the hare first stands
     %  timber, as solid as the ground            |  ground under a frozen fall, which nothing can hold on to
@@ -105,11 +105,11 @@ LEVELS = ROOT / "levels"
 
 # By number, from one, which is how a save knows them. A new game starts in the
 # keeper's house, the eighth.
-AREAS = ["frost", "crossing", "hollow", "drip", "works", "mill", "peak", "keeper", "road", "bells", "wick", "watch", "undercroft", "lay", "still"]
+AREAS = ["frost", "crossing", "hollow", "drip", "works", "mill", "peak", "keeper", "road", "bells", "wick", "watch", "undercroft", "lay", "still", "lakebed"]
 LAST = "peak"
 CELL = (16, 12)  # a square of the map, in tiles; `hud.decay` marks the same ones
 KEEPSAKES = ["mittens", "pole", "tongue", "recipe", "drawing", "rope", "lantern", "candle", "boot", "glass", "loaf", "names"]
-HEARTHS = ["wick", "crossing", "hollow", "drip", "works", "mill", "still"]  # the seven that bring the mountain down; `things.decay` knows them too
+HEARTHS = ["wick", "crossing", "hollow", "drip", "works", "mill", "lakebed"]  # the seven that bring the mountain down; `things.decay` knows them too
 GIFTS = ["dash", "claws", "spark", "coat", "blue"]
 BARS = ["grate", "window", "stove"]
 OPPOSITE = {"left": "right", "right": "left", "top": "bottom", "bottom": "top"}
@@ -264,6 +264,16 @@ class Level:
         return self.rows[row][column]
 
 
+LONGEST = 48  # tiles, of one piece of ground: near the middle of a very long one the hare sinks into it, and is caught
+
+
+def in_pieces(x, y, w, h):
+    """A box as boxes that are none of them too long, side by side."""
+    across, up = -(-w // LONGEST), -(-h // LONGEST)
+    xs, ys = [x + w * i // across for i in range(across + 1)], [y + h * i // up for i in range(up + 1)]
+    return [(a, b, c - a, d - b) for a, c in zip(xs, xs[1:]) for b, d in zip(ys, ys[1:])]
+
+
 def rectangles(cells):
     """As few rectangles as cover the cells, greedily: (x, y, w, h) in cells."""
     left = set(cells)
@@ -331,7 +341,7 @@ def load(path):
     def rect(c, r, w, h):
         return (c, height - r - h, w, h)
 
-    level.solids = [rect(*box) for box in rectangles(solid)]
+    level.solids = [rect(*piece) for box in rectangles(solid) for piece in in_pieces(*box)]
     level.sheer = [rect(*box) for box in rectangles(sheer)]
     # What goes out of the top of the picture goes on, too smooth to be followed.
     level.sheer += [(c, height, w, height + 30) for c, _, w, _ in rectangles([(c, 0) for c, ch in enumerate(rows[0]) if ch in SOLID])]
@@ -550,12 +560,15 @@ def span(area, way):
 
 def other_half(areas, area, way):
     there = areas[AREAS.index(way["to"])]
-    for back in there.exits:
-        if back["to"] == area.slug and (way["far"] or back["side"] == OPPOSITE[way["side"]]):
-            if not way["far"] and span(there, back) != span(area, way):
-                raise ValueError(f"{area.slug} and {there.slug} do not meet: {span(area, way)}, {span(there, back)}")
+    backs = [back for back in there.exits if back["to"] == area.slug and (way["far"] or back["side"] == OPPOSITE[way["side"]])]
+    if not backs:
+        raise ValueError(f"{there.slug} has no way back to {area.slug}")
+    if way["far"]:
+        return backs[0]
+    for back in backs:
+        if span(there, back) == span(area, way):
             return back
-    raise ValueError(f"{there.slug} has no way back to {area.slug}")
+    raise ValueError(f"{area.slug} and {there.slug} do not meet: {span(area, way)}, {[span(there, back) for back in backs]}")
 
 
 def arrival(area, way):
@@ -573,7 +586,7 @@ def for_the_solver(level):
     """What `src/sim.rs` reads: the same area with nothing in it but shapes."""
     return dict(
         name=level.name, number=level.number, width=level.width, height=level.height, start=level.start, hearth=level.hearth,
-        solids=level.solids + (level.lip["solids"] if level.lip else []), sheer=level.sheer + level.edges, ledges=level.ledges, thin=level.thin, ice=level.ice, hazards=level.hazards, bitter=level.bitter,
+        solids=level.solids + (level.lip["solids"] if level.lip else []), lip=level.lip["solids"] if level.lip else [], sheer=level.sheer + level.edges, ledges=level.ledges, thin=level.thin, ice=level.ice, hazards=level.hazards, bitter=level.bitter,
         slabs=level.slabs, springs=level.springs, coals=level.coals, foes=level.foes, lamps=level.moth_lamps, draughts=level.draughts, breaths=level.breaths,
         exits=[dict(side=e["side"], low=e["low"], high=e["high"], to=e["to"], arrive=arrival(level, e)) for e in level.exits],
         gifts=[(g["x"], g["y"]) for g in level.gifts] + [(k["x"], k["y"] + 0.5) for k in level.keepsakes],

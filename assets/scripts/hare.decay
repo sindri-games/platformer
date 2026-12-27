@@ -70,6 +70,11 @@ const FLARE_REST: number = 0.295;
 const FLARE_AWAY: number = 1.1;
 const FLARE_HALF: number = 0.75;
 
+// Mending: how much of what is in the lantern one warmth costs, and how long
+// the flare is held for it, standing still.
+const MEND: number = 4.0;
+const MEND_TIME: number = 0.995;
+
 const COYOTE: number = 0.095;
 const BUFFER: number = 0.12;
 const WALL_COYOTE: number = 0.095;
@@ -100,6 +105,7 @@ script Hare {
     var grounded: bool = false;
     var on_ledge: bool = false;
     var coyote: number = 0.0;
+    var was_reading: bool = false;
     var jump_buffer: number = 0.0;
     var dash_buffer: number = 0.0;
     var jumping: bool = false;
@@ -198,6 +204,7 @@ script Hare {
         Run.home = false;
         Run.reading = false;
         Run.flaring = false;
+        Run.mending = 0.0;
         Run.clock = 0.0;
         Run.shake = 0.0;
         Run.cut = true;
@@ -224,6 +231,7 @@ script Hare {
         if Run.out {
             this.flare_left = 0.0;
             Run.flaring = false;
+            Run.mending = 0.0;
             burnt(dt);
             return;
         }
@@ -330,7 +338,12 @@ script Hare {
         this.pad_flare_held = thumb_flare;
         this.pad_jump_held = thumb_jump;
         this.pad_dash_held = thumb_dash;
-        if Run.home || Run.reading {
+        // Nor does the press that puts a page away do anything else, whichever
+        // of the two hears of it first.
+        let read = Run.reading || this.was_reading;
+        let mending = (Action.held("flare") || thumb_flare) && x == 0.0 && !Run.home && !read;
+        this.was_reading = Run.reading;
+        if Run.home || read {
             x = 0.0;
             y = 0.0;
             this.jump_buffer = 0.0;
@@ -366,6 +379,7 @@ script Hare {
         this.flare_rest = max(0.0, this.flare_rest - dt);
         if this.flare_buffer > 0.0 && this.flare_rest <= 0.0 && Run.can_flare { begin_flare(x, y); }
         burn(dt);
+        mend(mending, dt);
 
         if this.dash_buffer > 0.0 && this.dash_ready && Run.can_dash { begin_dash(x, y); }
 
@@ -453,6 +467,23 @@ script Hare {
             let ice = IceBody.on(block);
             if ice != null { ice.melt(); }
         }
+    }
+
+    // What is in its lantern, into itself. It has to stand there for it, and
+    // whatever stops it standing there costs it only the time.
+    fn mend(holding: bool, dt: number) {
+        if !holding || !this.grounded || abs(this.vx) > 0.5 || this.flare_left > 0.0 || this.dash_left > 0.0 || Run.fire < MEND || Run.warmth >= Run.warmth_most {
+            Run.mending = 0.0;
+            return;
+        }
+        if Run.mending == 0.0 { Audio.play("audio/kindle.wav", 0.35); }
+        Run.mending += dt;
+        if Run.mending < MEND_TIME { return; }
+        Run.mending = 0.0;
+        Run.fire -= MEND;
+        Run.warmth += 1.0;
+        Save.set_flag("mended", true);
+        HarePicture.on(World.find("hare-picture")).mended();
     }
 
     fn begin_dash(x: number, y: number) {
@@ -824,6 +855,7 @@ script Hare {
     fn go_out() {
         this.out_for = 0.0;
         Run.out = true;
+        Run.fire = 0.0;
         this.vx = 0.0;
         this.vy = 0.0;
         this.dash_left = 0.0;

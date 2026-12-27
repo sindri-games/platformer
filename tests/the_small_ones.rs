@@ -227,25 +227,25 @@ fn flour_goes_up_and_takes_the_next_sack_with_it() {
 
 #[test]
 fn the_shadow_under_the_ice_comes_up_where_somebody_stands() {
-    let mut run = there("still", 60.0, 35.0);
+    let mut run = there("still", 44.0, 4.0);
     let (pike, _) = nearest(&run, "pike");
     let mut out = 0;
     for _ in 0..60 * 8 {
         run.advance();
-        if at(&run, &pike)[1] > 36.0 {
+        if at(&run, &pike)[1] > 5.0 {
             out += 1;
         }
     }
     assert!(out > 0 && hurt(&run), "{out}");
     // Never standing still, nobody is there when it does.
-    let mut run = there("still", 60.0, 35.0);
+    let mut run = there("still", 44.0, 4.0);
     let (mut way, mut out) = (1, 0);
     for step in 0..60 * 12 {
         let shadow = at(&run, &pike);
         let off = shadow[0] - run.hare()[0];
-        if run.hare()[0] > 74.0 {
+        if run.hare()[0] > 66.0 {
             way = -1;
-        } else if run.hare()[0] < 36.0 {
+        } else if run.hare()[0] < 30.0 {
             way = 1;
         }
         run.hold(Pad {
@@ -254,7 +254,7 @@ fn the_shadow_under_the_ice_comes_up_where_somebody_stands() {
             ..STILL
         });
         run.advance();
-        out += i32::from(shadow[1] > 36.0);
+        out += i32::from(shadow[1] > 5.0);
     }
     assert!(!hurt(&run), "{out}");
 }
@@ -419,7 +419,7 @@ fn the_skates_leap_in_the_middle_and_can_be_let_by_underneath() {
 
 #[test]
 fn a_drop_swells_then_stands_where_it_fell_and_goes() {
-    let mut run = there("drip", 38.0, 36.0);
+    let mut run = there("drip", 40.0, 77.0);
     let (drop, home) = nearest(&run, "drop");
     let mut fell = 0.0;
     for step in 0..60 * 6 {
@@ -433,7 +433,7 @@ fn a_drop_swells_then_stands_where_it_fell_and_goes() {
     run.wait(0.5);
     assert!(hurt(&run));
     // Stood clear of, it does nothing, and is gone again.
-    let mut run = there("drip", 39.3, 36.0);
+    let mut run = there("drip", 41.4, 77.0);
     run.wait(8.0);
     assert!(!hurt(&run));
 }

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tinderfoot world map</title>
+<meta name="claude:search" content="An interactive map of the whole world of Tinderfoot, a metroidvania about a small fire-carrying hare in a frozen land. Drag and zoom a night-blue cutaway of 24 places above and below ground, tap a place, boss, power or lock to read about it, and pick a power to see every place it opens.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IM+Fell+DW+Pica+SC&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--k:1;--ink:#eef0ff;--dim:#a9afd6;--night:#090a1a;--fire:#ffab52}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;background:var(--night);color:var(--ink);font:16px/1.45 "Alegreya Sans",system-ui,sans-serif;overflow:hidden}
+#view{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;background:#090a1a}
+#view.held{cursor:grabbing}
+#world{position:absolute;left:0;top:0;width:3200px;height:1800px;transform-origin:0 0;will-change:transform}
+#world>img{position:absolute;inset:0;width:3200px;height:1800px;display:block;user-select:none;-webkit-user-drag:none;-webkit-mask:linear-gradient(90deg,#0000,#000 50px,#000 3130px,#0000);mask:linear-gradient(90deg,#0000,#000 50px,#000 3130px,#0000)}
+#lines{position:absolute;inset:0;width:3200px;height:1800px;overflow:visible;pointer-events:none}
+.m{position:absolute;width:0;height:0;transform:scale(var(--k))}
+.m button{all:unset;position:absolute;box-sizing:border-box;cursor:pointer;display:block;transform:translate(-50%,-50%);transition:opacity .15s}
+.m button svg{position:static;display:block;width:100%;height:100%;overflow:visible}
+.m button:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:8px}
+.m button.dim{opacity:.1}
+.name button{font:20px/1.02 "IM Fell DW Pica SC",Georgia,serif;text-align:center;width:max-content;max-width:170px;color:#fff;text-shadow:0 0 5px #05060f,0 0 5px #05060f,0 1px 9px #05060f,0 0 2px #05060f;padding:6px}
+.name.small button{font-size:16px;max-width:110px}
+.name.plan button{color:#c9cdee}
+.power button{width:42px;height:42px}.boss button{width:32px;height:32px}.boss.big button{width:40px;height:40px}.boss.epic button{width:52px;height:52px}
+.lock button{width:27px;height:27px}.hearth button{width:30px;height:30px}.house button{width:13px;height:13px;pointer-events:none}.keep button{width:19px;height:19px}.drop button{width:38px;height:38px}.see button{font:500 13px/1 "Alegreya Sans",sans-serif;background:#ffe9c4;color:#1b1430;border-radius:14px;padding:4px 8px 5px;pointer-events:none;width:max-content;max-width:150px;text-align:center}
+.far .house,.far .keep{display:none}
+.stop button{width:26px;height:26px;border-radius:50%;background:#ffcf74;color:#1b1024;border:2.5px solid #070814;font:700 15px/21px "Alegreya Sans",sans-serif;text-align:center}
+.name button:hover{color:#ffcf74}
+.off{display:none}
+header{position:absolute;left:0;right:0;top:0;padding:12px 16px 30px;pointer-events:none;background:linear-gradient(#090a1af2 45%,#090a1a00)}
+h1{font:400 clamp(25px,4vw,38px)/1 "IM Fell DW Pica SC",Georgia,serif;margin:0 0 9px}
+.row{display:flex;gap:7px;overflow-x:auto;pointer-events:auto;scrollbar-width:none;margin:0 -16px;padding:1px 16px}
+.row::-webkit-scrollbar{display:none}
+.row button,.zoom button,#card button{flex:none;font:500 15px/1 "Alegreya Sans",sans-serif;color:var(--ink);background:#1a1d3ee8;border:1px solid #454b82;border-radius:22px;min-height:44px;padding:0 14px;cursor:pointer;display:flex;align-items:center;gap:7px}
+.row button[aria-pressed=false]{color:#8c92bd;background:#0d0f24d9;border-color:#2b2f58}
+.row button svg{width:20px;height:20px;overflow:visible}
+.row button[aria-pressed=false] svg{opacity:.4}
+.row button:focus-visible,.zoom button:focus-visible,#card button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+footer{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 12px;pointer-events:none;background:linear-gradient(#090a1a00,#090a1af2 50%)}
+footer p{margin:0 0 7px;font-size:15px;color:var(--dim)}
+footer .row button[aria-pressed=true]{background:var(--c);color:#12101f;border-color:var(--c)}
+footer .row button{color:var(--ink);background:#1a1d3ee8;border-color:#454b82}
+footer i{width:11px;height:11px;border-radius:50%;background:var(--c);flex:none}
+footer [aria-pressed=true] i{background:#12101f}
+.zoom{position:absolute;right:14px;top:50%;transform:translateY(-50%);display:grid;gap:7px}
+.zoom button{width:46px;padding:0;justify-content:center;font-size:23px}
+#card{position:absolute;left:16px;bottom:118px;width:min(380px,calc(100% - 32px));background:#14173af7;border:1px solid #555c9c;border-radius:16px;padding:15px 17px 16px;box-shadow:0 14px 50px #000b}
+#card[hidden]{display:none}
+#card h2{font:400 25px/1.05 "IM Fell DW Pica SC",Georgia,serif;margin:0 46px 3px 0}
+#card .kind{color:var(--dim);font-size:15px;margin:0 0 8px}
+#card p{margin:0 0 8px}#card p:last-child{margin:0}
+#card button{position:absolute;right:9px;top:9px;width:44px;padding:0;justify-content:center;font-size:21px;background:none;border:0}
+#card .state{display:inline-block;border-radius:11px;padding:1px 10px 2px;font-size:14px;font-weight:700}
+.s0{background:#ffab52;color:#22120a}.s1{background:#59b8ff;color:#06182a}.s2{background:#343a72;color:#dfe2ff}
+@media(max-height:480px){header{padding-top:8px}h1{font-size:21px;margin-bottom:6px}footer p{display:none}#card{bottom:70px;max-height:calc(100% - 80px);overflow:auto}}
+@media(max-width:560px){.zoom{right:10px;top:42%}#card{left:10px;width:calc(100% - 20px)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="view" aria-label="Map of Tinderfoot. Drag to move, pinch or scroll to zoom."><div id="world"><img src="map.webp" alt="The land in cross-section: a strip of snow and roofs under the night sky, a mountain on the right, cliffs down to the sea on the left, and a great cavern under the lake with other places opening off it" draggable="false"><svg id="lines" viewBox="0 0 3200 1800"></svg><div id="marks"></div></div></div>
+<header><h1>Tinderfoot</h1><div class="row" id="layers" role="group" aria-label="What the map shows"></div></header>
+<div class="zoom"><button id="in" aria-label="Zoom in">+</button><button id="out" aria-label="Zoom out">−</button><button id="fit" aria-label="Show the whole map" style="font-size:15px">All</button></div>
+<div id="card" role="dialog" aria-live="polite" hidden></div>
+<footer><p id="told">Pick a power to see what it opens. Solid outlines are in the game, dashed ones are to come.</p><div class="row" id="powers" role="group" aria-label="Powers"></div></footer>
+<script>
+{
+const D=/*DATA*/;
+const $=s=>document.querySelector(s),world=$('#world'),view=$('#view'),marks=$('#marks'),card=$('#card');
+const colour=Object.fromEntries(D.powers.map(p=>[p[0],p[2]]));colour.fire='#ff7a3c';
+const called=Object.fromEntries(D.powers.map(p=>[p[0],p[1]]));called.fire='Hearths lit';
+const edge='stroke="#070814" stroke-width="2.4" stroke-linejoin="round"';
+const icon={
+ power:(c,plan)=>`<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#0b0d22" stroke="${c}" stroke-width="3" ${plan?'stroke-dasharray="5 4"':''}/><path d="M20 6c1 8 5 12 13 14-8 2-12 6-13 14-1-8-5-12-13-14 8-2 12-6 13-14z" fill="${c}"/></svg>`,
+ lock:(c,plan)=>`<svg viewBox="0 0 26 28"><path d="M7.500 13V9a5.500 5.500 0 0 1 11 0v4" fill="none" stroke="#070814" stroke-width="7"/><path d="M7.500 13V9a5.500 5.500 0 0 1 11 0v4" fill="none" stroke="${c}" stroke-width="3"/><rect x="3" y="12" width="20" height="14" rx="3.500" fill="${plan?'#12142e':c}" stroke="${plan?c:'#070814'}" stroke-width="2.400"/><path d="M13 16.500v5" stroke="${plan?c:'#070814'}" stroke-width="3" stroke-linecap="round"/></svg>`,
+ boss:(c,plan)=>`<svg viewBox="0 0 40 40"><path d="M7 5l7 7h12l7-7 2 17c0 9-7 14-15 14S5 31 5 22z" fill="${plan?'#2a1230':'#c22f4c'}" stroke="${plan?'#ff8fa6':'#070814'}" stroke-width="2.400" ${plan?'stroke-dasharray="4 3"':''} stroke-linejoin="round"/><path d="M11 20l7 4M29 20l-7 4" stroke="#ffe9d8" stroke-width="3.600" stroke-linecap="round"/></svg>`,
+ hearth:()=>`<svg viewBox="0 0 30 32"><path d="M15 1c2 6 11 10 11 19a11 11 0 0 1-22 0c0-5 3-7 5-11 1 3 2 4 4 5 1-5 0-9 2-13z" fill="#ff8a35" ${edge}/><path d="M15 15c1 3 5 5 5 9a5 5 0 0 1-10 0c0-4 4-5 5-9z" fill="#ffe59a"/></svg>`,
+ house:()=>`<svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="4.500" fill="#ffcf74" stroke="#070814" stroke-width="2.500"/></svg>`,
+ keep:()=>`<svg viewBox="0 0 20 20"><rect x="4" y="4" width="12" height="12" transform="rotate(45 10 10)" fill="#f6e7c8" ${edge}/></svg>`,
+ drop:(c,plan,a)=>`<svg viewBox="0 0 40 40" style="transform:rotate(${a}deg)"><path d="M3 15h19V6l15 14-15 14v-9H3z" fill="#eef0ff" ${edge}/></svg>`,
+ path:()=>`<svg viewBox="0 0 20 20"><path d="M2 16C6 4 13 18 18 5" fill="none" stroke="#ffcf74" stroke-width="3.500" stroke-linecap="round" stroke-dasharray="1 5.500"/></svg>`};
+const state=['In the game','Being built now','To come'];
+const say=(name,kind,st,...ps)=>{card.replaceChildren();const add=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;e.textContent=x;card.append(e);return e};add('h2','',name);add('p','kind',kind);if(st!=null){const p=add('p','','');const s=document.createElement('span');s.className='state s'+st;s.textContent=state[st];p.append(s)}ps.filter(Boolean).forEach(x=>add('p','',x));const b=add('button','','×');b.setAttribute('aria-label','Close');b.onclick=()=>card.hidden=true;card.hidden=false};
+const layers={path:1,power:1,lock:1,boss:1,hearth:1,house:0,keep:0,drop:1};
+let picked=null;
+const all=[];
+const put=(cls,x,y,inner,label,tap,need)=>{const m=document.createElement('div');m.className='m '+cls;m.style.left=x+'px';m.style.top=y+'px';const b=document.createElement('button');b.innerHTML=inner;if(label)b.setAttribute('aria-label',label);if(tap)b.onclick=e=>{if(!moved)tap()};else b.tabIndex=-1;m.append(b);marks.append(m);all.push({m,kind:cls.split(' ')[0],need});return m};
+D.house.forEach(h=>put('house',h[0],h[1],icon.house()));
+D.areas.forEach(a=>{const b=put('name'+(a.small?' small':'')+(a.plan?' plan':''),a.x,a.y,'',null,()=>say(a.name,a.under?'Underground':'Under the open sky',a.plan?2:0,a.text,a.hint)).firstChild;b.textContent=a.name});
+D.keep.forEach(k=>put('keep',k[0],k[1],icon.keep(),k[2],()=>say(k[2],'Something somebody left',k[3])));
+D.locks.forEach(l=>put('lock',l[1],l[2],icon.lock(colour[l[0]],l[4]==2),`Closed: ${l[3]}`,()=>say(l[3],l[0]=='fire'?'Opened by fire':`Closed until you have the ${called[l[0]].toLowerCase()}`,l[4]),l[0]));
+D.hearth.forEach(h=>put('hearth',h[0],h[1],icon.hearth(),h[2],()=>say(h[2],'A hearth',h[3]),'fire'));
+D.boss.forEach(b=>put('boss '+b[1],b[2],b[3],icon.boss('',b[5]==2),b[0],()=>say(b[0],{small:'A small boss',big:'A big boss',epic:'An epic boss'}[b[1]],b[5],b[4])));
+D.drop.forEach(d=>put('drop',d[0],d[1],icon.drop('',0,d[2]),'One way: '+d[3],()=>say(d[3],'One way',d[4])));
+D.powers.forEach(p=>put('power',p[3],p[4],icon.power(p[2],p[5]==2),p[1],()=>{say(p[1],'A power, in '+p[7],p[5],p[6]+'.');pick(p[0],true)},p[0]));
+const see=D.open.map(o=>{return put('see',o[2],o[3],'',null,()=>{}).firstChild.textContent=o[0]});
+D.stops.forEach((t,i)=>put('stop',t[0],t[1],i+1,t[2],()=>say(`${i+1}. ${t[2]}`,'The way through',null,t[3])));
+const curve=p=>{let s=`M${p[0]}`;for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i],n=p[i+1]||b,z=p[i-2]||a;s+=`C${a[0]+(b[0]-z[0])/6} ${a[1]+(b[1]-z[1])/6} ${b[0]-(n[0]-a[0])/6} ${b[1]-(n[1]-a[1])/6} ${b[0]} ${b[1]}`}return s};
+const drawn=(p,c,w,dash)=>`<path d="${curve(p)}" fill="none" stroke="#070814" stroke-opacity=".6" stroke-width="${w+6}" stroke-linecap="round"/><path d="${curve(p)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${dash?`stroke-dasharray="${dash}"`:''}/>`;
+$('#lines').innerHTML=`<g id="way">${D.open.map(o=>drawn(o[1],'#8fe3ff',7,'1 17')).join('')}${drawn(D.path,'#ffcf74',8)}${drawn(D.path2,'#ffcf74',8)}</g>`;
+const refresh=()=>{all.forEach(o=>{const on=o.kind=='name'||(o.kind=='see'||o.kind=='stop')&&layers.path&&!picked||layers[o.kind];const hit=picked&&(o.need==picked);o.m.classList.toggle('off',!(on||hit));o.m.firstChild.classList.toggle('dim',!!picked&&!hit&&o.kind!='name')});$('#way').style.display=layers.path&&!picked?'':'none';
+ document.querySelectorAll('#layers button').forEach(b=>b.setAttribute('aria-pressed',!!layers[b.dataset.l]));document.querySelectorAll('#powers button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==picked));
+ const n=D.locks.filter(l=>l[0]==picked),p=D.powers.find(p=>p[0]==picked);$('#told').textContent=!picked?'Pick a power to see what it opens. Solid outlines are in the game, dashed ones are to come.':picked=='fire'?`${n.length} ways are opened by lighting hearths.`:n.length?`${p[1]}: ${p[6].toLowerCase()}. Opens ${n.length} closed ${n.length>1?'places':'place'}.`:`${p[1]}: ${p[6].toLowerCase()}. You have it from the start of the road, so nothing waits long for it.`};
+const pick=(p,keep)=>{picked=picked==p&&!keep?null:p;refresh()};
+$('#layers').innerHTML=[['path','The way through',icon.path()],['power','Powers',icon.power('#ffe27a')],['lock','Closed off',icon.lock('#b9bfe8')],['boss','Bosses',icon.boss()],['hearth','Hearths',icon.hearth()],['house','40 home fires',icon.house()],['keep','Left behind',icon.keep()],['drop','One way',icon.drop('',0,0)]].map(l=>`<button data-l="${l[0]}">${l[2]}${l[1]}</button>`).join('');
+$('#layers').onclick=e=>{const b=e.target.closest('button');if(!b)return;layers[b.dataset.l]^=1;refresh()};
+$('#powers').innerHTML=[...D.powers,['fire','Hearths','#ff7a3c']].map(p=>`<button data-p="${p[0]}" style="--c:${p[2]}"><i></i>${p[1]}</button>`).join('');
+$('#powers').onclick=e=>{const b=e.target.closest('button');if(b){pick(b.dataset.p);card.hidden=true}};
+let z=1,x=0,y=0,moved=false;
+const pads=()=>innerHeight<480?[84,58]:[112,innerWidth<900?100:92];const least=()=>Math.min(innerWidth/3200,(innerHeight-pads()[0]-pads()[1])/1600);
+const place=()=>{z=Math.max(least(),Math.min(2.2,z));const w=3200*z,h=1800*z,mx=innerWidth*.35,my=innerHeight*.35;x=w<innerWidth?(innerWidth-w)/2:Math.min(mx,Math.max(innerWidth-w-mx,x));const [pt,pb]=pads();y=h<=innerHeight-pt-pb+210*z?pt+(innerHeight-pt-pb-1600*z)/2-40*z:Math.min(my,Math.max(innerHeight-h-my,y));world.style.transform=`translate(${x}px,${y}px) scale(${z})`;world.style.setProperty('--k',Math.min(1/z*Math.min(1,.5+z*.75),2.7));world.classList.toggle('far',z<.42)};
+const zoom=(f,cx=innerWidth/2,cy=innerHeight/2)=>{const o=z;z=Math.max(least(),Math.min(2.2,z*f));x=cx-(cx-x)*z/o;y=cy-(cy-y)*z/o;place()};
+const show=(cx,cy,to)=>{z=to;place();x=innerWidth/2-cx*z;y=innerHeight/2-cy*z;place()};
+const at=new Map();let from=null;
+view.addEventListener('pointerdown',e=>{at.set(e.pointerId,[e.clientX,e.clientY]);if(at.size==1){moved=false;from=[e.clientX,e.clientY]}view.classList.add('held')});
+addEventListener('pointermove',e=>{const p=at.get(e.pointerId);if(!p)return;const n=[e.clientX,e.clientY];if(at.size==1){if(!moved&&Math.hypot(n[0]-from[0],n[1]-from[1])<6)return;moved=true;x+=n[0]-p[0];y+=n[1]-p[1];place()}else if(at.size==2){moved=true;const o=[...at].find(q=>q[0]!=e.pointerId)[1];const was=Math.hypot(p[0]-o[0],p[1]-o[1]),now=Math.hypot(n[0]-o[0],n[1]-o[1]);x+=(n[0]-p[0])/2;y+=(n[1]-p[1])/2;zoom(now/Math.max(was,1),(n[0]+o[0])/2,(n[1]+o[1])/2)}at.set(e.pointerId,n)});
+const up=e=>{at.delete(e.pointerId);if(!at.size)view.classList.remove('held')};addEventListener('pointerup',up);addEventListener('pointercancel',up);
+view.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0016)),e.clientX,e.clientY)},{passive:false});
+view.addEventListener('click',e=>{if(moved||e.target.closest('.m'))return;const q=[(e.clientX-x)/z,(e.clientY-y)/z],a=D.areas.find(a=>a.boxes.some(b=>q[0]>b[0]&&q[0]<b[0]+b[2]&&q[1]>b[1]&&q[1]<b[1]+b[3]));if(a)say(a.name,a.under?'Underground':'Under the open sky',a.plan?2:0,a.text,a.hint);else{card.hidden=true;if(picked)pick(picked)}});
+addEventListener('keydown',e=>{const s={ArrowLeft:[80,0],ArrowRight:[-80,0],ArrowUp:[0,80],ArrowDown:[0,-80]}[e.key];if(s){x+=s[0];y+=s[1];place()}if(e.key=='+'||e.key=='=')zoom(1.25);if(e.key=='-')zoom(.8);if(e.key=='Escape')card.hidden=true});
+$('#in').onclick=()=>zoom(1.4);$('#out').onclick=()=>zoom(1/1.4);$('#fit').onclick=()=>{z=0;place()};
+addEventListener('resize',place);
+refresh();
+if(innerWidth>900){z=0;place()}else show(1800,800,Math.max(.4,innerHeight/1900));
+}
+</script></body></html>

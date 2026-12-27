@@ -340,7 +340,8 @@ pub fn reach(
 /// hollow from crossing with dash claws: 47.5,30.5 gift hearth exit:drip
 /// ```
 ///
-/// The way in is a neighbour, `start`, or `hearth`. On the mountain, `breath`
+/// The way in is a neighbour (`watch#2` is the second of the ways there), a
+/// place as `x,y`, `start`, or `hearth`. On the mountain, `breath`
 /// is to stand and wait until it breathes out.
 #[derive(Clone, Debug)]
 pub struct Visit {
@@ -382,6 +383,11 @@ impl Visit {
                 [x, y, 0.0, 0.0]
             }
             "hearth" => [hearth[0], hearth[1] - 0.06, 0.0, 0.0],
+            at if at.contains(',') => {
+                let (x, y) = at.split_once(',').expect("a comma");
+                let [x, y] = [x, y].map(|n| n.parse::<f64>().expect("a place as x,y"));
+                [x + 0.5, y + 0.43, 0.0, 0.0]
+            }
             to => level.exit(to).arrive,
         };
         let goals = goals
@@ -432,6 +438,12 @@ impl Visit {
             ("fire_6", SaveValue::Flag(self.found.lit)),
             ("fire_7", SaveValue::Flag(self.found.lit)),
         ]);
+        if self.area == "wick" && self.found.lit {
+            run.saved_before(
+                &["fire_1", "fire_2", "fire_3", "fire_4", "hearth_11"]
+                    .map(|key| (key, SaveValue::Flag(true))),
+            );
+        }
         // Whoever burns blue saw the mountain get up long ago.
         if self.found.blue {
             run.saved_before(&[("woken", SaveValue::Flag(true))]);
@@ -454,6 +466,12 @@ const ASTRAY: f64 = 0.02;
 /// Names the first place there is no way to.
 pub fn solve(level: &Level, visit: &Visit, most: usize) -> Result<Route, String> {
     let mut run = visit.open()?;
+    let level = &if visit.found.blue {
+        level.broken()
+    } else {
+        level.clone()
+    }
+    .on_foot();
     // As the way is played: the small ones are not what it is planned past.
     run.set_board("Small.asleep", 1.0);
     let mut state = level.begin(visit.arrive, visit.found);
