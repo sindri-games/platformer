@@ -13,7 +13,7 @@ import stoker
 from land import CHUNK, met_at, way_to
 from levels import CELL, GIFTS, HEARTHS, KEEPSAKES, LAST, LEDGE_THICK
 from props import MEMORIES, NEW, SCENERY, spyglass
-from scenes import (CREAM, DUST, EMBER_TEXT, FROST, GROUND, ICE_BIT, LEDGE, LEDGE_BIT, PALE, PX, TEXT, WARM, bindings, box, braziers, button, camera, clips, flecks, hare, hints, light, nine, one_way, panel, picture, plate, scene,
+from scenes import (BLUE, BLUE_SPARKS, CREAM, DUST, EMBER_TEXT, FROST, GROUND, ICE_BIT, LEDGE, LEDGE_BIT, PALE, PX, TEXT, WARM, bindings, box, braziers, button, camera, clips, flecks, hare, hints, light, nine, one_way, panel, picture, plate, scene,
                     script, sprite, thing, thumb_pads, ways_out, words, workings)
 
 LOOK = {  # what falls on everything, the colour behind it all, and which song
@@ -294,7 +294,7 @@ def met(level):
         out.append(thing(f"heart-{i}", {**sprite("heart.png", 1, 1, 4, unlit=True), **light((1, 0.5, 0.3), 0.9, 3), **script("things", "Heart", key=f"heart_{level.number}_{i}"), **flecks(glow=True, speed=5, lifetime=0.8)}, x, y))
     for i, g in enumerate(level.gifts):
         out.append(thing(f"gift-cup-{i}", sprite("cup.png", 1.5, 1, 2), g["x"], g["y"]))
-        out.append(thing(f"gift-{i}", {**sprite(f"gifts.png#{g['kind']}", 1.5, 1.5, 5, unlit=True), **light(WARM, 1.6, 5), **script("things", "Gift", kind=GIFTS.index(g["kind"])),
+        out.append(thing(f"gift-{i}", {**sprite("gift-blue.png" if g["kind"] == "blue" else f"gifts.png#{g['kind']}", 1.5, 1.5, 5, unlit=True), **light(BLUE if g["kind"] == "blue" else WARM, 1.6, 5), **script("things", "Gift", kind=GIFTS.index(g["kind"])),
                                        **flecks(glow=True, max=90, speed=8, lifetime=1.1)}, g["x"], g["y"] + 1.1))
     for i, (x, y, a, b) in enumerate(level.bitter):
         out.append(thing(f"bitter-{i}", {**sprite("white.png", a, b, 8, unlit=True, shader="shaders/bitter.wgsl", shader_params=[a, b, 0, 0]), **script("things", "Bitter", half_w=a / 2, half_h=b / 2)}, x + a / 2, y + b / 2))
@@ -422,9 +422,9 @@ def the_stoker(level):
     kinds = {}
     for name in stoker.NAMES:
         kinds.setdefault(name.rsplit("-", 1)[0], []).append(name)
-    pace = {"shovel": 0.7, "stand": 0.4, "walk": 0.13, "scoop": 0.36, "throw": 0.16, "raise": 0.3, "stuck": 0.3, "open": 0.4, "draw": 0.09, "bend": 0.12, "cough": 0.12, "home": 0.8}
+    pace = {"shovel": 0.7, "stand": 0.4, "walk": 0.13, "scoop": 0.36, "throw": 0.16, "raise": 0.3, "stuck": 0.3, "open": 0.4, "draw": 0.09, "bend": 0.12, "cough": 0.12, "home": 0.8, "plough": 0.1, "sit": 1.1}
     out += [thing("stoker", {**sprite("stoker.png#cold-shovel-0", 8, 6, 5, ox=0.5, oy=3 - PX, color_transform={"multiply": [1, 1, 1, 1], "offset": [0, 0, 0, 0]}),
-                             **clips("cold-shovel", **{kind: (frames, pace[kind.split("-")[1]]) for kind, frames in kinds.items()}), **light((0.55, 0.8, 1.0), 0.5, 7, 2.2), **script("works", "Stoker", left=left, right=right)}, x, y),
+                             **clips("cold-shovel", **{kind: (frames, pace[kind.split("-")[1]]) for kind, frames in kinds.items()}), **light((0.55, 0.8, 1.0), 0.5, 7, 2.2), **script("stoker", "Stoker", left=left, right=right)}, x, y),
             thing("stoker-warmth", flecks(glow=True, max=120, speed=6, lifetime=0.9, shape_size=[0.6, 0.6], offset=[0, 2.3]), parent="stoker"),
             thing("stoker-dust", flecks("speck-puff", max=90, speed=4, lifetime=0.6, shape="box", shape_size=[5, 0.2], offset=[0, 0.2], direction=90, spread=160, gravity=[0, -5], size=0.34, size_end=0.1, colors=DUST), parent="stoker"),
             # Drawn in from all round: they are let go far off, and slow, and do not get there.
@@ -433,11 +433,48 @@ def the_stoker(level):
             thing("rime-0", {**nine("ice", 2, 10, -1), "sindri.physics2d.collider": {"pieces": [box(0, 0, 2, 10)]}, **script("dog", "Rime", tall=10),
                              **flecks("speck-shard", shape="box", shape_size=[2, 1], offset=[0, 4], speed=3, gravity=[0, -12], size=0.3, colors=FROST)}, right + 1, y - 5.02)]
     for i in range(9):
-        out.append(thing(f"dead-coal-{i}", {**sprite("dead-coal.png#dead", 1.25, 1.25, 6), **clips("dead", dead=(["dead"], 1), lit=(["lit"], 1)), **light(WARM, 0.35, 3), **script("works", "DeadCoal"),
+        out.append(thing(f"dead-coal-{i}", {**sprite("dead-coal.png#dead", 1.25, 1.25, 6), **clips("dead", dead=(["dead"], 1), lit=(["lit"], 1)), **light(WARM, 0.35, 3), **script("stoker", "DeadCoal"),
                                             **flecks(glow=True, speed=4, lifetime=0.5)}, x, -400))
     for i in range(2):
         out.append(thing(f"ash-run-{i}", {**sprite("frost-run.png", 1.75, 1.25, 5, oy=0.6), **light((0.55, 0.8, 1.0), 0.9, 2.6, 0.5), **script("dog", "FrostRun"),
                                           **flecks("speck-shard", speed=3, lifetime=0.4, offset=[0, 0.2], gravity=[0, -9], size=0.26, colors=FROST)}, x, y - 400))
+    return out + the_hall(level)
+
+
+def the_hall(level):
+    """What the stoker has about it: heaps, belts, gratings, ladles; and the inside of its furnace."""
+    (left, _), (x, y), hall = level.stoker["ends"], level.stoker["at"], level.hall
+    warm_flecks = {"glow": True, "speed": 5, "lifetime": 0.7}
+    out = [thing(f"heap-{i}", {**sprite("coal-pile.png#dead", 3.75, 2, -1, oy=0.75), **clips("dead", dead=(["dead"], 1), lit=(["lit-0", "lit-1"], 0.06)), **light(WARM, 0, 5), **script("stoker", "CoalHeap", number=i),
+                               "sindri.physics2d.collider": {"pieces": [box(0, 1.6 - LEDGE_THICK / 2, 2.4, LEDGE_THICK, LEDGE_BIT)]}, **one_way(), **flecks("speck-puff", speed=4, lifetime=0.6, offset=[0, 1.2], size=0.3, colors=DUST)}, x, -400) for i in range(5)]
+    out.append(thing("heap-blast", flecks(glow=True, max=160, speed=11, lifetime=0.7, shape="box", shape_size=[2, 0.6], direction=90, spread=200, gravity=[0, -14], size=0.4), x, y))
+    out += [thing("lever", {**sprite("lever.png", 0.875, 3, 1, oy=1.4), **script("hall", "Lever")}, left + 1.9, y + 0.2),
+            thing("lever-foot", sprite("lever-foot.png", 1.75, 0.75, 2), left + 1.9, y + 0.36),
+            thing("shovel-hung", sprite("shovel-hung.png", 0.875, 3.5, 1, tint=[1, 1, 1, 0]), x + 3.6, y + 4.4)]
+    a, b = hall["belts"]
+    many = int(b - a) // 4
+    out.append(thing("belts", script("hall", "Belts", left=a, right=b, many=many), (a + b) / 2, y + 0.43))
+    out += [thing(f"belt-{i}", {**sprite("belt.png#go-0", 4, 0.625, 1, oy=-0.3125), **clips("still", still=(["go-0"], 1), right=([f"go-{k}" for k in range(4)], 0.0735), left=([f"go-{k}" for k in (3, 2, 1, 0)], 0.0735))}, a + 2 + i * 4, y) for i in range(many)]
+    for i, (at, turn) in enumerate(hall["lift"]):
+        out.append(thing(f"lift-{i}", {**sprite("white.png", 4, 10, 3, unlit=True, shader="shaders/draught.wgsl", shader_params=[4, 10, 0, 1]), **script("hall", "Lift", half_w=2, half_h=5, turn=turn),
+                                       **flecks("speck-puff", shape="box", shape_size=[3.2, 0.2], offset=[0, -4.6], direction=90, spread=24, speed=4, lifetime=0.5, gravity=[0, 1], size=0.24, size_end=0.4, colors=DUST)}, at, y + 5))
+        out.append(thing(f"lift-grating-{i}", sprite("grating.png", 4, 10 * PX, 2, oy=-5 * PX), at, y))
+    for i, (at, up) in enumerate(hall["tip"]):
+        roof = next(k for k in range(1, 40) if level.at(int(at), level.height - 1 - int(up) - k) == "#") + int(up) - up
+        deep = up - 0.9 - y
+        out += [thing(f"tip-chain-{i}", sprite("white.png", 0.12, roof, -1, oy=roof / 2, tint=[0.13, 0.13, 0.2, 1]), at, up),
+                thing(f"tip-{i}", {**sprite("tip.png", 3, 2.25, 2, oy=-0.6), **script("hall", "Ladle", number=i, among=len(hall["tip"]), floor_y=y)}, at, up),
+                thing(f"pour-{i}", {**sprite(f"ash-{int(deep)}.png#fall-0", 1.75, deep, 3, oy=deep / 2, tint=[1, 1, 1, 0]), **clips("fall", fall=([f"fall-{k}" for k in range(4)], 0.05)),
+                                    **flecks("speck-puff", shape="box", shape_size=[0.8, 0.2], offset=[0, deep], direction=270, spread=10, speed=3, lifetime=0.9, gravity=[0, -16], size=0.22, colors=DUST)}, at, y),
+                thing(f"pour-foot-{i}", flecks("speck-puff", max=80, shape="box", shape_size=[1.6, 0.2], offset=[0, 0.2], direction=90, spread=150, speed=5, lifetime=0.5, size=0.36, size_end=0.1, colors=DUST), at, y)]
+    (a, b, foot, in_x, out_x), gift = hall["furnace"], next(i for i, g in enumerate(level.gifts) if g["kind"] == "blue")
+    out.append(thing("furnace", {**flecks("speck-puff", shape="box", shape_size=[1, 0.6], offset=[1, 0.7], direction=40, spread=60, speed=4, lifetime=0.6, size=0.24, colors=DUST), **script("hall", "Furnace", left=a, right=b, floor_y=foot, in_x=in_x, out_x=out_x, beds=len(hall["embers"]), gift=f"gift-{gift}", gift_y=level.gifts[gift]["y"] + 1.1)}, a, foot))
+    for i, (at, up) in enumerate(hall["embers"]):
+        out.append(thing(f"embers-{i}", {**sprite("embers.png#cold", 3.5, 1.5, 3, oy=0.75), **clips("cold", cold=(["cold"], 1), **{kind: ([f"{kind}-{k}" for k in range(3)], 0.1) for kind in ("lit", "blue")}), **light(WARM, 0.2, 9),
+                                         **script("hall", "Embers", number=i, last=i == len(hall["embers"]) - 1), **flecks(**warm_flecks, shape="box", shape_size=[2.6, 0.3], offset=[0, 0.4])}, at, up))
+    for i, (at, up, tall, phase) in enumerate(hall["ashfall"]):
+        out.append(thing(f"ashfall-{i}", {**sprite(f"ash-{int(tall)}.png#fall-0", 1.75, tall, 6, tint=[1, 1, 1, 0]), **clips("fall", fall=([f"fall-{k}" for k in range(4)], 0.05)), **script("hall", "AshFall", half_h=tall / 2, phase=phase),
+                                          **flecks("speck-puff", shape="box", shape_size=[0.8, 0.2], offset=[0, tall / 2], direction=270, spread=10, speed=5, lifetime=1.4, gravity=[0, -14], size=0.24, colors=DUST)}, at, up + tall / 2))
     return out
 
 
@@ -624,7 +661,7 @@ def homes(level):
         x, y = level.hearth
         out.append(thing("hearth", {**sprite("hearth.png#cold", 5, 5, 2, oy=1.97), **clips("cold", cold=(["cold"], 1), lit=([f"lit-{k}" for k in range(4)], 0.1)), **light(WARM, 0, 13, 0.8, 2.4),
                                     **script("story", "GreatHearth", key=f"hearth_{level.number}"), **flecks(glow=True, max=120, speed=9, offset=[0, 0.4], lifetime=1.5)}, x, y))
-    out += shut(level)
+    out += shut(level) + barred(level)
     for d in level.doors:
         x, y, a, b = d["box"]
         if d["by"] == "fires":
@@ -668,6 +705,17 @@ def shut(level):
         said = dict(zip(("words", "more", "other", "other_more"), said))
         specks = flecks("speck-puff" if kind != gates.STONE else "speck-shard", max=120, lifetime=1.1, speed=2.5, gravity=[0, 2 if kind in (gates.HATCH, gates.GRATE) else -8], drag=1, shape="box", shape_size=[a, b], size=0.4, size_end=0.15, colors=FROST if kind == gates.STONE else DUST)
         out.append(thing(name, {"sindri.physics2d.collider": {"pieces": [box(0, 0, a, b, ICE_BIT)]}, **script("gates", "Gate", kind=kind, by=by, number=i, parts=parts, half_w=a / 2, half_h=b / 2, barred=d["by"] == "hearth", **said), **specks}, x + a / 2, y + b / 2))
+    return out
+
+
+def barred(level):
+    """What only a flame goes through: the body of it, and what is seen, which stays when the body lets one by."""
+    out = []
+    for i, b in enumerate(level.bars):
+        x, y, w, h = b["box"]
+        out.append(thing(f"bars-{i}", {"sindri.physics2d.collider": {"pieces": [box(0, 0, w, h, ICE_BIT)]}, **script("gates", "Bars", half_w=w / 2, half_h=h / 2, number=i, flat=w > h)}, x + w / 2, y + h / 2))
+        out.append(thing(f"bars-seen-{i}", {**sprite(f"bars-{b['kind']}-{w}x{h}.png", w, h, 4, color_transform={"multiply": [1, 1, 1, 1], "offset": [0, 0, 0, 0]}), **light(BLUE, 0, 5),
+                                            **flecks(glow=True, max=60, speed=2.5, lifetime=0.6, shape="box", shape_size=[w, h], gravity=[0, 1.5], size=0.22, colors=BLUE_SPARKS)}, x + w / 2, y + h / 2))
     return out
 
 

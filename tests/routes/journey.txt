@@ -45,3 +45,17 @@ peak from crossing with dash claws spark coat fires friends: 25,9 34,12 43,11 br
 frost from crossing with dash claws spark coat: 2,35 exit:watch
 // And up it again with nobody: none of them was warmed on the way.
 peak from crossing with dash claws spark coat fires: 25,9 34,12 43,11 breath 52,20 60,19 73,21 80,23 95,25 breath 102,36 112,34 108,46 98,48 breath 90,58 80,56 71,57 65,60 54,61 breath 45,72 32,70 53,78 76,80 92,88 107,97 118,101 breath 123,112 128,114 140,115 hearth
+// Between the bars, as nothing but fire, and out again.
+works from mill with dash claws spark blue lit: 130,20 110,10 98,8 90,6 22,5
+drip from works with dash claws spark blue: 27,30 exit:works
+hollow from undercroft with dash claws spark blue: 37,12 18,5 exit:undercroft
+keeper from still with dash claws spark coat blue: 68,7 exit:road
+road from keeper with dash claws spark blue: 280,27 exit:bells
+bells from road with dash claws spark blue: 10,11 exit:road
+wick from bells with dash claws spark blue: 70,22 gift:3 exit:bells
+watch from frost with dash claws spark blue: 86,61 exit:frost
+frost from watch with dash claws spark blue: 22,7 exit:crossing
+crossing from hollow with dash claws spark blue: 49,28 exit:hollow
+mill from hearth with dash claws spark blue: 119,14 140,5 119,4
+still from bells with dash claws spark coat blue: 8,20 exit:keeper
+undercroft from wick with dash claws spark blue: 26,52 47,57 gift:2 91,46 73,46 exit:wick

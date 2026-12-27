@@ -1,5 +1,6 @@
 // What stands in the way until something is lit. Nothing here is ice: a dash
-// goes through all the ice there is, and through none of this.
+// goes through all the ice there is, and through none of this. Bars are at the
+// end: they never open, and there is room between them for a flame.
 //
 // Iron waits for steam, so its needle climbs first. Wood waits for somebody to
 // be home, and once the fires are lit there is. The stone waits for the
@@ -158,5 +159,73 @@ script Gate {
         Run.told_at = Run.clock;
         let voice = Voice.on(World.find("voice"));
         if this.other != "" && Run.x > this.at_x { voice.say(this.other, this.other_more); } else { voice.say(this.words, this.more); }
+    }
+}
+
+// Iron, with room between for a fire and for nothing else. It never opens: a
+// dash that is only flame goes through it, and it is hot for a while after.
+// The body is here; what is seen of it stays where it is.
+script Bars {
+    @export let half_w: number = 0.5;
+    @export let half_h: number = 1.0;
+    @export let number: number = 0.0;
+    // Lying down, like a grate in a floor.
+    @export let flat: bool = false;
+    var at_x: number = 0.0;
+    var at_y: number = 0.0;
+    var open: bool = false;
+    var hot: number = 0.0;
+    var shaking: number = 0.0;
+    var stood: number = 0.0;
+    var seen: Entity = null;
+
+    fn start() {
+        this.at_x = this.transform.position.x;
+        this.at_y = this.transform.position.y;
+        this.seen = World.find("bars-seen-" + this.number.fixed(0));
+    }
+
+    fn let_through() {
+        if !this.open {
+            Audio.play("audio/through.wav", 0.5);
+            Effects.emit(this.seen, 24.0);
+        }
+        this.open = true;
+        this.hot = 1.0;
+        this.transform.position.y = this.at_y - 400.0;
+    }
+
+    fn update(dt: number) {
+        let between = hare_within(this.at_x, this.at_y, this.half_w + 0.02, this.half_h + 0.02);
+        if this.open && between { Run.through = Run.clock; }
+        if this.open && !Run.blue && !between {
+            this.open = false;
+            this.transform.position.y = this.at_y;
+        }
+        this.hot = max(0.0, this.hot - dt * 0.7);
+        this.shaking = max(0.0, this.shaking - dt);
+        if !this.open { answer(dt); }
+        let shift = sin(this.shaking * 90.0) * this.shaking * 0.2;
+        if this.flat { this.seen.transform.position.y = this.at_y + shift; } else { this.seen.transform.position.x = this.at_x + shift; }
+        this.seen.sprite.color_offset = Color(this.hot * 0.12, this.hot * 0.42, this.hot * 0.85, 0.0);
+        this.seen.light2d.intensity = this.hot * 1.6;
+    }
+
+    fn answer(dt: number) {
+        let beside = hare_within(this.at_x, this.at_y, this.half_w + 0.5, this.half_h + 0.5) && !Run.out;
+        if beside && Run.dashing && !Run.blue && this.shaking <= 0.0 {
+            this.shaking = 0.3;
+            Audio.play("audio/clang.wav", 0.4);
+            say(6.0);
+        }
+        if beside && Run.grounded && abs(Run.vx) < 0.5 { this.stood += dt; } else { this.stood = 0.0; }
+        if this.stood > 0.6 { say(QUIET); }
+    }
+
+    // Until it is known how.
+    fn say(quiet: number) {
+        if Run.can_blue || Run.reading || abs(Run.clock - Run.told_at) < quiet { return; }
+        Run.told_at = Run.clock;
+        Voice.on(World.find("voice")).say("BARS. NOTHING GETS BETWEEN THEM", "BUT WARMTH.");
     }
 }

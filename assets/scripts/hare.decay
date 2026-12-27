@@ -7,8 +7,9 @@
 // route tests fail when they disagree.
 //
 // It starts out able to run, to jump, and to hop from one wall to another.
-// `Run.can_flare`, `can_dash`, `can_claws` and `can_spark` are found along the
-// way.
+// `Run.can_flare`, `can_dash`, `can_claws`, `can_spark` and `can_blue` are found
+// along the way. With the last of them a dash is, every so often, nothing but
+// flame: nothing can knock that about, and bars do not keep it.
 //
 // Every time below falls between two sixtieths of a second, never on one, so
 // that rounding cannot make the same press last a step longer now and then.
@@ -57,6 +58,10 @@ const DASH_EXIT_X: number = 11.0;
 const DASH_EXIT_UP: number = 9.0;
 const DASH_JUMP_X: number = 13.0;
 const DASH_JUMP_Y: number = 13.4;
+// From one blue dash until there can be another; and how long it may go on
+// between two bars before it turns back.
+const BLUE_REST: number = 1.495;
+const BLUE_LOST: number = 0.795;
 
 // A flare: how long it burns, how soon there can be another, how far off the
 // middle of it is and how wide it is to either side.
@@ -111,6 +116,9 @@ script Hare {
     var spark_ready: bool = true;
     var dash_x: number = 1.0;
     var dash_y: number = 0.0;
+    var blue: bool = false;
+    var blue_rest: number = 0.0;
+    var blue_for: number = 0.0;
     var drop: number = 0.0;
     var flare_buffer: number = 0.0;
     var flare_left: number = 0.0;
@@ -172,6 +180,7 @@ script Hare {
         if Save.flag("found_claws", false) { Run.can_claws = true; }
         if Save.flag("found_spark", false) { Run.can_spark = true; }
         if Save.flag("found_coat", false) { Run.can_coat = true; }
+        if Save.flag("found_blue", false) { Run.can_blue = true; }
         if great_fires() >= 7.0 { Run.called = true; }
         Run.hearts = Save.number("hearts", 0.0);
         Run.warmth_most = most_warmth();
@@ -223,7 +232,7 @@ script Hare {
         if Run.home { return; }
         remember_footing(dt);
         if Ashes.begun { Tracks.on(World.find("tracks")).follow(dt, this.firm); }
-        if touches(this.hazard, 0.0, 0.0, 0.1, 0.1) { singe(); }
+        if !this.blue && touches(this.hazard, 0.0, 0.0, 0.1, 0.1) { singe(); }
     }
 
     // The last firm ground stood on, both feet: where a fall is put right.
@@ -333,6 +342,7 @@ script Hare {
         this.drop = max(0.0, this.drop - dt);
         this.lock = max(0.0, this.lock - dt);
         this.dash_rest = max(0.0, this.dash_rest - dt);
+        this.blue_rest = max(0.0, this.blue_rest - dt);
         if this.grounded {
             this.coyote = COYOTE;
             this.wall_last = 0.0;
@@ -359,7 +369,7 @@ script Hare {
 
         if this.dash_buffer > 0.0 && this.dash_ready && Run.can_dash { begin_dash(x, y); }
 
-        if this.jump_buffer > 0.0 { try_jump(y); }
+        if this.jump_buffer > 0.0 && !between_bars() { try_jump(y); }
 
         if this.dash_left > 0.0 {
             this.vx = this.dash_x * DASH;
@@ -367,6 +377,7 @@ script Hare {
             this.sliding = false;
             this.dash_left -= dt;
             melt_ahead();
+            if this.blue { pass_ahead(dt); }
             if this.dash_left <= 0.0 { finish_dash(); }
         } else {
             run_and_fall(x, holding, dt);
@@ -454,7 +465,13 @@ script Hare {
         this.dash_x = x;
         this.dash_y = y;
         if x == 0.0 && y == 0.0 { this.dash_x = this.facing; }
-        // Down into the ground you stand on is a slide along it. Ice gives.
+        // Down into the ground you stand on is a slide along it. Ice gives, and
+        // so do bars, to a flame.
+        this.blue = Run.can_blue && this.blue_rest <= 0.0;
+        if this.blue {
+            this.blue_rest = BLUE_REST;
+            this.blue_for = 0.0;
+        }
         if this.grounded && y < 0.0 && !on_ice() {
             this.dash_y = 0.0;
             this.dash_x = this.facing;
@@ -465,13 +482,13 @@ script Hare {
         }
         if this.dash_x != 0.0 { this.facing = sign(this.dash_x); }
         Run.shake = max(Run.shake, 0.25);
-        Audio.play("audio/dash.wav", 0.5);
+        if this.blue { Audio.play("audio/blue.wav", 0.6); } else { Audio.play("audio/dash.wav", 0.5); }
         HarePicture.on(World.find("hare-picture")).dashed(this.dash_x, this.dash_y);
     }
 
     fn on_ice() -> bool {
         for block in Physics.overlap_box(Vec2(Run.x, Run.y - 0.2), Vec2(HALF_W, HALF_H - 0.06), 0.0, this.ice, false, this.entity) {
-            if IceBody.on(block) != null { return true; }
+            if IceBody.on(block) != null || (this.blue && Bars.on(block) != null) { return true; }
         }
         return false;
     }
@@ -626,6 +643,25 @@ script Hare {
         }
     }
 
+    fn between_bars() -> bool { return this.blue && Run.clock - Run.through < 0.03; }
+
+    // Only flame: it goes on for as long as it is between two bars. If there is
+    // no way on, it goes back.
+    fn pass_ahead(dt: number) {
+        let reach = DASH * this.dt + 0.08;
+        for block in Physics.overlap_box(Vec2(Run.x + sign(this.dash_x) * reach, Run.y + sign(this.dash_y) * reach), Vec2(HALF_W, HALF_H - 0.06), 0.0, this.ice, false, this.entity) {
+            let bars = Bars.on(block);
+            if bars != null { bars.let_through(); }
+        }
+        if !between_bars() { return; }
+        this.dash_left = max(this.dash_left, 0.001);
+        this.blue_for += dt;
+        if this.blue_for < BLUE_LOST { return; }
+        this.blue_for = 0.0;
+        this.dash_x = -this.dash_x;
+        this.dash_y = -this.dash_y;
+    }
+
     // A dash goes through ice, and the ice gives its warmth back.
     fn melt_ahead() {
         let reach = DASH * this.dt + 0.08;
@@ -656,6 +692,9 @@ script Hare {
         Run.grounded = this.grounded;
         Run.dashing = this.dash_left > 0.0;
         Run.dash_ready = this.dash_ready && Run.can_dash;
+        if this.dash_left <= 0.0 { this.blue = false; }
+        Run.blue = this.blue;
+        Run.blue_ready = Run.can_blue && this.blue_rest <= 0.0;
         Run.spark_ready = this.spark_ready;
     }
 
@@ -758,8 +797,9 @@ script Hare {
     }
 
     // Something with a cold body: a little warmth gone, and thrown back.
+    // There is nothing of a flame to knock.
     fn knocked(from_x: number) {
-        if Run.out || Run.home || this.spared > 0.0 { return; }
+        if Run.out || Run.home || this.blue || this.spared > 0.0 { return; }
         lose_warmth();
         if Run.warmth <= 0.0 {
             go_out();
@@ -828,6 +868,27 @@ script Hare {
         this.lock = 0.0;
         this.jumping = false;
         this.waiting = true;
+    }
+
+    // Taken up, and put down somewhere else, going.
+    fn put(x: number, y: number, vx: number, vy: number) {
+        this.transform.position.x = x;
+        this.transform.position.y = y;
+        Run.x = x;
+        Run.y = y;
+        Run.safe_x = x;
+        Run.safe_y = y;
+        this.vx = vx;
+        this.vy = vy;
+        this.dash_left = 0.0;
+        this.dash_ready = true;
+        this.jumping = false;
+        this.grounded = false;
+        this.coyote = 0.0;
+        this.spared = SPARED;
+        Run.cut = true;
+        publish();
+        queue_move();
     }
 
     fn lose_warmth() {

@@ -19,7 +19,7 @@ mountain has stood, each FROM TO Y, trodden down to ice.
     exit SIDE FROM TO AREA [far]            a way out; FROM and TO are tiles along that side. A `far` one
                                             need not meet its other half: there is a way between, in the dark.
                                             One with nothing but sky over it, on both sides, has no top to it
-    gift X Y KIND                           dash, claws, spark or coat, found here
+    gift X Y KIND                           dash, claws, spark, coat or blue, found here
     bitter X Y WIDTH HEIGHT                 air too cold to be in without the coat
     slab X Y WIDTH DX DY PERIOD [PHASE] [thaw]
                                             a moving slab, by its left end; one that is to `thaw` hangs still
@@ -43,6 +43,8 @@ mountain has stood, each FROM TO Y, trodden down to ice.
     door X Y WIDTH HEIGHT BY                a gate that opens when the `fires` of the village are lit, or its
                                             `hearth`, or all `seven` great ones, or the area's `stove`; what
                                             it is made of, and why it opens, is in tools/gates.py
+    bars X Y WIDTH HEIGHT KIND              iron that never opens, and that a dash goes through once it is only flame: a `grate`, across a way or
+                                            let into a floor, the bars of a `window`, or a `stove` with its door shut
     keepsake X Y KIND                       something left behind, to be read
     look X Y [after=FLAG] [until=FLAG] TEXT what is to be known of whatever is there, for whoever stands by it and looks
                                             up; on the floor; `/` starts a line, up to three, and `|` a page, up to three
@@ -63,6 +65,12 @@ mountain has stood, each FROM TO Y, trodden down to ice.
     howl X Y WIDTH HEIGHT LOUD              where the miller's dog is heard, for as long as it is left out there
     quilt LEFT RIGHT X Y                    the quilt, as far as it goes, and the beds it belongs on
     stoker LEFT RIGHT X Y                   the stoker, as far as it goes, and where it stood its shift
+    belts LEFT RIGHT                        what of its floor goes, once the lever is down
+    lift X TURN                             a grating in that floor, and whether it blows first or second
+    tip X Y                                 a ladle over it, by the middle, hung from the roof
+    furnace LEFT RIGHT FLOOR IN OUT         the inside of it: where the hare lands, and as far as it has to get to be out
+    embers X Y                              a bed in there to be lit, from the lowest; the last of them burns blue
+    ashfall X Y HEIGHT PHASE                where ash comes down in there, and how many beats after
     finale X Y                              from where the mountain is seen to get up
     lip X Y DEPTH,DEPTH,...                 ground that comes down when it does, a tile wide for each DEPTH, its top at Y
     cloud X Y FULL CLEAR                    a bank of it across a way down, by its middle; all white at a height of FULL, and clear at CLEAR
@@ -100,9 +108,10 @@ LEVELS = ROOT / "levels"
 AREAS = ["frost", "crossing", "hollow", "drip", "works", "mill", "peak", "keeper", "road", "bells", "wick", "watch", "undercroft", "lay", "still"]
 LAST = "peak"
 CELL = (16, 12)  # a square of the map, in tiles; `hud.decay` marks the same ones
-KEEPSAKES = ["mittens", "pole", "tongue", "recipe", "drawing", "rope", "lantern", "candle", "boot", "glass"]
+KEEPSAKES = ["mittens", "pole", "tongue", "recipe", "drawing", "rope", "lantern", "candle", "boot", "glass", "loaf", "names"]
 HEARTHS = ["wick", "crossing", "hollow", "drip", "works", "mill", "still"]  # the seven that bring the mountain down; `things.decay` knows them too
-GIFTS = ["dash", "claws", "spark", "coat"]
+GIFTS = ["dash", "claws", "spark", "coat", "blue"]
+BARS = ["grate", "window", "stove"]
 OPPOSITE = {"left": "right", "right": "left", "top": "bottom", "bottom": "top"}
 
 STOVES = (6, 7)  # among the household fires
@@ -153,6 +162,7 @@ class Level:
     tolls: list = field(default_factory=list)
     fires: list = field(default_factory=list)
     doors: list = field(default_factory=list)
+    bars: list = field(default_factory=list)
     keepsakes: list = field(default_factory=list)
     looks: list = field(default_factory=list)
     views: list = field(default_factory=list)
@@ -169,6 +179,7 @@ class Level:
     dog: dict = None
     quilt: dict = None
     stoker: dict = None
+    hall: dict = field(default_factory=lambda: dict(belts=None, lift=[], tip=[], furnace=None, embers=[], ashfall=[]))
     moth_lamps: list = field(default_factory=list)
     sighs: list = field(default_factory=list)
     dreams: list = field(default_factory=list)
@@ -420,6 +431,11 @@ def standing(level, words):
         level.fires.append(dict(x=float(rest[0]), y=float(rest[1]), house=int(rest[2])))
     elif kind == "door":
         level.doors.append(dict(box=tuple(map(int, rest[:4])), by=rest[4]))
+    elif kind == "bars":
+        x, y, w, h = map(int, rest[:4])
+        if rest[4] not in BARS:
+            return False
+        level.bars.append(dict(box=(x, y, w, h), kind=rest[4]))
     elif kind == "keepsake":
         level.keepsakes.append(dict(x=float(rest[0]), y=float(rest[1]), kind=rest[2]))
     elif kind == "look":
@@ -433,6 +449,12 @@ def standing(level, words):
         level.quilt = dict(ends=num(0, 1), at=num(2, 3))
     elif kind == "stoker":
         level.stoker = dict(ends=num(0, 1), at=num(2, 3))
+    elif kind in level.hall:
+        numbers = num(*range(len(rest)))
+        if kind in ("belts", "furnace"):
+            level.hall[kind] = numbers
+        else:
+            level.hall[kind].append(numbers)
     elif kind == "moths":
         x, y, wide, many, period = num(0, 1, 2, 3, 4)
         for i in range(int(many)):
@@ -556,5 +578,5 @@ def for_the_solver(level):
         exits=[dict(side=e["side"], low=e["low"], high=e["high"], to=e["to"], arrive=arrival(level, e)) for e in level.exits],
         gifts=[(g["x"], g["y"]) for g in level.gifts] + [(k["x"], k["y"] + 0.5) for k in level.keepsakes],
         fires=[(f["x"], f["y"]) for f in level.fires], doors=[(d["box"], ["fires", "hearth", "seven"].index("fires" if d["by"] == "stove" else d["by"])) for d in level.doors],
-        sighs=level.sighs, dreams=[dict(zip(("from", "to", "speed"), d)) for d in level.dreams], quilted=level.quilted, stoked=[(x - w / 2, y, w, h) for x, y, w, h in level.stoked],
+        bars=[b["box"] for b in level.bars], sighs=level.sighs, dreams=[dict(zip(("from", "to", "speed"), d)) for d in level.dreams], quilted=level.quilted, stoked=[(x - w / 2, y, w, h) for x, y, w, h in level.stoked],
     )

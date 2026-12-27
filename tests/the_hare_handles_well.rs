@@ -24,6 +24,7 @@ fn all() -> Found {
         claws: true,
         spark: true,
         coat: true,
+        blue: false,
         fires: true,
         lit: true,
         friends: false,

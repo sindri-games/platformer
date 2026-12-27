@@ -35,7 +35,7 @@ BORDERS = {"panel": [6, 6, 6, 6], "ice": [6, 6, 6, 6], "thin-ice": [6, 0, 6, 0],
 
 def grid(name, names):
     """How many frames across, and down."""
-    rows = 2 if name == "hare" else 3 if name in ("dog", "quilt", "stoker") else len(names) // 16 if name == "map" else 1
+    rows = 3 if name in ("hare", "dog") else 6 if name in ("quilt", "stoker") else len(names) // 16 if name == "map" else 1
     return len(names) // rows, rows
 
 
@@ -101,6 +101,8 @@ def make(only=None):
     taken = hand.take(pictures, sheets, grids, documents, BORDERS, partly=only is not None)
     if "cinder" in taken and "hud-cinder" not in taken:
         pictures["hud-cinder"] = pictures["cinder"][:, : pictures["cinder"].shape[1] // grids["cinder"][0]]
+    if wide := [f"{name} is {w}x{h}, and nothing may be over {hand.MOST} either way" for name, (h, w) in ((n, i.shape[:2]) for n, i in pictures.items()) if max(h, w) > hand.MOST]:
+        sys.exit("\n".join(wide))
     words = {}
     if only is None:
         words["art/LIST.md"] = hand.listing(pictures, grids, sheets, documents, BORDERS, taken, all_levels)

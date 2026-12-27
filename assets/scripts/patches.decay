@@ -237,7 +237,7 @@ script Patch {
                 return;
             }
         }
-        if Bed.hurts && !Run.spared && !Run.dashing && !Run.home && hare_within(this.x, this.y, 0.2, 0.2) { Hare.on(World.find("hare")).knocked(this.x); }
+        if Bed.hurts && !Run.spared && !Run.blue && !Run.home && hare_within(this.x, this.y, 0.2, 0.2) { Hare.on(World.find("hare")).knocked(this.x); }
     }
 
     fn show() {
@@ -419,7 +419,7 @@ script BigNeedle {
             put_by();
             return;
         }
-        if up < 4.0 && !Run.spared && !Run.dashing && hare_within(this.x, Bed.floor_y + up, 0.12, 2.9) { Hare.on(World.find("hare")).knocked(this.x); }
+        if up < 4.0 && !Run.spared && !Run.blue && hare_within(this.x, Bed.floor_y + up, 0.12, 2.9) { Hare.on(World.find("hare")).knocked(this.x); }
     }
 }
 
@@ -497,7 +497,7 @@ script Seam {
             put_by();
             return;
         }
-        if !Run.out && !Run.home && !Run.spared && !Run.dashing && away(Run.x, Run.y) < 0.42 { Hare.on(World.find("hare")).knocked(Run.x - Run.vx * 0.01); }
+        if !Run.out && !Run.home && !Run.spared && !Run.blue && away(Run.x, Run.y) < 0.42 { Hare.on(World.find("hare")).knocked(Run.x - Run.vx * 0.01); }
     }
 }
 

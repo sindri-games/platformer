@@ -146,5 +146,63 @@ def stone():
     return outline(image, rgb("10152e"))
 
 
+def bars(kind):
+    """One tile of iron with room between; `barred` lays them side by side."""
+    iron = IRON["half"]
+    if kind == "window":  # upright, let into a stone sill and a lintel
+        image = blank(16, 32)
+        for x in (2, 10):
+            rect(image, x, 0, 4, 32, iron[1])
+            rect(image, x, 0, 3, 32, iron[3])
+            rect(image, x + 1, 0, 1, 32, iron[5])
+        for y in (0, 28):
+            rect(image, 0, y, 16, 4, RUST[1])
+            rect(image, 0, y, 16, 1, RUST[2])
+        return image
+    if kind == "stove":  # a furnace door: plate all round, and slits in it
+        image = blank(16, 32)
+        rect(image, 0, 0, 16, 32, iron[0])
+        for y in range(2, 32, 6):
+            rect(image, 1, y, 14, 3, iron[2])
+            rect(image, 1, y, 14, 1, iron[4])
+        for x in (0, 13):
+            rect(image, x, 0, 3, 32, RUST[1])
+            rect(image, x, 0, 1, 32, RUST[2])
+        return image
+    image = blank(16, 16)  # a lattice, riveted where it crosses
+    for x in (1, 9):
+        rect(image, x, 0, 4, 16, iron[1])
+        rect(image, x, 0, 3, 16, iron[3])
+        rect(image, x, 0, 1, 16, iron[4])
+    for y in (1, 9):
+        rect(image, 0, y, 16, 4, iron[1])
+        rect(image, 0, y, 16, 3, iron[3])
+        rect(image, 0, y, 16, 1, iron[5])
+    for x in (2, 10):
+        for y in (2, 10):
+            put(image, x, y, RUST[2])
+    return image
+
+
+def barred(kind, wide, tall):
+    """So many tiles of it, with a frame let into the stone all round."""
+    one = bars(kind)
+    image = np.tile(one, (-(-tall * 16 // one.shape[0]) + 1, wide, 1))[: tall * 16].copy()
+    if kind == "window":
+        image[4 : tall * 16 - 4] = np.tile(one[8:9], (tall * 16 - 8, wide, 1))
+        image[-4:] = np.tile(one[28:32], (1, wide, 1))
+    if kind == "stove":  # one door, however wide
+        image[:, 3:-3] = np.tile(one[:, 8:9], (-(-tall * 16 // one.shape[0]) + 1, wide * 16 - 6, 1))[: tall * 16]
+    edge = RUST if kind != "stove" else PLATE[1:]
+    if tall >= wide:
+        for y in (0, tall * 16 - 2):
+            rect(image, 0, y, wide * 16, 2, edge[1])
+            rect(image, 0, y, wide * 16, 1, edge[2])
+    else:
+        for x in (0, wide * 16 - 2):
+            rect(image, x, 0, 2, tall * 16, edge[1])
+    return image
+
+
 def pictures():
     return {"gate-hatch": hatch(), "gate-grate": grate(), "gate-door": door(), "gate-bar": bar(), "gauge": gauge(), "gate-stone": stone()}

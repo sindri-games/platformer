@@ -377,6 +377,8 @@ def hollows(level):
     rng = np.random.default_rng(LOOKS[level.region]["seed"] + 100)
     W, H = level.width * TILE, level.height * TILE
     image = blank(W, H)
+    inside = {(a, b) for x, y, w, h in level.hollows for a in range(x, x + w) for b in range(y, y + h)}
+    barred = {(a, b) for bars in level.bars for x, y, w, h in [bars["box"]] for a in range(x, x + w) for b in range(y, y + h)}
     for x, y, w, h in level.hollows:
         pw, ph = w * TILE, h * TILE
         ys, xs = np.mgrid[0:ph, 0:pw]
@@ -394,7 +396,8 @@ def hollows(level):
                 continue
             torn = np.random.default_rng(x * 100 + y + side)
             bite = 2 + smooth_noise(torn, ph, 24) * 20 + smooth_noise(torn, ph, 7) * 9
-            shut = np.array([level.rows[level.height - y - h + r][step] in "#%|" for r in range(h)]).repeat(TILE)
+            edge = x if side < 0 else x + w - 1
+            shut = np.array([level.rows[level.height - y - h + r][step] in "#%|" or (step, y + h - 1 - r) in inside or (edge, y + h - 1 - r) in barred for r in range(h)]).repeat(TILE)
             far = xs if side < 0 else pw - 1 - xs
             there[(far < bite[:, None]) & ~shut[:, None], 3] = 0
     seen = image[..., 3].copy()

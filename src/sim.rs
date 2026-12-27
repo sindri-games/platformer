@@ -26,6 +26,10 @@ const FLARE_AWAY: f64 = 1.1;
 const FLARE_HALF: f64 = 0.75;
 const COYOTE: f64 = 0.095;
 const BUFFER: f64 = 0.12;
+/// From one blue dash until there can be another, and how long it may go on
+/// between two bars before it turns back.
+const BLUE_REST: f64 = 1.495;
+const BLUE_LOST: f64 = 0.795;
 /// How near a coal the hare catches it, dashing or not.
 const COAL_REACH: f64 = 0.65;
 /// And how near a lamp it lights it.
@@ -134,6 +138,7 @@ pub struct Found {
     pub claws: bool,
     pub spark: bool,
     pub coat: bool,
+    pub blue: bool,
     /// Not a thing found, but as much of a key: all seven hearths are lit.
     pub fires: bool,
     /// Nor is this: the area's household hearths were lit before.
@@ -200,6 +205,9 @@ pub struct Level {
     /// What stands in the way until something is lit.
     #[serde(default)]
     pub doors: Vec<(Rect, By)>,
+    /// What only a dash that is all flame goes through.
+    #[serde(default)]
+    pub bars: Vec<Rect>,
     #[serde(default)]
     pub sighs: Vec<Sigh>,
     #[serde(default)]
@@ -238,6 +246,13 @@ pub struct State {
     pub out: bool,
     pub found: Found,
     pub spark_ready: bool,
+    /// The dash is only flame; how soon the next can be; and which bars have
+    /// let it in, whether it is between any, and for how long it has been.
+    pub blue: bool,
+    pub blue_rest: f64,
+    let_in: u16,
+    pub through: bool,
+    blue_for: f64,
     /// How high the cold has risen, in which dream, and which are over.
     pub cold: f64,
     dream: u8,
@@ -302,6 +317,16 @@ impl State {
     /// Asks for next step's movement again, after its speed was set from outside.
     pub fn retravel(&mut self) {
         queue(self);
+    }
+
+    /// Set right by the game: whether it is only flame, and whether it could be.
+    pub fn blue_is(&mut self, now: bool, ready: bool) {
+        self.blue = now;
+        if ready {
+            self.blue_rest = 0.0;
+        } else if self.blue_rest <= 0.0 {
+            self.blue_rest = DT;
+        }
     }
 
     /// Stands still at a place, some steps on, holding nothing.
@@ -376,6 +401,11 @@ impl Level {
             out: false,
             found,
             spark_ready: true,
+            blue: false,
+            blue_rest: 0.0,
+            let_in: 0,
+            through: false,
+            blue_for: 0.0,
             cold: 0.0,
             dream: NONE,
             dreamt: 0,
@@ -479,6 +509,13 @@ impl Level {
                             By::Seven => !s.found.fires,
                         })
                         .map(|(r, _)| r),
+                )
+                .chain(
+                    self.bars
+                        .iter()
+                        .enumerate()
+                        .filter(|(i, _)| s.let_in >> i & 1 == 0)
+                        .map(|(_, r)| r),
                 ),
         )
     }
@@ -689,10 +726,11 @@ impl Level {
             }
         }
         self.steer(s, pad);
-        if self
-            .hazards
-            .iter()
-            .any(|r| overlaps(s.x, s.y, HALF_W - 0.06, HALF_H - 0.06, r))
+        if !s.blue
+            && self
+                .hazards
+                .iter()
+                .any(|r| overlaps(s.x, s.y, HALF_W - 0.06, HALF_H - 0.06, r))
             || !s.found.coat
                 && self
                     .bitter
@@ -756,6 +794,7 @@ impl Level {
         s.drop = (s.drop - DT).max(0.0);
         s.lock = (s.lock - DT).max(0.0);
         s.dash_rest = (s.dash_rest - DT).max(0.0);
+        s.blue_rest = (s.blue_rest - DT).max(0.0);
         if s.grounded {
             s.coyote = COYOTE;
             s.wall_last = 0.0;
@@ -801,6 +840,11 @@ impl Level {
             if x == 0.0 && y == 0.0 {
                 s.dash_x = s.facing;
             }
+            s.blue = s.found.blue && s.blue_rest <= 0.0;
+            if s.blue {
+                s.blue_rest = BLUE_REST;
+                s.blue_for = 0.0;
+            }
             if s.grounded && y < 0.0 && !self.on_ice(s) {
                 (s.dash_x, s.dash_y) = (s.facing, 0.0);
             }
@@ -812,7 +856,7 @@ impl Level {
                 s.facing = s.dash_x.signum();
             }
         }
-        if s.jump_buffer > 0.0 {
+        if s.jump_buffer > 0.0 && !(s.blue && s.through) {
             self.try_jump(s, y);
         }
         if s.dash_left > 0.0 {
@@ -821,6 +865,9 @@ impl Level {
             s.sliding = false;
             s.dash_left -= DT;
             self.melt_ahead(s);
+            if s.blue {
+                self.pass_ahead(s);
+            }
             if s.dash_left <= 0.0 {
                 s.dash_left = 0.0;
                 if s.dash_x != 0.0 {
@@ -838,7 +885,29 @@ impl Level {
             run_and_fall(s, x, pad.jump);
         }
         self.help_corners(s, x);
+        s.blue &= s.dash_left > 0.0;
         queue(s);
+    }
+
+    /// Between bars it goes on, and if there is no way on it goes back.
+    fn pass_ahead(&self, s: &mut State) {
+        let reach = DASH * DT + 0.08;
+        let sign = |v: f64| if v == 0.0 { 0.0 } else { v.signum() };
+        let (x, y) = (s.x + sign(s.dash_x) * reach, s.y + sign(s.dash_y) * reach);
+        for (i, r) in self.bars.iter().enumerate() {
+            if overlaps(x, y, HALF_W, HALF_H - 0.06, r) {
+                s.let_in |= 1 << i;
+            }
+        }
+        if !s.through {
+            return;
+        }
+        s.dash_left = s.dash_left.max(0.001);
+        s.blue_for += DT;
+        if s.blue_for >= BLUE_LOST {
+            s.blue_for = 0.0;
+            (s.dash_x, s.dash_y) = (-s.dash_x, -s.dash_y);
+        }
     }
 
     fn flare(&self, s: &mut State, x: f64, y: f64) {
@@ -929,7 +998,11 @@ impl Level {
                 && boxes
                     .iter()
                     .any(|r| overlaps(s.x, s.y - 0.2, HALF_W, HALF_H - 0.06, r))
-        })
+        }) || s.blue
+            && self
+                .bars
+                .iter()
+                .any(|r| overlaps(s.x, s.y - 0.2, HALF_W, HALF_H - 0.06, r))
     }
 
     fn melt_ahead(&self, s: &mut State) {
@@ -1088,11 +1161,16 @@ impl Level {
             }
             s.foes |= 1 << i;
         }
+        self.between_bars(s);
         let warm = self.warm(s);
         for breath in &self.breaths {
             let r = &breath.r#box;
             let (x, y) = (r.0 + r.2 / 2.0, r.1 + r.3 / 2.0);
-            if !warm && breath.cold(clock) && within(s, x, y, r.2 / 2.0 - 0.45, r.3 / 2.0 - 0.2) {
+            if !warm
+                && !s.blue
+                && breath.cold(clock)
+                && within(s, x, y, r.2 / 2.0 - 0.45, r.3 / 2.0 - 0.2)
+            {
                 s.out = true;
                 return;
             }
@@ -1109,6 +1187,21 @@ impl Level {
             }
         }
         self.sigh(s, clock);
+    }
+
+    /// Whether it is among any that have let it in, and which of them it has left.
+    fn between_bars(&self, s: &mut State) {
+        s.through = false;
+        for (i, r) in self.bars.iter().enumerate() {
+            if s.let_in >> i & 1 == 0 {
+                continue;
+            }
+            let between = overlaps(s.x, s.y, HALF_W + 0.02, HALF_H + 0.02, r);
+            s.through |= between;
+            if !between && !s.blue {
+                s.let_in &= !(1 << i);
+            }
+        }
     }
 
     /// `peak.decay`: up as it breathes out, and down as it breathes in.

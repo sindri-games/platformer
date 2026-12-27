@@ -2,7 +2,8 @@
 // only watches; nothing here changes how the hare moves.
 //
 // The ember in its feet, ears and tail is the dash: warm when there is one
-// to use, spent and blue when there is not.
+// to use, spent and grey when there is not, and burning blue when the next
+// would be nothing but flame.
 const FOOT: number = -0.42;
 const TALL: number = 0.9;
 const TRAIL: number = 6.0;
@@ -20,6 +21,7 @@ script HarePicture {
     var light: Entity = null;
     var flash: number = 0.0;
     var was_ready: bool = true;
+    var was_blue: bool = true;
     var foot: number = 0.0;
     var dozing: number = 0.0;
     var breath: number = 0.0;
@@ -102,12 +104,18 @@ script HarePicture {
         this.squash_speed += (-this.squash * 420.0 - this.squash_speed * 24.0) * dt;
         this.squash = clamp(this.squash + this.squash_speed * dt, -0.36, 0.4);
         var tall: number = 1.0 + this.squash;
-        if this.hidden || (Run.spared && Run.clock * 9.0 - floor(Run.clock * 9.0) < 0.4) { tall = 0.0; }
+        if this.hidden || Run.blue || (Run.spared && Run.clock * 9.0 - floor(Run.clock * 9.0) < 0.4) { tall = 0.0; }
         this.transform.scale = Vec3(Run.facing * (1.0 - this.squash * 0.7), max(tall, 0.001), 1.0);
         this.transform.position.y = FOOT + TALL * tall;
 
         if Run.dash_ready && !this.was_ready && !Run.out { this.flash = 1.0; }
         this.was_ready = Run.dash_ready;
+        // It takes again, from the feet up.
+        if Run.blue_ready && !this.was_blue && !Run.out {
+            Effects.emit(World.find("blue-flame"), 10.0);
+            Audio.play("audio/kindle.wav", 0.2);
+        }
+        this.was_blue = Run.blue_ready;
         this.flash = max(0.0, this.flash - dt * 5.0);
         this.sprite.color_offset = Color(this.flash * 0.7, this.flash * 0.5, this.flash * 0.25, 0.0);
 
@@ -115,6 +123,7 @@ script HarePicture {
         if Run.can_dash && !Run.dash_ready { wanted = 0.55; }
         if Run.out { wanted = 0.15; }
         this.glow = lerp(this.glow, wanted, 1.0 - exp(-10.0 * dt));
+        if burns_blue() { this.light.light2d.color = Color(0.62, 0.8, 1.0, 1.0); } else { this.light.light2d.color = Color(1.0, 0.68, 0.36, 1.0); }
         this.light.light2d.intensity = 1.15 * this.glow + sin(Run.clock * 11.0) * 0.03 + this.flash * 0.5;
 
         spread(dt);
@@ -122,6 +131,8 @@ script HarePicture {
         pose(dt);
         leave_trail(dt);
     }
+
+    fn burns_blue() -> bool { return Run.blue_ready && Run.dash_ready && !Run.out; }
 
     // The dark is seen into by standing in it.
     fn spread(dt: number) {
@@ -189,7 +200,7 @@ script HarePicture {
             Animation.set_speed(this.entity, 1.0);
         }
         Run.pose = pose_number(clip);
-        if Run.can_dash && !Run.dash_ready { clip = "spent-" + clip; }
+        if Run.can_dash && !Run.dash_ready { clip = "spent-" + clip; } else if burns_blue() { clip = "blue-" + clip; }
         Animation.play(this.entity, clip);
     }
 
@@ -205,7 +216,7 @@ script HarePicture {
             let ghost = Ghost.on(World.find("ghost-" + i.fixed(0)));
             if oldest == null || ghost.left < oldest.left { oldest = ghost; }
         }
-        oldest.appear(Run.x, Run.y + 0.48, Run.facing);
+        oldest.appear(Run.x, Run.y + 0.48, Run.facing, Run.blue);
     }
 }
 
@@ -252,8 +263,10 @@ const GHOST_LASTS: number = 0.28;
 
 script Ghost {
     var left: number = 0.0;
+    var blue: bool = false;
 
-    fn appear(x: number, y: number, facing: number) {
+    fn appear(x: number, y: number, facing: number, blue: bool) {
+        this.blue = blue;
         this.left = GHOST_LASTS;
         this.transform.position.x = x;
         this.transform.position.y = y;
@@ -263,6 +276,25 @@ script Ghost {
     fn update(dt: number) {
         this.left = max(0.0, this.left - dt);
         let t = this.left / GHOST_LASTS;
-        this.sprite.tint = Color(1.0, 0.35 + t * 0.4, 0.2, t * 0.6);
+        if this.blue { this.sprite.tint = Color(0.15, 0.4 + t * 0.4, 1.0, t * 0.6); } else { this.sprite.tint = Color(1.0, 0.35 + t * 0.4, 0.2, t * 0.6); }
+    }
+}
+
+// The hare, for as long as there is no hare: only what it carries.
+script BlueFlame {
+    var going: number = 0.0;
+
+    fn update(dt: number) {
+        if Run.blue { this.going = 1.0; } else { this.going = max(0.0, this.going - dt * 9.0); }
+        this.sprite.tint.a = this.going;
+        this.light2d.intensity = this.going * 2.6;
+        if this.going <= 0.0 { return; }
+        if Run.blue {
+            let fast = max(0.1, sqrt(Run.vx * Run.vx + Run.vy * Run.vy));
+            this.transform.rotation_z = atan2(Run.vy / fast, Run.vx / fast);
+            Effects.emit(this.entity, 3.0);
+        }
+        this.transform.position.x = Run.x;
+        this.transform.position.y = Run.y + 0.12;
     }
 }

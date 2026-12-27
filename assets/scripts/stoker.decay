@@ -1,0 +1,902 @@
+// The stoker. It is a furnace that walks to its own work. It went out, and
+// nobody told it, and it has gone on shovelling ever since: dead coal, to a
+// beat, in at a door with nothing behind it. Whoever comes must have come to
+// work. It hands them their share, and waits for them to do it.
+//
+// There are three parts to it, and all of it is on the beat of its song. First
+// there is the shift: what it throws and is not lit is left lying, and piles
+// up, until it is as much in its way as in the hare's. Then it pulls the lever
+// and the hall begins to run. Then it does what a stoker does with something
+// that burns, and what is left of the fight is on the inside.
+//
+// Nothing warms iron from outside. What warms it is coal that is alight, in at
+// the door; so what is lit goes back to it. What is in the hall is in hall.decay.
+shared const BEAT: number = 0.27;
+shared const BAR: number = 1.08;
+const BELTS_AT: number = 18.0;
+const SWALLOWS_AT: number = 40.0;
+shared const COALS: number = 9.0;
+const HEAPS: number = 5.0;
+shared const COAL_FALLS: number = 26.0;
+const DOOR_UP: number = 2.3;
+const DOOR_OUT: number = 0.9;
+
+state Shift {
+    // Nought until the whistle; then which part of it; and four when it is over.
+    var part: number = 0.0;
+    // Since the whistle.
+    var clock: number = 0.0;
+    // How fast the floor goes, and which way.
+    var belt: number = 0.0;
+    var belt_from: number = 0.0;
+    var belt_to: number = 0.0;
+    var warm: number = 0.0;
+    // How much of it is alight inside, and whether the hare is in there.
+    var lit: number = 0.0;
+    var inside: bool = false;
+    // What it is at, for whoever has to keep out of its way.
+    var ploughs: bool = false;
+    var draws: bool = false;
+    var warns: bool = false;
+    var stunned: bool = false;
+    // Where a ladle is tipping, and until when.
+    var pours_x: number = 0.0;
+    var pours_until: number = -1.0;
+}
+
+script Stoker {
+    // As far as it goes to either side, and where it stood its shift.
+    @export let left: number = 0.0;
+    @export let right: number = 0.0;
+    var doing: String = "shovel";
+    var since: number = 0.0;
+    var before: number = 0.0;
+    var floor_y: number = 0.0;
+    var home_x: number = 0.0;
+    var x: number = 0.0;
+    var vx: number = 0.0;
+    var facing: number = 1.0;
+    var glow: number = 0.0;
+    var flare_seen: number = 0.0;
+    var last: String = "";
+    var throws_left: number = 0.0;
+    var swallowed: number = 0.0;
+    var gone_for: number = 0.0;
+    var step: number = 0.0;
+    var next_coal: number = 0.0;
+    var near: number = 0.0;
+    var on_the_bar: bool = false;
+    // It does not lose its feet twice running.
+    var steady_until: number = 0.0;
+    // What it has in front of its shovel.
+    var load: number = 0.0;
+    // Where its door is, for what goes in at it, and whether it is holding it.
+    var door_x: number = 0.0;
+    var door_y: number = 0.0;
+    var holds: bool = false;
+
+    fn start() {
+        this.x = this.transform.position.x;
+        this.home_x = this.x;
+        this.floor_y = this.transform.position.y;
+        this.flare_seen = Run.flares;
+        Shift.clock = 0.0;
+        Shift.pours_until = -1.0;
+        as_it_was();
+        if Save.flag("stoker_lit", false) || Save.flag("warmed_stoker", false) {
+            // Whoever left before the end of it finds the end of it here.
+            Save.set_flag("warmed_stoker", true);
+            Shift.part = 4.0;
+            begin("home");
+        }
+        show();
+    }
+
+    // What has been pulled stays pulled; the rest of it is as it was.
+    fn as_it_was() {
+        Shift.part = 0.0;
+        Shift.belt = 0.0;
+        Shift.lit = 0.0;
+        Shift.inside = false;
+        Shift.warm = 0.0;
+        if Save.flag("belts_on", false) { Shift.warm = BELTS_AT; }
+        if Save.flag("been_swallowed", false) { Shift.warm = SWALLOWS_AT - 6.0; }
+    }
+
+    fn begin(doing: String) {
+        this.doing = doing;
+        this.since = 0.0;
+        this.before = -1.0;
+    }
+
+    // Once, as so many beats of what it does have gone by.
+    fn at(beats: number) -> bool { return this.before < beats * BEAT && this.since >= beats * BEAT; }
+    fn after(beats: number) -> bool { return this.since >= beats * BEAT; }
+
+    fn idle() -> bool { return this.doing == "shovel" || this.doing == "back" || this.doing == "notice" || this.doing == "hand" || this.doing == "wait"; }
+    fn done() -> bool { return this.doing == "catch" || this.doing == "to_work" || this.doing == "home" || this.doing == "hang" || this.doing == "sit"; }
+    // Nothing is to be done with it while it pulls the lever, or has its mouth full.
+    fn busy() -> bool { return this.doing == "to_lever" || this.doing == "pull" || this.doing == "full" || this.doing == "swallow"; }
+    fn in_the_room() -> bool { return Shift.inside || (Run.x > this.left && Run.x < this.right && Run.y < this.floor_y + 15.5 && Run.y > this.floor_y - 2.0); }
+
+    fn update(dt: number) {
+        if Run.leaving { return; }
+        this.before = this.since;
+        this.since += dt;
+        this.glow = max(0.0, this.glow - dt * 2.6);
+        this.vx = 0.0;
+        if this.doing == "home" || this.doing == "hang" || this.doing == "sit" {
+            at_work(dt);
+            show();
+            return;
+        }
+        let was = floor(Shift.clock / BAR);
+        Shift.clock += dt;
+        this.on_the_bar = floor(Shift.clock / BAR) != was;
+        if !done() {
+            keep_watch(dt);
+            felt_a_flare();
+        }
+        act(dt);
+        this.x = clamp(this.x + this.vx * dt, this.left + 1.8, this.right - 1.8);
+        tread(dt);
+        show();
+        if !Run.out && !Shift.inside { meet_the_hare(); }
+    }
+
+    // The hare may always go. It has work to get back to.
+    fn keep_watch(dt: number) {
+        if idle() && this.doing != "notice" && this.doing != "hand" && this.doing != "wait" { return; }
+        would_keep(this.home_x + 6.0, this.floor_y + 0.43);
+        if in_the_room() && !Ashes.flame {
+            this.gone_for = 0.0;
+            return;
+        }
+        this.gone_for += dt;
+        if this.gone_for < 0.8 { return; }
+        knock_off();
+    }
+
+    fn knock_off() {
+        Rime.on(World.find("rime-0")).up = false;
+        play_song(3.0);
+        clear_the_floor();
+        as_it_was();
+        begin("back");
+    }
+
+    fn clear_the_floor() {
+        for i in 0..COALS { DeadCoal.on(World.find("dead-coal-" + i.fixed(0))).crumble(); }
+        for i in 0..HEAPS { CoalHeap.on(World.find("heap-" + i.fixed(0))).crumble(); }
+    }
+
+    fn act(dt: number) {
+        if this.doing == "shovel" {
+            work(dt);
+        } else if this.doing == "notice" {
+            face_the_hare();
+            if after(5.0) {
+                Audio.play("audio/scrape.wav", 0.5);
+                begin("hand");
+            }
+        } else if this.doing == "hand" {
+            hand_it_over();
+        } else if this.doing == "wait" {
+            wait_for_it();
+        } else if this.doing == "look" {
+            face_the_hare();
+            if after(5.0) { begin("stand"); }
+        } else if this.doing == "stand" {
+            face_the_hare();
+            if abs(Run.x - this.x) > 9.0 { this.vx = this.facing * 3.2; }
+            if this.on_the_bar && after(1.5) { choose(); }
+        } else if this.doing == "scoop" {
+            if !after(1.5) { face_the_hare(); }
+            if after(2.7) { throw_coal(); }
+        } else if this.doing == "throw" {
+            if this.throws_left > 0.0 && after(1.0) {
+                this.throws_left -= 1.0;
+                Audio.play("audio/scrape.wav", 0.35);
+                begin("scoop");
+            } else if after(2.0) { begin("stand"); }
+        } else if this.doing == "raise" {
+            if !after(1.4) { face_the_hare(); }
+            if after(2.8) { slam(); }
+        } else if this.doing == "stuck" {
+            if after(4.0) { begin("stand"); }
+        } else if this.doing == "lower" {
+            if !after(1.5) { face_the_hare(); }
+            if after(3.0) {
+                Audio.play("audio/breath.wav", 0.5);
+                this.load = 0.0;
+                begin("plough");
+            }
+        } else if this.doing == "plough" {
+            plough(dt);
+        } else if this.doing == "open" {
+            if !after(2.0) { face_the_hare(); }
+            if after(3.0) {
+                Audio.play("audio/breath.wav", 0.6);
+                this.swallowed = 0.0;
+                begin("draw");
+            }
+        } else if this.doing == "draw" {
+            draw_in(5.2);
+            if after(9.0) { begin("stand"); }
+        } else if this.doing == "choke" {
+            if after(6.0) { begin("stand"); }
+        } else if this.doing == "bend" {
+            if after(3.0) { cough_up(); }
+        } else if this.doing == "cough" {
+            if after(6.0) { begin("stand"); }
+        } else if this.doing == "to_lever" {
+            walk_to(this.left + 3.4, 5.5, "pull", dt);
+        } else if this.doing == "pull" {
+            pull_it();
+        } else if this.doing == "gape" {
+            if !after(3.0) { face_the_hare(); }
+            if after(4.0) {
+                Audio.play("audio/roar.wav", 0.5);
+                begin("swallow");
+            }
+        } else if this.doing == "swallow" {
+            swallow(dt);
+        } else if this.doing == "full" {
+            if !Shift.inside { knock_off(); }
+        } else if this.doing == "back" {
+            walk_to(this.home_x, 4.5, "shovel", dt);
+        } else if this.doing == "catch" {
+            catch_light(dt);
+        } else if this.doing == "to_work" {
+            walk_to(this.home_x, 3.4, "home", dt);
+        }
+    }
+
+    // What there is to hear, a long way off: scoop, and in, and scoop.
+    fn work(dt: number) {
+        let far = (1.0 - abs(Run.x - this.x) / 74.0) * (1.0 - abs(Run.y - this.floor_y) / 74.0);
+        if abs(Run.x - this.x) < 74.0 && abs(Run.y - this.floor_y) < 74.0 {
+            if at(1.0) { Audio.play("audio/scrape.wav", 0.45 * far); }
+            if at(4.0) { Audio.play("audio/thud.wav", 0.5 * far); }
+            if at(6.0) { Audio.play("audio/tread.wav", 0.25 * far); }
+        }
+        if after(8.0) { begin("shovel"); }
+        if !in_the_room() || abs(Run.x - this.x) > 21.0 || Run.out { return; }
+        if Save.flag("belts_on", false) {
+            wake();
+            return;
+        }
+        Audio.play("audio/tread.wav", 0.5);
+        hush();
+        this.flare_seen = Run.flares;
+        this.gone_for = 0.0;
+        begin("notice");
+    }
+
+    // A shovel's worth, and put down where whoever it is can reach it.
+    fn hand_it_over() {
+        face_the_hare();
+        if !after(4.0) { return; }
+        Audio.play("audio/dash.wav", 0.25);
+        let from_x = this.x + this.facing * 2.0;
+        let there = from_x + clamp(Run.x - from_x - this.facing * 3.0, -13.0, 13.0);
+        coal_to(there, this.floor_y + 0.5, from_x, this.floor_y + 3.6, 1.0);
+        begin("wait");
+    }
+
+    // It has a shift to keep up with. It taps its shovel, and then harder.
+    fn wait_for_it() {
+        face_the_hare();
+        for i in 0..5 {
+            if at(6.0 + i * 4.0) { Audio.play("audio/tread.wav", 0.18 + i * 0.1); }
+        }
+        if at(20.0) { Audio.play("audio/wheeze.wav", 0.4); }
+        if after(26.0) || abs(Run.x - this.x) < 3.4 { wake(); }
+    }
+
+    fn walk_to(x: number, speed: number, then: String, dt: number) {
+        let off = x - this.x;
+        if abs(off) < 0.12 {
+            this.x = x;
+            if then != "pull" { this.facing = 1.0; }
+            if then == "home" { Audio.play("audio/hinge.wav", 0.5); }
+            begin(then);
+            return;
+        }
+        this.facing = sign(off);
+        this.vx = clamp(off / dt, -speed, speed);
+    }
+
+    fn face_the_hare() {
+        if abs(Run.x - this.x) < 0.4 { return; }
+        if Run.x > this.x { this.facing = 1.0; } else { this.facing = -1.0; }
+    }
+
+    // Heavy, and the floor is iron.
+    fn tread(dt: number) {
+        if this.vx == 0.0 {
+            this.step = 0.0;
+            return;
+        }
+        for i in 0..HEAPS {
+            let heap = CoalHeap.on(World.find("heap-" + i.fixed(0)));
+            if heap.size > 0.0 && heap.fuse < 0.0 && abs(heap.x - this.x - this.facing * 1.6) < 1.2 {
+                if this.doing == "plough" { this.load += heap.size; }
+                heap.crumble();
+            }
+        }
+        let before = this.step;
+        this.step += abs(this.vx) * dt / 1.5;
+        if floor(before) == floor(this.step) && before > 0.0 { return; }
+        Audio.play("audio/tread.wav", 0.4);
+        Run.shake = max(Run.shake, 0.16);
+        Effects.emit(World.find("stoker-dust"), 5.0);
+    }
+
+    // The whistle goes.
+    fn wake() {
+        face_the_hare();
+        Audio.play("audio/clang.wav", 0.7);
+        play_song(16.0);
+        Run.shake = max(Run.shake, 0.4);
+        Rime.on(World.find("rime-0")).up = true;
+        this.flare_seen = Run.flares;
+        this.gone_for = 0.0;
+        this.last = "";
+        this.steady_until = 0.0;
+        Shift.clock = 0.0;
+        Shift.part = 1.0;
+        if Save.flag("belts_on", false) { Shift.part = 2.0; }
+        begin("look");
+    }
+
+    fn choose() {
+        if Shift.part == 1.0 && Shift.warm >= BELTS_AT {
+            begin("to_lever");
+            return;
+        }
+        if Shift.warm >= SWALLOWS_AT {
+            if this.last != "gape" {
+                this.last = "gape";
+                Audio.play("audio/hinge.wav", 0.7);
+                begin("gape");
+                return;
+            }
+        }
+        let off = abs(Run.x - this.x);
+        let lot = Random.range(0.0, 1.0);
+        var next: String = "scoop";
+        if this.last != "" {
+            if off < 5.0 && lot < 0.6 {
+                next = "raise";
+            } else if lot > 0.76 && Shift.warm >= 2.0 {
+                next = "open";
+            } else if lot > 0.5 && off > 6.0 {
+                next = "lower";
+            } else if Shift.part == 2.0 && lot < 0.16 {
+                next = "bend";
+            }
+            // Not the same thing twice, but for its work.
+            if next == this.last && next != "scoop" { next = "scoop"; }
+        } else if Shift.part == 2.0 {
+            // Straight down the hall with it.
+            next = "lower";
+        }
+        this.last = next;
+        this.throws_left = 1.0;
+        if Shift.part == 2.0 { this.throws_left = 2.0; }
+        if next == "scoop" { Audio.play("audio/scrape.wav", 0.5); }
+        if next == "raise" { Audio.play("audio/tread.wav", 0.4); }
+        if next == "open" { Audio.play("audio/hinge.wav", 0.5); }
+        if next == "bend" { Audio.play("audio/wheeze.wav", 0.6); }
+        if next == "lower" { Audio.play("audio/scrape.wav", 0.7); }
+        begin(next);
+    }
+
+    // The next coal there is, thrown so as to come down there, then.
+    fn coal_to(x: number, y: number, from_x: number, from_y: number, time: number) {
+        let coal = DeadCoal.on(World.find("dead-coal-" + this.next_coal.fixed(0)));
+        this.next_coal = (this.next_coal + 1.0) % COALS;
+        let to_x = clamp(x, this.left + 0.6, this.right - 0.6);
+        coal.go(from_x, from_y, (to_x - from_x) / time, (y - from_y + 0.5 * COAL_FALLS * time * time) / time, this.floor_y, this.left, this.right);
+    }
+
+    // It comes down on a beat, two or three or four of them on.
+    fn throw_coal() {
+        Audio.play("audio/dash.wav", 0.35);
+        let from_x = this.x + this.facing * 2.0;
+        let time = clamp(ceil(abs(Run.x - from_x) * 0.075 / BEAT), 2.0, 4.0) * BEAT;
+        coal_to(Run.x, this.floor_y + 0.5, from_x, this.floor_y + 3.6, time);
+        begin("throw");
+    }
+
+    fn slam() {
+        let at = this.x + this.facing * 2.6;
+        Audio.play("audio/clang.wav", 0.6);
+        Run.shake = max(Run.shake, 0.6);
+        Effects.emit(World.find("stoker-dust"), 20.0);
+        if hare_within(at, this.floor_y + 0.9, 1.3, 0.9) && !Run.spared && !Run.blue { Hare.on(World.find("hare")).knocked(this.x); }
+        FrostRun.on(World.find("ash-run-0")).go(at + 0.6, this.floor_y, 1.0, this.left, this.right);
+        FrostRun.on(World.find("ash-run-1")).go(at - 0.6, this.floor_y, -1.0, this.left, this.right);
+        begin("stuck");
+    }
+
+    // The shovel down, and all that is on the floor before it.
+    fn plough(dt: number) {
+        this.vx = this.facing * 11.5;
+        Effects.emit(World.find("stoker-dust"), 1.0);
+        let end = this.x + this.facing * 0.4;
+        if !after(9.0) && end > this.left + 3.0 && end < this.right - 3.0 { return; }
+        this.vx = 0.0;
+        Run.shake = max(Run.shake, 0.45);
+        Audio.play("audio/clang.wav", 0.45);
+        // And over its shoulder with it.
+        let many = min(5.0, 1.0 + this.load);
+        for i in 0..many { coal_to(this.x - this.facing * (4.0 + i * 3.4), this.floor_y + 0.5, this.x + this.facing * 1.6, this.floor_y + 2.0, (3.0 + i % 3.0) * BEAT); }
+        begin("stuck");
+    }
+
+    // It is short of breath. Everything loose goes to it.
+    fn draw_in(pull: number) {
+        let off = Run.x - this.door_x;
+        if in_the_room() && off * this.facing > -0.5 && !Run.out && !Run.home && !Run.spared {
+            Hare.on(World.find("hare")).drawn(-this.facing * pull);
+            if this.doing == "draw" && hare_within(this.door_x, this.door_y - 0.9, 0.5, 1.2) && !Run.blue { Hare.on(World.find("hare")).knocked(this.x); }
+        }
+        Effects.emit(World.find("stoker-draw"), 1.0);
+    }
+
+    fn cough_up() {
+        Audio.play("audio/clang.wav", 0.4);
+        Audio.play("audio/whump.wav", 0.6);
+        Run.shake = max(Run.shake, 0.5);
+        Effects.emit(World.find("stoker-dust"), 14.0);
+        let apart: number = 3.6;
+        let shift = Random.range(-0.4, 0.4) * apart;
+        for i in 0..6 {
+            coal_to(Run.x + (i - 2.5) * apart + shift, this.floor_y + 0.5, this.x - this.facing * 0.4, this.floor_y + 5.4, (5.0 + (i % 3.0)) * BEAT);
+        }
+        begin("cough");
+    }
+
+    // The whole hall was only waiting for it.
+    fn pull_it() {
+        this.facing = -1.0;
+        if at(3.0) {
+            Audio.play("audio/clang.wav", 0.8);
+            Audio.play("audio/roar.wav", 0.3);
+            Run.shake = max(Run.shake, 0.9);
+            Shift.part = 2.0;
+            Shift.clock = 0.0;
+            this.steady_until = 0.0;
+            Save.set_flag("belts_on", true);
+        }
+        if after(8.0) {
+            this.last = "";
+            begin("stand");
+        }
+    }
+
+    // It has fed this furnace for as long as it can remember, and here is
+    // something that burns.
+    fn swallow(dt: number) {
+        face_the_hare();
+        draw_in(9.0);
+        let off = abs(Run.x - this.x);
+        if off > 2.0 { this.vx = this.facing * 4.4; }
+        if off < 3.4 && Run.y < this.floor_y + 5.0 && !Run.out && !Run.spared && in_the_room() {
+            take_it();
+            return;
+        }
+        if after(14.0) { begin("stand"); }
+    }
+
+    fn take_it() {
+        Audio.play("audio/clang.wav", 0.8);
+        Audio.play("audio/scrape.wav", 0.6);
+        Run.shake = max(Run.shake, 0.8);
+        Rime.on(World.find("rime-0")).up = false;
+        clear_the_floor();
+        Save.set_flag("been_swallowed", true);
+        Hud.on(World.find("hud")).darken(1.0);
+        Shift.inside = true;
+        Shift.part = 3.0;
+        Shift.belt = 0.0;
+        begin("full");
+        Furnace.on(World.find("furnace")).let_in();
+    }
+
+    // And here it comes out again, and not by the way it went in.
+    fn let_out() {
+        Shift.inside = false;
+        Shift.part = 4.0;
+        Hud.on(World.find("hud")).darken(1.0);
+        Hare.on(World.find("hare")).put(this.x + this.facing * 2.6, this.floor_y + 1.4, this.facing * 9.0, 7.0);
+        catches();
+    }
+
+    // --- What warms it ----------------------------------------------------
+
+    fn felt_a_flare() {
+        if Shift.inside || Run.flares == this.flare_seen || !flared(this.x, this.floor_y + 2.1, 1.2, 2.0) { return; }
+        this.flare_seen = Run.flares;
+        var away: number = 6.0;
+        if Run.x < this.x { away = -6.0; }
+        Hare.on(World.find("hare")).off_the_flare(away);
+        CinderTaken.emit(Run.flare_x, Run.flare_y);
+        let open = (this.doing == "draw" && (Run.x - this.x) * this.facing > 0.0) || this.doing == "choke";
+        if open && this.swallowed < 3.0 {
+            fed(1.0);
+            this.swallowed += 1.0;
+            if this.swallowed >= 3.0 && this.doing == "draw" {
+                begin("choke");
+                this.since = 2.0 * BEAT;
+            }
+            return;
+        }
+        // On iron, it is only a noise.
+        Audio.play("audio/clang.wav", 0.18);
+        if idle() && this.doing != "back" { wake(); }
+    }
+
+    // Something alight has gone in at the door.
+    fn fed(much: number) {
+        if done() || busy() { return; }
+        this.glow = 1.0;
+        Run.shake = max(Run.shake, 0.3);
+        Audio.play("audio/warmed.wav", 0.6);
+        Effects.emit(World.find("stoker-warmth"), 14.0);
+        // One part of it at a time.
+        var most: number = BELTS_AT;
+        if Shift.part == 2.0 { most = SWALLOWS_AT; }
+        Shift.warm = min(most, Shift.warm + much);
+        if idle() { wake(); }
+    }
+
+    // Blown up beside it, or poured over it: its door flies open.
+    fn staggered() {
+        if done() || busy() || idle() || this.doing == "gape" || Shift.clock < this.steady_until || Shift.warm >= SWALLOWS_AT { return; }
+        this.steady_until = Shift.clock + 9.0;
+        Audio.play("audio/hinge.wav", 0.6);
+        Audio.play("audio/wheeze.wav", 0.6);
+        Run.shake = max(Run.shake, 0.5);
+        this.swallowed = 0.0;
+        this.last = "";
+        begin("choke");
+    }
+
+    fn catches() {
+        Rime.on(World.find("rime-0")).up = false;
+        hush();
+        clear_the_floor();
+        Audio.play("audio/roar.wav", 0.6);
+        Run.shake = max(Run.shake, 0.8);
+        Effects.emit(World.find("stoker-warmth"), 60.0);
+        this.glow = 1.0;
+        begin("catch");
+    }
+
+    fn catch_light(dt: number) {
+        this.near += dt;
+        if this.near > 0.06 {
+            this.near = 0.0;
+            Effects.emit(World.find("stoker-warmth"), 3.0);
+        }
+        if this.since < 2.2 { return; }
+        this.near = 0.0;
+        Audio.play("audio/heart.wav", 0.5);
+        Save.set_flag("warmed_stoker", true);
+        play_song(9.0);
+        begin("to_work");
+    }
+
+    // At its place, with the door open. Whoever is by it is by a fire. Once
+    // the works run, there is nothing left to do, and it does it.
+    fn at_work(dt: number) {
+        this.x = this.home_x;
+        this.facing = 1.0;
+        if !fire_lit(FURNACE) { return; }
+        if this.doing == "home" && this.since > 7.0 {
+            Audio.play("audio/clang.wav", 0.3);
+            begin("hang");
+        }
+        if this.doing == "hang" && this.since > 1.4 {
+            Audio.play("audio/tread.wav", 0.5);
+            Audio.play("audio/wheeze.wav", 0.3);
+            Run.shake = max(Run.shake, 0.2);
+            Effects.emit(World.find("stoker-dust"), 10.0);
+            begin("sit");
+        }
+        this.glow = 0.0;
+        let by = hare_within(this.x + 1.0, this.floor_y + 1.0, 2.0, 1.2) && Run.grounded && abs(Run.vx) < 0.5;
+        if !by {
+            this.near = max(0.0, this.near - dt * 1.6);
+            return;
+        }
+        let before = this.near;
+        this.near = min(1.0, this.near + dt * 1.6);
+        if before >= 0.6 || this.near < 0.6 { return; }
+        Audio.play("audio/lamp.wav", 0.35);
+        rest_at(Run.x, this.floor_y + 0.43);
+    }
+
+    fn meet_the_hare() {
+        if done() || idle() || busy() || this.doing == "choke" || this.doing == "draw" || this.doing == "gape" { return; }
+        // Bent to the shovel, it can be got over.
+        var tall: number = 3.3;
+        if this.doing == "plough" { tall = 2.4; }
+        if !hare_within(this.x, this.floor_y + tall * 0.5, 0.9, tall * 0.5) || Run.home || Run.spared || Run.blue { return; }
+        let hare = Hare.on(World.find("hare"));
+        if Run.vy < 0.5 && Run.y > this.floor_y + tall - 0.2 {
+            hare.thrown(12.0, 16.0);
+            Audio.play("audio/clang.wav", 0.25);
+            return;
+        }
+        hare.knocked(this.x);
+    }
+
+    fn show() {
+        var trembling: number = 0.0;
+        if this.doing == "catch" || this.doing == "bend" || this.doing == "full" || this.doing == "gape" { trembling = sin(this.since * 70.0) * 0.05; }
+        if (this.doing == "raise" || this.doing == "lower") && after(1.6) { trembling = sin(this.since * 90.0) * 0.03; }
+        this.transform.position.x = this.x + trembling;
+        this.transform.position.y = this.floor_y;
+        this.transform.scale.x = this.facing;
+        this.door_x = this.x + this.facing * DOOR_OUT;
+        this.door_y = this.floor_y + DOOR_UP;
+        this.holds = this.doing == "home" || this.doing == "hang" || this.doing == "sit";
+        Shift.ploughs = this.doing == "plough";
+        Shift.draws = this.doing == "draw" || this.doing == "open";
+        Shift.stunned = this.doing == "choke" && this.swallowed < 3.0 && !after(4.0);
+        Shift.warns = this.doing == "lower" || this.doing == "raise";
+        World.find("shovel-hung").sprite.tint.a = 0.0;
+        if this.doing == "sit" { World.find("shovel-hung").sprite.tint.a = 1.0; }
+        var warmth = Shift.warm / SWALLOWS_AT;
+        if done() { warmth = 1.0; }
+        this.sprite.color_offset = Color(this.glow * 0.5, this.glow * 0.3, this.glow * 0.1, 0.0);
+        this.light2d.intensity = 0.5 + warmth * 0.9 + this.glow * 1.6;
+        this.light2d.color = Color(lerp(0.55, 1.0, warmth), lerp(0.8, 0.66, warmth), lerp(1.0, 0.34, warmth), 1.0);
+        var stage: String = "cold-";
+        if Shift.warm >= BELTS_AT { stage = "half-"; }
+        // Holding the door, it has burnt low again, waiting.
+        if done() && this.doing != "catch" { stage = "warm-"; }
+        if this.doing == "home" && !fire_lit(FURNACE) { stage = "half-"; }
+        Animation.play(this.entity, stage + pose());
+    }
+
+    fn pose() -> String {
+        if this.doing == "plough" || this.doing == "lower" { return "plough"; }
+        if this.vx != 0.0 && this.doing != "swallow" { return "walk"; }
+        if this.doing == "choke" || this.doing == "bend" { return "bend"; }
+        if this.doing == "hand" { return "scoop"; }
+        if this.doing == "wait" || this.doing == "full" { return "stand"; }
+        if this.doing == "gape" { return "open"; }
+        if this.doing == "swallow" { return "draw"; }
+        if this.doing == "pull" {
+            if after(3.0) { return "stuck"; }
+            return "raise";
+        }
+        if this.doing == "hang" { return "raise"; }
+        if this.doing == "notice" || this.doing == "look" || this.doing == "catch" || this.doing == "to_work" || this.doing == "to_lever" || this.doing == "back" { return "stand"; }
+        return this.doing;
+    }
+
+    // Somewhere on the floor there is a coal more: on what is there, or beside it.
+    fn pile_up(x: number, many: number) {
+        var free: CoalHeap = null;
+        var oldest: CoalHeap = null;
+        for i in 0..HEAPS {
+            let heap = CoalHeap.on(World.find("heap-" + i.fixed(0)));
+            if heap.size > 0.0 && heap.fuse < 0.0 && abs(heap.x - x) < 2.0 {
+                heap.grow(many);
+                return;
+            }
+            if heap.size == 0.0 { free = heap; }
+            if heap.fuse < 0.0 && (oldest == null || heap.since > oldest.since) { oldest = heap; }
+        }
+        if free == null {
+            if oldest == null { return; }
+            oldest.crumble();
+            free = oldest;
+        }
+        free.heaped(clamp(x, this.left + 1.6, this.right - 1.6), many, this.floor_y);
+    }
+}
+
+// A dead coal. It is only heavy, until somebody lights it.
+script DeadCoal {
+    // Nought for not there, one in the air, two alight, and on its way.
+    var state: number = 0.0;
+    var since: number = 0.0;
+    var vx: number = 0.0;
+    var vy: number = 0.0;
+    var floor_y: number = 0.0;
+    var left: number = 0.0;
+    var right: number = 0.0;
+    var from_x: number = 0.0;
+    var from_y: number = 0.0;
+    var takes: number = 0.4;
+    var worth: number = 2.0;
+
+    fn go(x: number, y: number, vx: number, vy: number, floor_y: number, left: number, right: number) {
+        this.transform.position.x = x;
+        this.transform.position.y = y;
+        this.vx = vx;
+        this.vy = vy;
+        this.floor_y = floor_y;
+        this.left = left;
+        this.right = right;
+        become(1.0);
+    }
+
+    fn become(state: number) {
+        this.state = state;
+        this.since = 0.0;
+        if state == 2.0 { Animation.play(this.entity, "lit"); } else { Animation.play(this.entity, "dead"); }
+        if state == 2.0 { this.light2d.intensity = 1.6; } else { this.light2d.intensity = 0.35; }
+        this.sprite.tint.a = 1.0;
+    }
+
+    // Alight, from there, and back to where it came from.
+    fn send_back(x: number, y: number, worth: number) {
+        this.transform.position.x = x;
+        this.transform.position.y = y;
+        this.from_x = x;
+        this.from_y = y;
+        this.worth = worth;
+        this.takes = clamp(0.24 + abs(x - Stoker.on(World.find("stoker")).door_x) * 0.028, 0.28, 0.7);
+        become(2.0);
+    }
+
+    fn crumble() {
+        if this.state == 0.0 { return; }
+        this.state = 0.0;
+        Effects.emit(this.entity, 10.0);
+        this.transform.position.y = -400.0;
+    }
+
+    fn update(dt: number) {
+        if this.state == 0.0 { return; }
+        this.since += dt;
+        if this.state == 2.0 {
+            home_in();
+            return;
+        }
+        let p = this.transform.position;
+        if flared(p.x, p.y, 0.45, 0.45) {
+            Hare.on(World.find("hare")).off_the_flare(0.0);
+            Audio.play("audio/lamp.wav", 0.5);
+            Effects.emit(this.entity, 14.0);
+            send_back(p.x, p.y, 2.0);
+            return;
+        }
+        fly(dt);
+    }
+
+    fn fly(dt: number) {
+        this.vy -= COAL_FALLS * dt;
+        this.transform.position.x = clamp(this.transform.position.x + this.vx * dt, this.left + 0.4, this.right - 0.4);
+        this.transform.position.y += this.vy * dt;
+        this.transform.rotation_z -= this.vx * dt * 0.9;
+        let p = this.transform.position;
+        if hare_within(p.x, p.y, 0.24, 0.24) && !Run.spared && !Run.blue && !Run.home {
+            Hare.on(World.find("hare")).knocked(p.x);
+            Audio.play("audio/shatter.wav", 0.2);
+            crumble();
+            return;
+        }
+        if p.y > this.floor_y + 0.42 { return; }
+        Audio.play("audio/thud.wav", 0.3);
+        Effects.emit(this.entity, 5.0);
+        let x = p.x;
+        crumble();
+        if !Shift.inside { Stoker.on(World.find("stoker")).pile_up(x, 1.0); }
+    }
+
+    // In the furnace there is no door to go back to, but there is a bed.
+    fn home_in() {
+        let stoker = Stoker.on(World.find("stoker"));
+        var to_x = stoker.door_x;
+        var to_y = stoker.door_y;
+        if Shift.inside {
+            to_x = Furnace.on(World.find("furnace")).next_x;
+            to_y = Furnace.on(World.find("furnace")).next_y;
+        }
+        let u = min(1.0, this.since / this.takes);
+        this.transform.position.x = lerp(this.from_x, to_x, u);
+        this.transform.position.y = lerp(this.from_y, to_y, u) + 4.0 * u * (1.0 - u) * 1.7;
+        this.transform.rotation_z += 0.3;
+        Effects.emit(this.entity, 1.0);
+        if u < 1.0 { return; }
+        crumble();
+        if Shift.inside { Furnace.on(World.find("furnace")).fed(); } else { stoker.fed(this.worth); }
+    }
+}
+
+// What has been thrown and not lit. It is in the way, it can be stood on, and
+// it is a good deal of coal.
+script CoalHeap {
+    @export let number: number = 0.0;
+    var size: number = 0.0;
+    var x: number = 0.0;
+    var floor_y: number = 0.0;
+    var since: number = 0.0;
+    var risen: number = 0.0;
+    var fuse: number = -1.0;
+
+    fn heaped(x: number, many: number, floor_y: number) {
+        this.x = x;
+        this.floor_y = floor_y;
+        this.risen = 0.0;
+        this.size = 0.0;
+        this.fuse = -1.0;
+        this.since = 0.0;
+        grow(many);
+    }
+
+    fn grow(many: number) {
+        this.size = min(3.0, this.size + many);
+        Animation.play(this.entity, "dead");
+    }
+
+    fn crumble() {
+        if this.size == 0.0 { return; }
+        this.size = 0.0;
+        this.fuse = -1.0;
+        this.light2d.intensity = 0.0;
+        Effects.emit(this.entity, 14.0);
+        this.transform.position.y = -400.0;
+    }
+
+    fn update(dt: number) {
+        if this.size == 0.0 { return; }
+        this.since += dt;
+        // It comes up out of the floor as it grows: this much of it at a time.
+        this.risen = lerp(this.risen, this.size / 3.0, 1.0 - exp(-14.0 * dt));
+        if on_the_belt(this.x) { this.x += Shift.belt * dt; }
+        var y = this.floor_y - 1.6 + this.risen * 1.6;
+        if this.fuse >= 0.0 { y += sin(this.fuse * 90.0) * 0.03; }
+        this.transform.position.x = this.x;
+        this.transform.position.y = y;
+        // What runs along the floor stops at it.
+        for i in 0..2 {
+            let run = World.find("ash-run-" + i.fixed(0));
+            if abs(run.transform.position.x - this.x) < 1.2 && abs(run.transform.position.y - this.floor_y) < 1.0 { FrostRun.on(run).break_up(); }
+        }
+        if this.fuse < 0.0 {
+            this.light2d.intensity = 0.25 + sin(this.since * 3.0) * 0.1;
+            if flared(this.x, this.floor_y + this.risen * 0.8, 1.0, 0.6) { catch_light(); }
+            return;
+        }
+        this.fuse += dt;
+        this.light2d.intensity = 1.2 + this.fuse * 3.0;
+        Effects.emit(this.entity, 1.0);
+        if this.fuse >= 2.0 * BEAT { blow(); }
+    }
+
+    fn catch_light() {
+        this.fuse = 0.0;
+        Hare.on(World.find("hare")).off_the_flare(0.0);
+        Audio.play("audio/lamp.wav", 0.5);
+        Audio.play("audio/kindle.wav", 0.5);
+        Animation.play(this.entity, "lit");
+    }
+
+    // Fire does a hare no harm. It does throw it.
+    fn blow() {
+        let many = this.size;
+        let x = this.x;
+        let stoker = Stoker.on(World.find("stoker"));
+        Audio.play("audio/whump.wav", 0.5 + many * 0.12);
+        Run.shake = max(Run.shake, 0.3 + many * 0.15);
+        Effects.emit(World.find("heap-blast"), 20.0 * many);
+        World.find("heap-blast").transform.position.x = x;
+        World.find("heap-blast").transform.position.y = this.floor_y + 0.6;
+        Effects.emit(World.find("heap-blast"), 20.0 * many);
+        crumble();
+        if hare_within(x, this.floor_y + 1.0, 1.4 + many * 0.3, 1.6) { Hare.on(World.find("hare")).thrown(13.0 + many, 17.0 + many); }
+        for i in 0..many { DeadCoal.on(World.find("dead-coal-" + (stoker.next_coal + i) % COALS)).send_back(x + (i - 1.0) * 0.6, this.floor_y + 0.8 + i * 0.4, 1.5); }
+        stoker.next_coal = (stoker.next_coal + many) % COALS;
+        if abs(stoker.x - x) < 2.6 + many * 0.7 { stoker.staggered(); }
+    }
+}

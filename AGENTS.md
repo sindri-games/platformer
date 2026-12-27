@@ -30,8 +30,10 @@ how it is made.
   fight has parts, and each part changes what the place is: the dog is tied, then
   loose, then only its eyes in a storm; the quilt is whole, then forty patches
   that make things of themselves, then the room (`quilt.decay` says when,
-  `patches.decay` how). What has been broken stays broken through a fall, and is
-  saved for that: `dog_loose`, `quilt_apart`. It is hard by what comes together, never
+  `patches.decay` how); the stoker works its shift in time with the song, then
+  pulls the lever and the hall works too, then it is climbed from the inside
+  (`stoker.decay`, `hall.decay`, and `Shift` for what they share). What has been broken stays broken through a fall, and is
+  saved for that: `dog_loose`, `quilt_apart`, `belts_on`, `been_swallowed`. It is hard by what comes together, never
   by taking longer. There is something of it before, seen or heard, and after it
   the music stops and the place stays as it was left. `tests/the_dog.rs`,
   `the_quilt.rs` and `the_stoker.rs` play them by watching, as a person would. `the_fall.rs`
@@ -40,6 +42,10 @@ how it is made.
   everything there keeps one breath, `BREATH` in `tools/levels.py`, `BREATHS` in
   `peak.decay` and again in `src/sim.rs`, and each of the three helpers has a
   way round for whoever left them frozen. `journey.txt` goes up both ways.
+- **What is only for the blue flame has bars.** A dash that is all flame goes
+  through `bars` and through blows; nothing else does, and the first dash saves
+  nobody from spikes or needles. `bars` in `levels/*.txt`, `Bars` in
+  `gates.decay`, and `pass_ahead` in `src/sim.rs` are the same rule three times.
 - **Each place has its own small enemies.** `assets/scripts/foes.decay` is what
   they do, `tools/foes.py` their pictures, `foe` in `levels/*.txt` where they are.
   Each was doing something when it froze, tells what it is about to do before it

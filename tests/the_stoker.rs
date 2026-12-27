@@ -30,44 +30,82 @@ fn towards(from: f32, to: f32) -> i8 {
     if to > from { 1 } else { -1 }
 }
 
-/// Keeps well off it, lights what comes near enough and what is lying about,
-/// jumps what runs along the floor, and never flares at the iron.
-fn work_the_shift(run: &mut Run, seconds: u32) -> bool {
-    let mut was = [[0.0_f32; 2]; 9];
-    let (mut jump_for, mut flared) = (0, 0);
-    for step in 0..seconds * 60 {
-        if run.flag("warmed_stoker") {
-            return true;
-        }
+/// Somebody at their first shift: what they saw last, and what they are at.
+#[derive(Default)]
+struct Hand {
+    was: [[f32; 2]; 9],
+    jump_for: u32,
+    rest: u32,
+    on: usize,
+}
+
+impl Hand {
+    /// What is coming down, or running along the floor, or being poured, is
+    /// dealt with first; then whatever is lying about, or the open door.
+    fn shift(&mut self, run: &Run) -> Pad {
         let [x, y] = run.hare();
         let it = place(run, "stoker")[0];
+        let off = (it - x).abs();
         let away = -towards(x, it);
         let mut pad = Pad::default();
-        let off = (it - x).abs();
+        self.rest = self.rest.saturating_sub(1);
         if off < 7.0 {
             pad.x = away;
         } else if off > 10.0 {
             pad.x = -away;
         }
-        // Cornered, it is better to go over.
+        if run.board("Shift.stunned") > 0.5 && self.jump_for == 0 {
+            // Its door is open, and it is not looking.
+            pad.x = if off > 2.6 { -away } else { 0 };
+            pad.flare = off < 3.2 && self.rest == 0;
+        } else {
+            self.stoop(run, &mut pad, it);
+        }
+        for i in 0..2 {
+            let at = place(run, &format!("ash-run-{i}"));
+            if at[1] > 0.0 && (at[0] - x).abs() < 2.4 && self.jump_for == 0 && y < FLOOR + 0.6 {
+                self.jump_for = 20;
+            }
+        }
+        if run.board("Shift.ploughs") > 0.5 && self.jump_for == 0 && off < 6.5 {
+            self.jump_for = 26;
+        }
+        if run.board("Shift.ploughs") > 0.5 && off < 7.0 {
+            pad.x = -away;
+        }
+        if run.board("Shift.draws") > 0.5 || run.board("Shift.warns") > 0.5 && off < 9.0 {
+            pad.x = away;
+        }
+        let pour = run.board("Shift.pours_x") - x;
+        if run.board("Shift.pours_until") > run.shared("clock") && pour.abs() < 2.2 {
+            pad.x = -towards(0.0, pour);
+        }
         if x > ROOM[1] - 1.2 && pad.x > 0 || x < ROOM[0] + 1.2 && pad.x < 0 {
             pad.x = 0;
-        }
-        let mut lying: Option<f32> = None;
-        for (i, last) in was.iter_mut().enumerate() {
-            let at = place(run, &format!("dead-coal-{i}"));
-            let speed = [(at[0] - last[0]) * 60.0, (at[1] - last[1]) * 60.0];
-            *last = at;
-            if at[1] < FLOOR - 1.0 {
-                continue;
+            // Cornered, it is better to go over.
+            if off < 4.5 && self.jump_for == 0 {
+                self.jump_for = 30;
             }
+        }
+        if self.jump_for > 0 {
+            self.jump_for -= 1;
+            pad.jump = self.jump_for > 0;
+            if off < 5.0 {
+                pad.x = -away;
+            }
+        }
+        pad
+    }
+
+    /// Lights what is in the air above, and what is lying on the floor.
+    fn stoop(&mut self, run: &Run, pad: &mut Pad, it: f32) {
+        let [x, y] = run.hare();
+        for i in 0..9 {
+            let at = place(run, &format!("dead-coal-{i}"));
+            let falls = at[1] < self.was[i][1];
+            self.was[i] = at;
             let (dx, dy) = (at[0] - x, at[1] - y);
-            if at[1] < FLOOR + 0.5 {
-                if lying.is_none_or(|l| dx.abs() < (l - x).abs()) {
-                    lying = Some(at[0]);
-                }
-            } else if speed[1] < 0.0 && dx.abs() < 2.2 && dy < 2.6 && step > flared + 20 {
-                // In the air, and coming down here.
+            if at[1] > FLOOR && falls && dx.abs() < 2.2 && dy < 2.6 && self.rest == 0 {
                 pad.y = i8::from(dy > 1.0);
                 pad.x = if dx.abs() > 0.5 || dy < 1.0 {
                     towards(0.0, dx)
@@ -77,44 +115,161 @@ fn work_the_shift(run: &mut Run, seconds: u32) -> bool {
                 pad.flare = true;
             }
         }
-        if let (Some(at), false) = (lying, pad.flare) {
-            let dx = at - x;
-            if (at - it).abs() > 3.0 && dx.abs() < 9.0 {
-                pad.x = towards(0.0, dx);
-                if dx.abs() < 1.7 && step > flared + 20 {
-                    pad.flare = true;
-                }
-            }
-        }
         if pad.flare {
-            flared = step;
+            self.rest = 20;
+            return;
         }
-        for i in 0..2 {
-            let run_at = place(run, &format!("ash-run-{i}"));
-            if run_at[1] > 0.0 && (run_at[0] - x).abs() < 2.4 && jump_for == 0 && y < FLOOR + 0.6 {
-                jump_for = 20;
+        let heap = (0..5)
+            .map(|i| place(run, &format!("heap-{i}")))
+            .filter(|at| at[1] > 0.0 && (at[0] - it).abs() < 9.0)
+            .map(|at| at[0] - x)
+            .min_by(|a, b| a.abs().total_cmp(&b.abs()));
+        if let Some(dx) = heap
+            && dx.abs() < 9.0
+        {
+            pad.x = towards(0.0, dx);
+            if dx.abs() < 1.9 && self.rest == 0 && y < FLOOR + 1.0 {
+                pad.flare = true;
+                self.rest = 30;
             }
-        }
-        if jump_for > 0 {
-            jump_for -= 1;
-            pad.jump = jump_for > 0;
-        }
-        run.hold(pad);
-        run.advance();
-        if run.shared("leaving") > 0.5 {
-            return false;
         }
     }
-    false
+
+    /// Up through the grates, from bed to bed, and past what comes down.
+    fn climb(&mut self, run: &Run) -> Pad {
+        let [x, y] = run.hare();
+        let mut pad = Pad::default();
+        self.rest = self.rest.saturating_sub(1);
+        // The ledges there are, by their tops, and where to be on each.
+        let way = [
+            (25.0, 119.0),
+            (28.0, 112.6),
+            (31.0, 117.4),
+            (34.0, 112.6),
+            (37.0, 117.4),
+            (40.0, 114.0),
+        ];
+        let lit = run.board("Shift.lit");
+        let bed = [(25.0, 120.5), (31.0, 119.5), (34.0, 110.0), (40.0, 113.5)]
+            [[0.5, 1.5, 2.5].iter().filter(|n| lit > **n).count()];
+        let grounded = run.shared("grounded") > 0.5;
+        if grounded {
+            self.on = way.iter().rposition(|l| y > l.0 + 0.2).unwrap_or(0);
+        }
+        let on = self.on;
+        if (y - 0.43 - bed.0).abs() < 0.6 && grounded {
+            if (bed.1 - x).abs() > 1.6 {
+                pad.x = towards(x, bed.1);
+            } else if self.rest == 0 {
+                pad.flare = true;
+                self.rest = 24;
+            }
+            return pad;
+        }
+        if on + 1 < way.len() {
+            let to = way[on + 1].1;
+            pad.x = if (to - x).abs() > 0.4 {
+                towards(x, to)
+            } else {
+                0
+            };
+            // From the edge of what it is on, and not into what is coming down.
+            let edge = if to > x { 113.6 } else { 116.4 };
+            let beat = run.board("Shift.clock") / 0.27 % 12.0;
+            let ash = beat > 0.4 && beat < 8.0;
+            let there = on.is_multiple_of(2) && x > 116.0 || on % 2 == 1 && x < 114.0;
+            if grounded && there && (x - edge).abs() < 0.5 {
+                if ash {
+                    pad.x = 0;
+                } else if self.jump_for == 0 {
+                    self.jump_for = 26;
+                }
+            } else if grounded && !there {
+                // The wrong side of it, on the floor.
+                let side = if on.is_multiple_of(2) { 1 } else { -1 };
+                pad.x = if ash && (x - 115.0).abs() > 1.2 {
+                    0
+                } else {
+                    side
+                };
+            }
+        }
+        if self.jump_for > 0 {
+            self.jump_for -= 1;
+            pad.jump = self.jump_for > 2;
+        }
+        pad
+    }
+}
+
+/// Which part of it they got to: five is out at the other end.
+fn work_the_shift(run: &mut Run, seconds: u32) -> f32 {
+    let mut hand = Hand::default();
+    for _ in 0..seconds * 60 {
+        if run.board("Shift.part") > 3.5 {
+            return 5.0;
+        }
+        if run.shared("falls") > 0.5 {
+            break;
+        }
+        let pad = if run.board("Shift.inside") < 0.5 {
+            hand.shift(run)
+        } else if run.board("Shift.lit") < 3.5 {
+            hand.climb(run)
+        } else {
+            leave(run)
+        };
+        run.hold(pad);
+        run.advance();
+    }
+    run.board("Shift.part")
+}
+
+/// With what the last of it left; down, and out by the way nobody goes.
+fn leave(run: &Run) -> Pad {
+    let [x, y] = run.hare();
+    if run.shared("reading") > 0.5 {
+        return Pad {
+            jump: (run.shared("clock") * 4.0) % 2.0 < 1.0,
+            ..Pad::default()
+        };
+    }
+    if !run.flag("found_blue") {
+        return Pad {
+            x: towards(x, 116.5),
+            ..Pad::default()
+        };
+    }
+    if y > 26.0 {
+        return Pad {
+            x: if y <= 39.0 { 0 } else { towards(x, 109.0) },
+            y: -1,
+            jump: (run.shared("clock") * 4.0) % 2.0 < 1.0,
+            ..Pad::default()
+        };
+    }
+    Pad {
+        x: -1,
+        dash: x < 109.0,
+        ..Pad::default()
+    }
 }
 
 #[test]
 fn it_can_be_given_a_light_and_goes_back_to_its_place() {
     let mut run = in_the_works(70.0, 4.0);
     run.wait(0.3);
-    assert!(work_the_shift(&mut run, 150), "still at it");
+    let got_to = work_the_shift(&mut run, 200);
+    assert!(
+        got_to > 4.5,
+        "{got_to}: {:?} {}",
+        run.hare(),
+        run.board("Shift.warm")
+    );
+    assert!(run.flag("found_blue") && run.flag("belts_on"));
     run.hold(Pad::default());
     run.wait(14.0);
+    assert!(run.flag("warmed_stoker"));
     assert!((place(&run, "stoker")[0] - 49.0).abs() < 0.1);
     assert!(place(&run, "rime-0")[1] < FLOOR);
     assert!(!run.flag("fire_7"), "that is for the hare to do");

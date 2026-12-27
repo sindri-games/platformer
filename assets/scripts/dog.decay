@@ -796,7 +796,7 @@ script Dog {
     }
 
     fn meet_the_hare() {
-        if !hare_within(middle_x(), middle() - 0.15, 1.05, 0.62) || Run.home || Run.spared || Run.dashing { return; }
+        if !hare_within(middle_x(), middle() - 0.15, 1.05, 0.62) || Run.home || Run.spared || Run.blue { return; }
         let hare = Hare.on(World.find("hare"));
         if Run.vy < 0.5 && Run.y > middle() + 0.55 && this.doing != "drop" && this.doing != "dive" {
             // Its back is only a back.
@@ -1002,7 +1002,7 @@ script FrostRun {
             break_up();
             return;
         }
-        if hare_within(p.x, p.y + 0.4, 0.45, 0.4) && !Run.spared && !Run.dashing { Hare.on(World.find("hare")).knocked(p.x); }
+        if hare_within(p.x, p.y + 0.4, 0.45, 0.4) && !Run.spared && !Run.blue { Hare.on(World.find("hare")).knocked(p.x); }
     }
 }
 

@@ -1245,6 +1245,48 @@ def flowers():
     return p.done(None)
 
 
+def ash():
+    """What is left of a fire, tipped out; pale, and fine, and never quite the same grey."""
+    p = Pen(60, 20)
+    rng = np.random.default_rng(12)
+    for i in range(150):
+        x = 30 + (rng.random() - 0.5) * 54
+        top = 15 * (1 - abs(x - 30) / 30) ** 0.7
+        y, r = rng.random() * top, 1.5 + rng.random() * 2.5
+        dark, plain, light = (rgb(c) for c in (("343852", "555a75", "7d839c"), ("2c3048", "4a4f6b", "9aa0b4"))[i % 2])
+        p.oval(x, max(y, r - 1), r, r * 0.8, dark)
+        p.oval(x - 0.4, max(y, r - 1) + 0.7, r * 0.7, r * 0.5, plain)
+        p.rect(int(x - r * 0.3), int(max(y, r - 1) + r * 0.4), 2, 1, light)
+    return p.done()
+
+
+def buckets():
+    """Put down where there was room, by whoever carried them."""
+    p = Pen(64, 26)
+    for x, y in ((2, 0), (18, 0), (36, 0), (50, 0), (10, 11), (43, 11)):
+        p.poly([(x + 1, y), (x - 1, y + 10), (x + 13, y + 10), (x + 11, y)], IRON["m"])
+        p.rect(x + 1, y + 1, 2, 8, IRON["l"])
+        p.rect(x - 1, y + 9, 14, 2, IRON["h"])
+        p.oval(x + 6, y + 11, 5, 2, rgb("6d7390"))
+    return p.done()
+
+
+def hare_box():
+    """Boards, and wool, and a dent in the wool."""
+    p = Pen(34, 20)
+    p.oval(17, 11, 14, 5, rgb("d9d4cc"))
+    p.oval(17, 12, 8, 3, rgb("a9a3ae"))
+    p.rect(1, 0, 32, 10, WOOD_["m"])
+    for y in (0, 5):
+        p.rect(1, y + 4, 32, 1, WOOD_["d"])
+        p.rect(1, y + 3, 32, 1, WOOD_["l"])
+    for x in (1, 30):
+        p.rect(x, 0, 3, 12, WOOD_["l"])
+    p.oval(5, 11, 4, 3, rgb("eee9e0"))
+    p.oval(29, 11, 4, 3, rgb("c9c3c4"))
+    return p.done()
+
+
 def keepsakes():
     out = {}
 
@@ -1316,7 +1358,24 @@ def keepsakes():
         p.oval(12, 9, 1, 2, EMBER["w"])
         p.rect(7, 15, 3, 1, rgb("f1f7ff"))
 
-    for name, draw in (("boot", boot), ("glass", glass), ("lantern", lantern), ("candle", candle), ("mittens", mittens), ("pole", pole), ("tongue", tongue), ("recipe", recipe), ("drawing", drawing), ("rope", worn)):
+    def loaf(p):
+        crust = [rgb(c) for c in ("6b3d24", "a3683a", "cf9a5c")]
+        for i, c in enumerate(crust):
+            p.oval(10 - i * 0.4, 8 + i * 0.6, 8 - i, 6 - i, c)
+            p.oval(17 - i * 0.3, 12 + i * 0.6, 4 - i, 4 - i, c)
+        for x in (14, 18):
+            p.line(x, 15, x - 3, 21, crust[0], 3)
+            p.line(x, 15, x - 3, 20, crust[2], 1)
+        p.rect(18, 12, 1, 2, LINE)
+
+    def names(p):
+        p.poly([(5, 1), (4, 22), (19, 23), (20, 2)], rgb("d9cdb4"))
+        for y in range(5, 21, 2):
+            p.line(7, y, 10 + y * 3 % 4, y, rgb("6a5a52"))
+            p.line(13, y, 16 + y * 5 % 3, y, rgb("6a5a52"))
+        p.rect(7, 3, 9, 1, rgb("8a3d2c"))
+
+    for name, draw in (("loaf", loaf), ("names", names), ("boot", boot), ("glass", glass), ("lantern", lantern), ("candle", candle), ("mittens", mittens), ("pole", pole), ("tongue", tongue), ("recipe", recipe), ("drawing", drawing), ("rope", worn)):
         one(name, draw)
     return out
 
@@ -1344,7 +1403,7 @@ SCENERY = {  # what it is drawn by, and the layer it stands on unless told other
     "shelves": (shelves, -4), "desk": (desk, -3), "blackboard": (blackboard, -4), "stove": (stove, -4), "coats": (coats, -4),
     "great-bell": (lambda: bell(True), -3), "beacon": (beacon, -3), "well": (well, -2), "long-table": (long_table, -3),
     "banners": (banners, -4), "tower-hut": (tower_hut, -5), "spyglass": (spyglass, -2), "spyglass-down": (spyglass_down, -2), "wreck": (wreck, -1), "tally": (tally, -5), "scratches": (scratches, -4),
-    "coal-heap": (coal_heap, -2), "gauges": (gauges, -4), "ladle": (ladle, -4), "boiler": (boiler, -6), "cards": (cards, -4),
+    "coal-heap": (coal_heap, -2), "ash": (ash, -2), "buckets": (buckets, -3), "hare-box": (hare_box, -2), "gauges": (gauges, -4), "ladle": (ladle, -4), "boiler": (boiler, -6), "cards": (cards, -4),
     "pine-snapped": (pine_snapped, -2), "pine-snapped-tall": (lambda: pine_snapped(96, 32), -3), "pine-felled": (pine_felled, -1), "pine-lean": (lambda: turned(pine_whole(), -21, 0.94), -3), "pine-whole": (pine_whole, -4),
     "heave-0": (lambda: heave(76, 52, 41), -1), "heave-1": (lambda: heave(112, 78, 42), -1), "lookout-down": (lambda: turned(hut(), 31, 0.8), -2), "beacon-down": (lambda: turned(beacon(), -104), -1),
     "window-lamp": (window_lamp, -5), "logs": (logs, -3), "roots-0": (roots, -5), "roots-1": (lambda: roots(82, 43), -5),

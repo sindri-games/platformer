@@ -125,6 +125,19 @@ class Ground(unittest.TestCase):
                         self.assertFalse(solid[r][c - 1] or solid[r][c + 1])
 
 
+class BarsStandInHoles(unittest.TestCase):
+    def test_they_fill_a_way_and_nothing_goes_round_them(self):
+        """Solid along both sides, or a hare without the flame would be past them."""
+        for level in levels.every():
+            solid = lambda x, y: any(sx <= x < sx + w and sy <= y < sy + h for sx, sy, w, h in level.solids)
+            for x, y, w, h in (b["box"] for b in level.bars):
+                x, y, w, h = map(int, (x, y, w, h))
+                upright = all(solid(x + i, y - 1) and solid(x + i, y + h) for i in range(w))
+                flat = all(solid(x - 1, y + i) and solid(x + w, y + i) for i in range(h))
+                with self.subTest(area=level.slug, at=(x, y)):
+                    self.assertTrue(upright or flat)
+
+
 class Looks(unittest.TestCase):
     def test_each_is_on_the_floor_and_fits_the_page(self):
         for slug, level in LEVELS.items():
