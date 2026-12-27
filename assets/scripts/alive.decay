@@ -134,6 +134,8 @@ script Kiln {
 // The windows of Hearthwick, a long way off: a few for each house that is warm,
 // and when the hall is, all of them, and smoke going straight up.
 script Windows {
+    // Of the village itself, or of what is seen of it from the next place.
+    @export let whose: String = "";
     var lit: number = 0.0;
     var first: bool = true;
 
@@ -147,8 +149,8 @@ script Windows {
         this.lit = min(wanted, this.lit + dt * 0.25);
         for i in 0..3 {
             for strip in ["mid", "near"] {
-                World.find(strip + "-lit-" + i.fixed(0)).sprite.tint.a = this.lit;
-                World.find(strip + "-smoke-" + i.fixed(0)).sprite.tint.a = max(0.0, this.lit * 2.0 - 1.0);
+                World.find(this.whose + strip + "-lit-" + i.fixed(0)).sprite.tint.a = this.lit;
+                World.find(this.whose + strip + "-smoke-" + i.fixed(0)).sprite.tint.a = max(0.0, this.lit * 2.0 - 1.0);
             }
         }
     }

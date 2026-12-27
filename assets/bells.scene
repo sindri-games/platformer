@@ -1314,14 +1314,21 @@
       -80,
       0.0
      ],
-     "layer": -30,
+     "layer": -33,
      "tint": [
       1,
       1,
       1,
       1
      ],
-     "unlit": true
+     "unlit": true,
+     "shader": "shaders/beyond.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
     }
    },
    "parent": "far"
@@ -1358,14 +1365,21 @@
       0,
       0.0
      ],
-     "layer": -30,
+     "layer": -33,
      "tint": [
       1,
       1,
       1,
       1
      ],
-     "unlit": true
+     "unlit": true,
+     "shader": "shaders/beyond.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
     }
    },
    "parent": "far"
@@ -1402,14 +1416,21 @@
       80,
       0.0
      ],
-     "layer": -30,
+     "layer": -33,
      "tint": [
       1,
       1,
       1,
       1
      ],
-     "unlit": true
+     "unlit": true,
+     "shader": "shaders/beyond.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
     }
    },
    "parent": "far"
@@ -1469,14 +1490,21 @@
       -80,
       0.0
      ],
-     "layer": -28,
+     "layer": -29,
      "tint": [
       1,
       1,
       1,
       1
      ],
-     "unlit": true
+     "unlit": true,
+     "shader": "shaders/beyond.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
     }
    },
    "parent": "mid"
@@ -1513,14 +1541,21 @@
       0,
       0.0
      ],
-     "layer": -28,
+     "layer": -29,
      "tint": [
       1,
       1,
       1,
       1
      ],
-     "unlit": true
+     "unlit": true,
+     "shader": "shaders/beyond.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
     }
    },
    "parent": "mid"
@@ -1557,14 +1592,21 @@
       80,
       0.0
      ],
-     "layer": -28,
+     "layer": -29,
      "tint": [
       1,
       1,
       1,
       1
      ],
-     "unlit": true
+     "unlit": true,
+     "shader": "shaders/beyond.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
     }
    },
    "parent": "mid"
@@ -1624,14 +1666,21 @@
       -80,
       0.0
      ],
-     "layer": -26,
+     "layer": -25,
      "tint": [
       1,
       1,
       1,
       1
      ],
-     "unlit": true
+     "unlit": true,
+     "shader": "shaders/beyond.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
     }
    },
    "parent": "near"
@@ -1668,14 +1717,21 @@
       0,
       0.0
      ],
-     "layer": -26,
+     "layer": -25,
      "tint": [
       1,
       1,
       1,
       1
      ],
-     "unlit": true
+     "unlit": true,
+     "shader": "shaders/beyond.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
     }
    },
    "parent": "near"
@@ -1712,14 +1768,21 @@
       80,
       0.0
      ],
-     "layer": -26,
+     "layer": -25,
      "tint": [
       1,
       1,
       1,
       1
      ],
-     "unlit": true
+     "unlit": true,
+     "shader": "shaders/beyond.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
     }
    },
    "parent": "near"
@@ -1796,6 +1859,1893 @@
    }
   },
   {
+   "id": "beyond-0-sky",
+   "name": "beyond-0-sky",
+   "transform_3d": {
+    "position": [
+     0.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/snowfield-sky.png",
+     "size": [
+      40,
+      25
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -39,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/beyond.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "id": "beyond-0-far",
+   "name": "beyond-0-far",
+   "transform_3d": {
+    "position": [
+     0.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {}
+  },
+  {
+   "id": "beyond-0-far-0",
+   "name": "beyond-0-far-0",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/snowfield-far.png",
+     "size": [
+      80.02,
+      28
+     ],
+     "offset": [
+      -80,
+      0.0
+     ],
+     "layer": -32,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/beyond.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      2
+     ]
+    }
+   },
+   "parent": "beyond-0-far"
+  },
+  {
+   "id": "beyond-0-far-1",
+   "name": "beyond-0-far-1",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/snowfield-far.png",
+     "size": [
+      80.02,
+      28
+     ],
+     "offset": [
+      0,
+      0.0
+     ],
+     "layer": -32,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/beyond.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      2
+     ]
+    }
+   },
+   "parent": "beyond-0-far"
+  },
+  {
+   "id": "beyond-0-far-2",
+   "name": "beyond-0-far-2",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/snowfield-far.png",
+     "size": [
+      80.02,
+      28
+     ],
+     "offset": [
+      80,
+      0.0
+     ],
+     "layer": -32,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/beyond.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      2
+     ]
+    }
+   },
+   "parent": "beyond-0-far"
+  },
+  {
+   "id": "beyond-0-mid",
+   "name": "beyond-0-mid",
+   "transform_3d": {
+    "position": [
+     0.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {}
+  },
+  {
+   "id": "beyond-0-mid-0",
+   "name": "beyond-0-mid-0",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/snowfield-mid.png",
+     "size": [
+      80.02,
+      28
+     ],
+     "offset": [
+      -80,
+      0.0
+     ],
+     "layer": -27,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/beyond.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      2
+     ]
+    }
+   },
+   "parent": "beyond-0-mid"
+  },
+  {
+   "id": "beyond-0-mid-1",
+   "name": "beyond-0-mid-1",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/snowfield-mid.png",
+     "size": [
+      80.02,
+      28
+     ],
+     "offset": [
+      0,
+      0.0
+     ],
+     "layer": -27,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/beyond.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      2
+     ]
+    }
+   },
+   "parent": "beyond-0-mid"
+  },
+  {
+   "id": "beyond-0-mid-2",
+   "name": "beyond-0-mid-2",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/snowfield-mid.png",
+     "size": [
+      80.02,
+      28
+     ],
+     "offset": [
+      80,
+      0.0
+     ],
+     "layer": -27,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/beyond.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      2
+     ]
+    }
+   },
+   "parent": "beyond-0-mid"
+  },
+  {
+   "id": "beyond-0-near",
+   "name": "beyond-0-near",
+   "transform_3d": {
+    "position": [
+     0.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {}
+  },
+  {
+   "id": "beyond-0-near-0",
+   "name": "beyond-0-near-0",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/snowfield-near.png",
+     "size": [
+      80.02,
+      28
+     ],
+     "offset": [
+      -80,
+      0.0
+     ],
+     "layer": -23,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/beyond.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      2
+     ]
+    }
+   },
+   "parent": "beyond-0-near"
+  },
+  {
+   "id": "beyond-0-near-1",
+   "name": "beyond-0-near-1",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/snowfield-near.png",
+     "size": [
+      80.02,
+      28
+     ],
+     "offset": [
+      0,
+      0.0
+     ],
+     "layer": -23,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/beyond.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      2
+     ]
+    }
+   },
+   "parent": "beyond-0-near"
+  },
+  {
+   "id": "beyond-0-near-2",
+   "name": "beyond-0-near-2",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/snowfield-near.png",
+     "size": [
+      80.02,
+      28
+     ],
+     "offset": [
+      80,
+      0.0
+     ],
+     "layer": -23,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/beyond.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      2
+     ]
+    }
+   },
+   "parent": "beyond-0-near"
+  },
+  {
+   "id": "beyond-0",
+   "name": "beyond-0",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/sights.decay",
+     "script": "Beyond",
+     "properties": {
+      "index": 0,
+      "lights": 0,
+      "at_x": 0,
+      "at_y": 23.0,
+      "toward": -1,
+      "off_x": 344,
+      "off_y": 10,
+      "middle_y": 14.5,
+      "moon_x": -0.56,
+      "moon_y": 3.69,
+      "moon_r": 2.0,
+      "other_x": 5.0,
+      "other_y": 3.3,
+      "other_r": 1.88
+     }
+    }
+   }
+  },
+  {
+   "id": "beyond-1-windows",
+   "name": "beyond-1-windows",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/alive.decay",
+     "script": "Windows",
+     "properties": {
+      "whose": "beyond-1-"
+     }
+    }
+   }
+  },
+  {
+   "id": "beyond-1-sky",
+   "name": "beyond-1-sky",
+   "transform_3d": {
+    "position": [
+     0.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/village-sky.png",
+     "size": [
+      40,
+      25
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -39,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/beyond.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "id": "beyond-1-far",
+   "name": "beyond-1-far",
+   "transform_3d": {
+    "position": [
+     0.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {}
+  },
+  {
+   "id": "beyond-1-far-0",
+   "name": "beyond-1-far-0",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/village-far.png",
+     "size": [
+      80.02,
+      28
+     ],
+     "offset": [
+      -80,
+      0.0
+     ],
+     "layer": -32,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/beyond.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      2
+     ]
+    }
+   },
+   "parent": "beyond-1-far"
+  },
+  {
+   "id": "beyond-1-far-1",
+   "name": "beyond-1-far-1",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/village-far.png",
+     "size": [
+      80.02,
+      28
+     ],
+     "offset": [
+      0,
+      0.0
+     ],
+     "layer": -32,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/beyond.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      2
+     ]
+    }
+   },
+   "parent": "beyond-1-far"
+  },
+  {
+   "id": "beyond-1-far-2",
+   "name": "beyond-1-far-2",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/village-far.png",
+     "size": [
+      80.02,
+      28
+     ],
+     "offset": [
+      80,
+      0.0
+     ],
+     "layer": -32,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/beyond.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      2
+     ]
+    }
+   },
+   "parent": "beyond-1-far"
+  },
+  {
+   "id": "beyond-1-mid",
+   "name": "beyond-1-mid",
+   "transform_3d": {
+    "position": [
+     0.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {}
+  },
+  {
+   "id": "beyond-1-mid-0",
+   "name": "beyond-1-mid-0",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/village-mid.png",
+     "size": [
+      80.02,
+      28
+     ],
+     "offset": [
+      -80,
+      0.0
+     ],
+     "layer": -27,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/beyond.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      2
+     ]
+    }
+   },
+   "parent": "beyond-1-mid"
+  },
+  {
+   "id": "beyond-1-mid-1",
+   "name": "beyond-1-mid-1",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/village-mid.png",
+     "size": [
+      80.02,
+      28
+     ],
+     "offset": [
+      0,
+      0.0
+     ],
+     "layer": -27,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/beyond.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      2
+     ]
+    }
+   },
+   "parent": "beyond-1-mid"
+  },
+  {
+   "id": "beyond-1-mid-2",
+   "name": "beyond-1-mid-2",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/village-mid.png",
+     "size": [
+      80.02,
+      28
+     ],
+     "offset": [
+      80,
+      0.0
+     ],
+     "layer": -27,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/beyond.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      2
+     ]
+    }
+   },
+   "parent": "beyond-1-mid"
+  },
+  {
+   "id": "beyond-1-near",
+   "name": "beyond-1-near",
+   "transform_3d": {
+    "position": [
+     0.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {}
+  },
+  {
+   "id": "beyond-1-near-0",
+   "name": "beyond-1-near-0",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/village-near.png",
+     "size": [
+      80.02,
+      28
+     ],
+     "offset": [
+      -80,
+      0.0
+     ],
+     "layer": -23,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/beyond.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      2
+     ]
+    }
+   },
+   "parent": "beyond-1-near"
+  },
+  {
+   "id": "beyond-1-near-1",
+   "name": "beyond-1-near-1",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/village-near.png",
+     "size": [
+      80.02,
+      28
+     ],
+     "offset": [
+      0,
+      0.0
+     ],
+     "layer": -23,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/beyond.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      2
+     ]
+    }
+   },
+   "parent": "beyond-1-near"
+  },
+  {
+   "id": "beyond-1-near-2",
+   "name": "beyond-1-near-2",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/village-near.png",
+     "size": [
+      80.02,
+      28
+     ],
+     "offset": [
+      80,
+      0.0
+     ],
+     "layer": -23,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/beyond.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      2
+     ]
+    }
+   },
+   "parent": "beyond-1-near"
+  },
+  {
+   "id": "beyond-1-mid-lit-0",
+   "name": "beyond-1-mid-lit-0",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/village-mid-lit.png",
+     "size": [
+      80.02,
+      28
+     ],
+     "offset": [
+      -80,
+      0.0
+     ],
+     "layer": -26,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true,
+     "shader": "shaders/beyond.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      2
+     ]
+    }
+   },
+   "parent": "beyond-1-mid"
+  },
+  {
+   "id": "beyond-1-mid-lit-1",
+   "name": "beyond-1-mid-lit-1",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/village-mid-lit.png",
+     "size": [
+      80.02,
+      28
+     ],
+     "offset": [
+      0,
+      0.0
+     ],
+     "layer": -26,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true,
+     "shader": "shaders/beyond.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      2
+     ]
+    }
+   },
+   "parent": "beyond-1-mid"
+  },
+  {
+   "id": "beyond-1-mid-lit-2",
+   "name": "beyond-1-mid-lit-2",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/village-mid-lit.png",
+     "size": [
+      80.02,
+      28
+     ],
+     "offset": [
+      80,
+      0.0
+     ],
+     "layer": -26,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true,
+     "shader": "shaders/beyond.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      2
+     ]
+    }
+   },
+   "parent": "beyond-1-mid"
+  },
+  {
+   "id": "beyond-1-mid-smoke-0",
+   "name": "beyond-1-mid-smoke-0",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/village-mid-smoke.png",
+     "size": [
+      80.02,
+      28
+     ],
+     "offset": [
+      -80,
+      0.0
+     ],
+     "layer": -26,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true,
+     "shader": "shaders/beyond.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      2
+     ]
+    }
+   },
+   "parent": "beyond-1-mid"
+  },
+  {
+   "id": "beyond-1-mid-smoke-1",
+   "name": "beyond-1-mid-smoke-1",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/village-mid-smoke.png",
+     "size": [
+      80.02,
+      28
+     ],
+     "offset": [
+      0,
+      0.0
+     ],
+     "layer": -26,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true,
+     "shader": "shaders/beyond.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      2
+     ]
+    }
+   },
+   "parent": "beyond-1-mid"
+  },
+  {
+   "id": "beyond-1-mid-smoke-2",
+   "name": "beyond-1-mid-smoke-2",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/village-mid-smoke.png",
+     "size": [
+      80.02,
+      28
+     ],
+     "offset": [
+      80,
+      0.0
+     ],
+     "layer": -26,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true,
+     "shader": "shaders/beyond.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      2
+     ]
+    }
+   },
+   "parent": "beyond-1-mid"
+  },
+  {
+   "id": "beyond-1-near-lit-0",
+   "name": "beyond-1-near-lit-0",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/village-near-lit.png",
+     "size": [
+      80.02,
+      28
+     ],
+     "offset": [
+      -80,
+      0.0
+     ],
+     "layer": -22,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true,
+     "shader": "shaders/beyond.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      2
+     ]
+    }
+   },
+   "parent": "beyond-1-near"
+  },
+  {
+   "id": "beyond-1-near-lit-1",
+   "name": "beyond-1-near-lit-1",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/village-near-lit.png",
+     "size": [
+      80.02,
+      28
+     ],
+     "offset": [
+      0,
+      0.0
+     ],
+     "layer": -22,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true,
+     "shader": "shaders/beyond.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      2
+     ]
+    }
+   },
+   "parent": "beyond-1-near"
+  },
+  {
+   "id": "beyond-1-near-lit-2",
+   "name": "beyond-1-near-lit-2",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/village-near-lit.png",
+     "size": [
+      80.02,
+      28
+     ],
+     "offset": [
+      80,
+      0.0
+     ],
+     "layer": -22,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true,
+     "shader": "shaders/beyond.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      2
+     ]
+    }
+   },
+   "parent": "beyond-1-near"
+  },
+  {
+   "id": "beyond-1-near-smoke-0",
+   "name": "beyond-1-near-smoke-0",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/village-near-smoke.png",
+     "size": [
+      80.02,
+      28
+     ],
+     "offset": [
+      -80,
+      0.0
+     ],
+     "layer": -22,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true,
+     "shader": "shaders/beyond.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      2
+     ]
+    }
+   },
+   "parent": "beyond-1-near"
+  },
+  {
+   "id": "beyond-1-near-smoke-1",
+   "name": "beyond-1-near-smoke-1",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/village-near-smoke.png",
+     "size": [
+      80.02,
+      28
+     ],
+     "offset": [
+      0,
+      0.0
+     ],
+     "layer": -22,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true,
+     "shader": "shaders/beyond.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      2
+     ]
+    }
+   },
+   "parent": "beyond-1-near"
+  },
+  {
+   "id": "beyond-1-near-smoke-2",
+   "name": "beyond-1-near-smoke-2",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/village-near-smoke.png",
+     "size": [
+      80.02,
+      28
+     ],
+     "offset": [
+      80,
+      0.0
+     ],
+     "layer": -22,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true,
+     "shader": "shaders/beyond.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      2
+     ]
+    }
+   },
+   "parent": "beyond-1-near"
+  },
+  {
+   "id": "beyond-1",
+   "name": "beyond-1",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/sights.decay",
+     "script": "Beyond",
+     "properties": {
+      "index": 1,
+      "lights": 2,
+      "at_x": 204,
+      "at_y": 24.0,
+      "toward": 1,
+      "off_x": -204,
+      "off_y": 13,
+      "middle_y": 36.5,
+      "moon_x": -0.56,
+      "moon_y": 3.69,
+      "moon_r": 2.0,
+      "other_x": -4.0,
+      "other_y": 2.3,
+      "other_r": 2.2
+     }
+    }
+   }
+  },
+  {
    "id": "depths",
    "name": "depths",
    "transform_3d": {
@@ -1858,7 +3808,7 @@
       0.0,
       0.0
      ],
-     "layer": -29,
+     "layer": -31,
      "tint": [
       0.2,
       0.42,
@@ -1912,7 +3862,7 @@
       0.0,
       0.0
      ],
-     "layer": -29,
+     "layer": -31,
      "tint": [
       0.05494,
       0.13965,
