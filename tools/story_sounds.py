@@ -294,16 +294,15 @@ def music():
             parts.append((at * 4 * beat, struck(scale(step + 7), 3.4, 0.4)))
         return round_again(hall(mix(192 * beat + 4, *parts), 4.4, 0.5, 3000), 4.0) + wind(192 * beat, 1.7, 1300)
 
-    def covers():
+    def covers(beat=0.3, drum=0.8):
         # Somebody turning a music box too fast, in a room full of people asleep.
-        beat = 0.3
         sigh = noise(0.7, 200, 1500, 1.2, 0.3)
         thump = noise(0.3, 45, 150, 4, 0.006)
         parts = []
         for turn in range(4):
             for bar, root in enumerate(BASS):
                 at = (turn * 48 + bar * 3) * beat
-                parts += [(at, felt(scale(root - 14), 1.1, 1.0)), (at + beat, felt(scale(root - 5), 0.7, 0.42)), (at + 2 * beat, felt(scale(root - 3), 0.7, 0.42)), (at, thump * 0.8)]
+                parts += [(at, felt(scale(root - 14), 1.1, 1.0)), (at + beat, felt(scale(root - 5), 0.7, 0.42)), (at + 2 * beat, felt(scale(root - 3), 0.7, 0.42)), (at, thump * drum)]
                 if turn and bar % 2:
                     parts.append((at + beat * 0.5, sigh * 0.12))
                 if turn > 1 and bar % 4 == 0:
@@ -345,7 +344,7 @@ def music():
         parts += [(bar * 3 * beat, bowed(scale(root - 7), 6 * beat + 2.5, 0.8)) for bar, root in enumerate(BASS) if bar % 2 == 0]
         return round_again(hall(mix(48 * beat + 8, *parts), 5.0, 0.62, 2600), 8.0) + wind(48 * beat, 0.35)
 
-    return dict(house=house, road=road, wood=wood, wick=wick, warm=warm, wind=windy, north=north, caves=caves, works=works, peak=peak, under=under, green=green, lake=lake, yard=yard, tied=tied, whiteout=whiteout, covers=covers, shift=shift, ashes=ashes)
+    return dict(house=house, road=road, wood=wood, wick=wick, warm=warm, wind=windy, north=north, caves=caves, works=works, peak=peak, under=under, green=green, lake=lake, yard=yard, tied=tied, whiteout=whiteout, covers=covers, seams=lambda: covers(0.225, 1.6), shift=shift, ashes=ashes)
 
 
 def airs():

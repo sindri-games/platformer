@@ -231,6 +231,97 @@ def needle():
     return outline(image, LINE["cold"])
 
 
+def patches():
+    """One piece out of it: every cloth there is, stiff with frost, and then as it was."""
+    rows = []
+    for stage in ("cold", "warm"):
+        row = []
+        for k, colour in enumerate(CLOTHS[stage]):
+            image = blank(16, 16)
+            other, hem = CLOTHS[stage][(k + 3) % 8], CLOTHS[stage][3]
+            for y in range(2, 14):
+                for x in range(2, 14):
+                    edge = min(x - 2, y - 2, 13 - x, 13 - y)
+                    paint = colour * (1.08 if x + y < 12 else 0.94 if x + y < 20 else 0.8)
+                    if edge == 0:
+                        paint = hem * 0.9
+                    elif edge == 1 and (x + y) % 3:
+                        paint = colour * 0.62
+                    elif edge > 2 and [(x + y) % 5 == 0, x % 4 == 0, (x // 2 + y // 2) % 3 == 0, y % 4 == 1][k % 4]:
+                        paint = paint * 0.6 + other * 0.4
+                    image[y, x] = (*np.clip(paint, 0, 255).astype(int), 255)
+            if stage == "cold":
+                for x in range(3, 13, 3):
+                    image[14 - (x % 2), x] = (255, 255, 255, 255)
+                image[2, 3:9] = image[3, 2:4] = (255, 255, 255, 255)
+            row.append(outline(image, LINE[stage]))
+        rows.append(np.concatenate(row, axis=1))
+    return np.concatenate(rows, axis=1)
+
+
+def big_needle():
+    """What it is sewn with, as long as a person, and a thread in its eye."""
+    image = blank(14, 100)
+    for y in range(1, 99):
+        half = 2 if y < 80 else max(0, round(2 * (1 - (y - 80) / 19)))
+        image[y, 7 - half : 8 + half] = (150, 176, 214, 255)
+        image[y, 7 - half] = (240, 250, 255, 255)
+        if half:
+            image[y, 7 + half] = (84, 100, 150, 255)
+    image[5:14, 6:9] = (14, 14, 40, 255)
+    for y in range(0, 26):
+        x = 9 + round(math.sin(y * 0.4) * 2)
+        image[y, x : x + 2] = (*rgb("a8433f")[:3], 255)
+    return outline(image, rgb("1a1c40"))
+
+
+def dent():
+    """Where it will come through."""
+    v, u = np.mgrid[0:10, 0:28]
+    there = ((u - 13.5) / 13) ** 2 + ((v - 4.5) / 4.5) ** 2
+    image = blank(28, 10)
+    image[there < 1] = (255, 236, 190, 190)
+    image[there < 0.62] = (30, 14, 40, 255)
+    image[there < 0.12] = (255, 246, 220, 255)
+    return image
+
+
+def stitch():
+    """One that was never pulled tight: a loop of red, and day behind it."""
+    image = blank(20, 20)
+    v, u = np.mgrid[0:20, 0:20]
+    far = np.hypot((u - 9.5) / 1.0, (v - 9.5) / 0.8)
+    image[far < 7] = (255, 214, 138, 120)
+    image[far < 4.4] = (255, 236, 190, 230)
+    for t in np.linspace(0, math.tau * 1.15, 90):
+        x, y = 9.5 + math.cos(t) * (6.5 - t * 0.45), 9.5 + math.sin(t) * (5 - t * 0.35)
+        image[int(y), int(x)] = image[int(y), int(x) + 1] = (*rgb("c8453c")[:3], 255)
+    return image
+
+
+def seam():
+    """A thread pulled tight. As long as is wanted: it is drawn one tile and stretched."""
+    image = blank(16, 8)
+    image[2] = image[5] = (120, 160, 214, 170)
+    image[3] = (255, 255, 255, 255)
+    image[4] = (196, 226, 250, 255)
+    return image
+
+
+def lump():
+    """Somebody small, under the covers. Or not."""
+    image = blank(34, 18)
+    for x in range(2, 32):
+        a = (x - 16.5) / 15
+        tall = round(13 * (1 - abs(a) ** 2.6) + (2 if 0.1 < a < 0.6 else 0))
+        for y in range(tall):
+            piece = CLOTHS["warm"][(x // 6 + y // 5 * 3 + 2) % 8]
+            light = 1.05 if y > tall - 4 else 0.85 if y > 4 else 0.66
+            paint = piece * light * (0.7 if x % 6 == 0 or y % 5 == 0 else 1) * 0.6 + np.array([24, 30, 70])
+            image[16 - y, x] = (*np.clip(paint, 0, 255).astype(int), 255)
+    return outline(image, LINE["half"])
+
+
 def shadow():
     v, u = np.mgrid[0:12, 0:112]
     there = ((u - 55.5) / 55) ** 2 + ((v - 5.5) / 5.5) ** 2

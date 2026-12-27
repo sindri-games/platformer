@@ -28,7 +28,10 @@ how it is made.
   loved. It is warmed, not killed, and is somewhere in the world afterwards.
   Everything it does is told by how it stands before it comes, and by a sound. A
   fight has parts, and each part changes what the place is: the dog is tied, then
-  loose, then only its eyes in a storm. It is hard by what comes together, never
+  loose, then only its eyes in a storm; the quilt is whole, then forty patches
+  that make things of themselves, then the room (`quilt.decay` says when,
+  `patches.decay` how). What has been broken stays broken through a fall, and is
+  saved for that: `dog_loose`, `quilt_apart`. It is hard by what comes together, never
   by taking longer. There is something of it before, seen or heard, and after it
   the music stops and the place stays as it was left. `tests/the_dog.rs`,
   `the_quilt.rs` and `the_stoker.rs` play them by watching, as a person would. `the_fall.rs`

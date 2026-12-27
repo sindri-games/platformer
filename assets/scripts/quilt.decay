@@ -1,20 +1,28 @@
 // The quilt. Every house in Hearthwick sewed a piece of it, the winter they
 // all slept in one room, and it never did go round. It is still trying to
 // cover whoever comes. It is not killed: every flare that finds it thaws it a
-// little, and once it is dry and warm it goes back on the beds.
+// little, and once it is dry and warm it goes round.
 //
-// Everything it does is told first by how it hangs. It holds its corners up
-// before it goes over, winds itself up before it rolls, and twists before it
-// shakes the ice out.
-const DRY: number = 18.0;
-const SHAKES_AT: number = 9.0;
+// Everything it does is told first by how it hangs, and by a sound. There are
+// three parts to it. Whole, it wants to tuck the hare in: whoever it comes
+// down on is under it, in the cold, until they find the stitch that is loose.
+// Then it comes apart, and the patches of it make things: a hand, a wave, a
+// wall; and those that are warm can be stood on. Then it sews itself to the
+// room. What it is made of is in patches.decay.
+const APART_AT: number = 10.0;
+const SEWN_AT: number = 18.0;
+const OVER_ALL_AT: number = 26.0;
+const DRY: number = 29.0;
 // How high it goes over, and how far down its picture the cloth is then.
-const OVER: number = 7.6;
+const OVER_IT: number = 7.6;
 const CLOTH_LOW: number = 3.6;
 const HALF_WIDE: number = 3.4;
 const FALLS: number = 21.0;
 const ROLLS: number = 12.5;
 const NEEDLES: number = 8.0;
+const SEAMS: number = 6.0;
+// How long it is only dark, under there, before it is cold.
+const COLD_AFTER: number = 9.0;
 
 script Quilt {
     // As far as it goes to either side, and the beds it belongs on.
@@ -22,55 +30,88 @@ script Quilt {
     @export let right: number = 0.0;
     var doing: String = "heap";
     var since: number = 0.0;
+    var before: number = 0.0;
     var floor_y: number = 0.0;
     var home_x: number = 0.0;
     var x: number = 0.0;
     var up: number = 0.0;
     var vx: number = 0.0;
     var facing: number = 1.0;
-    var warm: number = 0.0;
     var flare_seen: number = 0.0;
     var glow: number = 0.0;
+    var shown: number = 0.0;
     var shaken: bool = false;
     var last: String = "";
     var again: number = 0.0;
+    var turns: number = 0.0;
     var gone_for: number = 0.0;
-    var crowded: number = 0.0;
     var rolls_left: number = 0.0;
     var from_x: number = 0.0;
     var to_x: number = 0.0;
     var shed: number = 0.0;
     var near: number = 0.0;
+    // The patches that had been warmed, and the threads burnt, when last seen.
+    var had: number = 0.0;
+    var burnt: number = 0.0;
+    var undone: number = 0.0;
+    var needle_in: number = 0.0;
+    var bites: number = 0.0;
+    // It has been about long enough since it was last cold.
+    var more: number = 0.0;
 
     fn start() {
         this.x = this.transform.position.x;
         this.home_x = this.x;
         this.floor_y = this.transform.position.y;
         this.flare_seen = Run.flares;
-        if Save.flag("warmed_quilt", false) { begin("home"); }
+        Bed.floor_y = this.floor_y;
+        Bed.left = this.left;
+        Bed.right = this.right;
+        Bed.part = 1.0;
+        Bed.warm = 0.0;
+        if Save.flag("quilt_apart", false) {
+            Bed.part = 2.0;
+            Bed.warm = APART_AT;
+        }
+        Bed.covered = 0.0;
+        Bed.undone = 0.0;
+        Bed.lined = 0.0;
+        Bed.swell = 0.0;
+        Bed.round = 0.0;
+        Bed.burnt = 0.0;
+        Bed.stance = 0.0;
+        cold_again();
+        if Save.flag("warmed_quilt", false) {
+            this.shown = 1.0;
+            Save.set_flag("tucked_in", true);
+            begin("home");
+        }
         show();
     }
 
     fn begin(doing: String) {
         this.doing = doing;
         this.since = 0.0;
+        this.before = -1.0;
     }
 
-    // Quicker once it hangs loose.
-    fn pace() -> number {
-        if this.warm >= SHAKES_AT { return 0.78; }
-        return 1.0;
-    }
+    // Once, as so much of what it does has gone by.
+    fn at(t: number) -> bool { return this.before < t && this.since >= t; }
+
+    // Quicker, the further it has come.
+    fn pace() -> number { return 1.0 - Bed.warm / DRY * 0.3; }
 
     fn in_the_room() -> bool {
-        return Run.x > this.left && Run.x < this.right && Run.y < this.floor_y + 14.0;
+        return Run.x > this.left && Run.x < this.right && Run.y < this.floor_y + 14.5 && Run.y > this.floor_y - 1.0;
     }
 
     fn over_the_hare() -> bool { return this.doing == "over" || this.doing == "hold" || this.doing == "fall"; }
-    fn done() -> bool { return this.doing == "thaw" || this.doing == "tuck_in" || this.doing == "to_bed" || this.doing == "home"; }
+    fn done() -> bool { return this.doing == "thaw" || this.doing == "tuck_in" || this.doing == "round" || this.doing == "to_bed" || this.doing == "home"; }
+    fn whole() -> bool { return Bed.part == 1.0 || done(); }
 
     fn update(dt: number) {
         if Run.leaving { return; }
+        this.before = this.since;
         this.since += dt;
         this.glow = max(0.0, this.glow - dt * 3.0);
         if this.doing == "home" {
@@ -80,61 +121,175 @@ script Quilt {
         }
         if !done() {
             keep_watch(dt);
-            felt_a_flare();
+            what_was_warmed();
         }
         act(dt);
         this.x = clamp(this.x + this.vx * dt, this.left + 2.0, this.right - 2.0);
+        settle(dt);
         show();
-        if !Run.out { meet_the_hare(); }
+        if !Run.out && Bed.part == 1.0 && this.doing != "under" { meet_the_hare(); }
     }
 
     // The hare may always go. It does not leave the room after it.
     fn keep_watch(dt: number) {
-        if this.doing == "heap" || this.doing == "back" { return; }
+        if this.doing == "heap" || this.doing == "listen" || this.doing == "back" { return; }
         would_keep(this.home_x - 1.4, this.floor_y + 0.43);
-        if in_the_room() {
+        if in_the_room() && !Run.home && !Ashes.flame {
             this.gone_for = 0.0;
             return;
         }
         this.gone_for += dt;
         if this.gone_for < 0.8 { return; }
+        lie_down();
+    }
+
+    // What has come apart stays so; the rest of it is as it was.
+    fn lie_down() {
         Rime.on(World.find("rime-0")).up = false;
         play_song(11.0);
+        let_go_of_everything();
+        Bed.part = min(2.0, Bed.part);
+        if Bed.part == 1.0 { Bed.warm = 0.0; } else { Bed.warm = APART_AT; }
+        cold_again();
+        make(ON_BEDS);
         begin("back");
+    }
+
+    fn cold_again() {
+        Bed.cold = PATCHES;
+        Bed.warmed = 0.0;
+        Bed.most = 3.0;
+        Bed.hurts = false;
+        this.had = 0.0;
+        Cooled.emit();
+    }
+
+    fn let_go_of_everything() {
+        Bed.hurts = false;
+        for i in 0..3 { Stitch.on(World.find("stitch-" + i.fixed(0))).put_by(); }
+        for i in 0..SEAMS { Seam.on(World.find("seam-" + i.fixed(0))).put_by(); }
+        for i in 0..NEEDLES { Needle.on(World.find("needle-" + i.fixed(0))).melt(); }
+        BigNeedle.on(World.find("big-needle")).put_by();
+    }
+
+    // What there is to be seen, and it does not come or go at once.
+    fn settle(dt: number) {
+        var covered: number = 0.0;
+        if this.doing == "under" { covered = 1.0; }
+        Bed.covered = clamp(Bed.covered + clamp(covered - Bed.covered, -dt * 2.4, dt * 3.6), 0.0, 1.0);
+        var lined: number = 0.0;
+        if Bed.part == 3.0 && !done() && this.doing != "back" { lined = 1.0; }
+        Bed.lined = clamp(Bed.lined + clamp(lined - Bed.lined, -dt * 0.6, dt * 0.45), 0.0, 1.0);
+        if this.doing != "swell" { Bed.swell = max(0.0, Bed.swell - dt * 1.5); }
+        var here: number = 0.0;
+        if whole() && this.doing != "heap" && this.doing != "listen" && this.doing != "gathers" && this.doing != "under" && this.doing != "thaw" && this.doing != "back" { here = 1.0; }
+        if this.doing == "round" { here = 0.0; }
+        this.shown = lerp(this.shown, here, 1.0 - exp(-8.0 * dt));
     }
 
     fn act(dt: number) {
         let t = this.since;
         this.vx = 0.0;
         if this.doing == "heap" {
+            Bed.stance = 0.0;
+            this.x = this.home_x;
             this.up = 0.0;
-            this.warm = max(0.0, this.warm - dt * 2.0);
-            if in_the_room() && Run.x < this.right - 2.2 && abs(Run.x - this.x) < 14.0 && !Run.out { wake(); }
-        } else if this.doing == "rise" {
+            // Whatever was going from bed to bed has stopped.
+            if in_the_room() && Run.x < this.right - 2.2 && abs(Run.x - this.home_x) < 6.0 && !Run.out && !Ashes.flame {
+                hush();
+                begin("listen");
+            }
+        } else if this.doing == "listen" {
+            if Bed.part > 1.0 || t >= 1.3 { wake(); }
+        } else if this.doing == "gathers" {
+            gathers();
+        } else if this.doing == "under" {
+            under(dt);
+        } else if this.doing == "bursts" {
+            bursts();
+        } else if this.doing == "back" {
+            this.vx = clamp((this.home_x - this.x) / dt, -6.5, 6.5);
+            if t > 1.6 { Bed.seen = 0.0; }
+            if t > 2.2 { begin("heap"); }
+        } else if done() {
+            afterwards(dt);
+        } else if Bed.part == 1.0 {
+            in_one_piece(dt);
+        } else {
+            in_pieces(dt);
+        }
+    }
+
+    // Every blanket in the room gets up at once.
+    fn wake() {
+        play_song(15.0);
+        Rime.on(World.find("rime-0")).up = true;
+        this.flare_seen = Run.flares;
+        this.burnt = Bed.burnt;
+        this.gone_for = 0.0;
+        this.x = this.home_x;
+        Bed.stance = 1.0;
+        Bed.x = this.home_x;
+        Bed.y = this.floor_y + 2.4;
+        Bed.seen = 1.0;
+        make(ON_BEDS);
+        Audio.play("audio/flap.wav", 0.7);
+        Run.shake = max(Run.shake, 0.3);
+        begin("gathers");
+    }
+
+    fn gathers() {
+        Bed.x = this.home_x;
+        if at(0.5) {
+            Hud.on(World.find("hud")).name_it();
+            Audio.play("audio/wings.wav", 0.6);
+            if Bed.part == 1.0 { make(TOGETHER); } else { make(SWIRL); }
+        }
+        if Bed.part > 1.0 {
+            Bed.y = this.floor_y + 6.6;
+            if this.since > 1.3 { begin("swirl"); }
+            return;
+        }
+        if at(1.35) { Audio.play("audio/whump.wav", 0.5); }
+        if this.since < 1.5 { return; }
+        Bed.seen = 0.0;
+        this.shown = 1.0;
+        begin("rise");
+    }
+
+    // ---- In one piece.
+
+    fn in_one_piece(dt: number) {
+        let t = this.since;
+        Bed.stance = 1.0;
+        if this.doing == "rise" {
             settle_at(0.5, dt);
-            if t >= 1.5 { begin("stand"); }
+            if t >= 0.9 { begin("stand"); }
         } else if this.doing == "stand" {
             // It follows whoever is about, a little way off, as someone does
             // who wants to see them warm.
             settle_at(0.5 + sin(t * 3.0) * 0.12, dt);
             let off = Run.x - this.x;
             if abs(off) > 5.0 { this.vx = sign(off) * 3.2; }
-            if t >= 0.75 * pace() { choose(); }
+            if t >= 0.7 * pace() { choose(); }
         } else if this.doing == "gather" {
             settle_at(1.4, dt);
-            if t >= 0.62 * pace() {
+            if t >= 0.6 * pace() {
                 Audio.play("audio/flap.wav", 0.6);
                 this.up += CLOTH_LOW * 0.4;
                 begin("over");
             }
         } else if this.doing == "over" {
-            settle_at(OVER - CLOTH_LOW, dt);
-            follow_over(dt);
-            if t >= 0.85 * pace() && (abs(Run.x - this.x) < 1.6 || t > 1.7) { begin("hold"); }
+            Bed.stance = 2.0;
+            settle_at(OVER_IT - CLOTH_LOW, dt);
+            this.vx = clamp((Run.x - this.x) * 7.0, -11.5, 11.5);
+            if t >= 0.8 * pace() && (abs(Run.x - this.x) < 1.6 || t > 1.7) { begin("hold"); }
         } else if this.doing == "hold" {
             // Where it stops is where it comes down.
+            Bed.stance = 2.0;
             if t >= 0.3 { begin("fall"); }
         } else if this.doing == "fall" {
+            Bed.stance = 2.0;
             this.up -= FALLS * dt;
             if this.up <= 0.35 - CLOTH_LOW { land(); }
         } else if this.doing == "flat" {
@@ -147,6 +302,7 @@ script Quilt {
                 begin("roll");
             }
         } else if this.doing == "roll" {
+            Bed.stance = 3.0;
             this.up = 0.0;
             this.vx = this.facing * ROLLS * min(1.0, 0.3 + t * 3.0);
             shed_frost(dt);
@@ -155,7 +311,7 @@ script Quilt {
             // Well past whoever it was for, it comes undone.
             if far_end || near_end || (this.x - Run.x) * this.facing > 8.0 { run_out(); }
         } else if this.doing == "dazed" {
-            if t >= 1.45 * (0.4 + 0.6 * pace()) { begin("stand"); }
+            if t >= 1.4 * (0.4 + 0.6 * pace()) { begin("stand"); }
         } else if this.doing == "twist" {
             settle_at(2.4, dt);
             if t >= 0.7 * pace() { shake_out(); }
@@ -168,58 +324,22 @@ script Quilt {
             this.x = lerp(this.from_x, this.to_x, u);
             this.up = 0.5 + 4.0 * 4.0 * u * (1.0 - u);
             if u >= 1.0 { begin("stand"); }
-        } else if this.doing == "back" {
-            settle_at(0.3, dt);
-            this.vx = clamp((this.home_x - this.x) / dt, -6.5, 6.5);
-            if abs(this.x - this.home_x) < 0.2 { begin("heap"); }
-        } else if this.doing == "thaw" {
-            thaw(dt);
-        } else if this.doing == "tuck_in" {
-            tuck_in(dt);
-        } else if this.doing == "to_bed" {
-            this.up = lerp(this.up, 1.2, 1.0 - exp(-4.0 * dt));
-            this.vx = clamp((this.home_x - this.x) / dt, -5.0, 5.0);
-            if abs(this.x - this.home_x) < 0.1 {
-                this.up = 0.0;
-                Audio.play("audio/flap.wav", 0.3);
-                begin("home");
-            }
         }
     }
 
     fn settle_at(up: number, dt: number) { this.up = lerp(this.up, up, 1.0 - exp(-7.0 * dt)); }
 
-    fn follow_over(dt: number) {
-        let off = Run.x - this.x;
-        this.vx = clamp(off * 7.0, -11.5, 11.5);
-    }
-
     fn face_the_hare() {
         if Run.x > this.x { this.facing = 1.0; } else { this.facing = -1.0; }
     }
 
-    fn wake() {
-        Audio.play("audio/rustle.wav", 0.7);
-        play_song(15.0);
-        Run.shake = max(Run.shake, 0.2);
-        Rime.on(World.find("rime-0")).up = true;
-        this.flare_seen = Run.flares;
-        this.gone_for = 0.0;
-        begin("rise");
-    }
-
     fn choose() {
-        this.crowded = 0.0;
-        if this.warm >= SHAKES_AT && !this.shaken {
-            this.shaken = true;
-            this.last = "twist";
-            Audio.play("audio/rustle.wav", 0.6);
-            begin("twist");
-            return;
-        }
+        this.turns += 1.0;
         var next: String = "gather";
-        if Random.range(0.0, 1.0) < 0.45 { next = "curl"; }
-        if this.shaken && Random.range(0.0, 1.0) < 0.36 { next = "twist"; }
+        if Random.range(0.0, 1.0) < 0.42 { next = "curl"; }
+        if Bed.warm >= 3.0 && Random.range(0.0, 1.0) < 0.3 { next = "twist"; }
+        // It begins with what it wants most.
+        if this.turns == 1.0 { next = "gather"; }
         if next == this.last { this.again += 1.0; } else { this.again = 0.0; }
         if this.again >= 2.0 {
             this.again = 0.0;
@@ -227,7 +347,7 @@ script Quilt {
         }
         this.last = next;
         this.rolls_left = 0.0;
-        if this.warm >= SHAKES_AT { this.rolls_left = 1.0; }
+        if Bed.warm >= 4.0 { this.rolls_left = 1.0; }
         Audio.play("audio/rustle.wav", 0.45);
         begin(next);
     }
@@ -237,6 +357,10 @@ script Quilt {
         Audio.play("audio/whump.wav", 0.6);
         Run.shake = max(Run.shake, 0.45);
         Effects.emit(World.find("quilt-dust"), 26.0);
+        if !Run.out && !Run.home && Run.y < this.floor_y + 2.2 && abs(Run.x - this.x) < HALF_WIDE {
+            cover_over(this.x, 1.0);
+            return;
+        }
         begin("flat");
     }
 
@@ -257,21 +381,23 @@ script Quilt {
     // What has frozen into it comes out, and there is room between.
     fn shake_out() {
         Audio.play("audio/flap.wav", 0.7);
+        ice_from_above(3.3);
+        begin("shake");
+    }
+
+    fn ice_from_above(apart: number) {
         Audio.play("audio/crack.wav", 0.5);
         Run.shake = max(Run.shake, 0.3);
-        let apart: number = 3.3;
         let first = Run.x - apart * (NEEDLES - 1.0) * 0.5 + Random.range(-0.5, 0.5) * apart;
         for i in 0..NEEDLES {
-            let at = first + i * apart;
-            if at < this.left + 0.5 || at > this.right - 0.5 { continue; }
-            Needle.on(World.find("needle-" + i.fixed(0))).hang(at, this.floor_y + 10.5, this.floor_y, 0.7 + (i % 2.0) * 0.22);
+            let there = first + i * apart;
+            if there < this.left + 0.5 || there > this.right - 0.5 { continue; }
+            Needle.on(World.find("needle-" + i.fixed(0))).hang(there, this.floor_y + 10.5, this.floor_y, 0.7 + (i % 2.0) * 0.22);
         }
-        begin("shake");
     }
 
     // Up, and over whoever is crowding it.
     fn drift_off() {
-        this.crowded = 0.0;
         this.from_x = this.x;
         var way: number = 1.0;
         if Run.x > this.x { way = -1.0; }
@@ -288,6 +414,323 @@ script Quilt {
         Effects.emit(this.entity, 3.0);
     }
 
+    // ---- Under it.
+
+    // So many loose stitches, and not all to one side.
+    fn cover_over(x: number, stitches: number) {
+        let_go_of_everything();
+        Bed.seen = 0.0;
+        Bed.cover_x = clamp(x, this.left + FOLDS_AT, this.right - FOLDS_AT);
+        Bed.under_for = 0.0;
+        Bed.undone = 0.0;
+        this.undone = stitches;
+        this.bites = 0.0;
+        this.needle_in = 2.4;
+        var side: number = 1.0;
+        if Random.range(0.0, 1.0) < 0.5 { side = -1.0; }
+        for i in 0..stitches {
+            let out = Random.range(3.2, 6.2);
+            Stitch.on(World.find("stitch-" + i.fixed(0))).hide_at(Bed.cover_x + side * out, this.floor_y + Random.range(1.0, 3.1));
+            side = -side;
+        }
+        Audio.play("audio/flap.wav", 0.5);
+        Audio.play("audio/breath.wav", 0.5);
+        begin("under");
+    }
+
+    fn under(dt: number) {
+        Bed.stance = 4.0;
+        Bed.under_for += dt;
+        if Bed.undone >= this.undone {
+            out_from_under();
+            return;
+        }
+        this.needle_in -= dt;
+        if this.needle_in <= 0.0 {
+            // It feels about for where the hare is, and once in a while ahead.
+            this.needle_in = max(1.15, 1.9 * pace());
+            BigNeedle.on(World.find("big-needle")).look_for(clamp(Run.x + Run.vx * 0.2, Bed.cover_x - 6.5, Bed.cover_x + 6.5), 0.6);
+        }
+        if Bed.under_for > COLD_AFTER + this.bites * 5.0 {
+            this.bites += 1.0;
+            Hare.on(World.find("hare")).knocked(Run.x - 0.1);
+        }
+    }
+
+    fn out_from_under() {
+        let_go_of_everything();
+        Audio.play("audio/thaw.wav", 0.5);
+        Run.shake = max(Run.shake, 0.5);
+        this.x = Bed.cover_x;
+        if Bed.part == 1.0 {
+            // It has the hare's fire in it, and does not know what to do.
+            this.shown = 1.0;
+            warmer(2.0);
+            if Bed.warm < APART_AT { begin("dazed"); }
+            return;
+        }
+        Bed.warm = DRY;
+        it_is_warm();
+    }
+
+    // ---- In pieces.
+
+    fn comes_apart() {
+        let_go_of_everything();
+        Bed.part = 2.0;
+        Save.set_flag("quilt_apart", true);
+        Bed.x = this.x;
+        Bed.y = this.floor_y + 2.4;
+        Bed.seen = 1.0;
+        this.turns = 0.0;
+        make(TOGETHER);
+        Audio.play("audio/thaw.wav", 0.5);
+        begin("bursts");
+    }
+
+    fn bursts() {
+        Bed.stance = 5.0;
+        if at(0.7) {
+            // Every stitch in it goes.
+            Audio.play("audio/snap.wav", 0.6);
+            Audio.play("audio/wings.wav", 0.8);
+            Run.shake = max(Run.shake, 0.7);
+            Bed.y = this.floor_y + 6.6;
+            play_song(21.0);
+            make(SWIRL);
+        }
+        if this.since > 2.2 { begin("swirl"); }
+    }
+
+    fn hangs() -> number { return this.floor_y + 6.7; }
+
+    fn in_pieces(dt: number) {
+        let t = this.since;
+        if this.doing == "swirl" {
+            Bed.stance = 5.0;
+            Bed.hurts = false;
+            Bed.x = lerp(Bed.x, clamp(Run.x, this.left + 4.0, this.right - 4.0), 1.0 - exp(-1.6 * dt));
+            Bed.y = lerp(Bed.y, hangs(), 1.0 - exp(-3.0 * dt));
+            if t >= 1.25 * pace() { make_something(); }
+        } else if this.doing == "hand" {
+            Bed.stance = 6.0;
+            Bed.x = lerp(Bed.x, clamp(Run.x, this.left + 2.0, this.right - 2.0), 1.0 - exp(-7.0 * dt));
+            Bed.y = lerp(Bed.y, this.floor_y + 4.2, 1.0 - exp(-6.0 * dt));
+            if t >= 1.05 * pace() {
+                Audio.play("audio/creak.wav", 0.5);
+                begin("grasp");
+            }
+        } else if this.doing == "grasp" {
+            Bed.stance = 7.0;
+            Bed.y += dt * 3.0;
+            Bed.gap = min(1.0, t * 3.4);
+            if t >= 0.32 {
+                Bed.hurts = true;
+                Audio.play("audio/dash.wav", 0.5);
+                begin("grabs");
+            }
+        } else if this.doing == "grabs" {
+            Bed.stance = 7.0;
+            Bed.y -= 27.0 * dt;
+            if Bed.y <= this.floor_y + 0.1 {
+                Bed.y = this.floor_y + 0.1;
+                if t >= 0.28 {
+                    Bed.hurts = false;
+                    Audio.play("audio/thud.wav", 0.6);
+                    Run.shake = max(Run.shake, 0.55);
+                    if this.more > 0.0 {
+                        // Nothing in it, and it is up again.
+                        this.more -= 1.0;
+                        this.since = 0.0;
+                        make(HAND);
+                        Bed.gap = 0.0;
+                        begin("hand");
+                        this.since = 0.35;
+                        return;
+                    }
+                    rests();
+                }
+            }
+        } else if this.doing == "rests" {
+            Bed.stance = 8.0;
+            if t >= this.more { back_up(); }
+        } else if this.doing == "banks" {
+            // It draws itself up at one end of the room, or both.
+            if Bed.shape == WAVE { Bed.stance = 9.0; } else if Bed.shape == HIGH { Bed.stance = 10.0; } else { Bed.stance = 11.0; }
+            if t >= 0.95 * pace() {
+                Audio.play("audio/rush.wav", 0.5);
+                Bed.hurts = true;
+                begin("comes");
+            }
+        } else if this.doing == "comes" {
+            var fast: number = 9.5;
+            if Bed.shape == WALL { fast = 6.4; }
+            Bed.x += Bed.way * fast * min(1.0, 0.25 + t * 2.0) * dt;
+            let past = (Bed.x - Run.x) * Bed.way > 6.0;
+            if past || Bed.x > this.right - 2.5 && Bed.way > 0.0 || Bed.x < this.left + 2.5 && Bed.way < 0.0 {
+                Bed.hurts = false;
+                if this.more > 0.0 {
+                    // The same way back, and not the same.
+                    this.more -= 1.0;
+                    Bed.way = -Bed.way;
+                    if Bed.shape == WAVE { make(HIGH); } else { make(WAVE); }
+                    begin("banks");
+                    this.since = 0.35;
+                    return;
+                }
+                Audio.play("audio/whump.wav", 0.5);
+                rests();
+            }
+        } else if this.doing == "sews" {
+            sews();
+        } else if this.doing == "swell" {
+            swells(dt);
+        }
+    }
+
+    // It has spent itself, and lies there: then it can be got at.
+    fn rests() {
+        Bed.hurts = false;
+        Bed.y = this.floor_y;
+        if this.doing != "grabs" { Bed.x = clamp(Bed.x, this.left + 3.0, this.right - 3.0); }
+        make(SPENT);
+        begin("rests");
+        this.more = 1.7 * pace();
+    }
+
+    fn back_up() {
+        this.more = 0.0;
+        Bed.hurts = false;
+        Audio.play("audio/wings.wav", 0.35);
+        make(SWIRL);
+        begin("swirl");
+    }
+
+    fn make_something() {
+        this.turns += 1.0;
+        this.more = 0.0;
+        var next: String = ["hand", "wave", "wall"][min(2.0, floor(Random.range(0.0, 3.0)))];
+        if next == "wave" && Random.range(0.0, 1.0) < 0.5 { next = "high"; }
+        if Bed.part == 3.0 && this.turns % 2.0 == 1.0 {
+            next = "sews";
+            if this.turns % 4.0 == 3.0 { next = "swell"; }
+        }
+        // Each of them once, first.
+        if Bed.part == 2.0 && this.turns <= 4.0 { next = ["hand", "wave", "wall", "high"][this.turns - 1.0]; }
+        if next == this.last { if next == "hand" { next = "wave"; } else { next = "hand"; } }
+        this.last = next;
+        if next == "sews" {
+            thread_the_room();
+            begin("sews");
+            return;
+        }
+        if next == "swell" {
+            Audio.play("audio/rustle.wav", 0.6);
+            make(CANOPY);
+            Bed.y = this.floor_y + 5.8;
+            Bed.swell_0 = this.left - 4.0;
+            Bed.swell_1 = this.left - 13.0;
+            Bed.way = 1.0;
+            if Run.x < (this.left + this.right) * 0.5 {
+                Bed.way = -1.0;
+                Bed.swell_0 = this.right + 4.0;
+                Bed.swell_1 = this.right + 13.0;
+            }
+            begin("swell");
+            return;
+        }
+        Audio.play("audio/wings.wav", 0.5);
+        if Bed.warm >= 14.0 && Random.range(0.0, 1.0) < 0.55 { this.more = 1.0; }
+        if next == "hand" {
+            Bed.gap = 0.0;
+            make(HAND);
+            begin("hand");
+            return;
+        }
+        if next == "wall" {
+            this.more = 0.0;
+            Bed.gap = 0.0;
+            if Random.range(0.0, 1.0) < 0.5 { Bed.gap = 2.2; }
+            banks(WALL, 11.0);
+        } else if next == "high" { banks(HIGH, 9.5); } else { banks(WAVE, 9.5); }
+    }
+
+    // From whichever side there is more room on.
+    fn banks(shape: number, off: number) {
+        Bed.way = 1.0;
+        if Run.x < (this.left + this.right) * 0.5 { Bed.way = -1.0; }
+        if Run.x - off > this.left + 2.0 && Run.x + off < this.right - 2.0 && Random.range(0.0, 1.0) < 0.5 { Bed.way = -Bed.way; }
+        Bed.x = clamp(Run.x - Bed.way * off, this.left + 2.0, this.right - 2.0);
+        Bed.y = this.floor_y;
+        make(shape);
+        begin("banks");
+    }
+
+    // ---- Sewn to the room.
+
+    fn sews_itself() {
+        Bed.part = 3.0;
+        Bed.most = 1.0;
+        this.turns = 0.0;
+        Bed.hurts = false;
+        Audio.play("audio/creak.wav", 0.7);
+        Audio.play("audio/roar.wav", 0.25);
+        Run.shake = max(Run.shake, 0.8);
+        Bed.y = hangs();
+        make(SWIRL);
+        begin("swirl");
+        this.since = -1.6;
+    }
+
+    fn seam(number: number, x1: number, y1: number, x2: number, y2: number, wait: number) {
+        Seam.on(World.find("seam-" + number.fixed(0))).lay(x1, this.floor_y + y1, x2, this.floor_y + y2, wait);
+    }
+
+    // Round about the hare: a tent, a fence, or the floor and over the head.
+    fn thread_the_room() {
+        let x = clamp(Run.x, this.left + 5.0, this.right - 5.0);
+        let kind = floor(Random.range(0.0, 3.0));
+        Audio.play("audio/draw.wav", 0.5);
+        if kind == 0.0 {
+            seam(0.0, x - 7.5, 0.0, x + 6.0, 7.0, 0.7);
+            seam(1.0, x + 7.5, 0.0, x - 6.0, 7.0, 1.0);
+        } else if kind == 1.0 {
+            for i in 0..4 { seam(i, x + (i - 1.5) * 4.4, 0.0, x + (i - 1.5) * 4.4 + 0.6, 8.0, 0.7 + i * 0.16); }
+        } else {
+            seam(0.0, x - 7.0, 0.5, x + 7.0, 0.8, 0.75);
+            seam(1.0, x + 8.0, 4.0, x - 8.0, 4.6, 1.05);
+        }
+        Bed.x = x;
+    }
+
+    fn sews() {
+        Bed.stance = 12.0;
+        Bed.y = hangs() + 1.4;
+        if this.since < 1.35 * pace() { return; }
+        // And there is something else before they are out of the way.
+        make_something();
+    }
+
+    fn swells(dt: number) {
+        Bed.stance = 13.0;
+        Bed.x = lerp(Bed.x, Run.x, 1.0 - exp(-3.0 * dt));
+        Bed.hurts = this.since > 0.9;
+        Bed.swell = min(1.0, Bed.swell + dt * 2.0);
+        if this.since < 0.7 { return; }
+        Bed.swell_0 += Bed.way * 11.0 * dt;
+        Bed.swell_1 += Bed.way * 11.0 * dt;
+        if Run.grounded && Run.y < this.floor_y + 0.8 && (abs(Run.x - Bed.swell_0) < 1.0 || abs(Run.x - Bed.swell_1) < 1.0) {
+            Audio.play("audio/spring.wav", 0.4);
+            Hare.on(World.find("hare")).thrown(17.5, 19.0);
+        }
+        let last = (Bed.swell_1 - Run.x) * Bed.way > 3.0;
+        if !last && Bed.swell_1 > this.left - 14.0 && Bed.swell_1 < this.right + 14.0 { return; }
+        Bed.x = clamp(Run.x + Bed.way * 3.0, this.left + 3.0, this.right - 3.0);
+        rests();
+    }
+
+    // ---- What finds it.
+
     // Where most of it is, over its lowest edge, and how much of it there is.
     fn middle() -> number {
         if over_the_hare() { return this.floor_y + this.up + CLOTH_LOW + 0.2; }
@@ -296,8 +739,7 @@ script Quilt {
         return this.floor_y + this.up + 2.3;
     }
     fn half_tall() -> number {
-        if over_the_hare() { return 0.5; }
-        if lies_low() { return 0.5; }
+        if over_the_hare() || lies_low() { return 0.5; }
         if this.doing == "roll" || this.doing == "curl" { return 0.95; }
         return 1.9;
     }
@@ -306,42 +748,76 @@ script Quilt {
         if this.doing == "roll" { return 0.95; }
         return 1.35;
     }
-    fn lies_low() -> bool { return this.doing == "flat" || this.doing == "dazed" || this.doing == "heap"; }
+    fn lies_low() -> bool { return this.doing == "flat" || this.doing == "dazed"; }
 
-    fn felt_a_flare() {
-        if Run.flares == this.flare_seen || !flared(this.x, middle(), half_wide(), half_tall()) { return; }
-        this.flare_seen = Run.flares;
+    fn what_was_warmed() {
+        if this.doing == "heap" || this.doing == "listen" || this.doing == "gathers" || this.doing == "back" || this.doing == "under" { return; }
+        if Bed.part == 1.0 {
+            if Run.flares == this.flare_seen || !flared(this.x, middle(), half_wide(), half_tall()) { return; }
+            this.flare_seen = Run.flares;
+            away_from(this.x);
+            CinderTaken.emit(Run.flare_x, Run.flare_y);
+            warmer(1.0);
+            // On its feet, it does not stay to be warmed twice.
+            if Bed.part > 1.0 || this.doing != "stand" && this.doing != "gather" { return; }
+            drift_off();
+            return;
+        }
+        if Bed.burnt > this.burnt {
+            this.burnt = Bed.burnt;
+            warmer(1.0);
+        }
+        if Bed.warmed == this.had { return; }
+        // One flare, however many patches it found.
+        if Bed.flare != this.flare_seen {
+            this.flare_seen = Bed.flare;
+            this.had = Bed.warmed;
+            away_from(Bed.x);
+            CinderTaken.emit(Run.flare_x, Run.flare_y);
+            warmer(1.0);
+            // Twice, and the rest of them are off.
+            if this.doing == "rests" { this.more = min(this.more, this.since + 0.55); }
+        }
+        this.had = Bed.warmed;
+    }
+
+    fn away_from(x: number) {
         var away: number = 5.0;
-        if Run.x < this.x { away = -5.0; }
+        if Run.x < x { away = -5.0; }
         Hare.on(World.find("hare")).off_the_flare(away);
-        if this.doing == "heap" { wake(); }
-        this.warm += 1.0;
+    }
+
+    fn warmer(much: number) {
+        let was = Bed.warm;
+        Bed.warm += much;
         this.glow = 1.0;
         Run.shake = max(Run.shake, 0.25);
         Audio.play("audio/warmed.wav", 0.55);
         Effects.emit(World.find("quilt-warmth"), 9.0);
-        CinderTaken.emit(Run.flare_x, Run.flare_y);
-        if this.warm < DRY {
-            if this.doing != "stand" { return; }
-            this.crowded += 1.0;
-            if this.crowded >= 2.0 { drift_off(); }
-            return;
+        if Bed.part == 1.0 && Bed.warm >= APART_AT {
+            Bed.warm = APART_AT;
+            comes_apart();
+        } else if Bed.part == 2.0 && Bed.warm >= SEWN_AT {
+            Bed.warm = SEWN_AT;
+            sews_itself();
+        } else if Bed.part == 3.0 && was < OVER_ALL_AT && Bed.warm >= OVER_ALL_AT {
+            // All that is left of it, over everything.
+            make(TOGETHER);
+            Bed.x = Run.x;
+            Bed.y = this.floor_y + 4.0;
+            Bed.warm = OVER_ALL_AT;
+            cover_over(Run.x, 3.0);
         }
-        Rime.on(World.find("rime-0")).up = false;
-        hush();
-        for i in 0..NEEDLES { Needle.on(World.find("needle-" + i.fixed(0))).melt(); }
-        Audio.play("audio/thaw.wav", 0.6);
-        begin("thaw");
     }
 
     fn meet_the_hare() {
-        // Lying down it is only a quilt.
-        if lies_low() || done() || this.doing == "rise" || this.doing == "back" || this.doing == "drift" || this.doing == "curl" { return; }
-        if this.doing == "over" || this.doing == "hold" { return; }
+        // Lying down it is only a quilt; and coming down, it is over the hare
+        // before it is on it.
+        if lies_low() || done() || this.doing == "heap" || this.doing == "listen" || this.doing == "gathers" || this.doing == "rise" || this.doing == "back" || this.doing == "drift" || this.doing == "curl" || over_the_hare() { return; }
         let half_w = half_wide() - 0.35;
         if !hare_within(this.x, middle(), half_w, half_tall() - 0.3) || Run.home || Run.spared || Run.dashing { return; }
         let hare = Hare.on(World.find("hare"));
-        if this.doing != "fall" && this.doing != "roll" && Run.vy < 0.5 && Run.y > middle() + 1.4 {
+        if this.doing != "roll" && Run.vy < 0.5 && Run.y > middle() + 1.4 {
             hare.thrown(12.0, 16.0);
             Audio.play("audio/flap.wav", 0.4);
             return;
@@ -349,56 +825,100 @@ script Quilt {
         hare.knocked(this.x);
     }
 
-    // The winter comes out of it.
+    // ---- And then.
+
+    fn it_is_warm() {
+        Rime.on(World.find("rime-0")).up = false;
+        hush();
+        let_go_of_everything();
+        Audio.play("audio/thaw.wav", 0.6);
+        Bed.x = Run.x;
+        Bed.y = this.floor_y + 5.6;
+        Bed.seen = 1.0;
+        this.shown = 0.0;
+        make(TOGETHER);
+        begin("thaw");
+    }
+
+    fn afterwards(dt: number) {
+        Bed.stance = 14.0;
+        if this.doing == "thaw" { thaw(dt); } else if this.doing == "tuck_in" { tuck_in(dt); } else if this.doing == "round" { goes_round(dt); } else if this.doing == "to_bed" {
+            this.x = this.home_x;
+            if at(1.0) { Bed.seen = 0.0; }
+            if this.since > 1.8 { begin("home"); }
+        }
+    }
+
+    // Every piece of it comes back, and it is warm.
     fn thaw(dt: number) {
-        settle_at(0.4, dt);
+        Bed.x = lerp(Bed.x, clamp(Run.x, this.left + 4.0, this.right - 4.0), 1.0 - exp(-3.0 * dt));
         this.shed += dt;
-        if this.shed > 0.05 {
+        if this.shed > 0.05 && this.since < 1.8 {
             this.shed = 0.0;
-            Effects.emit(this.entity, 5.0);
+            Effects.emit(this.entity, 4.0);
             Effects.emit(World.find("quilt-warmth"), 2.0);
         }
-        if this.since < 1.8 { return; }
+        this.x = Bed.x;
+        this.up = 3.4;
+        if this.since < 2.4 { return; }
         Audio.play("audio/heart.wav", 0.5);
         Save.set_flag("warmed_quilt", true);
-        this.from_x = this.x;
+        Bed.seen = 0.0;
         begin("tuck_in");
     }
 
     // It has been trying to do this the whole time.
     fn tuck_in(dt: number) {
-        let t = this.since;
-        let before = t - dt;
-        if t < 1.8 {
-            settle_at(1.2, dt);
+        if this.since < 1.4 {
+            settle_at(1.4, dt);
             this.vx = clamp((Run.x - this.x) * 4.0, -7.0, 7.0);
             return;
         }
-        if before < 1.8 {
+        if at(1.4) {
             Audio.play("audio/flap.wav", 0.3);
             play_song(9.0);
         }
         this.up = max(0.0, this.up - dt * 2.2);
-        if before < 2.6 && t >= 2.6 {
+        if at(2.4) {
             Run.warmth = Run.warmth_most;
             Audio.play("audio/lamp.wav", 0.4);
             Effects.emit(World.find("quilt-warmth"), 20.0);
         }
-        if t >= 6.0 { begin("to_bed"); }
+        if this.since < 5.6 { return; }
+        // And then it goes round all of them.
+        Bed.x = this.x;
+        Bed.y = this.floor_y + 1.2;
+        Bed.seen = 1.0;
+        make(ALL_ROUND);
+        Audio.play("audio/wings.wav", 0.3);
+        begin("round");
+    }
+
+    fn goes_round(dt: number) {
+        if this.since > 1.2 && this.since < 7.0 { Bed.round = min(1.0, Bed.round + dt * 0.8); }
+        if at(1.8) { Audio.play("audio/sleeps.wav", 0.35); }
+        if this.since > 7.0 { Bed.round = max(0.0, Bed.round - dt * 0.7); }
+        if this.since < 8.6 { return; }
+        this.x = this.home_x;
+        this.up = 0.0;
+        Save.set_flag("tucked_in", true);
+        begin("to_bed");
     }
 
     // On the beds it was made for. Whoever stands by them is let in.
     fn at_home(dt: number) {
         this.x = this.home_x;
         this.up = 0.0;
+        Bed.round = 0.0;
+        this.shown = min(1.0, this.shown + dt * 2.0);
         let by = hare_within(this.x + 1.0, this.floor_y + 1.0, 2.6, 1.2) && Run.grounded && abs(Run.vx) < 0.5;
         if !by {
             this.near = max(0.0, this.near - dt * 1.6);
             return;
         }
-        let before = this.near;
+        let was = this.near;
         this.near = min(1.0, this.near + dt * 1.6);
-        if before >= 0.6 || this.near < 0.6 { return; }
+        if was >= 0.6 || this.near < 0.6 { return; }
         Audio.play("audio/lamp.wav", 0.35);
         Effects.emit(World.find("quilt-warmth"), 14.0);
         rest_at(Run.x, this.floor_y + 0.43);
@@ -406,7 +926,6 @@ script Quilt {
 
     fn show() {
         var trembling: number = 0.0;
-        if this.doing == "thaw" { trembling = sin(this.since * 70.0) * 0.08; }
         if this.doing == "hold" { trembling = sin(this.since * 90.0) * 0.06; }
         if this.doing == "curl" { trembling = sin(this.since * 60.0) * 0.03; }
         this.transform.position.x = this.x + trembling;
@@ -414,44 +933,49 @@ script Quilt {
         var way: number = 1.0;
         if this.doing == "curl" || this.doing == "roll" { way = this.facing; }
         this.transform.scale.x = way;
-        var warmth = this.warm / DRY;
-        if done() { warmth = 1.0; }
+        this.sprite.tint.a = this.shown;
         this.sprite.color_offset = Color(this.glow * 0.5, this.glow * 0.3, this.glow * 0.1, 0.0);
-        this.light2d.intensity = 0.5 + warmth * 0.7 + this.glow * 1.4;
+        var warmth = Bed.warm / DRY;
+        if done() { warmth = 1.0; }
+        this.light2d.intensity = (0.5 + warmth * 0.7 + this.glow * 1.4) * this.shown;
         this.light2d.color = Color(lerp(0.55, 1.0, warmth), lerp(0.8, 0.68, warmth), lerp(1.0, 0.36, warmth), 1.0);
         var stage: String = "cold-";
-        if this.warm >= DRY * 0.4 { stage = "half-"; }
-        if done() && this.doing != "thaw" { stage = "warm-"; }
+        if Bed.warm >= APART_AT * 0.5 { stage = "half-"; }
+        if done() { stage = "warm-"; }
         Animation.play(this.entity, stage + pose());
         shadow();
     }
 
-    // What it will come down on.
+    // What it will come down on; and the hand.
     fn shadow() {
         let dark = World.find("quilt-shadow");
         dark.transform.position.x = this.x;
         var deep: number = 0.0;
-        if over_the_hare() { deep = 0.75; } else if this.up > 1.0 { deep = 0.3; }
+        if over_the_hare() { deep = 0.75; } else if this.up > 1.0 && Bed.part == 1.0 { deep = 0.3; }
+        if this.doing == "hand" || this.doing == "grasp" || this.doing == "grabs" {
+            dark.transform.position.x = Bed.x;
+            deep = 0.75;
+        }
         dark.sprite.tint.a = lerp(dark.sprite.tint.a, deep, 0.2);
     }
 
     fn pose() -> String {
-        if this.doing == "rise" {
-            if this.since < 0.45 { return "low"; }
-            if this.since < 0.9 { return "rise"; }
-            return "stand";
-        }
+        if this.doing == "rise" { return "stand"; }
         if this.doing == "gather" { return "up"; }
-        if over_the_hare() { return "spread"; }
+        if over_the_hare() || this.doing == "thaw" { return "spread"; }
         if this.doing == "twist" || this.doing == "shake" { return "shake"; }
-        if this.doing == "back" || this.doing == "drift" || this.doing == "thaw" || this.doing == "to_bed" { return "stand"; }
+        if this.doing == "drift" || Bed.part > 1.0 && !done() { return "stand"; }
         if this.doing == "tuck_in" {
-            if this.since < 1.8 { return "stand"; }
+            if this.since < 1.4 { return "spread"; }
             if this.up > 0.25 { return "rise"; }
             return "low";
         }
+        if this.doing == "under" { return "flat"; }
+        if this.doing == "round" { return "low"; }
         if this.doing == "home" { if this.near > 0.3 { return "tuck"; } else { return "drape"; } }
-        return this.doing;
+        if this.doing == "to_bed" { return "drape"; }
+        if this.doing == "stand" || this.doing == "curl" || this.doing == "roll" || this.doing == "flat" || this.doing == "dazed" { return this.doing; }
+        return "stand";
     }
 }
 

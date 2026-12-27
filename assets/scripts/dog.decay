@@ -86,6 +86,11 @@ script Dog {
             Yard.broken = true;
             Yard.dropped = true;
             Post.on(World.find("dog-post")).snapped();
+        } else if Save.flag("dog_loose", false) {
+            Yard.broken = true;
+            Yard.part = 2.0;
+            Yard.warm = FREE_AT;
+            Post.on(World.find("dog-post")).snapped();
         }
         show();
     }
@@ -503,6 +508,7 @@ script Dog {
         Run.shake = max(Run.shake, 1.0);
         Yard.broken = true;
         Yard.part = 2.0;
+        Save.set_flag("dog_loose", true);
         Post.on(World.find("dog-post")).snapped();
         this.from_x = this.x;
         begin("free");
