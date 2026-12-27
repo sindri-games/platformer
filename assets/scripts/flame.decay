@@ -53,6 +53,10 @@ state Ashes {
     // it has not, and cannot be asked anything yet.
     var begun: bool = false;
     var flame: bool = false;
+    // Nothing happened to it: it lay down by a fire, and its own went for a
+    // walk. And whether that has got as far as away.
+    var asleep: bool = false;
+    var apart: bool = false;
     // Where it was left: the last firm ground, and where that is in the world.
     var area: number = 0.0;
     var x: number = 0.0;
@@ -203,6 +207,7 @@ shared fn warm_through() {
 shared fn forget_the_flame() {
     Ashes.flame = false;
     Ashes.half = false;
+    Ashes.asleep = false;
     Ashes.warmed = 0.0;
     Ashes.meeting = -1.0;
     Ashes.kept = false;
@@ -246,6 +251,7 @@ fn of_it(name: String) -> number {
 // The game was left while it was out, and is taken up again.
 shared fn still_cold() {
     Ashes.flame = false;
+    Ashes.asleep = false;
     Ashes.half = Save.flag("ashes_half", false);
     if !Save.flag("ashes", false) { return; }
     Ashes.area = Save.number("ashes_area", 0.0);
@@ -260,10 +266,35 @@ shared fn still_cold() {
 // And the fire has gone.
 shared fn go_as_a_flame() {
     to_the_last_fire();
+    Ashes.asleep = false;
+    be_a_flame(Run.next, Run.arrive_x, Run.arrive_y);
+}
+
+// The hare has lain down by the fire it rested at, and is asleep. What it is
+// when it dreams is awake, and goes where it likes. None of it is saved: if the
+// game is left, it wakes where it lay.
+shared fn fall_asleep(x: number, y: number) {
+    Ashes.area = Run.area;
+    Ashes.map_x = Run.area_x;
+    Ashes.map_y = Run.area_y;
+    Ashes.x = x;
+    Ashes.y = y;
+    Ashes.kept = true;
+    Ashes.asleep = true;
+    Ashes.apart = false;
+    Run.out = true;
+    be_a_flame(Run.area, x, y + 0.4);
+    Ashes.vy = 5.0;
+    Audio.play("audio/kindle.wav", 0.45);
+    Audio.play("audio/breath.wav", 0.3);
+    Effects.emit(World.find("spirit"), 16.0);
+}
+
+fn be_a_flame(area: number, x: number, y: number) {
     Ashes.flame = true;
-    Ashes.light_area = Run.next;
-    Ashes.light_x = Run.arrive_x;
-    Ashes.light_y = Run.arrive_y;
+    Ashes.light_area = area;
+    Ashes.light_x = x;
+    Ashes.light_y = y;
     Ashes.burn = 1.0;
     Ashes.patience = 1.0;
     Ashes.warmed = 0.0;
@@ -427,6 +458,11 @@ script Spirit {
     fn to_the_hare(dt: number, pressed: bool) -> bool {
         let cold = World.find("cold-hare");
         let it = ColdHare.on(cold);
+        // It has only just left it.
+        if Ashes.asleep && !Ashes.apart {
+            Ashes.apart = Ashes.area != this.area || Vec2(Ashes.x - Run.x, Ashes.y + 0.8 - Run.y).length > HOLDS + 0.7;
+            return false;
+        }
         // Not there, or not yet, or come apart for a moment.
         if Ashes.area != this.area || it.frozen >= 0.0 || it.gone_for > 0.0 || cold.sprite.tint.a < 0.3 {
             this.thrown = false;
@@ -661,6 +697,7 @@ script Spirit {
     // At the fire it came home to it may leave the hare where it is, and be one
     // again from what there is here; which is not so much.
     fn get_up_here(dt: number) -> bool {
+        if Ashes.asleep { return false; }
         let x = Save.number("rest_x", 14.5);
         let y = Save.number("rest_y", 5.43);
         if Save.number("rest_area", 8.0) != this.area || Vec2(Run.x - x, Run.y - y).length > 1.9 {
@@ -801,8 +838,13 @@ script ColdHare {
             return;
         }
         // What has got warmer looks it.
-        let w = Ashes.warmed;
+        var w: number = Ashes.warmed;
         this.sprite.color_offset = Color(w * 0.42, w * 0.2, w * 0.02, 0.0);
+        if Ashes.asleep {
+            // Only asleep, and by a fire: it has its own colour, a little low.
+            w = max(w, 0.72 + sin(Run.clock * 1.3) * 0.08);
+            this.sprite.color_offset = Color(w * 0.3, w * 0.02, w * -0.34, 0.0);
+        }
         this.light2d.intensity = 0.9;
         this.light2d.color = Color(lerp(0.55, 1.0, w), lerp(0.8, 0.68, w), lerp(1.0, 0.36, w), 1.0);
         if Ashes.meeting >= 0.0 {

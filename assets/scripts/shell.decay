@@ -86,6 +86,8 @@ shared fn arrive() {
     Run.home = false;
     Run.reading = false;
     Run.clock = 0.0;
+    // A fire it arrives at is rested at before anything else there has started.
+    Run.area = Run.next;
     Run.x = Run.arrive_x;
     Run.y = Run.arrive_y;
     Scene.restart(area_scene(Run.next));

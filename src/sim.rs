@@ -143,6 +143,8 @@ pub struct Found {
     pub throw: bool,
     /// The old ice is as good as gone: there is nothing it is ever short of.
     pub great: bool,
+    /// Its flame has been in wherever only that gets in, and lit the lamps there.
+    pub wicks: bool,
     /// Not a thing found, but as much of a key: all seven hearths are lit.
     pub fires: bool,
     /// Nor is this: the area's household hearths, and what they open to, were lit before.
@@ -217,6 +219,9 @@ pub struct Level {
     /// Ice that only a great flare opens, and that nothing holds on to.
     #[serde(default)]
     pub old: Vec<Rect>,
+    /// Doors with a lamp on the inside, where only a flame gets to.
+    #[serde(default)]
+    pub within: Vec<Rect>,
     #[serde(default)]
     pub sighs: Vec<Sigh>,
     #[serde(default)]
@@ -528,6 +533,7 @@ impl Level {
         self.sheer
             .iter()
             .chain(self.old.iter().filter(|_| !s.found.great))
+            .chain(self.within.iter().filter(|_| !s.found.wicks))
             .chain(self.held_boxes(s))
     }
 

@@ -22,6 +22,10 @@ mountain has stood, each FROM TO Y, trodden down to ice.
     gift X Y KIND                           dash, claws, spark, coat, blue, throw or great, found here
     old X Y WIDTH HEIGHT [heart]            ice so old that it is blue: only a great flare opens it, and then it is gone for good.
                                             What is in it, if there is, is a heart
+    crack X Y WIDTH HEIGHT KIND             a way through the ground that only a flame fits: a `flue`, a `crack` or a hole between `roots`. The
+                                            ground there stays as it is, and is as solid as ever to a hare
+    wick X Y                                a small lamp, by its foot, where only a flame gets to it; the doors by a `wick` open once it is
+                                            lit, the first of them by the first lamp
     oil X Y                                 a flask of lamp oil, by its foot: the lantern holds a bar more
     bitter X Y WIDTH HEIGHT                 air too cold to be in without the coat
     slab X Y WIDTH DX DY PERIOD [PHASE] [thaw]
@@ -41,14 +45,15 @@ mountain has stood, each FROM TO Y, trodden down to ice.
     hollow X Y WIDTH HEIGHT                 the same, but only rock behind it
     scenery KIND X Y [LAYER]                a picture standing at X, Y
     lamp X Y                                a dead street lamp, lit in passing
-    shade KIND X Y FACING [HOUSE]           one of those who were here, seen only by firelight
+    shade KIND X Y FACING [HOUSE] [then:KIND]
+                                            one of those who were here, seen only by firelight; and what it does once it has seen a flame
     memory KIND X Y [HOUSE]                 a thing as it was, seen the same way
     bell X Y NOTE                           a hanging bell that throws whatever lands on it
     chime X Y NOTE                          a small one, that rings in passing
     toll X Y                                the great bell, and what answers it
     fire X Y HOUSE                          a household's hearth, to be lit
     door X Y WIDTH HEIGHT BY                a gate that opens when the `fires` of the village are lit, or its
-                                            `hearth`, or all `seven` great ones, or the area's `stove`; what
+                                            `hearth`, or all `seven` great ones, or the area's `stove`, or a `wick`; what
                                             it is made of, and why it opens, is in tools/gates.py
     bars X Y WIDTH HEIGHT KIND              iron that never opens, and that a dash goes through once it is only flame: a `grate`, across a way or
                                             let into a floor, the bars of a `window`, or a `stove` with its door shut
@@ -115,10 +120,11 @@ LEVELS = ROOT / "levels"
 AREAS = ["frost", "crossing", "hollow", "drip", "works", "mill", "peak", "keeper", "road", "bells", "wick", "watch", "undercroft", "lay", "still", "lakebed"]
 LAST = "peak"
 CELL = (16, 12)  # a square of the map, in tiles; `hud.decay` marks the same ones
-KEEPSAKES = ["mittens", "pole", "tongue", "recipe", "drawing", "rope", "lantern", "candle", "boot", "glass", "loaf", "names"]
+KEEPSAKES = ["mittens", "pole", "tongue", "recipe", "drawing", "rope", "lantern", "candle", "boot", "glass", "loaf", "names", "matches", "knitting", "toy"]
 HEARTHS = ["wick", "crossing", "hollow", "drip", "works", "mill", "lakebed"]  # the seven that bring the mountain down; `things.decay` knows them too
 GIFTS = ["dash", "claws", "spark", "coat", "blue", "throw", "great"]
 BARS = ["grate", "window", "stove"]
+CRACKS = ["flue", "crack", "roots"]
 OPPOSITE = {"left": "right", "right": "left", "top": "bottom", "bottom": "top"}
 
 STOVES = (6, 7)  # among the household fires
@@ -191,6 +197,8 @@ class Level:
     signals: list = field(default_factory=list)
     old: list = field(default_factory=list)
     oils: list = field(default_factory=list)
+    cracks: list = field(default_factory=list)
+    wicks: list = field(default_factory=list)
     moth_lamps: list = field(default_factory=list)
     sighs: list = field(default_factory=list)
     dreams: list = field(default_factory=list)
@@ -205,6 +213,15 @@ class Level:
     vista: float = None
     start: tuple = None
     hearth: tuple = None
+
+    @property
+    def firm(self):
+        """The ground, but for what a flame gets through, which is a thing of its own."""
+        inside = {(c, r) for x, y, w, h in (c["box"] for c in self.cracks) for c in range(x, x + w) for r in range(y, y + h)}
+        if not inside:
+            return self.solids
+        left = [(c, r) for x, y, w, h in self.solids for c in range(x, x + w) for r in range(y, y + h) if (c, r) not in inside]
+        return [piece for box in rectangles(left) for piece in in_pieces(*box)]
 
     @property
     def stove(self):
@@ -442,7 +459,9 @@ def standing(level, words):
     elif kind == "lamp":
         level.lamps.append(num(0, 1))
     elif kind == "shade":
-        level.shades.append(dict(kind=rest[0], x=float(rest[1]), y=float(rest[2]), facing=int(rest[3]), house=int(rest[4]) if len(rest) > 4 else 0))
+        then = next((w[5:] for w in rest if w.startswith("then:")), "")
+        rest = [w for w in rest if not w.startswith("then:")]
+        level.shades.append(dict(kind=rest[0], x=float(rest[1]), y=float(rest[2]), facing=int(rest[3]), house=int(rest[4]) if len(rest) > 4 else 0, then=then))
     elif kind == "memory":
         level.memories.append(dict(kind=rest[0], x=float(rest[1]), y=float(rest[2]), house=int(rest[3]) if len(rest) > 3 else 0))
     elif kind == "bell":
@@ -466,6 +485,12 @@ def standing(level, words):
         level.old.append(dict(box=(x, y, w, h), heart=len(level.hearts) if rest[4:] == ["heart"] else -1))
         if rest[4:]:
             level.hearts.append((x + w / 2, y + 1.1))
+    elif kind == "crack":
+        if rest[4] not in CRACKS:
+            return False
+        level.cracks.append(dict(box=tuple(map(int, rest[:4])), kind=rest[4]))
+    elif kind == "wick":
+        level.wicks.append(num(0, 1))
     elif kind == "oil":
         level.oils.append(num(0, 1))
     elif kind == "keepsake":
@@ -612,6 +637,6 @@ def for_the_solver(level):
         slabs=level.slabs, springs=level.springs, coals=level.coals, foes=level.foes, lamps=level.moth_lamps, draughts=level.draughts, breaths=level.breaths,
         exits=[dict(side=e["side"], low=e["low"], high=e["high"], to=e["to"], arrive=arrival(level, e)) for e in level.exits],
         gifts=[(g["x"], g["y"]) for g in level.gifts] + [(k["x"], k["y"] + 0.5) for k in level.keepsakes] + [(x, y + 0.5) for x, y in level.oils],
-        fires=[(f["x"], f["y"]) for f in level.fires], doors=[(d["box"], ["fires", "hearth", "seven"].index("fires" if d["by"] == "stove" else d["by"])) for d in level.doors],
-        bars=[b["box"] for b in level.bars], old=[o["box"] for o in level.old], sighs=level.sighs, dreams=[dict(zip(("from", "to", "speed"), d)) for d in level.dreams], quilted=level.quilted, stoked=[(x - w / 2, y, w, h) for x, y, w, h in level.stoked],
+        fires=[(f["x"], f["y"]) for f in level.fires], doors=[(d["box"], ["fires", "hearth", "seven"].index("fires" if d["by"] == "stove" else d["by"])) for d in level.doors if d["by"] != "wick"],
+        within=[d["box"] for d in level.doors if d["by"] == "wick"], bars=[b["box"] for b in level.bars], old=[o["box"] for o in level.old], sighs=level.sighs, dreams=[dict(zip(("from", "to", "speed"), d)) for d in level.dreams], quilted=level.quilted, stoked=[(x - w / 2, y, w, h) for x, y, w, h in level.stoked],
     )

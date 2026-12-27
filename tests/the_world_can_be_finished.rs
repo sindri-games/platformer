@@ -30,7 +30,7 @@ fn every_visit_goes_as_planned_and_between_them_they_find_everything() {
                     let kept: Vec<String> = (0..6)
                         .map(|h| format!("heart_{area}_{h}"))
                         .chain([format!("hearth_{area}")])
-                        .chain((0..12).map(|k| format!("keep_{k}")))
+                        .chain((0..15).map(|k| format!("keep_{k}")))
                         .chain([1, 2, 3, 4, 6, 7].map(|h| format!("fire_{h}")))
                         .chain(
                             ["dash", "claws", "spark", "coat", "great"]
@@ -53,7 +53,7 @@ fn every_visit_goes_as_planned_and_between_them_they_find_everything() {
         // The seven, and the last.
         assert_eq!(count("hearth_"), 8, "{kept:?}");
         assert_eq!(count("found_"), 5, "{kept:?}");
-        assert_eq!(count("keep_"), 12, "{kept:?}");
+        assert_eq!(count("keep_"), 15, "{kept:?}");
         assert_eq!(count("oil_"), 3, "{kept:?}");
         // Hearthwick's, the stove under it, and the furnace of the works.
         assert_eq!(count("fire_"), 6, "{kept:?}");

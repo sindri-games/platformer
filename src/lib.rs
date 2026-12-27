@@ -80,11 +80,13 @@ impl Run {
     ///
     /// # Errors
     /// As [`Self::open`], and an area there is not.
-    #[allow(clippy::cast_possible_truncation)]
+    #[allow(clippy::cast_possible_truncation, clippy::cast_precision_loss)]
     pub fn open_area(area: &str, arrive: [f64; 4], found: Found) -> Result<Self, String> {
         let mut run = Self::open_scene(&format!("{area}.scene"))?;
         let [x, y, vx, vy] = arrive.map(|v| v as f32);
+        let number = AREAS.iter().position(|a| *a == area).map_or(0, |i| i + 1);
         for (name, value) in [
+            ("area", number as f32),
             ("arrive", 1.0),
             ("arrive_x", x),
             ("arrive_y", y),
@@ -118,6 +120,7 @@ impl Run {
             blue: can("blue"),
             throw: can("throw"),
             great: can("great"),
+            wicks: (1..=AREAS.len()).any(|n| self.flag(&format!("wick_{n}_0"))),
             fires: self.shared("called") > 0.5,
             lit: false,
             friends: false,

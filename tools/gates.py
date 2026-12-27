@@ -6,6 +6,8 @@ the bar. And one stone, that came off the mountain. None of it is ice, for a
 dash goes through all the ice there is.
 """
 
+import math
+
 import numpy as np
 
 from pixels import blank, ellipse, line, outline, put, ramp, rect, rgb
@@ -16,6 +18,8 @@ BY = ["fires", "hearth", "seven", "stove"]
 TIMBER = ramp("2a1720", "43242a", "5f3632", "7c4b3c", "9a6549")
 RUST = ramp("3a1f26", "5e3230", "8a4c38")
 PLATE = ramp("17132a", "262138", "343049", "443f5a", "5d5872", "8a8294")
+DARK = rgb("070611")
+BARK = ramp("120d18", "2c1f2a", "4d3638")
 ROCK = ramp("1b2140", "272f58", "38426f", "4d5a88", "6d7ca6")
 
 # What is said to whoever comes up to one: from the left or above, and from the right.
@@ -23,6 +27,7 @@ SAID = {
     HATCH: ("THE NEEDLE IS AT NOTHING.", "THE FURNACE MUST BE OUT."),
     GRATE: ("THE NEEDLE IS AT NOTHING.", "THE STOVE MUST BE OUT."),
     "bolt": ("BOLTED, ON THE OTHER SIDE.", "", "THE BOLT IS TOO HIGH FOR A HARE.", "SOMEBODY HAS TO BE HOME."),
+    "wick": ("SHUT, FROM THE INSIDE.", "NO WAY IN FOR A HARE.", "SHUT, FROM THE INSIDE.", "NO WAY IN FOR A HARE."),
     "bar": ("THE BAR IS TOO HEAVY FOR A HARE.", "SOMEBODY HAS TO BE HOME."),
 }
 
@@ -201,6 +206,45 @@ def barred(kind, wide, tall):
     else:
         for x in (0, wide * 16 - 2):
             rect(image, x, 0, 2, tall * 16, edge[1])
+    return image
+
+
+def cracked(kind, wide, tall):
+    """A way through the ground too narrow for a hare: the dark of it, and its edges. The rest is the ground's own."""
+    w, h = wide * 16, tall * 16
+    image, rng = blank(w, h), np.random.default_rng(wide * 10 + tall)
+    if kind == "flue":  # bricks, three courses to a tile or so, and soot
+        rect(image, w // 2 - 11, 0, 22, h, TIMBER[0])
+        for row in range(-(-h // 5)):
+            for side in (-1, 1):
+                for k in range(2):
+                    long = 5 if (row + k) % 2 else 3
+                    x = w // 2 + side * (6 if k == 0 else 6 + (3 if row % 2 else 5)) - (long if side < 0 else 0)
+                    x = min(max(x, w // 2 - 11), w // 2 + 11 - long)
+                    rect(image, x, row * 5, long, 4, RUST[int(rng.integers(0, 2))])
+                    rect(image, x, row * 5, long, 1, RUST[1 + int(rng.integers(0, 2))])
+        rect(image, w // 2 - 6, 0, 12, h, DARK)
+        for y in range(h):
+            if rng.random() < 0.5:
+                put(image, w // 2 - 6 if y % 2 else w // 2 + 5, y, TIMBER[0])
+        return image
+    middle = w / 2 + np.cumsum(rng.choice([-1, 0, 0, 1], -(-h // 3))).clip(-w / 2 + 8, w / 2 - 8).repeat(3)[:h]
+    half = 3.0 + np.abs(np.sin(np.arange(h) * 0.23 + 1)) * 2.2 + np.linspace(1.6, 0, h)
+    for y in range(h):
+        left, right = int(middle[y] - half[y]), int(middle[y] + half[y])
+        rect(image, left - 1, y, 1, 1, ROCK[0])
+        rect(image, left, y, right - left + 1, 1, DARK)
+        rect(image, right + 1, y, 1, 1, ROCK[3 if y % 7 else 2])
+    if kind == "roots":
+        for x0, x1, bend, thick in ((1, 0.62, 5, 3), (w - 4, 0.3, -6, 2), (w * 0.3, 0.9, 7, 1), (w * 0.7, 0.55, -4, 1)):
+            for y in range(h):
+                u = y / h
+                x = x0 + (x1 * w - x0) * u * u + math.sin(u * 7 + x0) * bend * u * (1 - u) * 2
+                wide_ = max(1, round(thick * (1.15 - u)))
+                rect(image, int(x), y, wide_, 1, BARK[1])
+                put(image, int(x), y, BARK[2 if y % 9 else 1])
+                if thick > 1:
+                    put(image, int(x) + wide_, y, BARK[0])
     return image
 
 

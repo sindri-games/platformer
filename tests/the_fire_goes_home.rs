@@ -361,3 +361,127 @@ fn what_keeps_it_lets_it_go() {
         assert!((run.shared("warmth") - 3.0).abs() < 0.01, "{area}");
     }
 }
+
+/// An area, where the hare lies down, the way its flame goes, the lamp at the
+/// end of that, and where the hare walks over it.
+type Place<'a> = (&'a str, [f64; 2], &'a [[f32; 2]], &'a str, [f32; 2]);
+
+/// Asleep by its fire, at a place, with what is left of it awake.
+fn asleep(area: &str, at: [f64; 2]) -> Run {
+    let mut run = Run::open_area(area, [at[0], at[1], 0.0, 0.0], found()).unwrap();
+    run.wait(1.0);
+    assert!(state(&run, "flame") < 0.5);
+    run.hold(Pad { y: -1, ..REST });
+    run.wait(1.0);
+    run.hold(REST);
+    run.wait(0.3);
+    assert!(
+        state(&run, "flame") > 0.5 && state(&run, "asleep") > 0.5,
+        "{area}"
+    );
+    run
+}
+
+/// By way of these, as straight as it can.
+fn fly(run: &mut Run, by: &[[f32; 2]]) {
+    for to in by {
+        let mut steps = 0;
+        while far(run.hare(), *to) > 0.7 {
+            toward(run, *to);
+            steps += 1;
+            assert!(
+                steps < 60 * 8,
+                "stuck at {:?} on the way to {to:?}",
+                run.hare()
+            );
+        }
+    }
+    run.hold(REST);
+}
+
+/// Down the chimney, through the crack, between the roots: it lights the lamp
+/// there, and the door is open. Then it goes back the way it came, and is the
+/// hare.
+#[test]
+fn it_sleeps_by_a_fire_and_its_flame_goes_where_a_hare_does_not_fit() {
+    let places: [Place; 3] = [
+        (
+            "wick",
+            [24.4, 34.43],
+            &[[18.0, 36.0], [18.0, 28.0], [20.0, 22.0], [25.0, 20.8]],
+            "wick_11_0",
+            [18.0, 34.5],
+        ),
+        (
+            "frost",
+            [50.4, 20.43],
+            &[[47.0, 21.6], [47.0, 17.0], [45.6, 14.8]],
+            "wick_1_0",
+            [47.0, 20.5],
+        ),
+        (
+            "bells",
+            [155.4, 24.43],
+            &[[163.0, 25.0], [163.0, 18.0], [160.6, 14.8]],
+            "wick_10_0",
+            [163.0, 22.5],
+        ),
+    ];
+    for (area, at, way, lamp, over) in places {
+        let mut run = asleep(area, at);
+        let lay = place(&run, "cold-hare");
+        assert!(far(lay, run.hare()) < 3.5, "{lay:?}");
+        assert!(!run.flag(lamp) && !run.flag("ashes"));
+        fly(&mut run, way);
+        run.wait(0.1);
+        assert!(run.flag(lamp), "{area}: never lit");
+        let back: Vec<_> = way[..way.len() - 1].iter().rev().copied().collect();
+        fly(&mut run, &back);
+        let mut steps = 0;
+        while state(&run, "flame") > 0.5 {
+            toward(&mut run, lay);
+            steps += 1;
+            assert!(steps < 60 * 8, "{area}: never woke, {:?}", run.hare());
+        }
+        run.hold(REST);
+        run.wait(0.8);
+        assert!(run.shared("out") < 0.5 && run.shared("falls") < 0.5);
+        assert!((run.shared("warmth") - run.shared("warmth_most")).abs() < 0.01);
+        assert!((f64::from(run.hare()[1]) - at[1]).abs() < 0.1);
+        assert!(run.flag("told_sleep"));
+        // And what let the flame through is ground, to a hare.
+        let mut steps = 0;
+        while (run.hare()[0] - over[0]).abs() > 0.2 {
+            let x = if over[0] > run.hare()[0] { 1 } else { -1 };
+            run.hold(Pad { x, ..REST });
+            run.advance();
+            steps += 1;
+            assert!(steps < 60 * 5);
+        }
+        run.hold(REST);
+        run.wait(0.5);
+        assert!(
+            (run.hare()[1] - over[1]).abs() < 0.5,
+            "{area}: {:?}",
+            run.hare()
+        );
+    }
+}
+
+/// It does not lie down away from a fire, nor with half of it out in the cold.
+#[test]
+fn it_sleeps_nowhere_else() {
+    let mut run = Run::open_area("frost", [44.0, 22.43, 0.0, 0.0], found()).unwrap();
+    run.saved_before(&[("brazier_1_0", Flag(true))]);
+    run.wait(0.5);
+    run.hold(Pad { y: -1, ..REST });
+    run.wait(1.5);
+    assert!(state(&run, "flame") < 0.5);
+
+    let mut run = Run::open_area("frost", [50.4, 20.43, 0.0, 0.0], found()).unwrap();
+    run.wait(0.5);
+    run.set_board("Ashes.half", 1.0);
+    run.hold(Pad { y: -1, ..REST });
+    run.wait(1.5);
+    assert!(state(&run, "flame") < 0.5);
+}
