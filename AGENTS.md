@@ -33,6 +33,9 @@ how it is made.
   everything there keeps one breath, `BREATH` in `tools/levels.py`, `BREATHS` in
   `peak.decay` and again in `src/sim.rs`, and each of the three helpers has a
   way round for whoever left them frozen. `journey.txt` goes up both ways.
+- What is far away keeps still. The strips of a sky give a little up and down
+  and never slide when the camera sees more; `tests/the_distance_keeps_still.rs`
+  measures it over whole climbs.
 - What is said has to be there to be seen. If a line names a wheel, there is a
   wheel; if a fire is lit, something nearby shows it (`smoke`, `bird … FLAG`,
   `later` in `levels/`). `tests/the_world_answers.rs` holds it to that.

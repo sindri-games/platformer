@@ -229,7 +229,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | eye | 48×24 | 1 | size | First Frost, The Crossing, The Icebound Mill, The Last Hearth, 1 more, the ending page |  |
 | frost-run | 28×20 | 1 | frames | Cold Works, The Icebound Mill |  |
 | grating | 64×10 | 1 | frames | Cold Works | **by hand**  |
-| halo | 112×112 | 1 | frames | First Frost, The Last Hearth, The Long Watch, Still Water | white: it is tinted |
+| halo | 112×112 | 1 | frames | First Frost, The Last Hearth, Hearthwick, The Long Watch, 1 more | white: it is tinted |
 | heart | 16×16 | 1 | frames | every area |  |
 | heave | 64×224 | 1 | frames | The Last Hearth |  |
 | hud-cinder | 12×14 | 1 | shape | every area |  |
@@ -252,7 +252,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | ledge-peak | 48×12 | 1 | size | The Last Hearth |  |
 | ledge-works | 48×12 | 1 | size | Cold Works | **by hand**  |
 | looming | 432×1088 | 1 | size | The Last Hearth, The Long Watch | **by hand** its eyes open at 138,402 and 294,402 |
-| map-hearth | 16×16 | 1 | frames | the map page |  |
+| map-hearth | 16×16 | 1 | frames | Hearthwick, the map page |  |
 | memory-bread | 66×18 | 1 | frames | Hearthwick | greys only: a shader makes it light |
 | memory-bread-shelf | 58×60 | 1 | frames | Hearthwick | **by hand** greys only: a shader makes it light |
 | memory-lamps-lit | 92×34 | 1 | frames | The Keeper's House | **by hand** greys only: a shader makes it light |

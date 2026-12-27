@@ -308,6 +308,59 @@ script Thaw {
     }
 }
 
+// What is in the ice over the hall door: a mark for each house, alight once that
+// house is. Whoever comes up to it is told which are not, every time.
+script Houses {
+    var stood: number = 0.0;
+    var told: bool = false;
+
+    fn update(dt: number) {
+        let p = this.transform.position;
+        var cold: number = 0.0;
+        for i in 1..4 {
+            let mark = World.find("house-mark-" + i.fixed(0));
+            let glow = World.find("house-glow-" + i.fixed(0));
+            if fire_lit(i) {
+                mark.sprite.tint = Color(1.0, 1.0, 1.0, 1.0);
+                glow.sprite.tint.a = 0.5 + sin(Run.clock * 3.0 + i * 2.0) * 0.08;
+            } else {
+                cold += 1.0;
+                mark.sprite.tint = Color(0.12, 0.2, 0.42, 0.7);
+                glow.sprite.tint.a = 0.0;
+            }
+        }
+        if cold == 0.0 {
+            // They go with the ice.
+            this.transform.position.y = -400.0;
+            return;
+        }
+        let far = abs(Run.x - p.x);
+        if far > 7.0 { this.told = false; }
+        if this.told || far > 2.2 || abs(Run.y - p.y) > 3.0 || !Run.grounded {
+            this.stood = 0.0;
+            return;
+        }
+        this.stood += dt;
+        if this.stood < 0.3 { return; }
+        this.told = true;
+        let many = ["ONE HEARTH IS STILL COLD:", "TWO HEARTHS ARE STILL COLD:", "THREE HEARTHS ARE STILL COLD:"];
+        Voice.on(World.find("voice")).say(many[cold - 1.0], which(cold));
+    }
+
+    fn which(cold: number) -> String {
+        let names = ["THE BAKERY", "THE SCHOOL", "THE BELL TOWER"];
+        var out: String = "";
+        var said: number = 0.0;
+        for i in 1..4 {
+            if fire_lit(i) { continue; }
+            if said > 0.0 && said == cold - 1.0 { out = out + " AND "; } else if said > 0.0 { out = out + ", "; }
+            out = out + names[i - 1];
+            said += 1.0;
+        }
+        return out + ".";
+    }
+}
+
 // Something left behind, and never come back for.
 script Keepsake {
     @export let kind: number = 0.0;
