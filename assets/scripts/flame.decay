@@ -24,9 +24,11 @@ const LEARNS: number = 1.5;
 const FEEDS: number = 2.7;
 const LEAPS: number = 46.0;
 const LEAP_FAR: number = 34.0;
-// How near it has to keep to the hare, and for how long.
-const WARMS: number = 1.9;
-const WARMS_IN: number = 2.4;
+// How near the hare it takes hold of it, and from how far it can throw itself
+// at it; and how long the hare has to be held.
+const HOLDS: number = 1.7;
+const THROWS: number = 7.5;
+const WARMS_IN: number = 2.0;
 const WAKES_IN: number = 1.05;
 
 // Where the hare was, which way it faced, how it looked (by number, in POSES),
@@ -311,6 +313,9 @@ script Spirit {
     var next_print: number = 0.0;
     var still: number = 0.0;
     var said_how: bool = false;
+    // On its way to the hare; and holding on to it, wherever it goes.
+    var thrown: bool = false;
+    var held: bool = false;
     var pressed_down: number = 0.0;
     var crackle: number = 0.0;
     var fleck: number = 0.0;
@@ -396,6 +401,7 @@ script Spirit {
             leap(dt);
             return;
         }
+        if to_the_hare(dt, pressed) { return; }
         let near = feed(dt);
         if near != null {
             let next = next_light(near);
@@ -412,6 +418,68 @@ script Spirit {
         if get_up_here(dt) { return; }
         melt();
         if Ashes.burn <= 0.0 { go_out(); }
+    }
+
+    // It has only to be touched. From there on the flame goes where it goes.
+    fn to_the_hare(dt: number, pressed: bool) -> bool {
+        let cold = World.find("cold-hare");
+        let it = ColdHare.on(cold);
+        // Not there, or not yet, or come apart for a moment.
+        if Ashes.area != this.area || it.frozen >= 0.0 || it.gone_for > 0.0 || cold.sprite.tint.a < 0.3 {
+            this.thrown = false;
+            this.held = false;
+            return false;
+        }
+        let p = cold.transform.position;
+        let off = Vec2(p.x - Run.x, p.y + 0.35 - Run.y);
+        if this.held {
+            let come = 1.0 - exp(-16.0 * dt);
+            move_to(Run.x + off.x * come, Run.y + off.y * come);
+            Ashes.burn = min(1.0, Ashes.burn + dt * 0.5);
+            this.facing = cold.transform.scale.x;
+            return true;
+        }
+        if off.length < HOLDS {
+            this.held = true;
+            this.thrown = false;
+            Ashes.vx = 0.0;
+            Ashes.vy = 0.0;
+            Audio.play("audio/warmed.wav", 0.4);
+            Effects.emit(this.entity, 12.0);
+            return true;
+        }
+        if this.thrown {
+            // Faster than any dash.
+            let far = min(1.0, LEAPS * dt / off.length);
+            move_to(Run.x + off.x * far, Run.y + off.y * far);
+            Effects.emit(this.entity, 2.0);
+            return true;
+        }
+        if off.length > THROWS { return false; }
+        // Or it is pushed another way, and wants a light.
+        let aim = wish();
+        if aim.length > 0.3 && aim.normalized.dot(off.normalized) < 0.2 { return false; }
+        if !Save.flag("told_hare", false) {
+            Save.set_flag("told_hare", true);
+            Hud.on(World.find("hud")).note(jump_words() + ": TO THE HARE");
+        }
+        if !pressed { return false; }
+        this.thrown = true;
+        this.facing = 1.0;
+        if off.x < 0.0 { this.facing = -1.0; }
+        Audio.play("audio/dash.wav", 0.4);
+        Effects.emit(this.entity, 12.0);
+        return true;
+    }
+
+    fn move_to(x: number, y: number) {
+        this.hare.transform.position.x = x;
+        this.hare.transform.position.y = y;
+    }
+
+    fn jump_words() -> String {
+        if Run.touch { return "JUMP BUTTON"; }
+        return "SPACE";
     }
 
     fn wish() -> Vec2 {
@@ -467,15 +535,8 @@ script Spirit {
         // Held still it burns low. In the cold and the wet, it does not.
         if this.still > 0.4 { takes *= 0.4; }
         if Physics.overlap_box(Vec2(Run.x, Run.y), Vec2(0.25, 0.3), 0.0, this.hazard, true, this.hare).length > 0.0 { takes = 0.7; }
-        // The hare's own warmth is what it is there for.
-        if Ashes.area == this.area && Ashes.warmed > 0.0 && by_the_hare() { takes = 0.0; }
         Ashes.burn = max(0.0, Ashes.burn - takes * dt);
         return null;
-    }
-
-    fn by_the_hare() -> bool {
-        let cold = World.find("cold-hare").transform.position;
-        return Vec2(cold.x - Run.x, cold.y - Run.y).length < WARMS + 1.5;
     }
 
     // The nearest light the way it is pushed, or the way the hare went.
@@ -523,9 +584,7 @@ script Spirit {
     }
 
     fn tell_leap() {
-        var how: String = "SPACE";
-        if Run.touch { how = "JUMP BUTTON"; }
-        Hud.on(World.find("hud")).note(how + ": LEAP TO THE NEXT LIGHT");
+        Hud.on(World.find("hud")).note(jump_words() + ": LEAP TO THE NEXT LIGHT");
     }
 
     fn set_off(to: Entity) {
@@ -695,6 +754,13 @@ script ColdHare {
     var frozen: number = -1.0;
     var step: number = 0.0;
     var flares: number = 0.0;
+    var beats: number = 0.0;
+    // Warm, and carried back to where it can stand: from where, to where.
+    var carried: number = -1.0;
+    var from_x: number = 0.0;
+    var from_y: number = 0.0;
+    var to_x: number = 0.0;
+    var to_y: number = 0.0;
 
     fn start() { away(); }
 
@@ -738,12 +804,11 @@ script ColdHare {
             meet(dt);
             return;
         }
+        if this.carried >= 0.0 {
+            carry(dt);
+            return;
+        }
         if Ashes.kept || Tracks.on(World.find("tracks")).last.length < 24.0 { lie(dt); } else { go_round(dt); }
-    }
-
-    fn near() -> bool {
-        let p = this.transform.position;
-        return Vec2(p.x - Run.x, p.y - 0.48 - Run.y).length < WARMS;
     }
 
     // The hare that got up without it has nothing to give it but a flare.
@@ -752,7 +817,7 @@ script ColdHare {
         if Run.flares == this.flares || !flared(p.x, p.y - 0.4, 0.5, 0.6) { return; }
         this.flares = Run.flares;
         Hare.on(World.find("hare")).off_the_flare(0.0);
-        Ashes.warmed = min(1.0, Ashes.warmed + 0.34);
+        Ashes.warmed = min(1.0, Ashes.warmed + 0.5);
         Audio.play("audio/warmed.wav", 0.45);
         Effects.emit(this.entity, 10.0);
     }
@@ -762,12 +827,13 @@ script ColdHare {
             felt_a_flare();
             return;
         }
-        if near() {
-            if Ashes.warmed <= 0.0 { Audio.play("audio/warmed.wav", 0.35); }
-            Ashes.warmed = min(1.0, Ashes.warmed + dt / seconds);
-        } else {
-            Ashes.warmed = max(0.0, Ashes.warmed - dt * 0.12);
-        }
+        if !Spirit.on(World.find("spirit")).held { return; }
+        Ashes.warmed = min(1.0, Ashes.warmed + dt / seconds);
+        // Its heart, four times, each louder.
+        if Ashes.warmed * 4.0 < this.beats { return; }
+        this.beats += 1.0;
+        Audio.play("audio/heart.wav", 0.12 + this.beats * 0.1);
+        Effects.emit(this.entity, 6.0);
     }
 
     // Kept by something, or with nothing to go over.
@@ -779,7 +845,7 @@ script ColdHare {
         if Ashes.warmed >= 1.0 { met(); }
     }
 
-    // The last it did, again. It slows as it warms.
+    // The last it did, again. Held, it slows, and at last it hangs there.
     fn go_round(dt: number) {
         if this.gone_for > 0.0 {
             this.gone_for -= dt;
@@ -788,16 +854,11 @@ script ColdHare {
             Effects.emit(this.entity, 8.0);
         }
         this.here = min(1.0, this.here + dt * 3.0);
-        this.at += dt / STEP_SECONDS * (1.0 - 0.5 * Ashes.warmed);
+        this.at += dt / STEP_SECONDS * (1.0 - 0.9 * Ashes.warmed);
         let steps = Tracks.on(World.find("tracks")).last;
+        if Ashes.warmed > 0.0 { this.at = min(this.at, steps.length - 1.01); }
         let i = floor(this.at);
         if i >= steps.length - 1.0 {
-            if Ashes.warmed >= 1.0 {
-                // Nowhere on that way to be left standing: where it last was.
-                stand(Ashes.x, Ashes.y, 1.0, "idle", 1.0);
-                met();
-                return;
-            }
             come_apart();
             return;
         }
@@ -813,7 +874,38 @@ script ColdHare {
             Effects.emit(this.entity, 1.0);
         }
         warm(dt, WARMS_IN);
-        if Ashes.warmed >= 1.0 && (Ashes.half || (one.firm && near())) { met(); }
+        if Ashes.warmed < 1.0 { return; }
+        if Ashes.half || one.firm {
+            met();
+            return;
+        }
+        // Up in the air, as it mostly is. Back to where it last stood, then.
+        this.from_x = this.transform.position.x;
+        this.from_y = this.transform.position.y;
+        this.to_x = Ashes.x;
+        this.to_y = Ashes.y + 0.48;
+        for back in 1..i + 1.0 {
+            let step = steps[i - back];
+            if !step.firm { continue; }
+            this.to_x = step.x;
+            this.to_y = step.y + 0.48;
+            break;
+        }
+        this.carried = 0.0;
+        Animation.play(this.entity, "fall");
+    }
+
+    // The two of them, over whatever is in between.
+    fn carry(dt: number) {
+        let far = Vec2(this.to_x - this.from_x, this.to_y - this.from_y).length;
+        this.carried = min(1.0, this.carried + dt / clamp(far / 14.0, 0.25, 1.1));
+        let t = this.carried * this.carried * (3.0 - 2.0 * this.carried);
+        this.transform.position.x = lerp(this.from_x, this.to_x, t);
+        this.transform.position.y = lerp(this.from_y, this.to_y, t) + sin(t * 3.14159) * min(1.6, far * 0.15);
+        Effects.emit(this.entity, 1.0);
+        if this.carried < 1.0 { return; }
+        this.carried = -1.0;
+        met();
     }
 
     fn come_apart() {
@@ -835,7 +927,9 @@ script ColdHare {
         let spirit = Spirit.on(World.find("spirit"));
         spirit.from_x = Run.x;
         spirit.from_y = Run.y;
+        spirit.held = false;
         spirit.put_out_the_way();
+        this.beats = 0.0;
         Audio.play("audio/breath.wav", 0.5);
     }
 

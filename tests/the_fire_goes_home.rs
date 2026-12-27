@@ -110,7 +110,7 @@ fn it_is_a_flame_until_it_has_found_itself() {
     );
     assert!(least[0] > 30.0 && most[0] < 52.0, "{least:?} {most:?}");
 
-    // Kept near for long enough, it is the hare again, there, and warm.
+    // Held for long enough, it is the hare again, there, and warm.
     let mut steps = 0;
     while state(&run, "flame") > 0.5 {
         steps += 1;
@@ -173,6 +173,63 @@ fn it_may_leave_it_and_go_for_it_later() {
     assert!((run.shared("warmth_most") - 3.0).abs() < 0.01);
     assert!((run.shared("warmth") - 3.0).abs() < 0.01);
     assert!(place(&run, "cold-hare")[1] < 0.0);
+}
+
+/// Most of what it did last was in the air, over a pit it cannot stand in. It
+/// is caught there all the same, and is set down where it last stood.
+#[test]
+fn it_is_caught_in_the_middle_of_a_jump() {
+    for thrown in [false, true] {
+        let mut run = Run::open_area("hollow", [68.0, 24.43, 0.0, 0.0], found()).unwrap();
+        run.saved_before(&[
+            ("rest_area", Number(3.0)),
+            ("rest_x", Number(68.5)),
+            ("rest_y", Number(24.44)),
+        ]);
+        let mut steps = 0;
+        while run.shared("falls") < 0.5 {
+            // Off the edge, every time; and once with nothing left to lose.
+            if steps > 60 * 8 && run.hare()[0] > 76.0 && run.shared("warmth") > 1.0 {
+                run.set_board("Run.warmth", 1.0);
+            }
+            let jump = run.hare()[0] > 71.5;
+            run.hold(Pad { x: 1, jump, ..REST });
+            run.advance();
+            steps += 1;
+            assert!(steps < 60 * 60, "never burnt out: {:?}", run.hare());
+        }
+        run.hold(REST);
+        run.wait(1.0);
+        // Out over the pit, where it comes by.
+        let mut steps = 0;
+        while state(&run, "flame") > 0.5 {
+            let cold = place(&run, "cold-hare");
+            let near = far(cold, run.hare());
+            if cold[0] > 74.0 && (near < 6.0 || !thrown) {
+                toward(&mut run, cold);
+            } else {
+                toward(&mut run, [75.0, 24.0]);
+            }
+            if thrown && near < 6.0 && cold[0] > 74.0 {
+                run.hold(Pad {
+                    jump: steps % 2 == 0,
+                    ..REST
+                });
+                run.advance();
+            }
+            steps += 1;
+            assert!(
+                steps < 60 * 25,
+                "{:?} {cold:?} {}",
+                run.hare(),
+                state(&run, "warmed")
+            );
+        }
+        run.hold(REST);
+        run.wait(0.8);
+        assert!(run.shared("warmth") > 2.9 && run.shared("out") < 0.5);
+        assert!((run.hare()[1] - 23.43).abs() < 0.1, "{:?}", run.hare());
+    }
 }
 
 /// It goes out in the dark, is back at the last light, and lasts longer.
