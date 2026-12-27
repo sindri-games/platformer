@@ -1,0 +1,56 @@
+// The mountain goes under. What lies in the valley is deep enough for it: the
+// fog is pressed out all round where it went in, and something comes along
+// beneath, and then it is right here. `story.decay` says when, and
+// `fog.wgsl` has the look of it.
+state Fog {
+    // How long since it began to go down, and where it comes up.
+    var since: number = -1.0;
+    var up_x: number = 0.0;
+    var up_y: number = 0.0;
+    // How high the top of its head is.
+    var crown: number = -400.0;
+}
+
+// When it is gone, when it is on its way, and when it is here, after that.
+shared fn gone_under() -> number { return 1.9; }
+shared fn sets_off() -> number { return 2.9; }
+shared fn comes_up() -> number { return 5.5; }
+
+// Where the fog lies, of how much is seen, from the middle down.
+const LINE: number = 0.165;
+
+script FogSheet {
+    @export let kind: number = 0.0;
+    @export let from: number = 0.0;
+    @export let till: number = 0.0;
+    var middle_x: number = 0.0;
+    var middle_y: number = 0.0;
+
+    fn update(dt: number) {
+        let t = Fog.since;
+        if t < this.from || t > this.till {
+            this.transform.position.y = -400.0;
+            return;
+        }
+        let camera = World.find("Camera").transform.position;
+        this.transform.position.x = camera.x;
+        this.transform.position.y = camera.y;
+        this.transform.scale = Vec3(Run.seen * max(1.0, Viewport.aspect) + 4.0, Run.seen + 4.0, 1.0);
+        var x: number = camera.x + 5.0;
+        var y: number = camera.y - LINE * Run.seen;
+        if this.kind == 1.0 {
+            // From one hill of it to the next, and lower down the nearer it is.
+            let s = clamp((t - 2.7) / 3.2, 0.0, 1.0);
+            x = lerp(x + 3.0, Fog.up_x, s);
+            y -= s * s * 8.5;
+        } else if this.kind > 1.0 {
+            // Where it stood when it came up. What sees it may fall away from it.
+            x = Fog.up_x;
+            y = Fog.up_y - 11.0;
+            if this.kind > 2.0 { y = Fog.crown; }
+        }
+        this.sprite.shader_params.x = t;
+        this.sprite.shader_params.y = x;
+        this.sprite.shader_params.z = y;
+    }
+}

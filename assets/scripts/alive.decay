@@ -226,14 +226,6 @@ fn asleep(t: number) -> number {
     return 0.5 - 0.5 * cos(u * TAU);
 }
 
-fn eyes_open(name: String, much: number) {
-    for i in 0..2 {
-        let eye = World.find(name + "-eye-" + i.fixed(0));
-        eye.sprite.tint = Color(1.0, 1.0, 1.0, 0.3 + min(1.0, much * 2.0) * 0.6);
-        eye.transform.scale.y = 0.12 + much * 0.75;
-    }
-}
-
 // The mountain, by the crossing. It got there without a sound, unless somebody
 // was there to feel it.
 script Rests {
@@ -284,7 +276,7 @@ script Rests {
         if near && this.watched > 0.8 && this.watched < 6.0 { wanted = 0.55; }
         if this.down > 0.0 { wanted = 1.0; }
         this.watching = lerp(this.watching, wanted, 1.0 - exp(-1.6 * dt));
-        eyes_open("resting", this.watching);
+        gaze("resting", this.watching, dt);
     }
 }
 
@@ -297,7 +289,7 @@ script Sleeps {
         let before = this.clock;
         this.clock += dt;
         this.transform.scale.y = this.size * (1.0 + asleep(this.clock) * 0.014);
-        eyes_open("resting", 0.0);
+        gaze("resting", 0.0, dt);
         if floor(before / BREATH + 0.45) == floor(this.clock / BREATH + 0.45) { return; }
         Effects.emit(World.find("resting-breath"), 20.0);
         Audio.play("audio/sleeps.wav", 0.35);
@@ -342,11 +334,7 @@ script AtLast {
         open = min(open, max(0.45, 1.0 - max(0.0, t - 11.5) * 0.4));
         open = min(open, max(0.0, 1.0 - (t - 14.6) / 1.8));
         if t > 9.7 && t < 9.9 { open = 0.1; }
-        for i in 0..2 {
-            let eye = World.find("near-eye-" + i.fixed(0));
-            eye.sprite.tint = Color(1.0, 1.0, 1.0, min(1.0, t - 5.4) * (0.35 + 0.65 * open));
-            eye.transform.scale.y = max(0.1, open);
-        }
+        gaze("looming", max(0.0, open), dt);
         if at(16.2, dt) {
             // The wind drops. It was only ever that.
             hush();

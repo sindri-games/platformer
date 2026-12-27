@@ -5012,17 +5012,17 @@
      1
     ],
     "scale": [
-     1.0,
-     1.0,
+     1,
+     1,
      1
     ]
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/eye.png",
+     "texture": "textures/eye-far.png",
      "size": [
-      1.84,
-      0.92
+      1.375,
+      0.75
      ],
      "offset": [
       0.0,
@@ -5056,17 +5056,17 @@
      1
     ],
     "scale": [
-     1.0,
-     1.0,
+     -1,
+     1,
      1
     ]
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/eye.png",
+     "texture": "textures/eye-far.png",
      "size": [
-      1.84,
-      0.92
+      1.375,
+      0.75
      ],
      "offset": [
       0.0,
@@ -17065,7 +17065,7 @@
       0.0,
       0.0
      ],
-     "layer": -14,
+     "layer": -18,
      "tint": [
       1,
       1,
@@ -17117,8 +17117,8 @@
    }
   },
   {
-   "id": "near-eye-0",
-   "name": "near-eye-0",
+   "id": "looming-ball-0",
+   "name": "looming-ball-0",
    "transform_3d": {
     "position": [
      -4.875,
@@ -17139,20 +17139,108 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/eye.png",
+     "texture": "textures/eye-ball.png",
      "size": [
-      6.75,
-      3.375
+      6.0,
+      4.0
      ],
      "offset": [
       0.0,
       0.0
      ],
-     "layer": -13,
+     "layer": -17,
      "tint": [
       1,
       1,
       1,
+      1
+     ],
+     "unlit": true
+    }
+   },
+   "parent": "looming"
+  },
+  {
+   "id": "looming-iris-0",
+   "name": "looming-iris-0",
+   "transform_3d": {
+    "position": [
+     -4.875,
+     8.875,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/eye-iris.png",
+     "size": [
+      2.75,
+      2.75
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -16,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    }
+   },
+   "parent": "looming"
+  },
+  {
+   "id": "looming-spark-0",
+   "name": "looming-spark-0",
+   "transform_3d": {
+    "position": [
+     -4.875,
+     8.875,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/white.png",
+     "size": [
+      0.1875,
+      0.25
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -15,
+     "tint": [
+      1,
+      0.62,
+      0.2,
       0
      ],
      "unlit": true
@@ -17161,8 +17249,100 @@
    "parent": "looming"
   },
   {
-   "id": "near-eye-1",
-   "name": "near-eye-1",
+   "id": "looming-eye-0",
+   "name": "looming-eye-0",
+   "transform_3d": {
+    "position": [
+     -4.875,
+     8.875,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/eye-lids.png#lid-0",
+     "size": [
+      6.0,
+      4.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -14,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "lid-0": {
+       "frames": [
+        "lid-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "lid-1": {
+       "frames": [
+        "lid-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "lid-2": {
+       "frames": [
+        "lid-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "lid-3": {
+       "frames": [
+        "lid-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "lid-4": {
+       "frames": [
+        "lid-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "lid-5": {
+       "frames": [
+        "lid-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "lid-0",
+     "speed": 1
+    }
+   },
+   "parent": "looming"
+  },
+  {
+   "id": "looming-ball-1",
+   "name": "looming-ball-1",
    "transform_3d": {
     "position": [
      4.875,
@@ -17183,10 +17363,411 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/eye.png",
+     "texture": "textures/eye-ball.png",
      "size": [
-      6.75,
-      3.375
+      6.0,
+      4.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -17,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    }
+   },
+   "parent": "looming"
+  },
+  {
+   "id": "looming-iris-1",
+   "name": "looming-iris-1",
+   "transform_3d": {
+    "position": [
+     4.875,
+     8.875,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/eye-iris.png",
+     "size": [
+      2.75,
+      2.75
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -16,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    }
+   },
+   "parent": "looming"
+  },
+  {
+   "id": "looming-spark-1",
+   "name": "looming-spark-1",
+   "transform_3d": {
+    "position": [
+     4.875,
+     8.875,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/white.png",
+     "size": [
+      0.1875,
+      0.25
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -15,
+     "tint": [
+      1,
+      0.62,
+      0.2,
+      0
+     ],
+     "unlit": true
+    }
+   },
+   "parent": "looming"
+  },
+  {
+   "id": "looming-eye-1",
+   "name": "looming-eye-1",
+   "transform_3d": {
+    "position": [
+     4.875,
+     8.875,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1,
+     1,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/eye-lids.png#lid-0",
+     "size": [
+      6.0,
+      4.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -14,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "lid-0": {
+       "frames": [
+        "lid-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "lid-1": {
+       "frames": [
+        "lid-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "lid-2": {
+       "frames": [
+        "lid-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "lid-3": {
+       "frames": [
+        "lid-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "lid-4": {
+       "frames": [
+        "lid-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "lid-5": {
+       "frames": [
+        "lid-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "lid-0",
+     "speed": 1
+    }
+   },
+   "parent": "looming"
+  },
+  {
+   "id": "fog-0",
+   "name": "fog-0",
+   "transform_3d": {
+    "position": [
+     0.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/white.png",
+     "size": [
+      1,
+      1
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -28,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/fog.wgsl",
+     "shader_params": [
+      0,
+      0,
+      -400,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/fog.decay",
+     "script": "FogSheet",
+     "properties": {
+      "kind": 0,
+      "till": 4.8,
+      "from": 0.5
+     }
+    }
+   }
+  },
+  {
+   "id": "fog-1",
+   "name": "fog-1",
+   "transform_3d": {
+    "position": [
+     0.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/white.png",
+     "size": [
+      1,
+      1
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -24,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/fog.wgsl",
+     "shader_params": [
+      0,
+      0,
+      -400,
+      1
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/fog.decay",
+     "script": "FogSheet",
+     "properties": {
+      "kind": 1,
+      "till": 6.0,
+      "from": 2.7
+     }
+    }
+   }
+  },
+  {
+   "id": "fog-2",
+   "name": "fog-2",
+   "transform_3d": {
+    "position": [
+     0.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/white.png",
+     "size": [
+      1,
+      1
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -12,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/fog.wgsl",
+     "shader_params": [
+      0,
+      0,
+      -400,
+      2
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/fog.decay",
+     "script": "FogSheet",
+     "properties": {
+      "kind": 2,
+      "till": 60,
+      "from": 5.4
+     }
+    }
+   }
+  },
+  {
+   "id": "fog-3",
+   "name": "fog-3",
+   "transform_3d": {
+    "position": [
+     0.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/white.png",
+     "size": [
+      1,
+      1
      ],
      "offset": [
       0.0,
@@ -17197,12 +17778,91 @@
       1,
       1,
       1,
-      0
+      1
      ],
-     "unlit": true
+     "unlit": true,
+     "shader": "shaders/fog.wgsl",
+     "shader_params": [
+      0,
+      0,
+      -400,
+      3
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/fog.decay",
+     "script": "FogSheet",
+     "properties": {
+      "kind": 3,
+      "till": 9,
+      "from": 5.5
+     }
     }
+   }
+  },
+  {
+   "id": "fog-spray",
+   "name": "fog-spray",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
    },
-   "parent": "looming"
+   "components": {
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 420,
+     "lifetime": 1.6,
+     "lifetime_spread": 0.5,
+     "speed": 12,
+     "speed_spread": 0.7,
+     "direction": 90,
+     "spread": 110,
+     "shape": "box",
+     "shape_size": [
+      18,
+      1
+     ],
+     "gravity": [
+      0,
+      -11
+     ],
+     "drag": 0.5,
+     "size": 0.2,
+     "size_end": 0.34,
+     "space": "world",
+     "layer": -12,
+     "colors": [
+      [
+       0.75,
+       0.81,
+       0.97,
+       0.9
+      ],
+      [
+       0.5,
+       0.56,
+       0.78,
+       0
+      ]
+     ]
+    }
+   }
   },
   {
    "id": "finale",

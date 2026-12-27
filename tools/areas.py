@@ -7,6 +7,7 @@ import numpy as np
 
 import alive
 import dog
+import eyes
 import foes
 import gates
 import land
@@ -169,7 +170,8 @@ def mountain(slug, x=0.0, y=0.0, still=False):
     out = [thing("mountain", parts, x, y), thing("mountain-foot", sprite("white.png", wide * 0.96, 16, LAYER["mountain"], unlit=True, tint=mist), 0, -216 * k - 8 + 0.1, parent="mountain")]
     if slug in ("watch", "frost", "crossing", "mill"):
         for i, along in enumerate((438, 464)):
-            out.append(thing(f"eye-{i}", sprite("eye.png", wide * 0.04, wide * 0.02, LAYER["mountain"] + 1, unlit=True, tint=[1, 1, 1, 0]), (along - 368) * k, (232 - 216) * k, parent="mountain"))
+            out.append(thing(f"eye-{i}", sprite("eye-far.png", 22 * k, 12 * k, LAYER["mountain"] + 1, unlit=True, tint=[1, 1, 1, 0]), (along - 368) * k, (232 - 216) * k, parent="mountain"))
+            out[-1]["transform_3d"]["scale"] = [1 - 2 * i, 1, 1]
     return out
 
 
@@ -779,6 +781,7 @@ def zones(level):
             out.append(thing(f"glint-{i}", {**sprite("eye.png", size * 7, size * 7, -24, unlit=True, tint=[1, 0.42, 0.1, 0.8])}, along, up, parent="valley"))
             out.append(thing(f"glint-heart-{i}", sprite("white.png", size * 0.8, size, -23, unlit=True, tint=[1, 0.78, 0.36, 1]), parent=f"glint-{i}"))
         out += looming(0, -400)
+        out += goes_under()
         out.append(thing("finale", script("story", "Finale"), *level.finale))
     if level.slug == LAST:  # behind the last hearth, and a head taller
         out += looming(level.hearth[0] - 14.5, level.hearth[1] + 1.4, **script("alive", "AtLast"))
@@ -794,12 +797,20 @@ def zones(level):
     return out
 
 
+def goes_under():
+    """The fog the mountain goes down into, and comes up out of: `fog.decay` has what it does, and `fog.wgsl` how it looks."""
+    out = [thing(f"fog-{kind}", {**sprite("white.png", 1, 1, layer, unlit=True, shader="shaders/fog.wgsl", shader_params=[0, 0, -400, kind]), **script("fog", "FogSheet", kind=kind, till=till, **{"from": start})}, 0, -400)
+           for kind, (layer, start, till) in enumerate(((-28, 0.5, 4.8), (-24, 2.7, 6.0), (-12, 5.4, 60), (-13, 5.5, 9)))]
+    # Only the finest of it flies.
+    out.append(thing("fog-spray", flecks("speck-puff", max=420, lifetime=1.6, lifetime_spread=0.5, speed=12, speed_spread=0.7, direction=90, spread=110, shape="box", shape_size=[18, 1], gravity=[0, -11], drag=0.5, size=0.2, size_end=0.34, layer=-12, colors=[[0.75, 0.81, 0.97, 0.9], [0.5, 0.56, 0.78, 0]])))
+    return out
+
+
 def looming(x, y, **who):
     """The mountain from beside it, and its eyes, wide open."""
-    out = [thing("looming", {**sprite("looming.png", 27, 68, -14, unlit=True), **who, **flecks("speck-puff", max=300, lifetime=2.4, speed=2.4, direction=270, spread=80, shape="box", shape_size=[24, 40], gravity=[0, -3], drag=0.4, size=0.3, size_end=0.5, layer=-13, colors=DUST)}, x, y)]
-    for i, along in enumerate((138, 294)):  # as `land.looming` has them, by the pixel
-        out.append(thing(f"near-eye-{i}", sprite("eye.png", 6.75, 3.375, -13, unlit=True, tint=[1, 1, 1, 0]), (along - 216) * PX, (544 - 176 - 226) * PX, parent="looming"))
-    return out
+    out = [thing("looming", {**sprite("looming.png", 27, 68, -18, unlit=True), **who, **flecks("speck-puff", max=300, lifetime=2.4, speed=2.4, direction=270, spread=80, shape="box", shape_size=[24, 40], gravity=[0, -3], drag=0.4, size=0.3, size_end=0.5, layer=-13, colors=DUST)}, x, y)]
+    # As `land.looming` has them, by the pixel.
+    return out + eyes.near("looming", [((along - 216) * PX, (544 - 176 - 226) * PX) for along in (138, 294)], -18, "looming")
 
 
 def the_lip(lip):

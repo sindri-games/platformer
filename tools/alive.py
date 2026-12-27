@@ -5,6 +5,7 @@ import math
 
 import numpy as np
 
+import eyes
 from art import BAYER
 from land import LINE, bare_tree
 from pixels import blank, outline, paste, put, ramp, rgb, smooth_noise, strip
@@ -217,15 +218,14 @@ def size_of(image):
     return image.shape[1] * PX, image.shape[0] * PX
 
 
-def at_rest(x, y, scale=1.0, who="Rests", layer=-14, prefix="resting", **more):
+def at_rest(x, y, scale=1.0, who="Rests", layer=-19, prefix="resting", **more):
     """The whole of it, by the middle of its head and the ground it lies on. Its eyes are shut."""
     w, h = size_of(resting())
     off = (w / 2 - 292 * PX)
     parts = [thing(prefix, {**sprite("resting.png", w, h, layer, ox=off, oy=h / 2, unlit=True), **script("alive", who, **more)}, x, y)]
     parts[0]["transform_3d"]["scale"] = [scale, scale, 1]
-    for i, along in enumerate(EYES):
-        parts.append(thing(f"{prefix}-eye-{i}", sprite("eye.png", 6, 3, layer + 1, unlit=True, tint=[1, 1, 1, 0]), (along - 292) * PX, EYES_UP * PX, parent=prefix))
-    parts.append(thing(f"{prefix}-breath", flecks("speck-puff", max=160, lifetime=4.5, lifetime_spread=0.4, speed=2.4, speed_spread=0.5, direction=90, spread=130, shape="box", shape_size=[7, 0.6], gravity=[0, 0.12], drag=0.7, size=0.9, size_end=2.8, layer=layer + 2,
+    parts += eyes.near(prefix, [((along - 292) * PX, EYES_UP * PX) for along in EYES], layer, prefix)
+    parts.append(thing(f"{prefix}-breath", flecks("speck-puff", max=160, lifetime=4.5, lifetime_spread=0.4, speed=2.4, speed_spread=0.5, direction=90, spread=130, shape="box", shape_size=[7, 0.6], gravity=[0, 0.12], drag=0.7, size=0.9, size_end=2.8, layer=layer + 5,
                                                   colors=[[0.86, 0.93, 1, 0], [0.86, 0.93, 1, 0.2], [0.8, 0.88, 1, 0]]), 0, 1.4, parent=prefix))
     return parts
 
