@@ -129,6 +129,8 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-cradle | 34×24 | 1 | frames | The Last Hearth, The Keeper's House |  |
 | prop-cradle-bare | 34×24 | 1 | frames | Where It Lay |  |
 | prop-desk | 34×24 | 1 | frames | Hearthwick |  |
+| prop-dog-bowl | 22×11 | 1 | frames | The Icebound Mill |  |
+| prop-dog-claws | 30×30 | 1 | frames | The Icebound Mill |  |
 | prop-dresser | 44×70 | 1 | frames | The Keeper's House |  |
 | prop-dresser-bare | 44×70 | 1 | frames | Where It Lay |  |
 | prop-fence | 88×24 | 1 | frames | First Frost, The Icebound Mill, The Last Hearth, The Keeper's House, 3 more | **by hand**  |
@@ -238,8 +240,12 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | bell | 26×30 | 1 | frames | The Bell Wood | **by hand**  |
 | bell-great | 96×104 | 1 | frames | The Bell Wood | **by hand**  |
 | boiler-alight | 180×190 | 1 | frames | Cold Works | **by hand** comes with prop-boiler |
+| chain-link | 12×7 | 1 | frames | The Icebound Mill |  |
 | cloud | 704×224 | 1 | size | First Frost, The Long Watch |  |
 | cup | 24×16 | 1 | frames | First Frost, The Long Drip, Cold Works, The Undercroft |  |
+| dog-eyes | 16×9 | 1 | frames | The Icebound Mill |  |
+| dog-post | 16×18 | 1 | frames | The Icebound Mill |  |
+| dog-post-top | 16×26 | 1 | frames | The Icebound Mill |  |
 | eye | 48×24 | 1 | size | First Frost, The Crossing, The Icebound Mill, The Last Hearth, 1 more, the ending page |  |
 | frost-run | 28×20 | 1 | frames | Cold Works, The Icebound Mill |  |
 | gate-bar | 44×12 | 1 | frames | Hearthwick | **by hand**  |

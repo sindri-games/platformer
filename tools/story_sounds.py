@@ -263,6 +263,37 @@ def music():
             parts.append(((96 + at * 2) * beat, felt(scale(step), long_ * beat * 2 + 0.6, 0.7)))
         return round_again(hall(mix(192 * beat + 4, *parts), 2.2, 0.3, 4200), 4.0) + wind(192 * beat, 0.3)
 
+    def tied():
+        # The same thing, walking up and down.
+        beat = 0.5
+        thump = noise(0.3, 50, 190, 4, 0.004)
+        parts = []
+        for turn in range(2):
+            for bar, root in enumerate(BASS):
+                at = (turn * 48 + bar * 3) * beat
+                for k, (step, loud) in enumerate(((-14, 1.0), (-10, 0.4), (-7, 0.55))):
+                    parts.append((at + k * beat, felt(scale(root + step), 1.1, loud * 0.8)))
+                parts.append((at, thump * 0.8))
+                if bar % 2:
+                    parts.append((at + 2.5 * beat, struck(scale(7), 0.5, 0.12)))
+                if turn and bar % 4 == 0:
+                    parts.append((at, bowed(scale(root - 14), 12 * beat + 1.2, 1.2)))
+        return round_again(hall(mix(96 * beat + 4, *parts), 2.6, 0.34, 3400), 4.0) + wind(96 * beat, 0.5)
+
+    def whiteout():
+        # Nothing of it left but the tune, a long way off, and what runs under it.
+        beat = 0.36
+        thump = noise(0.3, 45, 150, 4, 0.004)
+        parts = []
+        for bar in range(64):
+            at = bar * 3 * beat
+            parts += [(at, thump * 0.9), (at + 0.6 * beat, thump * 0.55)]
+            if bar % 4 == 0:
+                parts.append((at, bowed(scale(BASS[bar // 4 % 16] - 14), 12 * beat + 1.4, 1.5)))
+        for at, step, long_ in TUNE:
+            parts.append((at * 4 * beat, struck(scale(step + 7), 3.4, 0.4)))
+        return round_again(hall(mix(192 * beat + 4, *parts), 4.4, 0.5, 3000), 4.0) + wind(192 * beat, 1.7, 1300)
+
     def covers():
         # Somebody turning a music box too fast, in a room full of people asleep.
         beat = 0.3
@@ -314,7 +345,7 @@ def music():
         parts += [(bar * 3 * beat, bowed(scale(root - 7), 6 * beat + 2.5, 0.8)) for bar, root in enumerate(BASS) if bar % 2 == 0]
         return round_again(hall(mix(48 * beat + 8, *parts), 5.0, 0.62, 2600), 8.0) + wind(48 * beat, 0.35)
 
-    return dict(house=house, road=road, wood=wood, wick=wick, warm=warm, wind=windy, north=north, caves=caves, works=works, peak=peak, under=under, green=green, lake=lake, yard=yard, covers=covers, shift=shift, ashes=ashes)
+    return dict(house=house, road=road, wood=wood, wick=wick, warm=warm, wind=windy, north=north, caves=caves, works=works, peak=peak, under=under, green=green, lake=lake, yard=yard, tied=tied, whiteout=whiteout, covers=covers, shift=shift, ashes=ashes)
 
 
 def airs():

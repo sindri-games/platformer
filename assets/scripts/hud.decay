@@ -30,6 +30,7 @@ script Hud {
     var warmth_for: number = 0.0;
     var title_in: number = -1.0;
     var title_left: number = 0.0;
+    var foe_left: number = 0.0;
     var note_left: number = 0.0;
     var told_for: number = 0.0;
     var drawn_left: number = 0.0;
@@ -161,7 +162,18 @@ script Hud {
         }
     }
 
+    // Whoever it is that has just stood up.
+    fn name_it() {
+        this.title_in = -1.0;
+        this.title_left = 0.0;
+        this.foe_left = 3.4;
+    }
+
     fn titles(dt: number) {
+        if this.foe_left > 0.0 {
+            this.foe_left = max(0.0, this.foe_left - dt);
+            World.set_active(World.find("foe-name"), this.foe_left > 0.0 && this.foe_left < 2.6);
+        }
         if !this.named && this.title_in < 0.0 && Run.x > 62.0 && !Save.flag("been_8", false) {
             Save.set_flag("been_8", true);
             this.title_in = 0.4;

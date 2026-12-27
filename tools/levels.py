@@ -48,7 +48,8 @@ mountain has stood, each FROM TO Y, trodden down to ice.
     later FLAG X Y WIDTH HEIGHT TEXT        the same, but not before FLAG has been saved
     until FLAG X Y WIDTH HEIGHT TEXT        the same, but not once it has
     view X Y WIDTH HEIGHT SIZE [UP]         how much is seen from here, in tiles from top to bottom
-    dog yard X Y LEFT RIGHT                 the miller's dog, and as far as it goes; `dog hearth X Y` once home
+    dog yard X Y LEFT RIGHT POST            the miller's dog, as far as it goes, and what it is tied to; `dog hearth X Y` once home
+    howl X Y WIDTH HEIGHT LOUD              where the miller's dog is heard, for as long as it is left out there
     quilt LEFT RIGHT X Y                    the quilt, as far as it goes, and the beds it belongs on
     stoker LEFT RIGHT X Y                   the stoker, as far as it goes, and where it stood its shift
     finale X Y                              from where the mountain is seen to get up
@@ -162,6 +163,7 @@ class Level:
     dreams: list = field(default_factory=list)
     storms: list = field(default_factory=list)
     guides: list = field(default_factory=list)
+    howls: list = field(default_factory=list)
     quilted: list = field(default_factory=list)
     stoked: list = field(default_factory=list)
     gathered: list = field(default_factory=list)
@@ -417,7 +419,7 @@ def standing(level, words):
     elif kind == "view":
         level.views.append(dict(box=num(0, 1, 2, 3), size=float(rest[4]), up=float(rest[5]) if len(rest) > 5 else 0.0))
     elif kind == "dog":
-        level.dog = dict(at=num(1, 2), ends=num(3, 4) if rest[0] == "yard" else None)
+        level.dog = dict(at=num(1, 2), ends=num(3, 4) if rest[0] == "yard" else None, post=float(rest[5]) if rest[0] == "yard" else 0.0)
     elif kind == "quilt":
         level.quilt = dict(ends=num(0, 1), at=num(2, 3))
     elif kind == "stoker":
@@ -457,6 +459,8 @@ def standing(level, words):
         level.dreams.append(num(0, 1, 2))
     elif kind == "storm":
         level.storms.append(num(0, 1, 2, 3))
+    elif kind == "howl":
+        level.howls.append(num(0, 1, 2, 3, 4))
     elif kind == "guide":
         level.guides.append(num(0, 1))
     elif kind == "quilted":

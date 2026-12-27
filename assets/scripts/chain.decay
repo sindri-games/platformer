@@ -1,0 +1,256 @@
+// What the miller's dog is tied with, and to; and the storm it calls up. What
+// it does with them is in dog.decay.
+
+// What the yard's things say to each other: how far the fight has come, and
+// where the end of the chain is.
+state Yard {
+    // One while it is tied, two once it is loose, three in the storm.
+    var part: number = 1.0;
+    // How warm the dog is by now, out of WARM_THROUGH in dog.decay.
+    var warm: number = 0.0;
+    var storm: number = 0.0;
+    // Lit up by a flare, for a moment.
+    var lit: number = 0.0;
+    var hold_x: number = 0.0;
+    var hold_y: number = 0.0;
+    var post_x: number = 0.0;
+    // How the chain is being swung, if it is: OVER or ROUND.
+    var swing: number = 0.0;
+    var swing_for: number = 0.0;
+    var way: number = 1.0;
+    // What the dog can be seen to be about, for whoever plays it in the tests.
+    var stance: number = 0.0;
+    var broken: bool = false;
+    // It has been let go of.
+    var dropped: bool = false;
+}
+
+shared const HANGS: number = 0.0;
+shared const OVER: number = 1.0;
+shared const ROUND: number = 2.0;
+const LINK: number = 0.62;
+const POINTS: number = 15.0;
+// So much of it stays with the post when it goes.
+const LEFT_BEHIND: number = 5.0;
+// Swung over: up, and when it is all the way down.
+const OVER_UP: number = 0.55;
+shared const OVER_DOWN: number = 1.05;
+shared const GOES_ROUND: number = 0.42;
+shared const REACH_ROUND: number = 4.4;
+
+script Chain {
+    @export let floor_y: number = 0.0;
+    @export let ring_y: number = 0.0;
+    var xs: List<number> = [];
+    var ys: List<number> = [];
+    var old_x: List<number> = [];
+    var old_y: List<number> = [];
+    var clinked: number = 0.0;
+    var slapped: bool = false;
+
+    fn start() {
+        for i in 0..POINTS {
+            let x = Yard.post_x + i * 0.3 + sin(i * 2.0) * 0.1;
+            this.xs.push(x);
+            this.ys.push(this.floor_y);
+            this.old_x.push(x);
+            this.old_y.push(this.floor_y);
+        }
+    }
+
+    fn update(dt: number) {
+        this.clinked = max(0.0, this.clinked - dt);
+        Yard.swing_for += dt;
+        if Yard.swing == HANGS { hang(dt); } else { swung(); }
+        if live() { bite(); }
+        draw();
+    }
+
+    // The first point that goes with the dog, and not with the post.
+    fn first() -> number { if Yard.broken { return LEFT_BEHIND; } else { return 0.0; } }
+
+    fn hang(dt: number) {
+        let last = POINTS - 1.0;
+        var moved: number = 0.0;
+        for i in 0..POINTS {
+            let x = this.xs[i];
+            let y = this.ys[i];
+            var keeps: number = 0.985;
+            if y <= this.floor_y + 0.02 { keeps = 0.7; }
+            this.xs[i] = x + (x - this.old_x[i]) * keeps;
+            this.ys[i] = max(this.floor_y, y + (y - this.old_y[i]) * keeps - 34.0 * dt * dt);
+            this.old_x[i] = x;
+            this.old_y[i] = y;
+            moved += abs(this.xs[i] - x);
+        }
+        for turn in 0..6 {
+            this.xs[0.0] = Yard.post_x;
+            if !Yard.broken { this.ys[0.0] = this.ring_y; }
+            if !Yard.dropped {
+                this.xs[last] = Yard.hold_x;
+                this.ys[last] = Yard.hold_y;
+            }
+            for i in 0..last {
+                if Yard.broken && i == LEFT_BEHIND - 1.0 { continue; }
+                let dx = this.xs[i + 1.0] - this.xs[i];
+                let dy = this.ys[i + 1.0] - this.ys[i];
+                let long = max(0.001, sqrt(dx * dx + dy * dy));
+                if long <= LINK { continue; }
+                let much = (long - LINK) / long * 0.5;
+                this.xs[i] += dx * much;
+                this.ys[i] = max(this.floor_y, this.ys[i] + dy * much);
+                this.xs[i + 1.0] -= dx * much;
+                this.ys[i + 1.0] = max(this.floor_y, this.ys[i + 1.0] - dy * much);
+            }
+        }
+        if moved > 1.1 && this.clinked <= 0.0 {
+            this.clinked = 0.3;
+            Audio.play("audio/chain.wav", min(0.3, moved * 0.09));
+        }
+    }
+
+    fn put(i: number, x: number, y: number) {
+        this.old_x[i] = this.xs[i];
+        this.old_y[i] = this.ys[i];
+        this.xs[i] = x;
+        this.ys[i] = y;
+    }
+
+    fn swung() {
+        let last = POINTS - 1.0;
+        let t = Yard.swing_for;
+        if Yard.swing == OVER {
+            // One long loop, from the post to the dog: up, held, and down flat.
+            var high: number = sin(clamp(t / OVER_UP, 0.0, 1.0) * PI / 2.0) * 6.4;
+            if t > OVER_DOWN - 0.24 { high *= max(0.0, 1.0 - (t - OVER_DOWN + 0.24) / 0.24); }
+            for i in 0..POINTS {
+                let u = i / last;
+                let x = lerp(Yard.post_x, Yard.hold_x, u);
+                put(i, x, max(this.floor_y, lerp(this.ring_y, Yard.hold_y, u) * min(1.0, high) + this.floor_y * (1.0 - min(1.0, high)) + sin(u * PI) * high));
+            }
+            if t >= OVER_DOWN && !this.slapped {
+                this.slapped = true;
+                Audio.play("audio/clang.wav", 0.5);
+                Run.shake = max(Run.shake, 0.5);
+                for i in 1..5 { puff(lerp(Yard.post_x, Yard.hold_x, i / 5.0)); }
+            }
+            if t >= OVER_DOWN + 0.1 {
+                this.slapped = false;
+                Yard.swing = HANGS;
+            }
+            return;
+        }
+        // What is left of it, all the way round.
+        let turn = cos(clamp(t / GOES_ROUND, 0.0, 1.0) * PI * 2.0) * Yard.way;
+        for i in LEFT_BEHIND..POINTS {
+            let out = (last - i) / (last - LEFT_BEHIND);
+            put(i, Yard.hold_x + turn * out * REACH_ROUND, this.floor_y + 0.7 + (Yard.hold_y - this.floor_y - 0.7) * (1.0 - out) + sin(out * PI) * 0.25);
+        }
+        if t >= GOES_ROUND { Yard.swing = HANGS; }
+    }
+
+    fn puff(x: number) {
+        let dust = World.find("chain-dust");
+        dust.transform.position.x = x;
+        dust.transform.position.y = this.floor_y;
+        Effects.emit(dust, 6.0);
+    }
+
+    // As a skipping rope is: only as it goes along the ground. Lying about, it
+    // is a chain.
+    fn live() -> bool {
+        if Yard.swing == OVER { return Yard.swing_for > OVER_DOWN - 0.02; }
+        return Yard.swing == ROUND;
+    }
+
+    fn bite() {
+        if Run.spared || Run.dashing || Run.home { return; }
+        for i in first()..POINTS {
+            if hare_within(this.xs[i], this.ys[i], 0.3, 0.2) {
+                Hare.on(World.find("hare")).knocked(this.xs[i]);
+                return;
+            }
+        }
+    }
+
+    fn draw() {
+        let hot = live();
+        for i in 0..POINTS - 1.0 {
+            let link = World.find("link-" + i.fixed(0));
+            let gone = Yard.broken && i == LEFT_BEHIND - 1.0;
+            let dx = this.xs[i + 1.0] - this.xs[i];
+            let dy = this.ys[i + 1.0] - this.ys[i];
+            link.transform.position.x = (this.xs[i] + this.xs[i + 1.0]) * 0.5;
+            link.transform.position.y = (this.ys[i] + this.ys[i + 1.0]) * 0.5 + 0.08;
+            link.transform.rotation_z = atan2(dy, dx);
+            link.transform.scale.x = clamp(sqrt(dx * dx + dy * dy) / LINK, 0.45, 1.7);
+            var alpha: number = 1.0;
+            if gone { alpha = 0.0; }
+            // White with cold where it bites.
+            if hot { link.sprite.tint = Color(1.0, 1.0, 1.0, alpha); } else { link.sprite.tint = Color(0.62, 0.66, 0.82, alpha); }
+        }
+    }
+}
+
+// What it was tied to. It gives a little more each time.
+script Post {
+    var lean: number = 0.0;
+    var shown: number = 0.0;
+
+    fn start() { Yard.post_x = this.transform.position.x; }
+
+    fn pulled(way: number, much: number) {
+        this.lean += way * much;
+        this.shown = this.lean + way * 0.22;
+        Effects.emit(this.entity, 10.0);
+        Audio.play("audio/creak.wav", 0.5);
+    }
+
+    fn snapped() {
+        let top = World.find("dog-post-top");
+        // It lies where it fell.
+        top.transform.position = Vec3(1.7, 0.35, 0.0);
+        top.transform.rotation_z = -PI / 2.0;
+        Effects.emit(this.entity, 40.0);
+    }
+
+    fn update(dt: number) {
+        this.shown = lerp(this.shown, this.lean, 1.0 - exp(-9.0 * dt));
+        this.transform.rotation_z = -this.shown;
+    }
+}
+
+// So much snow that there is nothing else, but for what the hare's light
+// reaches; and for as long as a flare burns, further.
+script Whiteout {
+    fn update(dt: number) {
+        let camera = World.find("Camera").transform.position;
+        this.transform.position.x = camera.x;
+        this.transform.position.y = camera.y;
+        let size = Run.seen * 1.1;
+        this.transform.scale = Vec3(size * max(1.0, Viewport.aspect), size, 1.0);
+        if Run.flaring { Yard.lit = 1.0; }
+        Yard.lit = max(0.0, Yard.lit - dt * 1.6);
+        this.sprite.shader_params.x = Run.x;
+        this.sprite.shader_params.y = Run.y;
+        this.sprite.shader_params.z = 7.4 + Yard.lit * 5.0;
+        this.sprite.shader_params.w = Yard.storm;
+    }
+}
+
+// Heard from further off than it can be seen, for as long as nobody has come.
+script FarHowl {
+    @export let half_w: number = 8.0;
+    @export let half_h: number = 6.0;
+    @export let loud: number = 0.2;
+    var wait: number = 1.6;
+
+    fn update(dt: number) {
+        let p = this.transform.position;
+        if abs(Run.x - p.x) > this.half_w || abs(Run.y - p.y) > this.half_h || Save.flag("warmed_dog", false) { return; }
+        this.wait -= dt;
+        if this.wait > 0.0 { return; }
+        this.wait = 17.0;
+        Audio.play("audio/howl.wav", this.loud);
+    }
+}

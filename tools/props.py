@@ -10,6 +10,7 @@ import math
 import numpy as np
 from PIL import Image, ImageDraw
 
+import dog
 import hand
 from art import BAYER, EMBER, HARE, flame, hare, pine
 from pixels import blank, outline, paste, put, rgb, smooth_noise, strip
@@ -1349,6 +1350,8 @@ SCENERY = {  # what it is drawn by, and the layer it stands on unless told other
     "window-lamp": (window_lamp, -5), "logs": (logs, -3), "roots-0": (roots, -5), "roots-1": (lambda: roots(82, 43), -5),
     "lantern": (lantern_lit, -1), "flowers": (flowers, -1), "tree-green": (lambda: green_tree(np.random.default_rng(62), 104), -5),
 }
+SCENERY["dog-bowl"] = (dog.bowl, -1)
+SCENERY["dog-claws"] = (dog.clawed, -1)
 NEW = hand.kinds()  # and what is only drawn by hand
 hand.check_kinds(SCENERY)
 SCENERY.update(NEW)

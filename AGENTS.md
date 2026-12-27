@@ -26,7 +26,11 @@ how it is made.
   little, and never explains.
 - What is fought is not evil either: it froze while it was still doing what it
   loved. It is warmed, not killed, and is somewhere in the world afterwards.
-  Everything it does is told by how it stands before it comes. `tests/the_dog.rs`,
+  Everything it does is told by how it stands before it comes, and by a sound. A
+  fight has parts, and each part changes what the place is: the dog is tied, then
+  loose, then only its eyes in a storm. It is hard by what comes together, never
+  by taking longer. There is something of it before, seen or heard, and after it
+  the music stops and the place stays as it was left. `tests/the_dog.rs`,
   `the_quilt.rs` and `the_stoker.rs` play them by watching, as a person would. `the_fall.rs`
   watches the mountain go over the lookout, and falls with it.
   The mountain is never a fight. The Last Hearth is climbed while it sleeps:

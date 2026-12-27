@@ -53,7 +53,7 @@ stays out in the cold with the hare that was left, and flares get it back.
 Some of what is out there froze while it was still doing what it loved. Nothing
 of that kind is killed: it is warmed through, and afterwards it is somewhere in
 the world, changed. The first is the miller's dog, in the yard of the Icebound
-Mill. The second is the quilt, under Hearthwick, where they all slept in one
+Mill, still tied to the post he tied it to. The second is the quilt, under Hearthwick, where they all slept in one
 room the last winter: it never did go round, and it is still trying to.
 
 A place can be warmed as well. Under Hearthwick there is a stove nobody lit;

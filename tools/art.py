@@ -871,6 +871,7 @@ def everything(levels, fonts):
     sheet("flare", flare(), [f"burn-{i}" for i in range(4)])
     out["frost-run"] = frost_run()
     sheet("dog", dog.sheet(), dog.NAMES)
+    out.update({"chain-link": dog.link(), "dog-post": dog.post(), "dog-post-top": dog.post_top(), "dog-eyes": dog.eyes()})
     sheet("quilt", quilt.sheet(), quilt.NAMES)
     sheet("moth", quilt.moth(), [f"{stage}-{i}" for stage in ("cold", "warm") for i in range(3)])
     sheet("moth-lamp", quilt.lamp(), ["dead", "lit"])
