@@ -42,7 +42,7 @@ script Map {
         cold.transform.position.x = (Ashes.map_x + Ashes.x) * this.tile;
         cold.transform.position.y = (Ashes.map_y + Ashes.y) * this.tile;
         if Ashes.flame || Ashes.half { seen(cold.transform.position.x, cold.transform.position.y); }
-        for area in [2.0, 3.0, 4.0, 5.0, 6.0, 11.0, 15.0] {
+        for area in [2.0, 3.0, 4.0, 5.0, 6.0, 11.0, 16.0] {
             let n = area.fixed(0);
             // Only where there is a fire to travel to.
             let known = Shell.travel && Save.flag(saved("hearth", area), false) && area != Run.area;
@@ -102,7 +102,7 @@ script Map {
         let beat = (1.0 + sin(Time.elapsed * 6.0) * 0.18) * sqrt(this.size / NEAR);
         hare.transform.scale = Vec3(beat, beat, 1.0);
         if Shell.travel {
-            for area in [2.0, 3.0, 4.0, 5.0, 6.0, 11.0, 15.0] {
+            for area in [2.0, 3.0, 4.0, 5.0, 6.0, 11.0, 16.0] {
                 if Save.flag(saved("hearth", area), false) && area != Run.area && chosen("go-" + area.fixed(0)) {
                     let there = TravelTo.on(World.find("go-" + area.fixed(0)));
                     Scene.unload(area_scene(Run.area));

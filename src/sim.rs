@@ -44,7 +44,7 @@ const COLD_UNDER: f64 = 10.0;
 /// No dream: which one the mountain is in.
 const NONE: u8 = u8::MAX;
 
-#[derive(Clone, Copy, Debug, Deserialize)]
+#[derive(Clone, Copy, Debug, Deserialize, PartialEq)]
 pub struct Rect(pub f64, pub f64, pub f64, pub f64);
 
 impl Rect {
@@ -141,7 +141,7 @@ pub struct Found {
     pub blue: bool,
     /// Not a thing found, but as much of a key: all seven hearths are lit.
     pub fires: bool,
-    /// Nor is this: the area's household hearths were lit before.
+    /// Nor is this: the area's household hearths, and what they open to, were lit before.
     pub lit: bool,
     /// Nor these: the dog, the quilt and the stoker were warmed.
     pub friends: bool,
@@ -179,6 +179,8 @@ pub struct Level {
     pub start: Option<[f64; 2]>,
     pub hearth: Option<[f64; 2]>,
     pub solids: Vec<Rect>,
+    /// Those of them that go when the mountain gets up.
+    pub lip: Vec<Rect>,
     /// As solid, but nothing can hold on to it.
     #[serde(default)]
     pub sheer: Vec<Rect>,
@@ -416,7 +418,7 @@ impl Level {
             } else {
                 0
             },
-            hearth: false,
+            hearth: found.lit,
             thawed_at: 0,
             lamps: 0,
             on_ledge: false,
@@ -449,15 +451,39 @@ impl Level {
         }
     }
 
+    /// The area as it is once the mountain has got up and gone over it.
+    #[must_use]
+    pub fn broken(&self) -> Self {
+        let mut out = self.clone();
+        out.solids.retain(|r| !self.lip.contains(r));
+        out
+    }
+
+    /// The area with its open borders only crossed along the ground. The hare
+    /// comes into the next place as high as it left this one, and the way
+    /// through that is planned from the ground.
+    #[must_use]
+    pub fn on_foot(mut self) -> Self {
+        for exit in &mut self.exits {
+            if exit.high > 900.0 {
+                exit.high = exit.low - 0.05;
+            }
+        }
+        self
+    }
+
     /// The way out to an area.
     ///
     /// # Panics
     /// If there is none.
     #[must_use]
     pub fn exit(&self, to: &str) -> &Exit {
+        let (place, which) = to.split_once('#').unwrap_or((to, "1"));
+        let which: usize = which.parse().expect("which of the ways there");
         self.exits
             .iter()
-            .find(|e| e.to == to)
+            .filter(|e| e.to == place)
+            .nth(which - 1)
             .unwrap_or_else(|| panic!("{} has no way to {to}", self.name))
     }
 
@@ -1092,6 +1118,49 @@ impl Level {
             })
     }
 
+    /// What is walked into, and whether that was the end of it.
+    fn met(&self, s: &mut State, clock: f64, pad: Pad) -> bool {
+        for (i, foe) in self.foes.iter().enumerate() {
+            if s.foes >> i & 1 == 1 || foe.lamp.is_some_and(|lamp| s.lamps >> lamp & 1 == 1) {
+                continue;
+            }
+            let [x, y] = foe.at(clock);
+            if s.flaring.is_some_and(|[a, b]| {
+                (a - x).abs() < 0.35 + FLARE_HALF && (b - y).abs() < 0.35 + FLARE_HALF
+            }) {
+                if !s.grounded && s.flare_way[1] < 0.0 {
+                    thrown(s, if pad.jump { 16.0 } else { 12.0 });
+                }
+                s.foes |= 1 << i;
+                continue;
+            }
+            // What it walks by is planned to miss by more than a frame: the
+            // game does not say which of the two moves first.
+            if within(s, x, y, 0.4, 0.4) && s.dash_left <= 0.0 && (s.vy >= 0.5 || s.y <= y + 0.2) {
+                s.out = true;
+                return true;
+            }
+            if !within(s, x, y, 0.3, 0.3) {
+                continue;
+            }
+            if s.dash_left > 0.0 && s.dash_left <= DT {
+                // The last moment of a dash: the game may see it a moment late.
+                s.out = true;
+                return true;
+            }
+            if s.dash_left > 0.0 {
+                s.dash_ready = true;
+            } else if s.vy < 0.5 && s.y > y + 0.2 {
+                thrown(s, if pad.jump { 16.0 } else { 12.0 });
+            } else {
+                s.out = true;
+                return true;
+            }
+            s.foes |= 1 << i;
+        }
+        false
+    }
+
     /// `things.decay`, in the order the level lists them.
     fn meet(&self, s: &mut State, pad: Pad, clock: f64) {
         for i in 0..self.thin.len() {
@@ -1134,32 +1203,8 @@ impl Level {
                 s.coals[i] = s.step + 150;
             }
         }
-        for (i, foe) in self.foes.iter().enumerate() {
-            if s.foes >> i & 1 == 1 || foe.lamp.is_some_and(|lamp| s.lamps >> lamp & 1 == 1) {
-                continue;
-            }
-            let [x, y] = foe.at(clock);
-            if s.flaring.is_some_and(|[a, b]| {
-                (a - x).abs() < 0.35 + FLARE_HALF && (b - y).abs() < 0.35 + FLARE_HALF
-            }) {
-                if !s.grounded && s.flare_way[1] < 0.0 {
-                    thrown(s, if pad.jump { 16.0 } else { 12.0 });
-                }
-                s.foes |= 1 << i;
-                continue;
-            }
-            if !within(s, x, y, 0.3, 0.3) {
-                continue;
-            }
-            if s.dash_left > 0.0 {
-                s.dash_ready = true;
-            } else if s.vy < 0.5 && s.y > y + 0.2 {
-                thrown(s, if pad.jump { 16.0 } else { 12.0 });
-            } else {
-                s.out = true;
-                return;
-            }
-            s.foes |= 1 << i;
+        if self.met(s, clock, pad) {
+            return;
         }
         self.between_bars(s);
         let warm = self.warm(s);

@@ -100,6 +100,7 @@ script Hare {
     var grounded: bool = false;
     var on_ledge: bool = false;
     var coyote: number = 0.0;
+    var was_reading: bool = false;
     var jump_buffer: number = 0.0;
     var dash_buffer: number = 0.0;
     var jumping: bool = false;
@@ -330,7 +331,11 @@ script Hare {
         this.pad_flare_held = thumb_flare;
         this.pad_jump_held = thumb_jump;
         this.pad_dash_held = thumb_dash;
-        if Run.home || Run.reading {
+        // Nor does the press that puts a page away do anything else, whichever
+        // of the two hears of it first.
+        let read = Run.reading || this.was_reading;
+        this.was_reading = Run.reading;
+        if Run.home || read {
             x = 0.0;
             y = 0.0;
             this.jump_buffer = 0.0;

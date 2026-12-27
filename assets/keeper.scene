@@ -5322,6 +5322,27 @@
        },
        "friction": 0,
        "restitution": 0
+      },
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
+         2.0,
+         1.5
+        ]
+       },
+       "offset": [
+        42.0,
+        1.5
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 1,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
       }
      ]
     }
@@ -9935,64 +9956,6 @@
    }
   },
   {
-   "id": "bitter-0",
-   "name": "bitter-0",
-   "transform_3d": {
-    "position": [
-     42.0,
-     1.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/white.png",
-     "size": [
-      4,
-      2
-     ],
-     "offset": [
-      0.0,
-      0.0
-     ],
-     "layer": 8,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "unlit": true,
-     "shader": "shaders/bitter.wgsl",
-     "shader_params": [
-      4,
-      2,
-      0,
-      0
-     ]
-    },
-    "sindri.script": {
-     "source": "scripts/things.decay",
-     "script": "Bitter",
-     "properties": {
-      "half_w": 2.0,
-      "half_h": 1.0
-     }
-    }
-   }
-  },
-  {
    "id": "brazier-0",
    "name": "brazier-0",
    "transform_3d": {
@@ -10386,45 +10349,6 @@
       "to": 9,
       "to_x": 0.6,
       "to_y": 12.43,
-      "to_vx": 8,
-      "to_vy": 0
-     }
-    }
-   }
-  },
-  {
-   "id": "exit-1",
-   "name": "exit-1",
-   "transform_3d": {
-    "position": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.script": {
-     "source": "scripts/things.decay",
-     "script": "Exit",
-     "properties": {
-      "side": 3,
-      "line": 0,
-      "low": 40,
-      "high": 44,
-      "to": 15,
-      "to_x": 0.6,
-      "to_y": 40.43,
       "to_vx": 8,
       "to_vy": 0
      }
@@ -11359,6 +11283,83 @@
       "a1": "IT IS EXACTLY YOUR SIZE.",
       "b0": "IT STOOD BY THE FIRE, ONCE.",
       "b1": "SHE COULD NOT LOOK AT IT."
+     }
+    }
+   }
+  },
+  {
+   "id": "look-12",
+   "name": "look-12",
+   "transform_3d": {
+    "position": [
+     42.0,
+     3.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
+    "sindri.script": {
+     "source": "scripts/look.decay",
+     "script": "Look",
+     "properties": {
+      "pages": 2,
+      "key": "look_8_12",
+      "after": "",
+      "until": "",
+      "a0": "THE EARTH IS SOFT HERE.",
+      "b0": "SOMEBODY SMALL HAS BEEN DIGGING."
      }
     }
    }

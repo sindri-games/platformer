@@ -178,7 +178,7 @@ script HouseFire {
         }
         if !hare_within(p.x, p.y + 0.5, 0.7, 0.9) { return; }
         // The first of all of them wants fire from under the house.
-        if this.house == FIRST && !Save.flag("hearth_15", false) { return; }
+        if this.house == FIRST && !Save.flag("hearth_16", false) { return; }
         if this.house == UNDER && !Save.flag("warmed_quilt", false) { return; }
         if this.house == FURNACE && !Stoker.on(World.find("stoker")).holds { return; }
         this.lit = true;

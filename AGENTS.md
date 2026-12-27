@@ -68,6 +68,15 @@ how it is made.
   world to both. What is far behind goes over too, wherever it is to be seen at a
   way to the side: `Beyond` in `sights.decay`. A new sky with a moon in it needs
   its place in `MOON` in `tools/areas.py`, or there will be two.
+- **Where a place is has to make sense.** `at` in `levels/*.txt` puts them all in
+  one world. What has land over it is underground and has a roof; what has a sky
+  has nothing over it. README.md says how they lie. When a place, a gate, a
+  power or a fight moves, move it in `tools/worldmap/page.py` too, and run it:
+  that is the map at `/map`, and nothing of it may load before the warning on it
+  has been accepted.
+- A way that shuts behind the hare has a fire near it, and a way out that needs
+  nothing the hare has not got yet: `journey.txt` goes that way, and `gates.txt`
+  tries every other.
 - The world never just stops. Where there is no way on there is something to see
   that says why, mostly `|`, a cliff under a frozen fall that nothing can hold on
   to, and where there is only sky there is no wall. `cargo run --release --bin solve -- tops`
@@ -110,3 +119,6 @@ how it is made.
   `AGENTS.md`, `docs/scripting.md` and `decay/LANGUAGE.md` at the pinned commit.
 - A gap the game hits is closed in vardirhq/sindri-engine as a general
   capability, never shaped around this game. Then move the pin.
+- The code is open and the content is not: LICENSE.md says which is which. Bring in
+  nothing made by somebody else, a picture, a sound or a font, unless its licence
+  lets the game be sold, and keep that licence beside it.

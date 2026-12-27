@@ -23,7 +23,7 @@ const SEVEN: [&str; 7] = [
     "hearth_5",
     "hearth_6",
     "hearth_11",
-    "hearth_15",
+    "hearth_16",
 ];
 
 fn place(run: &Run, name: &str) -> [f32; 2] {

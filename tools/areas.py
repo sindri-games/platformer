@@ -593,9 +593,9 @@ def scenery(level):
         if s["kind"] == "boiler":  # behind what goes on in front of it
             more["tint"] = [0.62, 0.62, 0.72, 1]
             out.append(thing(f"alight-{i}", {**sprite("boiler-alight.png", w, h, layer + 1, oy=h / 2 - PX, unlit=True, tint=[1, 1, 1, 0]), **light((1.0, 0.56, 0.28), 0, 8, 4, 2, 1.0), **script("works", "Alight")}, s["x"], s["y"]))
-        if s["kind"] == "lantern":
+        if s["kind"] in ("lantern", "ice-lamp"):
             more["unlit"] = True
-            out.append(thing(f"glow-{i}", {**sprite("halo.png", 7, 7, -2, unlit=True, tint=[1, 0.72, 0.36, 0.5]), **light(WARM, 1.2, 5.5)}, s["x"], s["y"] + 0.6))
+            out.append(thing(f"glow-{i}", {**sprite("halo.png", 7, 7, layer - 1 if s["kind"] == "lantern" else layer, unlit=True, tint=[1, 0.72, 0.36, 0.5]), **light(WARM, 1.2, 5.5)}, s["x"], s["y"] + 0.6))
         also = script("fall", "Since") if s["kind"] in ("wreck", "lookout-down", "beacon-down") else {}
         if s["kind"] in SHEDS:
             also = {**script("alive", "Sheds", up=h * 0.7), **flecks("speck-puff", max=70, lifetime=1.5, speed=0.8, direction=270, spread=70, shape="box", shape_size=[w * 0.7, h * 0.4], offset=[0, h * 0.2], gravity=[0, -5], drag=0.6, size=0.3, size_end=0.14, colors=DUST)}

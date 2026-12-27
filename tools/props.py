@@ -1217,6 +1217,21 @@ def scratches():
     return p.done(None)
 
 
+def ice_lamp():
+    """One that went in with the rest, and only so far down: seen through the ice it is held in."""
+    image = blank(24, 28)
+    lamp = lantern_lit()
+    h, w = lamp.shape[:2]
+    image[28 - h :, (24 - w) // 2 : (24 - w) // 2 + w] = lamp
+    out = image.astype(float)
+    seen = out[..., 3] > 0
+    out[seen, :3] = out[seen, :3] * 0.72 + np.array([70, 140, 190]) * 0.28
+    for x, y, n in ((3, 4, 6), (17, 8, 5), (6, 19, 4), (15, 22, 6)):  # cracks, and what is caught in them
+        for k in range(n):
+            out[min(y + k // 2, 27), min(x + k, 23)] = (150, 205, 235, 255)
+    return np.clip(out, 0, 255).astype(np.uint8)
+
+
 def lantern_lit():
     """Set down on a lake bed, and still burning."""
     p = Pen(16, 24)
@@ -1407,7 +1422,7 @@ SCENERY = {  # what it is drawn by, and the layer it stands on unless told other
     "pine-snapped": (pine_snapped, -2), "pine-snapped-tall": (lambda: pine_snapped(96, 32), -3), "pine-felled": (pine_felled, -1), "pine-lean": (lambda: turned(pine_whole(), -21, 0.94), -3), "pine-whole": (pine_whole, -4),
     "heave-0": (lambda: heave(76, 52, 41), -1), "heave-1": (lambda: heave(112, 78, 42), -1), "lookout-down": (lambda: turned(hut(), 31, 0.8), -2), "beacon-down": (lambda: turned(beacon(), -104), -1),
     "window-lamp": (window_lamp, -5), "logs": (logs, -3), "roots-0": (roots, -5), "roots-1": (lambda: roots(82, 43), -5),
-    "lantern": (lantern_lit, -1), "flowers": (flowers, -1), "tree-green": (lambda: green_tree(np.random.default_rng(62), 104), -5),
+    "lantern": (lantern_lit, -1), "ice-lamp": (ice_lamp, 1), "flowers": (flowers, -1), "tree-green": (lambda: green_tree(np.random.default_rng(62), 104), -5),
 }
 SCENERY["dog-bowl"] = (dog.bowl, -1)
 SCENERY["dog-claws"] = (dog.clawed, -1)
