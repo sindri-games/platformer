@@ -69,24 +69,24 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 
 | Picture | One frame | Frames | Keeps | Seen in | |
 |---|---|---|---|---|---|
-| ash-11 | 28×176 | 4 × 1: fall-0 to 3 | frames | Cold Works |  |
-| ash-22 | 28×352 | 4 × 1: fall-0 to 3 | frames | Cold Works |  |
+| ash-11 | 28×176 | 4 × 1: fall-0 to 3 | frames | Cold Works | **by hand**  |
+| ash-22 | 28×352 | 4 × 1: fall-0 to 3 | frames | Cold Works | **by hand**  |
 | bellows | 38×26 | 5 × 1: rest-0, draw-0 to 1, blow-0 to 1 | frames | Cold Works | **by hand**  |
-| belt | 64×10 | 4 × 1: go-0 to 3 | frames | Cold Works |  |
-| blue-flame | 48×28 | 3 × 1: burn-0 to 2 | frames | every area |  |
+| belt | 64×10 | 4 × 1: go-0 to 3 | frames | Cold Works | **by hand**  |
+| blue-flame | 48×28 | 3 × 1: burn-0 to 2 | frames | every area | **by hand**  |
 | brazier | 24×40 | 5 × 1: cold, lit-0 to 3 | frames | every area | **by hand**  |
 | cat | 30×22 | 6 × 1: wash-0 to 1, creep-0 to 1, crouch-0, pounce-0 | frames | Hearthwick | **by hand**  |
 | cinder | 12×14 | 6 × 1: burn-0 to 5 | frames | First Frost, The Crossing, Glass Hollow, The Long Drip, 10 more | **by hand**  |
 | clinker | 30×20 | 9 × 1: walk-0 to 3, ring-0, rush-0 to 1, over-0 to 1 | frames | Cold Works | **by hand**  |
 | coal | 20×20 | 4 × 1: burn-0 to 3 | frames | Glass Hollow, The Last Hearth, Still Water | **by hand**  |
-| coal-pile | 60×32 | 3 × 1: dead, lit-0 to 1 | frames | Cold Works |  |
+| coal-pile | 60×32 | 3 × 1: dead, lit-0 to 1 | frames | Cold Works | **by hand**  |
 | coat | 44×44 | 5 × 1: hang-0, stir-0 to 1, hug-0, warm-0 | frames | The Undercroft | **by hand**  |
 | cold-hare | 32×32 | 23 × 1: idle-0 to 3, run-0 to 7, jump, hang, fall, land, dash, cling, proud, puff, doze-0 to 1, flare | size | every area | the hare, when it has gone out: pose for pose the same |
 | crow | 26×22 | 7 × 1: sit, peck, doze, fly-0 to 3 | frames | First Frost, The Crossing, The Icebound Mill, The Keeper's House, 4 more | **by hand**  |
 | dead-coal | 20×20 | 2 × 1: dead, lit | frames | Cold Works | **by hand**  |
 | dog | 64×48 | 24 × 3: 72 of them, named in assets/textures | frames | The Icebound Mill, The Last Hearth, Hearthwick | **by hand**  |
 | drop | 12×40 | 3 × 1: swell-0, fall-0, stand-0 | frames | The Long Drip | **by hand**  |
-| embers | 56×24 | 7 × 1: cold, lit-0 to 2, blue-0 to 2 | frames | Cold Works |  |
+| embers | 56×24 | 7 × 1: cold, lit-0 to 2, blue-0 to 2 | frames | Cold Works | **by hand**  |
 | finch | 26×22 | 7 × 1: sit, peck, doze, fly-0 to 3 | frames | The Crossing, Glass Hollow, The Long Drip, The Icebound Mill, 3 more | **by hand**  |
 | flare | 40×40 | 4 × 1: burn-0 to 3 | frames | every area | **by hand**  |
 | frostling | 22×20 | 4 × 1: walk-0 to 3 | frames | First Frost, The Crossing, Glass Hollow, The Long Drip, 3 more | **by hand**  |
@@ -264,11 +264,11 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 
 | Picture | One frame | Frames | Keeps | Seen in | |
 |---|---|---|---|---|---|
-| bars-grate-2x3 | 32×48 | 1 | frames | First Frost, The Crossing, Glass Hollow, The Long Drip, 3 more |  |
-| bars-grate-3x2 | 48×32 | 1 | frames | The Bell Wood, The Undercroft |  |
-| bars-stove-2x2 | 32×32 | 1 | frames | The Keeper's House, Hearthwick |  |
-| bars-stove-2x3 | 32×48 | 1 | frames | Cold Works |  |
-| bars-window-2x3 | 32×48 | 1 | frames | The Lamp Road, The Long Watch |  |
+| bars-grate-2x3 | 32×48 | 1 | frames | First Frost, The Crossing, Glass Hollow, The Long Drip, 3 more | **by hand**  |
+| bars-grate-3x2 | 48×32 | 1 | frames | The Bell Wood, The Undercroft | **by hand**  |
+| bars-stove-2x2 | 32×32 | 1 | frames | The Keeper's House, Hearthwick | **by hand**  |
+| bars-stove-2x3 | 32×48 | 1 | frames | Cold Works | **by hand**  |
+| bars-window-2x3 | 32×48 | 1 | frames | The Lamp Road, The Long Watch | **by hand**  |
 | bell | 26×30 | 1 | frames | The Bell Wood | **by hand**  |
 | bell-great | 96×104 | 1 | frames | The Bell Wood | **by hand**  |
 | boiler-alight | 180×190 | 1 | frames | Cold Works | **by hand** comes with prop-boiler |
@@ -286,7 +286,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | gate-hatch | 32×32 | 1 | size | Cold Works | **by hand**  |
 | gate-stone | 64×136 | 1 | frames | The Crossing | **by hand**  |
 | gauge | 18×18 | 1 | frames | Cold Works, The Undercroft | **by hand**  |
-| gift-blue | 24×24 | 1 | shape | First Frost, The Long Drip, Cold Works, The Undercroft, the map page |  |
+| gift-blue | 24×24 | 1 | shape | First Frost, The Long Drip, Cold Works, The Undercroft, the map page | **by hand**  |
 | grating | 64×10 | 1 | frames | Cold Works | **by hand**  |
 | halo | 112×112 | 1 | frames | every area | white: it is tinted |
 | heart | 16×16 | 1 | frames | every area | **by hand**  |
@@ -312,8 +312,8 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | ledge-meadow | 48×12 | 1 | size | Where It Lay | **by hand**  |
 | ledge-peak | 48×12 | 1 | size | The Last Hearth | **by hand**  |
 | ledge-works | 48×12 | 1 | size | Cold Works, The Icebound Mill | **by hand**  |
-| lever | 14×48 | 1 | frames | Cold Works |  |
-| lever-foot | 28×12 | 1 | frames | Cold Works |  |
+| lever | 14×48 | 1 | frames | Cold Works | **by hand**  |
+| lever-foot | 28×12 | 1 | frames | Cold Works | **by hand**  |
 | looming | 432×1088 | 1 | size | The Last Hearth, The Long Watch | **by hand** its eyes open at 138,402 and 294,402 |
 | map-hearth | 16×16 | 1 | frames | Hearthwick, the map page |  |
 | memory-bread | 66×18 | 1 | frames | Hearthwick | greys only: a shader makes it light |
@@ -366,7 +366,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | shade-walk-hand | 56×66 | 1 | frames | The Lamp Road, The Long Watch, The Undercroft, Where It Lay, 1 more | greys only: a shader makes it light |
 | shade-walk-stick | 56×66 | 1 | frames | Glass Hollow, The Last Hearth, The Lamp Road, Hearthwick, 2 more | greys only: a shader makes it light |
 | shade-watcher | 56×66 | 1 | frames | The Last Hearth, The Long Watch | greys only: a shader makes it light |
-| shovel-hung | 14×56 | 1 | frames | Cold Works |  |
+| shovel-hung | 14×56 | 1 | frames | Cold Works | **by hand**  |
 | slab | 48×14 | 1 | size | The Long Drip, Cold Works, The Lamp Road, Hearthwick, 1 more | **by hand**  |
 | speck-flake | 8×8 | 1 | shape |  | tinted by what lets it go |
 | speck-puff | 8×8 | 1 | shape | every area | tinted by what lets it go |
@@ -374,7 +374,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | speck-spark | 8×8 | 1 | shape | every area | tinted by what lets it go |
 | stitch | 20×20 | 1 | frames | The Undercroft | **by hand**  |
 | thin-ice | 48×12 | 1 | size | First Frost, Glass Hollow, The Last Hearth, The Lamp Road, 3 more | **by hand**  |
-| tip | 48×36 | 1 | frames | Cold Works |  |
+| tip | 48×36 | 1 | frames | Cold Works | **by hand**  |
 | toadstool | 24×16 | 1 | frames | The Icebound Mill, Where It Lay | **by hand**  |
 | wheel-ice | 152×152 | 1 | frames | The Icebound Mill | **by hand** comes with mill-wheel |
 
