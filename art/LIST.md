@@ -120,7 +120,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | Picture | One frame | Frames | Keeps | Seen in | |
 |---|---|---|---|---|---|
 | prop-ash | 60×20 | 1 | shape |  |  |
-| prop-ash-bare | 60×20 | 1 | frames | The Undercroft |  |
+| prop-ash-bare | 60×20 | 1 | frames | The Undercroft | **by hand**  |
 | prop-banners | 96×76 | 1 | frames | Hearthwick | **by hand**  |
 | prop-beacon | 44×40 | 1 | frames | Hearthwick | **by hand**  |
 | prop-beacon-down | 35×42 | 1 | frames | First Frost | **by hand**  |
@@ -136,7 +136,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-bridge-end | 56×46 | 1 | frames | The Lamp Road | **by hand**  |
 | prop-broken-jetty | 52×41 | 1 | frames | Still Water | **by hand**  |
 | prop-buckets | 64×26 | 1 | shape |  |  |
-| prop-buckets-bare | 64×26 | 1 | frames | The Undercroft |  |
+| prop-buckets-bare | 64×26 | 1 | frames | The Undercroft | **by hand**  |
 | prop-cards | 54×46 | 1 | frames | Cold Works | **by hand**  |
 | prop-cart | 74×46 | 1 | frames | First Frost, Glass Hollow, The Icebound Mill, The Lamp Road, 1 more | **by hand**  |
 | prop-cart-bare | 74×46 | 1 | frames | Where It Lay, Still Water | **by hand**  |
@@ -167,7 +167,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-gauges | 60×88 | 1 | frames | Cold Works | **by hand**  |
 | prop-grave | 60×30 | 1 | frames | First Frost, The Last Hearth, The Keeper's House, The Long Watch | **by hand**  |
 | prop-great-bell | 96×104 | 1 | frames | Hearthwick | **by hand**  |
-| prop-hare-box | 34×20 | 1 | frames | The Keeper's House |  |
+| prop-hare-box | 34×20 | 1 | frames | The Keeper's House | **by hand**  |
 | prop-hearth-old | 84×104 | 1 | frames | The Keeper's House | **by hand** the fire is put in its mouth |
 | prop-hearth-old-bare | 84×104 | 1 | frames | The Undercroft | **by hand**  |
 | prop-heave-0 | 76×52 | 1 | frames | First Frost | **by hand**  |
@@ -298,9 +298,9 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | keepsake-drawing | 24×24 | 1 | shape | Hearthwick | **by hand**  |
 | keepsake-glass | 24×24 | 1 | shape | Still Water | **by hand**  |
 | keepsake-lantern | 24×24 | 1 | shape | Glass Hollow | **by hand**  |
-| keepsake-loaf | 24×24 | 1 | shape | Hearthwick |  |
+| keepsake-loaf | 24×24 | 1 | shape | Hearthwick | **by hand**  |
 | keepsake-mittens | 24×24 | 1 | shape | The Keeper's House | **by hand**  |
-| keepsake-names | 24×24 | 1 | shape | The Undercroft |  |
+| keepsake-names | 24×24 | 1 | shape | The Undercroft | **by hand**  |
 | keepsake-pole | 24×24 | 1 | shape | The Lamp Road | **by hand**  |
 | keepsake-recipe | 24×24 | 1 | shape | Hearthwick | **by hand**  |
 | keepsake-rope | 24×24 | 1 | shape | Hearthwick | **by hand**  |
@@ -316,10 +316,10 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | lever-foot | 28×12 | 1 | frames | Cold Works | **by hand**  |
 | looming | 432×1088 | 1 | size | The Last Hearth, The Long Watch | **by hand** its eyes open at 138,402 and 294,402 |
 | map-hearth | 16×16 | 1 | frames | Hearthwick, the map page |  |
-| memory-bread | 66×18 | 1 | frames | Hearthwick | greys only: a shader makes it light |
+| memory-bread | 66×18 | 1 | frames | Hearthwick | **by hand** greys only: a shader makes it light |
 | memory-bread-shelf | 58×60 | 1 | frames | Hearthwick | **by hand** greys only: a shader makes it light |
 | memory-lamps-lit | 92×34 | 1 | frames | The Keeper's House | **by hand** greys only: a shader makes it light |
-| memory-lesson | 62×38 | 1 | frames | Hearthwick | greys only: a shader makes it light |
+| memory-lesson | 62×38 | 1 | frames | Hearthwick | **by hand** greys only: a shader makes it light |
 | memory-quilt | 50×14 | 1 | frames | The Keeper's House | **by hand** greys only: a shader makes it light |
 | memory-supper | 56×24 | 1 | frames | The Keeper's House | **by hand** greys only: a shader makes it light |
 | mill-alight | 176×216 | 1 | frames | The Icebound Mill | **by hand** comes with mill-house |
