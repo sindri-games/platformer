@@ -18940,12 +18940,12 @@
    }
   },
   {
-   "id": "line-0",
-   "name": "line-0",
+   "id": "look-0",
+   "name": "look-0",
    "transform_3d": {
     "position": [
-     9.0,
-     55.5,
+     7.0,
+     52.0,
      0.0
     ],
     "rotation": [
@@ -18961,28 +18961,69 @@
     ]
    },
    "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
     "sindri.script": {
-     "source": "scripts/voice.decay",
-     "script": "Says",
+     "source": "scripts/look.decay",
+     "script": "Look",
      "properties": {
-      "words": "THE LAST SHIFT BANKED THE FIRES,",
-      "more": "AND WENT HOME, AND DID NOT SAY WHY.",
-      "key": "line_5_0",
-      "half_w": 8.0,
-      "half_h": 3.5,
+      "pages": 2,
+      "key": "look_5_0",
       "after": "",
-      "until": ""
+      "until": "",
+      "a0": "FORTY CARDS, ALL STAMPED OUT.",
+      "b0": "THE LAST SHIFT BANKED THE FIRES, AND",
+      "b1": "WENT HOME, AND DID NOT SAY WHY."
      }
     }
    }
   },
   {
-   "id": "line-1",
-   "name": "line-1",
+   "id": "look-1",
+   "name": "look-1",
    "transform_3d": {
     "position": [
-     39.0,
-     29.0,
+     36.0,
+     24.0,
      0.0
     ],
     "rotation": [
@@ -18998,28 +19039,68 @@
     ]
    },
    "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
     "sindri.script": {
-     "source": "scripts/voice.decay",
-     "script": "Says",
+     "source": "scripts/look.decay",
+     "script": "Look",
      "properties": {
-      "words": "IT TAKES A LONG TIME",
-      "more": "FOR IRON TO GET COLD.",
-      "key": "line_5_1",
-      "half_w": 7.0,
-      "half_h": 5.0,
+      "pages": 1,
+      "key": "look_5_1",
       "after": "",
-      "until": ""
+      "until": "",
+      "a0": "IT TAKES A LONG TIME",
+      "a1": "FOR IRON TO GET COLD."
      }
     }
    }
   },
   {
-   "id": "line-2",
-   "name": "line-2",
+   "id": "look-2",
+   "name": "look-2",
    "transform_3d": {
     "position": [
-     12.0,
-     13.0,
+     13.5,
+     8.0,
      0.0
     ],
     "rotation": [
@@ -19035,28 +19116,68 @@
     ]
    },
    "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
     "sindri.script": {
-     "source": "scripts/voice.decay",
-     "script": "Says",
+     "source": "scripts/look.decay",
+     "script": "Look",
      "properties": {
-      "words": "IT WAS NEVER THE COAL",
-      "more": "THAT RAN OUT.",
-      "key": "line_5_2",
-      "half_w": 7.0,
-      "half_h": 5.0,
+      "pages": 1,
+      "key": "look_5_2",
       "after": "",
-      "until": ""
+      "until": "",
+      "a0": "IT WAS NEVER THE COAL",
+      "a1": "THAT RAN OUT."
      }
     }
    }
   },
   {
-   "id": "line-3",
-   "name": "line-3",
+   "id": "look-3",
+   "name": "look-3",
    "transform_3d": {
     "position": [
-     116.0,
-     7.5,
+     111.0,
+     4.0,
      0.0
     ],
     "rotation": [
@@ -19072,17 +19193,136 @@
     ]
    },
    "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
     "sindri.script": {
-     "source": "scripts/voice.decay",
-     "script": "Says",
+     "source": "scripts/look.decay",
+     "script": "Look",
      "properties": {
-      "words": "SOMEBODY LAID THE TABLE",
-      "more": "FOR THE SHIFT THAT WAS TO COME AFTER.",
-      "key": "line_5_3",
-      "half_w": 8.0,
-      "half_h": 3.5,
+      "pages": 1,
+      "key": "look_5_3",
       "after": "",
-      "until": ""
+      "until": "",
+      "a0": "SOMEBODY LAID THE TABLE",
+      "a1": "FOR THE SHIFT THAT WAS TO COME AFTER."
+     }
+    }
+   }
+  },
+  {
+   "id": "look-4",
+   "name": "look-4",
+   "transform_3d": {
+    "position": [
+     45.0,
+     4.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
+    "sindri.script": {
+     "source": "scripts/look.decay",
+     "script": "Look",
+     "properties": {
+      "pages": 2,
+      "key": "look_5_4",
+      "after": "warmed_stoker",
+      "until": "",
+      "a0": "NOBODY HAD TOLD IT",
+      "a1": "THAT THE FIRE WAS OUT.",
+      "b0": "IT HAD SWEPT THE GRATE EVERY MORNING,",
+      "b1": "IN CASE."
      }
     }
    }
@@ -19319,6 +19559,214 @@
      "font_size": 0.82,
      "line_height": 0.8,
      "layer": 19,
+     "text": "",
+     "color": [
+      1,
+      0.93,
+      0.8,
+      0
+     ],
+     "line_align": "center"
+    }
+   }
+  },
+  {
+   "id": "reader",
+   "name": "reader",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/page.png",
+     "size": [
+      26,
+      4.5
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 20,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/look.decay",
+     "script": "Reader",
+     "properties": {}
+    }
+   }
+  },
+  {
+   "id": "read-more",
+   "name": "read-more",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#more",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 21,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    }
+   }
+  },
+  {
+   "id": "read-0",
+   "name": "read-0",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.text": {
+     "anchor": "center",
+     "font": "fonts/Jersey10.ttf",
+     "font_size": 0.8,
+     "line_height": 0.8,
+     "layer": 21,
+     "text": "",
+     "color": [
+      1,
+      0.93,
+      0.8,
+      0
+     ],
+     "line_align": "center"
+    }
+   }
+  },
+  {
+   "id": "read-1",
+   "name": "read-1",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.text": {
+     "anchor": "center",
+     "font": "fonts/Jersey10.ttf",
+     "font_size": 0.8,
+     "line_height": 0.8,
+     "layer": 21,
+     "text": "",
+     "color": [
+      1,
+      0.93,
+      0.8,
+      0
+     ],
+     "line_align": "center"
+    }
+   }
+  },
+  {
+   "id": "read-2",
+   "name": "read-2",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.text": {
+     "anchor": "center",
+     "font": "fonts/Jersey10.ttf",
+     "font_size": 0.8,
+     "line_height": 0.8,
+     "layer": 21,
      "text": "",
      "color": [
       1,

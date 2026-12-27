@@ -327,10 +327,6 @@ script Spirit {
         this.hazard = Physics.layer("hazard");
         this.ice = Physics.layer("ice");
         for i in 0..PRINTS_SEEN { World.find("print-" + i.fixed(0)).sprite.tint.a = 0.0; }
-        if Ashes.flame && !Save.flag("told_ashes", false) {
-            Save.set_flag("told_ashes", true);
-            Voice.on(World.find("voice")).say("THE FIRE WENT HOME.", "THE HARE DID NOT.");
-        }
     }
 
     // It comes away from the hare, looks back, and goes.

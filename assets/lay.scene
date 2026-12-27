@@ -13170,12 +13170,12 @@
    }
   },
   {
-   "id": "line-0",
-   "name": "line-0",
+   "id": "look-0",
+   "name": "look-0",
    "transform_3d": {
     "position": [
-     33.0,
-     25.0,
+     34.0,
+     22.0,
      0.0
     ],
     "rotation": [
@@ -13191,28 +13191,67 @@
     ]
    },
    "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
     "sindri.script": {
-     "source": "scripts/voice.decay",
-     "script": "Says",
+     "source": "scripts/look.decay",
+     "script": "Look",
      "properties": {
-      "words": "IT IS NOT COLD HERE.",
-      "more": "",
-      "key": "line_14_0",
-      "half_w": 7.0,
-      "half_h": 6.0,
+      "pages": 1,
+      "key": "look_14_0",
       "after": "",
-      "until": ""
+      "until": "",
+      "a0": "IT IS NOT COLD HERE."
      }
     }
    }
   },
   {
-   "id": "line-1",
-   "name": "line-1",
+   "id": "look-1",
+   "name": "look-1",
    "transform_3d": {
     "position": [
-     99.0,
-     20.0,
+     96.0,
+     17.0,
      0.0
     ],
     "rotation": [
@@ -13228,27 +13267,299 @@
     ]
    },
    "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
     "sindri.script": {
-     "source": "scripts/voice.decay",
-     "script": "Says",
+     "source": "scripts/look.decay",
+     "script": "Look",
      "properties": {
-      "words": "NO SNOW EVER FELL ON THIS.",
-      "more": "IT WAS IN THE WAY.",
-      "key": "line_14_1",
-      "half_w": 7.0,
-      "half_h": 6.0,
+      "pages": 1,
+      "key": "look_14_1",
       "after": "",
-      "until": ""
+      "until": "",
+      "a0": "NO SNOW EVER FELL ON THIS.",
+      "a1": "IT WAS IN THE WAY."
      }
     }
    }
   },
   {
-   "id": "line-2",
-   "name": "line-2",
+   "id": "look-2",
+   "name": "look-2",
    "transform_3d": {
     "position": [
-     179.0,
+     176.0,
+     9.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
+    "sindri.script": {
+     "source": "scripts/look.decay",
+     "script": "Look",
+     "properties": {
+      "pages": 1,
+      "key": "look_14_2",
+      "after": "",
+      "until": "",
+      "a0": "IT SLEPT CURLED UP,",
+      "a1": "ROUND SOMETHING."
+     }
+    }
+   }
+  },
+  {
+   "id": "look-3",
+   "name": "look-3",
+   "transform_3d": {
+    "position": [
+     240.0,
+     8.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
+    "sindri.script": {
+     "source": "scripts/look.decay",
+     "script": "Look",
+     "properties": {
+      "pages": 2,
+      "key": "look_14_3",
+      "after": "",
+      "until": "",
+      "a0": "EVERYTHING THE WINTER",
+      "a1": "EVER TOOK FROM THEM.",
+      "b0": "NOT A CUP IS BROKEN."
+     }
+    }
+   }
+  },
+  {
+   "id": "look-4",
+   "name": "look-4",
+   "transform_3d": {
+    "position": [
+     260.0,
+     8.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
+    "sindri.script": {
+     "source": "scripts/look.decay",
+     "script": "Look",
+     "properties": {
+      "pages": 1,
+      "key": "look_14_4",
+      "after": "",
+      "until": "",
+      "a0": "IT WAS KEEPING THEM.",
+      "a1": "FROM THE COLD."
+     }
+    }
+   }
+  },
+  {
+   "id": "look-5",
+   "name": "look-5",
+   "transform_3d": {
+    "position": [
+     361.0,
      12.0,
      0.0
     ],
@@ -13265,28 +13576,68 @@
     ]
    },
    "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
     "sindri.script": {
-     "source": "scripts/voice.decay",
-     "script": "Says",
+     "source": "scripts/look.decay",
+     "script": "Look",
      "properties": {
-      "words": "IT SLEPT CURLED UP, ROUND SOMETHING.",
-      "more": "",
-      "key": "line_14_2",
-      "half_w": 7.0,
-      "half_h": 6.0,
+      "pages": 1,
+      "key": "look_14_5",
       "after": "",
-      "until": ""
+      "until": "",
+      "a0": "THEN THEY PUT OUT THE FIRES, AND",
+      "a1": "THERE WAS NOTHING TO SLEEP BESIDE."
      }
     }
    }
   },
   {
-   "id": "line-3",
-   "name": "line-3",
+   "id": "look-6",
+   "name": "look-6",
    "transform_3d": {
     "position": [
-     233.0,
-     11.0,
+     456.0,
+     26.0,
      0.0
     ],
     "rotation": [
@@ -13302,128 +13653,57 @@
     ]
    },
    "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
     "sindri.script": {
-     "source": "scripts/voice.decay",
-     "script": "Says",
+     "source": "scripts/look.decay",
+     "script": "Look",
      "properties": {
-      "words": "EVERYTHING THE WINTER EVER TOOK FROM THEM.",
-      "more": "NOT A CUP IS BROKEN.",
-      "key": "line_14_3",
-      "half_w": 7.0,
-      "half_h": 6.0,
+      "pages": 1,
+      "key": "look_14_6",
       "after": "",
-      "until": ""
-     }
-    }
-   }
-  },
-  {
-   "id": "line-4",
-   "name": "line-4",
-   "transform_3d": {
-    "position": [
-     262.0,
-     11.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.script": {
-     "source": "scripts/voice.decay",
-     "script": "Says",
-     "properties": {
-      "words": "IT WAS KEEPING THEM. FROM THE COLD.",
-      "more": "",
-      "key": "line_14_4",
-      "half_w": 6.0,
-      "half_h": 6.0,
-      "after": "",
-      "until": ""
-     }
-    }
-   }
-  },
-  {
-   "id": "line-5",
-   "name": "line-5",
-   "transform_3d": {
-    "position": [
-     363.0,
-     15.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.script": {
-     "source": "scripts/voice.decay",
-     "script": "Says",
-     "properties": {
-      "words": "THEN THEY PUT OUT THE FIRES,",
-      "more": "AND THERE WAS NOTHING TO SLEEP BESIDE.",
-      "key": "line_14_5",
-      "half_w": 7.0,
-      "half_h": 6.0,
-      "after": "",
-      "until": ""
-     }
-    }
-   }
-  },
-  {
-   "id": "line-6",
-   "name": "line-6",
-   "transform_3d": {
-    "position": [
-     451.0,
-     25.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.script": {
-     "source": "scripts/voice.decay",
-     "script": "Says",
-     "properties": {
-      "words": "YOU COULD SEE EVERY CHIMNEY, FROM HERE.",
-      "more": "SO COULD IT.",
-      "key": "line_14_6",
-      "half_w": 7.0,
-      "half_h": 6.0,
-      "after": "",
-      "until": ""
+      "until": "",
+      "a0": "YOU COULD SEE EVERY CHIMNEY,",
+      "a1": "FROM HERE. SO COULD IT."
      }
     }
    }
@@ -13626,6 +13906,214 @@
      "font_size": 0.82,
      "line_height": 0.8,
      "layer": 19,
+     "text": "",
+     "color": [
+      1,
+      0.93,
+      0.8,
+      0
+     ],
+     "line_align": "center"
+    }
+   }
+  },
+  {
+   "id": "reader",
+   "name": "reader",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/page.png",
+     "size": [
+      26,
+      4.5
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 20,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/look.decay",
+     "script": "Reader",
+     "properties": {}
+    }
+   }
+  },
+  {
+   "id": "read-more",
+   "name": "read-more",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#more",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 21,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    }
+   }
+  },
+  {
+   "id": "read-0",
+   "name": "read-0",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.text": {
+     "anchor": "center",
+     "font": "fonts/Jersey10.ttf",
+     "font_size": 0.8,
+     "line_height": 0.8,
+     "layer": 21,
+     "text": "",
+     "color": [
+      1,
+      0.93,
+      0.8,
+      0
+     ],
+     "line_align": "center"
+    }
+   }
+  },
+  {
+   "id": "read-1",
+   "name": "read-1",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.text": {
+     "anchor": "center",
+     "font": "fonts/Jersey10.ttf",
+     "font_size": 0.8,
+     "line_height": 0.8,
+     "layer": 21,
+     "text": "",
+     "color": [
+      1,
+      0.93,
+      0.8,
+      0
+     ],
+     "line_align": "center"
+    }
+   }
+  },
+  {
+   "id": "read-2",
+   "name": "read-2",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.text": {
+     "anchor": "center",
+     "font": "fonts/Jersey10.ttf",
+     "font_size": 0.8,
+     "line_height": 0.8,
+     "layer": 21,
      "text": "",
      "color": [
       1,

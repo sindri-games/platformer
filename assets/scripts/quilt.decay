@@ -384,7 +384,6 @@ script Quilt {
             Audio.play("audio/lamp.wav", 0.4);
             Effects.emit(World.find("quilt-warmth"), 20.0);
         }
-        if before < 3.0 && t >= 3.0 { Voice.on(World.find("voice")).say("IT NEVER DID GO ROUND ALL OF THEM.", ""); }
         if t >= 6.0 { begin("to_bed"); }
     }
 

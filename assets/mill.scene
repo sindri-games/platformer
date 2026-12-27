@@ -13950,12 +13950,12 @@
    }
   },
   {
-   "id": "line-0",
-   "name": "line-0",
+   "id": "look-0",
+   "name": "look-0",
    "transform_3d": {
     "position": [
      9.0,
-     9.0,
+     5.0,
      0.0
     ],
     "rotation": [
@@ -13971,102 +13971,68 @@
     ]
    },
    "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
     "sindri.script": {
-     "source": "scripts/voice.decay",
-     "script": "Says",
+     "source": "scripts/look.decay",
+     "script": "Look",
      "properties": {
-      "words": "THE WHEEL STOPPED MID-TURN.",
-      "more": "",
-      "key": "line_6_0",
-      "half_w": 7.0,
-      "half_h": 4.0,
+      "pages": 1,
+      "key": "look_6_0",
       "after": "",
-      "until": ""
+      "until": "hearth_6",
+      "a0": "THE WHEEL STOPPED MID-TURN.",
+      "a1": "HE STILL HAS HIS HAND OUT TO IT."
      }
     }
    }
   },
   {
-   "id": "line-1",
-   "name": "line-1",
+   "id": "look-1",
+   "name": "look-1",
    "transform_3d": {
     "position": [
-     134.0,
-     12.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.script": {
-     "source": "scripts/voice.decay",
-     "script": "Says",
-     "properties": {
-      "words": "THE FLOUR WAS FOR FORTY CHIMNEYS.",
-      "more": "",
-      "key": "line_6_1",
-      "half_w": 6.0,
-      "half_h": 4.0,
-      "after": "",
-      "until": ""
-     }
-    }
-   }
-  },
-  {
-   "id": "line-2",
-   "name": "line-2",
-   "transform_3d": {
-    "position": [
-     7.5,
-     8.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.script": {
-     "source": "scripts/voice.decay",
-     "script": "Says",
-     "properties": {
-      "words": "STAY, HE TOLD IT.",
-      "more": "",
-      "key": "line_6_2",
-      "half_w": 4.5,
-      "half_h": 3.0,
-      "after": "",
-      "until": "warmed_dog"
-     }
-    }
-   }
-  },
-  {
-   "id": "line-3",
-   "name": "line-3",
-   "transform_3d": {
-    "position": [
-     10.0,
      9.0,
+     5.0,
      0.0
     ],
     "rotation": [
@@ -14082,17 +14048,285 @@
     ]
    },
    "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
     "sindri.script": {
-     "source": "scripts/voice.decay",
-     "script": "Says",
+     "source": "scripts/look.decay",
+     "script": "Look",
      "properties": {
-      "words": "THE WHEEL FINISHED ITS TURN,",
-      "more": "AND WENT ON TO THE NEXT.",
-      "key": "line_6_3",
-      "half_w": 8.0,
-      "half_h": 4.0,
+      "pages": 1,
+      "key": "look_6_1",
       "after": "hearth_6",
-      "until": ""
+      "until": "",
+      "a0": "THE WHEEL FINISHED ITS TURN,",
+      "a1": "AND WENT ON TO THE NEXT."
+     }
+    }
+   }
+  },
+  {
+   "id": "look-2",
+   "name": "look-2",
+   "transform_3d": {
+    "position": [
+     13.6,
+     5.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
+    "sindri.script": {
+     "source": "scripts/look.decay",
+     "script": "Look",
+     "properties": {
+      "pages": 1,
+      "key": "look_6_2",
+      "after": "",
+      "until": "warmed_dog",
+      "a0": "STAY, HE TOLD IT."
+     }
+    }
+   }
+  },
+  {
+   "id": "look-3",
+   "name": "look-3",
+   "transform_3d": {
+    "position": [
+     26.6,
+     5.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
+    "sindri.script": {
+     "source": "scripts/look.decay",
+     "script": "Look",
+     "properties": {
+      "pages": 1,
+      "key": "look_6_3",
+      "after": "warmed_dog",
+      "until": "",
+      "a0": "HE ONLY MEANT UNTIL MORNING."
+     }
+    }
+   }
+  },
+  {
+   "id": "look-4",
+   "name": "look-4",
+   "transform_3d": {
+    "position": [
+     144.0,
+     9.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
+    "sindri.script": {
+     "source": "scripts/look.decay",
+     "script": "Look",
+     "properties": {
+      "pages": 1,
+      "key": "look_6_4",
+      "after": "",
+      "until": "",
+      "a0": "THE FLOUR WAS FOR FORTY CHIMNEYS."
      }
     }
    }
@@ -14227,6 +14461,214 @@
      "font_size": 0.82,
      "line_height": 0.8,
      "layer": 19,
+     "text": "",
+     "color": [
+      1,
+      0.93,
+      0.8,
+      0
+     ],
+     "line_align": "center"
+    }
+   }
+  },
+  {
+   "id": "reader",
+   "name": "reader",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/page.png",
+     "size": [
+      26,
+      4.5
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 20,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/look.decay",
+     "script": "Reader",
+     "properties": {}
+    }
+   }
+  },
+  {
+   "id": "read-more",
+   "name": "read-more",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#more",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 21,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    }
+   }
+  },
+  {
+   "id": "read-0",
+   "name": "read-0",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.text": {
+     "anchor": "center",
+     "font": "fonts/Jersey10.ttf",
+     "font_size": 0.8,
+     "line_height": 0.8,
+     "layer": 21,
+     "text": "",
+     "color": [
+      1,
+      0.93,
+      0.8,
+      0
+     ],
+     "line_align": "center"
+    }
+   }
+  },
+  {
+   "id": "read-1",
+   "name": "read-1",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.text": {
+     "anchor": "center",
+     "font": "fonts/Jersey10.ttf",
+     "font_size": 0.8,
+     "line_height": 0.8,
+     "layer": 21,
+     "text": "",
+     "color": [
+      1,
+      0.93,
+      0.8,
+      0
+     ],
+     "line_align": "center"
+    }
+   }
+  },
+  {
+   "id": "read-2",
+   "name": "read-2",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.text": {
+     "anchor": "center",
+     "font": "fonts/Jersey10.ttf",
+     "font_size": 0.8,
+     "line_height": 0.8,
+     "layer": 21,
      "text": "",
      "color": [
       1,

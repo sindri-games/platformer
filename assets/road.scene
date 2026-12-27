@@ -15781,12 +15781,12 @@
    }
   },
   {
-   "id": "line-0",
-   "name": "line-0",
+   "id": "look-0",
+   "name": "look-0",
    "transform_3d": {
     "position": [
-     30.0,
-     16.0,
+     33.0,
+     13.0,
      0.0
     ],
     "rotation": [
@@ -15802,28 +15802,70 @@
     ]
    },
    "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
     "sindri.script": {
-     "source": "scripts/voice.decay",
-     "script": "Says",
+     "source": "scripts/look.decay",
+     "script": "Look",
      "properties": {
-      "words": "THEY CAME PAST THE HOUSE ALL NIGHT.",
-      "more": "NOBODY SANG.",
-      "key": "line_9_0",
-      "half_w": 6.0,
-      "half_h": 4.0,
+      "pages": 2,
+      "key": "look_9_0",
       "after": "",
-      "until": ""
+      "until": "",
+      "a0": "HEARTHWICK, ONE MILE.",
+      "b0": "AND ON THE OTHER SIDE, SCRATCHED IN",
+      "b1": "WITH SOMETHING SMALL AND SHARP:",
+      "b2": "THE SEA, ELEVEN DAYS."
      }
     }
    }
   },
   {
-   "id": "line-1",
-   "name": "line-1",
+   "id": "look-1",
+   "name": "look-1",
    "transform_3d": {
     "position": [
-     56.0,
-     16.0,
+     45.0,
+     13.0,
      0.0
     ],
     "rotation": [
@@ -15839,28 +15881,70 @@
     ]
    },
    "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
     "sindri.script": {
-     "source": "scripts/voice.decay",
-     "script": "Says",
+     "source": "scripts/look.decay",
+     "script": "Look",
      "properties": {
-      "words": "HE THOUGHT IT WAS A HOLIDAY.",
-      "more": "",
-      "key": "line_9_1",
-      "half_w": 4.0,
-      "half_h": 4.0,
+      "pages": 2,
+      "key": "look_9_1",
       "after": "",
-      "until": ""
+      "until": "",
+      "a0": "THEY CAME PAST THE HOUSE ALL NIGHT.",
+      "a1": "NOBODY SANG.",
+      "b0": "THE SMALL ONE ASKS IF IT IS FAR.",
+      "b1": "THE TALL ONE SAYS THAT IT IS NOT."
      }
     }
    }
   },
   {
-   "id": "line-2",
-   "name": "line-2",
+   "id": "look-2",
+   "name": "look-2",
    "transform_3d": {
     "position": [
-     126.0,
-     16.0,
+     58.0,
+     12.0,
      0.0
     ],
     "rotation": [
@@ -15876,28 +15960,67 @@
     ]
    },
    "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
     "sindri.script": {
-     "source": "scripts/voice.decay",
-     "script": "Says",
+     "source": "scripts/look.decay",
+     "script": "Look",
      "properties": {
-      "words": "THE BRIDGE WENT FIRST.",
-      "more": "",
-      "key": "line_9_2",
-      "half_w": 4.0,
-      "half_h": 4.0,
+      "pages": 1,
+      "key": "look_9_2",
       "after": "",
-      "until": ""
+      "until": "",
+      "a0": "HE THOUGHT IT WAS A HOLIDAY."
      }
     }
    }
   },
   {
-   "id": "line-3",
-   "name": "line-3",
+   "id": "look-3",
+   "name": "look-3",
    "transform_3d": {
     "position": [
-     211.0,
-     28.5,
+     122.0,
+     12.0,
      0.0
     ],
     "rotation": [
@@ -15913,28 +16036,69 @@
     ]
    },
    "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
     "sindri.script": {
-     "source": "scripts/voice.decay",
-     "script": "Says",
+     "source": "scripts/look.decay",
+     "script": "Look",
      "properties": {
-      "words": "THEY MEANT TO COME BACK FOR IT.",
-      "more": "",
-      "key": "line_9_3",
-      "half_w": 5.0,
-      "half_h": 4.5,
+      "pages": 2,
+      "key": "look_9_3",
       "after": "",
-      "until": ""
+      "until": "",
+      "a0": "THE BRIDGE WENT FIRST.",
+      "b0": "THE ROPES ARE NOT FRAYED.",
+      "b1": "THEY WERE CUT, AND FROM THIS SIDE."
      }
     }
    }
   },
   {
-   "id": "line-4",
-   "name": "line-4",
+   "id": "look-4",
+   "name": "look-4",
    "transform_3d": {
     "position": [
-     305.0,
-     44.0,
+     170.0,
+     13.0,
      0.0
     ],
     "rotation": [
@@ -15950,28 +16114,70 @@
     ]
    },
    "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
     "sindri.script": {
-     "source": "scripts/voice.decay",
-     "script": "Says",
+     "source": "scripts/look.decay",
+     "script": "Look",
      "properties": {
-      "words": "THE MOUNTAIN STOOD FURTHER OFF,",
-      "more": "WHEN THE LAMPS WERE LIT.",
-      "key": "line_9_4",
-      "half_w": 5.0,
-      "half_h": 5.0,
+      "pages": 2,
+      "key": "look_9_4",
       "after": "",
-      "until": ""
+      "until": "",
+      "a0": "TWENTY YEARS HE CAME BY AT DUSK",
+      "a1": "TO LIGHT THEM.",
+      "b0": "THE LAST TIME, HE CAME BY AT DUSK",
+      "b1": "TO PUT THEM OUT."
      }
     }
    }
   },
   {
-   "id": "line-5",
-   "name": "line-5",
+   "id": "look-5",
+   "name": "look-5",
    "transform_3d": {
     "position": [
-     308.0,
-     43.0,
+     220.0,
+     24.0,
      0.0
     ],
     "rotation": [
@@ -15987,28 +16193,222 @@
     ]
    },
    "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
     "sindri.script": {
-     "source": "scripts/voice.decay",
-     "script": "Says",
+     "source": "scripts/look.decay",
+     "script": "Look",
      "properties": {
-      "words": "THERE IS NO MOUNTAIN NOW.",
-      "more": "",
-      "key": "line_9_5",
-      "half_w": 12.0,
-      "half_h": 5.0,
+      "pages": 1,
+      "key": "look_9_5",
+      "after": "",
+      "until": "",
+      "a0": "THE BRAKE IS ON.",
+      "a1": "THEY MEANT TO COME BACK FOR IT."
+     }
+    }
+   }
+  },
+  {
+   "id": "look-6",
+   "name": "look-6",
+   "transform_3d": {
+    "position": [
+     306.0,
+     39.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
+    "sindri.script": {
+     "source": "scripts/look.decay",
+     "script": "Look",
+     "properties": {
+      "pages": 2,
+      "key": "look_9_6",
+      "after": "",
+      "until": "woken",
+      "a0": "THEY SAT HERE ON WARM EVENINGS.",
+      "b0": "THE MOUNTAIN STOOD FURTHER OFF,",
+      "b1": "WHEN THE LAMPS WERE LIT."
+     }
+    }
+   }
+  },
+  {
+   "id": "look-7",
+   "name": "look-7",
+   "transform_3d": {
+    "position": [
+     306.0,
+     39.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
+    "sindri.script": {
+     "source": "scripts/look.decay",
+     "script": "Look",
+     "properties": {
+      "pages": 1,
+      "key": "look_9_7",
       "after": "woken",
-      "until": ""
+      "until": "",
+      "a0": "THERE IS NO MOUNTAIN NOW."
      }
     }
    }
   },
   {
-   "id": "line-6",
-   "name": "line-6",
+   "id": "look-8",
+   "name": "look-8",
    "transform_3d": {
     "position": [
-     328.0,
-     36.0,
+     331.6,
+     30.0,
      0.0
     ],
     "rotation": [
@@ -16024,54 +16424,57 @@
     ]
    },
    "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
     "sindri.script": {
-     "source": "scripts/voice.decay",
-     "script": "Says",
+     "source": "scripts/look.decay",
+     "script": "Look",
      "properties": {
-      "words": "IT STOOD ON THIS, GETTING UP.",
-      "more": "",
-      "key": "line_9_6",
-      "half_w": 10.0,
-      "half_h": 6.0,
+      "pages": 1,
+      "key": "look_9_8",
       "after": "found_claws",
-      "until": ""
-     }
-    }
-   }
-  },
-  {
-   "id": "line-7",
-   "name": "line-7",
-   "transform_3d": {
-    "position": [
-     333.0,
-     71.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.script": {
-     "source": "scripts/voice.decay",
-     "script": "Says",
-     "properties": {
-      "words": "THE SNOW STOPS HERE.",
-      "more": "",
-      "key": "line_9_7",
-      "half_w": 4.0,
-      "half_h": 3.0,
-      "after": "",
-      "until": ""
+      "until": "",
+      "a0": "SOMETHING STOOD ON THIS,",
+      "a1": "GETTING UP."
      }
     }
    }
@@ -16308,6 +16711,214 @@
      "font_size": 0.82,
      "line_height": 0.8,
      "layer": 19,
+     "text": "",
+     "color": [
+      1,
+      0.93,
+      0.8,
+      0
+     ],
+     "line_align": "center"
+    }
+   }
+  },
+  {
+   "id": "reader",
+   "name": "reader",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/page.png",
+     "size": [
+      26,
+      4.5
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 20,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/look.decay",
+     "script": "Reader",
+     "properties": {}
+    }
+   }
+  },
+  {
+   "id": "read-more",
+   "name": "read-more",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#more",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 21,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    }
+   }
+  },
+  {
+   "id": "read-0",
+   "name": "read-0",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.text": {
+     "anchor": "center",
+     "font": "fonts/Jersey10.ttf",
+     "font_size": 0.8,
+     "line_height": 0.8,
+     "layer": 21,
+     "text": "",
+     "color": [
+      1,
+      0.93,
+      0.8,
+      0
+     ],
+     "line_align": "center"
+    }
+   }
+  },
+  {
+   "id": "read-1",
+   "name": "read-1",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.text": {
+     "anchor": "center",
+     "font": "fonts/Jersey10.ttf",
+     "font_size": 0.8,
+     "line_height": 0.8,
+     "layer": 21,
+     "text": "",
+     "color": [
+      1,
+      0.93,
+      0.8,
+      0
+     ],
+     "line_align": "center"
+    }
+   }
+  },
+  {
+   "id": "read-2",
+   "name": "read-2",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.text": {
+     "anchor": "center",
+     "font": "fonts/Jersey10.ttf",
+     "font_size": 0.8,
+     "line_height": 0.8,
+     "layer": 21,
      "text": "",
      "color": [
       1,

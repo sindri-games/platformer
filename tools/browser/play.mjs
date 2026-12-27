@@ -80,10 +80,22 @@ try {
     await page.keyboard.up(key);
     await page.waitForTimeout(250);
   };
-  await until('awake in the cold hearth', 'line_8_0', () => hold('Enter', 150));
-  await page.keyboard.down('ArrowRight');
-  await until('through the kitchen', 'line_8_1', () => page.waitForTimeout(250));
-  await page.keyboard.up('ArrowRight');
+  // The grate the hare wakes by, looked at; then a few steps at a time, looking
+  // at whatever there is on the way, as far as the plates in the dresser. Space
+  // puts away what is being read.
+  const look = async () => {
+    await hold('ArrowUp', 150);
+    await page.waitForTimeout(500);
+    await hold('Space', 150);
+  };
+  await until('awake in the cold hearth', 'look_8_0', async () => {
+    await hold('Enter', 150);
+    await look();
+  });
+  await until('through the kitchen', 'look_8_3', async () => {
+    await hold('ArrowRight', 150);
+    await look();
+  });
   await page.waitForTimeout(1500);
   const drawn = imageStatistics(await page.screenshot({ path: picture }));
   if (drawn.colors < 50) problems.push(`next to nothing was drawn: ${drawn.colors} colours`);

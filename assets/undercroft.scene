@@ -19388,12 +19388,12 @@
    }
   },
   {
-   "id": "line-0",
-   "name": "line-0",
+   "id": "look-0",
+   "name": "look-0",
    "transform_3d": {
     "position": [
-     205.0,
-     34.5,
+     200.0,
+     31.0,
      0.0
     ],
     "rotation": [
@@ -19409,28 +19409,68 @@
     ]
    },
    "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
     "sindri.script": {
-     "source": "scripts/voice.decay",
-     "script": "Says",
+     "source": "scripts/look.decay",
+     "script": "Look",
      "properties": {
-      "words": "THEY STILL GO ROUND IT.",
-      "more": "NOBODY EVER LIT IT.",
-      "key": "line_13_0",
-      "half_w": 3.0,
-      "half_h": 3.5,
+      "pages": 1,
+      "key": "look_13_0",
       "after": "",
-      "until": "fire_6"
+      "until": "fire_6",
+      "a0": "NOBODY EVER LIT IT.",
+      "a1": "THEY STILL GO ROUND IT."
      }
     }
    }
   },
   {
-   "id": "line-1",
-   "name": "line-1",
+   "id": "look-1",
+   "name": "look-1",
    "transform_3d": {
     "position": [
-     193.0,
-     35.0,
+     192.0,
+     31.0,
      0.0
     ],
     "rotation": [
@@ -19446,28 +19486,68 @@
     ]
    },
    "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
     "sindri.script": {
-     "source": "scripts/voice.decay",
-     "script": "Says",
+     "source": "scripts/look.decay",
+     "script": "Look",
      "properties": {
-      "words": "DOWN HERE IT COULD NOT HEAR THEM.",
-      "more": "",
-      "key": "line_13_1",
-      "half_w": 5.0,
-      "half_h": 4.0,
+      "pages": 1,
+      "key": "look_13_1",
       "after": "",
-      "until": ""
+      "until": "",
+      "a0": "DOWN HERE",
+      "a1": "IT COULD NOT HEAR THEM."
      }
     }
    }
   },
   {
-   "id": "line-2",
-   "name": "line-2",
+   "id": "look-2",
+   "name": "look-2",
    "transform_3d": {
     "position": [
-     177.0,
-     29.0,
+     175.0,
+     26.0,
      0.0
     ],
     "rotation": [
@@ -19483,28 +19563,69 @@
     ]
    },
    "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
     "sindri.script": {
-     "source": "scripts/voice.decay",
-     "script": "Says",
+     "source": "scripts/look.decay",
+     "script": "Look",
      "properties": {
-      "words": "THE WATER WAS STILL WARM, THEN.",
-      "more": "",
-      "key": "line_13_2",
-      "half_w": 5.0,
-      "half_h": 3.0,
+      "pages": 2,
+      "key": "look_13_2",
       "after": "",
-      "until": ""
+      "until": "",
+      "a0": "THE WATER WAS STILL WARM, THEN.",
+      "b0": "THEY TOLD THE CHILDREN",
+      "b1": "THAT IT WAS A LAKE."
      }
     }
    }
   },
   {
-   "id": "line-3",
-   "name": "line-3",
+   "id": "look-3",
+   "name": "look-3",
    "transform_3d": {
     "position": [
-     125.0,
-     29.5,
+     122.5,
+     26.0,
      0.0
     ],
     "rotation": [
@@ -19520,28 +19641,68 @@
     ]
    },
    "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
     "sindri.script": {
-     "source": "scripts/voice.decay",
-     "script": "Says",
+     "source": "scripts/look.decay",
+     "script": "Look",
      "properties": {
-      "words": "ONE ROOM, FOR ALL OF HEARTHWICK.",
-      "more": "THEY LIT NOTHING.",
-      "key": "line_13_3",
-      "half_w": 3.0,
-      "half_h": 3.5,
+      "pages": 1,
+      "key": "look_13_3",
       "after": "",
-      "until": ""
+      "until": "",
+      "a0": "ONE ROOM, FOR ALL OF HEARTHWICK.",
+      "a1": "THEY LIT NOTHING."
      }
     }
    }
   },
   {
-   "id": "line-4",
-   "name": "line-4",
+   "id": "look-4",
+   "name": "look-4",
    "transform_3d": {
     "position": [
-     115.0,
-     49.0,
+     97.0,
+     26.0,
      0.0
     ],
     "rotation": [
@@ -19557,28 +19718,70 @@
     ]
    },
    "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
     "sindri.script": {
-     "source": "scripts/voice.decay",
-     "script": "Says",
+     "source": "scripts/look.decay",
+     "script": "Look",
      "properties": {
-      "words": "EVERY ONE OF THEM CAME UP.",
-      "more": "NOBODY SAID ANYTHING.",
-      "key": "line_13_4",
-      "half_w": 7.0,
-      "half_h": 4.0,
-      "after": "",
-      "until": ""
+      "pages": 2,
+      "key": "look_13_4",
+      "after": "warmed_quilt",
+      "until": "",
+      "a0": "EVERY HOUSE SEWED A PIECE OF IT.",
+      "a1": "IT NEVER DID GO ROUND ALL OF THEM.",
+      "b0": "DOWN IN ONE CORNER THERE IS A HARE.",
+      "b1": "THE STITCHES ARE VERY SMALL."
      }
     }
    }
   },
   {
-   "id": "line-5",
-   "name": "line-5",
+   "id": "look-5",
+   "name": "look-5",
    "transform_3d": {
     "position": [
-     59.0,
-     12.0,
+     71.0,
+     26.0,
      0.0
     ],
     "rotation": [
@@ -19594,28 +19797,68 @@
     ]
    },
    "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
     "sindri.script": {
-     "source": "scripts/voice.decay",
-     "script": "Says",
+     "source": "scripts/look.decay",
+     "script": "Look",
      "properties": {
-      "words": "THEY WENT ON WASHING THE SHEETS.",
-      "more": "",
-      "key": "line_13_5",
-      "half_w": 4.0,
-      "half_h": 4.0,
-      "after": "",
-      "until": ""
+      "pages": 1,
+      "key": "look_13_5",
+      "after": "fire_6",
+      "until": "",
+      "a0": "THE WOOD WAS DRY.",
+      "a1": "IT HAD BEEN DRY THE WHOLE TIME."
      }
     }
    }
   },
   {
-   "id": "line-6",
-   "name": "line-6",
+   "id": "look-6",
+   "name": "look-6",
    "transform_3d": {
     "position": [
-     18.0,
-     11.0,
+     104.0,
+     45.0,
      0.0
     ],
     "rotation": [
@@ -19631,28 +19874,68 @@
     ]
    },
    "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
     "sindri.script": {
-     "source": "scripts/voice.decay",
-     "script": "Says",
+     "source": "scripts/look.decay",
+     "script": "Look",
      "properties": {
-      "words": "THE ROPE DID NOT REACH.",
-      "more": "",
-      "key": "line_13_6",
-      "half_w": 4.0,
-      "half_h": 3.0,
+      "pages": 1,
+      "key": "look_13_6",
       "after": "",
-      "until": ""
+      "until": "",
+      "a0": "EVERY ONE OF THEM CAME UP.",
+      "a1": "NOBODY SAID ANYTHING."
      }
     }
    }
   },
   {
-   "id": "line-7",
-   "name": "line-7",
+   "id": "look-7",
+   "name": "look-7",
    "transform_3d": {
     "position": [
-     9.0,
-     19.0,
+     57.0,
+     8.0,
      0.0
     ],
     "rotation": [
@@ -19668,17 +19951,211 @@
     ]
    },
    "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
     "sindri.script": {
-     "source": "scripts/voice.decay",
-     "script": "Says",
+     "source": "scripts/look.decay",
+     "script": "Look",
      "properties": {
-      "words": "SOMEONE CLIMBED IT, THOUGH.",
-      "more": "WITH THEIR HANDS.",
-      "key": "line_13_7",
-      "half_w": 3.0,
-      "half_h": 5.0,
+      "pages": 2,
+      "key": "look_13_7",
+      "after": "",
+      "until": "",
+      "a0": "THEY WENT ON WASHING THE SHEETS.",
+      "b0": "IT WAS SOMETHING TO DO",
+      "b1": "WITH THEIR HANDS."
+     }
+    }
+   }
+  },
+  {
+   "id": "look-8",
+   "name": "look-8",
+   "transform_3d": {
+    "position": [
+     17.0,
+     8.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
+    "sindri.script": {
+     "source": "scripts/look.decay",
+     "script": "Look",
+     "properties": {
+      "pages": 1,
+      "key": "look_13_8",
+      "after": "",
+      "until": "found_claws",
+      "a0": "THE ROPE DID NOT REACH."
+     }
+    }
+   }
+  },
+  {
+   "id": "look-9",
+   "name": "look-9",
+   "transform_3d": {
+    "position": [
+     17.0,
+     8.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
+    "sindri.script": {
+     "source": "scripts/look.decay",
+     "script": "Look",
+     "properties": {
+      "pages": 1,
+      "key": "look_13_9",
       "after": "found_claws",
-      "until": ""
+      "until": "",
+      "a0": "SOMEONE CLIMBED IT, THOUGH.",
+      "a1": "WITH THEIR HANDS."
      }
     }
    }
@@ -19983,6 +20460,214 @@
      "font_size": 0.82,
      "line_height": 0.8,
      "layer": 19,
+     "text": "",
+     "color": [
+      1,
+      0.93,
+      0.8,
+      0
+     ],
+     "line_align": "center"
+    }
+   }
+  },
+  {
+   "id": "reader",
+   "name": "reader",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/page.png",
+     "size": [
+      26,
+      4.5
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 20,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/look.decay",
+     "script": "Reader",
+     "properties": {}
+    }
+   }
+  },
+  {
+   "id": "read-more",
+   "name": "read-more",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#more",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 21,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    }
+   }
+  },
+  {
+   "id": "read-0",
+   "name": "read-0",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.text": {
+     "anchor": "center",
+     "font": "fonts/Jersey10.ttf",
+     "font_size": 0.8,
+     "line_height": 0.8,
+     "layer": 21,
+     "text": "",
+     "color": [
+      1,
+      0.93,
+      0.8,
+      0
+     ],
+     "line_align": "center"
+    }
+   }
+  },
+  {
+   "id": "read-1",
+   "name": "read-1",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.text": {
+     "anchor": "center",
+     "font": "fonts/Jersey10.ttf",
+     "font_size": 0.8,
+     "line_height": 0.8,
+     "layer": 21,
+     "text": "",
+     "color": [
+      1,
+      0.93,
+      0.8,
+      0
+     ],
+     "line_align": "center"
+    }
+   }
+  },
+  {
+   "id": "read-2",
+   "name": "read-2",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.text": {
+     "anchor": "center",
+     "font": "fonts/Jersey10.ttf",
+     "font_size": 0.8,
+     "line_height": 0.8,
+     "layer": 21,
      "text": "",
      "color": [
       1,

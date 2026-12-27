@@ -114,12 +114,9 @@ scenery lamps-hung 214 34.6
 scenery stool 200 31
 shade walk-bundle 209 31 -1
 shade walk-hand 218 31 -1
-until fire_6 202 31 6 7 THEY STILL GO ROUND IT./NOBODY EVER LIT IT.
-line 188 31 10 8 DOWN HERE IT COULD NOT HEAR THEM.
 scenery boat 181.5 26
 shade child-stand 176 26 -1
 shade ringer-stand 174 26 1
-line 172 26 10 6 THE WATER WAS STILL WARM, THEN.
 scenery lamps-hung 134 37
 scenery trunk 122.5 26
 scenery coats 118 26.6
@@ -142,7 +139,6 @@ shade shush 99 26 -1 6
 shade couple 73 26 -1 6
 shade child-sit 70.8 26 -1 6
 shade look-up 111 26 1 6
-line 122 26 6 7 ONE ROOM, FOR ALL OF HEARTHWICK./THEY LIT NOTHING.
 scenery long-table 96 45
 scenery stool 90 45
 scenery long-table 108 45
@@ -155,7 +151,6 @@ shade couple 112 45 -1
 shade child-sit 114.5 45 -1
 shade shush 87 45 1
 keepsake 84 45 candle
-line 108 45 14 8 EVERY ONE OF THEM CAME UP./NOBODY SAID ANYTHING.
 scenery washing 58 13
 scenery washing 80 17.6
 scenery washing 93 17.2
@@ -164,15 +159,12 @@ scenery stool 97 8
 scenery well 44 8
 shade bucket 47.5 8 -1
 shade walk-stick 32 8 -1
-line 55 8 8 8 THEY WENT ON WASHING THE SHEETS.
 scenery scratches 5 16
 scenery scratches 5 27
 scenery scratches 5 38
 scenery ladder 18 8
 shade look-up 16 8 -1
 shade look-up 19 8 -1
-line 14 8 8 6 THE ROPE DID NOT REACH.
-later found_claws 6 14 6 10 SOMEONE CLIMBED IT, THOUGH./WITH THEIR HANDS.
 view 64 26 58 15 16 1
 view 129 24 56 12 27 -5.5
 view 129 36 28 20 17
@@ -191,3 +183,14 @@ foe coat 128 11
 foe coat 152 11
 foe coat 198 34
 foe coat 210 34
+// for whoever stops to look
+look 200 31 until=fire_6 NOBODY EVER LIT IT./THEY STILL GO ROUND IT.
+look 192 31 DOWN HERE/IT COULD NOT HEAR THEM.
+look 175 26 THE WATER WAS STILL WARM, THEN.|THEY TOLD THE CHILDREN/THAT IT WAS A LAKE.
+look 122.5 26 ONE ROOM, FOR ALL OF HEARTHWICK./THEY LIT NOTHING.
+look 97 26 after=warmed_quilt EVERY HOUSE SEWED A PIECE OF IT./IT NEVER DID GO ROUND ALL OF THEM.|DOWN IN ONE CORNER THERE IS A HARE./THE STITCHES ARE VERY SMALL.
+look 71 26 after=fire_6 THE WOOD WAS DRY./IT HAD BEEN DRY THE WHOLE TIME.
+look 104 45 EVERY ONE OF THEM CAME UP./NOBODY SAID ANYTHING.
+look 57 8 THEY WENT ON WASHING THE SHEETS.|IT WAS SOMETHING TO DO/WITH THEIR HANDS.
+look 17 8 until=found_claws THE ROPE DID NOT REACH.
+look 17 8 after=found_claws SOMEONE CLIMBED IT, THOUGH./WITH THEIR HANDS.

@@ -1,31 +1,6 @@
-// What is said, and by nobody in particular.
-
-// Something said, the first time the hare comes here.
-script Says {
-    @export let words: String = "";
-    @export let more: String = "";
-    @export let key: String = "";
-    @export let half_w: number = 2.0;
-    @export let half_h: number = 2.0;
-    // Not before this has been saved.
-    @export let after: String = "";
-    // Not once this has.
-    @export let until: String = "";
-    var said: bool = false;
-
-    fn start() { this.said = Save.flag(this.key, false); }
-
-    fn update(dt: number) {
-        if this.said || Run.reading || Run.leaving || Run.out { return; }
-        let p = this.transform.position;
-        if abs(Run.x - p.x) > this.half_w || abs(Run.y - p.y) > this.half_h { return; }
-        if this.after != "" && !Save.flag(this.after, false) { return; }
-        if this.until != "" && Save.flag(this.until, false) { return; }
-        this.said = true;
-        Save.set_flag(this.key, true);
-        Voice.on(World.find("voice")).say(this.words, this.more);
-    }
-}
+// What is said when the hare tries something that will not give: a door, a
+// grate, the ice on the hall. Nothing else speaks unless it is asked, which is
+// `look.decay`.
 
 // The words themselves: two lines at the foot of the picture, that come and go
 // like breath. They wait their turn.

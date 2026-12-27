@@ -820,8 +820,6 @@ script Dog {
             Save.set_flag("warmed_dog", true);
             Run.warmth = Run.warmth_most;
         }
-        // Nobody says anything for a while.
-        if before < 4.4 && this.since >= 4.4 { Voice.on(World.find("voice")).say("HE ONLY MEANT UNTIL MORNING.", ""); }
         if this.since < 7.5 { return; }
         play_song(9.0);
         begin("friend");

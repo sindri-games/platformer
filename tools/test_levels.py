@@ -110,3 +110,30 @@ class SmallOnes(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Looks(unittest.TestCase):
+    def test_each_is_on_the_floor_and_fits_the_page(self):
+        for slug, level in LEVELS.items():
+            for look in level.looks:
+                x, y = look["at"]
+                with self.subTest(area=slug, at=look["at"]):
+                    under = level.rows[level.height - int(y)][int(x)]
+                    floors = [*level.solids, *level.ledges]
+                    self.assertTrue(under in levels.SOLID or under in "-=%" or floors, under)
+                    self.assertNotIn(level.rows[level.height - 1 - int(y)][int(x)], levels.SOLID)
+                    self.assertLessEqual(len(look["pages"]), 3)
+                    for page in look["pages"]:
+                        self.assertLessEqual(len(page), 3)
+                        for line in page:
+                            self.assertLessEqual(len(line), 40, line)
+
+    def test_up_means_one_thing_at_a_time(self):
+        """A lit hearth is looked up at to travel by."""
+        for slug, level in LEVELS.items():
+            hearths = [level.hearth] if level.hearth else []
+            for look in level.looks:
+                for x, y in hearths:
+                    with self.subTest(area=slug, at=look["at"]):
+                        self.assertFalse(abs(look["at"][0] - x) < 2.1 and abs(look["at"][1] - y) < 2)
+

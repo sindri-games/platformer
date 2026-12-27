@@ -261,7 +261,6 @@ script Stoker {
         play_song(16.0);
         Run.shake = max(Run.shake, 0.3);
         Rime.on(World.find("rime-0")).up = true;
-        Voice.on(World.find("voice")).say("NOBODY HAS TOLD IT THE FIRE IS OUT.", "");
         this.flare_seen = Run.flares;
         this.gone_for = 0.0;
         this.last = "";
@@ -400,7 +399,6 @@ script Stoker {
 
     fn stand_to() {
         Audio.play("audio/hinge.wav", 0.5);
-        Voice.on(World.find("voice")).say("IT IS HOLDING THE DOOR.", "");
     }
 
     // At its place, with the door open. Whoever is by it is by a fire.
