@@ -425,3 +425,25 @@ fn over_open_country_there_is_no_wall() {
     let [_, y] = run.hare();
     assert!(y > 38.0, "as high up as it left, not at {y}");
 }
+
+/// The step on the road is a way down, until the dash is a way across. With
+/// icicles laid over the shaft, there is only straight over.
+#[test]
+fn the_step_on_the_road_is_not_jumped_before_the_dash() {
+    use platformer::solver::{Goal, reach};
+    let mut level = platformer::area("road");
+    level
+        .hazards
+        .push(platformer::sim::Rect(154.0, 16.0, 6.0, 0.5));
+    let over = |dash: bool, most: usize| {
+        let found = Found {
+            flare: true,
+            dash,
+            ..Found::default()
+        };
+        let from = level.begin([152.0, 20.43, 0.0, 0.0], found);
+        reach(&level, &from, &Goal::Place([165.5, 24.5]), most).is_ok()
+    };
+    assert!(!over(false, 60_000));
+    assert!(over(true, 60_000));
+}
