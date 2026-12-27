@@ -32,10 +32,10 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | meadow-mid | 1280×448 | 1 | size | Where It Lay | **by hand**  |
 | meadow-near | 1280×448 | 1 | size | Where It Lay | **by hand**  |
 | meadow-sky | 640×400 | 1 | size | Where It Lay | **by hand**  |
-| peak-far | 1280×448 | 1 | size | The Crossing, The Last Hearth |  |
-| peak-mid | 1280×448 | 1 | size | The Crossing, The Last Hearth |  |
-| peak-near | 1280×448 | 1 | size | The Crossing, The Last Hearth |  |
-| peak-sky | 640×400 | 1 | size | The Crossing, The Last Hearth |  |
+| peak-far | 1280×448 | 1 | size | The Crossing, The Last Hearth | **by hand**  |
+| peak-mid | 1280×448 | 1 | size | The Crossing, The Last Hearth | **by hand**  |
+| peak-near | 1280×448 | 1 | size | The Crossing, The Last Hearth | **by hand**  |
+| peak-sky | 640×400 | 1 | size | The Crossing, The Last Hearth | **by hand**  |
 | snowfield-far | 1280×448 | 1 | size | The Keeper's House, The Lamp Road, The Bell Wood, the ending page, the pause page, the settings page | **by hand**  |
 | snowfield-mid | 1280×448 | 1 | size | The Keeper's House, The Lamp Road, The Bell Wood, the ending page, the pause page, the settings page | **by hand**  |
 | snowfield-near | 1280×448 | 1 | size | The Keeper's House, The Lamp Road, The Bell Wood, the ending page, the pause page, the settings page | **by hand**  |
@@ -273,7 +273,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | grating | 64×10 | 1 | frames | Cold Works | **by hand**  |
 | halo | 112×112 | 1 | frames | every area | white: it is tinted |
 | heart | 16×16 | 1 | frames | every area | **by hand**  |
-| heave | 64×224 | 1 | frames | The Last Hearth |  |
+| heave | 64×224 | 1 | frames | The Last Hearth | **by hand**  |
 | hud-cinder | 12×14 | 1 | shape | every area | **by hand**  |
 | ice | 32×32 | 1 | size | First Frost, The Crossing, Glass Hollow, The Long Drip, 10 more | **by hand**  |
 | keepsake-boot | 24×24 | 1 | shape | Where It Lay | **by hand**  |
@@ -367,7 +367,7 @@ Laid by `tools/land.py` for each area, from the pieces in `art/ground` if it has
 | The Long Drip | caves | deep, end, icicle-0, icicle-1, rock, top-0, top-1, top-2, top-3, under, wall | 46×82 |
 | Cold Works | works | back, deep, end, icicle-0, icicle-1, rock, timber, top-0, top-1, top-2, top-3, under, wall | 136×92 |
 | The Icebound Mill | frostwood | back, end, indoor-0, indoor-1, indoor-2, rock, timber, top-0, top-1, top-2, wall | 156×38 |
-| The Last Hearth | peak | none: all drawn | 168×132 |
+| The Last Hearth | peak | back, deep, end, icicle-0, icicle-1, indoor-0, indoor-1, indoor-2, rock, timber, top-0, top-1, top-2, top-3, under, wall | 168×132 |
 | The Keeper's House | house | none: all drawn | 128×72 |
 | The Lamp Road | snowfield | none: all drawn | 344×82 |
 | The Bell Wood | bellwood | end, rock, timber, top-0, top-1, top-2 | 204×72 |
