@@ -9722,12 +9722,12 @@
    }
   },
   {
-   "id": "line-0",
-   "name": "line-0",
+   "id": "look-0",
+   "name": "look-0",
    "transform_3d": {
     "position": [
-     13.0,
-     8.0,
+     15.6,
+     5.0,
      0.0
     ],
     "rotation": [
@@ -9743,28 +9743,70 @@
     ]
    },
    "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
     "sindri.script": {
-     "source": "scripts/voice.decay",
-     "script": "Says",
+     "source": "scripts/look.decay",
+     "script": "Look",
      "properties": {
-      "words": "THERE WAS A FIRE HERE.",
-      "more": "",
-      "key": "line_8_0",
-      "half_w": 3.0,
-      "half_h": 3.0,
+      "pages": 2,
+      "key": "look_8_0",
       "after": "",
-      "until": ""
+      "until": "fire_5",
+      "a0": "THE GRATE IS SWEPT.",
+      "a1": "THE WOOD IS LAID, AND DRY, AND NOT LIT.",
+      "b0": "SHE HELD YOU UP TO THE LAST OF IT,",
+      "b1": "AND IT CLIMBED IN."
      }
     }
    }
   },
   {
-   "id": "line-1",
-   "name": "line-1",
+   "id": "look-1",
+   "name": "look-1",
    "transform_3d": {
     "position": [
-     22.5,
-     8.0,
+     15.6,
+     5.0,
      0.0
     ],
     "rotation": [
@@ -9780,28 +9822,68 @@
     ]
    },
    "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
     "sindri.script": {
-     "source": "scripts/voice.decay",
-     "script": "Says",
+     "source": "scripts/look.decay",
+     "script": "Look",
      "properties": {
-      "words": "SHE HELD YOU UP TO IT,",
-      "more": "AND IT CLIMBED IN.",
-      "key": "line_8_1",
-      "half_w": 2.5,
-      "half_h": 3.0,
-      "after": "",
-      "until": ""
+      "pages": 1,
+      "key": "look_8_1",
+      "after": "fire_5",
+      "until": "",
+      "a0": "SHE LEFT THE WOOD STACKED,",
+      "a1": "FOR WHEN YOU CAME BACK."
      }
     }
    }
   },
   {
-   "id": "line-2",
-   "name": "line-2",
+   "id": "look-2",
+   "name": "look-2",
    "transform_3d": {
     "position": [
-     22.0,
-     19.5,
+     24.0,
+     5.0,
      0.0
     ],
     "rotation": [
@@ -9817,28 +9899,68 @@
     ]
    },
    "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
     "sindri.script": {
-     "source": "scripts/voice.decay",
-     "script": "Says",
+     "source": "scripts/look.decay",
+     "script": "Look",
      "properties": {
-      "words": "SHE DID NOT WAKE THEM.",
-      "more": "",
-      "key": "line_8_2",
-      "half_w": 5.0,
-      "half_h": 3.5,
+      "pages": 1,
+      "key": "look_8_2",
       "after": "",
-      "until": ""
+      "until": "",
+      "a0": "TWO BOWLS, AND TWO SPOONS.",
+      "a1": "ONE OF THEM IS VERY SMALL."
      }
     }
    }
   },
   {
-   "id": "line-3",
-   "name": "line-3",
+   "id": "look-3",
+   "name": "look-3",
    "transform_3d": {
     "position": [
-     44.0,
-     30.5,
+     34.0,
+     5.0,
      0.0
     ],
     "rotation": [
@@ -9854,28 +9976,455 @@
     ]
    },
    "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
     "sindri.script": {
-     "source": "scripts/voice.decay",
-     "script": "Says",
+     "source": "scripts/look.decay",
+     "script": "Look",
      "properties": {
-      "words": "A LAMP FOR EVERY POST ON THE ROAD.",
-      "more": "",
-      "key": "line_8_3",
-      "half_w": 4.0,
-      "half_h": 3.5,
+      "pages": 2,
+      "key": "look_8_3",
       "after": "",
-      "until": ""
+      "until": "found_dash",
+      "a0": "THE GOOD PLATES ARE STILL HERE.",
+      "b0": "NOBODY LEAVES THE GOOD PLATES",
+      "b1": "IF THEY THINK IT IS FOR LONG."
      }
     }
    }
   },
   {
-   "id": "line-4",
-   "name": "line-4",
+   "id": "look-4",
+   "name": "look-4",
+   "transform_3d": {
+    "position": [
+     34.0,
+     5.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
+    "sindri.script": {
+     "source": "scripts/look.decay",
+     "script": "Look",
+     "properties": {
+      "pages": 1,
+      "key": "look_8_4",
+      "after": "found_dash",
+      "until": "",
+      "a0": "COLD COMES UP THROUGH THE FLOOR."
+     }
+    }
+   }
+  },
+  {
+   "id": "look-5",
+   "name": "look-5",
+   "transform_3d": {
+    "position": [
+     21.0,
+     16.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
+    "sindri.script": {
+     "source": "scripts/look.decay",
+     "script": "Look",
+     "properties": {
+      "pages": 2,
+      "key": "look_8_5",
+      "after": "",
+      "until": "",
+      "a0": "THE BEDS ARE MADE, AND TURNED DOWN.",
+      "b0": "SHE DID NOT WAKE THEM, THAT NIGHT.",
+      "b1": "SHE LET THEM HAVE IT."
+     }
+    }
+   }
+  },
+  {
+   "id": "look-6",
+   "name": "look-6",
+   "transform_3d": {
+    "position": [
+     38.0,
+     16.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
+    "sindri.script": {
+     "source": "scripts/look.decay",
+     "script": "Look",
+     "properties": {
+      "pages": 1,
+      "key": "look_8_6",
+      "after": "",
+      "until": "",
+      "a0": "STOPPED, AT TEN PAST FOUR.",
+      "a1": "IT WAS WOUND ON SUNDAYS."
+     }
+    }
+   }
+  },
+  {
+   "id": "look-7",
+   "name": "look-7",
+   "transform_3d": {
+    "position": [
+     20.6,
+     27.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
+    "sindri.script": {
+     "source": "scripts/look.decay",
+     "script": "Look",
+     "properties": {
+      "pages": 2,
+      "key": "look_8_7",
+      "after": "",
+      "until": "",
+      "a0": "A LAMP FOR EVERY POST ON THE ROAD,",
+      "a1": "AND THE WICKS CUT, READY.",
+      "b0": "SHE COUNTED THEM FROM THE WINDOW,",
+      "b1": "EVERY EVENING. TWENTY-THREE."
+     }
+    }
+   }
+  },
+  {
+   "id": "look-8",
+   "name": "look-8",
+   "transform_3d": {
+    "position": [
+     24.0,
+     38.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
+    "sindri.script": {
+     "source": "scripts/look.decay",
+     "script": "Look",
+     "properties": {
+      "pages": 1,
+      "key": "look_8_8",
+      "after": "",
+      "until": "",
+      "a0": "IT HAS HELD APPLES, SINCE."
+     }
+    }
+   }
+  },
+  {
+   "id": "look-9",
+   "name": "look-9",
    "transform_3d": {
     "position": [
      50.0,
-     40.5,
+     38.0,
      0.0
     ],
     "rotation": [
@@ -9891,65 +10440,69 @@
     ]
    },
    "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
     "sindri.script": {
-     "source": "scripts/voice.decay",
-     "script": "Says",
+     "source": "scripts/look.decay",
+     "script": "Look",
      "properties": {
-      "words": "SHE WATCHED THE ROAD FROM HERE.",
-      "more": "",
-      "key": "line_8_4",
-      "half_w": 3.0,
-      "half_h": 2.5,
+      "pages": 2,
+      "key": "look_8_9",
       "after": "",
-      "until": ""
+      "until": "",
+      "a0": "SHE WATCHED THE ROAD FROM HERE.",
+      "b0": "THERE IS A PLACE WORN IN THE FLOOR,",
+      "b1": "THE SIZE OF TWO SHOES."
      }
     }
    }
   },
   {
-   "id": "line-5",
-   "name": "line-5",
+   "id": "look-10",
+   "name": "look-10",
    "transform_3d": {
     "position": [
-     104.0,
-     44.5,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.script": {
-     "source": "scripts/voice.decay",
-     "script": "Says",
-     "properties": {
-      "words": "SOMEONE WILL HAVE KEPT ONE BURNING.",
-      "more": "",
-      "key": "line_8_5",
-      "half_w": 6.0,
-      "half_h": 4.5,
-      "after": "",
-      "until": ""
-     }
-    }
-   }
-  },
-  {
-   "id": "line-6",
-   "name": "line-6",
-   "transform_3d": {
-    "position": [
+     117.0,
      40.0,
-     8.5,
      0.0
     ],
     "rotation": [
@@ -9965,17 +10518,58 @@
     ]
    },
    "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
     "sindri.script": {
-     "source": "scripts/voice.decay",
-     "script": "Says",
+     "source": "scripts/look.decay",
+     "script": "Look",
      "properties": {
-      "words": "COLD COMES UP THROUGH THE FLOOR.",
-      "more": "",
-      "key": "line_8_6",
-      "half_w": 6.0,
-      "half_h": 3.5,
-      "after": "found_dash",
-      "until": ""
+      "pages": 2,
+      "key": "look_8_10",
+      "after": "",
+      "until": "",
+      "a0": "HE WENT OUT TO SEE TO A LAMP.",
+      "b0": "THE WICK ON THE STONE IS NEW.",
+      "b1": "SOMEONE WILL HAVE KEPT ONE BURNING."
      }
     }
    }
@@ -10156,8 +10750,278 @@
    }
   },
   {
+   "id": "reader",
+   "name": "reader",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/page.png",
+     "size": [
+      26,
+      4.5
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 20,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/look.decay",
+     "script": "Reader",
+     "properties": {}
+    }
+   }
+  },
+  {
+   "id": "read-more",
+   "name": "read-more",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#more",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 21,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    }
+   }
+  },
+  {
+   "id": "read-0",
+   "name": "read-0",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.text": {
+     "anchor": "center",
+     "font": "fonts/Jersey10.ttf",
+     "font_size": 0.8,
+     "line_height": 0.8,
+     "layer": 21,
+     "text": "",
+     "color": [
+      1,
+      0.93,
+      0.8,
+      0
+     ],
+     "line_align": "center"
+    }
+   }
+  },
+  {
+   "id": "read-1",
+   "name": "read-1",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.text": {
+     "anchor": "center",
+     "font": "fonts/Jersey10.ttf",
+     "font_size": 0.8,
+     "line_height": 0.8,
+     "layer": 21,
+     "text": "",
+     "color": [
+      1,
+      0.93,
+      0.8,
+      0
+     ],
+     "line_align": "center"
+    }
+   }
+  },
+  {
+   "id": "read-2",
+   "name": "read-2",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.text": {
+     "anchor": "center",
+     "font": "fonts/Jersey10.ttf",
+     "font_size": 0.8,
+     "line_height": 0.8,
+     "layer": 21,
+     "text": "",
+     "color": [
+      1,
+      0.93,
+      0.8,
+      0
+     ],
+     "line_align": "center"
+    }
+   }
+  },
+  {
    "id": "hint-0",
    "name": "hint-0",
+   "transform_3d": {
+    "position": [
+     14.6,
+     8.6,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.text": {
+     "anchor": "center",
+     "font": "fonts/Jersey10.ttf",
+     "font_size": 0.56,
+     "line_height": 0.52,
+     "layer": 13,
+     "text": "LOOK",
+     "color": [
+      1,
+      0.95,
+      0.84,
+      1
+     ],
+     "visible": 0,
+     "line_align": "center",
+     "bounds": [
+      14,
+      1.2
+     ],
+     "outline": {
+      "color": [
+       0.08,
+       0.07,
+       0.16,
+       1
+      ],
+      "width": 0.05
+     }
+    },
+    "sindri.script": {
+     "source": "scripts/view.decay",
+     "script": "Hint",
+     "properties": {
+      "action": "look",
+      "words": "LOOK",
+      "when": ""
+     }
+    }
+   }
+  },
+  {
+   "id": "hint-1",
+   "name": "hint-1",
    "transform_3d": {
     "position": [
      21.0,
@@ -10218,8 +11082,8 @@
    }
   },
   {
-   "id": "hint-1",
-   "name": "hint-1",
+   "id": "hint-2",
+   "name": "hint-2",
    "transform_3d": {
     "position": [
      38.0,

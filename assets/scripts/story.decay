@@ -149,7 +149,6 @@ script Toll {
         }
         if before < 5.9 && this.since >= 5.9 { Run.shake = 0.75; }
         if before < 9.5 && this.since >= 9.5 {
-            Voice.on(World.find("voice")).say("NOT AN ECHO.", "");
             play_song(10.0);
         }
     }
@@ -191,25 +190,16 @@ script HouseFire {
         Effects.emit(this.entity, 40.0);
         rest_at(Run.x, p.y + 0.43);
         FireLit.emit(this.house);
-        if this.house == FIRST {
-            Voice.on(World.find("voice")).say("THERE.", "SHE LEFT THE WOOD STACKED, FOR WHEN YOU CAME BACK.");
-            return;
-        }
         if this.house == UNDER {
             Run.shake = 0.5;
             Audio.play("audio/thaw.wav", 0.7);
-            Voice.on(World.find("voice")).say("THE WOOD WAS DRY.", "IT HAD BEEN DRY THE WHOLE TIME.");
             return;
         }
         if this.house == FURNACE {
             Run.shake = 0.8;
             Audio.play("audio/roar.wav", 0.8);
-            Voice.on(World.find("voice")).say("IT HAD SWEPT THE GRATE EVERY MORNING,", "IN CASE.");
             return;
         }
-        let said = ["HE BAKED UNTIL THE FLOUR WAS GONE.", "SHE TOLD THEM IT WAS A GAME.", "HE RANG IT ONCE,"];
-        let more = ["THEN HE FETCHED THE BUCKET.", "WHO COULD SIT QUIETEST, IN THE DARK.", "SO THAT THEY WOULD ALL DO IT TOGETHER."];
-        Voice.on(World.find("voice")).say(said[this.house - 1.0], more[this.house - 1.0]);
     }
 }
 
@@ -240,8 +230,6 @@ script GreatHearth {
             this.near = hare_within(p.x, p.y, 0.7, 0.9);
             if hare_within(p.x, p.y, 2.6, 0.9) { Run.warm_until = Run.clock + 0.2; }
             if this.near && !was_near { rest_at(p.x, p.y - 0.06); }
-            if before < 3.0 && this.since >= 3.0 { Voice.on(World.find("voice")).say("NO FIRE IN HEARTHWICK EVER WENT OUT.", ""); }
-            if before < 7.5 && this.since >= 7.5 { Voice.on(World.find("voice")).say("THEY PUT THEM OUT.", ""); }
             return;
         }
         if !hare_within(p.x, p.y, 0.7, 0.9) { return; }
@@ -377,15 +365,12 @@ script Finale {
         }
         this.since += dt;
         let t = this.since;
-        let voice = Voice.on(World.find("voice"));
-        if at(3.0, dt) { voice.say("YOU CAN SEE IT ALL FROM HERE.", "EVERY LAMP. EVERY HEARTH."); }
         // The lamps the hare lit, one after another, a long way down.
         for i in 0..GLINTS {
             if !at(3.4 + i * 0.24, dt) || !lamp_lit(i) { continue; }
             World.set_active(World.find("glint-" + i.fixed(0)), true);
             if i % 3.0 == 0.0 { Audio.play("audio/lamp.wav", 0.12); }
         }
-        if at(11.0, dt) { voice.say("SO CAN IT.", ""); }
         if at(13.6, dt) {
             World.set_active(World.find("eye-0"), true);
             World.set_active(World.find("eye-1"), true);
@@ -417,7 +402,6 @@ script Finale {
             if t > 15.4 && t < 15.65 { blink = 0.1; }
             eye.transform.scale.y = max(0.05, open * blink);
         }
-        if at(24.4, dt) { voice.say("AND THEN IT WAS NOT THERE.", ""); }
         beside(t, dt);
     }
 

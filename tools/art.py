@@ -442,6 +442,48 @@ def hearth():
     return strip(frames)
 
 
+def page():
+    """What is read is read off this: dark, going out to either side, with a line over it and one under."""
+    wide, tall = 416, 72
+    image = blank(wide, tall)
+    far = np.abs(np.arange(wide) - (wide - 1) / 2) / (wide / 2)
+    dark = np.clip((1 - far) / 0.34, 0, 1)
+    steps = np.floor(dark * 6 + 0.5) / 6
+    image[2 : tall - 2, :, :3] = rgb("0a0a1e")[:3]
+    image[2 : tall - 2, :, 3] = (steps * 236).astype(np.uint8)
+    line = np.clip((0.8 - far) / 0.45, 0, 1)
+    for y in (3, tall - 4):
+        image[y, :, :3] = rgb("d9a45c")[:3]
+        image[y, :, 3] = np.maximum(image[y, :, 3], (line * 235).astype(np.uint8))
+    middle = wide // 2
+    for y in (3, tall - 4):  # and a spark in the middle of each
+        for k in range(-3, 4):
+            for d in range(-(3 - abs(k)), 4 - abs(k)):
+                put(image, middle + k, y + d, rgb("ffe2a6") if abs(k) + abs(d) < 2 else rgb("d9a45c"))
+    return image
+
+
+def look():
+    """A spark in something worth a look; which way to look; and that there is more."""
+    frames = []
+    bright, warm = rgb("fff6d8"), rgb("ffb95a")
+    for size in (3, 5):
+        image = blank(11, 11)
+        for k in range(-size, size + 1):
+            put(image, 5 + k, 5, warm if abs(k) > size // 2 else bright)
+            put(image, 5, 5 + k, warm if abs(k) > size // 2 else bright)
+        frames.append(image)
+    for up, down in ((0, False), (1, False), (0, True)):
+        image = blank(11, 11)
+        for k in range(4):
+            for side in (-1, 1):
+                y = 3 + k - up + 1
+                for t in range(2):
+                    put(image, 5 + side * k, (10 - y - t) if down else y + t, bright if t == 0 else warm)
+        frames.append(outline(image, rgb("1a1430")))
+    return np.concatenate(frames, axis=1)
+
+
 def cinder():
     frames = []
     for i in range(6):
@@ -887,6 +929,8 @@ def everything(levels, fonts):
     for kind, (image, named) in foes.pictures().items():
         sheet(kind, image, named)
     out["owl-bough"] = foes.bough()
+    out["page"] = page()
+    sheet("look", look(), ["glint-0", "glint-1", "up-0", "up-1", "more"])
     sheet("wisp", wisp(), [f"drift-{i}" for i in range(4)])
     sheet("small", small_things(), ["grass-0", "grass-1", "grass-2", "bush", "crystal-0", "crystal-1", "valve", "boulder", "flower-0", "flower-1", "turf"])
     out.update({"heart": heart(), "toadstool": toadstool(), "ice": ice_block(),

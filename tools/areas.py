@@ -650,10 +650,10 @@ def left_behind(level):
 
 def zones(level):
     out = []
-    for i, z in enumerate(level.lines):
-        x, y, a, b = z["box"]
-        first, _, second = z["text"].partition("/")
-        out.append(thing(f"line-{i}", script("voice", "Says", words=first, more=second, key=f"line_{level.number}_{i}", half_w=a / 2, half_h=b / 2, after=z["after"], until=z["until"]), x + a / 2, y + b / 2))
+    for i, z in enumerate(level.looks):
+        said = {f"{page}{k}": line for page, lines in zip("abc", z["pages"]) for k, line in enumerate(lines)}
+        out.append(thing(f"look-{i}", {**sprite("look.png#glint-0", 11 * PX, 11 * PX, 8, oy=1.7, unlit=True, tint=[1, 1, 1, 0]), **clips("glint", glint=(["glint-0", "glint-1"], 0.3), up=(["up-0", "up-1"], 0.35)),
+                                       **script("look", "Look", pages=len(z["pages"]), key=f"look_{level.number}_{i}", after=z["after"], until=z["until"], **said)}, *z["at"]))
     for i, v in enumerate(level.views):
         x, y, a, b = v["box"]
         out.append(thing(f"view-{i}", script("sights", "View", half_w=a / 2, half_h=b / 2, size=v["size"], up=v["up"]), x + a / 2, y + b / 2))
@@ -677,6 +677,9 @@ def zones(level):
     # The voice comes last, so that a line begun this step is placed this step.
     out.append(thing("voice", script("voice", "Voice")))
     out += voice_lines()
+    out.append(thing("reader", {**sprite("page.png", 26, 4.5, 20, unlit=True, tint=[1, 1, 1, 0]), **script("look", "Reader")}))
+    out.append(thing("read-more", sprite("look.png#more", 11 * PX, 11 * PX, 21, unlit=True, tint=[1, 1, 1, 0])))
+    out += [thing(f"read-{i}", {"sindri.text": {"anchor": "center", "font": TEXT, "font_size": 0.8, "line_height": 0.8, "layer": 21, "text": "", "color": [1, 0.93, 0.8, 0], "line_align": "center"}}) for i in range(3)]
     return out
 
 

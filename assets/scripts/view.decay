@@ -57,8 +57,8 @@ script Hint {
         var wanted: number = 0.0;
         if this.when != "" && !Save.flag(this.when, false) { return; }
         // Nobody who has come this far has to be told how to walk.
-        if (this.action == "run" || this.action == "jump") && Run.can_dash { return; }
-        if abs(Run.x - p.x) < 5.5 && abs(Run.y - p.y) < 6.0 { wanted = 1.0; }
+        if (this.action == "run" || this.action == "jump" || this.action == "look") && Run.can_dash { return; }
+        if abs(Run.x - p.x) < 5.5 && abs(Run.y - p.y) < 6.0 && !Run.reading { wanted = 1.0; }
         this.shown = lerp(this.shown, wanted, 1.0 - exp(-7.0 * dt));
         // It is written out as the hare comes near.
         this.world_text.visible = floor(this.shown * 70.0);
@@ -72,14 +72,14 @@ script Hint {
             if action == "run" { return "LEFT THUMB"; }
             if action == "jump" || action == "wall" { return "JUMP BUTTON"; }
             if action == "dash" { return "DASH BUTTON"; }
-            if action == "travel" { return "THUMB UP"; }
+            if action == "travel" || action == "look" { return "THUMB UP"; }
             if action == "drop" { return "THUMB DOWN + JUMP"; }
             return "";
         }
         if action == "run" { return "ARROWS OR A D"; }
         if action == "jump" || action == "wall" { return "SPACE"; }
         if action == "dash" { return "X, J OR SHIFT"; }
-        if action == "travel" { return "UP"; }
+        if action == "travel" || action == "look" { return "UP"; }
         if action == "drop" { return "DOWN + SPACE"; }
         return "";
     }

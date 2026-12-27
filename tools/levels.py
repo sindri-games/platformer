@@ -44,9 +44,8 @@ mountain has stood, each FROM TO Y, trodden down to ice.
                                             `hearth`, or all `seven` great ones, or the area's `stove`; what
                                             it is made of, and why it opens, is in tools/gates.py
     keepsake X Y KIND                       something left behind, to be read
-    line X Y WIDTH HEIGHT TEXT              what is said, once, on coming here; `/` breaks it in two
-    later FLAG X Y WIDTH HEIGHT TEXT        the same, but not before FLAG has been saved
-    until FLAG X Y WIDTH HEIGHT TEXT        the same, but not once it has
+    look X Y [after=FLAG] [until=FLAG] TEXT what is to be known of whatever is there, for whoever stands by it and looks
+                                            up; on the floor; `/` starts a line, up to three, and `|` a page, up to three
     view X Y WIDTH HEIGHT SIZE [UP]         how much is seen from here, in tiles from top to bottom
     dog yard X Y LEFT RIGHT POST            the miller's dog, as far as it goes, and what it is tied to; `dog hearth X Y` once home
     foe KIND X Y [MORE] [found_X]            one of those that belong to a place, by its feet, from the start or once found_X
@@ -155,7 +154,7 @@ class Level:
     fires: list = field(default_factory=list)
     doors: list = field(default_factory=list)
     keepsakes: list = field(default_factory=list)
-    lines: list = field(default_factory=list)
+    looks: list = field(default_factory=list)
     views: list = field(default_factory=list)
     finale: tuple = None
     lip: dict = None
@@ -423,12 +422,9 @@ def standing(level, words):
         level.doors.append(dict(box=tuple(map(int, rest[:4])), by=rest[4]))
     elif kind == "keepsake":
         level.keepsakes.append(dict(x=float(rest[0]), y=float(rest[1]), kind=rest[2]))
-    elif kind == "line":
-        level.lines.append(dict(box=num(0, 1, 2, 3), text=" ".join(rest[4:]), after="", until=""))
-    elif kind == "later":
-        level.lines.append(dict(box=num(1, 2, 3, 4), text=" ".join(rest[5:]), after=rest[0], until=""))
-    elif kind == "until":
-        level.lines.append(dict(box=num(1, 2, 3, 4), text=" ".join(rest[5:]), after="", until=rest[0]))
+    elif kind == "look":
+        when = dict(w.split("=") for w in rest[2:4] if "=" in w)
+        level.looks.append(dict(at=num(0, 1), after=when.get("after", ""), until=when.get("until", ""), pages=[page.split("/") for page in " ".join(w for w in rest[2:] if "=" not in w).split("|")]))
     elif kind == "view":
         level.views.append(dict(box=num(0, 1, 2, 3), size=float(rest[4]), up=float(rest[5]) if len(rest) > 5 else 0.0))
     elif kind == "dog":

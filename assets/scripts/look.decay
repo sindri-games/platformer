@@ -1,0 +1,213 @@
+// What there is to be known here, for whoever stops to look. Nothing is said to
+// anybody who only goes past: a thing that has something to it glints, and is
+// looked at as a hearth is.
+
+// The page that is being read, if one is, and whether it has been turned.
+state Page {
+    var open: bool = false;
+    var turned: bool = false;
+}
+
+const REACH_OF_IT: number = 1.25;
+const GLINTS_FROM: number = 6.5;
+const LINES: number = 3.0;
+
+script Look {
+    // Up to three pages, of up to three lines.
+    @export let pages: number = 1.0;
+    @export let a0: String = "";
+    @export let a1: String = "";
+    @export let a2: String = "";
+    @export let b0: String = "";
+    @export let b1: String = "";
+    @export let b2: String = "";
+    @export let c0: String = "";
+    @export let c1: String = "";
+    @export let c2: String = "";
+    @export let key: String = "";
+    // Not before this has been saved, and not once this has.
+    @export let after: String = "";
+    @export let until: String = "";
+    var page: number = -1.0;
+    var floor_y: number = 0.0;
+    var held: number = 0.0;
+    var seen: number = 0.0;
+    var read: bool = false;
+    var clip: String = "";
+
+    fn start() {
+        this.read = Save.flag(this.key, false);
+        this.floor_y = this.transform.position.y;
+        this.sprite.tint.a = 0.0;
+    }
+
+    fn update(dt: number) {
+        if this.page >= 0.0 {
+            turn();
+            return;
+        }
+        let x = this.transform.position.x;
+        let off = max(abs(Run.x - x), abs(Run.y - this.floor_y - 0.43) * 1.6);
+        let about = !(Small.asleep || Run.out || Run.home || Run.reading || Run.leaving || Ashes.flame) && off < GLINTS_FROM && open();
+        var much: number = 0.0;
+        if about { much = 1.0; }
+        this.seen += clamp(much - this.seen, -dt * 3.0, dt * 2.0);
+        let by = about && off < REACH_OF_IT && Run.grounded;
+        // A spark in it from a way off; near by, which way to look.
+        var clip: String = "glint";
+        var bright: number = 0.55 + 0.45 * max(0.0, sin(Run.clock * 2.3 + x));
+        if this.read { bright *= 0.45; }
+        if by {
+            clip = "up";
+            bright = 0.9;
+        }
+        if clip != this.clip {
+            this.clip = clip;
+            // Clear of the hare's ears.
+            if by { this.transform.position.y = this.floor_y + 1.0; } else { this.transform.position.y = this.floor_y; }
+            Animation.play(this.entity, clip);
+        }
+        this.sprite.tint.a = this.seen * bright;
+        if !by || abs(Run.vx) > 0.6 || Hare.on(World.find("hare")).look <= 0.0 {
+            if Hare.on(World.find("hare")).look <= 0.0 { this.held = 0.0; } else { this.held = 1.0; }
+            return;
+        }
+        // Asked by a press, and not by an up that was held on the way here.
+        if this.held > 0.0 { return; }
+        this.held = 1.0;
+        this.page = 0.0;
+        this.read = true;
+        Save.set_flag(this.key, true);
+        this.sprite.tint.a = 0.0;
+        this.seen = 0.0;
+        show();
+    }
+
+    fn open() -> bool {
+        if this.after != "" && !Save.flag(this.after, false) { return false; }
+        return this.until == "" || !Save.flag(this.until, false);
+    }
+
+    fn turn() {
+        if Page.open && !Page.turned { return; }
+        if Page.open && this.page < this.pages - 1.0 {
+            this.page += 1.0;
+            show();
+            return;
+        }
+        this.page = -1.0;
+        if Page.open { Reader.on(World.find("reader")).shut(); }
+    }
+
+    fn show() {
+        let reader = Reader.on(World.find("reader"));
+        let more = this.page < this.pages - 1.0;
+        if this.page == 0.0 { reader.read(this.a0, this.a1, this.a2, more); }
+        if this.page == 1.0 { reader.read(this.b0, this.b1, this.b2, more); }
+        if this.page == 2.0 { reader.read(this.c0, this.c1, this.c2, more); }
+    }
+}
+
+// The page itself: dark, over the middle of the picture, and its lines come up
+// one after another.
+script Reader {
+    var many: number = 0.0;
+    var more: bool = false;
+    var since: number = 0.0;
+    var shown: number = 0.0;
+    // Read by itself, with nothing to turn it.
+    var alone: bool = false;
+    var hurts: number = 0.0;
+    var touched: bool = true;
+
+    fn start() {
+        Page.open = false;
+        Page.turned = false;
+    }
+
+    fn read(one: String, two: String, three: String, more: bool) {
+        if !Page.open {
+            Audio.play("audio/choose.wav", 0.3);
+            this.hurts = Run.hurts;
+        } else {
+            Audio.play("audio/rustle.wav", 0.12);
+        }
+        Page.open = true;
+        Page.turned = false;
+        Run.reading = true;
+        this.more = more;
+        this.since = 0.0;
+        this.touched = true;
+        this.many = 1.0;
+        if two != "" { this.many = 2.0; }
+        if three != "" { this.many = 3.0; }
+        Ui.set_text(World.find("read-0"), one);
+        Ui.set_text(World.find("read-1"), two);
+        Ui.set_text(World.find("read-2"), three);
+    }
+
+    // For what is not a `Look`: one page, and shut when it is turned.
+    fn read_alone(one: String, two: String) {
+        read(one, two, "", false);
+        this.alone = true;
+    }
+
+    fn shut() {
+        Page.open = false;
+        Page.turned = false;
+        this.alone = false;
+        Run.reading = false;
+    }
+
+    fn update(dt: number) {
+        this.since += dt;
+        if Page.open {
+            this.shown = min(1.0, this.shown + dt * 6.0);
+            // Whatever finds the hare meanwhile, finds it.
+            if Run.out || Run.hurts != this.hurts || Run.leaving { shut(); } else { feel(); }
+        } else {
+            this.shown = max(0.0, this.shown - dt * 6.0);
+        }
+        place();
+    }
+
+    fn feel() {
+        // Anything pressed: but not what was already on its way.
+        let touching = Touch.count > 0.0 || Pointer.is_down("Left");
+        let tapped = touching && !this.touched;
+        this.touched = touching;
+        if this.since < 0.4 { return; }
+        if Action.pressed("back") {
+            shut();
+            return;
+        }
+        if !tapped && !Action.pressed("jump") && !Action.pressed("dash") && !Action.pressed("flare") { return; }
+        if this.alone { shut(); } else { Page.turned = true; }
+    }
+
+    fn place() {
+        let camera = World.find("Camera").transform.position;
+        // Smaller on a screen that is held upright.
+        let size = Run.seen / 13.0 * min(1.0, Viewport.aspect * 0.86);
+        var up: number = 3.3 * Run.seen / 13.0;
+        this.transform.position.x = camera.x;
+        this.transform.position.y = camera.y + up;
+        this.transform.scale = Vec3(size, size * (0.55 + 0.15 * this.many), 1.0);
+        this.sprite.tint.a = this.shown * 0.9;
+        for i in 0..LINES {
+            let words = World.find("read-" + i.fixed(0));
+            words.transform.position.x = camera.x;
+            words.transform.position.y = camera.y + up + ((this.many - 1.0) * 0.5 - i) * 0.98 * size;
+            words.world_text.font_size = 0.8 * size;
+            let come = clamp((this.since - i * 0.35) / 0.4, 0.0, 1.0);
+            words.world_text.color = Color(1.0, 0.93, 0.8, min(come, this.shown));
+        }
+        let next = World.find("read-more");
+        next.transform.position.x = camera.x;
+        next.transform.position.y = camera.y + up - (0.55 + 0.15 * this.many) * 2.12 * size + 0.42 * size - 0.05 * sin(Run.clock * 5.0);
+        next.transform.scale = Vec3(size, size, 1.0);
+        var there: number = 0.0;
+        if this.more && this.since > 0.8 { there = 1.0; }
+        next.sprite.tint.a = there * this.shown;
+    }
+}

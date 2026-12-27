@@ -115,6 +115,7 @@ script Hud {
             return;
         }
         if Run.reading {
+            if Page.open { return; }
             // Long enough that a jump already on its way does not skip it.
             this.read_for += dt;
             if this.read_for > 0.9 && (Action.pressed("jump") || Action.pressed("dash") || Action.pressed("back") || chosen("gift-ok") || chosen("keep-ok")) {
@@ -323,8 +324,7 @@ script Hud {
         ];
         if Viewport.aspect < 1.0 {
             // A phone held upright is narrower than the page: it is said instead.
-            Run.reading = false;
-            Voice.on(World.find("voice")).say(one[kind], two[kind]);
+            Reader.on(World.find("reader")).read_alone(one[kind], two[kind]);
             return;
         }
         Ui.set_text(World.find("keep-name"), names[kind]);

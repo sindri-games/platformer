@@ -167,8 +167,6 @@ shade keeper-stand 225.6 34 -1 4
 keepsake 40 26 recipe
 keepsake 91 18 drawing
 keepsake 147.6 66 rope
-line 12 34 14 9 FORTY CHIMNEYS,/AND NO SMOKE.
-line 160 34 20 8 BARRED, FROM INSIDE./THREE HOUSES, AND NOBODY HOME.
 sign 50.5 45.5 none DOWN THE CHIMNEY
 view 0 32 34 40 22 3
 view 72 28 14 20 16 1
@@ -178,11 +176,9 @@ view 186 34 44 18 18 1
 exit left 34 40 bells
 exit right 34 40 watch
 exit bottom 172 176 undercroft
-later found_claws 164 34 18 8 NOBODY IN THE SQUARE./THE SNOW HAS BEEN WALKED ON.
 hollow 156 28 9 6
 hollow 172 0 4 34
 dog hearth 203.4 34
-later warmed_dog 194 34 16 8 IT TURNED ROUND THREE TIMES,/AND LAY DOWN.
 bird 24 34
 bird 26 34
 bird 137 32
@@ -192,7 +188,6 @@ bird 216 34 hearth_11
 smoke 18 36.8 hearth_11
 smoke 79 31.8 hearth_11
 smoke 50.5 45 hearth_11
-later hearth_11 12 34 14 9 FORTY CHIMNEYS,/AND SMOKE FROM EVERY ONE.
 meets bellwood bells 28
 meets undercroft undercroft 24
 meets watch watch 26
@@ -201,3 +196,17 @@ scenery stump 14 34
 foe cat 212 59 200 221.5 found_dash
 foe cat 240 34 222 252 found_dash
 foe cat 151 72 144 157.5 found_dash
+// for whoever stops to look
+look 28 34 until=hearth_11 FORTY CHIMNEYS, AND NO SMOKE.|YOU COULD TELL WHO WAS UP,/ONCE, FROM HERE.
+look 28 34 after=hearth_11 FORTY CHIMNEYS,/AND SMOKE FROM EVERY ONE.
+look 45 20 BREAD FOR FORTY, EVERY MORNING./HE KNEW WHO LIKED THE HEEL OF IT.
+look 58.4 20 after=fire_1 HE BAKED UNTIL THE FLOUR WAS GONE./THEN HE FETCHED THE BUCKET.
+look 115.8 18 until=fire_2 WHEN THE BELL GOES, SHE HAS WRITTEN:/ONE, COATS. TWO, HANDS./THREE, NOBODY CRIES.
+look 115.8 18 after=fire_2 SHE TOLD THEM IT WAS A GAME./WHO COULD SIT QUIETEST, IN THE DARK.
+look 103 29 SOMEBODY CUT A MOUNTAIN IN THE LID.|IT HAS EYES. IT IS SMILING./THERE IS A HARE NEXT TO IT.
+look 151.5 66 after=fire_3 HE RANG IT ONCE, SO THAT THEY/WOULD ALL DO IT TOGETHER.
+look 174 34 until=found_claws EVERY BUCKET IN THE VILLAGE/STOOD HERE THAT NIGHT, FULL.|THEN THEY WENT FROM HOUSE TO HOUSE.
+look 174 34 after=found_claws NOBODY IN THE SQUARE./THE SNOW HAS BEEN WALKED ON.
+look 194.6 34 NO FIRE IN HEARTHWICK/EVER WENT OUT.|THEY PUT THEM OUT.
+look 201 34 after=warmed_dog IT TURNED ROUND THREE TIMES,/AND LAY DOWN.
+look 216.4 34 ANY BREAD THAT WAS LEFT/WENT TO THE MILLER'S DOG.

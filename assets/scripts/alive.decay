@@ -321,7 +321,6 @@ script AtLast {
         if this.since < 0.0 { return; }
         this.since += dt;
         let t = this.since;
-        let voice = Voice.on(World.find("voice"));
         let camera = World.find("Camera").transform.position;
         let up = clamp((t - 2.4) / 5.0, 0.0, 1.0);
         let rise = up * up * (3.0 - 2.0 * up);
@@ -348,10 +347,6 @@ script AtLast {
             eye.sprite.tint = Color(1.0, 1.0, 1.0, min(1.0, t - 5.4) * (0.35 + 0.65 * open));
             eye.transform.scale.y = max(0.1, open);
         }
-        // All ten of them, and the light just come up on their faces.
-        if at(3.6, dt) && keepsakes_kept() > 9.0 { voice.say("NOBODY IS MISSING.", ""); }
-        if at(7.2, dt) { voice.say("IT COULD PUT IT OUT, FROM HERE.", "IT HOLDS ITS BREATH."); }
-        if at(13.2, dt) { voice.say("SOMEONE KEPT ONE BURNING.", ""); }
         if at(16.2, dt) {
             // The wind drops. It was only ever that.
             hush();

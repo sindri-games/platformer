@@ -92,11 +92,8 @@ scenery bench-out 19 40
 shade keeper-stand 28 40 -1
 shade couple 18.5 40 1
 scenery stump 34 40
-line 14 40 20 8 FOUR ROADS MET HERE,/AND SOMEONE ALWAYS HAD SOUP ON.
 view 8 40 34 34 20 3
 door 50 68 2 8 seven
-until called 42 68 8 7 ONLY A MOUNTAIN COULD MOVE THIS./NOT YET.
-later called 8 40 34 30 IT HAS COME ALL THE WAY DOWN,/AND LAIN ITS HEAD BY THE CROSSING.
 bird 36 40
 bird 38 40
 bird 29 40 hearth_2
@@ -109,3 +106,6 @@ foe heap 46 40 6
 foe heap 36 40 5
 foe skates 31.6 6 31 48
 foe skates 46 68 43.5 52
+// for whoever stops to look
+look 31 40 until=called FOUR ROADS MET HERE,/AND SOMEONE ALWAYS HAD SOUP ON.|ONE ARM POINTS TO THE SEA./IT HAS BEEN TURNED THE WRONG WAY.
+look 31 40 after=called IT HAS COME ALL THE WAY DOWN,/AND LAIN ITS HEAD BY THE CROSSING.

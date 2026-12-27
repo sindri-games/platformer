@@ -375,7 +375,6 @@ script Brazier {
         Run.can_flare = true;
         Save.set_flag("found_flare", true);
         Run.shake = max(Run.shake, 0.25);
-        Voice.on(World.find("voice")).say("A LITTLE OF IT CAME AWAY.", "THE FIRE DID NOT SEEM TO MIND.");
     }
 }
 
@@ -391,10 +390,6 @@ shared fn great_fires() -> number {
 shared fn it_heard() {
     let lit = great_fires();
     if lit < 7.0 { Audio.play("audio/answer.wav", 0.3 + lit * 0.07); }
-    let first = ["IT SAW THAT.", "IT SAW THAT.", "A LONG WAY OFF, IT HAS TURNED ITS HEAD.", "THE SNOW JUMPS, AND SETTLES, AND JUMPS.", "IT IS IN A HURRY, NOW.", "IT IS VERY NEAR.", "SEVEN FIRES."];
-    let second = ["", "", "", "LIKE SOMETHING WALKING.", "IT HAS NOT BROKEN ONE THING ON THE WAY.", "IT WILL NOT COME ANY CLOSER BY ITSELF.", "IT HAS COME DOWN TO THE CROSSING, AND LAIN DOWN."];
-    if lit < 1.0 { return; }
-    Voice.on(World.find("voice")).say(first[lit - 1.0], second[lit - 1.0]);
     if lit < 7.0 { return; }
     Run.called = true;
     Save.set_flag("called", true);
@@ -402,6 +397,7 @@ shared fn it_heard() {
     Save.set_flag("woken", true);
     Run.shake = 1.0;
     Audio.play("audio/answer.wav", 1.0);
+    Hud.on(World.find("hud")).note("SOMETHING LIES DOWN, AT THE CROSSING");
 }
 
 // An area's hearth. The last of them ends the winter.

@@ -45,6 +45,11 @@ how it is made.
   `tests/the_small_ones.rs`: that it warns, and that it can be passed or warmed.
   Never one where the hare comes in or sits down, which `tools/test_levels.py`
   looks after.
+- **Nobody is told the story for going past.** It is in the things that are
+  there, and the people: `look` in `levels/*.txt`, `assets/scripts/look.decay`.
+  They glint, and whoever stops and looks up gets a page. What only says what
+  can be seen anyway is left out. `Voice` is for a door that will not give, and
+  for nothing else.
 - **The people of the memories have no faces.** `art/awake/` keeps drawn ones for
   when they look back.
 - Between two kinds of place there is a stretch that is neither, laid across the

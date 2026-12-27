@@ -26,6 +26,7 @@ rules, menus and map, is written in Decay in `assets/scripts`.
 | Dash, once found | X, J or Shift | West button or right shoulder | The arrows button |
 | Flare, after the first fire on the road | C or L | East button or right trigger | The flame button |
 | Drop through a ledge | Down + jump | Down + jump | Thumb down + jump |
+| Look at what glints | Up or W | Stick or D-pad up | Thumb up |
 | Map | M | Select | The map button |
 | Pause | Escape | Start | The pause button |
 

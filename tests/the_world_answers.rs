@@ -229,8 +229,6 @@ fn the_ice_on_the_hall_says_which_houses_are_cold() {
     let says = |lit: &[&'static str]| {
         let mut run = Run::open_area("wick", [180.0, 34.44, 0.0, 0.0], ALL).unwrap();
         run.saved_before(&flags(lit));
-        // What is said of the square itself, once, has been.
-        run.saved_before(&flags(&["line_11_1", "line_11_2"]));
         run.wait(0.3);
         walk(&mut run, 1, 1.0);
         run.wait(0.6);
@@ -313,4 +311,49 @@ fn the_mountain_is_still_going_when_it_is_come_down_after_and_not_later() {
     };
     assert!((3..=6).contains(&felt(false)), "{}", felt(false));
     assert_eq!(felt(true), 0);
+}
+
+/// Nobody is told anything for going past. Whoever stops, and looks up at what
+/// glints, gets a page, turns it, and goes on.
+#[test]
+fn what_there_is_to_know_is_only_for_whoever_looks() {
+    let page = |run: &Run| {
+        let line = run.find("read-0").unwrap();
+        run.world.get(line).unwrap().components["sindri.text"]["text"].clone()
+    };
+    let mut run = Run::open_area("road", [47.5, 13.44, 0.0, 0.0], ALL).unwrap();
+    run.wait(0.3);
+    walk(&mut run, -1, 0.3);
+    run.wait(1.5);
+    assert_eq!(page(&run), "");
+    let look = |run: &mut Run| {
+        run.hold(Pad {
+            y: 1,
+            ..Pad::default()
+        });
+        run.wait(0.1);
+        run.hold(Pad::default());
+        run.wait(0.6);
+    };
+    let turn = |run: &mut Run| {
+        run.hold(Pad {
+            jump: true,
+            ..Pad::default()
+        });
+        run.wait(0.1);
+        run.hold(Pad::default());
+        run.wait(0.6);
+    };
+    look(&mut run);
+    assert_eq!(page(&run), "THEY CAME PAST THE HOUSE ALL NIGHT.");
+    assert!(run.shared("reading") > 0.5);
+    turn(&mut run);
+    assert_eq!(page(&run), "THE SMALL ONE ASKS IF IT IS FAR.");
+    let stood = run.hare();
+    turn(&mut run);
+    assert!(run.shared("reading") < 0.5);
+    assert!((run.hare()[1] - stood[1]).abs() < 0.05, "it jumped");
+    // Again, for whoever wants it again.
+    look(&mut run);
+    assert_eq!(page(&run), "THEY CAME PAST THE HOUSE ALL NIGHT.");
 }
