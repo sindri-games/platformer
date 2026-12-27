@@ -10,6 +10,11 @@ state Run {
     var grounded: bool = false;
     var dashing: bool = false;
     var dash_ready: bool = false;
+    // The dash is only flame now, and goes through whatever fire goes through;
+    // the next one would be; and when it was last between two bars.
+    var blue: bool = false;
+    var blue_ready: bool = false;
+    var through: number = -1.0;
     var spark_ready: bool = false;
     // What the hare has found it can do.
     var can_flare: bool = false;
@@ -17,6 +22,7 @@ state Run {
     var can_claws: bool = false;
     var can_spark: bool = false;
     var can_coat: bool = false;
+    var can_blue: bool = false;
     // The flare: whether it burns now, the middle of it, which way it went,
     // and how many there have been, so that each can count once.
     var flaring: bool = false;

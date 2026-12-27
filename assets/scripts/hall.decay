@@ -1,0 +1,321 @@
+// The furnace room, once the lever is down; and the furnace, from inside. All
+// of it goes by the stoker's clock.
+const BELT: number = 3.4;
+const POURS: number = 2.0;
+
+shared fn on_the_belt(x: number) -> bool { return x > Shift.belt_from && x < Shift.belt_to; }
+
+// The floor of the hall goes one way for two bars, and then the other, and
+// says so first.
+script Belts {
+    @export let left: number = 0.0;
+    @export let right: number = 0.0;
+    @export let many: number = 0.0;
+    var way: number = 0.0;
+
+    fn start() {
+        Shift.belt_from = this.left;
+        Shift.belt_to = this.right;
+    }
+
+    fn update(dt: number) {
+        var wanted: number = 0.0;
+        if Shift.part == 2.0 {
+            let turn = Shift.clock / (BAR * 3.0);
+            let u = turn - floor(turn);
+            wanted = 1.0;
+            if floor(turn) % 2.0 == 1.0 { wanted = -1.0; }
+            if u < 0.12 { wanted = 0.0; }
+        }
+        if this.way != wanted {
+            if wanted == 0.0 { Audio.play("audio/creak.wav", 0.35); } else { Audio.play("audio/tread.wav", 0.35); }
+            this.way = wanted;
+            for i in 0..this.many {
+                let belt = World.find("belt-" + i.fixed(0));
+                if wanted == 0.0 { Animation.play(belt, "still"); }
+                if wanted > 0.0 { Animation.play(belt, "right"); }
+                if wanted < 0.0 { Animation.play(belt, "left"); }
+            }
+        }
+        Shift.belt = lerp(Shift.belt, wanted * BELT, 1.0 - exp(-9.0 * dt));
+        if Shift.part != 2.0 || Run.out || !Run.grounded || Run.y > this.transform.position.y + 0.7 || !on_the_belt(Run.x) { return; }
+        Hare.on(World.find("hare")).drawn(Shift.belt);
+    }
+}
+
+// Down, once it has been pulled.
+script Lever {
+    var down: number = 0.0;
+
+    fn update(dt: number) {
+        var wanted: number = 0.0;
+        if Shift.part >= 2.0 || Save.flag("belts_on", false) { wanted = 1.0; }
+        this.down = lerp(this.down, wanted, 1.0 - exp(-16.0 * dt));
+        this.transform.rotation_z = lerp(0.6, -0.6, this.down);
+    }
+}
+
+// Ladles, full of what was in them when it all stopped: grey, and cold, and a
+// great deal of it. The one nearest the hare goes, and then has to come back.
+script Ladle {
+    @export let number: number = 0.0;
+    @export let among: number = 3.0;
+    @export let floor_y: number = 0.0;
+    // Below nought it hangs. Then it tips, and pours, and rights itself.
+    var since: number = -1.0;
+    var poured: bool = false;
+    var bar: number = 0.0;
+
+    fn nearest() -> bool {
+        let off = abs(this.transform.position.x - Run.x);
+        for i in 0..this.among {
+            if i != this.number && abs(World.find("tip-" + i.fixed(0)).transform.position.x - Run.x) < off { return false; }
+        }
+        return true;
+    }
+
+    fn update(dt: number) {
+        let pour = World.find("pour-" + this.number.fixed(0));
+        let bar = floor(Shift.clock / BAR);
+        if this.since < 0.0 {
+            if Shift.part == 2.0 && bar != this.bar && bar % 3.0 == 1.0 && !Run.out && nearest() {
+                this.since = 0.0;
+                this.poured = false;
+                Shift.pours_x = this.transform.position.x;
+                Shift.pours_until = Run.clock + (3.0 + POURS * 2.0) * BEAT;
+                Audio.play("audio/creak.wav", 0.6);
+            }
+            this.bar = bar;
+            this.transform.rotation_z = lerp(this.transform.rotation_z, sin(Run.clock * 1.1 + this.number) * 0.03, 1.0 - exp(-4.0 * dt));
+            return;
+        }
+        this.bar = bar;
+        this.since += dt;
+        let t = this.since / BEAT;
+        let x = this.transform.position.x;
+        let top = this.transform.position.y - 0.9;
+        this.transform.rotation_z = lerp(this.transform.rotation_z, clamp(t / 3.0, 0.0, 1.0) * 1.5, 1.0 - exp(-10.0 * dt));
+        if t < 3.0 {
+            Effects.emit(pour, 1.0);
+            return;
+        }
+        if t < 3.0 + POURS * 2.0 && Shift.part == 2.0 {
+            if !this.poured {
+                this.poured = true;
+                Audio.play("audio/breath.wav", 0.6);
+                Audio.play("audio/thud.wav", 0.5);
+                Run.shake = max(Run.shake, 0.3);
+            }
+            pour.sprite.tint.a = min(1.0, (t - 3.0) * 4.0) * 0.92;
+            Effects.emit(World.find("pour-foot-" + this.number.fixed(0)), 2.0);
+            if hare_within(x, (top + this.floor_y) * 0.5, 0.7, (top - this.floor_y) * 0.5) && !Run.spared && !Run.blue { Hare.on(World.find("hare")).knocked(x); }
+            let stoker = Stoker.on(World.find("stoker"));
+            if abs(stoker.x - x) < 1.8 && !Shift.stunned { stoker.staggered(); }
+            return;
+        }
+        if pour.sprite.tint.a > 0.0 {
+            pour.sprite.tint.a = 0.0;
+            if Shift.part == 2.0 { Stoker.on(World.find("stoker")).pile_up(x, 2.0); }
+        }
+        this.transform.rotation_z = lerp(this.transform.rotation_z, 0.0, 1.0 - exp(-6.0 * dt));
+        if t > 3.0 + POURS * 2.0 + 3.0 { this.since = -1.0; }
+    }
+}
+
+// Gratings, where what warmth it has begins to get round the pipes. First one,
+// and then the other: it will carry a hare.
+script Lift {
+    @export let half_w: number = 1.5;
+    @export let half_h: number = 5.0;
+    @export let turn: number = 0.0;
+    var much: number = 0.0;
+
+    fn update(dt: number) {
+        let p = this.transform.position;
+        let u = Shift.clock / BAR + this.turn * 2.0;
+        let beat = u % 4.0;
+        let on = Shift.part == 2.0 && beat < 1.6;
+        let was = this.much;
+        if on { this.much = min(1.0, this.much + dt * 6.0); } else { this.much = max(0.0, this.much - dt * 3.0); }
+        if Shift.part == 2.0 && beat > 3.5 { Effects.emit(this.entity, 1.0); }
+        if was == 0.0 && this.much > 0.0 { Audio.play("audio/breath.wav", 0.3); }
+        this.sprite.shader_params.w = 1.0 - this.much;
+        if on && hare_within(p.x, p.y, this.half_w - 0.2, this.half_h) { Hare.on(World.find("hare")).borne(95.0, 11.0); }
+    }
+}
+
+// The furnace, from inside. It is four beds, one over the other, and all of
+// them have been swept every morning.
+script Furnace {
+    @export let left: number = 0.0;
+    @export let right: number = 0.0;
+    @export let floor_y: number = 0.0;
+    @export let in_x: number = 0.0;
+    // Whoever gets as far as this is out.
+    @export let out_x: number = 0.0;
+    @export let beds: number = 4.0;
+    @export let gift: String = "";
+    @export let gift_y: number = 0.0;
+    var since: number = 0.0;
+    var before: number = 0.0;
+    var next_x: number = 0.0;
+    var next_y: number = 0.0;
+    var over: number = -1.0;
+    var coal: number = 0.0;
+
+    fn let_in() {
+        this.since = 0.0;
+        this.before = -1.0;
+        this.over = -1.0;
+        Shift.clock = 0.0;
+        Shift.lit = 0.0;
+        Hare.on(World.find("hare")).put(this.in_x, this.floor_y + 1.6, 0.0, 4.0);
+        find_the_next();
+    }
+
+    fn at(beats: number) -> bool { return this.before < beats * BEAT && this.since >= beats * BEAT; }
+
+    fn find_the_next() {
+        for i in 0..this.beds {
+            let bed = World.find("embers-" + i.fixed(0));
+            if Embers.on(bed).lit { continue; }
+            this.next_x = bed.transform.position.x;
+            this.next_y = bed.transform.position.y + 0.4;
+            return;
+        }
+    }
+
+    // A coal that came in dead, and has been lit, and has come down on a bed.
+    fn fed() {
+        for i in 0..this.beds {
+            let bed = Embers.on(World.find("embers-" + i.fixed(0)));
+            if bed.lit { continue; }
+            if !bed.last { bed.take(); }
+            return;
+        }
+    }
+
+    fn update(dt: number) {
+        let gift = Gift.on(World.find(this.gift));
+        if Save.flag("stoker_lit", false) { gift.home_y = this.gift_y; } else { gift.home_y = this.gift_y - 400.0; }
+        if !Shift.inside {
+            // It was put out, and has to be done again; or was got out of without what it leaves.
+            if Save.flag("stoker_lit", false) && !Save.flag("found_blue", false) { bring_it_out(); }
+            return;
+        }
+        this.before = this.since;
+        this.since += dt;
+        find_the_next();
+        if at(3.0) { Audio.play("audio/clang.wav", 0.8); }
+        if at(3.0) { Run.shake = max(Run.shake, 0.5); }
+        if Shift.lit >= this.beds {
+            burn(dt);
+            return;
+        }
+        // It goes on with its work, on the other side of the door.
+        let bars = this.since / BAR;
+        let before = this.before / BAR;
+        // The scrape of it first, and what falls off the shovel.
+        let turn = bars % 3.0;
+        if bars > 3.0 && turn > 1.7 { Effects.emit(this.entity, 1.0); }
+        if bars > 3.0 && before % 3.0 < 1.7 && turn >= 1.7 { Audio.play("audio/scrape.wav", 0.5); }
+        if bars > 4.0 && floor(bars / 3.0) != floor(before / 3.0) && !Run.out {
+            Audio.play("audio/clang.wav", 0.3);
+            toss();
+        }
+    }
+
+    // In at the bottom, and up past whoever is climbing.
+    fn toss() {
+        let coal = DeadCoal.on(World.find("dead-coal-" + this.coal.fixed(0)));
+        this.coal = (this.coal + 1.0) % COALS;
+        let from_x = this.left + 0.8;
+        let up = sqrt(2.0 * COAL_FALLS * max(3.0, Run.y - this.floor_y + 1.4));
+        let time = up / COAL_FALLS + 0.2;
+        coal.go(from_x, this.floor_y + 0.6, clamp((Run.x - from_x) / time, -9.0, 9.0), up, this.floor_y, this.left, this.right);
+    }
+
+    fn burn(dt: number) {
+        if this.over < 0.0 {
+            this.over = 0.0;
+            Save.set_flag("stoker_lit", true);
+            hush();
+            play_song(9.0);
+            Audio.play("audio/roar.wav", 0.6);
+            Audio.play("audio/gift.wav", 0.4);
+            Run.shake = max(Run.shake, 0.8);
+        }
+        this.over += dt;
+        if Run.x < this.out_x && !Run.out { Stoker.on(World.find("stoker")).let_out(); }
+    }
+
+    // Left behind in there. It comes out with the ash.
+    fn bring_it_out() {
+        let stoker = World.find("stoker");
+        World.find(this.gift).transform.position.x = stoker.transform.position.x + 4.0;
+        Gift.on(World.find(this.gift)).home_y = stoker.transform.position.y + 1.1;
+    }
+}
+
+// A bed of what was coal. The last of them is the highest, and has the most
+// air; it does not take until all the rest have.
+script Embers {
+    @export let number: number = 0.0;
+    @export let last: bool = false;
+    var lit: bool = false;
+    var much: number = 0.0;
+
+    fn take() {
+        if this.lit { return; }
+        this.lit = true;
+        Shift.lit += 1.0;
+        Audio.play("audio/brazier.wav", 0.6);
+        Audio.play("audio/cinder-" + (this.number * 2.0 + 1.0).fixed(0) + ".wav", 0.5);
+        Run.shake = max(Run.shake, 0.4);
+        Effects.emit(this.entity, 30.0);
+        if this.last { Animation.play(this.entity, "blue"); } else { Animation.play(this.entity, "lit"); }
+    }
+
+    fn update(dt: number) {
+        let p = this.transform.position;
+        if !Shift.inside {
+            if this.lit && !Save.flag("stoker_lit", false) {
+                this.lit = false;
+                Animation.play(this.entity, "cold");
+            }
+        } else if !this.lit && flared(p.x, p.y + 0.4, 1.0, 0.5) {
+            let furnace = Furnace.on(World.find("furnace"));
+            if !this.last || Shift.lit >= furnace.beds - 1.0 {
+                Hare.on(World.find("hare")).off_the_flare(0.0);
+                take();
+            } else {
+                Effects.emit(this.entity, 2.0);
+                Audio.play("audio/out.wav", 0.12);
+            }
+        }
+        if this.lit { this.much = min(1.0, this.much + dt * 2.0); } else { this.much = 0.0; }
+        this.light2d.intensity = 0.2 + this.much * (1.7 + sin(Run.clock * 9.0 + p.x) * 0.15);
+        if this.last && this.lit { this.light2d.color = Color(0.35, 0.72, 1.0, 1.0); }
+        if this.much > 0.5 && hare_within(p.x, p.y + 0.4, 1.6, 0.9) { Run.warm_until = Run.clock + 0.2; }
+    }
+}
+
+// Ash, down the inside of it, a load at a time. A little comes first.
+script AshFall {
+    @export let half_h: number = 8.0;
+    @export let phase: number = 0.0;
+    var much: number = 0.0;
+
+    fn update(dt: number) {
+        let p = this.transform.position;
+        let furnace = Furnace.on(World.find("furnace"));
+        let falling = Shift.inside && Shift.lit < furnace.beds && Shift.clock > BAR * 2.0;
+        let u = (Shift.clock / BEAT + this.phase) % 12.0;
+        let was = this.much;
+        if falling && u > 3.0 && u < 6.6 { this.much = min(1.0, this.much + dt * 9.0); } else { this.much = max(0.0, this.much - dt * 5.0); }
+        if falling && u <= 3.0 { Effects.emit(this.entity, 1.0); }
+        if was == 0.0 && this.much > 0.0 { Audio.play("audio/thud.wav", 0.35); }
+        this.sprite.tint.a = this.much * 0.85;
+        if this.much > 0.7 && hare_within(p.x, p.y, 0.7, this.half_h) && !Run.spared && !Run.blue { Hare.on(World.find("hare")).knocked(p.x); }
+    }
+}

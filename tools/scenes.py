@@ -58,6 +58,8 @@ def flecks(texture="speck-spark", **more):
 FROST = [[1, 1, 1, 1], [0.7, 0.9, 1, 0.9], [0.4, 0.65, 0.9, 0]]
 DUST = [[0.93, 0.96, 1, 0.9], [0.75, 0.84, 1, 0]]
 WARM = (1.0, 0.68, 0.36)
+BLUE = (0.35, 0.72, 1.0)
+BLUE_SPARKS = [[0.95, 1, 1, 1], [0.35, 0.8, 1, 1], [0.12, 0.3, 0.9, 0]]
 
 
 def one_way():
@@ -106,7 +108,8 @@ def hare(level):
         poses[one] = ([one], 0.1)
     poses["doze"] = (["doze-0", "doze-1"], 1.2)
     for key, (frames, pace) in list(poses.items()):
-        poses[f"spent-{key}"] = ([f"spent-{f}" for f in frames], pace)
+        for how in ("spent", "blue"):
+            poses[f"{how}-{key}"] = ([f"{how}-{f}" for f in frames], pace)
     size = HARE * PX
     out = [
         thing("hare", {
@@ -121,9 +124,11 @@ def hare(level):
         thing("hare-sparks", flecks(speed=5, glow=True), parent="hare"),
         thing("hare-smoke", flecks("speck-puff", lifetime=0.6, speed=1.0, gravity=[0, 2], size=0.2, size_end=0.5, colors=[[0.7, 0.72, 0.85, 0.7], [0.5, 0.52, 0.7, 0]], layer=5), parent="hare"),
         thing("flare", {**sprite("flare.png#burn-0", 2.5, 2.5, 7, unlit=True, tint=[1, 1, 1, 0]), **clips("burn-0", **{f"burn-{i}": ([f"burn-{i}"], 1) for i in range(4)}), **light(WARM, 0, 6.5), **script("hare-picture", "Flare")}, x, y),
+        thing("blue-flame", {**sprite("blue-flame.png#burn-0", 3, 1.75, 7, unlit=True, tint=[1, 1, 1, 0]), **clips("burn", burn=([f"burn-{i}" for i in range(3)], 0.035)), **light(BLUE, 0, 8),
+                             **flecks(glow=True, speed=2.5, lifetime=0.5, gravity=[0, 1.5], shape_size=[0.4, 0.4], size=0.24, layer=6, colors=BLUE_SPARKS), **script("hare-picture", "BlueFlame")}, x, y),
         thing("lookout", script("view", "Lookout"), x, y),
     ]
-    cold = {key: v for key, v in poses.items() if not key.startswith("spent-")}
+    cold = {key: v for key, v in poses.items() if not key.startswith(("spent-", "blue-"))}
     out += [
         # What is left of it, when its fire has gone, and the fire: `flame.decay`. Over the dark that a flame sees by.
         thing("cold-hare", {**sprite("cold-hare.png#idle-0", size, size, 17, tint=[1, 1, 1, 0], unlit=True, color_transform={"multiply": [1, 1, 1, 1], "offset": [0, 0, 0, 0]}), **clips("idle", **cold), **light((0.55, 0.8, 1.0), 0, 4.5),

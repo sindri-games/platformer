@@ -124,7 +124,7 @@ def shovel(image, stage, hand, tip, load=False):
         put(image, tip[0] + 2, tip[1] - 4, rgb("ff9a3c"))
 
 
-def stoker(stage, lean=0.0, squash=1.0, feet=((-9, 0), (9, 0)), hand=(20, 30), tip=(38, 12), open_=0.0, load=False, tick=0, pipe=0.0, eyes="open", at=56, sit=0):
+def stoker(stage, lean=0.0, squash=1.0, feet=((-9, 0), (9, 0)), hand=(20, 30), tip=(38, 12), open_=0.0, load=False, tick=0, pipe=0.0, eyes="open", at=56, sit=0, bare=False):
     image = blank(WIDE, TALL)
     tones = IRON[stage]
     ground = TALL - 2
@@ -178,7 +178,8 @@ def stoker(stage, lean=0.0, squash=1.0, feet=((-9, 0), (9, 0)), hand=(20, 30), t
     door(image, stage, place(0.40, 0.36), open_, tick)
     # Its arm, and what it has always had in its hand.
     grip, end = (at + hand[0], ground - hand[1]), (at + tip[0], ground - tip[1])
-    shovel(image, stage, grip, end, load)
+    if not bare:
+        shovel(image, stage, grip, end, load)
     shoulder = place(-0.55, 0.58)
     elbow = ((shoulder[0] + grip[0]) / 2 - 3, max(shoulder[1], grip[1]) + 3 if hand[1] < 50 else (shoulder[1] + grip[1]) / 2 + 5)
     limb(image, stage, [shoulder, elbow, grip], 7)
@@ -230,6 +231,8 @@ def poses():
         out[f"bend-{i}"] = dict(lean=4 + i, squash=0.88 + i * 0.03, hand=(18, 22), tip=(30, 5), eyes="shut", tick=i, pipe=0.5, sit=3)
         out[f"cough-{i}"] = dict(lean=-3, squash=1.06 - i * 0.04, hand=(18, 30), tip=(36, 10), eyes="wild", tick=i, pipe=-0.3)
         out[f"home-{i}"] = dict(squash=0.98 + i * 0.015, hand=(-15, 26), tip=(-22, 5), open_=1.0, eyes="open", tick=i * 2, sit=2)
+        out[f"plough-{i}"] = dict(lean=13 + i, squash=0.93 + i * 0.02, hand=(28, 16), tip=(50, 3 + i), eyes="hard", tick=i, pipe=-0.9, feet=((-15, 2 * i), (8, 2 - 2 * i)))
+        out[f"sit-{i}"] = dict(squash=0.86 + i * 0.015, hand=(18, 17), tip=(18, 17), bare=True, open_=1.0, eyes="shut", tick=i * 2, sit=9, feet=((4, 0), (20, 0)))
     return out
 
 
@@ -267,3 +270,150 @@ def grating():
         rect(image, x, 2, 3, 6, tones[3])
         rect(image, x + 2, 2, 1, 6, tones[1])
     return image
+
+
+def coal_pile():
+    """What it threw that nobody lit: as it lies, and with a light in it."""
+    frames = []
+    rng = np.random.default_rng(11)
+    lumps = sorted(((float(rng.uniform(4, 56)), float(rng.uniform(0, 1)), float(rng.uniform(3.4, 6.2))) for _ in range(46)), key=lambda l: l[1])
+    for k in range(3):
+        image = blank(60, 32)
+        for n, (x, up, r) in enumerate(lumps):
+            tall = 21 * (1 - ((x - 30) / 30) ** 2)
+            y = 31 - r - up * tall * 0.9
+            hot = k and (n * 7 + k * 3) % 5 < 3
+            dark, plain, light = ("7c1f1c", "d9482a", "ff9a3c") if hot else ("0e1024", "20243e", "3d4468")
+            ellipse(image, x, y, r, r * 0.86, rgb(dark))
+            ellipse(image, x - 0.6, y - 0.7, r - 1.2, r * 0.86 - 1.2, rgb(plain))
+            ellipse(image, x - 1.4, y - 1.8, r * 0.38, r * 0.26, rgb(light))
+            if hot and n % 3 == 0:
+                ellipse(image, x, y, 1.4, 1.2, rgb("ffe08a"))
+        frames.append(outline(image, rgb("4a1220") if k else rgb("070818")))
+    return np.concatenate(frames, axis=1)
+
+
+def belt():
+    """Four tiles of floor that goes: plates on a chain, and the wheels under them."""
+    tones, frames = IRON["half"], []
+    for k in range(4):
+        image = blank(64, 10)
+        rect(image, 0, 0, 64, 10, tones[0])
+        rect(image, 0, 0, 64, 4, tones[3])
+        rect(image, 0, 0, 64, 1, tones[5])
+        for x in range(-16, 80, 16):
+            at = x + k * 4
+            for i, tone in ((0, 0), (1, 5), (2, 4)):
+                rect(image, max(at + i, 0), 0, 1 if 0 <= at + i < 64 else 0, 4, tones[tone])
+            for i in range(3):  # which way it is going
+                if 0 <= at + 7 + i < 64:
+                    put(image, at + 7 + i, 2, tones[1])
+        for x in range(8, 64, 16):
+            ellipse(image, x, 7, 3, 2.6, tones[2])
+            put(image, x + (0, 1, 0, -1)[k], 7 + (-1, 0, 1, 0)[k], tones[5])
+        frames.append(image)
+    return np.concatenate(frames, axis=1)
+
+
+def lever():
+    image = blank(14, 48)
+    tones = IRON["half"]
+    line(image, 7, 46, 7, 8, tones[1], 4)
+    line(image, 6, 46, 6, 8, tones[4], 1)
+    ellipse(image, 7, 6, 5, 5, rgb("7a2f42"))
+    ellipse(image, 6, 5, 3, 3, rgb("c2505a"))
+    rect(image, 5, 3, 2, 1, rgb("f0a0a0"))
+    return outline(image, LINE["half"])
+
+
+def lever_foot():
+    image = blank(28, 12)
+    tones = IRON["half"]
+    for x in range(28):
+        tall = 10 * math.sqrt(max(0.0, 1 - ((x - 13.5) / 14) ** 2))
+        rect(image, x, 12 - round(tall), 1, round(tall), tones[2 if x < 16 else 1])
+        put(image, x, 12 - round(tall), tones[4])
+    rect(image, 12, 3, 4, 6, tones[0])
+    return outline(image, LINE["half"])
+
+
+def shovel_hung():
+    """On a nail, for the first time."""
+    image = blank(14, 56)
+    rect(image, 6, 0, 2, 3, IRON["warm"][5])
+    shovel(image, "warm", (7, 13), (7, 50))
+    return outline(image, LINE["warm"])
+
+
+def tip():
+    """A ladle on its two pins, full of what was in it when it all stopped."""
+    image = blank(48, 36)
+    tones = IRON["half"]
+    for y in range(8, 34):
+        u = (y - 8) / 26
+        half = 20 - u * 5 - max(0.0, u - 0.8) * 22
+        for x in range(math.floor(24 - half), math.ceil(24 + half)):
+            v = (x + 0.5 - 24) / half
+            put(image, x, y, tones[int(np.clip(round(3.6 - abs(v + 0.3) * 2.6 - u * 0.8 + BAYER[y % 4, x % 4]), 0, 5))])
+    rect(image, 2, 6, 44, 4, tones[4])
+    rect(image, 2, 9, 44, 1, tones[0])
+    rect(image, 6, 18, 36, 2, tones[4])
+    for x in range(8, 42, 6):
+        put(image, x, 19, tones[0])
+    ellipse(image, 24, 6, 19, 4, rgb("8d93ad"))
+    ellipse(image, 21, 4.5, 11, 2.2, rgb("c3cadc"))
+    for x in (1, 45):
+        ellipse(image, x + 0.5, 9, 3, 3, tones[5])
+    return outline(image, LINE["half"])
+
+
+def ash(tall):
+    """So many tiles of it, coming down: four of them, and round again."""
+    rng = np.random.default_rng(5)
+    high = tall * 16
+    streaks = [(float(rng.uniform(3, 25)), float(rng.uniform(0, high)), float(rng.uniform(14, 60)), int(rng.integers(0, 3))) for _ in range(high // 5)]
+    frames = []
+    for k in range(4):
+        image = blank(28, high)
+        for y in range(high):
+            wide = 9.5 + math.sin((y - k * 16) * 2 * math.pi / 64) * 1.6 + math.sin((y - k * 16) * 2 * math.pi / 64 * 3 + 1) * 1.1 + max(0, y - high + 18) * 0.16
+            for x in range(math.floor(14 - wide), math.ceil(14 + wide)):
+                u = abs(x + 0.5 - 14) / wide
+                put(image, x, y, [rgb("4d536f"), rgb("6d7490"), rgb("9299b2")][int(np.clip(round(2.3 - u * 2.4 + BAYER[(y - k * 16) % 4, x % 4]), 0, 2))])
+        for x, y, long_, tone in streaks:
+            for i in range(int(long_)):
+                at = int(y + i + k * high / 4) % high
+                put(image, x, at, [rgb("c3cadc"), rgb("4d536f"), rgb("eef3fb")][tone])
+        frames.append(image)
+    return np.concatenate(frames, axis=1)
+
+
+def embers():
+    """A bed of it: swept, and black; alight; and as it burns with the whole draught under it."""
+    frames = []
+    heat = dict(cold=("0b0f26", "20243e", "3d4468"), lit=("7c1f1c", "d9482a", "ff9a3c"), blue=("12307a", "2f7fe0", "7fd8ff"))
+    tips = dict(lit=("ff9a3c", "ffe08a"), blue=("3f9cf0", "e6fbff"))
+    for name, k in [("cold", 0)] + [(kind, k) for kind in ("lit", "blue") for k in range(3)]:
+        image = blank(56, 24)
+        dark, plain, light = (rgb(c) for c in heat[name])
+        if name != "cold":
+            for x in range(5, 51):
+                tall = 7 + 5 * math.sin(x * 0.42 + k * 2.1) + 3 * math.sin(x * 0.93 - k * 2.1)
+                tall *= math.sqrt(max(0.0, 1 - ((x - 28) / 25) ** 2))
+                for y in range(int(max(tall, 0))):
+                    put(image, x, 15 - y, rgb(tips[name][0 if y > tall * 0.45 else 1]))
+        for i in range(9):
+            x = 6 + i * 5.5
+            ellipse(image, x, 16 - (i % 2), 4, 3, dark)
+            ellipse(image, x - 0.5, 15.4 - (i % 2), 2.8, 1.9, plain)
+            if (i + k) % 2 == 0:
+                ellipse(image, x - 1, 15 - (i % 2), 1.4, 0.9, light)
+        tones = IRON["half" if name == "cold" else "warm"]
+        rect(image, 1, 18, 54, 3, tones[3])
+        rect(image, 1, 18, 54, 1, tones[5])
+        for x in range(3, 54, 6):
+            rect(image, x, 14, 2, 8, tones[2])
+        for x in (5, 48):
+            rect(image, x, 21, 3, 3, tones[1])
+        frames.append(outline(image, LINE["half"]))
+    return np.concatenate(frames, axis=1)

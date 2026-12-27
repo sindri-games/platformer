@@ -164,7 +164,7 @@ script Chain {
     }
 
     fn bite() {
-        if Run.spared || Run.dashing || Run.home { return; }
+        if Run.spared || Run.blue || Run.home { return; }
         for i in first()..POINTS {
             if hare_within(this.xs[i], this.ys[i], 0.3, 0.2) {
                 Hare.on(World.find("hare")).knocked(this.xs[i]);

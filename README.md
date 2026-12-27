@@ -66,9 +66,17 @@ and the hoist runs up the well again, which is the short way home. Until then
 there are moths going round the lamps. Light a lamp, and they leave off.
 
 The third is the stoker, in the Cold Works: a furnace that went out, and went
-on shovelling. Nothing warms iron from outside, so it is given back what it
-throws, alight. What the works breathe out is cold until then, and goes by
-turns; after, the same vents blow warm, and will carry a hare to the roof.
+on shovelling. It hands over a shovel's worth, and waits for whoever came to do
+their share. It keeps time, so what it does can be heard coming; the coal it
+leaves lying can be lit, and goes off under it. Then it pulls the lever, and the
+belts, the ladles and the vents are in it as well, for both of them. And then it
+does what it does with coal. What the works breathe out is cold until its fire is
+going; after, the same vents blow warm, and will carry a hare to the roof.
+
+The last thing lit in there burns blue, and so does the hare that leaves with it.
+That dash is only flame: it goes through bars, gratings and stove doors, and
+through anything that would have hurt. It takes a moment to come back, and the
+feet are blue when it has. There are places nothing else gets into.
 
 The last of it is the mountain itself, which is climbed while it sleeps. It
 breathes, all of it at once: out, and its clefts lift a hare and the ground

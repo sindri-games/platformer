@@ -167,6 +167,10 @@ def sounds():
     # What the dog is tied with: dragged, and giving way.
     out["chain"] = mix(0.5, *[(at, bell(hz, 0.12, 0.8) * k) for at, hz, k in ((0, 1720, 0.3), (0.05, 2310, 0.22), (0.11, 1490, 0.3), (0.19, 2050, 0.2), (0.26, 1640, 0.16))], (0, noise(0.34, 1500, 6000, 1.3, 0.02) * 0.4))
     out["snap"] = mix(1.4, (0, noise(0.12, 300, 7000, 2.4) * 1.0), (0, tone(150, 42, 0.4, 1.8, 2.4) * 1.0), *[(0.02 + i * 0.07, bell(hz, 0.5 - i * 0.06, 0.8) * 0.3) for i, hz in enumerate((620, 1430, 1110, 1980, 1650, 2300))], *[(at, noise(0.05, 600, 4200, 3) * k) for at, k in ((0.1, 0.8), (0.17, 0.5), (0.3, 0.4))])
+    # Fire with all the air it wants: gone, through iron, and taking again.
+    out["blue"] = mix(0.42, (0, noise(0.4, 900, 7600, 1.5, 0.008) * 0.8), (0, tone(300, 1240, 0.24, 1.5, 1.2, 1.3) * 0.55), (0.02, bell(note(19), 0.3, 0.4) * 0.3))
+    out["through"] = mix(0.8, *[(i * 0.03, bell(hz, 0.7 - i * 0.1, 0.5) * 0.26) for i, hz in enumerate((622, 932, 1244, 1865))], (0, noise(0.3, 2600, 9000, 1.6, 0.02) * 0.5))
+    out["kindle"] = mix(0.5, (0, noise(0.24, 400, 3400, 1.4, 0.06) * 0.6), (0.05, bell(note(15), 0.4, 0.4) * 0.4), (0.13, bell(note(22), 0.32, 0.4) * 0.3))
     return out
 
 

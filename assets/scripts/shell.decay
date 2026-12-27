@@ -7,7 +7,7 @@
 //
 // What is saved, by name (areas are counted from one, the rest from nought):
 //   rest_area, rest_x, rest_y     the last fire rested at
-//   found_flare, _dash, _claws, _spark, _coat
+//   found_flare, _dash, _claws, _spark, _coat, _blue
 //   told_flare, _leap             how to use it has been on the screen
 //   ashes, ashes_half, ashes_area, _x, _y, _map_x, _map_y, _kept, _steps
 //                                 the hare is out, and only its fire is about, or it
@@ -15,8 +15,9 @@
 //   ashes_way                     the way it came from the last fire
 //   warmed_dog, dog_loose         the miller's dog; and it has broken its chain
 //   warmed_quilt, quilt_apart     the quilt under Hearthwick; and it has come apart
+//   belts_on, been_swallowed,     the stoker of the works: the lever is down, it has had the hare
+//   stoker_lit, warmed_stoker     for its dinner, all of it is alight, and it knows
 //   tucked_in                     and it has gone round all of the beds
-//   warmed_stoker                 the stoker in the works
 //   dug                           it has rested since the works were dug out
 //   heart_A_I, hearts             each heart, and how many
 //   brazier_A_I, lamp_A_I         lit
@@ -44,7 +45,7 @@ shared fn area_scene(number: number) -> String {
 }
 
 shared fn gift_key(kind: number) -> String {
-    let names = ["found_dash", "found_claws", "found_spark", "found_coat"];
+    let names = ["found_dash", "found_claws", "found_spark", "found_coat", "found_blue"];
     return names[kind];
 }
 
@@ -255,6 +256,7 @@ script Title {
         Run.can_claws = false;
         Run.can_spark = false;
         Run.can_coat = false;
+        Run.can_blue = false;
         Run.called = false;
         Run.undrawn = false;
         Run.warmth = 0.0;

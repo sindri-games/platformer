@@ -27,10 +27,10 @@ fn every_visit_goes_as_planned_and_between_them_they_find_everything() {
                     let mut run = visit.open().unwrap();
                     run.play(i + 1);
                     let area = AREAS.iter().position(|a| *a == visit.area).unwrap() + 1;
-                    let kept: Vec<String> = (0..3)
+                    let kept: Vec<String> = (0..6)
                         .map(|h| format!("heart_{area}_{h}"))
                         .chain([format!("hearth_{area}")])
-                        .chain((0..10).map(|k| format!("keep_{k}")))
+                        .chain((0..12).map(|k| format!("keep_{k}")))
                         .chain([1, 2, 3, 4, 6, 7].map(|h| format!("fire_{h}")))
                         .chain(["dash", "claws", "spark", "coat"].map(|g| format!("found_{g}")))
                         .filter(|key| run.flag(key))
@@ -44,11 +44,11 @@ fn every_visit_goes_as_planned_and_between_them_they_find_everything() {
             .flat_map(|thread| thread.join().expect("a visit"))
             .collect();
         let count = |what: &str| kept.iter().filter(|key| key.starts_with(what)).count();
-        assert_eq!(count("heart_"), 34, "{kept:?}");
+        assert_eq!(count("heart_"), 42, "{kept:?}");
         // The seven, and the last.
         assert_eq!(count("hearth_"), 8, "{kept:?}");
         assert_eq!(count("found_"), 4, "{kept:?}");
-        assert_eq!(count("keep_"), 10, "{kept:?}");
+        assert_eq!(count("keep_"), 12, "{kept:?}");
         // Hearthwick's, the stove under it, and the furnace of the works.
         assert_eq!(count("fire_"), 6, "{kept:?}");
     });

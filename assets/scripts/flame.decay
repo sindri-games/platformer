@@ -377,6 +377,7 @@ script Spirit {
         if !Ashes.begun { return; }
         Run.grounded = false;
         Run.dashing = false;
+        Run.blue = false;
         Run.flaring = false;
         Run.vx = Ashes.vx;
         Run.vy = Ashes.vy;
@@ -611,12 +612,14 @@ script Spirit {
         Effects.emit(this.entity, 14.0);
     }
 
-    // Ice that stands up to the hare stands up to this; the rest does not.
+    // Ice that stands up to the hare stands up to this; the rest does not. And
+    // there is room between bars, for a flame.
     fn melt() {
-        if !Run.can_dash { return; }
         for block in Physics.overlap_box(Vec2(Run.x, Run.y), Vec2(0.5, 0.6), 0.0, this.ice, false, this.hare) {
+            let bars = Bars.on(block);
+            if bars != null { bars.let_through(); }
             let ice = IceBody.on(block);
-            if ice != null { ice.melt(); }
+            if ice != null && Run.can_dash { ice.melt(); }
         }
     }
 

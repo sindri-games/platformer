@@ -185,7 +185,10 @@ fn key(level: &Level, s: &State, held: Pad) -> [i64; 6] {
             + 32 * (s.wall as i64 + 1)
             + 128 * (s.wall_last as i64 + 1)
             + 512 * i64::from(s.spark_ready)
-            + 1024 * i64::from(s.flare_rest > 0.0),
+            + 1024 * i64::from(s.flare_rest > 0.0)
+            + 2048 * i64::from(s.blue_rest > 0.0)
+            + 4096 * i64::from(s.blue)
+            + 8192 * i64::from(s.through),
         (s.ice
             ^ s.foes.rotate_left(32)
             ^ u64::from(s.lamps).rotate_left(48)
@@ -365,6 +368,7 @@ impl Visit {
                 "claws" => found.claws = true,
                 "spark" => found.spark = true,
                 "coat" => found.coat = true,
+                "blue" => found.blue = true,
                 "fires" => found.fires = true,
                 "lit" => found.lit = true,
                 "friends" => found.friends = true,
@@ -428,6 +432,10 @@ impl Visit {
             ("fire_6", SaveValue::Flag(self.found.lit)),
             ("fire_7", SaveValue::Flag(self.found.lit)),
         ]);
+        // Whoever burns blue saw the mountain get up long ago.
+        if self.found.blue {
+            run.saved_before(&[("woken", SaveValue::Flag(true))]);
+        }
         Ok(run)
     }
 }
@@ -446,6 +454,8 @@ const ASTRAY: f64 = 0.02;
 /// Names the first place there is no way to.
 pub fn solve(level: &Level, visit: &Visit, most: usize) -> Result<Route, String> {
     let mut run = visit.open()?;
+    // As the way is played: the small ones are not what it is planned past.
+    run.set_board("Small.asleep", 1.0);
     let mut state = level.begin(visit.arrive, visit.found);
     let mut route = Route::new();
     for goal in &visit.goals {
@@ -533,6 +543,7 @@ fn follow(
                 state.grounded = run.shared("grounded") > 0.5;
                 state.dash_ready = run.shared("dash_ready") > 0.5;
                 state.spark_ready = run.shared("spark_ready") > 0.5;
+                state.blue_is(run.shared("blue") > 0.5, run.shared("blue_ready") > 0.5);
                 state.retravel();
                 return Ok(false);
             }

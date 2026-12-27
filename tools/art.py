@@ -14,7 +14,7 @@ import foes
 import gates
 import quilt
 import stoker
-from pixels import (TILE, blank, depth_in, ellipse, line, outline, paste, picture, put, ramp, rect, rgb, save,
+from pixels import (TILE, blank, depth_in, ellipse, folded, line, outline, paste, picture, put, ramp, rect, rgb, save,
                     smooth_noise, stones, strip)
 
 NIGHT = rgb("141329")
@@ -198,7 +198,8 @@ def machines(rng, W, H, dark, light, high):
 # --- The hare -------------------------------------------------------------
 
 FUR = {"light": rgb("fffaf0"), "fur": rgb("ecdcd0"), "shade": rgb("b99a9f"), "far": rgb("94788a"), "line": rgb("2b1b33"), "eye": rgb("35203a"), "nose": rgb("d9736a")}
-SPARK = {True: (rgb("fff0a8"), rgb("ffb03a"), rgb("f0592b")), False: (rgb("a9b8d8"), rgb("6d7ba8"), rgb("4d5688"))}
+SPARK = {True: (rgb("fff0a8"), rgb("ffb03a"), rgb("f0592b")), False: (rgb("a9b8d8"), rgb("6d7ba8"), rgb("4d5688")),
+         "blue": (rgb("f2ffff"), rgb("58d8ff"), rgb("2a72ff"))}
 HARE = 32
 
 
@@ -311,6 +312,24 @@ def cold_hare():
                 rect(image, x, foot, 1, 2, rgb("cfe8ff"))
         out.append((name, image))
     return out
+
+
+def blue_flame():
+    """The hare while it is only flame: going right, with two tongues of it behind like ears laid back."""
+    frames = []
+    for i in range(3):
+        image = blank(48, 28)
+        for part, colour in enumerate(("1b3fd0", "2f86ff", "6fe0ff", "f4ffff")):
+            k = 1 - part * 0.23
+            for side, long_ in ((-1, 26 + i % 2 * 5), (1, 31 - i % 2 * 5), (0, 20)):
+                for t in np.linspace(0, 1, 70):
+                    r = 5.6 * k * (1 - t) ** 0.8
+                    if r > 0.5:
+                        wave = math.sin(i * 2.1 + t * 5 + side) * t * 1.8
+                        ellipse(image, 33 - t * long_ * (0.6 + 0.4 * k), 14 + side * (1.4 + t * 5.2) + wave, r, r * 0.8, rgb(colour))
+            ellipse(image, 35 + part * 0.7, 14, 8.6 * k, 7.0 * k, rgb(colour))
+        frames.append(image)
+    return strip(frames)
 
 
 def spirit():
@@ -793,6 +812,7 @@ def icon(kind):
 
 
 GIFT_PICTURES = {
+    "blue": [".......1........", "......11....1...", "..1...121...1...", "..11.1221..11...", "..121122211121..", "..122222222221..", ".1222233222221..", ".12223333322221.", ".12233343332221.", ".12233444332221.", ".12233444433221.", "..122344443221..", "..112334433211..", "...1122332211...", ".....111111....."],
     "dash": ["......rr........", "...rrroor.......", "..rooooyor......", "rrooyyyyyorr....", "..rroyywwwyorr..", "....rryywwwwyor.", "..rroyywwwyorr..", "rrooyyyyyorr....", "..rooooyor......", "...rrroor.......", "......rr........"],
     "claws": ["..w.....w.....w.", ".ww....ww....ww.", ".wl...wwl...wwl.", ".wl...wl....wl..", "wwl..wwl...wwl..", "wl...wl....wl...", "wl...wl....wl...", "oo...oo....oo...", "oro..oro...oro..", ".oooooooooooo...", "..orroorroor....", "...oooooooo....."],
     "spark": [".......y........", ".......y........", "......yyy.......", "......ywy.......", "..yyyyywyyyyy...", "...yywwwwwyy....", "....yywwwyy.....", "....yywwwyy.....", "...yyyyyyyyy....", "...yy..o..yy....", "..y...ooo...y...", ".....orrro......", "....orr.rro....."],
@@ -802,7 +822,7 @@ GIFT_PICTURES = {
 
 def gift(kind):
     image = blank(24, 24)
-    drawn = picture(GIFT_PICTURES[kind], {**EMBER, "l": ICE["l"]})
+    drawn = picture(GIFT_PICTURES[kind], {**EMBER, "l": ICE["l"], "1": rgb("1b3fd0"), "2": rgb("2f86ff"), "3": rgb("6fe0ff"), "4": rgb("f4ffff")})
     paste(image, drawn, (24 - drawn.shape[1]) // 2, (24 - drawn.shape[0]) // 2)
     return outline(image, NIGHT)
 
@@ -901,9 +921,10 @@ def everything(levels, fonts):
 
     for region in LEDGES:
         out[f"ledge-{region}"] = ledge(region)
-    poses = [hare_poses(True), hare_poses(False)]
+    poses = [hare_poses(True), hare_poses(False), hare_poses("blue")]
     out["hare"] = np.concatenate([strip([p[1] for p in row]) for row in poses])
-    sheets["hare"] = [p[0] for p in poses[0]] + [f"spent-{p[0]}" for p in poses[1]]
+    sheets["hare"] = [p[0] for p in poses[0]] + [f"spent-{p[0]}" for p in poses[1]] + [f"blue-{p[0]}" for p in poses[2]]
+    sheet("blue-flame", blue_flame(), [f"burn-{i}" for i in range(3)])
     cold = cold_hare()
     sheet("cold-hare", strip([p[1] for p in cold]), [p[0] for p in cold])
     sheet("spirit", spirit(), [f"burn-{i}" for i in range(4)])
@@ -915,13 +936,21 @@ def everything(levels, fonts):
     out["frost-run"] = frost_run()
     sheet("dog", dog.sheet(), dog.NAMES)
     out.update({"chain-link": dog.link(), "dog-post": dog.post(), "dog-post-top": dog.post_top(), "dog-eyes": dog.eyes()})
-    sheet("quilt", quilt.sheet(), quilt.NAMES)
+    sheet("quilt", folded(quilt.sheet(), 3), quilt.NAMES)
     sheet("moth", quilt.moth(), [f"{stage}-{i}" for stage in ("cold", "warm") for i in range(3)])
     sheet("moth-lamp", quilt.lamp(), ["dead", "lit"])
-    sheet("stoker", stoker.sheet(), stoker.NAMES)
+    sheet("stoker", folded(stoker.sheet(), 3), stoker.NAMES)
     sheet("dead-coal", stoker.dead_coal(), ["dead", "lit"])
-    out["grating"] = stoker.grating()
+    out["grating"], out["lever"], out["lever-foot"], out["shovel-hung"], out["tip"] = stoker.grating(), stoker.lever(), stoker.lever_foot(), stoker.shovel_hung(), stoker.tip()
+    sheet("coal-pile", stoker.coal_pile(), ["dead", "lit-0", "lit-1"])
+    sheet("belt", stoker.belt(), [f"go-{i}" for i in range(4)])
+    sheet("embers", stoker.embers(), ["cold"] + [f"{kind}-{i}" for kind in ("lit", "blue") for i in range(3)])
+    for level in levels:
+        if level.stoker:
+            for tall in {int(up - 0.9 - level.stoker["at"][1]) for _, up in level.hall["tip"]} | {int(tall) for *_, tall, _ in level.hall["ashfall"]}:
+                sheet(f"ash-{tall}", stoker.ash(tall), [f"fall-{i}" for i in range(4)])
     out.update(gates.pictures())
+    out.update({f"bars-{b['kind']}-{b['box'][2]}x{b['box'][3]}": gates.barred(b["kind"], *b["box"][2:]) for level in levels for b in level.bars})
     sheet("patch", quilt.patches(), [f"{stage}-{i}" for stage in ("cold", "warm") for i in range(8)])
     out["needle-big"], out["needle-dent"], out["stitch"], out["seam"], out["quilt-lump"] = quilt.big_needle(), quilt.dent(), quilt.stitch(), quilt.seam(), quilt.lump()
     out["needle"], out["quilt-shadow"] = quilt.needle(), quilt.shadow()
@@ -945,7 +974,7 @@ def everything(levels, fonts):
         out[f"speck-{kind}"] = speck(kind)
     out["plate"] = plate()
     out["disc"], out["knob"] = disc(48, 110), disc(20, 190)
-    sheet("gifts", strip([gift(kind) for kind in GIFT_PICTURES]), list(GIFT_PICTURES))
+    sheet("gifts", strip([gift(kind) for kind in GIFT_PICTURES if kind != "blue"]), [kind for kind in GIFT_PICTURES if kind != "blue"])
     for kind in GIFT_PICTURES:
         out[f"gift-{kind}"] = gift(kind)
     out["cup"], out["map-hearth"] = cup(), map_hearth()

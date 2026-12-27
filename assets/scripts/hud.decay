@@ -286,14 +286,15 @@ script Hud {
 
     on GiftTaken(kind) {
         this.read_for = 0.0;
-        for i in 0..4 { World.set_active(World.find("gift-icon-" + i.fixed(0)), i == kind); }
-        let names = ["EMBER DASH", "CLAWS", "SECOND SPARK", "WARM COAT"];
-        let what = ["A BURST OF HEAT, EIGHT WAYS.", "HOP UP ONE WALL ALONE,", "JUMP AGAIN IN MID-AIR.", "BITTER AIR IS ONLY"];
-        let more = ["ICE DOES NOT STAND UP TO IT.", "AND IT BRINGS THE DASH BACK.", "WALL OR GROUND BRINGS IT BACK.", "WEATHER NOW."];
+        for i in 0..5 { World.set_active(World.find("gift-icon-" + i.fixed(0)), i == kind); }
+        let names = ["EMBER DASH", "CLAWS", "SECOND SPARK", "WARM COAT", "BLUE FLAME"];
+        let what = ["A BURST OF HEAT, EIGHT WAYS.", "HOP UP ONE WALL ALONE,", "JUMP AGAIN IN MID-AIR.", "BITTER AIR IS ONLY", "A DASH IS NOTHING BUT FIRE."];
+        let more = ["ICE DOES NOT STAND UP TO IT.", "AND IT BRINGS THE DASH BACK.", "WALL OR GROUND BRINGS IT BACK.", "WEATHER NOW.", "BARS DO NOT KEEP IT. NOTHING HURTS IT."];
         var how: String = "";
         if kind == 0.0 { how = "X, J OR SHIFT"; }
         if kind == 1.0 { how = "HOLD TO THE WALL, SPACE"; }
         if kind == 2.0 { how = "SPACE, TWICE"; }
+        if kind == 4.0 { how = "DASH, WHENEVER YOUR FEET BURN BLUE"; }
         if Run.touch {
             if kind == 0.0 { how = "THE DASH BUTTON"; }
             if kind == 1.0 { how = "HOLD TO THE WALL, JUMP"; }
@@ -307,20 +308,22 @@ script Hud {
     }
     on KeepsakeFound(kind) {
         this.read_for = 0.0;
-        for i in 0..10 {
+        for i in 0..12 {
             let icon = World.find("keep-icon-" + i.fixed(0));
             if icon != null { World.set_active(icon, i == kind); }
         }
-        let names = ["SMALL MITTENS", "THE LAMPLIGHTER'S POLE", "A BELL'S TONGUE", "A RECIPE", "A DRAWING", "A BELL ROPE", "AN ICE CUTTER'S LANTERN", "HALF A CANDLE", "A BOOT", "A BEAD OF GLASS"];
+        let names = ["SMALL MITTENS", "THE LAMPLIGHTER'S POLE", "A BELL'S TONGUE", "A RECIPE", "A DRAWING", "A BELL ROPE", "AN ICE CUTTER'S LANTERN", "HALF A CANDLE", "A BOOT", "A BEAD OF GLASS", "A SMALL LOAF", "FORTY NAMES"];
         let one = [
             "LEFT ON THE STAIR, ONE INSIDE THE OTHER.", "TWENTY YEARS HE WALKED THE ROAD AT DUSK", "TAKEN OUT, AND WRAPPED IN WOOL.",
             "BREAD FOR FORTY. CROSSED OUT: FOR THIRTY.", "A MOUNTAIN, IN BLUE CHALK.", "WORN THIN AS A FINGER AT THE HEIGHT OF A HAND.",
-            "THE WICK IS TRIMMED, AND THE GLASS IS CLEAN.", "THE LAST NIGHT, THEY VOTED ON IT.", "SMALL, AND FULL OF EARTH, AND IN FLOWER.", "THERE IS A FLAME IN IT."
+            "THE WICK IS TRIMMED, AND THE GLASS IS CLEAN.", "THE LAST NIGHT, THEY VOTED ON IT.", "SMALL, AND FULL OF EARTH, AND IN FLOWER.", "THERE IS A FLAME IN IT.",
+            "IN THE SHAPE OF A HARE.", "EVERY HOUSE IN HEARTHWICK, AND WHO WAS IN IT."
         ];
         let two = [
             "SHE KEPT THINKING THEY WOULD NEED THEM.", "TO LIGHT THEM. THE LAST TIME, TO PUT THEM OUT.", "THIS WAS THE FIRST ONE IT HEARD.",
             "CROSSED OUT: FOR TWELVE.", "SOMEONE HAS GIVEN IT EYES.", "RUNG ALL ONE NIGHT. NOT ONCE AFTER.",
-            "HE MEANT TO BE BACK BEFORE DARK.", "NOBODY PUT A HAND UP. IT WAS NEVER LIT.", "SOMETHING VERY LARGE HAS STEPPED ROUND IT.", "IT HAS NOT GONE OUT. IT HAS NOWHERE TO GO."
+            "HE MEANT TO BE BACK BEFORE DARK.", "NOBODY PUT A HAND UP. IT WAS NEVER LIT.", "SOMETHING VERY LARGE HAS STEPPED ROUND IT.", "IT HAS NOT GONE OUT. IT HAS NOWHERE TO GO.",
+            "THE LAST ONE HE BAKED. HE NEVER SAID WHO FOR.", "AND AT THE BOTTOM, SMALLER: AND THE HARE."
         ];
         if Viewport.aspect < 1.0 {
             // A phone held upright is narrower than the page: it is said instead.

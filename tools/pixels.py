@@ -84,6 +84,12 @@ def strip(frames):
     return np.concatenate(frames, axis=1)
 
 
+def folded(image, rows):
+    """A sheet too wide for some phones, with each of its rows laid out as two."""
+    height, width = image.shape[0] // rows, image.shape[1] // 2
+    return np.concatenate([image[r * height:(r + 1) * height, k * width:(k + 1) * width] for r in range(rows) for k in range(2)])
+
+
 def save(image, path):
     path.parent.mkdir(parents=True, exist_ok=True)
     Image.fromarray(image).save(path, optimize=True)
