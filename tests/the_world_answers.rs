@@ -225,6 +225,34 @@ fn what_the_great_bell_wakes_goes_by_a_step_at_a_time() {
 }
 
 #[test]
+fn the_ice_on_the_hall_says_which_houses_are_cold() {
+    let says = |lit: &[&'static str]| {
+        let mut run = Run::open_area("wick", [180.0, 34.44, 0.0, 0.0], ALL).unwrap();
+        run.saved_before(&flags(lit));
+        // What is said of the square itself, once, has been.
+        run.saved_before(&flags(&["line_11_1", "line_11_2"]));
+        run.wait(0.3);
+        walk(&mut run, 1, 1.0);
+        run.wait(0.6);
+        let ice = run.hare()[0] < 184.0;
+        let text = |i| {
+            let line = run.find(&format!("voice-{i}")).unwrap();
+            run.world.get(line).unwrap().components["sindri.text"]["text"].clone()
+        };
+        (ice, text(0), text(1))
+    };
+    let (ice, first, second) = says(&[]);
+    assert!(ice);
+    assert_eq!(first, "THREE HEARTHS ARE STILL COLD:");
+    assert_eq!(second, "THE BAKERY, THE SCHOOL AND THE BELL TOWER.");
+    let (ice, first, second) = says(&["fire_1", "fire_2"]);
+    assert!(ice);
+    assert_eq!(first, "ONE HEARTH IS STILL COLD:");
+    assert_eq!(second, "THE BELL TOWER.");
+    assert!(!says(&["fire_1", "fire_2", "fire_3"]).0);
+}
+
+#[test]
 fn birds_go_when_they_are_come_near_and_stay_by_a_fire() {
     let mut run = Run::open_area("road", [45.0, 13.44, 0.0, 0.0], ALL).unwrap();
     run.wait(1.0);

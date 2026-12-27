@@ -446,6 +446,11 @@ def homes(level):
         out.append(thing(f"door-{i}", {"sindri.physics2d.collider": {"pieces": [box(0, 0, a, b, ICE_BIT)]}, **script("story", "Thaw", picture=f"door-ice-{i}", by=4 if d["by"] == "stove" and level.stove == 7 else ["fires", "hearth", "seven", "stove"].index(d["by"]), clear=0.62 if a > b and d["by"] == "stove" else 1.0),
                                        **flecks("speck-shard", max=120, lifetime=1.2, speed=2.5, gravity=[0, -12], drag=1, shape="box", shape_size=[a, b], size=0.35, size_end=0.15, colors=FROST)}, x + a / 2, y + b / 2))
         out.append(thing(f"door-ice-{i}", nine("ice", a, b, 2), x + a / 2, y + b / 2))
+        if d["by"] == "fires":
+            out.append(thing("houses", script("story", "Houses"), x + a / 2, y + b / 2))
+            for k in range(1, 4):
+                out.append(thing(f"house-glow-{k}", sprite("halo.png", 2.6, 2.6, 3, unlit=True, tint=[1, 0.66, 0.3, 0]), 0, (k - 2) * 1.4, parent="houses"))
+                out.append(thing(f"house-mark-{k}", sprite("map-hearth.png", 1.25, 1.25, 4, unlit=True, tint=[0.12, 0.2, 0.42, 0.7]), 0, (k - 2) * 1.4, parent="houses"))
     return out
 
 
