@@ -54,11 +54,16 @@ fn yard(run: &Run, name: &str) -> f32 {
 /// little way off, jumps what comes along the ground, walks out from under
 /// what comes from above, and flares when the dog has missed.
 fn play_the_yard(run: &mut Run, seconds: u32, hands: Hands) -> bool {
+    play_part_of_it(run, seconds, hands, 9.0)
+}
+
+/// The same, but no further than past this part of the fight.
+fn play_part_of_it(run: &mut Run, seconds: u32, hands: Hands, part: f32) -> bool {
     let mut was = dog(run);
     let mut jump_for = 0;
     let mut flared = 0;
     for step in 0..seconds * 60 {
-        if run.flag("warmed_dog") {
+        if run.flag("warmed_dog") || yard(run, "part") > part {
             return true;
         }
         let [x, y] = run.hare();
@@ -71,16 +76,16 @@ fn play_the_yard(run: &mut Run, seconds: u32, hands: Hands) -> bool {
         let to_it = towards(x, dog_x);
         let mut pad = Pad::default();
         let mut jump = 0;
-        let mut keep = |near: f32, pad: &mut Pad| {
+        let keep = |near: f32, pad: &mut Pad| {
             if off.abs() > near + 0.4 {
                 pad.x = to_it;
             } else if off.abs() < near - 0.4 {
                 pad.x = -to_it;
             }
         };
-        match yard(run, "stance") as i32 {
+        match yard(run, "stance").to_string().as_str() {
             // Along the ground, and out of the white.
-            1 | 9 => {
+            "1" | "9" => {
                 if speed * off < -3.0 && off.abs() < 6.5 {
                     if off.abs() < hands.jump_at {
                         jump = 22;
@@ -91,11 +96,11 @@ fn play_the_yard(run: &mut Run, seconds: u32, hands: Hands) -> bool {
                 }
             }
             // From above: under it, and past.
-            2 if high => pad.x = -towards(0.0, speed),
-            7 => pad.x = to_it,
-            10 => pad.x = if x > 29.5 { -1 } else { 1 },
+            "2" if high => pad.x = -towards(0.0, speed),
+            "7" => pad.x = to_it,
+            "10" => pad.x = if x > 29.5 { -1 } else { 1 },
             // Over it: not where it comes down, nor up in its way.
-            3 => {
+            "3" => {
                 let lands = if dog_x > 29.5 { 22.9 } else { 36.1 };
                 pad.x = if yard(run, "swing_for") < 1.2 && yard(run, "swing") > 0.5 {
                     towards(lands, x)
@@ -104,13 +109,13 @@ fn play_the_yard(run: &mut Run, seconds: u32, hands: Hands) -> bool {
                 };
             }
             // The chain, along the ground or round about.
-            4 => {
+            "4" => {
                 if off.abs() < 5.2 && yard(run, "swing") > 0.5 {
                     jump = 20;
                 }
                 pad.x = -to_it;
             }
-            8 => keep(2.2, &mut pad),
+            "8" => keep(2.2, &mut pad),
             _ => keep(hands.stand_off, &mut pad),
         }
         if (yard(run, "swing") - 1.0).abs() < 0.1 && yard(run, "swing_for") > 0.86 {
@@ -144,10 +149,6 @@ fn play_the_yard(run: &mut Run, seconds: u32, hands: Hands) -> bool {
         }
         run.hold(pad);
         run.advance();
-        if std::env::var("WATCH").is_ok() {
-            let hurts = run.shared("hurts");
-            println!("{step} part {} stance {} hare {x:.1},{y:.1} dog {dog_x:.1},{dog_y:.1} hurts {hurts} warmth {}", yard(run, "part"), yard(run, "stance"), run.shared("warmth"));
-        }
         if run.shared("leaving") > 0.5 {
             return false;
         }
@@ -188,14 +189,46 @@ fn it_can_be_warmed_through_and_then_the_yard_is_open() {
 
 #[test]
 fn crowding_it_is_quicker_and_hurts_more() {
-    let mut run = at_the_yard(19.0);
-    run.wait(0.3);
+    // As far as the storm; and in there, standing close is no way to win.
+    let until_the_storm = |hands: Hands| {
+        let mut run = at_the_yard(19.0);
+        run.wait(0.3);
+        let clock = run.shared("clock");
+        assert!(play_part_of_it(&mut run, 120, hands, 2.5), "no storm");
+        (run.shared("clock") - clock, run.shared("hurts"), run)
+    };
     let close = Hands {
         stand_off: 2.4,
         ..CAREFUL
     };
-    assert!(play_the_yard(&mut run, 90, close), "still guarding");
-    assert!(run.shared("hurts") > 0.5, "not even once");
+    let (slow, safe, _) = until_the_storm(CAREFUL);
+    let (quick, hurt, mut run) = until_the_storm(close);
+    assert!(quick < slow, "{quick} and {slow}");
+    assert!(hurt > safe, "{hurt} and {safe}");
+    assert!(!play_the_yard(&mut run, 60, close), "and got away with it");
+}
+
+#[test]
+fn tied_it_comes_no_further_than_the_chain_lets_it() {
+    // Where the cart stands, and the snow has not been trodden.
+    let mut run = at_the_yard(24.5);
+    run.wait(0.3);
+    run.hold(Pad {
+        x: -1,
+        ..Pad::default()
+    });
+    run.wait(0.8);
+    run.hold(Pad::default());
+    let mut nearest = f32::MAX;
+    for _ in 0..12 * 60 {
+        run.advance();
+        nearest = nearest.min(dog(&run)[0]);
+    }
+    assert!((yard(&run, "part") - 1.0).abs() < 0.1);
+    let post = yard(&run, "post_x");
+    // It did run at the hare, and was stopped short.
+    assert!((post - nearest - 7.6).abs() < 0.2, "{nearest} from {post}");
+    assert!(run.hare()[0] < nearest - 1.5, "{:?}", run.hare());
 }
 
 #[test]
