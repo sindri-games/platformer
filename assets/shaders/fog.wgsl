@@ -10,6 +10,13 @@ fn fog_dot(at: vec2<f32>) -> f32 {
     return fract((q.x + q.y) * q.x * 1.7 + q.y * 0.7);
 }
 
+// Every other dot, and every other of those.
+fn fog_weave(at: vec2<f32>) -> f32 {
+    let p = floor(at);
+    let odd = p.y - 2.0 * floor(p.y * 0.5);
+    return fract(p.x * 0.5 + odd * 0.75);
+}
+
 fn fog_noise(at: vec2<f32>) -> f32 {
     let cell = floor(at);
     let part = fract(at);
@@ -82,15 +89,15 @@ fn sprite_shader(input: SpriteShaderInput) -> vec4<f32> {
     // Nothing at all of it this far up, and no need to go and look.
     if params.w < 2.5 && at.y > params.z + fog_height(at.x, params).x + 2.8 { return vec4<f32>(0.0); }
     // It goes along with what moves it, and turns over upwards.
-    let run = vec2<f32>(tanh((at.x - params.y) * 0.12) * params.x * 1.1, params.x * 0.8);
+    let aside = (at.x - params.y) * 0.14;
+    let run = vec2<f32>(aside / (1.0 + abs(aside)) * params.x * 1.3, params.x * 0.8);
     var drift = at - run;
     if params.w > 2.5 { drift = vec2<f32>(at.x, at.y + params.x * 5.0); }
     let scale = 0.62;
     let billow = fog_billows(drift * scale, params.x);
     let thick = fog_thick(at, params, billow);
-    let step_ = vec2<i32>(floor(input.world_position.xy * 16.0)) & vec2<i32>(3);
-    var bayer = array<f32, 16>(0.0, 8.0, 2.0, 10.0, 12.0, 4.0, 14.0, 6.0, 3.0, 11.0, 1.0, 9.0, 15.0, 7.0, 13.0, 5.0);
-    let dither = bayer[step_.y * 4 + step_.x] / 16.0;
+    let spot = floor(input.world_position.xy * 16.0);
+    let dither = fog_weave(spot * 0.5) * 0.25 + fog_weave(spot);
     if thick < 0.12 + dither * 0.35 { return vec4<f32>(0.0); }
     // The moon is up on the left. What there is less of on that side is lit.
     let light = vec2<f32>(-0.42, 0.62);
