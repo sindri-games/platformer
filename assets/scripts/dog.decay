@@ -745,7 +745,7 @@ script Dog {
         Run.shake = max(Run.shake, 0.3);
         Audio.play("audio/warmed.wav", 0.55);
         Effects.emit(World.find("dog-warmth"), 9.0);
-        CinderTaken.emit(this.x, middle());
+        FireBack.emit(this.x, middle(), OF_A_BLOW);
         if Yard.warm < WARM_THROUGH {
             // Not past what comes next: that is for it to do.
             if Yard.part == 1.0 { Yard.warm = min(Yard.warm, FREE_AT); }
@@ -824,7 +824,7 @@ script Dog {
             Audio.play("audio/heart.wav", 0.5);
             Audio.play("audio/bark.wav", 0.25);
             Save.set_flag("warmed_dog", true);
-            Run.warmth = Run.warmth_most;
+            warm_through();
         }
         if this.since < 7.5 { return; }
         play_song(9.0);

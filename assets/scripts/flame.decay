@@ -193,6 +193,12 @@ shared fn most_warmth() -> number {
     return all;
 }
 
+// As warm as it can be, and its lantern full.
+shared fn warm_through() {
+    Run.warmth = Run.warmth_most;
+    Run.fire = Run.fire_most;
+}
+
 // The hare is itself, wherever it is.
 shared fn forget_the_flame() {
     Ashes.flame = false;
@@ -942,7 +948,7 @@ script ColdHare {
         Effects.emit(sparks, 40.0);
         away();
         forget_the_flame();
-        Run.warmth = Run.warmth_most;
+        warm_through();
     }
 
     // It stops. It breathes in. It is the hare.
@@ -962,7 +968,7 @@ script ColdHare {
         this.transform.scale.y = 1.0;
         away();
         forget_the_flame();
-        Run.warmth = Run.warmth_most;
+        warm_through();
         Hare.on(World.find("hare")).get_up(x, y, facing);
     }
 }

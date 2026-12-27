@@ -41,8 +41,11 @@ state Run {
     var warmth: number = 0.0;
     var warmth_most: number = 3.0;
     var hearts: number = 0.0;
-    // Cinders toward the next bit of warmth.
-    var cinders: number = 0.0;
+    // What is in its lantern to burn, out of how much it holds; and how long it
+    // has been mending, while it is.
+    var fire: number = 12.0;
+    var fire_most: number = 12.0;
+    var mending: number = 0.0;
     var hurts: number = 0.0;
     var falls: number = 0.0;
     // Out of play for a moment: burnt, or home at the last hearth, or reading.

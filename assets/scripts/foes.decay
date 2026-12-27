@@ -25,6 +25,7 @@ shared fn met_with(x: number, y: number, half_w: number, half_h: number) -> numb
     let hare = Hare.on(World.find("hare"));
     if flared(x, y, half_w, half_h) {
         hare.off_the_flare(0.0);
+        FireBack.emit(x, y, OF_A_FOE);
         return WARMED;
     }
     if !hare_within(x, y, half_w, half_h) || Run.home || (Run.spared && !Run.dashing) { return NOTHING; }
@@ -95,7 +96,10 @@ script Heap {
         this.transform.position.y = this.home.y + up;
         let x = this.transform.position.x;
         if this.doing == "heap" {
-            if flared(x, this.home.y + 0.4, 0.5, 0.4) { burst("audio/melt.wav"); }
+            if flared(x, this.home.y + 0.4, 0.5, 0.4) {
+                FireBack.emit(x, this.home.y + 0.4, OF_A_FOE);
+                burst("audio/melt.wav");
+            }
             return;
         }
         let how = met_with(x + shake, this.home.y + up + 0.55, 0.42, 0.42);
@@ -255,6 +259,7 @@ script Clinker {
             // On its back, with everything to be got at.
             if !flared(x, y, 0.6, 0.5) { return; }
             hare.off_the_flare(0.0);
+            FireBack.emit(x, y, OF_A_FOE);
             Audio.play("audio/warmed.wav", 0.5);
             Audio.play("audio/hinge.wav", 0.3);
             Effects.emit(this.entity, 20.0);
@@ -350,6 +355,7 @@ script Sack {
         let y = this.home.y + up + 0.6;
         if flared(x, y, 0.42, 0.55) {
             Hare.on(World.find("hare")).off_the_flare(6.0 * side());
+            FireBack.emit(x, y, OF_A_FOE);
             light_it(0.85);
             return;
         }
@@ -474,7 +480,10 @@ script Owl {
         let x = this.transform.position.x;
         let y = this.transform.position.y;
         if this.doing != "fly" {
-            if flared(x, y, 0.5, 0.5) { off(); }
+            if flared(x, y, 0.5, 0.5) {
+                FireBack.emit(x, y, OF_A_FOE);
+                off();
+            }
             return;
         }
         let how = met_with(x, y, 0.55, 0.4);
@@ -715,6 +724,7 @@ script Mirrored {
         // It cannot be jumped on: it jumps.
         if flared(x, y, 0.3, 0.4) {
             Hare.on(World.find("hare")).off_the_flare(0.0);
+            FireBack.emit(x, y, OF_A_FOE);
             this.gone = true;
             Audio.play("audio/shatter.wav", 0.6);
             Effects.emit(this.entity, 40.0);
@@ -808,6 +818,7 @@ script Coat {
         let near = !Run.out && abs(Run.x - x) < 1.5 && abs(Run.y - y) < 1.8;
         if flared(x, y, 0.5, 0.9) {
             Hare.on(World.find("hare")).off_the_flare(0.0);
+            FireBack.emit(x, y, OF_A_FOE);
             Audio.play("audio/warmed.wav", 0.5);
             Audio.play("audio/rustle.wav", 0.3);
             Effects.emit(this.entity, 16.0);
@@ -890,6 +901,7 @@ script Goat {
                 Audio.play("audio/thud.wav", 0.4);
             } else {
                 Hare.on(World.find("hare")).off_the_flare(0.0);
+                FireBack.emit(now, y, OF_A_FOE);
                 Audio.play("audio/warmed.wav", 0.5);
                 Effects.emit(this.entity, 26.0);
                 this.transform.position.y -= AWAY;
@@ -1122,6 +1134,7 @@ script Snuffer {
             // Nothing under it. It takes a while to be sure.
             if flared(this.transform.position.x, this.transform.position.y + 0.5, 0.5, 0.6) || (t > 0.1 && hare_within(this.transform.position.x, this.transform.position.y + 0.5, 0.35, 0.5) && Run.dashing) {
                 Hare.on(World.find("hare")).off_the_flare(0.0);
+                FireBack.emit(this.transform.position.x, this.transform.position.y + 0.5, OF_A_FOE);
                 Audio.play("audio/lamp.wav", 0.5);
                 Effects.emit(this.entity, 24.0);
                 this.transform.position.y -= AWAY;
@@ -1167,6 +1180,7 @@ script Bellows {
         // Fire, on the way in: that is what it was waiting for.
         if flared(x + this.way * 0.4, y + 0.6, 0.8, 0.6) && (this.doing == "draw" || ahead < 0.0) {
             Hare.on(World.find("hare")).off_the_flare(0.0);
+            FireBack.emit(x, y + 0.6, OF_A_FOE);
             Audio.play("audio/whump.wav", 0.6);
             Effects.emit(this.entity, 40.0);
             Run.shake = max(Run.shake, 0.3);

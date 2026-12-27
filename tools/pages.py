@@ -106,6 +106,8 @@ def map_page(areas):
         out.append(thing(f"map-name-{area.number}", {"sindri.text": {"anchor": "center", "font": TEXT, "font_size": 0.5, "line_height": 0.5, "layer": 8, "text": area.name.upper(), "color": [1, 0.95, 0.84, 1], "line_align": "center",
                                                                      "outline": {"color": [0.03, 0.03, 0.1, 1], "width": 0.05}}, **script("map", "Name", seen=f"named_{area.number}")},
                          (area.corner[0] + area.width / 2) * T, (area.corner[1] + area.height) * T + (0.35 if area.slug != "undercroft" else -area.height * T - 0.7)))
+        for i in range(len(area.hearts)):
+            out.append(thing(f"pip-{area.number}-{i}", {**sprite("heart.png", 0.27, 0.27, 8, unlit=True), **script("map", "Pip", seen=f"named_{area.number}", found=f"heart_{area.number}_{i}", along=i - (len(area.hearts) - 1) / 2)}, *(out[-1 - i]["transform_3d"]["position"][:2])))
         for e in area.exits:
             there = areas[[a.slug for a in areas].index(e["to"])]
             if e["far"] and area.number < there.number:  # a way in the dark
@@ -118,7 +120,7 @@ def map_page(areas):
     out.append(thing("map-hare", sprite("hud-cinder.png", 0.7, 0.82, 9, unlit=True)))
     out.append(thing("map-mountain", sprite("mountain.png", 9.2, 5.4, -1, unlit=True, tint=[1, 1, 1, 0])))
     out += [thing("map", script("map", "Map", tile=T, hearts_in_all=sum(len(a.hearts) for a in areas), areas=len(areas))), edges_dark(),
-            words("heading", "", 0.085, 0, 0.9, EMBER_TEXT), words("map-time", "", 0.052, 0, 0.81, PALE), words("map-how", "", 0.05, 0, -0.93, PALE)]
+            words("heading", "", 0.085, 0, 0.9, EMBER_TEXT), words("map-time", "", 0.052, 0, 0.81, PALE), picture("map-pieces-back", "heart-empty", 0.13, 0.13, 0, 0.7), picture("map-pieces", "heart", 0.13, 0.13, 0, 0.7, layer=100), words("map-how", "", 0.05, 0, -0.93, PALE)]
     for i, slug in enumerate(HEARTHS):
         area = next(a for a in areas if a.slug == slug)
         n, y = area.number, 0.56 - i * 0.15

@@ -30,76 +30,164 @@ env:
   RUSTFLAGS: -D warnings
 
 jobs:
-  build:
+  # Which engine, once, so that every job below uses the same one.
+  pin:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 5
+    outputs:
+      engine: ${{ steps.engine.outputs.sha }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          path: game
-      - name: Choose the engine
-        id: engine
-        working-directory: game
+      - id: engine
         run: |
           python3 tools/pin_engine.py --check
           if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
-            python3 tools/pin_engine.py --branch main
-            echo "ref=main" >>"$GITHUB_OUTPUT"
+            sha=$(git ls-remote https://github.com/vardirhq/sindri-engine refs/heads/main | cut -f1)
           else
-            echo "ref=$(cat .sindri-engine)" >>"$GITHUB_OUTPUT"
+            sha=$(cat .sindri-engine)
           fi
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+          echo "sha=$sha" >>"$GITHUB_OUTPUT"
+
+  # Every picture and scene is made by a script, the scenes from the drawn
+  # areas in levels/. Making them again must change nothing, or what is
+  # checked in has drifted from its source.
+  pictures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
       - uses: actions/checkout@v4
-        with:
-          repository: vardirhq/sindri-engine
-          ref: ${{ steps.engine.outputs.ref }}
-          path: sindri-engine
-      - name: Identify the engine commit
-        id: sha
-        working-directory: sindri-engine
-        run: echo "sha=$(git rev-parse HEAD)" >>"$GITHUB_OUTPUT"
-      - uses: dtolnay/rust-toolchain@1.95.0
-        with:
-          targets: wasm32-unknown-unknown
-          components: clippy, rustfmt
-      - uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: |
-            game -> target
-            sindri-engine -> target
-      - name: Install Linux build dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y libasound2-dev libudev-dev pkg-config libvulkan1 mesa-vulkan-drivers
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22.18'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      # Every picture and scene is made by a script, the scenes from the drawn
-      # areas in levels/. Making them again must change nothing, or what is
-      # checked in has drifted from its source.
-      - name: Check the pictures and scenes are what their scripts make
-        working-directory: game
+      - run: python3 -m pip install --disable-pip-version-check 'pillow==13.0.0' 'numpy==2.5.3'
+      - run: python3 -m unittest discover -s tools
+      - run: python3 tools/build.py --check
+
+  test:
+    name: test (${{ matrix.part }})
+    needs: pin
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [harness, gates]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use the engine's main
+        if: github.event_name == 'schedule'
+        run: python3 tools/pin_engine.py "${{ needs.pin.outputs.engine }}"
+      - uses: dtolnay/rust-toolchain@1.95.0
+        with:
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@v2
+      - name: Install Linux build dependencies
         run: |
-          python3 -m pip install --disable-pip-version-check 'pillow==13.0.0' 'numpy==2.5.3'
-          python3 -m unittest discover -s tools
-          python3 tools/build.py --check
+          sudo apt-get update
+          sudo apt-get install -y libasound2-dev libudev-dev pkg-config
       - name: Format, lint and test the harness
-        working-directory: game
+        if: matrix.part == 'harness'
         run: |
           cargo fmt --check
           cargo clippy --all-targets
           cargo test
-          # No way past any gate without what opens it.
-          cargo run --bin solve -- gates
-      - name: Build the engine's command-line tools
+      # No way past any gate without what opens it.
+      - name: Try every gate without what opens it
+        if: matrix.part == 'gates'
+        run: cargo run --bin solve -- gates
+
+  # The engine's tools and its browser player, kept by engine commit: they are
+  # only built again when the pin moves.
+  engine:
+    name: engine (${{ matrix.part }})
+    needs: pin
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        # The last is for browsers without WebGPU, and draws with WebGL2.
+        part: [tools, player, player-webgl]
+    steps:
+      - uses: actions/cache@v4
+        id: made
+        with:
+          path: made
+          key: sindri-${{ matrix.part }}-${{ needs.pin.outputs.engine }}
+      - uses: actions/checkout@v4
+        if: steps.made.outputs.cache-hit != 'true'
+        with:
+          repository: vardirhq/sindri-engine
+          ref: ${{ needs.pin.outputs.engine }}
+          path: sindri-engine
+      - uses: dtolnay/rust-toolchain@1.95.0
+        if: steps.made.outputs.cache-hit != 'true'
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+        if: steps.made.outputs.cache-hit != 'true'
+        with:
+          workspaces: sindri-engine -> target
+          key: ${{ matrix.part }}
+      - uses: taiki-e/install-action@v2
+        if: steps.made.outputs.cache-hit != 'true' && matrix.part != 'tools'
+        with:
+          tool: wasm-pack@0.13.1
+      - name: Build it
+        if: steps.made.outputs.cache-hit != 'true'
         working-directory: sindri-engine
         env:
           CARGO_PROFILE_DEV_DEBUG: 0
         run: |
-          cargo build -p sindri-cli -p decay-lsp -p sindri-export --bin sindri --bin decay-lsp --bin sindri-export
-          echo "$PWD/target/debug" >>"$GITHUB_PATH"
+          mkdir -p ../made
+          case "${{ matrix.part }}" in
+            tools)
+              sudo apt-get update
+              sudo apt-get install -y libasound2-dev libudev-dev pkg-config
+              cargo build -p sindri-cli -p decay-lsp -p sindri-export --bin sindri --bin decay-lsp --bin sindri-export
+              cp target/debug/{sindri,decay-lsp,sindri-export} ../made/ ;;
+            player)
+              wasm-pack build crates/sindri-player --target web --release --out-dir "$PWD/../made" ;;
+            player-webgl)
+              wasm-pack build crates/sindri-player --target web --release --out-dir "$PWD/../made" -- --features webgl ;;
+          esac
+          test -n "$(ls ../made)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: engine-${{ matrix.part }}
+          path: made
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+
+  build:
+    needs: [pin, engine]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: game
+      # For its browser harness.
+      - uses: actions/checkout@v4
+        with:
+          repository: vardirhq/sindri-engine
+          ref: ${{ needs.pin.outputs.engine }}
+          path: sindri-engine
+      - uses: actions/download-artifact@v4
+        with:
+          name: engine-tools
+          path: tools
+      - name: Install what the tools need
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libasound2-dev libudev-dev libvulkan1 mesa-vulkan-drivers
+          chmod +x tools/*
+          echo "$PWD/tools" >>"$GITHUB_PATH"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.18'
       - name: Check the project
         working-directory: game
         run: |
@@ -112,27 +200,16 @@ jobs:
           touch "$RUNNER_TEMP/web/.nojekyll"
           # The map of the world, at /platformer/map/, behind its warning.
           cp -R site/. "$RUNNER_TEMP/web/"
-      - name: Restore the browser player
-        id: player
-        uses: actions/cache@v4
+      - uses: actions/download-artifact@v4
         with:
-          path: sindri-engine/crates/sindri-player/pkg
-          key: sindri-player-web-webgl2-${{ steps.sha.outputs.sha }}
-      - uses: taiki-e/install-action@v2
-        if: steps.player.outputs.cache-hit != 'true'
+          name: engine-player
+          path: ${{ runner.temp }}/web/pkg
+      - uses: actions/download-artifact@v4
         with:
-          tool: wasm-pack@0.13.1
-      - name: Build the browser player
-        if: steps.player.outputs.cache-hit != 'true'
-        working-directory: sindri-engine
-        # The second is for browsers without WebGPU, and draws with WebGL2.
+          name: engine-player-webgl
+          path: ${{ runner.temp }}/web/pkg/webgl
+      - name: See that it is all there
         run: |
-          wasm-pack build crates/sindri-player --target web --release --out-dir pkg
-          wasm-pack build crates/sindri-player --target web --release --out-dir pkg/webgl -- --features webgl
-      - name: Add the player to the export
-        run: |
-          mkdir -p "$RUNNER_TEMP/web/pkg"
-          cp -R sindri-engine/crates/sindri-player/pkg/. "$RUNNER_TEMP/web/pkg/"
           test -s "$RUNNER_TEMP/web/index.html"
           test -s "$RUNNER_TEMP/web/pkg/sindri_player_bg.wasm"
           test -s "$RUNNER_TEMP/web/pkg/webgl/sindri_player_bg.wasm"
@@ -170,7 +247,7 @@ jobs:
 
   deploy:
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
-    needs: build
+    needs: [pictures, test, build]
     runs-on: ubuntu-latest
     environment:
       name: github-pages

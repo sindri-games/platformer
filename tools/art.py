@@ -524,6 +524,24 @@ def heart(empty=False):
     return outline(image, NIGHT if empty else rgb("5a1f2c"))
 
 
+def hud_lantern():
+    """What the hare's fire is carried in, on the screen."""
+    iron, lit, hot, back = rgb("6d7ba8"), rgb("ff9225"), rgb("ffe777"), rgb("34335c")
+    image = blank(12, 16)
+    rect(image, 4, 1, 4, 1, iron)
+    rect(image, 3, 2, 1, 2, iron)
+    rect(image, 8, 2, 1, 2, iron)
+    rect(image, 2, 4, 8, 2, iron)
+    rect(image, 2, 6, 8, 7, back)
+    rect(image, 4, 8, 4, 5, lit)
+    rect(image, 5, 7, 2, 1, lit)
+    rect(image, 5, 10, 2, 3, hot)
+    rect(image, 2, 6, 1, 7, iron)
+    rect(image, 9, 6, 1, 7, iron)
+    rect(image, 1, 13, 10, 2, iron)
+    return outline(image, NIGHT)
+
+
 def toadstool():
     image = blank(24, 16)
     rect(image, 9, 8, 6, 8, rgb("e8dccb"))
@@ -964,7 +982,7 @@ def everything(levels, fonts):
     sheet("look", look(), ["glint-0", "glint-1", "up-0", "up-1", "more"])
     sheet("wisp", wisp(), [f"drift-{i}" for i in range(4)])
     sheet("small", small_things(), ["grass-0", "grass-1", "grass-2", "bush", "crystal-0", "crystal-1", "valve", "boulder", "flower-0", "flower-1", "turf"])
-    out.update({"heart": heart(), "toadstool": toadstool(), "ice": ice_block(),
+    out.update({"heart": heart(), "heart-empty": heart(empty=True), "hud-lantern": hud_lantern(), "toadstool": toadstool(), "ice": ice_block(),
                 "thin-ice": thin_ice(), "slab": slab(), "halo": halo(), "seep": seep(), "panel": panel(),
                 "logo": logo(fonts / "PixelifySans.ttf")})
     rng = np.random.default_rng(12)

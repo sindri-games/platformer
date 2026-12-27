@@ -228,6 +228,7 @@ script Foe {
         }
         if flared(x, y, 0.35, 0.35) {
             Hare.on(World.find("hare")).off_the_flare(0.0);
+            FireBack.emit(x, y, OF_A_FOE);
             burst("audio/melt.wav");
             return;
         }
@@ -268,17 +269,45 @@ script Draught {
     }
 }
 
-// A small spark off the old hearths. Ten of them are a hit's worth of warmth.
-script Cinder {
+// What goes into the lantern: a flare that does what it is for gives back more
+// than it took, and an ember is one still alight in the snow. Four of these
+// mend one warmth, as `MEND` in hare.decay has it.
+shared const OF_A_FOE: number = 2.0;
+shared const OF_A_BLOW: number = 1.0;
+const OF_AN_EMBER: number = 4.0;
+
+// Something has given back some fire, here.
+event FireBack(x: number, y: number, much: number);
+
+// There are not many. One that has been taken is back once the hare has rested.
+script Ember {
+    @export let key: String = "";
+    var got: bool = false;
+
+    fn start() { if taken() { put_by(); } }
+
+    // Which rest it was taken after.
+    fn taken() -> bool { return Save.has(this.key) && Save.number(this.key, 0.0) == Save.number("rests", 0.0); }
+
+    fn put_by() {
+        this.got = true;
+        this.transform.position.y -= AWAY;
+    }
+
     fn update(dt: number) {
+        if this.got {
+            if taken() { return; }
+            this.got = false;
+            this.transform.position.y += AWAY;
+        }
         let p = this.transform.position;
-        if !hare_within(p.x, p.y, 0.4, 0.4) { return; }
-        CinderTaken.emit(p.x, p.y);
-        World.despawn(this.entity);
+        // Left where it is, while there is nowhere to put it.
+        if !Run.can_flare || Run.fire >= Run.fire_most || !hare_within(p.x, p.y, 0.4, 0.4) { return; }
+        Save.set_number(this.key, Save.number("rests", 0.0));
+        FireBack.emit(p.x, p.y, OF_AN_EMBER);
+        put_by();
     }
 }
-
-event CinderTaken(x: number, y: number);
 
 // Hidden well off the easy way. Three of them make the hare hardier for good.
 script Heart {
@@ -314,7 +343,7 @@ event MapDrawn();
 
 // Rest: warm through, and this is where the hare gets up again.
 shared fn rest_at(x: number, y: number) {
-    Run.warmth = Run.warmth_most;
+    warm_through();
     forget_the_way();
     Save.set_flag("dug", true);
     Save.set_number("rest_area", Run.area);
@@ -493,7 +522,7 @@ script Gift {
         if this.kind == 2.0 { Run.can_spark = true; }
         if this.kind == 3.0 { Run.can_coat = true; }
         if this.kind == 4.0 { Run.can_blue = true; }
-        Run.warmth = Run.warmth_most;
+        warm_through();
         Run.reading = true;
         Run.shake = 0.4;
         Audio.play("audio/gift.wav", 0.7);
