@@ -16292,6 +16292,552 @@
    }
   },
   {
+   "id": "cat-0",
+   "name": "cat-0",
+   "transform_3d": {
+    "position": [
+     212.0,
+     59.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/cat.png#wash-0",
+     "size": [
+      1.875,
+      1.375
+     ],
+     "offset": [
+      0.0,
+      0.625
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "wash": {
+       "frames": [
+        "wash-0",
+        "wash-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      },
+      "creep": {
+       "frames": [
+        "creep-0",
+        "creep-1"
+       ],
+       "seconds_per_frame": 0.12,
+       "looping": true
+      },
+      "crouch": {
+       "frames": [
+        "crouch-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "pounce": {
+       "frames": [
+        "pounce-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      }
+     },
+     "playing": "wash",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-shard.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.5,
+     "lifetime_spread": 0.4,
+     "speed": 5,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -12
+     ],
+     "drag": 1.5,
+     "size": 0.3,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.7,
+       0.9,
+       1,
+       0.9
+      ],
+      [
+       0.4,
+       0.65,
+       0.9,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      0.6
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/foes.decay",
+     "script": "Cat",
+     "properties": {
+      "left": 200.0,
+      "right": 221.5
+     }
+    }
+   }
+  },
+  {
+   "id": "later-0",
+   "name": "later-0",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/foes.decay",
+     "script": "Later",
+     "properties": {
+      "of": "cat-0",
+      "after": "found_dash"
+     }
+    }
+   }
+  },
+  {
+   "id": "cat-1",
+   "name": "cat-1",
+   "transform_3d": {
+    "position": [
+     240.0,
+     34.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/cat.png#wash-0",
+     "size": [
+      1.875,
+      1.375
+     ],
+     "offset": [
+      0.0,
+      0.625
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "wash": {
+       "frames": [
+        "wash-0",
+        "wash-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      },
+      "creep": {
+       "frames": [
+        "creep-0",
+        "creep-1"
+       ],
+       "seconds_per_frame": 0.12,
+       "looping": true
+      },
+      "crouch": {
+       "frames": [
+        "crouch-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "pounce": {
+       "frames": [
+        "pounce-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      }
+     },
+     "playing": "wash",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-shard.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.5,
+     "lifetime_spread": 0.4,
+     "speed": 5,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -12
+     ],
+     "drag": 1.5,
+     "size": 0.3,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.7,
+       0.9,
+       1,
+       0.9
+      ],
+      [
+       0.4,
+       0.65,
+       0.9,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      0.6
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/foes.decay",
+     "script": "Cat",
+     "properties": {
+      "left": 222.0,
+      "right": 254.0
+     }
+    }
+   }
+  },
+  {
+   "id": "later-1",
+   "name": "later-1",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/foes.decay",
+     "script": "Later",
+     "properties": {
+      "of": "cat-1",
+      "after": "found_dash"
+     }
+    }
+   }
+  },
+  {
+   "id": "cat-2",
+   "name": "cat-2",
+   "transform_3d": {
+    "position": [
+     151.0,
+     72.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/cat.png#wash-0",
+     "size": [
+      1.875,
+      1.375
+     ],
+     "offset": [
+      0.0,
+      0.625
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "wash": {
+       "frames": [
+        "wash-0",
+        "wash-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      },
+      "creep": {
+       "frames": [
+        "creep-0",
+        "creep-1"
+       ],
+       "seconds_per_frame": 0.12,
+       "looping": true
+      },
+      "crouch": {
+       "frames": [
+        "crouch-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "pounce": {
+       "frames": [
+        "pounce-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      }
+     },
+     "playing": "wash",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-shard.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.5,
+     "lifetime_spread": 0.4,
+     "speed": 5,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -12
+     ],
+     "drag": 1.5,
+     "size": 0.3,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.7,
+       0.9,
+       1,
+       0.9
+      ],
+      [
+       0.4,
+       0.65,
+       0.9,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      0.6
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/foes.decay",
+     "script": "Cat",
+     "properties": {
+      "left": 144.0,
+      "right": 157.5
+     }
+    }
+   }
+  },
+  {
+   "id": "later-2",
+   "name": "later-2",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/foes.decay",
+     "script": "Later",
+     "properties": {
+      "of": "cat-2",
+      "after": "found_dash"
+     }
+    }
+   }
+  },
+  {
    "id": "cinder-0",
    "name": "cinder-0",
    "transform_3d": {

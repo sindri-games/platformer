@@ -1,0 +1,331 @@
+"""Draws the small ones that belong to one place each. What they do is in
+`foes.decay`."""
+
+import math
+
+from pixels import blank, ellipse, line, outline, put, rect, rgb, strip
+
+W, L, M, B, D = (rgb(c) for c in ("f4fdff", "c4ecf7", "86c9e6", "4f8fc4", "335f9a"))
+INK = rgb("1d2450")
+LOOK = {  # kind: one frame's size, and its frames, by what it is doing
+    "heap": ((30, 26), dict(heap=1, wake=2, leap=1, pant=2)),
+    "hanger": ((16, 26), dict(hang=1, wake=1)),
+    "clinker": ((30, 20), dict(walk=4, ring=1, rush=2, over=2)),
+    "sack": ((24, 26), dict(slump=1, hop=1, lit=2)),
+    "owl": ((34, 26), dict(sit=1, hark=1, alert=1, fly=4)),
+    "cat": ((30, 22), dict(wash=2, creep=2, crouch=1, pounce=1)),
+    "kite": ((24, 44), dict(fly=2)),
+    "coat": ((44, 44), dict(hang=1, stir=2, hug=1, warm=1)),
+    "goat": ((40, 34), dict(stand=1, paw=2, charge=2, skid=1)),
+    "pike": ((28, 52), dict(swim=2, leap=1)),
+}
+PACE = dict(wake=0.09, pant=0.22, walk=0.13, rush=0.06, over=0.18, lit=0.08, fly=0.09, swim=0.3, wash=0.35, creep=0.12, stir=0.1, paw=0.14, charge=0.1)
+
+
+def heap(doing, i):
+    image = blank(30, 26)
+    if doing == "heap":
+        for x in range(3, 27):
+            tall = 9 * math.sin((x - 2) / 25 * math.pi) ** 0.7 + 1.2 * math.sin(x * 1.7)
+            for k in range(math.ceil(tall)):
+                put(image, x, 25 - k, W if k > tall - 3 else L if k > 2 else M)
+        rect(image, 11, 20, 1, 1, INK)
+        rect(image, 16, 20, 1, 1, INK)
+        return outline(image, D)
+    lift = dict(wake=3 + i, leap=8, pant=1 - i)[doing]
+    rx, ry = dict(wake=(9.5, 8), leap=(11, 7), pant=(10.5 + i * 0.5, 7.5 - i * 0.5))[doing]
+    cx, cy = 14, 24 - ry - lift * 0.4
+    for x in (8, 18):  # paws
+        rect(image, x + (4 if doing == "leap" else 0), 22 if doing != "leap" else 19, 4, 3, M)
+    ellipse(image, cx, cy, rx, ry, L)
+    ellipse(image, cx - 1, cy - 1.5, rx - 1.5, ry - 2, W)
+    for x, side in ((8, -1), (17, 1)):  # tufts
+        line(image, x, cy - ry + 1, x + side * 2, cy - ry - 1, L, 3)
+    rect(image, 15, round(cy) - 2, 2, 3, INK)
+    rect(image, 21, round(cy) - 2, 2, 3, INK)
+    rect(image, 18, round(cy) + 1, 2, 1, INK)
+    if doing != "wake":  # its tongue is out
+        rect(image, 18, round(cy) + 2, 2, 3, rgb("5b8fd8"))
+    return outline(image, D)
+
+
+def hanger(doing, _):
+    image = blank(16, 26)
+    for x, tall in ((3, 7), (7, 4), (11, 8)):  # the ice it holds on by
+        for k in range(tall):
+            rect(image, x - 1 + k // 4, k, max(1, 4 - k // 2), 1, L if k < 3 else M)
+    wide = 5 if doing == "wake" else 3.6
+    for y in range(5, 25):
+        half = wide * math.sin((y - 3) / 22 * math.pi) ** 0.8 * (1 if y < 15 else 1 - (y - 15) / 12)
+        for x in range(math.floor(8 - half), math.ceil(8 + half)):
+            put(image, x, y, W if x < 7 else L if x < 9 else M)
+    if doing == "wake":
+        for side in (-1, 1):
+            line(image, 8 + side * 4, 11, 8 + side * 7, 6, B, 2)
+        rect(image, 5, 15, 2, 3, INK)
+        rect(image, 10, 15, 2, 3, INK)
+    else:
+        rect(image, 5, 16, 2, 1, INK)
+        rect(image, 10, 16, 2, 1, INK)
+    return outline(image, D)
+
+
+IRON = [rgb(c) for c in ("8d93ad", "5f6482", "42445f", "2b2b44")]
+GLOW = [rgb(c) for c in ("ffd06a", "f07a2c", "a63a28")]
+
+
+def clinker(doing, i):
+    image = blank(30, 20)
+    flip = doing == "over"
+    step = [0, 1, 0, -1][i % 4] if doing == "walk" else (1 if i else -1) if doing == "rush" else 0
+    for k, x in enumerate((6, 11, 17, 22)):
+        rect(image, x + (step if k % 2 else -step), 15, 2, 4, IRON[2])
+    for y in range(3, 16):
+        half = 11 * math.sqrt(max(0, 1 - ((15 - y) / 12.5) ** 2))
+        for x in range(math.floor(14 - half), math.ceil(14 + half)):
+            put(image, x, y, IRON[0] if y < 6 and x < 17 else IRON[1] if y < 11 else IRON[2])
+    for x in (8, 14, 20):  # rivets
+        put(image, x, 8, IRON[0])
+        put(image, x, 9, IRON[3])
+    line(image, 5, 12, 23, 12, IRON[3], 1)
+    rect(image, 5, 15, 19, 1, GLOW[2])
+    for x in range(6, 23, 3):
+        put(image, x, 15, GLOW[1])
+    rect(image, 23, 10, 5, 4, IRON[1])  # its face, and what it looks out by
+    rect(image, 25, 11, 2, 1, GLOW[0] if doing != "ring" else W)
+    rect(image, 27, 6 if doing in ("ring", "rush") else 12, 2, 5, IRON[0])
+    if flip:
+        image = image[::-1].copy()
+        image[-4:] = 0
+        rect(image, 7, 3, 15, 3, GLOW[1])
+        rect(image, 9 + i, 4, 10, 1, GLOW[0])
+        moved = blank(30, 20)
+        moved[4:] = image[:-4]
+        image = moved
+    return outline(image, rgb("17172b"))
+
+
+def sack(doing, i):
+    image = blank(24, 26)
+    cloth = [rgb(c) for c in ("f0e3c8", "d3bf9c", "a48d75", "77625c")]
+    low = 0 if doing != "hop" else -3
+    for y in range(7, 25 + low):
+        t = (y - 7) / (17 + low)
+        half = 5 + 5 * math.sin(min(1, t * 1.25) * math.pi / 2) - (1.5 if t > 0.92 else 0)
+        for x in range(math.floor(12 - half), math.ceil(12 + half)):
+            fold = math.sin(x * 0.9 + y * 0.35) * 0.18
+            t2 = (x - 12) / half + fold
+            put(image, x, y, cloth[0] if t2 < -0.25 else cloth[1] if t2 < 0.5 else cloth[2])
+    rect(image, 8, 5, 8, 2, rgb("8a5a3c"))  # tied
+    for x in (8, 11, 14):
+        line(image, x + 1, 4, x - 1 + (x - 8), 1, cloth[1], 2)
+    rect(image, 9, 15, 6, 1, cloth[3])  # the mill's mark: a wheel
+    rect(image, 11, 13, 1, 5, cloth[3])
+    for x in (8, 14):
+        rect(image, x, 10, 2, 2 if doing != "lit" else 3, INK)
+    if doing == "lit":
+        for x, y in ((6 + i, 21), (12, 23 - i), (17 - i, 20)):
+            rect(image, x, y, 2, 2, GLOW[0])
+    return outline(image, rgb("33263a"))
+
+
+def owl(doing, i):
+    image = blank(34, 26)
+    feather = [rgb(c) for c in ("eef3ff", "b9c4e6", "7f8cbc", "4e5788")]
+    if doing == "fly":
+        lift = (-7, -2, 5, 0)[i]
+        for side in (-1, 1):
+            for k in range(13):
+                x, y = 17 + side * (4 + k), 13 + lift * (k / 12) ** 0.8
+                rect(image, x, round(y), 1, 5 - k // 4, feather[1] if k < 8 else feather[2])
+        ellipse(image, 17, 14, 5, 6, feather[0])
+        head = 10
+    else:
+        ellipse(image, 17, 17, 6.5, 8, feather[1])
+        ellipse(image, 17, 18, 4.2, 6, feather[0])
+        for y in (15, 18, 21):
+            for x in (15, 18):
+                put(image, x + y % 2, y, feather[2])
+        rect(image, 13, 23, 3, 2, rgb("6c5a4a"))
+        rect(image, 18, 23, 3, 2, rgb("6c5a4a"))
+        head = 9 if doing != "alert" else 8
+    ellipse(image, 17, head, 6.5, 5, feather[0])
+    up = 4 if doing in ("hark", "alert") else 1
+    for x, side in ((12, -1), (21, 1)):
+        line(image, x, head - 3, x + side, head - 3 - up, feather[2], 2)
+    for x in (13, 18):
+        if doing in ("sit", "hark"):
+            rect(image, x, head, 3, 1, feather[3])
+        else:
+            rect(image, x, head - 1, 3, 3, rgb("ffd98a"))
+            put(image, x + 1, head, INK)
+    rect(image, 16, head + 2, 2, 2, rgb("8b7a68"))
+    return outline(image, rgb("262b52"))
+
+
+def bough():
+    """What an owl sits on: broken off short, and snowed on."""
+    image = blank(34, 10)
+    line(image, 2, 6, 31, 4, rgb("4a4058"), 3)
+    line(image, 22, 5, 27, 8, rgb("4a4058"), 2)
+    line(image, 4, 4, 29, 2, rgb("dfeafc"), 2)
+    return outline(image, rgb("1d1d38"))
+
+
+def pike(doing, i):
+    image = blank(28, 52)
+    if doing == "swim":  # only the shadow of it, from above
+        for x in range(28):
+            half = 3.4 * math.sin((x + 1) / 29 * math.pi) ** 0.7
+            sway = math.sin(x * 0.35 + i * math.pi) * 0.8
+            for y in range(math.floor(-half), math.ceil(half)):
+                put(image, x, round(26 + y + sway), rgb("16264f"), 190)
+        rect(image, 22, 25, 2, 1, rgb("a9f0ff"))
+        return image
+    back, side_, belly = rgb("3f78a8"), rgb("86c9e6"), rgb("f0fbff")
+    for y in range(4, 46):  # straight up out of it
+        t = (y - 4) / 42
+        half = 6.5 * math.sin(min(1, t * 1.7 + 0.12) * math.pi / 2) * (1 - max(0, t - 0.55) * 1.7)
+        for x in range(math.floor(14 - half), math.ceil(14 + half)):
+            u = (x - 14) / max(half, 1)
+            put(image, x, y, back if u < -0.3 else side_ if u < 0.35 else belly)
+    for k in range(6):  # its tail
+        rect(image, 13 - k, 45 + k, 2, 2, back)
+        rect(image, 14 + k, 45 + k, 2, 2, back)
+    line(image, 7, 22, 3, 29, back, 3)
+    line(image, 20, 22, 24, 29, back, 3)
+    line(image, 14, 3, 14, 13, INK, 1)
+    for y in (6, 9, 12):
+        put(image, 13, y, belly)
+        put(image, 15, y, belly)
+    rect(image, 9, 14, 2, 3, W)
+    put(image, 10, 15, INK)
+    return outline(image, INK)
+
+
+def cat(doing, i):
+    image = blank(30, 22)
+    fur, dark, pale = rgb("a9c3e8"), rgb("6d88ba"), rgb("f0f7ff")
+    if doing in ("wash", "hold"):
+        ellipse(image, 13, 15, 6, 6.5, fur)
+        ellipse(image, 15, 17, 3.4, 4, pale)
+        line(image, 8, 19, 2, 16 - i, dark, 2)
+        hx, hy = 16, 7
+        rect(image, 19, 9 - i, 3, 6, fur)
+    else:
+        low = dict(creep=0, crouch=3, pounce=-2)[doing]
+        ellipse(image, 13, 13 + low, 8.5, 4.2, fur)
+        ellipse(image, 13, 11.5 + low, 7, 2.2, pale)
+        for k, x in enumerate((6, 9, 16, 19)):
+            step = (1 if (k + i) % 2 else -1) if doing == "creep" else 0
+            if doing == "pounce":
+                line(image, x, 13, x + (6 if k > 1 else -5), 17, dark if k % 2 else fur, 2)
+            else:
+                rect(image, x + step, 15 + low // 2, 2, 6 - low // 2, dark if k % 2 else fur)
+        line(image, 5, 11 + low, 1, 5 + i, dark, 2)
+        hx, hy = 22, 9 + low
+    ellipse(image, hx, hy, 4.6, 4, fur)
+    for x in (hx - 3, hx + 2):
+        line(image, x, hy - 3, x + (0 if x < hx else 1), hy - 6, dark, 2)
+    if doing == "wash":
+        rect(image, hx - 1, hy, 2, 1, INK)
+        rect(image, hx + 2, hy, 2, 1, INK)
+    else:
+        rect(image, hx - 1, hy - 1, 2, 2, rgb("ffe08a"))
+        rect(image, hx + 2, hy - 1, 2, 2, rgb("ffe08a"))
+    return outline(image, rgb("23305e"))
+
+
+def kite(doing, i):
+    image = blank(24, 44)
+    red, pale = rgb("c9546a"), rgb("f3dcc0")
+    for y in range(2, 24):
+        half = (y - 1) * 1.0 if y < 11 else (24 - y) * 0.75
+        for x in range(math.floor(12 - half), math.ceil(12 + half)):
+            put(image, x, y, (red if (x < 12) == (y < 11) else pale))
+    line(image, 12, 2, 12, 23, rgb("7a4a3c"), 1)
+    line(image, 3, 11, 21, 11, rgb("7a4a3c"), 1)
+    for x in (8, 15):
+        rect(image, x, 7, 2, 2, INK)
+    for y in range(24, 43):  # its tail, tied with rags
+        x = 12 + math.sin(y * 0.42 + i * math.pi) * 3
+        put(image, round(x), y, pale)
+        if y % 5 == 0:
+            rect(image, round(x) - 2, y, 5, 2, red if y % 2 else L)
+    return outline(image, rgb("33263a"))
+
+
+def coat(doing, i):
+    image = blank(44, 44)
+    cloth, light_, dark = (rgb(c) for c in ("4f5b80", "7380a8", "343c5c"))
+    if doing == "warm":
+        cloth, light_, dark = (rgb(c) for c in ("8a5648", "b67a5c", "5e3a3a"))
+    rect(image, 21, 0, 2, 4, rgb("8d7460"))
+    out_ = dict(hang=0, stir=2, hug=1, warm=0)[doing]
+    for y in range(4, 41):
+        half = 5 + (y - 4) * 0.16 + (out_ if y > 26 else 0)
+        for x in range(math.floor(22 - half), math.ceil(22 + half)):
+            u = (x - 22) / half
+            fold = math.sin(x * 1.3) * 0.2
+            put(image, x, y, light_ if u + fold < -0.45 else cloth if u + fold < 0.45 else dark)
+    line(image, 22, 8, 22, 40, dark, 1)
+    for y in (12, 18, 24):
+        put(image, 24, y, rgb("d9c08a"))
+    rect(image, 17, 4, 10, 3, dark)
+    for side in (-1, 1):
+        if doing == "hug":
+            line(image, 22 + side * 5, 9, 22 + side * 18, 16, cloth, 6)
+            rect(image, 22 + side * 18 - 2, 14, 4, 6, light_)
+        elif doing == "stir":
+            line(image, 22 + side * 6, 9, 22 + side * 12, 20 - i * 2, cloth, 5)
+        else:
+            line(image, 22 + side * 6, 9, 22 + side * 8, 27, dark if side > 0 else light_, 4)
+    if doing in ("stir", "hug"):
+        rect(image, 18, 8, 3, 2, W)
+        rect(image, 24, 8, 3, 2, W)
+    return outline(image, rgb("17172b"))
+
+
+def goat(doing, i):
+    image = blank(40, 34)
+    wool, shade, pale = rgb("dfe8f6"), rgb("93a4cb"), rgb("ffffff")
+    down = dict(stand=0, paw=4, charge=6, skid=-2)[doing]
+    for k, x in enumerate((8, 12, 22, 26)):
+        dx = 0
+        if doing == "charge":
+            dx = (-5, 4, -4, 5)[k] * (1 if i else -1)
+        if doing == "paw" and k == 3:
+            dx = 3 if i else -1
+        if doing == "skid":
+            dx = 4
+        line(image, x, 20, x + dx, 31, shade if k % 2 else wool, 3)
+        rect(image, x + dx - 1, 31, 4, 2, INK)
+    ellipse(image, 17, 17, 12, 7, wool)
+    ellipse(image, 16, 14.5, 10, 4, pale)
+    for x in range(6, 29, 3):
+        line(image, x, 21, x - 1, 24 + x % 2, shade, 2)
+    hx, hy = 31, 10 + down
+    line(image, 25, 14, hx - 2, hy, wool, 7)
+    ellipse(image, hx, hy, 5, 4, wool)
+    rect(image, hx + 2, hy, 5, 4, pale)
+    line(image, hx + 1, hy + 4, hx - 1, hy + 9, pale, 2)  # its beard
+    for k in range(9):  # horns, back and round
+        a = -1.9 + k * 0.33
+        rect(image, round(hx - 4 + math.cos(a) * 6), round(hy - 3 + math.sin(a) * 6), 3, 3, L if k % 2 else B)
+    rect(image, hx + 1, hy - 1, 2, 2, INK if doing != "skid" else D)
+    return outline(image, rgb("23305e"))
+
+
+DRAWN = dict(cat=cat, kite=kite, coat=coat, goat=goat, heap=heap, hanger=hanger, clinker=clinker, sack=sack, owl=owl, pike=pike)
+
+
+def names(kind):
+    return [f"{doing}-{i}" for doing, many in LOOK[kind][1].items() for i in range(many)]
+
+
+def pictures():
+    """Each kind's sheet, and what its frames are called."""
+    return {kind: (strip([DRAWN[kind](*(n.rsplit("-", 1)[0], int(n.rsplit("-", 1)[1]))) for n in names(kind)]), names(kind)) for kind in LOOK}
+
+
+__all__ = ["LOOK", "PACE", "names", "pictures"]

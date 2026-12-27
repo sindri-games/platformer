@@ -12034,6 +12034,950 @@
    }
   },
   {
+   "id": "owl-0-bough",
+   "name": "owl-0-bough",
+   "transform_3d": {
+    "position": [
+     71.0,
+     44.6,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/owl-bough.png",
+     "size": [
+      2.125,
+      0.625
+     ],
+     "offset": [
+      0.0,
+      -0.1875
+     ],
+     "layer": -1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "owl-0",
+   "name": "owl-0",
+   "transform_3d": {
+    "position": [
+     71.0,
+     44.6,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/owl.png#sit-0",
+     "size": [
+      2.125,
+      1.625
+     ],
+     "offset": [
+      0.0,
+      0.75
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "sit": {
+       "frames": [
+        "sit-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "hark": {
+       "frames": [
+        "hark-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "alert": {
+       "frames": [
+        "alert-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "fly": {
+       "frames": [
+        "fly-0",
+        "fly-1",
+        "fly-2",
+        "fly-3"
+       ],
+       "seconds_per_frame": 0.09,
+       "looping": true
+      }
+     },
+     "playing": "sit",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 40,
+     "lifetime": 0.9,
+     "lifetime_spread": 0.4,
+     "speed": 3,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -2
+     ],
+     "drag": 2,
+     "size": 0.24,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      0.4
+     ]
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.85,
+      0.5,
+      1
+     ],
+     "intensity": 0.3,
+     "radius": 1.8,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      0.8
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    },
+    "sindri.script": {
+     "source": "scripts/foes.decay",
+     "script": "Owl",
+     "properties": {
+      "range": 13.0
+     }
+    }
+   }
+  },
+  {
+   "id": "later-0",
+   "name": "later-0",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/foes.decay",
+     "script": "Later",
+     "properties": {
+      "of": "owl-0",
+      "after": "found_dash"
+     }
+    }
+   }
+  },
+  {
+   "id": "owl-1-bough",
+   "name": "owl-1-bough",
+   "transform_3d": {
+    "position": [
+     104.0,
+     53.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/owl-bough.png",
+     "size": [
+      2.125,
+      0.625
+     ],
+     "offset": [
+      0.0,
+      -0.1875
+     ],
+     "layer": -1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "owl-1",
+   "name": "owl-1",
+   "transform_3d": {
+    "position": [
+     104.0,
+     53.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/owl.png#sit-0",
+     "size": [
+      2.125,
+      1.625
+     ],
+     "offset": [
+      0.0,
+      0.75
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "sit": {
+       "frames": [
+        "sit-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "hark": {
+       "frames": [
+        "hark-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "alert": {
+       "frames": [
+        "alert-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "fly": {
+       "frames": [
+        "fly-0",
+        "fly-1",
+        "fly-2",
+        "fly-3"
+       ],
+       "seconds_per_frame": 0.09,
+       "looping": true
+      }
+     },
+     "playing": "sit",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 40,
+     "lifetime": 0.9,
+     "lifetime_spread": 0.4,
+     "speed": 3,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -2
+     ],
+     "drag": 2,
+     "size": 0.24,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      0.4
+     ]
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.85,
+      0.5,
+      1
+     ],
+     "intensity": 0.3,
+     "radius": 1.8,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      0.8
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    },
+    "sindri.script": {
+     "source": "scripts/foes.decay",
+     "script": "Owl",
+     "properties": {
+      "range": 13.0
+     }
+    }
+   }
+  },
+  {
+   "id": "later-1",
+   "name": "later-1",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/foes.decay",
+     "script": "Later",
+     "properties": {
+      "of": "owl-1",
+      "after": "found_dash"
+     }
+    }
+   }
+  },
+  {
+   "id": "owl-2-bough",
+   "name": "owl-2-bough",
+   "transform_3d": {
+    "position": [
+     163.0,
+     28.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/owl-bough.png",
+     "size": [
+      2.125,
+      0.625
+     ],
+     "offset": [
+      0.0,
+      -0.1875
+     ],
+     "layer": -1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "owl-2",
+   "name": "owl-2",
+   "transform_3d": {
+    "position": [
+     163.0,
+     28.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/owl.png#sit-0",
+     "size": [
+      2.125,
+      1.625
+     ],
+     "offset": [
+      0.0,
+      0.75
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "sit": {
+       "frames": [
+        "sit-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "hark": {
+       "frames": [
+        "hark-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "alert": {
+       "frames": [
+        "alert-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "fly": {
+       "frames": [
+        "fly-0",
+        "fly-1",
+        "fly-2",
+        "fly-3"
+       ],
+       "seconds_per_frame": 0.09,
+       "looping": true
+      }
+     },
+     "playing": "sit",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 40,
+     "lifetime": 0.9,
+     "lifetime_spread": 0.4,
+     "speed": 3,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -2
+     ],
+     "drag": 2,
+     "size": 0.24,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      0.4
+     ]
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.85,
+      0.5,
+      1
+     ],
+     "intensity": 0.3,
+     "radius": 1.8,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      0.8
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    },
+    "sindri.script": {
+     "source": "scripts/foes.decay",
+     "script": "Owl",
+     "properties": {
+      "range": 12.0
+     }
+    }
+   }
+  },
+  {
+   "id": "later-2",
+   "name": "later-2",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/foes.decay",
+     "script": "Later",
+     "properties": {
+      "of": "owl-2",
+      "after": "found_dash"
+     }
+    }
+   }
+  },
+  {
+   "id": "owl-3-bough",
+   "name": "owl-3-bough",
+   "transform_3d": {
+    "position": [
+     190.0,
+     27.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/owl-bough.png",
+     "size": [
+      2.125,
+      0.625
+     ],
+     "offset": [
+      0.0,
+      -0.1875
+     ],
+     "layer": -1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "owl-3",
+   "name": "owl-3",
+   "transform_3d": {
+    "position": [
+     190.0,
+     27.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/owl.png#sit-0",
+     "size": [
+      2.125,
+      1.625
+     ],
+     "offset": [
+      0.0,
+      0.75
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "sit": {
+       "frames": [
+        "sit-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "hark": {
+       "frames": [
+        "hark-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "alert": {
+       "frames": [
+        "alert-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "fly": {
+       "frames": [
+        "fly-0",
+        "fly-1",
+        "fly-2",
+        "fly-3"
+       ],
+       "seconds_per_frame": 0.09,
+       "looping": true
+      }
+     },
+     "playing": "sit",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 40,
+     "lifetime": 0.9,
+     "lifetime_spread": 0.4,
+     "speed": 3,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -2
+     ],
+     "drag": 2,
+     "size": 0.24,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      0.4
+     ]
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.85,
+      0.5,
+      1
+     ],
+     "intensity": 0.3,
+     "radius": 1.8,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      0.8
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    },
+    "sindri.script": {
+     "source": "scripts/foes.decay",
+     "script": "Owl",
+     "properties": {
+      "range": 12.0
+     }
+    }
+   }
+  },
+  {
+   "id": "later-3",
+   "name": "later-3",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/foes.decay",
+     "script": "Later",
+     "properties": {
+      "of": "owl-3",
+      "after": "found_dash"
+     }
+    }
+   }
+  },
+  {
    "id": "cinder-burst",
    "name": "cinder-burst",
    "transform_3d": {

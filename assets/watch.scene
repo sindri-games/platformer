@@ -9620,6 +9620,612 @@
    }
   },
   {
+   "id": "kite-0-string",
+   "name": "kite-0-string",
+   "transform_3d": {
+    "position": [
+     72.0,
+     96.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/white.png",
+     "size": [
+      1,
+      0.0625
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 3,
+     "tint": [
+      0.8,
+      0.85,
+      1,
+      0.55
+     ]
+    }
+   }
+  },
+  {
+   "id": "kite-0",
+   "name": "kite-0",
+   "transform_3d": {
+    "position": [
+     72.0,
+     96.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/kite.png#fly-0",
+     "size": [
+      1.5,
+      2.75
+     ],
+     "offset": [
+      0.0,
+      -0.6
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "fly": {
+       "frames": [
+        "fly-0",
+        "fly-1"
+       ],
+       "seconds_per_frame": 0.09,
+       "looping": true
+      }
+     },
+     "playing": "fly",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-shard.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.5,
+     "lifetime_spread": 0.4,
+     "speed": 5,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -12
+     ],
+     "drag": 1.5,
+     "size": 0.3,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.7,
+       0.9,
+       1,
+       0.9
+      ],
+      [
+       0.4,
+       0.65,
+       0.9,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      0.6
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/foes.decay",
+     "script": "Kite",
+     "properties": {
+      "range": 5.0,
+      "string": "kite-0-string"
+     }
+    }
+   }
+  },
+  {
+   "id": "later-0",
+   "name": "later-0",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/foes.decay",
+     "script": "Later",
+     "properties": {
+      "of": "kite-0",
+      "after": "found_dash"
+     }
+    }
+   }
+  },
+  {
+   "id": "kite-1-string",
+   "name": "kite-1-string",
+   "transform_3d": {
+    "position": [
+     92.0,
+     70.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/white.png",
+     "size": [
+      1,
+      0.0625
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 3,
+     "tint": [
+      0.8,
+      0.85,
+      1,
+      0.55
+     ]
+    }
+   }
+  },
+  {
+   "id": "kite-1",
+   "name": "kite-1",
+   "transform_3d": {
+    "position": [
+     92.0,
+     70.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/kite.png#fly-0",
+     "size": [
+      1.5,
+      2.75
+     ],
+     "offset": [
+      0.0,
+      -0.6
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "fly": {
+       "frames": [
+        "fly-0",
+        "fly-1"
+       ],
+       "seconds_per_frame": 0.09,
+       "looping": true
+      }
+     },
+     "playing": "fly",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-shard.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.5,
+     "lifetime_spread": 0.4,
+     "speed": 5,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -12
+     ],
+     "drag": 1.5,
+     "size": 0.3,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.7,
+       0.9,
+       1,
+       0.9
+      ],
+      [
+       0.4,
+       0.65,
+       0.9,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      0.6
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/foes.decay",
+     "script": "Kite",
+     "properties": {
+      "range": 5.0,
+      "string": "kite-1-string"
+     }
+    }
+   }
+  },
+  {
+   "id": "later-1",
+   "name": "later-1",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/foes.decay",
+     "script": "Later",
+     "properties": {
+      "of": "kite-1",
+      "after": "found_dash"
+     }
+    }
+   }
+  },
+  {
+   "id": "kite-2-string",
+   "name": "kite-2-string",
+   "transform_3d": {
+    "position": [
+     13.0,
+     10.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/white.png",
+     "size": [
+      1,
+      0.0625
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 3,
+     "tint": [
+      0.8,
+      0.85,
+      1,
+      0.55
+     ]
+    }
+   }
+  },
+  {
+   "id": "kite-2",
+   "name": "kite-2",
+   "transform_3d": {
+    "position": [
+     13.0,
+     10.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/kite.png#fly-0",
+     "size": [
+      1.5,
+      2.75
+     ],
+     "offset": [
+      0.0,
+      -0.6
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "fly": {
+       "frames": [
+        "fly-0",
+        "fly-1"
+       ],
+       "seconds_per_frame": 0.09,
+       "looping": true
+      }
+     },
+     "playing": "fly",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-shard.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.5,
+     "lifetime_spread": 0.4,
+     "speed": 5,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -12
+     ],
+     "drag": 1.5,
+     "size": 0.3,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.7,
+       0.9,
+       1,
+       0.9
+      ],
+      [
+       0.4,
+       0.65,
+       0.9,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      0.6
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/foes.decay",
+     "script": "Kite",
+     "properties": {
+      "range": 5.0,
+      "string": "kite-2-string"
+     }
+    }
+   }
+  },
+  {
+   "id": "later-2",
+   "name": "later-2",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/foes.decay",
+     "script": "Later",
+     "properties": {
+      "of": "kite-2",
+      "after": "found_dash"
+     }
+    }
+   }
+  },
+  {
    "id": "cinder-0",
    "name": "cinder-0",
    "transform_3d": {

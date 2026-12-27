@@ -17,6 +17,8 @@ fn sways(number: usize) -> [f32; 3] {
         .unwrap();
     let route = std::fs::read_to_string(routes.join(format!("visit-{number}.txt"))).unwrap();
     let mut run: Run = Visit::read(line, &platformer::area).open().unwrap();
+    // As the routes were made: nothing there looks up at the hare.
+    run.set_board("Small.asleep", 1.0);
     let mut most = [0.0_f32; 3];
     let mut last: Option<([f32; 2], [f32; 2])> = None;
     // It is put where the camera was at the end of the step before.

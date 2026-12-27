@@ -10382,6 +10382,690 @@
    }
   },
   {
+   "id": "clinker-0",
+   "name": "clinker-0",
+   "transform_3d": {
+    "position": [
+     24.0,
+     52.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/clinker.png#walk-0",
+     "size": [
+      1.875,
+      1.25
+     ],
+     "offset": [
+      0.0,
+      0.5625
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "walk": {
+       "frames": [
+        "walk-0",
+        "walk-1",
+        "walk-2",
+        "walk-3"
+       ],
+       "seconds_per_frame": 0.13,
+       "looping": true
+      },
+      "ring": {
+       "frames": [
+        "ring-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "rush": {
+       "frames": [
+        "rush-0",
+        "rush-1"
+       ],
+       "seconds_per_frame": 0.06,
+       "looping": true
+      },
+      "over": {
+       "frames": [
+        "over-0",
+        "over-1"
+       ],
+       "seconds_per_frame": 0.18,
+       "looping": true
+      }
+     },
+     "playing": "walk",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-spark.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.5,
+     "lifetime_spread": 0.4,
+     "speed": 5,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -9
+     ],
+     "drag": 1.5,
+     "size": 0.22,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       0.93,
+       0.6,
+       1
+      ],
+      [
+       1,
+       0.5,
+       0.2,
+       1
+      ],
+      [
+       0.7,
+       0.2,
+       0.2,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      0,
+      0.5
+     ]
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.56,
+      0.28,
+      1
+     ],
+     "intensity": 0.5,
+     "radius": 2.2,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      0.4
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    },
+    "sindri.script": {
+     "source": "scripts/foes.decay",
+     "script": "Clinker",
+     "properties": {
+      "range": 6.0
+     }
+    }
+   }
+  },
+  {
+   "id": "clinker-1",
+   "name": "clinker-1",
+   "transform_3d": {
+    "position": [
+     112.0,
+     52.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/clinker.png#walk-0",
+     "size": [
+      1.875,
+      1.25
+     ],
+     "offset": [
+      0.0,
+      0.5625
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "walk": {
+       "frames": [
+        "walk-0",
+        "walk-1",
+        "walk-2",
+        "walk-3"
+       ],
+       "seconds_per_frame": 0.13,
+       "looping": true
+      },
+      "ring": {
+       "frames": [
+        "ring-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "rush": {
+       "frames": [
+        "rush-0",
+        "rush-1"
+       ],
+       "seconds_per_frame": 0.06,
+       "looping": true
+      },
+      "over": {
+       "frames": [
+        "over-0",
+        "over-1"
+       ],
+       "seconds_per_frame": 0.18,
+       "looping": true
+      }
+     },
+     "playing": "walk",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-spark.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.5,
+     "lifetime_spread": 0.4,
+     "speed": 5,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -9
+     ],
+     "drag": 1.5,
+     "size": 0.22,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       0.93,
+       0.6,
+       1
+      ],
+      [
+       1,
+       0.5,
+       0.2,
+       1
+      ],
+      [
+       0.7,
+       0.2,
+       0.2,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      0,
+      0.5
+     ]
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.56,
+      0.28,
+      1
+     ],
+     "intensity": 0.5,
+     "radius": 2.2,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      0.4
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    },
+    "sindri.script": {
+     "source": "scripts/foes.decay",
+     "script": "Clinker",
+     "properties": {
+      "range": 8.0
+     }
+    }
+   }
+  },
+  {
+   "id": "clinker-2",
+   "name": "clinker-2",
+   "transform_3d": {
+    "position": [
+     30.0,
+     24.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/clinker.png#walk-0",
+     "size": [
+      1.875,
+      1.25
+     ],
+     "offset": [
+      0.0,
+      0.5625
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "walk": {
+       "frames": [
+        "walk-0",
+        "walk-1",
+        "walk-2",
+        "walk-3"
+       ],
+       "seconds_per_frame": 0.13,
+       "looping": true
+      },
+      "ring": {
+       "frames": [
+        "ring-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "rush": {
+       "frames": [
+        "rush-0",
+        "rush-1"
+       ],
+       "seconds_per_frame": 0.06,
+       "looping": true
+      },
+      "over": {
+       "frames": [
+        "over-0",
+        "over-1"
+       ],
+       "seconds_per_frame": 0.18,
+       "looping": true
+      }
+     },
+     "playing": "walk",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-spark.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.5,
+     "lifetime_spread": 0.4,
+     "speed": 5,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -9
+     ],
+     "drag": 1.5,
+     "size": 0.22,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       0.93,
+       0.6,
+       1
+      ],
+      [
+       1,
+       0.5,
+       0.2,
+       1
+      ],
+      [
+       0.7,
+       0.2,
+       0.2,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      0,
+      0.5
+     ]
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.56,
+      0.28,
+      1
+     ],
+     "intensity": 0.5,
+     "radius": 2.2,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      0.4
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    },
+    "sindri.script": {
+     "source": "scripts/foes.decay",
+     "script": "Clinker",
+     "properties": {
+      "range": 6.0
+     }
+    }
+   }
+  },
+  {
+   "id": "clinker-3",
+   "name": "clinker-3",
+   "transform_3d": {
+    "position": [
+     100.0,
+     4.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/clinker.png#walk-0",
+     "size": [
+      1.875,
+      1.25
+     ],
+     "offset": [
+      0.0,
+      0.5625
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "walk": {
+       "frames": [
+        "walk-0",
+        "walk-1",
+        "walk-2",
+        "walk-3"
+       ],
+       "seconds_per_frame": 0.13,
+       "looping": true
+      },
+      "ring": {
+       "frames": [
+        "ring-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "rush": {
+       "frames": [
+        "rush-0",
+        "rush-1"
+       ],
+       "seconds_per_frame": 0.06,
+       "looping": true
+      },
+      "over": {
+       "frames": [
+        "over-0",
+        "over-1"
+       ],
+       "seconds_per_frame": 0.18,
+       "looping": true
+      }
+     },
+     "playing": "walk",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-spark.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.5,
+     "lifetime_spread": 0.4,
+     "speed": 5,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -9
+     ],
+     "drag": 1.5,
+     "size": 0.22,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       0.93,
+       0.6,
+       1
+      ],
+      [
+       1,
+       0.5,
+       0.2,
+       1
+      ],
+      [
+       0.7,
+       0.2,
+       0.2,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      0,
+      0.5
+     ]
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.56,
+      0.28,
+      1
+     ],
+     "intensity": 0.5,
+     "radius": 2.2,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      0.4
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    },
+    "sindri.script": {
+     "source": "scripts/foes.decay",
+     "script": "Clinker",
+     "properties": {
+      "range": 6.0
+     }
+    }
+   }
+  },
+  {
    "id": "cinder-0",
    "name": "cinder-0",
    "transform_3d": {
