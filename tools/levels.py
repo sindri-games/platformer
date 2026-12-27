@@ -19,7 +19,10 @@ mountain has stood, each FROM TO Y, trodden down to ice.
     exit SIDE FROM TO AREA [far]            a way out; FROM and TO are tiles along that side. A `far` one
                                             need not meet its other half: there is a way between, in the dark.
                                             One with nothing but sky over it, on both sides, has no top to it
-    gift X Y KIND                           dash, claws, spark, coat, blue or throw, found here
+    gift X Y KIND                           dash, claws, spark, coat, blue, throw or great, found here
+    old X Y WIDTH HEIGHT [heart]            ice so old that it is blue: only a great flare opens it, and then it is gone for good.
+                                            What is in it, if there is, is a heart
+    oil X Y                                 a flask of lamp oil, by its foot: the lantern holds a bar more
     bitter X Y WIDTH HEIGHT                 air too cold to be in without the coat
     slab X Y WIDTH DX DY PERIOD [PHASE] [thaw]
                                             a moving slab, by its left end; one that is to `thaw` hangs still
@@ -114,7 +117,7 @@ LAST = "peak"
 CELL = (16, 12)  # a square of the map, in tiles; `hud.decay` marks the same ones
 KEEPSAKES = ["mittens", "pole", "tongue", "recipe", "drawing", "rope", "lantern", "candle", "boot", "glass", "loaf", "names"]
 HEARTHS = ["wick", "crossing", "hollow", "drip", "works", "mill", "lakebed"]  # the seven that bring the mountain down; `things.decay` knows them too
-GIFTS = ["dash", "claws", "spark", "coat", "blue", "throw"]
+GIFTS = ["dash", "claws", "spark", "coat", "blue", "throw", "great"]
 BARS = ["grate", "window", "stove"]
 OPPOSITE = {"left": "right", "right": "left", "top": "bottom", "bottom": "top"}
 
@@ -186,6 +189,8 @@ class Level:
     stoker: dict = None
     hall: dict = field(default_factory=lambda: dict(belts=None, lift=[], tip=[], furnace=None, embers=[], ashfall=[]))
     signals: list = field(default_factory=list)
+    old: list = field(default_factory=list)
+    oils: list = field(default_factory=list)
     moth_lamps: list = field(default_factory=list)
     sighs: list = field(default_factory=list)
     dreams: list = field(default_factory=list)
@@ -456,6 +461,13 @@ def standing(level, words):
         if rest[4] not in BARS:
             return False
         level.bars.append(dict(box=(x, y, w, h), kind=rest[4]))
+    elif kind == "old":
+        x, y, w, h = map(int, rest[:4])
+        level.old.append(dict(box=(x, y, w, h), heart=len(level.hearts) if rest[4:] == ["heart"] else -1))
+        if rest[4:]:
+            level.hearts.append((x + w / 2, y + 1.1))
+    elif kind == "oil":
+        level.oils.append(num(0, 1))
     elif kind == "keepsake":
         level.keepsakes.append(dict(x=float(rest[0]), y=float(rest[1]), kind=rest[2]))
     elif kind == "look":
@@ -599,7 +611,7 @@ def for_the_solver(level):
         solids=level.solids + (level.lip["solids"] if level.lip else []), lip=level.lip["solids"] if level.lip else [], sheer=level.sheer + level.edges, ledges=level.ledges, thin=level.thin, ice=level.ice, hazards=level.hazards, bitter=level.bitter,
         slabs=level.slabs, springs=level.springs, coals=level.coals, foes=level.foes, lamps=level.moth_lamps, draughts=level.draughts, breaths=level.breaths,
         exits=[dict(side=e["side"], low=e["low"], high=e["high"], to=e["to"], arrive=arrival(level, e)) for e in level.exits],
-        gifts=[(g["x"], g["y"]) for g in level.gifts] + [(k["x"], k["y"] + 0.5) for k in level.keepsakes],
+        gifts=[(g["x"], g["y"]) for g in level.gifts] + [(k["x"], k["y"] + 0.5) for k in level.keepsakes] + [(x, y + 0.5) for x, y in level.oils],
         fires=[(f["x"], f["y"]) for f in level.fires], doors=[(d["box"], ["fires", "hearth", "seven"].index("fires" if d["by"] == "stove" else d["by"])) for d in level.doors],
-        bars=[b["box"] for b in level.bars], sighs=level.sighs, dreams=[dict(zip(("from", "to", "speed"), d)) for d in level.dreams], quilted=level.quilted, stoked=[(x - w / 2, y, w, h) for x, y, w, h in level.stoked],
+        bars=[b["box"] for b in level.bars], old=[o["box"] for o in level.old], sighs=level.sighs, dreams=[dict(zip(("from", "to", "speed"), d)) for d in level.dreams], quilted=level.quilted, stoked=[(x - w / 2, y, w, h) for x, y, w, h in level.stoked],
     )

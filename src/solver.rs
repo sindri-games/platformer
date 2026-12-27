@@ -371,6 +371,7 @@ impl Visit {
                 "coat" => found.coat = true,
                 "blue" => found.blue = true,
                 "throw" => found.throw = true,
+                "great" => found.great = true,
                 "fires" => found.fires = true,
                 "lit" => found.lit = true,
                 "friends" => found.friends = true,
@@ -448,6 +449,14 @@ impl Visit {
         // Whoever burns blue saw the mountain get up long ago.
         if self.found.blue {
             run.saved_before(&[("woken", SaveValue::Flag(true))]);
+        }
+        // And whoever has the great flare has been here with it.
+        if self.found.great {
+            let level = crate::area(&self.area);
+            for i in 0..level.old.len() {
+                let key = format!("old_{}_{i}", level.number);
+                run.saved_before(&[(key.as_str(), SaveValue::Flag(true))]);
+            }
         }
         Ok(run)
     }

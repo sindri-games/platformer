@@ -105,6 +105,7 @@ fn tops(only: &[String]) {
         coat: true,
         blue: true,
         throw: false,
+        great: false,
         fires: true,
         lit: true,
         friends: true,

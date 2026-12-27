@@ -34,6 +34,7 @@ EXACT = {
 NOTES = {
     "shade-": "greys only: a shader makes it light", "memory-": "greys only: a shader makes it light", "speck-": "tinted by what lets it go",
     "prop-hearth-old": "the fire is put in its mouth", "prop-stove": "the fire is put in its mouth", "prop-oven": "the fire is put in its mouth",
+    "old-ice": "what is in it is seen through it, so all but the edge lets some of that by", "line-wire": "stretched along its length", "line-cord": "stretched along its length; it is the piece that burns through",
     "icon-": "white: it is tinted", "halo": "white: it is tinted", "small": "each stands on the ground by itself",
 }
 

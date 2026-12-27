@@ -3,7 +3,7 @@
 // the first time, and the dark between one place and the next.
 // How much of its fire one bar of the lantern is, and how many bars there can be.
 const A_BAR: number = 4.0;
-const BARS: number = 5.0;
+const BARS: number = 6.0;
 const KEEPER: number = 8.0;
 const WICK: number = 11.0;
 const PEAK: number = 7.0;
@@ -305,6 +305,8 @@ script Hud {
         if Run.can_flare { Run.fire = min(Run.fire_most, Run.fire + much); }
     }
 
+    on OilFound() { note("LAMP OIL. THE LANTERN HOLDS MORE"); }
+
     on HeartFound() {
         this.pieces_left = PIECES_SEEN;
         let most = most_warmth();
@@ -323,21 +325,23 @@ script Hud {
 
     on GiftTaken(kind) {
         this.read_for = 0.0;
-        for i in 0..6 { World.set_active(World.find("gift-icon-" + i.fixed(0)), i == kind); }
-        let names = ["EMBER DASH", "CLAWS", "SECOND SPARK", "WARM COAT", "BLUE FLAME", "THROWN EMBER"];
-        let what = ["A BURST OF HEAT, EIGHT WAYS.", "HOP UP ONE WALL ALONE,", "JUMP AGAIN IN MID-AIR.", "BITTER AIR IS ONLY", "A DASH IS NOTHING BUT FIRE.", "OUT OF THE LANTERN, AND OVER."];
-        let more = ["ICE DOES NOT STAND UP TO IT.", "AND IT BRINGS THE DASH BACK.", "WALL OR GROUND BRINGS IT BACK.", "WEATHER NOW.", "BARS DO NOT KEEP IT. NOTHING HURTS IT.", "IT WARMS WHAT IT HITS, OR LIGHTS IT."];
+        for i in 0..7 { World.set_active(World.find("gift-icon-" + i.fixed(0)), i == kind); }
+        let names = ["EMBER DASH", "CLAWS", "SECOND SPARK", "WARM COAT", "BLUE FLAME", "THROWN EMBER", "GREAT FLARE"];
+        let what = ["A BURST OF HEAT, EIGHT WAYS.", "HOP UP ONE WALL ALONE,", "JUMP AGAIN IN MID-AIR.", "BITTER AIR IS ONLY", "A DASH IS NOTHING BUT FIRE.", "OUT OF THE LANTERN, AND OVER.", "ALL ROUND, AND A LONG WAY."];
+        let more = ["ICE DOES NOT STAND UP TO IT.", "AND IT BRINGS THE DASH BACK.", "WALL OR GROUND BRINGS IT BACK.", "WEATHER NOW.", "BARS DO NOT KEEP IT. NOTHING HURTS IT.", "IT WARMS WHAT IT HITS, OR LIGHTS IT.", "OLD ICE GIVES WAY TO IT."];
         var how: String = "";
         if kind == 0.0 { how = "X, J OR SHIFT"; }
         if kind == 1.0 { how = "HOLD TO THE WALL, SPACE"; }
         if kind == 2.0 { how = "SPACE, TWICE"; }
         if kind == 4.0 { how = "DASH, WHENEVER YOUR FEET BURN BLUE"; }
         if kind == 5.0 { how = "V OR I: A BAR OF THE LANTERN"; }
+        if kind == 6.0 { how = "UP, AND V OR I: TWO BARS OF IT"; }
         if Run.touch {
             if kind == 0.0 { how = "THE DASH BUTTON"; }
             if kind == 1.0 { how = "HOLD TO THE WALL, JUMP"; }
             if kind == 2.0 { how = "JUMP, TWICE"; }
             if kind == 5.0 { how = "TAP THE LANTERN: A BAR OF IT"; }
+            if kind == 6.0 { how = "UP, AND TAP THE LANTERN: TWO BARS"; }
         }
         Ui.set_text(World.find("gift-name"), names[kind]);
         Ui.set_text(World.find("gift-what"), what[kind]);

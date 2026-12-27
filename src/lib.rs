@@ -97,6 +97,7 @@ impl Run {
             ("can_coat", f32::from(u8::from(found.coat))),
             ("can_blue", f32::from(u8::from(found.blue))),
             ("can_throw", f32::from(u8::from(found.throw))),
+            ("can_great", f32::from(u8::from(found.great))),
             ("called", f32::from(u8::from(found.fires))),
         ] {
             run.set_board(&format!("Run.{name}"), value);
@@ -116,6 +117,7 @@ impl Run {
             coat: can("coat"),
             blue: can("blue"),
             throw: can("throw"),
+            great: can("great"),
             fires: self.shared("called") > 0.5,
             lit: false,
             friends: false,
