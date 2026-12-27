@@ -7,6 +7,11 @@ const WIDE: number = 80.0;
 // How long the mountain is to be seen going, and how long it is over a step.
 const GOING: number = 95.0;
 const STRIDE: number = 3.4;
+// And past the wood: how long one step takes it, how much of that it is moving,
+// and how far the step is.
+const PACE: number = 3.2;
+const LANDS: number = 0.6;
+const REACH: number = 3.6;
 
 // It has put a foot down, this near.
 event Trod(much: number);
@@ -68,6 +73,7 @@ script Eye {
 
 // The sky and all that stands under it, each strip keeping pace with the camera
 // a little less than the last. It grows with what is seen.
+const GIVES: number = 2.2;
 script Depths {
     @export let middle_y: number = 6.0;
 
@@ -77,9 +83,9 @@ script Depths {
         put("sky", camera.x, camera.y, wide);
         put("weather", camera.x, camera.y, 1.0);
         let grown = max(1.0, Run.seen / 23.0);
-        strip("far", camera.x, camera.y, 0.93, 0.94, grown);
-        strip("mid", camera.x, camera.y, 0.82, 0.88, grown);
-        strip("near", camera.x, camera.y, 0.62, 0.7, grown);
+        strip("far", camera.x, camera.y, 0.93, 0.03, grown);
+        strip("mid", camera.x, camera.y, 0.82, 0.07, grown);
+        strip("near", camera.x, camera.y, 0.62, 0.12, grown);
     }
 
     fn put(name: String, x: number, y: number, size: number) {
@@ -90,14 +96,17 @@ script Depths {
         thing.transform.scale = Vec3(size, size, 1.0);
     }
 
-    fn strip(name: String, x: number, y: number, keeps_x: number, keeps_y: number, size: number) {
-        let shift = x * (1.0 - keeps_x) / size;
+    // What is in the middle of the screen depends on where the camera is and
+    // not on how much it sees, so that looking from further off never slides
+    // the distance along. Up and down it gives a little, and less and less: a
+    // climb is not to turn the whole country over.
+    fn strip(name: String, x: number, y: number, keeps_x: number, gives_y: number, size: number) {
+        let shift = x * (1.0 - keeps_x);
         let layer = World.find(name);
         layer.transform.position.x = x - (shift - floor(shift / WIDE + 0.5) * WIDE) * size;
-        layer.transform.position.y = y + clamp((this.middle_y - y) * (1.0 - keeps_y), -7.0, 7.0) * size;
-        // Never so far that its edge shows.
-        let room = max(0.0, 13.8 * size - Run.seen * 0.5);
-        layer.transform.position.y = clamp(layer.transform.position.y, y - room, y + room);
+        // Never as much as `GIVES`, which is what there is before its edge shows.
+        let give = (this.middle_y - y) * gives_y / GIVES;
+        layer.transform.position.y = y + GIVES * give / sqrt(1.0 + give * give) * size;
         layer.transform.scale = Vec3(size, size, 1.0);
     }
 }
@@ -166,17 +175,38 @@ script Mountain {
             stride(camera, size, dt);
             return;
         }
-        if this.going { this.gone_for = min(1.0, this.gone_for + dt / 14.0); }
-        let t = this.gone_for * this.gone_for * (3.0 - 2.0 * this.gone_for);
         size = size * (1.0 + off * 1.9);
         let trudge = abs(sin(this.off_for / 1.7 * PI)) * off * 2.0 - off * 1.0;
-        // It goes as something that size would: a heave, and a wait.
-        let heave = abs(sin(this.gone_for * PI * 6.0)) * 0.9;
         var along: number = (this.at_x - camera.x) * (1.0 - this.keeps) * size;
         if this.head > 0.0 { along = min(along, Run.seen * Viewport.aspect * 0.5 - (this.head + 3.4) * size); }
-        this.transform.position.x = camera.x + along + this.walks * t;
-        this.transform.position.y = camera.y + (this.low + this.risen + trudge + heave * abs(sign(this.walks))) * size;
+        if this.going { along += past(along, dt); }
+        this.transform.position.x = camera.x + along;
+        this.transform.position.y = camera.y + (this.low + this.risen + trudge) * size;
         this.transform.scale = Vec3(size, size, 1.0);
+    }
+
+    // By, behind the wood, as something that size would go: a foot comes up, and
+    // over, and down, and then for a while it only stands there.
+    fn past(along: number, dt: number) -> number {
+        let before = this.gone_for / PACE;
+        this.gone_for += dt;
+        let t = this.gone_for / PACE;
+        if t * REACH > abs(this.walks) + REACH {
+            this.risen = 0.0;
+            return this.walks;
+        }
+        let part = min(1.0, (t - floor(t)) / LANDS);
+        let gone = (floor(t) + part * part * (3.0 - 2.0 * part)) * REACH * sign(this.walks);
+        this.risen = sin(part * PI) * 1.1;
+        this.transform.rotation_z = sin(part * PI) * 0.02 * cos(floor(t) * PI);
+        if floor(before + 1.0 - LANDS) != floor(t + 1.0 - LANDS) {
+            // It is felt most when it is right behind the trees.
+            let much = 1.0 - 0.75 * min(1.0, abs(along + gone) / 60.0);
+            Run.shake = max(Run.shake, 0.2 + much * 0.35);
+            Audio.play("audio/tread.wav", 0.1 + much * 0.5);
+            Trod.emit(much * 0.6);
+        }
+        return gone;
     }
 
     // Off through the wood, and the ridge, a step at a time. What it treads on
