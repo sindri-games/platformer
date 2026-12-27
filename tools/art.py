@@ -10,6 +10,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 import dog
+import foes
 import gates
 import quilt
 import stoker
@@ -883,6 +884,9 @@ def everything(levels, fonts):
     sheet("cinder", cinder(), [f"burn-{i}" for i in range(6)])
     sheet("coal", coal(), [f"burn-{i}" for i in range(4)])
     sheet("frostling", frostling(), [f"walk-{i}" for i in range(4)])
+    for kind, (image, named) in foes.pictures().items():
+        sheet(kind, image, named)
+    out["owl-bough"] = foes.bough()
     sheet("wisp", wisp(), [f"drift-{i}" for i in range(4)])
     sheet("small", small_things(), ["grass-0", "grass-1", "grass-2", "bush", "crystal-0", "crystal-1", "valve", "boulder", "flower-0", "flower-1", "turf"])
     out.update({"heart": heart(), "toadstool": toadstool(), "ice": ice_block(),

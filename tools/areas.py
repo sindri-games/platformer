@@ -5,6 +5,7 @@ import numpy as np
 
 import alive
 import dog
+import foes
 import gates
 import land
 import quilt
@@ -204,6 +205,52 @@ def area_scene(level, areas):
     return scene(level.name, out)
 
 
+def small_one(i, f):
+    """One of those that belong to a place."""
+    kind, (x, y), more = f["kind"], f["at"], f["more"]
+    if kind == "mirrored":  # the hare, in the ice
+        look = {**sprite("cold-hare.png#idle-0", 2, 2, 5, oy=1 - PX, tint=[0.7, 0.92, 1, 0]), **clips("idle", idle=([f"idle-{k}" for k in range(4)], 0.2), run=([f"run-{k}" for k in range(8)], 0.06), jump=(["jump"], 1))}
+        return [thing(f"mirrored-{i}", {**look, **script("foes", "Mirrored", middle=x, range=more[0]), **flecks("speck-shard", max=80, speed=6, offset=[0, 0.8], gravity=[0, -12], size=0.34, colors=FROST)}, x, y)]
+    (w, h), doing = foes.LOOK[kind]
+    first = next(iter(doing))
+    look = {**sprite(f"{kind}.png#{first}-0", w * PX, h * PX, 4, oy=(h / 2 - 1) * PX, color_transform={"multiply": [1, 1, 1, 1], "offset": [0, 0, 0, 0]}),
+            **clips(first, **{d: ([f"{d}-{k}" for k in range(many)], foes.PACE.get(d, 0.2)) for d, many in doing.items()})}
+    shards = flecks("speck-shard", max=60, speed=5, offset=[0, 0.6], gravity=[0, -12], size=0.3, colors=FROST)
+    name = f"{kind}-{i}"
+    if kind == "heap":
+        return [thing(name, {**look, **shards, **script("foes", "Heap", range=more[0])}, x, y)]
+    if kind == "hanger":
+        look["sindri.sprite"]["offset"][1] = -h / 2 * PX
+        return [thing(name, {**look, **shards, **script("foes", "Hanger", floor_y=more[0])}, x, y)]
+    if kind == "clinker":
+        sparks = flecks(glow=True, max=60, speed=5, offset=[0, 0.5], gravity=[0, -9], size=0.22)
+        return [thing(name, {**look, **sparks, **light((1.0, 0.56, 0.28), 0.5, 2.2, 0.4), **script("foes", "Clinker", range=more[0])}, x, y)]
+    if kind == "sack":
+        flour = flecks("speck-puff", max=90, speed=7, lifetime=0.7, offset=[0, 0.6], drag=3, gravity=[0, -1], size=0.7, size_end=0.2, colors=[[1, 0.86, 0.6, 1], [0.95, 0.9, 0.85, 0]])
+        return [thing(name, {**look, **flour, **script("foes", "Sack", range=more[0])}, x, y)]
+    if kind == "owl":
+        feathers = flecks("speck-puff", max=40, speed=3, lifetime=0.9, offset=[0, 0.4], gravity=[0, -2], drag=2, size=0.24, colors=DUST)
+        look["sindri.sprite"]["layer"] = 5
+        return [thing(f"{name}-bough", sprite("owl-bough.png", 34 * PX, 10 * PX, -1, oy=-3 * PX), x, y),
+                thing(name, {**look, **feathers, **light((1.0, 0.85, 0.5), 0.3, 1.8, 0.8), **script("foes", "Owl", range=more[0])}, x, y)]
+    if kind == "cat":
+        return [thing(name, {**look, **shards, **script("foes", "Cat", left=more[0], right=more[1])}, x, y)]
+    if kind == "goat":
+        snow = flecks("speck-puff", max=60, speed=4, lifetime=0.6, direction=90, spread=130, offset=[0, 0.3], gravity=[0, -5], size=0.3, size_end=0.1, colors=DUST)
+        return [thing(name, {**look, **snow, **script("foes", "Goat", left=more[0], right=more[1])}, x, y)]
+    if kind == "kite":
+        look["sindri.sprite"]["offset"][1] = -0.6
+        return [thing(f"{name}-string", sprite("white.png", 1, PX, 3, tint=[0.8, 0.85, 1, 0.55]), x, y),
+                thing(name, {**look, **shards, **script("foes", "Kite", range=more[0], string=f"{name}-string")}, x, y)]
+    if kind == "coat":
+        look["sindri.sprite"].update({"offset": [0, -h / 2 * PX], "layer": -1})
+        return [thing(name, {**look, **flecks("speck-puff", max=40, speed=2.4, lifetime=0.8, offset=[0, -1.2], size=0.24, colors=DUST), **script("foes", "Coat")}, x, y)]
+    look["sindri.sprite"]["layer"] = 3
+    look["sindri.sprite"]["offset"][1] = 0
+    return [thing(name, {**look, **script("foes", "Pike", left=more[0], right=more[1], ice=f"{name}-ice")}, x, y),
+            thing(f"{name}-ice", flecks("speck-shard", max=80, shape="box", shape_size=[1.6, 0.1], direction=90, spread=70, speed=6, gravity=[0, -14], size=0.3, colors=FROST), x, y)]
+
+
 def met(level):
     """What helps, what hurts, and what is there to be found."""
     out = []
@@ -221,6 +268,10 @@ def met(level):
         out.append(thing(f"{kind}-{i}", {**sprite(f"{kind}.png#{frames[0]}", *size, 4, oy=lift), **clips("go", go=(frames, 0.13)), **extra,
                                          **script("things", "Foe", to_x=f["dx"], to_y=f["dy"], period=round(f["period"], 5), phase=f["phase"], walks=f["walks"]),
                                          **flecks("speck-shard", speed=5, gravity=[0, -12], size=0.34, colors=FROST)}, f["x"], f["y"]))
+    for i, f in enumerate(level.small):
+        out += small_one(i, f)
+        if f["after"]:
+            out.append(thing(f"later-{i}", script("foes", "Later", of=f"{f['kind']}-{i}", after=f["after"])))
     for i, (x, y, a, b) in enumerate(level.draughts):
         out.append(thing(f"draught-{i}", {**sprite("white.png", a, b, 3, unlit=True, shader="shaders/draught.wgsl", shader_params=[a, b, 0, 0]), **script("things", "Draught", half_w=a / 2, half_h=b / 2)}, x + a / 2, y + b / 2))
     for i, (x, y) in enumerate(level.cinders):

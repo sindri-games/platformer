@@ -49,6 +49,15 @@ mountain has stood, each FROM TO Y, trodden down to ice.
     until FLAG X Y WIDTH HEIGHT TEXT        the same, but not once it has
     view X Y WIDTH HEIGHT SIZE [UP]         how much is seen from here, in tiles from top to bottom
     dog yard X Y LEFT RIGHT POST            the miller's dog, as far as it goes, and what it is tied to; `dog hearth X Y` once home
+    foe KIND X Y [MORE] [found_X]            one of those that belong to a place, by its feet, from the start or once found_X
+                                            has been saved; `foes.decay` has what they do:
+                                            heap, clinker, sack X Y RANGE, as far as it goes either way
+                                            hanger X Y FLOOR, by what it hangs from, over that floor
+                                            owl X Y RANGE, where it sits, and how far it hears
+                                            pike, cat, goat X Y LEFT RIGHT, and as far as they go; a pike is under the ice at Y
+                                            mirrored X Y RANGE, where the two hares meet, and how far off the other is seen
+                                            kite X Y RANGE, by the foot of its string
+                                            coat X Y, by its peg
     howl X Y WIDTH HEIGHT LOUD              where the miller's dog is heard, for as long as it is left out there
     quilt LEFT RIGHT X Y                    the quilt, as far as it goes, and the beds it belongs on
     stoker LEFT RIGHT X Y                   the stoker, as far as it goes, and where it stood its shift
@@ -164,6 +173,7 @@ class Level:
     storms: list = field(default_factory=list)
     guides: list = field(default_factory=list)
     howls: list = field(default_factory=list)
+    small: list = field(default_factory=list)
     quilted: list = field(default_factory=list)
     stoked: list = field(default_factory=list)
     gathered: list = field(default_factory=list)
@@ -459,6 +469,8 @@ def standing(level, words):
         level.dreams.append(num(0, 1, 2))
     elif kind == "storm":
         level.storms.append(num(0, 1, 2, 3))
+    elif kind == "foe":
+        level.small.append(dict(kind=rest[0], at=num(1, 2), more=[float(n) for n in rest[3:] if n[0] != "f"], after=rest[-1] if rest[-1][0] == "f" else ""))
     elif kind == "howl":
         level.howls.append(num(0, 1, 2, 3, 4))
     elif kind == "guide":

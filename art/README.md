@@ -93,3 +93,9 @@ anything that takes time: `assets/scripts/shell.decay` lists what there is, and
 the areas are numbered there.
 
     --steps "save:found_dash=true save:hearth_6=true place:hare=61,6.43 wait:9 shot:lit"
+
+## `awake/`: for later
+
+The people of the memories, with faces. The game does not use these yet, and the
+build does not look here. Everywhere they are only remembered they stay blank:
+that is what is lonely about them. These are for when they look back.

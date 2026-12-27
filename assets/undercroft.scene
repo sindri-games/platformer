@@ -11185,6 +11185,846 @@
    }
   },
   {
+   "id": "coat-0",
+   "name": "coat-0",
+   "transform_3d": {
+    "position": [
+     50.0,
+     11.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/coat.png#hang-0",
+     "size": [
+      2.75,
+      2.75
+     ],
+     "offset": [
+      0,
+      -1.375
+     ],
+     "layer": -1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "hang": {
+       "frames": [
+        "hang-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "stir": {
+       "frames": [
+        "stir-0",
+        "stir-1"
+       ],
+       "seconds_per_frame": 0.1,
+       "looping": true
+      },
+      "hug": {
+       "frames": [
+        "hug-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "warm": {
+       "frames": [
+        "warm-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      }
+     },
+     "playing": "hang",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 40,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 2.4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.24,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      -1.2
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/foes.decay",
+     "script": "Coat",
+     "properties": {}
+    }
+   }
+  },
+  {
+   "id": "coat-1",
+   "name": "coat-1",
+   "transform_3d": {
+    "position": [
+     104.0,
+     11.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/coat.png#hang-0",
+     "size": [
+      2.75,
+      2.75
+     ],
+     "offset": [
+      0,
+      -1.375
+     ],
+     "layer": -1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "hang": {
+       "frames": [
+        "hang-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "stir": {
+       "frames": [
+        "stir-0",
+        "stir-1"
+       ],
+       "seconds_per_frame": 0.1,
+       "looping": true
+      },
+      "hug": {
+       "frames": [
+        "hug-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "warm": {
+       "frames": [
+        "warm-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      }
+     },
+     "playing": "hang",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 40,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 2.4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.24,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      -1.2
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/foes.decay",
+     "script": "Coat",
+     "properties": {}
+    }
+   }
+  },
+  {
+   "id": "coat-2",
+   "name": "coat-2",
+   "transform_3d": {
+    "position": [
+     128.0,
+     11.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/coat.png#hang-0",
+     "size": [
+      2.75,
+      2.75
+     ],
+     "offset": [
+      0,
+      -1.375
+     ],
+     "layer": -1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "hang": {
+       "frames": [
+        "hang-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "stir": {
+       "frames": [
+        "stir-0",
+        "stir-1"
+       ],
+       "seconds_per_frame": 0.1,
+       "looping": true
+      },
+      "hug": {
+       "frames": [
+        "hug-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "warm": {
+       "frames": [
+        "warm-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      }
+     },
+     "playing": "hang",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 40,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 2.4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.24,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      -1.2
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/foes.decay",
+     "script": "Coat",
+     "properties": {}
+    }
+   }
+  },
+  {
+   "id": "coat-3",
+   "name": "coat-3",
+   "transform_3d": {
+    "position": [
+     152.0,
+     11.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/coat.png#hang-0",
+     "size": [
+      2.75,
+      2.75
+     ],
+     "offset": [
+      0,
+      -1.375
+     ],
+     "layer": -1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "hang": {
+       "frames": [
+        "hang-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "stir": {
+       "frames": [
+        "stir-0",
+        "stir-1"
+       ],
+       "seconds_per_frame": 0.1,
+       "looping": true
+      },
+      "hug": {
+       "frames": [
+        "hug-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "warm": {
+       "frames": [
+        "warm-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      }
+     },
+     "playing": "hang",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 40,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 2.4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.24,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      -1.2
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/foes.decay",
+     "script": "Coat",
+     "properties": {}
+    }
+   }
+  },
+  {
+   "id": "coat-4",
+   "name": "coat-4",
+   "transform_3d": {
+    "position": [
+     198.0,
+     34.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/coat.png#hang-0",
+     "size": [
+      2.75,
+      2.75
+     ],
+     "offset": [
+      0,
+      -1.375
+     ],
+     "layer": -1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "hang": {
+       "frames": [
+        "hang-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "stir": {
+       "frames": [
+        "stir-0",
+        "stir-1"
+       ],
+       "seconds_per_frame": 0.1,
+       "looping": true
+      },
+      "hug": {
+       "frames": [
+        "hug-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "warm": {
+       "frames": [
+        "warm-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      }
+     },
+     "playing": "hang",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 40,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 2.4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.24,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      -1.2
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/foes.decay",
+     "script": "Coat",
+     "properties": {}
+    }
+   }
+  },
+  {
+   "id": "coat-5",
+   "name": "coat-5",
+   "transform_3d": {
+    "position": [
+     210.0,
+     34.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/coat.png#hang-0",
+     "size": [
+      2.75,
+      2.75
+     ],
+     "offset": [
+      0,
+      -1.375
+     ],
+     "layer": -1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "hang": {
+       "frames": [
+        "hang-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "stir": {
+       "frames": [
+        "stir-0",
+        "stir-1"
+       ],
+       "seconds_per_frame": 0.1,
+       "looping": true
+      },
+      "hug": {
+       "frames": [
+        "hug-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "warm": {
+       "frames": [
+        "warm-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      }
+     },
+     "playing": "hang",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 40,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 2.4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.24,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      -1.2
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/foes.decay",
+     "script": "Coat",
+     "properties": {}
+    }
+   }
+  },
+  {
    "id": "cinder-0",
    "name": "cinder-0",
    "transform_3d": {

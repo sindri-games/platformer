@@ -137,11 +137,13 @@ impl Run {
     }
 
     /// Plays a visit's route, as `cargo run --bin solve` wrote it down, from
-    /// wherever the run has just arrived.
+    /// wherever the run has just arrived. It is played blind, so those that
+    /// look up at the hare are asleep for it.
     ///
     /// # Panics
     /// If there is no such route, or the hare is hurt on the way.
     pub fn play(&mut self, visit: usize) {
+        self.set_board("Small.asleep", 1.0);
         let path = project().join(format!("tests/routes/visit-{visit}.txt"));
         for (steps, pad) in solver::read(&std::fs::read_to_string(path).expect("a route")) {
             for _ in 0..steps {

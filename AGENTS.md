@@ -37,6 +37,15 @@ how it is made.
   everything there keeps one breath, `BREATH` in `tools/levels.py`, `BREATHS` in
   `peak.decay` and again in `src/sim.rs`, and each of the three helpers has a
   way round for whoever left them frozen. `journey.txt` goes up both ways.
+- **Each place has its own small enemies.** `assets/scripts/foes.decay` is what
+  they do, `tools/foes.py` their pictures, `foe` in `levels/*.txt` where they are.
+  Each was doing something when it froze, tells what it is about to do before it
+  does it, and is warmed, never killed. Recorded routes are walked with them
+  asleep (`Small.asleep`), so every new kind needs its own test in
+  `tests/the_small_ones.rs`: that it warns, and that it can be passed or warmed.
+  Never one where the hare arrives.
+- **The people of the memories have no faces.** `art/awake/` keeps drawn ones for
+  when they look back.
 - Between two kinds of place there is a stretch that is neither, laid across the
   border: `meets` in `levels/`, said on both sides. It goes from all of one to all
   of the other, half and half at the way through, in one pattern. A way up or

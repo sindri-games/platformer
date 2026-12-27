@@ -8738,6 +8738,318 @@
    }
   },
   {
+   "id": "pike-0",
+   "name": "pike-0",
+   "transform_3d": {
+    "position": [
+     55.0,
+     35.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/pike.png#swim-0",
+     "size": [
+      1.75,
+      3.25
+     ],
+     "offset": [
+      0.0,
+      0
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "swim": {
+       "frames": [
+        "swim-0",
+        "swim-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "leap": {
+       "frames": [
+        "leap-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      }
+     },
+     "playing": "swim",
+     "speed": 1
+    },
+    "sindri.script": {
+     "source": "scripts/foes.decay",
+     "script": "Pike",
+     "properties": {
+      "left": 27.0,
+      "right": 81.0,
+      "ice": "pike-0-ice"
+     }
+    }
+   }
+  },
+  {
+   "id": "pike-0-ice",
+   "name": "pike-0-ice",
+   "transform_3d": {
+    "position": [
+     55.0,
+     35.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-shard.png",
+     "rate": 0,
+     "max": 80,
+     "lifetime": 0.5,
+     "lifetime_spread": 0.4,
+     "speed": 6,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 70,
+     "shape": "box",
+     "shape_size": [
+      1.6,
+      0.1
+     ],
+     "gravity": [
+      0,
+      -14
+     ],
+     "drag": 1.5,
+     "size": 0.3,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.7,
+       0.9,
+       1,
+       0.9
+      ],
+      [
+       0.4,
+       0.65,
+       0.9,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "pike-1",
+   "name": "pike-1",
+   "transform_3d": {
+    "position": [
+     118.0,
+     35.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/pike.png#swim-0",
+     "size": [
+      1.75,
+      3.25
+     ],
+     "offset": [
+      0.0,
+      0
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "swim": {
+       "frames": [
+        "swim-0",
+        "swim-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "leap": {
+       "frames": [
+        "leap-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      }
+     },
+     "playing": "swim",
+     "speed": 1
+    },
+    "sindri.script": {
+     "source": "scripts/foes.decay",
+     "script": "Pike",
+     "properties": {
+      "left": 87.0,
+      "right": 149.0,
+      "ice": "pike-1-ice"
+     }
+    }
+   }
+  },
+  {
+   "id": "pike-1-ice",
+   "name": "pike-1-ice",
+   "transform_3d": {
+    "position": [
+     118.0,
+     35.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-shard.png",
+     "rate": 0,
+     "max": 80,
+     "lifetime": 0.5,
+     "lifetime_spread": 0.4,
+     "speed": 6,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 70,
+     "shape": "box",
+     "shape_size": [
+      1.6,
+      0.1
+     ],
+     "gravity": [
+      0,
+      -14
+     ],
+     "drag": 1.5,
+     "size": 0.3,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.7,
+       0.9,
+       1,
+       0.9
+      ],
+      [
+       0.4,
+       0.65,
+       0.9,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  {
    "id": "cinder-0",
    "name": "cinder-0",
    "transform_3d": {
