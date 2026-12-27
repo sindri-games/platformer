@@ -8,10 +8,10 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 
 | Picture | One frame | Frames | Keeps | Seen in | |
 |---|---|---|---|---|---|
-| bellwood-far | 1280×448 | 1 | size | The Bell Wood | **by hand**  |
-| bellwood-mid | 1280×448 | 1 | size | The Bell Wood | **by hand**  |
-| bellwood-near | 1280×448 | 1 | size | The Bell Wood | **by hand**  |
-| bellwood-sky | 640×400 | 1 | size | The Bell Wood | **by hand**  |
+| bellwood-far | 1280×448 | 1 | size | The Lamp Road, The Bell Wood, Hearthwick | **by hand**  |
+| bellwood-mid | 1280×448 | 1 | size | The Lamp Road, The Bell Wood, Hearthwick | **by hand**  |
+| bellwood-near | 1280×448 | 1 | size | The Lamp Road, The Bell Wood, Hearthwick | **by hand**  |
+| bellwood-sky | 640×400 | 1 | size | The Lamp Road, The Bell Wood, Hearthwick | **by hand**  |
 | caves-far | 1280×448 | 1 | size | Glass Hollow | **by hand**  |
 | caves-mid | 1280×448 | 1 | size | Glass Hollow | **by hand**  |
 | caves-near | 1280×448 | 1 | size | Glass Hollow | **by hand**  |
@@ -20,10 +20,10 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | drip-mid | 1280×448 | 1 | size | The Long Drip | **by hand**  |
 | drip-near | 1280×448 | 1 | size | The Long Drip | **by hand**  |
 | drip-sky | 640×400 | 1 | size | The Long Drip | **by hand**  |
-| frostwood-far | 1280×448 | 1 | size | The Crossing, The Icebound Mill | **by hand**  |
-| frostwood-mid | 1280×448 | 1 | size | The Crossing, The Icebound Mill | **by hand**  |
-| frostwood-near | 1280×448 | 1 | size | The Crossing, The Icebound Mill | **by hand**  |
-| frostwood-sky | 640×400 | 1 | size | The Crossing, The Icebound Mill | **by hand**  |
+| frostwood-far | 1280×448 | 1 | size | The Crossing, The Icebound Mill, The Last Hearth | **by hand**  |
+| frostwood-mid | 1280×448 | 1 | size | The Crossing, The Icebound Mill, The Last Hearth | **by hand**  |
+| frostwood-near | 1280×448 | 1 | size | The Crossing, The Icebound Mill, The Last Hearth | **by hand**  |
+| frostwood-sky | 640×400 | 1 | size | The Crossing, The Icebound Mill, The Last Hearth | **by hand**  |
 | lake-far | 1280×448 | 1 | size | Still Water |  |
 | lake-mid | 1280×448 | 1 | size | Still Water |  |
 | lake-near | 1280×448 | 1 | size | Still Water |  |
@@ -32,38 +32,38 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | meadow-mid | 1280×448 | 1 | size | Where It Lay |  |
 | meadow-near | 1280×448 | 1 | size | Where It Lay |  |
 | meadow-sky | 640×400 | 1 | size | Where It Lay |  |
-| peak-far | 1280×448 | 1 | size | The Last Hearth |  |
-| peak-mid | 1280×448 | 1 | size | The Last Hearth |  |
-| peak-near | 1280×448 | 1 | size | The Last Hearth |  |
-| peak-sky | 640×400 | 1 | size | The Last Hearth |  |
-| snowfield-far | 1280×448 | 1 | size | The Keeper's House, The Lamp Road, the ending page, the pause page, the settings page | **by hand**  |
-| snowfield-mid | 1280×448 | 1 | size | The Keeper's House, The Lamp Road, the ending page, the pause page, the settings page | **by hand**  |
-| snowfield-near | 1280×448 | 1 | size | The Keeper's House, The Lamp Road, the ending page, the pause page, the settings page | **by hand**  |
-| snowfield-sky | 640×400 | 1 | size | The Keeper's House, The Lamp Road, the ending page, the pause page, the settings page | **by hand**  |
+| peak-far | 1280×448 | 1 | size | The Crossing, The Last Hearth |  |
+| peak-mid | 1280×448 | 1 | size | The Crossing, The Last Hearth |  |
+| peak-near | 1280×448 | 1 | size | The Crossing, The Last Hearth |  |
+| peak-sky | 640×400 | 1 | size | The Crossing, The Last Hearth |  |
+| snowfield-far | 1280×448 | 1 | size | The Keeper's House, The Lamp Road, The Bell Wood, the ending page, the pause page, the settings page | **by hand**  |
+| snowfield-mid | 1280×448 | 1 | size | The Keeper's House, The Lamp Road, The Bell Wood, the ending page, the pause page, the settings page | **by hand**  |
+| snowfield-near | 1280×448 | 1 | size | The Keeper's House, The Lamp Road, The Bell Wood, the ending page, the pause page, the settings page | **by hand**  |
+| snowfield-sky | 640×400 | 1 | size | The Keeper's House, The Lamp Road, The Bell Wood, the ending page, the pause page, the settings page | **by hand**  |
 | torn-far | 1280×448 | 1 | size | First Frost | **by hand**  |
 | torn-mid | 1280×448 | 1 | size | First Frost | **by hand**  |
 | torn-near | 1280×448 | 1 | size | First Frost | **by hand**  |
 | torn-sky | 640×400 | 1 | size | First Frost | **by hand**  |
-| undercroft-far | 1280×448 | 1 | size | The Undercroft |  |
-| undercroft-mid | 1280×448 | 1 | size | The Undercroft |  |
-| undercroft-near | 1280×448 | 1 | size | The Undercroft |  |
-| undercroft-sky | 640×400 | 1 | size | The Undercroft |  |
-| village-far | 1280×448 | 1 | size | Hearthwick | **by hand**  |
-| village-mid | 1280×448 | 1 | size | Hearthwick | **by hand** comes with village-mid-lit, village-mid-smoke |
-| village-mid-lit | 1280×448 | 1 | size | Hearthwick | **by hand** comes with village-mid, village-mid-smoke |
-| village-mid-smoke | 1280×448 | 1 | size | Hearthwick | **by hand** comes with village-mid, village-mid-lit |
-| village-near | 1280×448 | 1 | size | Hearthwick | **by hand** comes with village-near-lit, village-near-smoke |
-| village-near-lit | 1280×448 | 1 | size | Hearthwick | **by hand** comes with village-near, village-near-smoke |
-| village-near-smoke | 1280×448 | 1 | size | Hearthwick | **by hand** comes with village-near, village-near-lit |
-| village-sky | 640×400 | 1 | size | Hearthwick | **by hand**  |
-| watch-far | 1280×448 | 1 | size | The Long Watch | **by hand**  |
-| watch-mid | 1280×448 | 1 | size | The Long Watch | **by hand**  |
-| watch-near | 1280×448 | 1 | size | The Long Watch | **by hand**  |
-| watch-sky | 640×400 | 1 | size | The Long Watch | **by hand**  |
-| works-far | 1280×448 | 1 | size | Cold Works | **by hand**  |
-| works-mid | 1280×448 | 1 | size | Cold Works | **by hand**  |
-| works-near | 1280×448 | 1 | size | Cold Works | **by hand**  |
-| works-sky | 640×400 | 1 | size | Cold Works | **by hand**  |
+| undercroft-far | 1280×448 | 1 | size | Glass Hollow, The Undercroft |  |
+| undercroft-mid | 1280×448 | 1 | size | Glass Hollow, The Undercroft |  |
+| undercroft-near | 1280×448 | 1 | size | Glass Hollow, The Undercroft |  |
+| undercroft-sky | 640×400 | 1 | size | Glass Hollow, The Undercroft |  |
+| village-far | 1280×448 | 1 | size | The Bell Wood, Hearthwick, The Long Watch | **by hand**  |
+| village-mid | 1280×448 | 1 | size | The Bell Wood, Hearthwick, The Long Watch | **by hand** comes with village-mid-lit, village-mid-smoke |
+| village-mid-lit | 1280×448 | 1 | size | The Bell Wood, Hearthwick, The Long Watch | **by hand** comes with village-mid, village-mid-smoke |
+| village-mid-smoke | 1280×448 | 1 | size | The Bell Wood, Hearthwick, The Long Watch | **by hand** comes with village-mid, village-mid-lit |
+| village-near | 1280×448 | 1 | size | The Bell Wood, Hearthwick, The Long Watch | **by hand** comes with village-near-lit, village-near-smoke |
+| village-near-lit | 1280×448 | 1 | size | The Bell Wood, Hearthwick, The Long Watch | **by hand** comes with village-near, village-near-smoke |
+| village-near-smoke | 1280×448 | 1 | size | The Bell Wood, Hearthwick, The Long Watch | **by hand** comes with village-near, village-near-lit |
+| village-sky | 640×400 | 1 | size | The Bell Wood, Hearthwick, The Long Watch | **by hand**  |
+| watch-far | 1280×448 | 1 | size | Hearthwick, The Long Watch | **by hand**  |
+| watch-mid | 1280×448 | 1 | size | Hearthwick, The Long Watch | **by hand**  |
+| watch-near | 1280×448 | 1 | size | Hearthwick, The Long Watch | **by hand**  |
+| watch-sky | 640×400 | 1 | size | Hearthwick, The Long Watch | **by hand**  |
+| works-far | 1280×448 | 1 | size | The Long Drip, Cold Works | **by hand**  |
+| works-mid | 1280×448 | 1 | size | The Long Drip, Cold Works | **by hand**  |
+| works-near | 1280×448 | 1 | size | The Long Drip, Cold Works | **by hand**  |
+| works-sky | 640×400 | 1 | size | The Long Drip, Cold Works | **by hand**  |
 
 ## What moves, and what does something
 

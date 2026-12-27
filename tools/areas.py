@@ -94,20 +94,60 @@ def world(region):
     ]
 
 
-def sky(region, x=0.0, y=0.0, falling=12, behind=""):
-    region = SKY.get(region, region)
-    behind = behind or region
-    out = [thing("sky", sprite(f"{behind}-sky.png", 40, 25, -40, unlit=True), x, y)]
-    for layer, strip in zip((-30, -28, -26), ("far", "mid", "near")):
-        out.append(thing(strip, {}, x, y))
+# From the bottom: the sky, the far hills, the mountain, and what is nearer. Over each of them is what there is of the next place.
+LAYER = {"sky": -40, "far": -33, "mountain": -31, "mid": -29, "near": -25}
+MOON = {"snowfield": (5.0, 3.3, 1.88), "bellwood": (-0.56, 3.69, 2.0), "village": (-4.0, 2.3, 2.2), "watch": (-6.94, 2.44, 1.84)}  # from the middle of the picture, and half as wide as it is
+
+
+def distance(behind, name="", over=0, x=0.0, y=0.0, **more):
+    """A sky and the three strips that stand under it, each three times over, side by side."""
+    out = [thing(f"{name}sky", sprite(f"{behind}-sky.png", 40, 25, LAYER["sky"] + over, unlit=True, **(more if name else {})), x, y)]
+    for strip in ("far", "mid", "near"):
+        out.append(thing(name + strip, {}, x, y))
         for i in (-1, 0, 1):
-            out.append(thing(f"{strip}-{i + 1}", sprite(f"{behind}-{strip}.png", 80.02, 28, layer, ox=i * 80, unlit=True), parent=strip))
-    if region == "village":  # its windows, and what comes out of its chimneys, once there is a fire under them
-        for strip, layer in (("mid", -27), ("near", -25)):
+            out.append(thing(f"{name}{strip}-{i + 1}", sprite(f"{behind}-{strip}.png", 80.02, 28, LAYER[strip] + over * 2 - (over and strip == "far"), ox=i * 80, unlit=True, **more), parent=name + strip))
+    if behind == "village":  # its windows, and what comes out of its chimneys, once there is a fire under them
+        for strip in ("mid", "near"):
             for what in ("lit", "smoke"):
                 for i in (-1, 0, 1):
-                    out.append(thing(f"{strip}-{what}-{i + 1}", sprite(f"{region}-{strip}-{what}.png", 80.02, 28, layer, ox=i * 80, unlit=True, tint=[1, 1, 1, 0]), parent=strip))
+                    out.append(thing(f"{name}{strip}-{what}-{i + 1}", sprite(f"{behind}-{strip}-{what}.png", 80.02, 28, LAYER[strip] + over * 2 + 1, ox=i * 80, unlit=True, tint=[1, 1, 1, 0], **more), parent=name + strip))
+    return out
+
+
+def sky(region, x=0.0, y=0.0, falling=12, behind="", **more):
+    region = SKY.get(region, region)
+    out = distance(behind or region, x=x, y=y, **more)
     out.append(thing("weather", flecks("speck-spark" if region in ("caves", "works", "lake") else "speck-puff", playing=True, drag=0, layer=falling, glow=True, **WEATHER[region]), x, y))
+    return out
+
+
+def middle_of(level):
+    """How high the camera is when the distance stands as it was drawn."""
+    return level.height / 2 if level.region in UNDER else next(iter(level.braziers), level.hearth or (0, level.height / 2))[1] + 2.0
+
+
+def open_ways(level):
+    """The ways out to the side with the distance behind them, and not a wall, that lead to where it is another."""
+    for m in level.meets:
+        e = way_to(level, m)
+        x = 0.5 if e["side"] == "left" else level.width - 0.5
+        if e["side"] in ("left", "right") and not any(a <= x < a + w and b <= e["low"] + 1 < b + h for a, b, w, h in level.rooms + level.hollows):
+            yield m, e
+
+
+def beyond(level, areas):
+    """What the next place has behind it, by the way there."""
+    out = []
+    for i, (m, e) in enumerate(open_ways(level)):
+        there = next(a for a in areas if a.slug == m["to"])
+        (x, y), (tx, ty) = level.corner, there.corner
+        if there.sky == "village":
+            out.append(thing(f"beyond-{i}-windows", script("alive", "Windows", whose=f"beyond-{i}-")))
+        moon, other = MOON.get(level.region), MOON.get(there.region)
+        moon, other = (moon, other) if moon and other else ((0, 0, 1), (0, 0, 1))
+        out += distance(SKY.get(there.sky, there.sky), f"beyond-{i}-", 1, 0, -400, shader="shaders/beyond.wgsl", shader_params=[0, 0, 0, 2])
+        out.append(thing(f"beyond-{i}", script("sights", "Beyond", index=i, lights=1 if level.sky == "village" else 2 if there.sky == "village" else 0, at_x=0 if e["side"] == "left" else level.width, at_y=(e["low"] + e["high"]) / 2, toward=-1 if e["side"] == "left" else 1,
+                                              off_x=x - tx, off_y=y - ty, middle_y=middle_of(there), moon_x=moon[0], moon_y=moon[1], moon_r=moon[2], other_x=other[0], other_y=other[1], other_r=other[2])))
     return out
 
 
@@ -115,17 +155,17 @@ def mountain(slug, x=0.0, y=0.0, still=False):
     how = MOUNTAIN[slug]
     wide = how["wide"]
     k = wide / 736
-    parts = sprite("mountain.png", wide, 432 * k, -29, unlit=True, tint=how.get("tint", [1, 1, 1, 1]))
+    parts = sprite("mountain.png", wide, 432 * k, LAYER["mountain"], unlit=True, tint=how.get("tint", [1, 1, 1, 1]))
     if slug == "watch":
         parts.update(flecks("speck-puff", rate=0, max=400, lifetime=3.2, speed=2.2, direction=270, spread=70, shape="box", shape_size=[24, 9], gravity=[0, -2.4], drag=0.4, size=0.26, size_end=0.42, layer=-27, colors=[[0.85, 0.9, 1, 0.9], [0.7, 0.76, 0.95, 0]]))
     if not still:
         parts.update(script("sights", "Mountain", at_x=how["at_x"], low=how["low"], walks=how.get("walks", 0), after=how.get("after", False), strides=how.get("strides", False), **({"head": how["head"]} if "head" in how else {})))
     tint = how.get("tint", [1, 1, 1, 1])
     mist = [a * b for a, b in zip((0.2747, 0.3325, 0.5520, 1), tint)]  # the colour of its foot, which goes on down
-    out = [thing("mountain", parts, x, y), thing("mountain-foot", sprite("white.png", wide * 0.96, 16, -29, unlit=True, tint=mist), 0, -216 * k - 8 + 0.1, parent="mountain")]
+    out = [thing("mountain", parts, x, y), thing("mountain-foot", sprite("white.png", wide * 0.96, 16, LAYER["mountain"], unlit=True, tint=mist), 0, -216 * k - 8 + 0.1, parent="mountain")]
     if slug in ("watch", "frost", "crossing", "mill"):
         for i, along in enumerate((438, 464)):
-            out.append(thing(f"eye-{i}", sprite("eye.png", wide * 0.04, wide * 0.02, -28, unlit=True, tint=[1, 1, 1, 0]), (along - 368) * k, (232 - 216) * k, parent="mountain"))
+            out.append(thing(f"eye-{i}", sprite("eye.png", wide * 0.04, wide * 0.02, LAYER["mountain"] + 1, unlit=True, tint=[1, 1, 1, 0]), (along - 368) * k, (232 - 216) * k, parent="mountain"))
     return out
 
 
@@ -143,9 +183,8 @@ def area_scene(level, areas):
     # The hare is first, so that everything else sees where it is this step.
     out = [*hare(level), camera([w, outdoors])]
     out[-1]["components"]["sindri.camera"]["vertical_size"] = 13
-    out += [*world(region), *sky(region, falling=8 if region in UNDER else -12 if dug else 12, behind=SKY.get(level.sky, level.sky))]  # it does not snow indoors
-    middle = h / 2 if region in UNDER else next(iter(level.braziers), level.hearth or (0, h / 2))[1] + 2.0
-    out.append(thing("depths", script("sights", "Depths", middle_y=middle)))
+    out += [*world(region), *sky(region, falling=8 if region in UNDER else -12 if dug else 12, behind=SKY.get(level.sky, level.sky), **({"shader": "shaders/beyond.wgsl", "shader_params": [0, 0, 0, 0]} if any(open_ways(level)) else {})), *beyond(level, areas)]  # it does not snow indoors
+    out.append(thing("depths", script("sights", "Depths", middle_y=middle_of(level))))
     if level.slug in MOUNTAIN:
         out += mountain(level.slug)
     out.append(thing("eye", script("sights", "Eye")))

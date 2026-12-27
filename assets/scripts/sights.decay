@@ -77,38 +77,142 @@ const GIVES: number = 2.2;
 script Depths {
     @export let middle_y: number = 6.0;
 
+    fn start() {
+        Run.sky_x = 0.0;
+        Run.sky_y = 0.0;
+        Run.sky_size = 1.0;
+    }
+
     fn update(dt: number) {
         let camera = World.find("Camera").transform.position;
         let wide = max(1.0, Run.seen / 16.0);
-        put("sky", camera.x, camera.y, wide);
+        put("sky", camera.x + Run.sky_x * wide, camera.y + Run.sky_y * wide, wide * Run.sky_size);
         put("weather", camera.x, camera.y, 1.0);
         let grown = max(1.0, Run.seen / 23.0);
-        strip("far", camera.x, camera.y, 0.93, 0.03, grown);
-        strip("mid", camera.x, camera.y, 0.82, 0.07, grown);
-        strip("near", camera.x, camera.y, 0.62, 0.12, grown);
+        stand("", camera, camera.x, this.middle_y - camera.y, grown);
+    }
+}
+
+fn put(name: String, x: number, y: number, size: number) {
+    let thing = World.find(name);
+    if thing == null { return; }
+    thing.transform.position.x = x;
+    thing.transform.position.y = y;
+    thing.transform.scale = Vec3(size, size, 1.0);
+}
+
+// All the strips of one distance, for a camera that is this far along the place
+// they belong to, and this far under the middle of it.
+fn stand(whose: String, camera: Vec3, along: number, under: number, size: number) {
+    strip(whose + "far", camera, along, under, 0.93, 0.03, size);
+    strip(whose + "mid", camera, along, under, 0.82, 0.07, size);
+    strip(whose + "near", camera, along, under, 0.62, 0.12, size);
+}
+
+// What is in the middle of the screen depends on where the camera is and
+// not on how much it sees, so that looking from further off never slides
+// the distance along. Up and down it gives a little, and less and less: a
+// climb is not to turn the whole country over.
+fn strip(name: String, camera: Vec3, along: number, under: number, keeps_x: number, gives_y: number, size: number) {
+    let shift = along * (1.0 - keeps_x);
+    // Never as much as `GIVES`, which is what there is before its edge shows.
+    let give = under * gives_y / GIVES;
+    put(name, camera.x - (shift - floor(shift / WIDE + 0.5) * WIDE) * size, camera.y + GIVES * give / sqrt(1.0 + give * give) * size, size);
+}
+
+// By the way into a place that looks otherwise, its distance comes in from that
+// side over the one that is here, as each will stand over there. At the way
+// through it is half and half, on both sides of it.
+const COMES: number = 0.6;
+const SOFT: number = 9.0;
+script Beyond {
+    @export let index: number = 0.0;
+    // Whose windows there are to be seen: 1 for here, 2 for there.
+    @export let lights: number = 0.0;
+    // The way through, and which way it goes: 1 for right.
+    @export let at_x: number = 0.0;
+    @export let at_y: number = 0.0;
+    @export let toward: number = 1.0;
+    // From here to where the same spot is in the other place, and the middle of
+    // the distance there.
+    @export let off_x: number = 0.0;
+    @export let off_y: number = 0.0;
+    @export let middle_y: number = 0.0;
+    // Where the moon is in the sky here, and how big, and in the one there. As
+    // it is only the one, both skies move until it is.
+    @export let moon_x: number = 0.0;
+    @export let moon_y: number = 0.0;
+    @export let moon_r: number = 1.0;
+    @export let other_x: number = 0.0;
+    @export let other_y: number = 0.0;
+    @export let other_r: number = 1.0;
+    var shown: bool = true;
+
+    fn update(dt: number) {
+        let camera = World.find("Camera").transform.position;
+        let grown = max(1.0, Run.seen / 23.0);
+        let half = Run.seen * Viewport.aspect * 0.5;
+        // The camera stops half a screen short of it, and that is all the way.
+        let left = max(0.0, abs(this.at_x - camera.x) - half);
+        let much = 1.0 - eased((abs(this.at_y - camera.y) - 12.0) / 12.0);
+        // On a narrow screen too there is some of each at its sides.
+        let soft = min(SOFT * grown, half * 0.8);
+        let whose = "beyond-" + this.index.fixed(0) + "-";
+        if much <= 0.0 || left * COMES > half + soft {
+            if this.shown {
+                this.shown = false;
+                dress(0.0, 0.0, 0.0, whose);
+                for name in ["sky", "far", "mid", "near"] { World.find(whose + name).transform.position.y = -400.0; }
+                Run.sky_x = 0.0;
+                Run.sky_y = 0.0;
+                Run.sky_size = 1.0;
+            }
+            return;
+        }
+        this.shown = true;
+        dress(camera.x + this.toward * left * COMES, soft, much, whose);
+        stand(whose, camera, camera.x + this.off_x, this.middle_y - camera.y - this.off_y, grown);
+        let wide = max(1.0, Run.seen / 16.0);
+        let come = 0.5 * (1.0 - eased(left / 30.0)) * much;
+        let x = lerp(this.moon_x, this.other_x, come);
+        let y = lerp(this.moon_y, this.other_y, come);
+        let r = lerp(this.moon_r, this.other_r, come);
+        Run.sky_size = r / this.moon_r;
+        Run.sky_x = x - this.moon_x * Run.sky_size;
+        Run.sky_y = y - this.moon_y * Run.sky_size;
+        let size = r / this.other_r;
+        put(whose + "sky", camera.x + (x - this.other_x * size) * wide, camera.y + (y - this.other_y * size) * wide, wide * size);
     }
 
-    fn put(name: String, x: number, y: number, size: number) {
-        let thing = World.find(name);
-        if thing == null { return; }
-        thing.transform.position.x = x;
-        thing.transform.position.y = y;
-        thing.transform.scale = Vec3(size, size, 1.0);
+    fn eased(t: number) -> number {
+        let in_it = clamp(t, 0.0, 1.0);
+        return in_it * in_it * (3.0 - 2.0 * in_it);
     }
 
-    // What is in the middle of the screen depends on where the camera is and
-    // not on how much it sees, so that looking from further off never slides
-    // the distance along. Up and down it gives a little, and less and less: a
-    // climb is not to turn the whole country over.
-    fn strip(name: String, x: number, y: number, keeps_x: number, gives_y: number, size: number) {
-        let shift = x * (1.0 - keeps_x);
-        let layer = World.find(name);
-        layer.transform.position.x = x - (shift - floor(shift / WIDE + 0.5) * WIDE) * size;
-        // Never as much as `GIVES`, which is what there is before its edge shows.
-        let give = (this.middle_y - y) * gives_y / GIVES;
-        layer.transform.position.y = y + GIVES * give / sqrt(1.0 + give * give) * size;
-        layer.transform.scale = Vec3(size, size, 1.0);
+    fn dress(x: number, soft: number, much: number, whose: String) {
+        cut(whose + "sky", x, soft, much, this.toward * 2.0);
+        for strip in ["far", "mid", "near"] {
+            for i in 0..3 {
+                cut(strip + "-" + i.fixed(0), x, soft, much, -this.toward);
+                cut(whose + strip + "-" + i.fixed(0), x, soft, much, this.toward * 2.0);
+            }
+        }
+        if this.lights < 1.0 { return; }
+        for strip in ["mid-lit-", "mid-smoke-", "near-lit-", "near-smoke-"] {
+            for i in 0..3 {
+                if this.lights < 2.0 { cut(strip + i.fixed(0), x, soft, much, -this.toward); }
+                else { cut(whose + strip + i.fixed(0), x, soft, much, this.toward * 2.0); }
+            }
+        }
     }
+}
+
+fn cut(name: String, x: number, soft: number, much: number, side: number) {
+    let one = World.find(name);
+    one.sprite.shader_params.x = x;
+    one.sprite.shader_params.y = soft;
+    one.sprite.shader_params.z = much;
+    one.sprite.shader_params.w = side;
 }
 
 // The mountain. It is where it should be, more or less.

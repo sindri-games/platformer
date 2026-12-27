@@ -37,7 +37,9 @@ how it is made.
   border: `meets` in `levels/`, said on both sides. It goes from all of one to all
   of the other, half and half at the way through, in one pattern. A way up or
   down is a hole in something, never open sky. `tools/test_levels.py` holds the
-  world to both.
+  world to both. What is far behind goes over too, wherever it is to be seen at a
+  way to the side: `Beyond` in `sights.decay`. A new sky with a moon in it needs
+  its place in `MOON` in `tools/areas.py`, or there will be two.
 - The world never just stops. Where there is no way on there is something to see
   that says why, mostly `|`, a cliff under a frozen fall that nothing can hold on
   to, and where there is only sky there is no wall. `cargo run --release --bin solve -- tops`

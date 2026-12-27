@@ -89,6 +89,11 @@ state Run {
     // What it has got to.
     var seen: number = 13.0;
     var view_up: number = 0.0;
+    // How far the sky has come toward where the next place has its moon, and
+    // toward how big it is there.
+    var sky_x: number = 0.0;
+    var sky_y: number = 0.0;
+    var sky_size: number = 1.0;
     // The last thing a person used was a finger, so the thumb controls show.
     var touch: bool = false;
 }
