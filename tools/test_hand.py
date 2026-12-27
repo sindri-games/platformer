@@ -168,6 +168,17 @@ class Hand(unittest.TestCase):
         laid, _ = land.ground(level)
         self.assertEqual(int((laid[3 * 16 :, 6 * 16, :3] == (0, 90, 250)).all(axis=1).sum()), 48)
 
+    def test_the_ice_of_a_lake_is_laid_from_its_surface_and_nothing_lies_on_it(self):
+        rows = [" " * 12] * 3 + ["###%%%%%%###"] * 2 + ["###      ###"] * 3 + ["#" * 12] * 2
+        ice = np.full((32, 16, 4), (40, 90, 160, 120), dtype=np.uint8)
+        ice[0] = (250, 0, 0, 255)
+        self.put("ground/lake/timber.png", ice)
+        self.put("ground/lake/top-0.png", np.full((12, 32, 4), (250, 0, 250, 255), dtype=np.uint8))
+        laid, _ = land.ground(levels.Level(9, "still", "A LAKE", "lake", {}, rows))
+        self.assertEqual(laid[3 * 16, 6 * 16].tolist(), [250, 0, 0, 255])
+        self.assertTrue((laid[3 * 16 + 1 : 5 * 16, 6 * 16] == (40, 90, 160, 120)).all())
+        self.assertEqual(laid[3 * 16 + 4, 16].tolist(), [250, 0, 250, 255])
+
     def test_ends_stick_out_over_a_drop_on_both_sides(self):
         self.put("ground/snowfield/end.png", np.full((6, 12, 4), (250, 0, 0, 255), dtype=np.uint8), {"over": 5})
         laid, _ = land.ground(self.a_place())

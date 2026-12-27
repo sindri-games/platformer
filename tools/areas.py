@@ -495,7 +495,7 @@ def bells(level):
     return out
 
 
-BARE = ("meadow", "undercroft")  # where no snow lies on anything
+BARE = ("meadow", "undercroft", "lake")  # where no snow lies on anything
 MOUTH = {1: 0.35, 2: 0.7, 3: 1.55, 5: 0.0, 6: 0.0, 7: 1.75}  # how high in each hearth its fire burns
 
 

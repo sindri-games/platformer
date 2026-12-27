@@ -155,7 +155,7 @@ def ground(level):
         if not any(name.startswith("top") for name in kit):  # nor over snow it has none of its own for
             stood |= snowy | capped
         was, leant = image[stood], normal[stood]
-        hand.lay(image, normal, kit, look["seed"], earth, timber, earth_t | timber_t, depth, below, thick, np.broadcast_to(cap, (H, W)), top_indoors, dither)
+        hand.lay(image, normal, kit, look["seed"], earth, timber, earth_t | timber_t, depth, below, thick, np.broadcast_to(cap, (H, W)), top_indoors, dither, bool(look.get("glass")))
         image[stood], normal[stood] = was, leant
     if level.region == "meadow":
         roots(image, any_solid, rng)

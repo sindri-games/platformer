@@ -103,16 +103,16 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-bed | 62×34 | 1 | frames | First Frost, The Last Hearth, The Keeper's House |  |
 | prop-bed-bare | 62×34 | 1 | frames | The Undercroft | **by hand**  |
 | prop-bench | 70×44 | 1 | frames | Cold Works, The Keeper's House | **by hand**  |
-| prop-bench-out | 44×22 | 1 | frames | First Frost, The Crossing, The Lamp Road, The Long Watch, 1 more | **by hand**  |
-| prop-bench-out-bare | 44×22 | 1 | frames | Where It Lay |  |
+| prop-bench-out | 44×22 | 1 | frames | First Frost, The Crossing, The Lamp Road, The Long Watch | **by hand**  |
+| prop-bench-out-bare | 44×22 | 1 | frames | Where It Lay, Still Water |  |
 | prop-blackboard | 62×38 | 1 | frames | Hearthwick |  |
-| prop-boat | 66×30 | 1 | frames | Glass Hollow, The Lamp Road, Still Water | **by hand**  |
-| prop-boat-bare | 66×30 | 1 | frames | The Undercroft, Where It Lay | **by hand**  |
+| prop-boat | 66×30 | 1 | frames | Glass Hollow, The Lamp Road | **by hand**  |
+| prop-boat-bare | 66×30 | 1 | frames | The Undercroft, Where It Lay, Still Water | **by hand**  |
 | prop-boiler | 180×190 | 1 | frames | Cold Works | **by hand** comes with boiler-alight |
 | prop-bridge-end | 56×46 | 1 | frames | The Lamp Road |  |
 | prop-cards | 54×46 | 1 | frames | Cold Works | **by hand**  |
-| prop-cart | 74×46 | 1 | frames | First Frost, Glass Hollow, The Icebound Mill, The Lamp Road, 2 more | **by hand**  |
-| prop-cart-bare | 74×46 | 1 | frames | Where It Lay |  |
+| prop-cart | 74×46 | 1 | frames | First Frost, Glass Hollow, The Icebound Mill, The Lamp Road, 1 more | **by hand**  |
+| prop-cart-bare | 74×46 | 1 | frames | Where It Lay, Still Water |  |
 | prop-chalk-home | 48×30 | 1 | frames | The Undercroft | **by hand**  |
 | prop-chimney | 34×44 | 1 | frames | The Keeper's House, Hearthwick | **by hand**  |
 | prop-clock | 22×78 | 1 | frames | Cold Works, The Last Hearth, The Keeper's House | **by hand**  |
@@ -145,12 +145,13 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-ice-saw | 30×38 | 1 | frames | Glass Hollow | **by hand**  |
 | prop-ice-sledge | 72×23 | 1 | frames | Glass Hollow | **by hand**  |
 | prop-ice-tongs | 36×42 | 1 | frames | Glass Hollow | **by hand**  |
-| prop-ladder | 16×176 | 1 | frames | First Frost, Glass Hollow, The Icebound Mill, The Bell Wood, 3 more |  |
-| prop-ladder-bare | 16×176 | 1 | frames | The Undercroft | **by hand**  |
+| prop-ladder | 16×176 | 1 | frames | First Frost, Glass Hollow, The Icebound Mill, The Bell Wood, 2 more |  |
+| prop-ladder-bare | 16×176 | 1 | frames | The Undercroft, Still Water | **by hand**  |
 | prop-ladle | 72×120 | 1 | frames | Cold Works | **by hand**  |
 | prop-lamps-hung | 92×34 | 1 | frames | First Frost, Cold Works, The Keeper's House | **by hand**  |
 | prop-lamps-hung-bare | 92×34 | 1 | frames | The Undercroft | **by hand**  |
-| prop-lantern | 16×24 | 1 | frames | The Long Watch, Still Water |  |
+| prop-lantern | 16×24 | 1 | frames | The Long Watch |  |
+| prop-lantern-bare | 16×24 | 1 | frames | Still Water |  |
 | prop-logs | 70×40 | 1 | frames | First Frost | **by hand**  |
 | prop-long-table | 132×26 | 1 | frames | Cold Works, Hearthwick | **by hand**  |
 | prop-long-table-bare | 132×26 | 1 | frames | The Undercroft | **by hand**  |
@@ -176,7 +177,8 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-scratches-bare | 20×60 | 1 | frames | The Undercroft | **by hand**  |
 | prop-shared-pot | 34×18 | 1 | frames | The Undercroft | **by hand**  |
 | prop-shelves | 58×60 | 1 | frames | Cold Works, Hearthwick | **by hand**  |
-| prop-signpost | 48×52 | 1 | frames | First Frost, The Crossing, The Icebound Mill, The Last Hearth, 3 more | **by hand**  |
+| prop-signpost | 48×52 | 1 | frames | First Frost, The Crossing, The Icebound Mill, The Last Hearth, 2 more | **by hand**  |
+| prop-signpost-bare | 48×52 | 1 | frames | Still Water |  |
 | prop-smith-anvil | 49×33 | 1 | frames | Cold Works | **by hand**  |
 | prop-smith-tools | 64×58 | 1 | frames | Cold Works | **by hand**  |
 | prop-snapped-ladder | 28×66 | 1 | frames | The Bell Wood | **by hand**  |
@@ -185,7 +187,8 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-stool | 16×14 | 1 | frames | First Frost, Cold Works, The Keeper's House | **by hand**  |
 | prop-stool-bare | 16×14 | 1 | frames | The Undercroft | **by hand**  |
 | prop-stove | 38×86 | 1 | frames | Hearthwick | the fire is put in its mouth |
-| prop-stump | 26×16 | 1 | frames | First Frost, The Crossing, The Keeper's House, The Lamp Road, 4 more | **by hand**  |
+| prop-stump | 26×16 | 1 | frames | First Frost, The Crossing, The Keeper's House, The Lamp Road, 3 more | **by hand**  |
+| prop-stump-bare | 26×16 | 1 | frames | Still Water |  |
 | prop-table | 56×26 | 1 | frames | First Frost, The Last Hearth, The Keeper's House |  |
 | prop-tally | 58×34 | 1 | shape |  |  |
 | prop-tally-bare | 58×34 | 1 | frames | The Undercroft | **by hand**  |

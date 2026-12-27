@@ -74,7 +74,7 @@ the script draws them, so they can be drawn one at a time.
 | `end.png` | where a top ends at a drop, for the right-hand side: turned round for the left. `{"over": 6}` is how many pixels of it stick out |
 | `wall.png` | down the right-hand face of it, repeating downwards: turned round for the left |
 | `under.png` | along the underside, repeating sideways |
-| `timber.png` | boards that are as solid as ground, repeating both ways |
+| `timber.png` | boards that are as solid as ground, repeating both ways. In Still Water it is the ice of the lake instead: from the surface down, 32 deep, and as clear as you draw it. No `top` lies on it |
 | `icicle-….png` | 16×16, pointing up: turned for walls and roofs. It hurts, and has to look it |
 | `back.png` | the far wall of a cave, repeating both ways |
 
