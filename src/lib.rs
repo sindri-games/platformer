@@ -113,6 +113,7 @@ impl Run {
             coat: can("coat"),
             fires: self.shared("called") > 0.5,
             lit: false,
+            friends: false,
         }
     }
 

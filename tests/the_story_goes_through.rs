@@ -66,6 +66,7 @@ fn the_last_of_seven_fires_brings_the_mountain_down_to_the_crossing() {
         coat: true,
         fires: false,
         lit: false,
+        friends: false,
     };
     let mut run = Run::open_area("crossing", [30.5, 40.44, 0.0, 0.0], all).unwrap();
     let lit = ["hearth_11", "hearth_3", "hearth_4", "hearth_5", "hearth_6"];

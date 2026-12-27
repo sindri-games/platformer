@@ -32,6 +32,13 @@ const COAL_REACH: f64 = 0.65;
 const LAMP_REACH: f64 = 0.5;
 /// How much of its time a cold vent is quiet.
 const BREATH_FROM: f64 = 0.6;
+/// How long the mountain takes over a breath, and how hard it draws one in.
+const BREATH: f64 = 6.4;
+const DRAWS: f64 = 24.0;
+/// How far under the hare the cold is when it wakes, and at the most.
+const COLD_UNDER: f64 = 10.0;
+/// No dream: which one the mountain is in.
+const NONE: u8 = u8::MAX;
 
 #[derive(Clone, Copy, Debug, Deserialize)]
 pub struct Rect(pub f64, pub f64, pub f64, pub f64);
@@ -69,6 +76,22 @@ pub struct Breath {
     /// Nought for one that is only ever warm.
     pub period: f64,
     pub phase: f64,
+}
+
+/// A cleft the mountain breathes by: out, and then in.
+#[derive(Clone, Debug, Deserialize)]
+pub struct Sigh {
+    pub r#box: Rect,
+    pub phase: f64,
+}
+
+/// Between two heights the mountain sleeps badly, and the cold comes up so
+/// many tiles a second.
+#[derive(Clone, Copy, Debug, Deserialize)]
+pub struct Dream {
+    pub from: f64,
+    pub to: f64,
+    pub speed: f64,
 }
 
 impl Breath {
@@ -115,6 +138,8 @@ pub struct Found {
     pub fires: bool,
     /// Nor is this: the area's household hearths were lit before.
     pub lit: bool,
+    /// Nor these: the dog, the quilt and the stoker were warmed.
+    pub friends: bool,
 }
 
 /// What an area's ice doors go at.
@@ -172,10 +197,15 @@ pub struct Level {
     /// Ice that goes when something is lit.
     #[serde(default)]
     pub doors: Vec<(Rect, By)>,
-    /// How fast the cold rises, in tiles a second; zero where it does not.
-    pub cold: f64,
-    /// How high the hare is when it wakes.
-    pub cold_from: f64,
+    #[serde(default)]
+    pub sighs: Vec<Sigh>,
+    #[serde(default)]
+    pub dreams: Vec<Dream>,
+    /// Where the quilt lies, and what the stoker blows up, once warmed.
+    #[serde(default)]
+    pub quilted: Vec<[f64; 3]>,
+    #[serde(default)]
+    pub stoked: Vec<Rect>,
 }
 
 /// What a player holds for one step.
@@ -205,9 +235,10 @@ pub struct State {
     pub out: bool,
     pub found: Found,
     pub spark_ready: bool,
-    /// How high the cold has risen.
+    /// How high the cold has risen, in which dream, and which are over.
     pub cold: f64,
-    cold_awake: bool,
+    dream: u8,
+    pub dreamt: u8,
     /// Bits, by index: ice melted, foes gone.
     pub ice: u64,
     pub foes: u64,
@@ -322,6 +353,7 @@ enum Under {
     Ledge,
     Thin(u8),
     Slab(u8),
+    Quilt,
 }
 
 impl Level {
@@ -341,8 +373,9 @@ impl Level {
             out: false,
             found,
             spark_ready: true,
-            cold: self.cold_from - 9.0,
-            cold_awake: false,
+            cold: 0.0,
+            dream: NONE,
+            dreamt: 0,
             ice: 0,
             foes: 0,
             fires: if found.lit {
@@ -473,6 +506,12 @@ impl Level {
                     Under::Slab(i as u8),
                 )
             }))
+            .chain(
+                self.quilted
+                    .iter()
+                    .filter(|_| s.found.friends)
+                    .map(move |l| (ledge(l), Under::Quilt)),
+            )
     }
 
     fn sweep(&self, s: &State, clock: f64, d: [f64; 2], ledges: bool) -> Option<Hit> {
@@ -628,7 +667,7 @@ impl Level {
             s.grounded = true;
             s.vy = s.vy.max(0.0);
             s.jumping = false;
-            s.on_ledge = on != Under::Ground;
+            s.on_ledge = !matches!(on, Under::Ground | Under::Quilt);
             if let Under::Thin(i) = on {
                 let t = &mut s.thin[i as usize];
                 if t.0 == 0 {
@@ -651,13 +690,35 @@ impl Level {
             return;
         }
         self.meet(s, pad, clock);
-        if self.cold > 0.0 {
-            s.cold_awake |= s.y > self.cold_from;
-            if s.cold_awake {
-                s.cold = (s.cold + self.cold * DT).max(s.y - 9.0);
-                s.out |= s.y - HALF_H < s.cold;
+        self.sleep_badly(s);
+    }
+
+    /// `peak.decay`: the cold wakes, comes up, and settles.
+    #[allow(clippy::cast_possible_truncation)]
+    fn sleep_badly(&self, s: &mut State) {
+        for (i, dream) in self.dreams.iter().enumerate() {
+            let inside = s.y > dream.from && s.y < dream.to;
+            if s.dream == NONE && s.dreamt >> i & 1 == 0 && inside {
+                s.dream = i as u8;
+                s.cold = dream.from - COLD_UNDER;
             }
+            if s.dream != i as u8 {
+                continue;
+            }
+            if s.y >= dream.to {
+                s.dream = NONE;
+                s.dreamt |= 1 << i;
+                continue;
+            }
+            s.cold = (s.cold + dream.speed * DT).max(s.y - COLD_UNDER);
+            s.out |= s.y - HALF_H < s.cold;
         }
+    }
+
+    /// Whether anything here goes by the clock, so that when matters.
+    #[must_use]
+    pub fn moves(&self) -> bool {
+        !self.sighs.is_empty() || !self.dreams.is_empty()
     }
 
     #[allow(clippy::too_many_lines)]
@@ -1015,7 +1076,9 @@ impl Level {
             }
         }
         let warmed = self.breaths.iter().filter(|_| warm).map(|b| &b.r#box);
-        for r in self.draughts.iter().chain(warmed) {
+        let friends = s.found.friends;
+        let stoked = self.stoked.iter().filter(|_| friends);
+        for r in self.draughts.iter().chain(warmed).chain(stoked) {
             let (x, y) = (r.0 + r.2 / 2.0, r.1 + r.3 / 2.0);
             if within(s, x, y, r.2 / 2.0 - 0.2, r.3 / 2.0) && s.dash_left <= 0.0 && s.vy <= 9.5 {
                 s.vy = (s.vy + 95.0 * DT).min(9.5);
@@ -1023,7 +1086,34 @@ impl Level {
                 queue(s);
             }
         }
+        self.sigh(s, clock);
     }
+
+    /// `peak.decay`: up as it breathes out, and down as it breathes in.
+    fn sigh(&self, s: &mut State, clock: f64) {
+        for sigh in &self.sighs {
+            let r = &sigh.r#box;
+            let (x, y) = (r.0 + r.2 / 2.0, r.1 + r.3 / 2.0);
+            if s.dash_left > 0.0 || !within(s, x, y, r.2 / 2.0 - 0.2, r.3 / 2.0) {
+                continue;
+            }
+            if (clock / BREATH + sigh.phase).fract() < 0.5 {
+                if s.vy <= 9.5 {
+                    s.vy = (s.vy + 95.0 * DT).min(9.5);
+                    s.jumping = false;
+                }
+            } else if !s.grounded {
+                s.vy = (s.vy - DRAWS * DT).max(-17.0);
+            }
+            queue(s);
+        }
+    }
+}
+
+/// Whether the mountain has only just begun to breathe out.
+#[must_use]
+pub fn breathes_out(step: u32) -> bool {
+    (f64::from(step) * DT / BREATH).fract() < 0.02
 }
 
 fn thrown(s: &mut State, speed: f64) {

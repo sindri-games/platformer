@@ -1,8 +1,8 @@
 // Air going up out of the floor. Cold, it is a hard breath: puffs of white one
 // after another, close at the mouth, that swell and thin as they climb. Warm, it
 // is hardly there but for a glow, a few lines that waver, and the sparks in it.
-// params: x width and y height, in tiles; z how cold it is, and w how much of
-// it is not blowing.
+// params: x width and y height, in tiles; z how cold it is, or less than nought
+// for air being drawn down instead; and w how much of it is not blowing.
 fn draught_dot(at: vec2<f32>) -> f32 {
     return fract(sin(dot(at, vec2<f32>(127.1, 311.7))) * 43758.5453);
 }
@@ -51,6 +51,18 @@ fn sprite_shader(input: SpriteShaderInput) -> vec4<f32> {
         let mouth = 1.0 - smoothstep(0.0, 5.0, at.y);
         let alpha = max(0.07 * side, body * (0.26 + 0.12 * min(behind, 3.0) + 0.2 * mouth));
         return vec4<f32>(colour, alpha * fade * blowing);
+    }
+
+    if input.params.z < -0.5 {
+        // Drawn in: pale, and thin, and all of it going down.
+        let fallen = input.time * 5.5;
+        let lean = sin(at.y * 0.9 + input.time * 1.7) * 0.12;
+        let strand = floor((at.x + lean) * 8.0);
+        let run = (at.y + fallen * (0.8 + draught_dot(vec2<f32>(strand, 3.0)) * 0.5)) / 2.2 + draught_dot(vec2<f32>(strand, 9.0)) * 11.0;
+        let seen = step(0.8, draught_dot(vec2<f32>(strand, floor(run))));
+        let bit = fract(run);
+        let thread = seen * smoothstep(0.0, 0.4, bit) * (1.0 - smoothstep(0.8, 1.0, bit));
+        return vec4<f32>(vec3<f32>(0.56, 0.68, 0.95), max(thread * 0.42, 0.03) * side * fade * blowing);
     }
 
     let climbed = input.time * 5.0;

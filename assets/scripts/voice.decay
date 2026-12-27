@@ -70,8 +70,8 @@ script Voice {
         let fits = min(1.0, Viewport.aspect * 0.9);
         var foot: number = -4.6;
         if this.second == "" { foot = -5.0; }
-        // Held upright, the foot of it is under both thumbs.
-        if Viewport.aspect < 1.0 { foot = 1.9; }
+        // Held upright, the foot of it is under both thumbs, until there is nothing more to do.
+        if Viewport.aspect < 1.0 && !Run.home { foot = 1.9; }
         line("voice-0", camera.x, camera.y + (foot) * size, size, fits, this.since);
         line("voice-1", camera.x, camera.y + (foot - 0.95 * fits) * size, size, fits, this.since - 1.3);
     }

@@ -172,7 +172,7 @@ fn key(level: &Level, s: &State, held: Pad) -> [i64; 6] {
     let moving = !level.slabs.is_empty()
         || !level.foes.is_empty()
         || !level.breaths.is_empty()
-        || level.cold > 0.0;
+        || level.moves();
     [
         (s.x * 4.0).floor() as i64,
         (s.y * 4.0).floor() as i64,
@@ -204,6 +204,8 @@ pub enum Goal {
     Gift([f64; 2]),
     /// Out by the way to this area.
     Exit(String),
+    /// Standing still, until the mountain breathes out.
+    Breath,
 }
 
 impl Goal {
@@ -214,6 +216,7 @@ impl Goal {
                 let exit = level.exit(to);
                 [exit.arrive[0], exit.arrive[1]]
             }
+            Self::Breath => [0.0; 2],
         }
     }
 
@@ -233,6 +236,7 @@ impl Goal {
                 };
                 past > 0.1 && along > exit.low - 0.5 && along < exit.high + 0.5
             }
+            Self::Breath => s.grounded && s.vx == 0.0 && crate::sim::breathes_out(s.step),
         }
     }
 }
@@ -250,6 +254,19 @@ pub fn reach(
     most: usize,
 ) -> Result<(Route, State), String> {
     const HOLD: u32 = 5;
+    if matches!(goal, Goal::Breath) {
+        let mut state = from.clone();
+        for steps in 1..=600 {
+            level.step(&mut state, Pad::default());
+            if state.out {
+                break;
+            }
+            if goal.met(level, &state) {
+                return Ok((vec![(steps, Pad::default())], state));
+            }
+        }
+        return Err("it cannot be waited for here".to_owned());
+    }
     let place = goal.place(level);
     let far = Distances::to(level, place);
     let mut nodes = vec![Node {
@@ -320,7 +337,8 @@ pub fn reach(
 /// hollow from crossing with dash claws: 47.5,30.5 gift hearth exit:drip
 /// ```
 ///
-/// The way in is a neighbour, `start`, or `hearth`.
+/// The way in is a neighbour, `start`, or `hearth`. On the mountain, `breath`
+/// is to stand and wait until it breathes out.
 #[derive(Clone, Debug)]
 pub struct Visit {
     pub area: String,
@@ -349,6 +367,7 @@ impl Visit {
                 "coat" => found.coat = true,
                 "fires" => found.fires = true,
                 "lit" => found.lit = true,
+                "friends" => found.friends = true,
                 _ => panic!("{word} is not something the hare finds"),
             }
         }
@@ -365,6 +384,7 @@ impl Visit {
             .split_whitespace()
             .map(|word| match word {
                 "hearth" => Goal::Place(hearth),
+                "breath" => Goal::Breath,
                 "gift" => Goal::Gift(level.gifts[0]),
                 word if word.starts_with("gift:") => {
                     let which: usize = word[5..].parse().expect("which gift");
@@ -399,10 +419,12 @@ impl Visit {
         // The way is planned past the dog, the quilt and the stoker, not
         // through them: tests/the_dog.rs, the_quilt.rs and the_stoker.rs are
         // where they are met.
+        // On the mountain they are only there to help if it says so.
+        let warmed = self.area != "peak" || self.found.friends;
         run.saved_before(&[
-            ("warmed_dog", SaveValue::Flag(true)),
-            ("warmed_quilt", SaveValue::Flag(true)),
-            ("warmed_stoker", SaveValue::Flag(true)),
+            ("warmed_dog", SaveValue::Flag(warmed)),
+            ("warmed_quilt", SaveValue::Flag(warmed)),
+            ("warmed_stoker", SaveValue::Flag(warmed)),
             ("fire_6", SaveValue::Flag(self.found.lit)),
             ("fire_7", SaveValue::Flag(self.found.lit)),
         ]);

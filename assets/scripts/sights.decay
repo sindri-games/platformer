@@ -23,6 +23,8 @@ script View {
     @export let up: number = 0.0;
 
     fn update(dt: number) {
+        // The last of it is looked at in its own way.
+        if Run.home { return; }
         let p = this.transform.position;
         if abs(Run.x - p.x) > this.half_w || abs(Run.y - p.y) > this.half_h { return; }
         Run.view = this.size;
