@@ -7,6 +7,7 @@ make: an area's ambient light is low and blue, and only fire is warm.
 
 import math
 from dataclasses import replace
+from functools import cache
 
 import numpy as np
 from PIL import Image, ImageDraw
@@ -161,12 +162,12 @@ def ground(level):
     if not hand.icicles(image, kit, level.rows):
         spikes(image, normal, level)
     frozen_fall(image, normal, big(np.array([[ch == "|" for ch in row] for row in level.rows])) & earth, any_solid)
-    for m in level.meets:
-        turn(image, normal, level, m, earth, below, rng)
     normal[..., 2] = np.sqrt(np.clip(1 - normal[..., 0] ** 2 - normal[..., 1] ** 2, 0.1, 1))
     bumps = blank(W, H)
     bumps[..., :3] = np.round(normal * 127 + 128).astype(np.uint8)
     bumps[..., 3] = 255
+    for m in level.meets:
+        turn((image, bumps), ground, level, m)
     return image, bumps
 
 
@@ -191,21 +192,130 @@ def frozen_fall(image, normal, there, solid):
     normal[cold] = np.stack([np.clip((np.roll(flute, 1, 1) - flute) * 3, -0.5, 0.5), np.zeros((H, W)), np.zeros((H, W))], axis=2)[cold]
 
 
-def turn(image, normal, level, meets, earth, below, rng):
-    """What lies on the ground near a way out goes over, in patches, to what lies on the other side of it."""
-    H, W = below.shape
-    lies = LOOKS[meets["region"]].get("lies", SNOW)
-    ys, xs = np.mgrid[0:H, 0:W]
-    a, b, w, h = (n * TILE for n in meets["box"])
-    x, y = xs - a, H - ys - b
-    much = {"left": (w - x) / w, "right": x / w, "top": y / h, "bottom": (h - y) / h}[meets["side"]]
-    inside = (x >= 0) & (x < w) & (y >= 0) & (y < h)
-    patch = smooth_noise(rng, W, 15) * 0.6 + smooth_noise(rng, W, 5) * 0.25 + BAYER[ys % 4, xs % 4] * 0.15
-    thick = 9 + smooth_noise(rng, W, 11) * 8
-    there = inside & earth & (below < thick) & (much * 1.7 > patch)
-    shade = 4.6 - below / thick * 4.2 + (BAYER[ys % 4, xs % 4] - 0.5) * 1.2
-    image[there, :3] = lies[np.clip(np.floor(shade), 0, 4).astype(int)][there]
-    normal[there] = (0, 0.35, 0)
+def blots(rng, wide, tall, step, rows=None):
+    """Values from 0 to 1 that wander both ways. Of these ROWS only, if that is all that is wanted."""
+    knots = rng.random((tall // step + 2, wide // step + 2))
+    along = np.array([np.interp(np.arange(wide) / step, np.arange(knots.shape[1]), row) for row in knots])
+    y = (np.arange(tall) if rows is None else np.asarray(rows)) / step
+    low, t = y.astype(int), (y % 1)[:, None]
+    t = t * t * (3 - 2 * t)
+    return along[low] * (1 - t) + along[low + 1] * t
+
+
+AROUND = 11  # how far round a way out it can be seen that there is another place beyond, in tiles
+
+
+def way_to(level, meets):
+    return next(e for e in level.exits if e["to"] == meets["to"])
+
+
+def between_box(level, meets):
+    """The tiles on this side of a border that are between two places: (x, y, w, h)."""
+    way, reach = way_to(level, meets), meets["reach"]
+    if way["side"] in ("left", "right"):
+        low, high = max(way["low"] - AROUND, 0), min(way["high"] + AROUND, level.height)
+        return (0 if way["side"] == "left" else level.width - reach, low, reach, high - low)
+    low, high = max(way["low"] - AROUND, 0), min(way["high"] + AROUND, level.width)
+    return (low, 0 if way["side"] == "bottom" else level.height - reach, high - low, reach)
+
+
+SPAN = 40 * TILE  # the pattern goes this far each way from the foot of a way through
+
+
+def fades(patch, off, reach):
+    """Of the other place's kind: less and less of it on the way in, and none at the end."""
+    gone = off / reach
+    return patch * 2.6 > gone * 0.8 + np.clip((gone - 0.7) / 0.3, 0, 1) * 1.2
+
+
+@cache
+def pattern(one, other, up, wide, reaches):
+    """What the two halves of a border are both cut from: the first of many in which one goes over into the other by turns.
+
+    Left to itself it is as likely as not to be all of one kind just where the hare goes, and then there is no between.
+    """
+    ways = (-6, wide + 6) if up else (-4,)  # where it is looked at: the rock on both sides of a shaft, or the ground
+
+    def drawn(go, rows=None):
+        rng = np.random.default_rng([go, *(ord(c) for c in one + other)])
+        return sum(blots(rng, SPAN * 2, SPAN * 2, step, rows) * much for step, much in ((48, 0.6), (18, 0.26), (6, 0.14))) - 0.5
+
+    best = None
+    for go in range(60):
+        worst = 0
+        for line in drawn(go, [way + SPAN for way in ways]):
+            for sign, reach in zip((1, -1), reaches):
+                off = np.arange(reach)
+                along = fades(line[SPAN - 1 - off if sign > 0 else SPAN + off] * sign, off, reach)
+                worst = max(worst, abs(along.mean() - 0.3) + 0.1 * (np.count_nonzero(along[1:] != along[:-1]) < 3))
+        if best is None or worst < best[0]:
+            best = (worst, go)
+        if worst < 0.07:
+            break
+    return drawn(best[1])
+
+
+def between(level, meets):
+    """Where the ground there is of the other place's kind: a mask over the pixels of `between_box`.
+
+    The two halves of a border are one stretch of country. It is all of one kind at one end and all of the other at the far
+    end, half and half where the areas join, and both sides are cut from the same pattern, so that a patch goes on across.
+    """
+    way = way_to(level, meets)
+    side, wide = way["side"], (way["high"] - way["low"]) * TILE
+    a, b, w, h = (n * TILE for n in between_box(level, meets))
+    ys, xs = np.mgrid[0:h, 0:w]
+    ys = h - 1 - ys  # up is up here
+    # How far from the border, and how far along it from the foot of the way out.
+    if side in ("left", "right"):
+        off, along = (xs if side == "left" else w - 1 - xs), ys + b - way["low"] * TILE
+    else:
+        off, along = (ys if side == "bottom" else h - 1 - ys), xs + a - way["low"] * TILE
+    first = side in ("right", "top")  # of the two, the one to the west or underneath
+    here, there = (level.slug, meets["reach"] * TILE), (meets["to"], meets["back"] * TILE)
+    one, other = (here, there) if first else (there, here)
+    drawn = pattern(one[0], other[0], side in ("top", "bottom"), wide, (one[1], other[1]))
+    patch = drawn[np.clip(along + SPAN, 0, SPAN * 2 - 1), np.clip(SPAN + (-1 - off if first else off), 0, SPAN * 2 - 1)]
+    patch = patch * (1 if first else -1) + (BAYER[ys % 4, xs % 4] - 0.5) * 0.05
+    past = np.maximum(np.maximum(-along, along - wide), 0) / TILE
+    return fades(patch - np.clip((past - 5) / (AROUND - 5), 0, 1) * 0.5, off, meets["reach"] * TILE)
+
+
+BETWEEN = {}
+
+
+def met_at(level, x, y):
+    """The kind of place the ground at X, Y is of, if that is not the area's own."""
+    for i, m in enumerate(level.meets):
+        a, b, w, h = between_box(level, m)
+        if a <= x < a + w and b <= y < b + h:
+            key = (level.slug, i)
+            if key not in BETWEEN:
+                BETWEEN[key] = between(level, m)
+            if BETWEEN[key][int((b + h - y) * TILE) - 1, int((x - a) * TILE)]:
+                return m["region"]
+    return None
+
+
+def turn(images, draw, level, meets):
+    """Lays what is of the other place's kind the way it is laid there: rock, snow, whatever hangs off it."""
+    a, b, w, h = between_box(level, meets)
+    # The same shapes, drawn as they would be there. A little more than is wanted, so that nothing ends at the cut.
+    spare = 6
+    left, right = max(a - spare, 0), min(a + w + spare, level.width)
+    top, bottom = max(level.height - b - h - spare, 0), min(level.height - b + spare, level.height)
+    foot = level.height - bottom
+
+    def moved(boxes):
+        cut = [(max(x, left), max(y, foot), min(x + wide, right), min(y + high, level.height - top)) for x, y, wide, high in boxes]
+        return [(x0 - left, y0 - foot, x1 - x0, y1 - y0) for x0, y0, x1, y1 in cut if x1 > x0 and y1 > y0]
+
+    rows = [row[left:right] for row in level.rows[top:bottom]]
+    others = draw(replace(level, region=meets["region"], keys={"name": level.name, "region": meets["region"]}, rows=rows, rooms=moved(level.rooms), hollows=moved(level.hollows), exits=[], meets=[], hazards=[]))
+    over = between(level, meets)
+    up = level.height - b - h  # the box's top row
+    for image, other in zip(images, others):
+        image[up * TILE : (up + h) * TILE, a * TILE : (a + w) * TILE][over] = other[(up - top) * TILE : (up - top + h) * TILE, (a - left) * TILE : (a - left + w) * TILE][over]
 
 
 def soften(mask, solid):
@@ -262,10 +372,8 @@ def overhang(image, solid, indoors, thick, rng, lies):
 PAPERS = [("4b3a4a", "5c4757", "392c3b"), ("3d4560", "4a5474", "2f364d"), ("51433b", "635248", "3e332f"), ("3c4a4c", "495b5c", "2e393c"), ("463d5c", "54496e", "363049")]
 
 
-def rooms(level):
-    """The far walls of the houses, papered, boarded and stained. Nothing where there is no house."""
-    if not level.rooms + level.hollows:
-        return None
+def hollows(level):
+    """The rock behind what is hollow, and the dice as they lie after it."""
     rng = np.random.default_rng(LOOKS[level.region]["seed"] + 100)
     W, H = level.width * TILE, level.height * TILE
     image = blank(W, H)
@@ -289,6 +397,18 @@ def rooms(level):
             shut = np.array([level.rows[level.height - y - h + r][step] in "#%|" for r in range(h)]).repeat(TILE)
             far = xs if side < 0 else pw - 1 - xs
             there[(far < bite[:, None]) & ~shut[:, None], 3] = 0
+    seen = image[..., 3].copy()
+    for m in level.meets:
+        turn((image,), hollows, level, m)
+    image[..., 3] = seen
+    return image, rng
+
+
+def rooms(level):
+    """The far walls of the houses, papered, boarded and stained. Nothing where there is no house."""
+    if not level.rooms + level.hollows:
+        return None
+    image, rng = hollows(level)
     for i, (x, y, w, h) in enumerate(level.rooms):
         pw, ph = w * TILE, h * TILE
         room = blank(pw, ph)
@@ -821,7 +941,7 @@ def heave(level):
     """A piece of the mountain's back that comes up as it breathes, of the same stuff as the ground there."""
     wide, tall = HEAVE
     rows = [" " * (wide + 8)] * 4 + ["    " + "#" * wide + "    "] * (tall + 4)
-    ground_, _ = ground(replace(level, slug="heave", rows=rows, keys={"name": level.name, "region": level.region}, hazards=[], exits=[], rooms=[], hollows=[]))
+    ground_, _ = ground(replace(level, slug="heave", rows=rows, keys={"name": level.name, "region": level.region}, hazards=[], exits=[], meets=[], rooms=[], hollows=[]))
     return ground_[3 * TILE : (4 + tall) * TILE, 4 * TILE : (4 + wide) * TILE]
 
 

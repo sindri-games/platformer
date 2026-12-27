@@ -8,8 +8,8 @@ import dog
 import land
 import quilt
 import stoker
-from land import CHUNK
-from levels import CELL, GIFTS, HEARTHS, KEEPSAKES, LAST, LEDGE_THICK, met_at
+from land import CHUNK, met_at, way_to
+from levels import CELL, GIFTS, HEARTHS, KEEPSAKES, LAST, LEDGE_THICK
 from props import MEMORIES, NEW, SCENERY, spyglass
 from scenes import (CREAM, DUST, EMBER_TEXT, FROST, GROUND, ICE_BIT, LEDGE, LEDGE_BIT, PALE, PX, TEXT, WARM, bindings, box, braziers, button, camera, clips, flecks, hare, hints, light, nine, one_way, panel, picture, plate, scene,
                     script, sprite, thing, thumb_pads, ways_out, words, workings)
@@ -139,7 +139,7 @@ def hanging(x, y, texture, w, h, layer, oy, who, **more):
 def area_scene(level, areas):
     region, w, h, n = level.region, level.width, level.height, level.number
     dug = bool(level.rooms) or region in UNDER or level.slug in ("crossing", "mill")
-    outdoors = h + (0 if region in ("bellwood", *UNDER) or any(m["side"] == "top" for m in level.meets) else 12 if region in ("frostwood", "peak") else 24)
+    outdoors = h + (0 if region in ("bellwood", *UNDER) or any(way_to(level, m)["side"] == "top" for m in level.meets) else 12 if region in ("frostwood", "peak") else 24)
     # The hare is first, so that everything else sees where it is this step.
     out = [*hare(level), camera([w, outdoors])]
     out[-1]["components"]["sindri.camera"]["vertical_size"] = 13
@@ -310,11 +310,10 @@ def undercroft(level):
     return out
 
 
-# What comes through from each: the colour of its light, and what drifts in it.
+# What comes through from each: the colour of its light. What drifts in it is its weather.
 THROUGH = {
-    "meadow": ((0.56, 0.80, 0.42), [[0.7, 0.85, 0.5, 0], [0.8, 0.92, 0.55, 0.8], [0.6, 0.75, 0.45, 0]]),
-    "snowfield": ((0.5, 0.64, 1.0), FALLING),
-    "watch": ((0.56, 0.6, 1.0), FALLING),
+    "meadow": (0.56, 0.80, 0.42), "snowfield": (0.5, 0.64, 1.0), "watch": (0.56, 0.6, 1.0), "bellwood": (0.42, 0.80, 0.74), "village": (0.72, 0.52, 0.94),
+    "caves": (0.34, 0.80, 0.86), "undercroft": (0.56, 0.46, 0.80), "lake": (0.26, 0.56, 0.96), "works": (1.0, 0.56, 0.28), "frostwood": (0.44, 0.70, 0.88), "peak": (0.56, 0.44, 0.98),
 }
 
 
@@ -322,17 +321,16 @@ def meetings(level):
     """The light of another place, and what blows in from there, by the way to it."""
     out = []
     for i, m in enumerate(level.meets):
-        x, y, w, h = m["box"]
-        light_, drifts = THROUGH[m["region"]]
-        side = m["side"]
-        e = next(e for e in level.exits if e["side"] == side and x - 8 <= (e["low"] if side in ("top", "bottom") else x) and (side in ("top", "bottom") or y - 8 <= e["low"] <= y + h))
+        light_, drifts = THROUGH[m["region"]], WEATHER[m["region"]]["colors"]
+        e = way_to(level, m)
+        side = e["side"]
         middle = (e["low"] + e["high"]) / 2
         wide = e["high"] - e["low"]
         at = {"left": (0, middle), "right": (level.width, middle), "top": (middle, level.height), "bottom": (middle, 0)}[side]
         way = {"left": 0, "right": 180, "top": 270, "bottom": 90}[side]
         span = [wide, 0.4] if side in ("top", "bottom") else [0.4, wide]
-        out.append(thing(f"through-{i}-light", sprite("seep.png", 32, 32, -3, unlit=True, tint=[*light_, 0.34]), *at))
-        out.append(thing(f"through-{i}", {**light(light_, 1.3, wide * 2.8), **flecks("speck-puff", playing=True, rate=11, max=130, lifetime=7, lifetime_spread=0.4, speed=1.5, speed_spread=0.5, direction=way, spread=50, shape="box", shape_size=span,
+        out.append(thing(f"through-{i}-light", sprite("seep.png", 32, 32, -9, unlit=True, tint=[*(round(v * 0.62, 3) for v in light_), 0.38]), *at))
+        out.append(thing(f"through-{i}", {**light(light_, 1.1, wide * 2.8), **flecks("speck-puff", playing=True, rate=11, max=130, lifetime=7, lifetime_spread=0.4, speed=1.5, speed_spread=0.5, direction=way, spread=50, shape="box", shape_size=span,
                                                                                        gravity=[0, -0.12 if side != "bottom" else 0.1], drag=0.1, size=0.15, size_end=0.1, layer=7, colors=drifts)}, *at))
     return out
 
@@ -589,7 +587,7 @@ def small_things(level):
             if any(x <= c < x + a and z <= y < z + b for x, z, a, b in level.rooms) or any(abs(c + 0.5 - x) < 1.6 and abs(y - z) < 2 for x, z in taken):
                 continue
             chance = rng.random()
-            met = met_at(level, c + 0.5, y)
+            met = met_at(level, c + 0.5, y - 0.4)
             clear = all(level.at(c, r - k) in " o" for k in range(1, 6)) and not any(x <= c < x + a and z <= y < z + b for x, z, a, b in level.hollows)
             if trees and clear and chance > 0.72 and c - last_tree > 3:
                 last_tree = c

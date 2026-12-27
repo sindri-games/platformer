@@ -2,7 +2,8 @@
 them, and `pages.py` the title, the map and the rest."""
 
 from art import HARE
-from levels import AREAS, LEDGE_THICK, arrival, groups, met_at
+from land import met_at
+from levels import AREAS, LEDGE_THICK, arrival, groups
 
 PX = 1 / 16
 GROUND, HARE_BIT, ICE_BIT, LEDGE_BIT, SHEER_BIT = 1, 2, 8, 16, 32
@@ -136,7 +137,7 @@ LEDGE = {"caves": "caves", "undercroft": "caves", "lake": "caves", "works": "wor
 
 def ledge_of(level, x, y, usual):
     """What a ledge there is made of, which by a way out may be what they are made of beyond it."""
-    met = met_at(level, x, y)
+    met = met_at(level, x, y - 0.2)
     return LEDGE.get(met, "frostwood") if met else usual
 
 
