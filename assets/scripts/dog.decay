@@ -740,12 +740,12 @@ script Dog {
         hare.off_the_flare(away);
         if this.doing == "lie" { wake(); }
         if this.doing == "free" { return; }
-        Yard.warm += 1.0;
+        Yard.warm += how_warm();
         this.glow = 1.0;
         Run.shake = max(Run.shake, 0.3);
         Audio.play("audio/warmed.wav", 0.55);
         Effects.emit(World.find("dog-warmth"), 9.0);
-        FireBack.emit(this.x, middle(), OF_A_BLOW);
+        gives_back(this.x, middle(), OF_A_BLOW);
         if Yard.warm < WARM_THROUGH {
             // Not past what comes next: that is for it to do.
             if Yard.part == 1.0 { Yard.warm = min(Yard.warm, FREE_AT); }

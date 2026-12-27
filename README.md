@@ -2,7 +2,7 @@
 
 The fires of the valley have gone out. One hare still has embers for feet.
 
-A platformer in one connected world: sixteen areas, forty-two hearts, five
+A platformer in one connected world: sixteen areas, forty-five hearts, six
 things to find that open the way on, and a mountain that gets up. Play it at
 <https://sindri-games.github.io/platformer/>.
 
@@ -32,6 +32,8 @@ is replaced each time the game changes. A save is not shared with the browser's.
 | Jump | Space | South button | Larger button |
 | Dash, once found | X, J or Shift | West button or right shoulder | The arrows button |
 | Flare, after the first fire on the road | C or L | East button or right trigger | The flame button |
+| Throw an ember, once found: tap | V or I | North button or left trigger | The lantern button |
+| Mend: stand still and hold | V or I | North button or left trigger | The lantern button |
 | Drop through a ledge | Down + jump | Down + jump | Thumb down + jump |
 | Look at what glints | Up or W | Stick or D-pad up | Thumb up |
 | Map | M | Select | The map button |
@@ -50,7 +52,9 @@ Touching ice spikes, cold water or a foe costs warmth. Every three hearts is one
 more warmth.
 
 The hare carries its fire in a lantern, and it is what mends it: stand still and
-hold the flare, and a bar of the lantern goes for one warmth. Every fire rested at
+hold the lantern, and a bar of it goes for one warmth. An ember thrown from it, once
+that is found, costs a bar as well, and goes a long way: far enough to light what no
+flare can get near, and there are baskets still tied up over fire bowls to be let go. Every fire rested at
 fills it, a flare that warms something gives a little back, and there are embers
 still alight in the snow, a few to a place, that are back after a rest. Going out
 empties it.

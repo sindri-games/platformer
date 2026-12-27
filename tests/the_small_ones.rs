@@ -12,6 +12,7 @@ const FOUND: Found = Found {
     spark: false,
     coat: false,
     blue: false,
+    throw: false,
     fires: false,
     lit: false,
     friends: false,
@@ -22,6 +23,7 @@ const STILL: Pad = Pad {
     jump: false,
     dash: false,
     flare: false,
+    lantern: false,
 };
 
 fn there(area: &str, x: f64, floor: f64) -> Run {

@@ -525,8 +525,8 @@ script Stoker {
         Hare.on(World.find("hare")).off_the_flare(away);
         let open = (this.doing == "draw" && (Run.x - this.x) * this.facing > 0.0) || this.doing == "choke";
         if open && this.swallowed < 3.0 {
-            FireBack.emit(Run.flare_x, Run.flare_y, OF_A_BLOW);
-            fed(1.0);
+            gives_back(Run.flare_x, Run.flare_y, OF_A_BLOW);
+            fed(how_warm());
             this.swallowed += 1.0;
             if this.swallowed >= 3.0 && this.doing == "draw" {
                 begin("choke");

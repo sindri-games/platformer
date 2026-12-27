@@ -1,6 +1,8 @@
 """Turns an area into a scene: its ground and sky, what stands in it, what can
 be met there, and what is on the screen over it."""
 
+import math
+
 import numpy as np
 
 import alive
@@ -11,7 +13,7 @@ import land
 import quilt
 import stoker
 from land import CHUNK, met_at, way_to
-from levels import CELL, GIFTS, HEARTHS, KEEPSAKES, LAST, LEDGE_THICK
+from levels import CELL, GIFTS, HEARTHS, KEEPSAKES, LAST, LEDGE_THICK, LINE
 from props import MEMORIES, NEW, SCENERY, spyglass
 from scenes import (BLUE, BLUE_SPARKS, CREAM, DUST, EMBER_TEXT, FROST, GROUND, ICE_BIT, LEDGE, LEDGE_BIT, PALE, PX, TEXT, WARM, bindings, box, braziers, button, camera, clips, flecks, hare, hints, light, nine, one_way, panel, picture, plate, scene,
                     script, sprite, thing, thumb_pads, ways_out, words, workings)
@@ -196,7 +198,7 @@ def area_scene(level, areas):
     out.append(thing("ground", {"sindri.physics2d.collider": {"pieces": [box(x + a / 2, y + b / 2, a, b) for x, y, a, b in level.solids]}}))
     out += workings(level, LEDGE.get(region, "frostwood"))
     out += scenery(level) + people(level) + lights(level) + bells(level) + homes(level) + left_behind(level) + alive.about(level)
-    out += met(level) + the_dog(level) + the_quilt(level) + the_stoker(level) + undercroft(level) + on_the_mountain(level) + meetings(level) + braziers(level) + beacons(level) + ways_out(level, areas) + zones(level)
+    out += met(level) + the_dog(level) + the_quilt(level) + the_stoker(level) + undercroft(level) + on_the_mountain(level) + meetings(level) + braziers(level) + beacons(level) + lines(level) + ways_out(level, areas) + zones(level)
     signs = [dict(s, when="") for s in level.signs]
     if level.hearth and level.slug != LAST:
         out.append(thing("travel", script("things", "Travel", key=f"hearth_{n}"), *level.hearth))
@@ -294,10 +296,40 @@ def met(level):
         out.append(thing(f"heart-{i}", {**sprite("heart.png", 1, 1, 4, unlit=True), **light((1, 0.5, 0.3), 0.9, 3), **script("things", "Heart", key=f"heart_{level.number}_{i}"), **flecks(glow=True, speed=5, lifetime=0.8)}, x, y))
     for i, g in enumerate(level.gifts):
         out.append(thing(f"gift-cup-{i}", sprite("cup.png", 1.5, 1, 2), g["x"], g["y"]))
-        out.append(thing(f"gift-{i}", {**sprite("gift-blue.png" if g["kind"] == "blue" else f"gifts.png#{g['kind']}", 1.5, 1.5, 5, unlit=True), **light(BLUE if g["kind"] == "blue" else WARM, 1.6, 5), **script("things", "Gift", kind=GIFTS.index(g["kind"])),
+        out.append(thing(f"gift-{i}", {**sprite(f"gift-{g['kind']}.png" if g["kind"] in ("blue", "throw") else f"gifts.png#{g['kind']}", 1.5, 1.5, 5, unlit=True), **light(BLUE if g["kind"] == "blue" else WARM, 1.6, 5), **script("things", "Gift", kind=GIFTS.index(g["kind"])),
                                        **flecks(glow=True, max=90, speed=8, lifetime=1.1)}, g["x"], g["y"] + 1.1))
     for i, (x, y, a, b) in enumerate(level.bitter):
         out.append(thing(f"bitter-{i}", {**sprite("white.png", a, b, 8, unlit=True, shader="shaders/bitter.wgsl", shader_params=[a, b, 0, 0]), **script("things", "Bitter", half_w=a / 2, half_h=b / 2)}, x + a / 2, y + b / 2))
+    return out
+
+
+def cord(id_, a, b, layer, rope=False):
+    """A wire pulled straight from one place to another, or a rope."""
+    out = thing(id_, sprite("line-cord.png" if rope else "line-wire.png", math.dist(a, b), 0.25 if rope else 0.125, layer, color_transform={"multiply": [1, 1, 1, 1], "offset": [0, 0, 0, 0]}), (a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+    half = math.atan2(b[1] - a[1], b[0] - a[0]) / 2
+    out["transform_3d"]["rotation"] = [0, 0, round(math.sin(half), 6), round(math.cos(half), 6)]
+    return out
+
+
+def lines(level):
+    """A basket on a line, tied up over a bowl that wants lighting: `throw.decay`."""
+    out = []
+    for i, s in enumerate(level.signals):
+        (x, y), start, end = s["at"], s["start"], s["end"]
+        plumb = start[0] == end[0]
+        # The way the tie goes, from the basket to the bowl.
+        # All of it wire, but for the last, which is rope and burns.
+        ties = [start, *s["by"], (x, y + 2.7), (x, y + 1.5)]
+        if not plumb:
+            out.append(thing(f"line-post-{i}", sprite("line-post.png", 1, 3, 1, oy=1.2 - PX), end[0], end[1] - LINE))
+        out += [thing(f"line-ring-{i}-{k}", sprite("line-hook.png", 0.5, 0.5, 1), *at) for k, at in enumerate(s["by"])]
+        out += [cord(f"line-tie-{i}-{k}", a, b, 2, rope=k == len(ties) - 2) for k, (a, b) in enumerate(zip(ties, ties[1:]))]
+        out += [
+                thing(f"line-from-{i}", sprite("line-post.png", 1, 3, 1, oy=1.2 - PX - LINE), *start) if s["post"] else thing(f"line-from-{i}", sprite("line-hook.png", 0.75, 0.75, 1), *start),
+                cord(f"line-rope-{i}", start, (start[0], start[1] - 1) if plumb else end, 2),
+                thing(f"line-basket-{i}", {**sprite("line-basket.png#shut", 1.5, 1.75, 5, oy=-0.8), **clips("shut", shut=(["shut"], 1), open=(["open"], 1)), **flecks("speck-puff", speed=2.4, lifetime=0.5, offset=[0, -1.2], gravity=[0, -6], size=0.24, size_end=0.1, colors=DUST)}, *start),
+                thing(f"signal-{i}", {**sprite("signal.png#cold", 1.5, 2.5, 3, oy=1.25 - PX), **clips("cold", cold=(["cold"], 1), lit=([f"lit-{k}" for k in range(4)], 0.1)), **light(WARM, 0, 7, 1.7, 1.8), **flecks(glow=True, speed=5, offset=[0, 1.7], lifetime=0.8),
+                                      **script("throw", "Signal", key=f"signal_{level.number}_{i}", number=i, ties=len(ties) - 1, heart=s["heart"], from_x=start[0], from_y=start[1], to_x=end[0], to_y=round(end[1], 5))}, x, y)]
     return out
 
 
@@ -306,6 +338,7 @@ def beacons(level):
     n = level.number
     at = [(x, y + 0.5, f"brazier_{n}_{i}") for i, (x, y) in enumerate(level.braziers)] + [(x, y + 1.6, f"lamp_{n}_{i}") for i, (x, y) in enumerate(level.lamps)]
     at += [(f["x"], f["y"] + 0.6, f"fire_{f['house']}") for f in level.fires] + [(x, y, "fire_6") for x, y in level.moth_lamps]
+    at += [(s["at"][0], s["at"][1] + 1.6, f"signal_{n}_{i}") for i, s in enumerate(level.signals)]
     if level.hearth:
         at.append((level.hearth[0], level.hearth[1] + 0.5, f"hearth_{n}"))
     return [thing(f"beacon-{i}", {**sprite("halo.png", 6, 6, 16, unlit=True, tint=[1, 0.72, 0.36, 0]), "sindri.tags": {"tags": ["beacon"]}, **script("flame", "Beacon", key=key)}, x, y) for i, (x, y, key) in enumerate(at)]
@@ -884,7 +917,7 @@ def hud(level):
     return out + thumb_pads() + gift_panel(level) + keep_panel(level)
 
 
-HARDIEST = 14  # as many bits of warmth as every heart there is could make
+HARDIEST = 18  # as many bits of warmth as every heart there is could make
 
 
 def gift_panel(level):

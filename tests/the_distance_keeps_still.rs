@@ -90,6 +90,7 @@ fn what_comes_in_from_beyond_is_what_is_there() {
         spark: true,
         coat: true,
         blue: false,
+        throw: false,
         fires: true,
         lit: true,
         friends: true,

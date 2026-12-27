@@ -74,6 +74,7 @@ fn the_last_of_seven_fires_brings_the_mountain_down_to_the_crossing() {
         spark: true,
         coat: true,
         blue: false,
+        throw: false,
         fires: false,
         lit: false,
         friends: false,

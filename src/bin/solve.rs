@@ -104,6 +104,7 @@ fn tops(only: &[String]) {
         spark: true,
         coat: true,
         blue: true,
+        throw: false,
         fires: true,
         lit: true,
         friends: true,

@@ -756,8 +756,8 @@ script Quilt {
             if Run.flares == this.flare_seen || !flared(this.x, middle(), half_wide(), half_tall()) { return; }
             this.flare_seen = Run.flares;
             away_from(this.x);
-            FireBack.emit(Run.flare_x, Run.flare_y, OF_A_BLOW);
-            warmer(1.0);
+            gives_back(Run.flare_x, Run.flare_y, OF_A_BLOW);
+            warmer(how_warm());
             // On its feet, it does not stay to be warmed twice.
             if Bed.part > 1.0 || this.doing != "stand" && this.doing != "gather" { return; }
             drift_off();
@@ -773,8 +773,8 @@ script Quilt {
             this.flare_seen = Bed.flare;
             this.had = Bed.warmed;
             away_from(Bed.x);
-            FireBack.emit(Run.flare_x, Run.flare_y, OF_A_BLOW);
-            warmer(1.0);
+            gives_back(Run.flare_x, Run.flare_y, OF_A_BLOW);
+            warmer(how_warm());
             // Twice, and the rest of them are off.
             if this.doing == "rests" { this.more = min(this.more, this.since + 0.55); }
         }

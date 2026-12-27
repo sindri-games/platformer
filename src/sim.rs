@@ -139,6 +139,8 @@ pub struct Found {
     pub spark: bool,
     pub coat: bool,
     pub blue: bool,
+    /// Opens no way the solver has to know of.
+    pub throw: bool,
     /// Not a thing found, but as much of a key: all seven hearths are lit.
     pub fires: bool,
     /// Nor is this: the area's household hearths, and what they open to, were lit before.
@@ -223,12 +225,14 @@ pub struct Level {
 
 /// What a player holds for one step.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+#[allow(clippy::struct_excessive_bools)]
 pub struct Pad {
     pub x: i8,
     pub y: i8,
     pub jump: bool,
     pub dash: bool,
     pub flare: bool,
+    pub lantern: bool,
 }
 
 /// Where a run is. Small and flat, because a search keeps a great many.
