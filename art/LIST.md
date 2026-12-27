@@ -72,6 +72,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | brazier | 24×40 | 5 × 1: cold, lit-0 to 3 | frames | every area |  |
 | cinder | 12×14 | 6 × 1: burn-0 to 5 | frames | First Frost, The Crossing, Glass Hollow, The Long Drip, 10 more |  |
 | coal | 20×20 | 4 × 1: burn-0 to 3 | frames | Glass Hollow, The Last Hearth, Still Water |  |
+| cold-hare | 32×32 | 23 × 1: idle-0 to 3, run-0 to 7, jump, hang, fall, land, dash, cling, proud, puff, doze-0 to 1, flare | size | every area | the hare, when it has gone out: pose for pose the same |
 | crow | 26×22 | 7 × 1: sit, peck, doze, fly-0 to 3 | frames | First Frost, The Crossing, The Icebound Mill, The Keeper's House, 4 more |  |
 | dead-coal | 20×20 | 2 × 1: dead, lit | frames | Cold Works |  |
 | dog | 64×48 | 24 × 3: 72 of them, named in assets/textures | frames | The Icebound Mill, The Last Hearth, Hearthwick |  |
@@ -88,6 +89,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | moth-lamp | 16×40 | 2 × 1: dead, lit | frames | The Undercroft | **by hand**  |
 | quilt | 128×96 | 28 × 3: 84 of them, named in assets/textures | frames | The Last Hearth, The Undercroft |  |
 | small | 32×32 | 11 × 1: grass-0 to 2, bush, crystal-0 to 1, valve, boulder, flower-0 to 1, turf | frames | every area | **by hand** each stands on the ground by itself |
+| spirit | 24×28 | 4 × 1: burn-0 to 3 | frames | every area |  |
 | stoker | 128×96 | 28 × 3: 84 of them, named in assets/textures | frames | Cold Works, The Last Hearth |  |
 | wisp | 22×24 | 4 × 1: drift-0 to 3 | frames | Glass Hollow, The Long Drip, Cold Works |  |
 
@@ -233,7 +235,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | eye | 48×24 | 1 | size | First Frost, The Crossing, The Icebound Mill, The Last Hearth, 1 more, the ending page |  |
 | frost-run | 28×20 | 1 | frames | Cold Works, The Icebound Mill |  |
 | grating | 64×10 | 1 | frames | Cold Works | **by hand**  |
-| halo | 112×112 | 1 | frames | First Frost, The Last Hearth, Hearthwick, The Long Watch, 1 more | white: it is tinted |
+| halo | 112×112 | 1 | frames | every area | white: it is tinted |
 | heart | 16×16 | 1 | frames | every area |  |
 | heave | 64×224 | 1 | frames | The Last Hearth |  |
 | hud-cinder | 12×14 | 1 | shape | every area |  |
@@ -271,6 +273,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | panel | 24×24 | 1 | size | First Frost, Glass Hollow, The Long Drip, Cold Works, 7 more, the pause page, the settings page |  |
 | pine | 41×76 | 1 | frames | The Crossing, The Icebound Mill | **by hand**  |
 | plate | 16×16 | 1 | size | every area |  |
+| print | 8×8 | 1 | frames | every area |  |
 | quilt-shadow | 112×12 | 1 | frames | The Undercroft |  |
 | resting | 896×400 | 1 | size | The Crossing, the ending page | **by hand** its eyes open at 218,288 and 366,288 |
 | seep | 512×512 | 1 | frames | The Crossing, Glass Hollow, The Long Drip, Cold Works, 9 more |  |
@@ -303,7 +306,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | slab | 48×14 | 1 | size | The Long Drip, Cold Works, The Lamp Road, Hearthwick, 1 more | **by hand**  |
 | speck-flake | 8×8 | 1 | shape |  | tinted by what lets it go |
 | speck-puff | 8×8 | 1 | shape | every area | tinted by what lets it go |
-| speck-shard | 8×8 | 1 | shape | First Frost, The Crossing, Glass Hollow, The Long Drip, 10 more | tinted by what lets it go |
+| speck-shard | 8×8 | 1 | shape | every area | tinted by what lets it go |
 | speck-spark | 8×8 | 1 | shape | every area | tinted by what lets it go |
 | thin-ice | 48×12 | 1 | size | First Frost, Glass Hollow, The Last Hearth, The Lamp Road, 3 more | **by hand**  |
 | toadstool | 24×16 | 1 | frames | The Icebound Mill, Where It Lay |  |

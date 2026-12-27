@@ -36,6 +36,12 @@ script Map {
         this.high = Vec2(this.x, this.y);
         hare.transform.position.x = this.x;
         hare.transform.position.y = this.y;
+        // And what it is on its way back to.
+        let cold = World.find("map-cold");
+        World.set_active(cold, Ashes.flame || Ashes.half);
+        cold.transform.position.x = (Ashes.map_x + Ashes.x) * this.tile;
+        cold.transform.position.y = (Ashes.map_y + Ashes.y) * this.tile;
+        if Ashes.flame || Ashes.half { seen(cold.transform.position.x, cold.transform.position.y); }
         for area in [2.0, 3.0, 4.0, 5.0, 6.0, 11.0, 15.0] {
             let n = area.fixed(0);
             // Only where there is a fire to travel to.

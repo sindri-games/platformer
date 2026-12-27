@@ -72,6 +72,12 @@ script HarePicture {
         Effects.emit(World.find("hare-smoke"), 12.0);
     }
 
+    // It is the cold one that is seen from now on.
+    fn went_cold() {
+        this.hidden = true;
+        Effects.emit(World.find("hare-smoke"), 14.0);
+    }
+
     fn rekindled() {
         this.hidden = false;
         this.squash = 0.5;
@@ -85,6 +91,13 @@ script HarePicture {
     fn kick(speed: number) { this.squash_speed += speed; }
 
     fn update(dt: number) {
+        if Ashes.flame {
+            // Nor is it here. What light there is, is the flame's.
+            this.hidden = true;
+            this.transform.scale.y = 0.001;
+            this.still = 0.0;
+            return;
+        }
         // A spring: stretched is above zero, squashed is below.
         this.squash_speed += (-this.squash * 420.0 - this.squash_speed * 24.0) * dt;
         this.squash = clamp(this.squash + this.squash_speed * dt, -0.36, 0.4);
@@ -175,6 +188,7 @@ script HarePicture {
         } else {
             Animation.set_speed(this.entity, 1.0);
         }
+        Run.pose = pose_number(clip);
         if Run.can_dash && !Run.dash_ready { clip = "spent-" + clip; }
         Animation.play(this.entity, clip);
     }

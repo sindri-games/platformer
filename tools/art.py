@@ -286,6 +286,62 @@ def hare_poses(lit):
     return out
 
 
+def cold_hare():
+    """The hare without its fire: the same poses, in frost, and nobody looking out of it."""
+    kept = {**FUR}, {**SPARK}
+    FUR.update({"light": rgb("e8f4ff"), "fur": rgb("b4cbe8"), "shade": rgb("7f97c4"), "far": rgb("65799f"), "line": rgb("1a2145"), "eye": rgb("f4fbff"), "nose": rgb("8fa8d0")})
+    SPARK[False] = (rgb("dff2ff"), rgb("93b6e0"), rgb("5f7db8"))
+    poses = hare_poses(False)
+    FUR.update(kept[0])
+    SPARK.update(kept[1])
+    rng = np.random.default_rng(41)
+    out = []
+    for name, image in poses:
+        # Rime on whatever is uppermost, and an icicle or two under it.
+        for x in range(HARE):
+            column = np.flatnonzero(image[:, x, 3] > 0)
+            if len(column) < 4:
+                continue
+            if rng.random() < 0.55:
+                put(image, x, int(column[0]) + 1, (255, 255, 255))
+            foot = int(column[-1])
+            if rng.random() < 0.14 and foot < HARE - 5:
+                rect(image, x, foot, 1, 2, rgb("cfe8ff"))
+        out.append((name, image))
+    return out
+
+
+def spirit():
+    """What got away: a flame that still has two ears."""
+    frames = []
+    for i in range(4):
+        beat = i * math.pi / 2
+        image = blank(24, 28)
+        for part, ch in enumerate("royw"):
+            k = 1 - part * 0.22
+            for side, tall in ((-1, 13), (1, 15)):  # the ears, bent back by where it is going
+                for t in np.linspace(0, 1, 40):
+                    lean = math.sin(beat + t * 3 + side) * t * 1.3
+                    r = 2.7 * k * (1 - t) ** 0.7
+                    if r > 0.45:
+                        ellipse(image, 12 + side * (2.6 + t * 1.6) + lean - t * 1.5, 15 - t * tall * k, r, r, EMBER[ch])
+            ellipse(image, 12, 18.6 + part * 0.5 + math.sin(beat) * 0.3, 6.8 * k, 6.6 * k, EMBER[ch])
+        for x in (12, 15):
+            rect(image, x, 17, 1, 3, rgb("6e1f1a"))
+        frames.append(image)
+    return strip(frames)
+
+
+def print_of_it():
+    """Where a warm foot was."""
+    image = blank(8, 8)
+    ellipse(image, 4, 5, 2.2, 1.8, EMBER["o"])
+    ellipse(image, 4, 5, 1.2, 1.0, EMBER["y"])
+    for x, y in ((1, 2), (3, 1), (5, 1), (6, 3)):
+        rect(image, x, y, 1, 2 if x in (3, 5) else 1, EMBER["o"])
+    return image
+
+
 def puff():
     image = blank(HARE, HARE)
     for x, y, r in [(11, 21, 4), (17, 18, 5), (21, 23, 4), (15, 25, 4)]:
@@ -804,6 +860,10 @@ def everything(levels, fonts):
     poses = [hare_poses(True), hare_poses(False)]
     out["hare"] = np.concatenate([strip([p[1] for p in row]) for row in poses])
     sheets["hare"] = [p[0] for p in poses[0]] + [f"spent-{p[0]}" for p in poses[1]]
+    cold = cold_hare()
+    sheet("cold-hare", strip([p[1] for p in cold]), [p[0] for p in cold])
+    sheet("spirit", spirit(), [f"burn-{i}" for i in range(4)])
+    out["print"] = print_of_it()
     flames = ["cold", "lit-0", "lit-1", "lit-2", "lit-3"]
     sheet("brazier", brazier(), flames)
     sheet("hearth", hearth(), flames)

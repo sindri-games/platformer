@@ -1,0 +1,899 @@
+// What is left when the hare burns out. The fire goes home to where it last
+// rested, and the hare does not: it gets up without it, and goes on doing the
+// last thing it did, over and over, as everything does here that has gone cold.
+//
+// So the hare is a flame until it has found itself. `Run.out` stays set all
+// that time, so nothing in the world meets it; what does meet a flame asks
+// `Ashes.flame`. It lives on what has been lit, and is drawn on by the prints
+// the hare's own feet left on the way.
+
+// How often it is written down what the hare does, and how much is kept.
+const STEP_SECONDS: number = 0.05;
+const STEPS_KEPT: number = 200.0;
+// How far apart the prints are, and how near an old one is the same way again.
+const PRINT_APART: number = 2.4;
+const PRINT_SAME: number = 1.9;
+const PRINTS_KEPT: number = 700.0;
+const PRINTS_SEEN: number = 36.0;
+
+const FLIES: number = 12.0;
+// Seconds in the dark, to begin with. Each time it goes out it learns to burn
+// lower, so that no way is ever too long for good.
+const BURNS: number = 10.0;
+const LEARNS: number = 1.5;
+const FEEDS: number = 2.7;
+const LEAPS: number = 46.0;
+const LEAP_FAR: number = 34.0;
+// How near it has to keep to the hare, and for how long.
+const WARMS: number = 1.9;
+const WARMS_IN: number = 2.4;
+const WAKES_IN: number = 1.05;
+
+// Where the hare was, which way it faced, how it looked (by number, in POSES),
+// and whether it could have been left standing there.
+struct Step { x: number, y: number, facing: number, pose: number, firm: bool }
+struct Print { area: number, x: number, y: number }
+
+shared fn pose_name(pose: number) -> String {
+    let names = ["idle", "run", "jump", "hang", "fall", "land", "dash", "cling", "proud", "doze", "flare"];
+    return names[pose];
+}
+
+shared fn pose_number(name: String) -> number {
+    for i in 0..11 { if pose_name(i) == name { return i; } }
+    return 0.0;
+}
+
+state Ashes {
+    // It got up by the fire without itself, and half its warmth is still out there.
+    var half: bool = false;
+    // Whether everything here has started. In the first step in a place some of
+    // it has not, and cannot be asked anything yet.
+    var begun: bool = false;
+    var flame: bool = false;
+    // Where it was left: the last firm ground, and where that is in the world.
+    var area: number = 0.0;
+    var x: number = 0.0;
+    var y: number = 0.0;
+    var map_x: number = 0.0;
+    var map_y: number = 0.0;
+    // Something has the hare, and is looking after it: until when, and where.
+    var kept_until: number = -1.0;
+    var kept_x: number = 0.0;
+    var kept_y: number = 0.0;
+    var kept: bool = false;
+    // The last light the flame was at.
+    var light_area: number = 0.0;
+    var light_x: number = 0.0;
+    var light_y: number = 0.0;
+    var burn: number = 1.0;
+    var patience: number = 1.0;
+    var vx: number = 0.0;
+    var vy: number = 0.0;
+    // How warm the hare has got, and how long since the two of them met.
+    var warmed: number = 0.0;
+    var meeting: number = -1.0;
+}
+
+// Numbers as letters, so many to each, for what is kept as words.
+const LETTERS: String = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_";
+
+fn spell(value: number, letters: number) -> String {
+    var left: number = max(0.0, round(value));
+    var out: String = "";
+    for i in 0..letters {
+        let digit = left % 64.0;
+        out = LETTERS.slice(digit, digit + 1.0) + out;
+        left = floor(left / 64.0);
+    }
+    return out;
+}
+
+fn read(words: String, at: number, letters: number) -> number {
+    var out: number = 0.0;
+    for i in 0..letters { out = out * 64.0 + LETTERS.find(words.slice(at + i, at + i + 1.0)); }
+    return out;
+}
+
+const STEP_LETTERS: number = 7.0;
+const PRINT_LETTERS: number = 5.0;
+
+// What the hare did last, and the way it came. It goes with it from one place
+// to the next, and is still there if the game is left and come back to.
+script Tracks {
+    @export let area: number = 0.0;
+    var steps: List<Step> = [];
+    // And what it did last before it went out, which is another matter.
+    var last: List<Step> = [];
+    var prints: List<Print> = [];
+    var since: number = 0.0;
+
+    fn start() {
+        let way = Save.text("ashes_way", "");
+        for i in 0..floor(way.length / PRINT_LETTERS) {
+            let at = i * PRINT_LETTERS;
+            this.prints.push(Print(area: read(way, at, 1.0), x: read(way, at + 1.0, 2.0) / 8.0, y: read(way, at + 3.0, 2.0) / 8.0));
+        }
+        if !Ashes.flame && !Ashes.half { return; }
+        let last = Save.text("ashes_steps", "");
+        for i in 0..floor(last.length / STEP_LETTERS) {
+            let at = i * STEP_LETTERS;
+            let how = read(last, at + 6.0, 1.0);
+            this.last.push(Step(x: read(last, at, 3.0) / 64.0, y: read(last, at + 3.0, 3.0) / 64.0, facing: (how % 2.0) * 2.0 - 1.0, pose: floor(how / 4.0), firm: how % 4.0 >= 2.0));
+        }
+    }
+
+    fn follow(dt: number, firm: bool) {
+        this.since += dt;
+        if this.since < STEP_SECONDS - 0.005 { return; }
+        this.since = 0.0;
+        this.steps.push(Step(x: Run.x, y: Run.y, facing: Run.facing, pose: Run.pose, firm: firm));
+        if this.steps.length > STEPS_KEPT { this.steps.remove_at(0.0); }
+        leave_a_print();
+    }
+
+    // The way here from the last fire, without what was gone round twice.
+    fn leave_a_print() {
+        let many = this.prints.length;
+        if many > 0.0 {
+            let last = this.prints[many - 1.0];
+            if last.area == this.area && Vec2(last.x - Run.x, last.y - Run.y).length < PRINT_APART { return; }
+            for i in 0..max(0.0, many - 3.0) {
+                let old = this.prints[i];
+                if old.area != this.area || Vec2(old.x - Run.x, old.y - Run.y).length > PRINT_SAME { continue; }
+                for back in i + 1.0..many { this.prints.pop(); }
+                return;
+            }
+        }
+        this.prints.push(Print(area: this.area, x: Run.x, y: Run.y));
+        if this.prints.length > PRINTS_KEPT { this.prints.remove_at(0.0); }
+    }
+
+    fn keep_the_way() {
+        var way: String = "";
+        for print in this.prints { way = way + spell(print.area, 1.0) + spell(print.x * 8.0, 2.0) + spell(print.y * 8.0, 2.0); }
+        Save.set_text("ashes_way", way);
+    }
+
+    // The hare has gone out: all of it is wanted now.
+    fn keep() {
+        keep_the_way();
+        var last: String = "";
+        for step in this.steps {
+            var how: number = step.pose * 4.0;
+            if step.firm { how += 2.0; }
+            if step.facing > 0.0 { how += 1.0; }
+            last = last + spell(step.x * 64.0, 3.0) + spell(step.y * 64.0, 3.0) + spell(how, 1.0);
+        }
+        Save.set_text("ashes_steps", last);
+    }
+
+    fn forget_the_way() { this.prints = []; }
+}
+
+shared fn forget_the_way() {
+    Save.set_text("ashes_way", "");
+    if Ashes.begun { Tracks.on(World.find("tracks")).forget_the_way(); }
+}
+
+// Said every step by whatever has the hare in a fight: if it goes out now, this
+// is where it is laid.
+shared fn would_keep(x: number, y: number) {
+    Ashes.kept_until = Run.clock + 0.2;
+    Ashes.kept_x = x;
+    Ashes.kept_y = y;
+}
+
+// How warm it can be: all it has found, or half, while the rest is out in the cold.
+shared fn most_warmth() -> number {
+    let all = 3.0 + floor(Run.hearts / 3.0);
+    if Ashes.half { return ceil(all * 0.5); }
+    return all;
+}
+
+// The hare is itself, wherever it is.
+shared fn forget_the_flame() {
+    Ashes.flame = false;
+    Ashes.half = false;
+    Ashes.warmed = 0.0;
+    Ashes.meeting = -1.0;
+    Ashes.kept = false;
+    Ashes.kept_until = -1.0;
+    Ashes.patience = 1.0;
+    Ashes.burn = 1.0;
+    Save.set_flag("ashes", false);
+    Save.set_flag("ashes_half", false);
+    Run.warmth_most = most_warmth();
+}
+
+// The hare has gone out here.
+shared fn leave_the_hare() {
+    Ashes.area = Run.area;
+    Ashes.map_x = Run.area_x;
+    Ashes.map_y = Run.area_y;
+    Ashes.x = Run.safe_x;
+    Ashes.y = Run.safe_y;
+    Ashes.kept = Run.clock < Ashes.kept_until;
+    if Ashes.kept {
+        Ashes.x = Ashes.kept_x;
+        Ashes.y = Ashes.kept_y;
+    }
+    Save.set_flag("ashes", true);
+    Save.set_flag("ashes_half", false);
+    Ashes.half = false;
+    Run.warmth_most = most_warmth();
+    Save.set_flag("ashes_kept", Ashes.kept);
+    for name in ["area", "x", "y", "map_x", "map_y"] { Save.set_number("ashes_" + name, of_it(name)); }
+    Tracks.on(World.find("tracks")).keep();
+}
+
+fn of_it(name: String) -> number {
+    if name == "area" { return Ashes.area; }
+    if name == "x" { return Ashes.x; }
+    if name == "y" { return Ashes.y; }
+    if name == "map_x" { return Ashes.map_x; }
+    return Ashes.map_y;
+}
+
+// The game was left while it was out, and is taken up again.
+shared fn still_cold() {
+    Ashes.flame = false;
+    Ashes.half = Save.flag("ashes_half", false);
+    if !Save.flag("ashes", false) { return; }
+    Ashes.area = Save.number("ashes_area", 0.0);
+    Ashes.x = Save.number("ashes_x", 0.0);
+    Ashes.y = Save.number("ashes_y", 0.0);
+    Ashes.map_x = Save.number("ashes_map_x", 0.0);
+    Ashes.map_y = Save.number("ashes_map_y", 0.0);
+    Ashes.kept = Save.flag("ashes_kept", false);
+    if !Ashes.half { go_as_a_flame(); }
+}
+
+// And the fire has gone.
+shared fn go_as_a_flame() {
+    to_the_last_fire();
+    Ashes.flame = true;
+    Ashes.light_area = Run.next;
+    Ashes.light_x = Run.arrive_x;
+    Ashes.light_y = Run.arrive_y;
+    Ashes.burn = 1.0;
+    Ashes.patience = 1.0;
+    Ashes.warmed = 0.0;
+    Ashes.meeting = -1.0;
+    Ashes.vx = 0.0;
+    Ashes.vy = 0.0;
+}
+
+// A light that has been lit, as a flame sees it: something to live on, and
+// somewhere to leap to.
+script Beacon {
+    @export let key: String = "";
+    var lit: bool = false;
+    var chosen: number = 0.0;
+
+    fn update(dt: number) {
+        if !Ashes.flame {
+            this.sprite.tint.a = 0.0;
+            return;
+        }
+        this.lit = Save.flag(this.key, false);
+        this.chosen = max(0.0, this.chosen - dt * 4.0);
+        var glow: number = 0.0;
+        if this.lit { glow = 0.42 + sin(Run.clock * 3.0 + this.transform.position.x) * 0.05 + this.chosen * 0.4; }
+        this.sprite.tint.a = glow;
+        let size = 1.0 + this.chosen * 0.35;
+        this.transform.scale = Vec3(size, size, 1.0);
+    }
+}
+
+// The flame: how it goes, what it lives on, and what it looks like.
+script Spirit {
+    @export let area: number = 0.0;
+    @export let tall: number = 0.0;
+    var hare: Entity = null;
+    var light: Entity = null;
+    var pad: Entity = null;
+    var pad_held: bool = false;
+    var hazard: number = 0.0;
+    var ice: number = 0.0;
+    var since: number = 0.0;
+    var facing: number = 1.0;
+    // Away from the hare, before it is a flame.
+    var leaving: number = -1.0;
+    var from_x: number = 0.0;
+    var from_y: number = 0.0;
+    // Out, for a moment.
+    var out_for: number = -1.0;
+    // On the way from one light to another: from where, to where, how far.
+    var leaping: number = -1.0;
+    var leap_x: number = 0.0;
+    var leap_y: number = 0.0;
+    var next_print: number = 0.0;
+    var still: number = 0.0;
+    var said_how: bool = false;
+    var pressed_down: number = 0.0;
+    var crackle: number = 0.0;
+    var fleck: number = 0.0;
+
+    fn start() {
+        this.hare = World.find("hare");
+        this.light = World.find("hare-light");
+        this.pad = World.find("pad-jump");
+        this.hazard = Physics.layer("hazard");
+        this.ice = Physics.layer("ice");
+        for i in 0..PRINTS_SEEN { World.find("print-" + i.fixed(0)).sprite.tint.a = 0.0; }
+        if Ashes.flame && !Save.flag("told_ashes", false) {
+            Save.set_flag("told_ashes", true);
+            Voice.on(World.find("voice")).say("THE FIRE WENT HOME.", "THE HARE DID NOT.");
+        }
+    }
+
+    // It comes away from the hare, looks back, and goes.
+    fn come_away(x: number, y: number) {
+        this.leaving = 0.0;
+        this.from_x = x;
+        this.from_y = y;
+        this.facing = -Run.facing;
+    }
+
+    fn update(dt: number) {
+        this.since += dt;
+        if this.leaving >= 0.0 {
+            this.leaving += dt;
+            let t = max(0.0, this.leaving - 0.35);
+            let up = min(1.0, t * 1.6);
+            let off = max(0.0, t - 0.75);
+            look(this.from_x + this.facing * off * off * 46.0, this.from_y + 0.2 + up * 1.3 + off * off * 20.0, min(1.0, t * 3.0));
+            return;
+        }
+        if !Ashes.flame {
+            this.sprite.tint.a = 0.0;
+            return;
+        }
+        if Ashes.meeting >= 0.0 {
+            // Into it, and gone.
+            let t = clamp(Ashes.meeting / 0.32, 0.0, 1.0);
+            let cold = World.find("cold-hare").transform.position;
+            look(lerp(this.from_x, cold.x, t), lerp(this.from_y, cold.y + 0.4, t), 1.0 - t * t);
+            return;
+        }
+        var solid: number = 1.0;
+        if this.out_for >= 0.0 { solid = 0.0; }
+        look(Run.x, Run.y + 0.12 + sin(Run.clock * 4.3) * 0.09, solid);
+    }
+
+    fn look(x: number, y: number, solid: number) {
+        this.transform.position.x = x;
+        this.transform.position.y = y;
+        let size = 0.62 + 0.38 * Ashes.burn;
+        this.transform.scale = Vec3(this.facing * size, size, 1.0);
+        this.transform.rotation_z = clamp(-Ashes.vx * 0.045, -0.6, 0.6);
+        this.sprite.tint.a = solid;
+    }
+
+    // Called by the hare, in the place of its own steering.
+    fn fly(dt: number) {
+        if !Ashes.begun { return; }
+        Run.grounded = false;
+        Run.dashing = false;
+        Run.flaring = false;
+        Run.vx = Ashes.vx;
+        Run.vy = Ashes.vy;
+        glow(dt);
+        show_the_way(dt);
+        if Ashes.meeting >= 0.0 {
+            Run.vx = 0.0;
+            Run.vy = 0.0;
+            return;
+        }
+        if this.out_for >= 0.0 {
+            burnt_low(dt);
+            return;
+        }
+        let pressed = Action.pressed("jump") || Action.pressed("dash") || Action.pressed("flare") || (Ui.is_held(this.pad) && !this.pad_held);
+        this.pad_held = Ui.is_held(this.pad);
+        if this.leaping >= 0.0 {
+            leap(dt);
+            return;
+        }
+        let near = feed(dt);
+        if near != null {
+            let next = next_light(near);
+            if next != null {
+                Beacon.on(next).chosen = 1.0;
+                if !Save.flag("told_leap", false) { tell_leap(); }
+                if pressed {
+                    set_off(next);
+                    return;
+                }
+            }
+        }
+        steer(dt);
+        if get_up_here(dt) { return; }
+        melt();
+        if Ashes.burn <= 0.0 { go_out(); }
+    }
+
+    fn wish() -> Vec2 {
+        if Stick.held && Stick.anchor.x < 0.0 { return Vec2(Stick.x, -Stick.y); }
+        let aim = Vec2(Action.axis("run"), Action.axis("look"));
+        if aim.length > 1.0 { return aim.normalized; }
+        return aim;
+    }
+
+    fn steer(dt: number) {
+        let motion = Physics.character_motion(this.hare);
+        if motion != null {
+            for hit in motion.collisions {
+                if hit.normal.x * Ashes.vx < 0.0 && abs(hit.normal.x) > 0.7 { Ashes.vx = 0.0; }
+                if hit.normal.y * Ashes.vy < 0.0 && abs(hit.normal.y) > 0.7 { Ashes.vy = 0.0; }
+            }
+        }
+        let aim = wish();
+        let come = 1.0 - exp(-7.5 * dt);
+        Ashes.vx = lerp(Ashes.vx, aim.x * FLIES, come);
+        Ashes.vy = lerp(Ashes.vy, aim.y * FLIES, come);
+        // As high as there is anything.
+        if Run.y > this.tall + 0.4 { Ashes.vy = min(Ashes.vy, -2.0); }
+        if abs(aim.x) > 0.2 { this.facing = sign(aim.x); }
+        if aim.length < 0.15 { this.still += dt; } else { this.still = 0.0; }
+        // A flame is let through whatever is only a ledge.
+        Physics.drop_through(this.hare, 0.1);
+        Physics.move_character(this.hare, Vec2(Ashes.vx * dt, Ashes.vy * dt), false);
+    }
+
+    // The light it is at, if it is at one; and what it has left, if not.
+    fn feed(dt: number) -> Entity {
+        var best: Entity = null;
+        var near: number = FEEDS;
+        for one in World.with_tag("beacon") {
+            if !Beacon.on(one).lit { continue; }
+            let p = one.transform.position;
+            let far = Vec2(p.x - Run.x, p.y - Run.y).length;
+            if far > near { continue; }
+            near = far;
+            best = one;
+        }
+        if best != null {
+            if Ashes.burn < 0.6 { Audio.play("audio/lamp.wav", 0.3); }
+            Ashes.burn = min(1.0, Ashes.burn + dt * 3.5);
+            let p = best.transform.position;
+            Ashes.light_area = this.area;
+            Ashes.light_x = p.x;
+            Ashes.light_y = p.y;
+            return best;
+        }
+        var takes: number = 1.0 / (BURNS * Ashes.patience);
+        // Held still it burns low. In the cold and the wet, it does not.
+        if this.still > 0.4 { takes *= 0.4; }
+        if Physics.overlap_box(Vec2(Run.x, Run.y), Vec2(0.25, 0.3), 0.0, this.hazard, true, this.hare).length > 0.0 { takes = 0.7; }
+        // The hare's own warmth is what it is there for.
+        if Ashes.area == this.area && Ashes.warmed > 0.0 && by_the_hare() { takes = 0.0; }
+        Ashes.burn = max(0.0, Ashes.burn - takes * dt);
+        return null;
+    }
+
+    fn by_the_hare() -> bool {
+        let cold = World.find("cold-hare").transform.position;
+        return Vec2(cold.x - Run.x, cold.y - Run.y).length < WARMS + 1.5;
+    }
+
+    // The nearest light the way it is pushed, or the way the hare went.
+    fn next_light(at: Entity) -> Entity {
+        var aim: Vec2 = wish();
+        if aim.length < 0.3 { aim = way_on(); }
+        if aim.length < 0.1 { return null; }
+        aim = aim.normalized;
+        let here = at.transform.position;
+        var best: Entity = null;
+        var least: number = 999.0;
+        for one in World.with_tag("beacon") {
+            if one == at || !Beacon.on(one).lit { continue; }
+            let p = one.transform.position;
+            let off = Vec2(p.x - here.x, p.y - here.y);
+            let far = off.length;
+            if far < 3.2 || far > LEAP_FAR { continue; }
+            let along = off.normalized.dot(aim);
+            if along < 0.55 { continue; }
+            if far / along >= least { continue; }
+            least = far / along;
+            best = one;
+        }
+        return best;
+    }
+
+    // Toward the next print but a few, or the hare itself.
+    fn way_on() -> Vec2 {
+        let prints = Tracks.on(World.find("tracks")).prints;
+        let many = prints.length;
+        var at: number = -1.0;
+        var near: number = 14.0;
+        for i in 0..many {
+            let print = prints[i];
+            if print.area != this.area { continue; }
+            let far = Vec2(print.x - Run.x, print.y - Run.y).length;
+            if far >= near { continue; }
+            near = far;
+            at = i;
+        }
+        if at < 0.0 { return Vec2(0.0, 0.0); }
+        let on = prints[min(many - 1.0, at + 5.0)];
+        if on.area != this.area { return Vec2(Run.x - prints[max(0.0, at - 2.0)].x, 0.0); }
+        return Vec2(on.x - Run.x, on.y - Run.y);
+    }
+
+    fn tell_leap() {
+        var how: String = "SPACE";
+        if Run.touch { how = "JUMP BUTTON"; }
+        Hud.on(World.find("hud")).note(how + ": LEAP TO THE NEXT LIGHT");
+    }
+
+    fn set_off(to: Entity) {
+        Save.set_flag("told_leap", true);
+        this.leaping = 0.0;
+        this.from_x = Run.x;
+        this.from_y = Run.y;
+        this.leap_x = to.transform.position.x;
+        this.leap_y = to.transform.position.y;
+        if this.leap_x < Run.x { this.facing = -1.0; } else { this.facing = 1.0; }
+        Audio.play("audio/dash.wav", 0.4);
+        Effects.emit(this.entity, 12.0);
+    }
+
+    // Straight there, whatever is between: light goes where it goes.
+    fn leap(dt: number) {
+        let far = Vec2(this.leap_x - this.from_x, this.leap_y - this.from_y).length;
+        this.leaping = min(1.0, this.leaping + dt * LEAPS / far);
+        this.hare.transform.position.x = lerp(this.from_x, this.leap_x, this.leaping);
+        this.hare.transform.position.y = lerp(this.from_y, this.leap_y, this.leaping);
+        Effects.emit(this.entity, 2.0);
+        if this.leaping < 1.0 { return; }
+        this.leaping = -1.0;
+        Ashes.burn = 1.0;
+        Ashes.vx = 0.0;
+        Ashes.vy = 0.0;
+        Audio.play("audio/lamp.wav", 0.4);
+        Effects.emit(this.entity, 14.0);
+    }
+
+    // Ice that stands up to the hare stands up to this; the rest does not.
+    fn melt() {
+        if !Run.can_dash { return; }
+        for block in Physics.overlap_box(Vec2(Run.x, Run.y), Vec2(0.5, 0.6), 0.0, this.ice, false, this.hare) {
+            let ice = IceBody.on(block);
+            if ice != null { ice.melt(); }
+        }
+    }
+
+    fn go_out() {
+        this.out_for = 0.0;
+        Ashes.vx = 0.0;
+        Ashes.vy = 0.0;
+        Ashes.patience = min(5.0, Ashes.patience * LEARNS);
+        Audio.play("audio/out.wav", 0.35);
+        Effects.emit(this.entity, 16.0);
+    }
+
+    // Back at the last light it passed.
+    fn burnt_low(dt: number) {
+        let before = this.out_for;
+        this.out_for += dt;
+        if before >= 0.7 || this.out_for < 0.7 { return; }
+        Ashes.burn = 1.0;
+        if Ashes.light_area != this.area {
+            leave_for(Ashes.light_area, Ashes.light_x, Ashes.light_y, 0.0, 0.0);
+            return;
+        }
+        this.out_for = -1.0;
+        this.hare.transform.position.x = Ashes.light_x;
+        this.hare.transform.position.y = Ashes.light_y;
+        Run.x = Ashes.light_x;
+        Run.y = Ashes.light_y;
+        Run.cut = true;
+        Audio.play("audio/lamp.wav", 0.4);
+        Effects.emit(this.entity, 12.0);
+    }
+
+    // At the fire it came home to it may leave the hare where it is, and be one
+    // again from what there is here; which is not so much.
+    fn get_up_here(dt: number) -> bool {
+        let x = Save.number("rest_x", 14.5);
+        let y = Save.number("rest_y", 5.43);
+        if Save.number("rest_area", 8.0) != this.area || Vec2(Run.x - x, Run.y - y).length > 1.9 {
+            this.pressed_down = 0.0;
+            // Said by the fire, and only true there.
+            if this.said_how {
+                this.said_how = false;
+                Hud.on(World.find("hud")).note_no_more();
+            }
+            return false;
+        }
+        let down = wish().y < -0.6;
+        if this.still > 1.6 || down {
+            var how: String = "HOLD DOWN";
+            if Run.touch { how = "THUMB DOWN"; }
+            Hud.on(World.find("hud")).note(how + ": WAKE, HALF AS WARM");
+            this.said_how = true;
+        }
+        if !down {
+            this.pressed_down = 0.0;
+            return false;
+        }
+        this.pressed_down += dt;
+        if this.pressed_down < 0.8 { return false; }
+        Ashes.flame = false;
+        Ashes.half = true;
+        Ashes.warmed = 0.0;
+        Save.set_flag("ashes_half", true);
+        Run.warmth_most = most_warmth();
+        Run.warmth = Run.warmth_most;
+        put_out_the_way();
+        Hare.on(this.hare).get_up(x, y, 1.0);
+        return true;
+    }
+
+    // The dark is seen into as far as it burns.
+    fn glow(dt: number) {
+        var wanted: number = 2.6 + 6.0 * Ashes.burn;
+        if this.out_for >= 0.0 { wanted = 0.4; }
+        // It gutters before it goes.
+        var flicker: number = sin(Run.clock * 11.0) * 0.03;
+        if Ashes.burn < 0.3 {
+            flicker = sin(Run.clock * 31.0) * 0.12 * (1.0 - Ashes.burn);
+            this.crackle += dt;
+            if this.crackle > 0.45 {
+                this.crackle = 0.0;
+                Effects.emit(this.entity, 2.0);
+            }
+        }
+        Run.reach = lerp(Run.reach, wanted * (1.0 + flicker), 1.0 - exp(-5.0 * dt));
+        this.light.light2d.radius = Run.reach * 1.25;
+        this.light.light2d.intensity = 0.8 + 0.7 * Ashes.burn + flicker;
+        this.fleck += dt;
+        if this.fleck < 0.07 { return; }
+        this.fleck = 0.0;
+        Effects.emit(this.entity, 1.0);
+    }
+
+    // The hare's feet were warm, and it can still be seen where they were. They
+    // light up one after another, the way it went.
+    fn show_the_way(dt: number) {
+        this.next_print += dt;
+        if this.next_print < 0.05 { return; }
+        this.next_print = 0.0;
+        var used: number = 0.0;
+        let prints = Tracks.on(World.find("tracks")).prints;
+        let many = prints.length;
+        for i in 0..many {
+            if used >= PRINTS_SEEN { break; }
+            let print = prints[i];
+            if print.area != this.area || abs(print.x - Run.x) > 17.0 || abs(print.y - Run.y) > 11.0 { continue; }
+            let it = World.find("print-" + used.fixed(0));
+            used += 1.0;
+            it.transform.position.x = print.x;
+            it.transform.position.y = print.y - 0.2;
+            let wave = sin(i * 0.55 - Run.clock * 5.0);
+            it.sprite.tint.a = 0.34 + 0.4 * max(0.0, wave) * wave;
+            let size = 0.8 + 0.35 * max(0.0, wave);
+            it.transform.scale = Vec3(size, size, 1.0);
+        }
+        for i in used..PRINTS_SEEN { World.find("print-" + i.fixed(0)).sprite.tint.a = 0.0; }
+    }
+
+    fn put_out_the_way() {
+        for i in 0..PRINTS_SEEN { World.find("print-" + i.fixed(0)).sprite.tint.a = 0.0; }
+    }
+}
+
+// The hare, without its fire.
+script ColdHare {
+    @export let area: number = 0.0;
+    var at: number = 0.0;
+    // Come apart, for a moment, before it does it again.
+    var gone_for: number = 0.0;
+    var here: number = 0.0;
+    var frozen: number = -1.0;
+    var step: number = 0.0;
+    var flares: number = 0.0;
+
+    fn start() { away(); }
+
+    fn away() {
+        this.transform.position.y = -400.0;
+        this.sprite.tint.a = 0.0;
+    }
+
+    // Where and as it was when it went out.
+    fn freeze(x: number, y: number, facing: number, clip: String) {
+        this.frozen = 0.0;
+        stand(x, y, facing, clip, 1.0);
+        Effects.emit(this.entity, 14.0);
+    }
+
+    fn stand(x: number, y: number, facing: number, clip: String, solid: number) {
+        this.transform.position.x = x;
+        this.transform.position.y = y + 0.48;
+        this.transform.scale.x = facing;
+        this.sprite.tint.a = solid;
+        Animation.play(this.entity, clip);
+    }
+
+    fn update(dt: number) {
+        if this.frozen >= 0.0 {
+            this.frozen += dt;
+            this.light2d.intensity = min(0.9, this.frozen * 2.0);
+            return;
+        }
+        if !Ashes.begun { return; }
+        if !(Ashes.flame || Ashes.half) || Ashes.area != this.area {
+            if this.sprite.tint.a > 0.0 { away(); }
+            return;
+        }
+        // What has got warmer looks it.
+        let w = Ashes.warmed;
+        this.sprite.color_offset = Color(w * 0.42, w * 0.2, w * 0.02, 0.0);
+        this.light2d.intensity = 0.9;
+        this.light2d.color = Color(lerp(0.55, 1.0, w), lerp(0.8, 0.68, w), lerp(1.0, 0.36, w), 1.0);
+        if Ashes.meeting >= 0.0 {
+            meet(dt);
+            return;
+        }
+        if Ashes.kept || Tracks.on(World.find("tracks")).last.length < 24.0 { lie(dt); } else { go_round(dt); }
+    }
+
+    fn near() -> bool {
+        let p = this.transform.position;
+        return Vec2(p.x - Run.x, p.y - 0.48 - Run.y).length < WARMS;
+    }
+
+    // The hare that got up without it has nothing to give it but a flare.
+    fn felt_a_flare() {
+        let p = this.transform.position;
+        if Run.flares == this.flares || !flared(p.x, p.y - 0.4, 0.5, 0.6) { return; }
+        this.flares = Run.flares;
+        Hare.on(World.find("hare")).off_the_flare(0.0);
+        Ashes.warmed = min(1.0, Ashes.warmed + 0.34);
+        Audio.play("audio/warmed.wav", 0.45);
+        Effects.emit(this.entity, 10.0);
+    }
+
+    fn warm(dt: number, seconds: number) {
+        if Ashes.half {
+            felt_a_flare();
+            return;
+        }
+        if near() {
+            if Ashes.warmed <= 0.0 { Audio.play("audio/warmed.wav", 0.35); }
+            Ashes.warmed = min(1.0, Ashes.warmed + dt / seconds);
+        } else {
+            Ashes.warmed = max(0.0, Ashes.warmed - dt * 0.12);
+        }
+    }
+
+    // Kept by something, or with nothing to go over.
+    fn lie(dt: number) {
+        var clip: String = "idle";
+        if Ashes.kept { clip = "doze"; }
+        stand(Ashes.x, Ashes.y, 1.0, clip, 1.0);
+        warm(dt, 0.5);
+        if Ashes.warmed >= 1.0 { met(); }
+    }
+
+    // The last it did, again. It slows as it warms.
+    fn go_round(dt: number) {
+        if this.gone_for > 0.0 {
+            this.gone_for -= dt;
+            if this.gone_for > 0.0 { return; }
+            this.at = 0.0;
+            Effects.emit(this.entity, 8.0);
+        }
+        this.here = min(1.0, this.here + dt * 3.0);
+        this.at += dt / STEP_SECONDS * (1.0 - 0.5 * Ashes.warmed);
+        let steps = Tracks.on(World.find("tracks")).last;
+        let i = floor(this.at);
+        if i >= steps.length - 1.0 {
+            if Ashes.warmed >= 1.0 {
+                // Nowhere on that way to be left standing: where it last was.
+                stand(Ashes.x, Ashes.y, 1.0, "idle", 1.0);
+                met();
+                return;
+            }
+            come_apart();
+            return;
+        }
+        let one = steps[i];
+        let two = steps[i + 1.0];
+        var u: number = this.at - i;
+        // It was put back on firm ground there, once.
+        if Vec2(one.x - two.x, one.y - two.y).length > 2.5 { u = 0.0; }
+        stand(lerp(one.x, two.x, u), lerp(one.y, two.y, u), one.facing, pose_name(one.pose), this.here);
+        this.step += dt;
+        if this.step > 0.09 {
+            this.step = 0.0;
+            Effects.emit(this.entity, 1.0);
+        }
+        warm(dt, WARMS_IN);
+        if Ashes.warmed >= 1.0 && (Ashes.half || (one.firm && near())) { met(); }
+    }
+
+    fn come_apart() {
+        this.gone_for = 0.8;
+        this.here = 0.0;
+        this.sprite.tint.a = 0.0;
+        this.light2d.intensity = 0.0;
+        Effects.emit(this.entity, 22.0);
+        let p = this.transform.position;
+        if abs(p.x - Run.x) < 14.0 && abs(p.y - Run.y) < 9.0 { Audio.play("audio/shatter.wav", 0.16); }
+    }
+
+    fn met() {
+        if Ashes.half {
+            come_back();
+            return;
+        }
+        Ashes.meeting = 0.0;
+        let spirit = Spirit.on(World.find("spirit"));
+        spirit.from_x = Run.x;
+        spirit.from_y = Run.y;
+        spirit.put_out_the_way();
+        Audio.play("audio/breath.wav", 0.5);
+    }
+
+    // The rest of its warmth, to the hare that left it.
+    fn come_back() {
+        Audio.play("audio/heart.wav", 0.6);
+        Audio.play("audio/rekindle.wav", 0.4);
+        let sparks = World.find("spirit");
+        sparks.transform.position.x = this.transform.position.x;
+        sparks.transform.position.y = this.transform.position.y - 0.4;
+        Effects.emit(sparks, 40.0);
+        away();
+        forget_the_flame();
+        Run.warmth = Run.warmth_most;
+    }
+
+    // It stops. It breathes in. It is the hare.
+    fn meet(dt: number) {
+        Ashes.meeting += dt;
+        let t = Ashes.meeting;
+        Animation.play(this.entity, "proud");
+        this.transform.scale.y = 1.0 + 0.1 * clamp((t - 0.3) * 2.0, 0.0, 1.0);
+        let glow = clamp((t - 0.25) * 1.5, 0.0, 1.0);
+        this.sprite.color_offset = Color(0.42 + glow * 0.4, 0.2 + glow * 0.35, 0.02 + glow * 0.2, 0.0);
+        this.light2d.intensity = 0.9 + glow * 1.8;
+        if t < WAKES_IN { return; }
+        let p = this.transform.position;
+        let x = p.x;
+        let y = p.y - 0.48;
+        let facing = this.transform.scale.x;
+        this.transform.scale.y = 1.0;
+        away();
+        forget_the_flame();
+        Run.warmth = Run.warmth_most;
+        Hare.on(World.find("hare")).get_up(x, y, facing);
+    }
+}
+
+// How the world is without the hare to see it by: far off, blue, and still.
+script Ash {
+    var much: number = 0.0;
+
+    fn start() { if Ashes.flame { this.much = 1.0; } }
+
+    fn update(dt: number) {
+        let camera = World.find("Camera").transform.position;
+        this.transform.position.x = camera.x;
+        this.transform.position.y = camera.y;
+        let size = Run.seen * 1.1;
+        this.transform.scale = Vec3(size * max(1.0, Viewport.aspect), size, 1.0);
+        var wanted: number = 0.0;
+        var pace: number = 1.4;
+        if Ashes.flame && Ashes.meeting < 0.6 { wanted = 1.0; }
+        if Run.out && !Ashes.flame && Run.warmth <= 0.0 { wanted = 0.8; }
+        if this.much < wanted { this.much = min(wanted, this.much + dt * pace); } else { this.much = max(wanted, this.much - dt * pace); }
+        this.sprite.shader_params.x = Run.x;
+        this.sprite.shader_params.y = Run.y;
+        this.sprite.shader_params.z = Run.reach;
+        this.sprite.shader_params.w = this.much;
+    }
+}

@@ -44,20 +44,26 @@ script Hud {
     fn start() {
         Run.tread = this.tread;
         Run.air = this.air;
-        var song: number = this.song;
-        if this.area == WICK && fire_lit(4.0) { song = 9.0; }
-        play_song(song);
+        own_song();
         Run.area = this.area;
         Run.area_x = this.area_x;
         Run.area_y = this.area_y;
         for name in ["gift-panel", "keep-panel", "hud-note", "area-title"] { World.set_active(World.find(name), false); }
-        if this.named && !Save.flag(saved("been", this.area), false) {
+        if this.named && !Ashes.flame && !Save.flag(saved("been", this.area), false) {
             Save.set_flag(saved("been", this.area), true);
             this.title_in = 1.4;
         }
         this.shown_warmth = Run.warmth;
         this.shown_cinders = Run.cinders;
         darken(1.0);
+    }
+
+    // What is heard here; and what a flame hears, anywhere.
+    fn own_song() {
+        var song: number = this.song;
+        if this.area == WICK && fire_lit(4.0) { song = 9.0; }
+        if Ashes.flame { song = 18.0; }
+        play_song(song);
     }
 
     fn darken(how: number) {
@@ -94,9 +100,9 @@ script Hud {
         veil();
         titles(dt);
         show_warmth(dt);
-        mark_the_map();
+        if !Ashes.flame { mark_the_map(); }
         dry(dt);
-        if Run.can_flare && !Run.home && !Run.reading && !Save.flag("told_flare", false) { tell_flare(dt); }
+        if Run.can_flare && !Run.out && !Run.home && !Run.reading && !Save.flag("told_flare", false) { tell_flare(dt); }
         this.note_left = max(0.0, this.note_left - dt);
         World.set_active(World.find("hud-note"), this.note_left > 0.0 && !Run.reading);
         this.chime_left = max(0.0, this.chime_left - dt);
@@ -181,7 +187,7 @@ script Hud {
             Ui.set_fill(World.find("cinder-bar"), Run.cinders / CINDERS_A_WARMTH);
         }
         this.warmth_for = max(0.0, this.warmth_for - dt);
-        let shown = !Run.home && (Run.warmth < Run.warmth_most || this.warmth_for > 0.0);
+        let shown = !Run.home && !Ashes.flame && (Run.warmth < Run.warmth_most || this.warmth_for > 0.0);
         for i in 0..HARDIEST {
             World.set_active(World.find("warmth-" + i.fixed(0)), shown && i < Run.warmth);
             World.set_active(World.find("cooled-" + i.fixed(0)), shown && i >= Run.warmth && i < Run.warmth_most);
@@ -229,6 +235,8 @@ script Hud {
         this.note_left = 3.2;
     }
 
+    fn note_no_more() { this.note_left = min(this.note_left, 0.2); }
+
     // Cinders taken one after another climb a scale.
     on CinderTaken(x, y) {
         this.chime = min(this.chime + 1.0, 8.0);
@@ -248,7 +256,7 @@ script Hud {
     }
 
     on HeartFound() {
-        let most = 3.0 + floor(Run.hearts / 3.0);
+        let most = most_warmth();
         if most > Run.warmth_most {
             Run.warmth_most = most;
             Run.warmth = most;
@@ -326,10 +334,12 @@ script Thumbs {
             World.set_active(World.find(name), shown);
         }
         if !shown { return; }
-        World.set_active(World.find("pad-dash"), Run.can_dash);
-        World.set_active(World.find("pad-dash-icon"), Run.can_dash);
-        World.set_active(World.find("pad-flare"), Run.can_flare);
-        World.set_active(World.find("pad-flare-icon"), Run.can_flare);
+        let dash = Run.can_dash && !Ashes.flame;
+        let flare = Run.can_flare && !Ashes.flame;
+        World.set_active(World.find("pad-dash"), dash);
+        World.set_active(World.find("pad-dash-icon"), dash);
+        World.set_active(World.find("pad-flare"), flare);
+        World.set_active(World.find("pad-flare-icon"), flare);
         // On a screen held upright they are smaller, to leave some of it free.
         let fits = clamp(Viewport.aspect * 1.15, 0.5, 1.0);
         var x: number = -Viewport.aspect + 0.46 * fits;

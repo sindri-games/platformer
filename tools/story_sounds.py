@@ -307,7 +307,14 @@ def music():
                     parts.append((when, felt(scale(step + 7), long_ * beat + 0.5, 0.45)))
         return round_again(hall(mix(256 * beat + 4, *parts), 2.4, 0.3, 3800), 4.0) + wind(256 * beat, 0.2)
 
-    return dict(house=house, road=road, wood=wood, wick=wick, warm=warm, wind=windy, north=north, caves=caves, works=works, peak=peak, under=under, green=green, lake=lake, yard=yard, covers=covers, shift=shift)
+    def ashes():
+        # What a flame has of it: a note here and there, a long way up, and its own breath.
+        beat = 1.5
+        parts = [(at * beat, felt(scale(step + 7), long_ * beat + 3.5, 0.55)) for i, (at, step, long_) in enumerate(TUNE) if i % 3 == 0]
+        parts += [(bar * 3 * beat, bowed(scale(root - 7), 6 * beat + 2.5, 0.8)) for bar, root in enumerate(BASS) if bar % 2 == 0]
+        return round_again(hall(mix(48 * beat + 8, *parts), 5.0, 0.62, 2600), 8.0) + wind(48 * beat, 0.35)
+
+    return dict(house=house, road=road, wood=wood, wick=wick, warm=warm, wind=windy, north=north, caves=caves, works=works, peak=peak, under=under, green=green, lake=lake, yard=yard, covers=covers, shift=shift, ashes=ashes)
 
 
 def airs():

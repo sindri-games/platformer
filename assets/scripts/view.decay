@@ -28,13 +28,13 @@ script Lookout {
             jump_to();
             return;
         }
-        if Run.out { return; }
+        if Run.out && !Ashes.flame { return; }
         var lead: number = 0.0;
         if abs(Run.vx) > 1.0 { lead = clamp(Run.vx * 0.28, -2.6, 2.6); }
         this.ahead = lerp(this.ahead, lead, 1.0 - exp(-2.6 * dt));
         // The height settles on whatever was last stood on, and only gives
         // way when the hare is well above or below it.
-        if Run.grounded { this.level_y = Run.y; }
+        if Run.grounded || Ashes.flame { this.level_y = Run.y; }
         if Run.y > this.level_y + 3.4 { this.level_y = Run.y - 3.4; }
         if Run.y < this.level_y - 0.6 { this.level_y = Run.y + 0.6; }
         let p = this.transform.position;

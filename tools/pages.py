@@ -114,6 +114,7 @@ def map_page(areas):
                 for i in range(1, steps):
                     k = i / steps
                     out.append(thing(f"far-{area.number}-{there.number}-{i}", {**sprite("white.png", 0.14, 0.14, 2, unlit=True, tint=[1, 1, 1, 0]), **mark(seen=f"named_{there.number}")}, (a[0] + (b[0] - a[0]) * k) * T, (a[1] + (b[1] - a[1]) * k) * T))
+    out.append(thing("map-cold", sprite("cold-hare.png#idle-0", 1.5, 1.5, 8, unlit=True)))
     out.append(thing("map-hare", sprite("hud-cinder.png", 0.7, 0.82, 9, unlit=True)))
     out.append(thing("map-mountain", sprite("mountain.png", 9.2, 5.4, -1, unlit=True, tint=[1, 1, 1, 0])))
     out += [thing("map", script("map", "Map", tile=T, hearts_in_all=sum(len(a.hearts) for a in areas), areas=len(areas))), edges_dark(),
