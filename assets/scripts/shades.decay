@@ -9,8 +9,10 @@ script Shade {
     var warmed: number = -1.0;
     var gone: bool = false;
     var lasts: number = 5.0;
+    var layer: number = 4.0;
 
     fn start() {
+        this.layer = this.sprite.layer;
         this.home = Vec2(this.transform.position.x, this.transform.position.y);
         if this.house == 4.0 { this.lasts = 10.0; }
         if this.house > 0.0 && fire_lit(this.house) { this.gone = true; }
@@ -31,6 +33,13 @@ script Shade {
             }
         } else if this.gone {
             reach = 0.0;
+        }
+        // What was, is plainer to a flame than what is; and it is not gone.
+        if Ashes.flame {
+            reach = Run.reach * 1.5;
+            this.sprite.layer = 16;
+        } else if this.sprite.layer == 16 {
+            this.sprite.layer = this.layer;
         }
         if this.walks != 0.0 {
             // Off along the road, and round again: the same night, always.

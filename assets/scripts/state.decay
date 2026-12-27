@@ -94,6 +94,8 @@ state Run {
     var sky_x: number = 0.0;
     var sky_y: number = 0.0;
     var sky_size: number = 1.0;
+    // Which picture of the hare is up, as `pose_name` counts them.
+    var pose: number = 0.0;
     // The last thing a person used was a finger, so the thumb controls show.
     var touch: bool = false;
 }

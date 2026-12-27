@@ -95,6 +95,7 @@ script Dog {
     // The hare may always go. It does not leave the yard after it.
     fn keep_watch(dt: number) {
         if this.doing == "lie" || this.doing == "back" { return; }
+        would_keep(this.home_x - 2.6, this.floor_y + 0.43);
         if in_the_yard() {
             this.gone_for = 0.0;
             return;

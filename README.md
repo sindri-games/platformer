@@ -38,9 +38,16 @@ A flare is a short burst of fire, any of eight ways. It melts what is made of
 frost, lights lamps and braziers from a way off, and, aimed below at something,
 throws the hare back up. Once the hare has its dash, a flare melts ice as well.
 
-Touching ice spikes, cold water or a foe costs warmth. Out of warmth, it is back
-to the last fire, with everything found still found. Every three hearts is one
+Touching ice spikes, cold water or a foe costs warmth. Every three hearts is one
 more warmth, and ten cinders bring one back.
+
+Out of warmth, the fire goes home and the hare does not. What wakes at the last
+fire is a flame: it flies, it goes through the dark with little to see by, and it
+burns down as it goes. Whatever has been lit feeds it, and it can leap from one
+light to the next (jump, or dash). The hare has got up without it and does the
+last ten seconds over and over, until its fire has kept by it for a few moves.
+Or hold down at the fire, and get up there with half the warmth; the other half
+stays out in the cold with the hare that was left, and flares get it back.
 
 Some of what is out there froze while it was still doing what it loved. Nothing
 of that kind is killed: it is warmed through, and afterwards it is somewhere in

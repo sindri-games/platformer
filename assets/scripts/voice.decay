@@ -16,7 +16,7 @@ script Says {
     fn start() { this.said = Save.flag(this.key, false); }
 
     fn update(dt: number) {
-        if this.said || Run.reading || Run.leaving { return; }
+        if this.said || Run.reading || Run.leaving || Run.out { return; }
         let p = this.transform.position;
         if abs(Run.x - p.x) > this.half_w || abs(Run.y - p.y) > this.half_h { return; }
         if this.after != "" && !Save.flag(this.after, false) { return; }

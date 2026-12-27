@@ -123,6 +123,17 @@ def hare(level):
         thing("flare", {**sprite("flare.png#burn-0", 2.5, 2.5, 7, unlit=True, tint=[1, 1, 1, 0]), **clips("burn-0", **{f"burn-{i}": ([f"burn-{i}"], 1) for i in range(4)}), **light(WARM, 0, 6.5), **script("hare-picture", "Flare")}, x, y),
         thing("lookout", script("view", "Lookout"), x, y),
     ]
+    cold = {key: v for key, v in poses.items() if not key.startswith("spent-")}
+    out += [
+        # What is left of it, when its fire has gone, and the fire: `flame.decay`. Over the dark that a flame sees by.
+        thing("cold-hare", {**sprite("cold-hare.png#idle-0", size, size, 17, tint=[1, 1, 1, 0], unlit=True, color_transform={"multiply": [1, 1, 1, 1], "offset": [0, 0, 0, 0]}), **clips("idle", **cold), **light((0.55, 0.8, 1.0), 0, 4.5),
+                            **flecks("speck-shard", max=80, speed=2.4, lifetime=0.6, shape_size=[0.6, 0.6], offset=[0, -0.4], gravity=[0, -7], size=0.22, layer=18, colors=FROST), **script("flame", "ColdHare", area=level.number)}, x, -400),
+        thing("spirit", {**sprite("spirit.png#burn-0", 1.5, 1.75, 18, oy=0.2, unlit=True, tint=[1, 1, 1, 0]), **clips("burn", burn=([f"burn-{i}" for i in range(4)], 0.1)),
+                         **flecks(glow=True, speed=1.4, lifetime=0.7, direction=90, spread=80, gravity=[0, 2.5], shape_size=[0.25, 0.3], size=0.2, layer=17), **script("flame", "Spirit", area=level.number, tall=level.height)}, x, y),
+        thing("tracks", script("flame", "Tracks", area=level.number)),
+        thing("ash", {**sprite("white.png", 1, 1, 15, unlit=True, shader="shaders/ash.wgsl", shader_params=[0, 0, 5, 0]), **script("flame", "Ash")}, x, y),
+    ]
+    out += [thing(f"print-{i}", sprite("print.png", 0.5, 0.5, 16, unlit=True, tint=[1, 1, 1, 0]), x, -400) for i in range(36)]
     for i in range(6):
         out.append(thing(f"ghost-{i}", {**sprite("hare.png#dash", size, size, 4, unlit=True, tint=[1, 0.6, 0.2, 0]), **script("hare-picture", "Ghost")}, x, y))
     return out

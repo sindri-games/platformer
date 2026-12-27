@@ -1,0 +1,305 @@
+//! What is left when the hare burns out: its fire goes home, the hare gets up
+//! without it, and the two have to find each other again.
+
+use platformer::Run;
+use platformer::sim::{Found, Pad};
+use sindri_core::SaveValue;
+use sindri_core::SaveValue::{Flag, Number};
+
+const REST: Pad = Pad {
+    x: 0,
+    y: 0,
+    jump: false,
+    dash: false,
+    flare: false,
+};
+
+fn found() -> Found {
+    Found {
+        flare: true,
+        ..Found::default()
+    }
+}
+
+fn state(run: &Run, name: &str) -> f32 {
+    run.board(&format!("Ashes.{name}"))
+}
+
+fn place(run: &Run, name: &str) -> [f32; 2] {
+    let it = run.find(name).unwrap_or_else(|| panic!("{name}"));
+    run.position(it)
+}
+
+fn far(a: [f32; 2], b: [f32; 2]) -> f32 {
+    (a[0] - b[0]).hypot(a[1] - b[1])
+}
+
+/// Pushes toward a place, once.
+fn toward(run: &mut Run, to: [f32; 2]) {
+    let [x, y] = run.hare();
+    let push = |off: f32| {
+        if off.abs() < 0.3 {
+            0
+        } else if off > 0.0 {
+            1
+        } else {
+            -1
+        }
+    };
+    run.hold(Pad {
+        x: push(to[0] - x),
+        y: push(to[1] - y),
+        ..REST
+    });
+    run.advance();
+}
+
+/// To and fro over the icicles of First Frost until there is nothing left, last
+/// rested at the brazier by tile 50; and then until the fire is home.
+fn burnt_out_in_frost(saved: &[(&str, SaveValue)]) -> Run {
+    let mut run = Run::open_area("frost", [48.0, 20.43, 0.0, 0.0], found()).unwrap();
+    let mut before = vec![
+        ("rest_area", Number(1.0)),
+        ("rest_x", Number(50.5)),
+        ("rest_y", Number(20.44)),
+        ("brazier_1_0", Flag(true)),
+    ];
+    before.extend_from_slice(saved);
+    run.saved_before(&before);
+    run.wait(0.3);
+    run.hold(Pad {
+        x: -1,
+        jump: true,
+        ..REST
+    });
+    run.wait(0.2);
+    let mut beat = 0;
+    while run.shared("falls") < 0.5 {
+        beat += 1;
+        assert!(beat < 3000, "never burnt out");
+        let x = if run.hare()[0] > 36.5 { -1 } else { 1 };
+        let jump = beat % 30 < 12 && run.hare()[0] > 43.0;
+        run.hold(Pad { x, jump, ..REST });
+        run.advance();
+    }
+    run.hold(REST);
+    run.wait(1.0);
+    run
+}
+
+#[test]
+fn it_is_a_flame_until_it_has_found_itself() {
+    let mut run = burnt_out_in_frost(&[]);
+    assert!(state(&run, "flame") > 0.5 && run.shared("out") > 0.5);
+    assert!(far(run.hare(), [50.5, 20.44]) < 1.0, "{:?}", run.hare());
+
+    // The hare is up without it, and goes over the last it did.
+    let mut least = [f32::MAX; 2];
+    let mut most = [f32::MIN; 2];
+    for _ in 0..60 * 12 {
+        run.advance();
+        let [x, y] = place(&run, "cold-hare");
+        if y > 0.0 {
+            least = [least[0].min(x), least[1].min(y)];
+            most = [most[0].max(x), most[1].max(y)];
+        }
+    }
+    assert!(
+        most[0] - least[0] > 1.5,
+        "it only stood: {least:?} {most:?}"
+    );
+    assert!(least[0] > 30.0 && most[0] < 52.0, "{least:?} {most:?}");
+
+    // Kept near for long enough, it is the hare again, there, and warm.
+    let mut steps = 0;
+    while state(&run, "flame") > 0.5 {
+        steps += 1;
+        assert!(steps < 60 * 60, "never warm: {}", state(&run, "warmed"));
+        let cold = place(&run, "cold-hare");
+        if cold[1] > 0.0 {
+            toward(&mut run, [cold[0], cold[1]]);
+        } else {
+            run.hold(REST);
+            run.advance();
+        }
+    }
+    run.hold(REST);
+    assert!(run.shared("out") < 0.5);
+    assert!((run.shared("warmth") - run.shared("warmth_most")).abs() < 0.01);
+    assert!(!run.flag("ashes"));
+    let there = run.hare();
+    run.wait(1.0);
+    assert!(run.shared("hurts") < 4.5);
+    assert!(far(run.hare(), there) < 1.0, "it fell: {there:?}");
+    assert!(place(&run, "cold-hare")[1] < 0.0);
+}
+
+/// It gets up by the fire with half of its warmth. The rest is with what it
+/// left, and a flare or three gets it back.
+#[test]
+fn it_may_leave_it_and_go_for_it_later() {
+    let mut run = burnt_out_in_frost(&[]);
+    run.hold(Pad { y: -1, ..REST });
+    run.wait(1.2);
+    run.hold(REST);
+    assert!(state(&run, "flame") < 0.5 && run.shared("out") < 0.5);
+    assert!(far(run.hare(), [50.5, 20.44]) < 0.3, "{:?}", run.hare());
+    // Not even by a fire is it any warmer.
+    run.wait(1.0);
+    assert!((run.shared("warmth") - 2.0).abs() < 0.01);
+    assert!((run.shared("warmth_most") - 2.0).abs() < 0.01);
+
+    for step in 0..60 * 40 {
+        if state(&run, "half") < 0.5 {
+            break;
+        }
+        let ([x, _], cold) = (run.hare(), place(&run, "cold-hare"));
+        let off = cold[0] - x;
+        run.hold(Pad {
+            // As near as the rim of the footprint, and then it waits for it.
+            x: if cold[1] < 0.0 || x < 44.0 && off < 0.0 {
+                0
+            } else if off.abs() > 1.2 {
+                i8::from(off > 0.0) * 2 - 1
+            } else {
+                0
+            },
+            flare: step % 24 < 4 && off.abs() < 2.4,
+            ..REST
+        });
+        run.advance();
+    }
+    assert!(state(&run, "half") < 0.5, "{:?}", run.hare());
+    assert!((run.shared("warmth_most") - 3.0).abs() < 0.01);
+    assert!((run.shared("warmth") - 3.0).abs() < 0.01);
+    assert!(place(&run, "cold-hare")[1] < 0.0);
+}
+
+/// It goes out in the dark, is back at the last light, and lasts longer.
+#[test]
+fn a_flame_lives_on_what_has_been_lit() {
+    let mut run = burnt_out_in_frost(&[]);
+    run.wait(2.0);
+    assert!(state(&run, "burn") > 0.99);
+    let mut steps = 0;
+    while state(&run, "patience") < 1.1 {
+        // Off the other way, to and fro in the open.
+        let x = if steps / 40 % 2 == 0 { 1 } else { -1 };
+        let y = i8::from(run.hare()[1] < 27.0);
+        run.hold(Pad { x, y, ..REST });
+        run.advance();
+        steps += 1;
+        assert!(steps < 60 * 20, "it burns for ever");
+    }
+    assert!(steps > 60 * 8, "{steps} steps is no time at all");
+    run.hold(REST);
+    run.wait(1.0);
+    assert!(far(run.hare(), [50.5, 21.0]) < 1.0, "{:?}", run.hare());
+    assert!(state(&run, "burn") > 0.95);
+}
+
+#[test]
+fn it_leaps_from_lamp_to_lamp_and_lights_a_dead_one() {
+    let mut run = Run::open().unwrap();
+    run.saved_before(&[
+        ("one_world", Flag(true)),
+        ("found_flare", Flag(true)),
+        ("rest_area", Number(9.0)),
+        ("rest_x", Number(124.5)),
+        ("rest_y", Number(12.44)),
+        ("brazier_9_0", Flag(true)),
+        ("lamp_9_6", Flag(true)),
+        // The game was left while it was only a flame.
+        ("ashes", Flag(true)),
+        ("ashes_area", Number(9.0)),
+        ("ashes_x", Number(160.0)),
+        ("ashes_y", Number(20.44)),
+    ]);
+    run.wait(0.2);
+    run.press("play");
+    run.until_in("road.scene");
+    run.wait(1.0);
+    assert!(state(&run, "flame") > 0.5);
+    assert!(!run.flag("lamp_9_5"));
+    run.hold(Pad { x: 1, ..REST });
+    run.wait(0.12);
+    run.hold(Pad {
+        x: 1,
+        jump: true,
+        ..REST
+    });
+    run.wait(0.75);
+    run.hold(REST);
+    assert!((run.hare()[0] - 150.0).abs() < 4.0, "{:?}", run.hare());
+
+    // The one by the fire it came from was dead. A flame is all it wants.
+    assert!(run.flag("lamp_9_5"));
+}
+
+/// The way is kept from one place to the next.
+#[test]
+fn it_follows_its_own_prints_across_a_border() {
+    let mut run = Run::open_area("crossing", [3.0, 40.44, 0.0, 0.0], found()).unwrap();
+    run.saved_before(&[
+        ("rest_area", Number(2.0)),
+        ("rest_x", Number(24.5)),
+        ("rest_y", Number(40.44)),
+    ]);
+    run.hold(Pad { x: -1, ..REST });
+    for _ in 0..240 {
+        run.advance();
+        if run.scene() == "frost.scene" {
+            break;
+        }
+    }
+    run.wait(1.0);
+    let way = run.session.saves().text("ashes_way", "").to_owned();
+    assert!(way.len() >= 5 && way.starts_with('2'), "{way}");
+}
+
+/// What burnt it out keeps it, asleep, and lets the fire come for it: another
+/// go is a matter of seconds.
+#[test]
+fn what_keeps_it_lets_it_go() {
+    for (area, number, rest, floor, start) in [
+        ("mill", 6.0, 18.0, 5.0, 26.0),
+        ("undercroft", 13.0, 110.0, 26.0, 100.0),
+        ("works", 5.0, 82.0, 4.0, 74.0),
+    ] {
+        let up = f64::from(floor) + 0.43;
+        let mut run = Run::open_area(area, [start, up, 0.0, 0.0], found()).unwrap();
+        run.saved_before(&[
+            ("dug", Flag(true)),
+            ("rest_area", Number(number)),
+            ("rest_x", Number(rest)),
+            ("rest_y", Number(up + 0.01)),
+        ]);
+        let mut steps = 0;
+        while run.shared("falls") < 0.5 {
+            // Nothing is done about anything, up and down the room.
+            let x = if steps / 150 % 2 == 0 { -1 } else { 1 };
+            run.hold(Pad { x, ..REST });
+            run.advance();
+            steps += 1;
+            assert!(steps < 60 * 90, "{area}: nothing there would hurt it");
+        }
+        run.hold(REST);
+        run.wait(1.0);
+        assert!(state(&run, "kept") > 0.5, "{area}: left lying about");
+        let mut steps = 0;
+        while state(&run, "flame") > 0.5 {
+            let cold = place(&run, "cold-hare");
+            toward(&mut run, [cold[0], cold[1].max(floor + 1.0)]);
+            steps += 1;
+            assert!(steps < 60 * 8, "{area}: {:?} {cold:?}", run.hare());
+        }
+        run.hold(REST);
+        let there = run.hare();
+        run.wait(0.8);
+        assert!(
+            (run.hare()[1] - floor - 0.43).abs() < 0.1,
+            "{area}: {there:?}"
+        );
+        assert!((run.shared("warmth") - 3.0).abs() < 0.01, "{area}");
+    }
+}

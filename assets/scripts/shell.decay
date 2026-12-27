@@ -8,7 +8,12 @@
 // What is saved, by name (areas are counted from one, the rest from nought):
 //   rest_area, rest_x, rest_y     the last fire rested at
 //   found_flare, _dash, _claws, _spark, _coat
-//   told_flare                    how to use it has been on the screen
+//   told_flare, _leap             how to use it has been on the screen
+//   told_ashes                    it has burnt out once
+//   ashes, ashes_half, ashes_area, _x, _y, _map_x, _map_y, _kept, _steps
+//                                 the hare is out, and only its fire is about, or it
+//                                 got up with half of it: where it was left, and what it did last
+//   ashes_way                     the way it came from the last fire
 //   warmed_dog                    the miller's dog
 //   warmed_quilt                  the quilt under Hearthwick
 //   warmed_stoker                 the stoker in the works
@@ -74,7 +79,8 @@ shared fn leave_for(area: number, x: number, y: number, vx: number, vy: number) 
 // still see it leaving, or standing in the way out it left by.
 shared fn arrive() {
     Run.leaving = false;
-    Run.out = false;
+    Run.out = Ashes.flame;
+    Ashes.begun = false;
     Run.home = false;
     Run.reading = false;
     Run.clock = 0.0;
@@ -149,7 +155,8 @@ shared fn play_song(song: number) {
     if song == 14.0 { Audio.loop("audio/story-yard.ogg", 0.6); }
     if song == 15.0 { Audio.loop("audio/story-covers.ogg", 0.6); }
     if song == 16.0 { Audio.loop("audio/story-shift.ogg", 0.6); }
-    // And 17 is only the air.
+    // 17 is only the air.
+    if song == 18.0 { Audio.loop("audio/story-ashes.ogg", 0.6); }
 }
 
 // What there is to be heard where the hare is, under the song: the wind, or
@@ -251,6 +258,10 @@ script Title {
         Run.cinders = 0.0;
         Run.time = 0.0;
         to_the_last_fire();
+        // Nothing of a place is here, whatever was left to get here.
+        Ashes.begun = false;
+        still_cold();
+        if !Ashes.flame { forget_the_way(); }
         arrive();
     }
 }

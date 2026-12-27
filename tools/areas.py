@@ -194,7 +194,7 @@ def area_scene(level, areas):
     out.append(thing("ground", {"sindri.physics2d.collider": {"pieces": [box(x + a / 2, y + b / 2, a, b) for x, y, a, b in level.solids]}}))
     out += workings(level, LEDGE.get(region, "frostwood"))
     out += scenery(level) + people(level) + lights(level) + bells(level) + homes(level) + left_behind(level) + alive.about(level)
-    out += met(level) + the_dog(level) + the_quilt(level) + the_stoker(level) + undercroft(level) + on_the_mountain(level) + meetings(level) + braziers(level) + ways_out(level, areas) + zones(level)
+    out += met(level) + the_dog(level) + the_quilt(level) + the_stoker(level) + undercroft(level) + on_the_mountain(level) + meetings(level) + braziers(level) + beacons(level) + ways_out(level, areas) + zones(level)
     signs = [dict(s, when="") for s in level.signs]
     if level.hearth and level.slug != LAST:
         out.append(thing("travel", script("things", "Travel", key=f"hearth_{n}"), *level.hearth))
@@ -234,6 +234,16 @@ def met(level):
     for i, (x, y, a, b) in enumerate(level.bitter):
         out.append(thing(f"bitter-{i}", {**sprite("white.png", a, b, 8, unlit=True, shader="shaders/bitter.wgsl", shader_params=[a, b, 0, 0]), **script("things", "Bitter", half_w=a / 2, half_h=b / 2)}, x + a / 2, y + b / 2))
     return out
+
+
+def beacons(level):
+    """Every fire and lamp, once it is lit, as something for a flame to live on and leap to."""
+    n = level.number
+    at = [(x, y + 0.5, f"brazier_{n}_{i}") for i, (x, y) in enumerate(level.braziers)] + [(x, y + 1.6, f"lamp_{n}_{i}") for i, (x, y) in enumerate(level.lamps)]
+    at += [(f["x"], f["y"] + 0.6, f"fire_{f['house']}") for f in level.fires] + [(x, y, "fire_6") for x, y in level.moth_lamps]
+    if level.hearth:
+        at.append((level.hearth[0], level.hearth[1] + 0.5, f"hearth_{n}"))
+    return [thing(f"beacon-{i}", {**sprite("halo.png", 6, 6, 16, unlit=True, tint=[1, 0.72, 0.36, 0]), "sindri.tags": {"tags": ["beacon"]}, **script("flame", "Beacon", key=key)}, x, y) for i, (x, y, key) in enumerate(at)]
 
 
 def the_dog(level):
@@ -596,7 +606,7 @@ def clouds(level):
 
 
 def voice_lines():
-    return [thing(f"voice-{i}", {"sindri.text": {"anchor": "center", "font": TEXT, "font_size": 0.82, "line_height": 0.8, "layer": 14, "text": "", "color": [1, 0.93, 0.8, 0], "line_align": "center"}}) for i in range(2)]
+    return [thing(f"voice-{i}", {"sindri.text": {"anchor": "center", "font": TEXT, "font_size": 0.82, "line_height": 0.8, "layer": 19, "text": "", "color": [1, 0.93, 0.8, 0], "line_align": "center"}}) for i in range(2)]
 
 
 def soft(kind):

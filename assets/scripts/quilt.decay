@@ -91,6 +91,7 @@ script Quilt {
     // The hare may always go. It does not leave the room after it.
     fn keep_watch(dt: number) {
         if this.doing == "heap" || this.doing == "back" { return; }
+        would_keep(this.home_x - 1.4, this.floor_y + 0.43);
         if in_the_room() {
             this.gone_for = 0.0;
             return;
