@@ -66,9 +66,10 @@ try {
   await page.waitForFunction(ready, null, { timeout: 90_000 });
   const saved = () =>
     page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? '{}').values ?? {}, SAVE);
-  // Until something is saved, doing something over and over.
+  // Until something is saved, doing something over and over. Drawn without a GPU,
+  // a busy machine plays it at a fraction of its pace: it is given time to.
   const until = async (what, key, act) => {
-    for (const end = Date.now() + 90_000; Date.now() < end; ) {
+    for (const end = Date.now() + 240_000; Date.now() < end; ) {
       await act();
       if ((await saved())[key] === true) return console.log(what);
     }

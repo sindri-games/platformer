@@ -341,6 +341,28 @@ def runs(solid, axis, back):
     return np.moveaxis(out[::-1] if back else out, 0, axis)
 
 
+def hung(wall):
+    """An underside, from the face of a wall: turned, so that its edge is below, and out of the light."""
+    under = np.rot90(wall, -1).copy()
+    under[..., :3] = (under[..., :3] * 0.72).astype(np.uint8)
+    return under
+
+
+def corners(image, tiles):
+    """It is darker in the corner where a top runs in under a wall, and nothing grows there."""
+    rows, columns = tiles.shape
+    for r in range(1, rows):
+        for c in range(columns):
+            if not tiles[r, c] or tiles[r - 1, c]:
+                continue
+            for wall, back in ((c + 1, True), (c - 1, False)):
+                if not (0 <= wall < columns and tiles[r - 1, wall]):
+                    continue
+                for i, keep in enumerate((0.45, 0.55, 0.68, 0.8, 0.9)):
+                    x = (c + 1) * TILE - 1 - i if back else c * TILE + i
+                    image[r * TILE : r * TILE + 12 - i, x, :3] = (image[r * TILE : r * TILE + 12 - i, x, :3] * keep).astype(np.uint8)
+
+
 def lay(image, normal, kit, seed, earth, timber, tiles, depth, below, thick, cap, indoors, dither, glass=False):
     """Lays an area's ground from pieces, over what was drawn of it. What there is no piece for stays drawn.
 
@@ -386,8 +408,8 @@ def lay(image, normal, kit, seed, earth, timber, tiles, depth, below, thick, cap
         for back, face in ((True, wall), (False, wall[:, ::-1])):
             into = runs(solid, 1, back)
             over(image, face, ys % wall.shape[0], wall.shape[1] - 1 - into if back else into, earth & (into < wall.shape[1]))
-    if "under" in kit:
-        under = kit["under"].image
+    if "under" in kit or "wall" in kit:
+        under = kit["under"].image if "under" in kit else hung(kit["wall"].image)
         over(image, under, under.shape[0] - 1 - runs(solid, 0, True), xs % under.shape[1], earth)
     for kind, where in (("top", ~indoors), ("indoor", indoors)):
         tops = [one for name, one in kit.items() if name.split("-")[0] == kind]
@@ -413,6 +435,7 @@ def lay(image, normal, kit, seed, earth, timber, tiles, depth, below, thick, cap
                     run = np.where(solid[y], 9999, np.where((earth if glass else solid)[y + 1] & where[y + 1], 1, np.minimum(run + 1, 9999)))
                     lifted[y] = run
                 over(image, one.image, surface - lifted, xs % w, ~solid & (lifted <= surface) & (luck[(xs // w * 31 + (ys + lifted) // TILE * 17) % 997] == i))
+    corners(image, tiles)
     if "end" in kit:
         one = kit["end"]
         surface, out = int(one.more.get("surface", 0)), int(one.more.get("over", 8))
