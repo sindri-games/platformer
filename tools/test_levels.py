@@ -112,6 +112,19 @@ if __name__ == "__main__":
     unittest.main()
 
 
+class Ground(unittest.TestCase):
+    def test_no_hole_is_too_low_to_be_anything(self):
+        """One tile high, with a roof, and no way on: nobody would build it, and nobody can say what it is."""
+        for slug, level in LEVELS.items():
+            solid = [[ch in levels.SOLID for ch in row] for row in level.rows]
+            for r in range(1, level.height - 1):
+                for c in range(1, level.width - 1):
+                    if solid[r][c] or not (solid[r - 1][c] and solid[r + 1][c]):
+                        continue
+                    with self.subTest(area=slug, x=c, y=level.height - 1 - r):
+                        self.assertFalse(solid[r][c - 1] or solid[r][c + 1])
+
+
 class Looks(unittest.TestCase):
     def test_each_is_on_the_floor_and_fits_the_page(self):
         for slug, level in LEVELS.items():
