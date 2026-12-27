@@ -24,10 +24,10 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | frostwood-mid | 1280×448 | 1 | size | The Crossing, The Icebound Mill, The Last Hearth | **by hand**  |
 | frostwood-near | 1280×448 | 1 | size | The Crossing, The Icebound Mill, The Last Hearth | **by hand**  |
 | frostwood-sky | 640×400 | 1 | size | The Crossing, The Icebound Mill, The Last Hearth | **by hand**  |
-| lake-far | 1280×448 | 1 | size | Still Water |  |
-| lake-mid | 1280×448 | 1 | size | Still Water |  |
-| lake-near | 1280×448 | 1 | size | Still Water |  |
-| lake-sky | 640×400 | 1 | size | Still Water |  |
+| lake-far | 1280×448 | 1 | size | Still Water | **by hand**  |
+| lake-mid | 1280×448 | 1 | size | Still Water | **by hand**  |
+| lake-near | 1280×448 | 1 | size | Still Water | **by hand**  |
+| lake-sky | 640×400 | 1 | size | Still Water | **by hand**  |
 | meadow-far | 1280×448 | 1 | size | Where It Lay |  |
 | meadow-mid | 1280×448 | 1 | size | Where It Lay |  |
 | meadow-near | 1280×448 | 1 | size | Where It Lay |  |
@@ -104,15 +104,16 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-bed-bare | 62×34 | 1 | frames | The Undercroft | **by hand**  |
 | prop-bench | 70×44 | 1 | frames | Cold Works, The Keeper's House | **by hand**  |
 | prop-bench-out | 44×22 | 1 | frames | First Frost, The Crossing, The Lamp Road, The Long Watch | **by hand**  |
-| prop-bench-out-bare | 44×22 | 1 | frames | Where It Lay, Still Water |  |
+| prop-bench-out-bare | 44×22 | 1 | frames | Where It Lay, Still Water | **by hand**  |
 | prop-blackboard | 62×38 | 1 | frames | Hearthwick |  |
 | prop-boat | 66×30 | 1 | frames | Glass Hollow, The Lamp Road | **by hand**  |
 | prop-boat-bare | 66×30 | 1 | frames | The Undercroft, Where It Lay, Still Water | **by hand**  |
 | prop-boiler | 180×190 | 1 | frames | Cold Works | **by hand** comes with boiler-alight |
 | prop-bridge-end | 56×46 | 1 | frames | The Lamp Road |  |
+| prop-broken-jetty | 52×41 | 1 | frames | Still Water | **by hand**  |
 | prop-cards | 54×46 | 1 | frames | Cold Works | **by hand**  |
 | prop-cart | 74×46 | 1 | frames | First Frost, Glass Hollow, The Icebound Mill, The Lamp Road, 1 more | **by hand**  |
-| prop-cart-bare | 74×46 | 1 | frames | Where It Lay, Still Water |  |
+| prop-cart-bare | 74×46 | 1 | frames | Where It Lay, Still Water | **by hand**  |
 | prop-chalk-home | 48×30 | 1 | frames | The Undercroft | **by hand**  |
 | prop-chimney | 34×44 | 1 | frames | The Keeper's House, Hearthwick | **by hand**  |
 | prop-clock | 22×78 | 1 | frames | Cold Works, The Last Hearth, The Keeper's House | **by hand**  |
@@ -131,6 +132,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-dresser | 44×70 | 1 | frames | The Keeper's House |  |
 | prop-dresser-bare | 44×70 | 1 | frames | Where It Lay |  |
 | prop-fence | 88×24 | 1 | frames | First Frost, The Icebound Mill, The Last Hearth, The Keeper's House, 3 more | **by hand**  |
+| prop-fish-bones | 61×18 | 1 | frames | Still Water | **by hand**  |
 | prop-flowers | 72×26 | 1 | shape |  |  |
 | prop-flowers-bare | 72×26 | 1 | frames | Where It Lay |  |
 | prop-folded-quilts | 37×19 | 1 | frames | The Undercroft | **by hand**  |
@@ -151,13 +153,14 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-lamps-hung | 92×34 | 1 | frames | First Frost, Cold Works, The Keeper's House | **by hand**  |
 | prop-lamps-hung-bare | 92×34 | 1 | frames | The Undercroft | **by hand**  |
 | prop-lantern | 16×24 | 1 | frames | The Long Watch |  |
-| prop-lantern-bare | 16×24 | 1 | frames | Still Water |  |
+| prop-lantern-bare | 16×24 | 1 | frames | Still Water | **by hand**  |
 | prop-logs | 70×40 | 1 | frames | First Frost | **by hand**  |
 | prop-long-table | 132×26 | 1 | frames | Cold Works, Hearthwick | **by hand**  |
 | prop-long-table-bare | 132×26 | 1 | frames | The Undercroft | **by hand**  |
 | prop-lookout-down | 121×86 | 1 | frames | First Frost | **by hand**  |
 | prop-milestone | 20×24 | 1 | frames | First Frost, The Lamp Road |  |
 | prop-milestone-bare | 20×24 | 1 | frames | Where It Lay |  |
+| prop-old-nets | 48×20 | 1 | frames | Still Water | **by hand**  |
 | prop-oven | 76×76 | 1 | frames | Hearthwick | **by hand** the fire is put in its mouth |
 | prop-pine-dead | 144×126 | 1 | frames | The Last Hearth, The Keeper's House, The Lamp Road, Hearthwick, 1 more |  |
 | prop-pine-felled | 146×36 | 1 | frames | First Frost | **by hand**  |
@@ -178,7 +181,8 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-shared-pot | 34×18 | 1 | frames | The Undercroft | **by hand**  |
 | prop-shelves | 58×60 | 1 | frames | Cold Works, Hearthwick | **by hand**  |
 | prop-signpost | 48×52 | 1 | frames | First Frost, The Crossing, The Icebound Mill, The Last Hearth, 2 more | **by hand**  |
-| prop-signpost-bare | 48×52 | 1 | frames | Still Water |  |
+| prop-signpost-bare | 48×52 | 1 | frames | Still Water | **by hand**  |
+| prop-silt-boat | 85×27 | 1 | frames | Still Water | **by hand**  |
 | prop-smith-anvil | 49×33 | 1 | frames | Cold Works | **by hand**  |
 | prop-smith-tools | 64×58 | 1 | frames | Cold Works | **by hand**  |
 | prop-snapped-ladder | 28×66 | 1 | frames | The Bell Wood | **by hand**  |
@@ -188,10 +192,11 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-stool-bare | 16×14 | 1 | frames | The Undercroft | **by hand**  |
 | prop-stove | 38×86 | 1 | frames | Hearthwick | the fire is put in its mouth |
 | prop-stump | 26×16 | 1 | frames | First Frost, The Crossing, The Keeper's House, The Lamp Road, 3 more | **by hand**  |
-| prop-stump-bare | 26×16 | 1 | frames | Still Water |  |
+| prop-stump-bare | 26×16 | 1 | frames | Still Water | **by hand**  |
 | prop-table | 56×26 | 1 | frames | First Frost, The Last Hearth, The Keeper's House |  |
 | prop-tally | 58×34 | 1 | shape |  |  |
 | prop-tally-bare | 58×34 | 1 | frames | The Undercroft | **by hand**  |
+| prop-tied-oars | 29×58 | 1 | frames | Still Water | **by hand**  |
 | prop-tower-hut | 150×156 | 1 | frames | The Long Watch | **by hand**  |
 | prop-tree-green | 236×106 | 1 | shape |  |  |
 | prop-tree-green-bare | 236×106 | 1 | frames | Where It Lay |  |
@@ -246,7 +251,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | keepsake-boot | 24×24 | 1 | shape | Where It Lay |  |
 | keepsake-candle | 24×24 | 1 | shape | The Undercroft |  |
 | keepsake-drawing | 24×24 | 1 | shape | Hearthwick |  |
-| keepsake-glass | 24×24 | 1 | shape | Still Water |  |
+| keepsake-glass | 24×24 | 1 | shape | Still Water | **by hand**  |
 | keepsake-lantern | 24×24 | 1 | shape | Glass Hollow |  |
 | keepsake-mittens | 24×24 | 1 | shape | The Keeper's House |  |
 | keepsake-pole | 24×24 | 1 | shape | The Lamp Road |  |
@@ -335,4 +340,4 @@ Laid by `tools/land.py` for each area, from the pieces in `art/ground` if it has
 | The Long Watch | watch | end, rock, top-0, top-1, top-2, wall | 140×112 |
 | The Undercroft | undercroft | back, deep, end, icicle-0, icicle-1, rock, timber, top-0, top-1, top-2, top-3, top-4, under, wall | 224×72 |
 | Where It Lay | meadow | none: all drawn | 492×60 |
-| Still Water | lake | none: all drawn | 204×84 |
+| Still Water | lake | back, deep, end, rock, timber, top-0, top-1, top-2, top-3, top-4, top-5, top-6, under, wall | 204×84 |
