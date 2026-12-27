@@ -368,7 +368,7 @@ Laid by `tools/land.py` for each area, from the pieces in `art/ground` if it has
 | Cold Works | works | back, deep, end, icicle-0, icicle-1, rock, timber, top-0, top-1, top-2, top-3, under, wall | 136×92 |
 | The Icebound Mill | frostwood | back, end, indoor-0, indoor-1, indoor-2, rock, timber, top-0, top-1, top-2, wall | 156×38 |
 | The Last Hearth | peak | back, deep, end, icicle-0, icicle-1, indoor-0, indoor-1, indoor-2, rock, timber, top-0, top-1, top-2, top-3, under, wall | 168×132 |
-| The Keeper's House | house | none: all drawn | 128×72 |
+| The Keeper's House | house | back, end, indoor-0, indoor-1, indoor-2, rock, timber, top-0, top-1, top-2, under, wall | 128×72 |
 | The Lamp Road | snowfield | none: all drawn | 344×82 |
 | The Bell Wood | bellwood | end, rock, timber, top-0, top-1, top-2 | 204×72 |
 | Hearthwick | village | end, indoor-0, indoor-1, indoor-2, rock, timber, top-0, top-1, top-2 | 256×84 |
