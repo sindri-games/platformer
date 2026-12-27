@@ -20,6 +20,12 @@ rules, menus and map, is written in Decay in `assets/scripts`.
 
 ## Playing
 
+In the browser at the address above, or as a program for
+[Linux](https://github.com/sindri-games/platformer/releases/download/latest/Tinderfoot-linux.zip) or
+[Windows](https://github.com/sindri-games/platformer/releases/download/latest/Tinderfoot-windows.zip):
+unzip it and run `Tinderfoot`. The [latest build](https://github.com/sindri-games/platformer/releases/tag/latest)
+is replaced each time the game changes. A save is not shared with the browser's.
+
 | | Keyboard | Controller | Touch |
 | --- | --- | --- | --- |
 | Run | Arrows or A D | Left stick or D-pad | Left thumb |
@@ -150,7 +156,9 @@ cd ../sindri-engine
 cargo editor ../platformer
 ```
 
-`docs/export.md` there says how to put it in a page.
+`docs/export.md` there says how to put it in a page, and `docs/packaging.md` how
+to make it a program. CI makes both, for every pull request, and starts the
+programs with `tools/starts.py`; the zips are under *downloads* on its run.
 
 ## Licence
 

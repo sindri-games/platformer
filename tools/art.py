@@ -524,6 +524,23 @@ def heart(empty=False):
     return outline(image, NIGHT if empty else rgb("5a1f2c"))
 
 
+def desktop_icon(hare):
+    """The game among a desktop's others: the hare, in the snow, in front of the moon."""
+    image = blank(32, 32)
+    rect(image, 1, 0, 30, 32, rgb("1b1b52"))
+    rect(image, 0, 1, 32, 30, rgb("1b1b52"))
+    for y in range(32):
+        for x in range(32):
+            if (x - 16) ** 2 + (y - 13) ** 2 < 118:
+                put(image, x, y, rgb("6f69bd") if (x - 13) ** 2 + (y - 10) ** 2 < 96 else rgb("554fa0"))
+    rect(image, 0, 27, 32, 4, rgb("a9bdf0"))
+    rect(image, 1, 31, 30, 1, rgb("7d90d6"))
+    rect(image, 0, 27, 32, 1, rgb("eaf1ff"))
+    feet = int(np.nonzero(hare[..., 3].any(axis=1))[0][-1])
+    paste(image, np.roll(hare, 28 - feet, axis=0), 1, 0)
+    return image.repeat(8, axis=0).repeat(8, axis=1)
+
+
 def hud_lantern():
     """What the hare's fire is carried in, on the screen."""
     iron, lit, hot, back = rgb("6d7ba8"), rgb("ff9225"), rgb("ffe777"), rgb("34335c")

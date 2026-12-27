@@ -26,9 +26,17 @@ scenes = [
   "assets/peak.scene",
 ]
 
-# Sounds are played by name from the scripts, so they are listed here.
+# The game as a program of its own. It has a way out on its first page.
+[desktop]
+icon = "icon.png"
+fullscreen = true
+
+# Sounds are played by name from the scripts, so they are listed here; and a
+# font's licence goes where the font does.
 [assets]
 include = [
+  "fonts/Jersey10-OFL.txt",
+  "fonts/PixelifySans-OFL.txt",
   "audio/air-drips.ogg",
   "audio/air-house.ogg",
   "audio/air-iron.ogg",

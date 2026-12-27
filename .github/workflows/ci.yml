@@ -245,6 +245,161 @@ jobs:
         with:
           path: ${{ runner.temp }}/web
 
+  # The player as a program, for each system the game is handed out for. Kept
+  # by engine commit, like the rest of it.
+  player:
+    name: player (${{ matrix.system }})
+    needs: pin
+    # The oldest Ubuntu there is: what is built on it runs on whatever is newer.
+    runs-on: ${{ matrix.system == 'windows' && 'windows-latest' || 'ubuntu-22.04' }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        system: [linux, windows]
+    defaults:
+      run:
+        shell: bash
+    env:
+      # Without this a Windows program needs Microsoft's runtime installed.
+      RUSTFLAGS: ${{ matrix.system == 'windows' && '-D warnings -C target-feature=+crt-static' || '-D warnings' }}
+      TARGET: ${{ matrix.system == 'windows' && 'x86_64-pc-windows-msvc' || 'x86_64-unknown-linux-gnu' }}
+    steps:
+      - uses: actions/cache@v4
+        id: made
+        with:
+          path: made
+          key: sindri-program-${{ matrix.system }}-${{ needs.pin.outputs.engine }}
+      - uses: actions/checkout@v4
+        if: steps.made.outputs.cache-hit != 'true'
+        with:
+          repository: vardirhq/sindri-engine
+          ref: ${{ needs.pin.outputs.engine }}
+          path: sindri-engine
+      - uses: dtolnay/rust-toolchain@1.95.0
+        if: steps.made.outputs.cache-hit != 'true'
+      - name: Build it, and write down whose libraries are in it
+        if: steps.made.outputs.cache-hit != 'true'
+        working-directory: sindri-engine
+        run: |
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            sudo apt-get update
+            sudo apt-get install -y libasound2-dev libudev-dev pkg-config
+          fi
+          cargo build --release --target "$TARGET" -p sindri-player
+          mkdir -p ../made
+          cp "target/$TARGET/release/sindri-player"* ../made/
+          rm -f ../made/*.d ../made/*.pdb
+          python scripts/third-party-notices.py sindri-player --target "$TARGET" --out ../made/THIRD-PARTY-NOTICES.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: player-${{ matrix.system }}
+          path: made
+          if-no-files-found: error
+          retention-days: 1
+
+  # The game, to unzip and play.
+  downloads:
+    needs: [engine, player]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: game
+      - uses: actions/download-artifact@v4
+        with:
+          name: engine-tools
+          path: tools
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: player-*
+          path: players
+      - name: Put them together
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libasound2-dev libudev-dev
+          # An artifact forgets that a file is a program.
+          chmod +x tools/* players/player-linux/sindri-player
+          mkdir -p zips
+          for system in linux windows; do
+            player=$(ls players/player-$system/sindri-player*)
+            tools/sindri project export game --target $system --player "$player" --out out
+            cp game/LICENSE-CONTENT.md out/$system/Tinderfoot/LICENSE.txt
+            test -s out/$system/Tinderfoot/THIRD-PARTY-NOTICES.txt
+            test -s out/$system/Tinderfoot/game/assets/fonts/Jersey10-OFL.txt
+            (cd out/$system && zip -qr "$GITHUB_WORKSPACE/zips/Tinderfoot-$system.zip" Tinderfoot)
+          done
+          ls -l zips
+      - uses: actions/upload-artifact@v4
+        with:
+          name: downloads
+          path: zips
+          compression-level: 0
+          retention-days: 14
+
+  # What was put together, started as whoever unzips it would.
+  starts:
+    name: starts (${{ matrix.system }})
+    needs: downloads
+    runs-on: ${{ matrix.system == 'windows' && 'windows-latest' || 'ubuntu-latest' }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        system: [linux, windows]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: downloads
+          path: zips
+      - name: What a desktop has and this machine has not
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb mesa-vulkan-drivers libvulkan1 libxkbcommon-x11-0 libxcursor1 libxi6 libxrandr2 libasound2t64 libudev1
+      - name: Start it
+        run: python tools/starts.py "zips/Tinderfoot-${{ matrix.system }}.zip"
+
+  # The last of main that passed everything, always at the same address.
+  release:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    needs: [pictures, test, build, starts]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: downloads
+          path: zips
+      - name: Put it where it is downloaded from
+        run: |
+          cat >notes.md <<EOF
+          The game as it is on the website now, to unzip and play. It is not finished.
+
+          - **Linux** (and Bazzite, SteamOS): unzip it and run \`Tinderfoot\`. From Steam, add it as a non-Steam game.
+          - **Windows**: unzip it and run \`Tinderfoot.exe\`. Windows warns about it, as nobody has paid to have it signed: *More info*, then *Run anyway*.
+
+          Made from ${GITHUB_SHA:0:7}. This is replaced each time the game changes. A save is kept, and is not the browser's.
+          EOF
+          gh api "repos/$GH_REPO/git/refs/tags/latest" -X PATCH -f sha="$GITHUB_SHA" -F force=true >/dev/null 2>&1 ||
+            gh api "repos/$GH_REPO/git/refs" -f ref=refs/tags/latest -f sha="$GITHUB_SHA" >/dev/null
+          if gh release view latest >/dev/null 2>&1; then
+            gh release edit latest --notes-file notes.md --prerelease
+          else
+            gh release create latest --title "Latest build" --notes-file notes.md --prerelease
+          fi
+          gh release upload latest zips/*.zip --clobber
+
   deploy:
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     needs: [pictures, test, build]

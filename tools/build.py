@@ -112,7 +112,10 @@ def make(only=None):
         words[f"assets/{name}.scene"] = json.dumps(document, indent=1) + "\n"
     for level in all_levels:
         words[f"tests/routes/{level.slug}.json"] = json.dumps(levels.for_the_solver(level)) + "\n"
-    return {f"assets/textures/{name}.png": image for name, image in pictures.items()}, words
+    paths = {f"assets/textures/{name}.png": image for name, image in pictures.items()}
+    # What it is on a desktop, for `[desktop]` in sindri.toml.
+    paths["icon.png"] = art.desktop_icon(pictures["hare"][:32, :32])
+    return paths, words
 
 
 def same_picture(path, image):
