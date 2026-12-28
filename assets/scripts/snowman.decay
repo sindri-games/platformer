@@ -567,19 +567,21 @@ script Snowman {
         Effects.emit(World.find("snowman-warmth"), 9.0);
         gives_back(x, y, OF_A_BLOW);
         if Company.warm < WARM_THROUGH { return; }
-        struck_last(x, y);
+        breaks_open(this.x, this.floor_y + 1.1, 1.8, 1.4, 2.0, true);
         SnowHead.on(World.find("snow-head")).put_by();
-        wall_up(false);
-        hush();
         this.up = 0.0;
         Company.part = 4.0;
-        Audio.play("audio/melt.wav", 0.6);
-        Effects.emit(this.entity, 60.0);
         begin("melts");
     }
 
     // It goes down to what they made; and that is still there.
     fn melts(before: number, t: number) {
+        if is_breaking() { return; }
+        wall_up(false);
+        if before <= 0.0 {
+            Audio.play("audio/melt.wav", 0.6);
+            Effects.emit(this.entity, 60.0);
+        }
         if t < 1.6 {
             Effects.emit(this.entity, 1.0);
             return;
@@ -610,6 +612,7 @@ script Snowman {
         this.sprite.color_offset = Color(this.glow * 0.25, this.glow * 0.1, 0.0, 0.0);
         let warmth = Company.warm / WARM_THROUGH;
         this.light2d.intensity = warmth * 1.1 + this.glow * 1.6;
+        if is_breaking() { this.light2d.intensity = 1.0; }
         this.sprite.tint.a = 1.0;
         if this.doing == "melts" { this.sprite.tint.a = clamp(3.0 - this.since, 0.0, 1.0); }
         Company.x = this.x;

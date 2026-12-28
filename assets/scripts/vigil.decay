@@ -113,7 +113,7 @@ script Keeping {
             if this.over_for > 1.0 { World.set_active(World.find("night"), false); }
             return;
         }
-        if Run.leaving { return; }
+        if Run.leaving || Vigil.part == 4.0 && is_breaking() { return; }
         let before = Vigil.since;
         Vigil.since += dt;
         let t = Vigil.since;
@@ -245,20 +245,20 @@ script Keeping {
     // --- And it burns -------------------------------------------------
 
     fn turned_away() {
-        hush();
+        breaks_open(Vigil.x, Vigil.floor_y + 4.4, 3.6, 4.4, 2.6, false);
         become(4.0);
     }
 
     fn it_burns(before: number, t: number, dt: number) {
-        if passed(before, t, 1.1) {
+        if passed(before, t, 0.12) {
             Save.set_flag("shushed", true);
             warm_through();
             Hearth.on(World.find("hearth")).burns_again();
             Run.shake = 0.6;
         }
-        if t > 1.1 {
+        if t > 0.12 {
             Vigil.coals = lerp(Vigil.coals, 14.0, 1.0 - exp(-2.0 * dt));
-            Vigil.dark = max(0.0, 1.0 - (t - 1.1) * 0.3);
+            Vigil.dark = max(0.0, 1.0 - (t - 0.12) * 0.3);
             Vigil.view = 12.0;
             Vigil.up = 0.0;
         }

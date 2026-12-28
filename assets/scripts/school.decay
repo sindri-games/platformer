@@ -124,6 +124,7 @@ script SchoolBell {
     var gone_for: number = 0.0;
     var from_side: number = 1.0;
     var pulls: number = 0.0;
+    var quiet_for: number = -1.0;
     var may_pull: bool = true;
     var scarf: bool = true;
 
@@ -545,9 +546,7 @@ script SchoolBell {
             begin("calls");
             return;
         }
-        struck_last(this.x, this.y);
-        doors(false);
-        hush();
+        breaks_open(this.x, this.y - 0.2, 1.8, 2.1, 2.8, true);
         Class.part = 4.0;
         Class.order = 0.0;
         Class.watched = false;
@@ -557,6 +556,7 @@ script SchoolBell {
         for i in 0..ALL_OF_THEM { pupil(i).sits_down(); }
         Class.gone = 0.0;
         Effects.emit(World.find("bell-warmth"), 60.0);
+        this.quiet_for = 0.0;
         begin("cools");
     }
 
@@ -566,8 +566,16 @@ script SchoolBell {
         this.x += (this.hung_x - this.x) * min(1.0, dt * 3.0);
         goes_to(this.floor_y + 9.4, 4.0, dt);
         this.tilt = sin(Run.clock * 1.1) * 0.03;
+        // It is quiet for a good while first.
+        if this.quiet_for >= 0.0 {
+            this.quiet_for += dt;
+            if this.quiet_for > 8.0 {
+                this.quiet_for = -1.0;
+                Hud.on(World.find("hud")).own_song();
+            }
+        }
         if this.doing == "cools" {
-            if before < 2.2 && t >= 2.2 { Hud.on(World.find("hud")).own_song(); }
+            doors(false);
             if t >= 2.4 { begin("asks"); }
         } else if this.doing == "asks" {
             // The end of the rope, for whoever can jump that high. Nobody else has.
@@ -613,6 +621,7 @@ script SchoolBell {
         var bright: number = 0.0;
         if Class.part >= 4.0 { bright = 1.5 + sin(Run.clock * 3.0) * 0.08; }
         this.light2d.intensity = bright + this.glow * 1.6;
+        if is_breaking() { this.light2d.intensity = 0.8; }
         // The rope: down the tower, and from the edge of the hole to the bell.
         // It is made fast to the top of it, wherever that has got to.
         let turned = this.tilt + ring;

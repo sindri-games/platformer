@@ -1127,6 +1127,196 @@
    }
   },
   {
+   "id": "let-out",
+   "name": "let-out",
+   "transform_3d": {
+    "position": [
+     8.5,
+     -900.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/white.png",
+     "size": [
+      72,
+      48
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 16,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/letout.wgsl",
+     "shader_params": [
+      0,
+      1,
+      1,
+      40
+     ]
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.68,
+      0.36,
+      1
+     ],
+     "intensity": 0,
+     "radius": 12,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      0.0
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-spark.png",
+     "rate": 0,
+     "max": 200,
+     "lifetime": 2.6,
+     "lifetime_spread": 0.5,
+     "speed": 7,
+     "speed_spread": 0.9,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      1.2,
+      1.2
+     ],
+     "gravity": [
+      0,
+      -0.5
+     ],
+     "drag": 1.6,
+     "size": 0.24,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 17,
+     "colors": [
+      [
+       1,
+       0.93,
+       0.6,
+       1
+      ],
+      [
+       1,
+       0.5,
+       0.2,
+       1
+      ],
+      [
+       0.7,
+       0.2,
+       0.2,
+       0
+      ]
+     ],
+     "glow": true
+    },
+    "sindri.script": {
+     "source": "scripts/blow.decay",
+     "script": "LetsOut",
+     "properties": {}
+    }
+   }
+  },
+  {
+   "id": "let-out-ice",
+   "name": "let-out-ice",
+   "transform_3d": {
+    "position": [
+     8.5,
+     10.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-shard.png",
+     "rate": 0,
+     "max": 200,
+     "lifetime": 1.1,
+     "lifetime_spread": 0.5,
+     "speed": 13,
+     "speed_spread": 0.8,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      1.1,
+      1.1
+     ],
+     "gravity": [
+      0,
+      -22
+     ],
+     "drag": 1.2,
+     "size": 0.5,
+     "size_end": 0.2,
+     "space": "world",
+     "layer": 17,
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.7,
+       0.9,
+       1,
+       0.9
+      ],
+      [
+       0.4,
+       0.65,
+       0.9,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  {
    "id": "blue-flame",
    "name": "blue-flame",
    "transform_3d": {

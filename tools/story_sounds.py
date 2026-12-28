@@ -570,6 +570,8 @@ def effects():
     # A burnt twig on bark: three strokes, and one back.
     out["draw"] = lambda: mix(0.9, *[(at, noise(long_, 900, 5200, 2.2, 0.03) * loud) for at, long_, loud in ((0, 0.16, 0.30), (0.19, 0.12, 0.22), (0.36, 0.22, 0.34), (0.62, 0.10, 0.16))])
     out["lamp"] = lambda: mix(1.4, (0, noise(0.3, 500, 3400, 1.8, 0.02) * 0.5), (0.03, struck(scale(7), 1.3, 0.8)), (0.12, struck(scale(11), 1.2, 0.5)))
+    # What it had all but forgotten, by itself: the first of the lullaby.
+    out["let-go"] = lambda: hall(mix(7.4, *[(at * 0.52, felt(scale(step + 7), long_ * 0.52 + 2.4, 0.85)) for at, step, long_ in TUNE[:7]]), 3.0, 0.55)
     # A wick that takes, behind glass. It is heard so often that it is hardly there.
     out["wick"] = lambda: mix(0.7, (0, noise(0.22, 260, 1300, 1.6, 0.05) * 0.5), (0.05, felt(scale(0), 0.6, 0.34)))
     out["keepsake"] = lambda: hall(mix(3.2, *[(i * 0.24, felt(scale(s), 2.4, 0.9)) for i, s in enumerate((4, 2, 3, 0))]), 2.4, 0.5)

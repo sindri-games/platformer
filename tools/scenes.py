@@ -131,6 +131,10 @@ def hare(level):
         thing("blow", {**sprite("blow.png#big-0", 5, 5, 10, unlit=True, tint=[1, 1, 1, 0]), **clips("big-0", **{f"{kind}-{i}": ([f"{kind}-{i}"], 1) for kind in BLOWS for i in range(5)}), **light(WARM, 0, 8), **script("blow", "Blows")}, x, y),
         thing("blow-bits", flecks(glow=True, max=160, speed=11, speed_spread=0.7, lifetime=0.42, drag=3.5, gravity=[0, -9], size=0.3, shape_size=[0.2, 0.2], layer=10), x, y),
         thing("blow-shards", flecks("speck-shard", max=80, speed=8, speed_spread=0.7, lifetime=0.5, drag=2.5, gravity=[0, -14], size=0.3, shape_size=[0.2, 0.2], layer=10, colors=FROST), x, y),
+        # And where something is let out of the cold: the same.
+        thing("let-out", {**sprite("white.png", 72, 48, 16, unlit=True, shader="shaders/letout.wgsl", shader_params=[0, 1, 1, 40]), **light(WARM, 0, 12),
+                          **flecks(glow=True, max=200, speed=7, speed_spread=0.9, lifetime=2.6, lifetime_spread=0.5, drag=1.6, gravity=[0, -0.5], size=0.24, shape_size=[1.2, 1.2], layer=17), **script("blow", "LetsOut")}, x, -900),
+        thing("let-out-ice", flecks("speck-shard", max=200, speed=13, speed_spread=0.8, lifetime=1.1, lifetime_spread=0.5, drag=1.2, gravity=[0, -22], size=0.5, size_end=0.2, shape_size=[1.1, 1.1], layer=17, colors=FROST), x, y),
         thing("blue-flame", {**sprite("blue-flame.png#burn-0", 3, 1.75, 7, unlit=True, tint=[1, 1, 1, 0]), **clips("burn", burn=([f"burn-{i}" for i in range(3)], 0.035)), **light(BLUE, 0, 8),
                              **flecks(glow=True, speed=2.5, lifetime=0.5, gravity=[0, 1.5], shape_size=[0.4, 0.4], size=0.24, layer=6, colors=BLUE_SPARKS), **script("hare-picture", "BlueFlame")}, x, y),
         thing("thrown", {**sprite("thrown.png#burn-0", 1.25, 0.75, 7, ox=-0.25, unlit=True, tint=[1, 1, 1, 0]), **clips("burn", burn=([f"burn-{i}" for i in range(3)], 0.04)), **light(WARM, 0, 6),

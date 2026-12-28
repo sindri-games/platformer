@@ -261,6 +261,10 @@ script Hollow {
     fn goes_on(dt: number) {
         let t = this.since;
         if this.doing == "burns" {
+            if is_breaking() {
+                this.here = 0.86 + 0.14 * sin(Breaks.since * 38.0);
+                return;
+            }
             // It was never more than snow.
             this.here = max(0.0, this.here - dt * 0.55);
             this.means = 1.0;
