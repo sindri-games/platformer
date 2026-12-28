@@ -1,229 +1,126 @@
-# Tinderfoot
+<p align="center">
+  <img src="assets/textures/logo.png" alt="Tinderfoot" width="560">
+</p>
 
-The fires of the valley have gone out. One hare still has embers for feet.
+<p align="center"><b>One warm hare. A winter that got up.</b></p>
 
-A platformer in one connected world: eighteen areas, fifty-one hearts, eight
-things to find that open the way on, and a mountain that gets up. Play it at
-<https://sindri-games.github.io/platformer/>.
+<p align="center">
+  <a href="https://sindri.vardir.no/play/platformer/"><b>Play in the browser</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/sindri-games/platformer/releases/download/latest/Tinderfoot-windows.zip"><b>Windows</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/sindri-games/platformer/releases/download/latest/Tinderfoot-linux.zip"><b>Linux</b></a>
+</p>
 
-It wakes in a cold house at the end of an empty road, with nothing to its name
-but a jump. The first half hour is lamps to light, a wood hung with bells and a
-village under the snow, and the people who were there, who can only be seen by
-the light of the hare. Stand still and it reaches further. Then out over the
-lake, and north, and home through the ice, and down under the village; and there
-the floor ends, and the world is open: seven great hearths to light in any order,
-and with each the mountain comes nearer.
+<p align="center">
+  <img src="docs/pictures/bell-wood.webp" alt="The hare lights a brazier in a snowed-in wood, and dashes on over the bells that hang there" width="800">
+</p>
 
-It is the platformer genre showcase of the
-[Sindri engine](https://github.com/vardirhq/sindri-engine), and all of it,
-rules, menus and map, is written in Decay in `assets/scripts`.
+The fires of the valley have gone out, and everybody has left. One hare wakes on a
+cold hearth with embers still in its feet.
 
-## Playing
+**Tinderfoot** is a hand-sized metroidvania about carrying a light through a very
+long winter. Run, leap and burn your way through one connected world. Light the
+lamps, and see who used to stand under them. Find out what happened here, and what
+is lying out there under the snow, breathing.
 
-In the browser at the address above, or as a program for
-[Linux](https://github.com/sindri-games/platformer/releases/download/latest/Tinderfoot-linux.zip) or
-[Windows](https://github.com/sindri-games/platformer/releases/download/latest/Tinderfoot-windows.zip):
-unzip it and run `Tinderfoot`. The [latest build](https://github.com/sindri-games/platformer/releases/tag/latest)
-is replaced each time the game changes. A save is not shared with the browser's.
+Nobody will tell you. You have to go and look.
+
+## A small fire, and what it is good for
+
+Your fire lights the way, wakes what is asleep, and throws you back into the air. It
+is also all that keeps you going. Every creature out there froze while it was doing
+something it loved, and nothing you meet is ever killed. It is warmed, and it
+remembers.
+
+<img src="docs/pictures/lamp-road.webp" alt="A flare lights a lamp by the road, and somebody is standing under it" width="800">
+
+## A world that opens
+
+Eighteen places join up into one, from the rooftops of a buried village to the
+drowned halls far below it. Paths you could not take become ways through: a dash of
+heat that goes through ice, claws for bare walls, a hook for whatever once held a
+lamp. Behind every one of them is somewhere you had already seen, and wondered about.
+
+<img src="docs/pictures/gorge.webp" alt="The hare swings from a lamp on a chain, high over a gorge" width="800">
+
+## They are still here, if you hold a light up
+
+Come near, stand still, and the people of the valley show in the light. They are
+halfway through what they were doing.
+
+<img src="docs/pictures/hearthwick.webp" alt="By a cold fireplace, the shapes of a woman and a child stand in the hare's light" width="800">
+
+## Things that only wanted something
+
+There are bosses, and they are hard. Each is its own kind of fight, with its own
+music and its own reason. You have to work out what it wants before you can give it.
+
+<img src="docs/pictures/bridge.webp" alt="A rope bridge has reared up with hands of rope, and the hare is in the air between the lamps over it" width="800">
+
+## What is in it
+
+- **One connected world** of eighteen places, and no level select
+- **Movement that does what you meant**, from the first jump to the last climb
+- **Eight things to find** that change how you move, and where you can go
+- **Seven boss fights**, and a good many smaller creatures with habits of their own
+- **Fifty-one hearts, fifteen keepsakes** and more hidden rooms than anyone will tell you about
+- **Dying is not the end of it.** When the hare goes out, you are the fire
+- **A story with no cutscenes to sit through**, told by what was left behind
+- **Its own music**: one lullaby, and what each place still remembers of it
+- **Keyboard, controller or touch**, on a computer, a handheld or a phone
+
+<table>
+  <tr>
+    <td><img src="docs/pictures/still-water.webp" alt="A frozen lake at night, with the roofs of a village behind it"></td>
+    <td><img src="docs/pictures/glass-hollow.webp" alt="The hare dashes past crystals in an old glassworks"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/pictures/long-drip.webp" alt="An enormous cave with a few lights in it"></td>
+    <td><img src="docs/pictures/last-hearth.webp" alt="A flare in a snowstorm, high on a mountain"></td>
+  </tr>
+</table>
+
+## Play it
+
+Tinderfoot is free, and still being made: new places keep opening.
+
+- **[In the browser](https://sindri.vardir.no/play/platformer/)**, on a computer or a phone. Hold the phone sideways.
+- **[Windows](https://github.com/sindri-games/platformer/releases/download/latest/Tinderfoot-windows.zip)** or **[Linux](https://github.com/sindri-games/platformer/releases/download/latest/Tinderfoot-linux.zip)**, handhelds included. Unzip it and run `Tinderfoot`.
+
+The [latest build](https://github.com/sindri-games/platformer/releases/tag/latest) is
+replaced each time the game changes, and your save is kept. The browser and the
+program each have their own.
+
+### Controls
 
 | | Keyboard | Controller | Touch |
 | --- | --- | --- | --- |
 | Run | Arrows or A D | Left stick or D-pad | Left thumb |
-| Jump | Space | South button (A) | Larger button |
+| Jump | Space | A | Larger button |
 | Dash, once found | X, J or Shift | Right trigger or bumper | The arrows button |
-| Flare, after the first fire on the road | C or L | West button (X) | The flame button |
-| Throw an ember, once found: tap | V or I | East button (B) or left trigger | The lantern button |
-| Great flare, once found: up + tap | Up + V or I | Up + east button (B) or left trigger | Thumb up + the lantern button |
-| Mend: stand still and hold | V or I | East button (B) or left trigger | The lantern button |
+| Flare | C or L | X | The flame button |
+| Throw an ember, once found: tap | V or I | B or left trigger | The lantern button |
+| Great flare, once found: up + tap | Up + V or I | Up + B or left trigger | Thumb up + the lantern button |
+| Mend: stand still and hold | V or I | B or left trigger | The lantern button |
 | Drop through a ledge | Down + jump | Down + jump | Thumb down + jump |
 | Sleep by a fire, and let the flame out: hold | Down or S | Stick or D-pad down | Thumb down |
 | Look at what glints | Up or W | Stick or D-pad up | Thumb up |
 | Map | M | Select | The map button |
 | Pause | Escape | Start | The pause button |
 
-Braziers are where the hare gets up again; each it rests at saves the game and
-warms it through. The map is drawn by their light, too: what has been seen since
-the last one is not on it yet. A lit hearth is also a way to any other: look up
-at it.
+Lost? There is [a map of everything](https://sindri-games.github.io/platformer/map/).
+It asks before it spoils anything, and then it spoils all of it.
 
-A flare is a short burst of fire, any of eight ways. It melts what is made of
-frost, lights lamps and braziers from a way off, and, aimed below at something,
-throws the hare back up. Ice only steams at it: that is
-for the dash, which goes straight through, and does nothing at all to what is alive.
+## Who made it
 
-Touching ice spikes, cold water or a foe costs warmth. Every three hearts is one
-more warmth.
+Christoffer Madsen, with the [Sindri engine](https://github.com/vardirhq/sindri-engine).
 
-The hare carries its fire in a lantern, and it is what mends it: stand still and
-hold the lantern, and a bar of it goes for one warmth. An ember thrown from it, once
-that is found, costs a bar as well, and goes a long way: far enough to light what no
-flare can get near, and there are baskets still tied up over fire bowls to be let go.
-A great flare costs two bars and burns all round, and is the only thing that opens
-old ice, which is blue all through. Three flasks of lamp oil are hidden in the
-world, and each is a bar more for the lantern to hold. Every fire rested at
-fills it, a flare that warms something gives a little back, and there are embers
-still alight in the snow, a few to a place, that are back after a rest. Going out
-empties it.
+Want to see how it works? [How it is made](docs/making.md) is about the code, and
+[how it all goes](docs/the-game.md) explains every rule of the game. The second one
+gives everything away.
 
-By any fire it has rested at, the hare can also lie down and sleep, and then its
-flame goes for a walk without it. A flame gets in where no hare fits: down a flue,
-through a crack, between roots. Behind each of them is a door that is shut from the
-inside, and a small lamp to light, and then the door is open to the hare as well.
-Those who used to be there take no notice of a hare. A flame they turn to look at.
-Fly back into the hare to wake it.
-
-Out of warmth, the fire goes home and the hare does not. What wakes at the last
-fire is a flame: it flies, it goes through the dark with little to see by, and it
-burns down as it goes. Whatever has been lit feeds it, and it can leap from one
-light to the next (jump, or dash). The hare has got up without it and does the
-last ten seconds over and over, until its fire takes hold of it: fly into it, or
-jump at it from near by, and ride along until it is warm.
-Or hold down at the fire, and get up there with half the warmth; the other half
-stays out in the cold with the hare that was left, and flares get it back.
-
-Some of what is out there froze while it was still doing what it loved. Nothing
-of that kind is killed: it is warmed through, and afterwards it is somewhere in
-the world, changed. The first is the miller's dog, in the yard of the Icebound
-Mill, still tied to the post he tied it to. The second is the quilt, under Hearthwick, where they all slept in one
-room the last winter: it never did go round, and it is still trying to. Being
-under it does no harm at once: it is dark, it gets cold, and there is a stitch
-that was never pulled tight. After that it comes apart, and then it sews itself
-to the room; what a flare has warmed can be stood on, and threads burn through.
-
-There is one that nobody has to meet. Beside the lamp road stands what three
-children made while the grown ones talked about the cart. It only moves when it
-is not looked at, and the first time that is all there is to it: it comes along
-behind. But whoever comes back that way with the dash is not let go again. It
-gets behind them; then it makes some company, and there are only two ways to
-look; and then it does not mind being seen. What is left of it, warm, is what
-they made. One of its coals was still in, and a flare lit at that reaches
-further.
-
-On the hill over the village is the school. The children went down to the sea
-with the rest, but their coats had frozen to the pegs, and nobody told the coats
-that the game was over. *When the bell goes: one, coats. Two, hands. Three,
-nobody cries.* Whatever the bell strikes, they do, so they can be played with by
-anybody who has read the board, or is counting. A warm coat goes home to its peg,
-and the bell hangs lower for every one that has. There was a fourth line, once.
-The door is bolted from the inside, and only a flame fits through the keyhole.
-What they leave is a small bell for the hare's own coat, which rings when there
-is something hidden near.
-
-The lamplighter's bridge broke in the middle, and it has been trying to reach the
-other side of the gorge ever since, with anything it can get hold of. What he hung
-his lamps by is down there under it, and whoever has it can swing from whatever
-once held a lamp: jump, and hold it. Let go while going up. The bridge is met by
-standing on it. It runs, it lets boards fall, and it holds on; and then it only
-wants somebody to take the other end across. After that the road is whole.
-
-A place can be warmed as well. Under Hearthwick there is a stove nobody lit;
-light it, and there is steam: the gratings over the cistern drop, the lamps catch,
-and the hoist runs up the well again, which is the short way home. Until then
-there are moths going round the lamps. Light a lamp, and they leave off.
-
-The third is the stoker, in the Cold Works: a furnace that went out, and went
-on shovelling. It hands over a shovel's worth, and waits for whoever came to do
-their share. It keeps time, so what it does can be heard coming; the coal it
-leaves lying can be lit, and goes off under it. Then it pulls the lever, and the
-belts, the ladles and the vents are in it as well, for both of them. And then it
-does what it does with coal. What the works breathe out is cold until its fire is
-going; after, the same vents blow warm, and will carry a hare to the roof.
-
-The last thing lit in there burns blue, and so does the hare that leaves with it.
-That dash is only flame: it goes through bars, gratings and stove doors, and
-through anything that would have hurt. It takes a moment to come back, and the
-feet are blue when it has. There are places nothing else gets into.
-
-One night they come. It is at the fourth of the great hearths, whichever that is:
-everybody who used to live here, out of the dark, to stand round the fire. They
-have never had faces, and now they have, and they are looking at the hare. Then
-one of them says hush, and they blow it out, all of them, as they did once before.
-What stands behind them when they have gone is somebody nobody remembers. A flare
-is enough to know one of them again, once it has reached and has nothing left. The
-tall one wants the last of the coals, and bends down to them to get it.
-
-The last of it is the mountain itself, which is climbed while it sleeps. It
-breathes, all of it at once: out, and its clefts lift a hare and the ground
-comes up; in, and they draw it down. Now and then it dreams, and the cold comes
-up from below until it has settled. Whoever was warmed on the way has come
-along: the dog goes ahead in the snow and barks, the quilt lies over the ice,
-the stoker blows warm up the cliff. Whoever was not, has not, and the way up is
-harder. Round the last fire stand the ones whose things were found.
-
-What the feet do, for the curious: a jump is higher the longer it is held; it
-still counts a moment after the edge, and is remembered if pressed a moment
-before landing; the hare rounds corners it only just clips; falls are softer at
-the top of a held jump; and a spent dash comes back with the ground,
-or with a wall once the hare has claws.
-`tests/the_hare_handles_well.rs` measures these.
-
-## How it lies
-
-There is a map of it at <https://sindri-games.github.io/platformer/map/>, behind
-a warning, because it gives everything away.
-
-Along the top, under the sky, from the west: the keeper's house, the Lamp Road,
-the Bell Wood, the Schoolhouse, Hearthwick, Still Water, the mill, the Long Watch, the hollow
-where the mountain lay, First Frost, the Crossing, and the mountain. Whatever has
-one of those over it is underground, and has a roof. Under Hearthwick is the
-Undercroft. Under Still Water is the Lake Bed, and under that the Long Drip, the
-largest room there is, which everything else below opens from: Glass Hollow at
-its foot, and the Cold Works, whose chimney comes up by the mill. The Gorge is by
-itself, for now: it is down over the edge of the broken bridge on the Lamp Road,
-and there is a crack of sky over all of it.
-
-The hollow where the mountain lay still has its print in it: its ribs, with warm
-air coming up between them, and the nest it slept curled round. The last of its
-breath is shut in behind ice, by the way to First Frost, and whoever lets it out
-is carried home over all of that. The small hills down there get up and come along
-to whatever is warm. Their backs are good to land on.
-
-The way in is one path. It falls twice, off the Watch and out of the Undercroft,
-and neither can be climbed again until something is found that does it; there is
-always a fire near where a way has shut.
-
-## How it is made
-
-- `levels/*.txt` are the areas, drawn in letters. `tools/levels.py` explains
-  them and checks that every way out meets its way in.
-- `python3 tools/build.py` draws every picture and makes every scene from them:
-  `tools/land.py` the ground and skies, `tools/props.py` what stands in them and
-  who used to, `tools/alive.py` what moves of itself and what the fires
-  change, `tools/areas.py` the areas' scenes and `tools/pages.py` the title,
-  the map and the other pages.
-- `art/` is for pictures drawn by hand, which go over the drawn ones, and for
-  ground laid from pieces: see [art/README.md](art/README.md).
-- `tools/sounds.py` makes the hare's sounds, and `tools/story_sounds.py` the
-  world's, and its music: one lullaby, and what each place has left of it.
-- `src/sim.rs` is the hare's rules a second time, fast enough to search.
-  `cargo run --release --bin solve` finds a way through the whole game with it,
-  as `tests/routes/journey.txt` lays it out, checking every step against the
-  engine. `cargo test` then plays those ways, key by key.
-- `python3 tools/worldmap/draw.py` draws the map at `/map`, and
-  `python3 tools/worldmap/page.py` puts what is on it over it, into `site/`,
-  which goes up beside the game.
-- `cargo run --release --bin solve -- gates` looks for ways round: past each gate
-  in `tests/routes/gates.txt` without what is meant to open it.
-
-## Running it
-
-With the engine checked out beside this at the commit in `.sindri-engine`, open
-it in the editor and press play:
-
-```sh
-cd ../sindri-engine
-cargo editor ../platformer
-```
-
-`docs/export.md` there says how to put it in a page, and `docs/packaging.md` how
-to make it a program. CI makes both, for every pull request, and starts the
-programs with `tools/starts.py`; the zips are under *downloads* on its run.
-
-## Licence
-
-The code is under [MIT](LICENSE-MIT) or [Apache 2.0](LICENSE-APACHE), whichever
-you prefer. The art, sound, levels and story are not open:
-[all rights are reserved](LICENSE-CONTENT.md), and you are welcome to play the
-game, to record it and to learn from it. The name Tinderfoot is not licensed. The
-two fonts are under the SIL Open Font License. [LICENSE.md](LICENSE.md) says what
-is which.
+The code is open, under [MIT](LICENSE-MIT) or [Apache 2.0](LICENSE-APACHE), whichever
+you prefer. The art, sound, levels and story are not:
+[all rights are reserved](LICENSE-CONTENT.md). You are welcome to play the game,
+record it, stream it and learn from it. The name Tinderfoot is not licensed. The
+two fonts are under the SIL Open Font License. [LICENSE.md](LICENSE.md) says what is
+which.

@@ -2,8 +2,9 @@
 
 Sindri's platformer genre showcase: a hare with embers for feet explores one
 connected winter world, finds what opens it, and lights its seven hearths and
-the last one. It is the proof of the plain 2D platformer path. Read README.md for how it plays and
-how it is made.
+the last one. It is the proof of the plain 2D platformer path. Read `docs/the-game.md`
+for how it plays and `docs/making.md` for how it is made. README.md is the shop window: no
+spoilers and nothing technical in it, but keep its counts, controls and pictures true.
 
 - All gameplay lives in Decay, scenes in `assets/`. The Rust crate is only the
   headless harness, and holds no rules a player meets. `src/sim.rs` is the
@@ -110,7 +111,7 @@ how it is made.
   its place in `MOON` in `tools/areas.py`, or there will be two.
 - **Where a place is has to make sense.** `at` in `levels/*.txt` puts them all in
   one world. What has land over it is underground and has a roof; what has a sky
-  has nothing over it. README.md says how they lie. When a place, a gate, a
+  has nothing over it. `docs/the-game.md` says how they lie. When a place, a gate, a
   power or a fight moves, or there is a new one, or something new to find or a
   new way through, it goes into `tools/worldmap/page.py` in the same change, and run it:
   that is the map at `/map`, and nothing of it may load before the warning on it
