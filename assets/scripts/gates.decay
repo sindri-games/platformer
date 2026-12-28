@@ -158,7 +158,7 @@ script Gate {
     }
 
     fn tell(quiet: number) {
-        if this.words == "" || Run.out || Run.reading || abs(Run.clock - Run.told_at) < quiet { return; }
+        if this.words == "" || Run.out || Run.reading || Vigil.on || abs(Run.clock - Run.told_at) < quiet { return; }
         Run.told_at = Run.clock;
         let voice = Voice.on(World.find("voice"));
         if this.other != "" && Run.x > this.at_x { voice.say(this.other, this.other_more); } else { voice.say(this.words, this.more); }
@@ -227,7 +227,7 @@ script Bars {
 
     // Until it is known how.
     fn say(quiet: number) {
-        if Run.can_blue || Run.reading || abs(Run.clock - Run.told_at) < quiet { return; }
+        if Run.can_blue || Run.reading || Vigil.on || abs(Run.clock - Run.told_at) < quiet { return; }
         Run.told_at = Run.clock;
         Voice.on(World.find("voice")).say("BARS. NOTHING GETS BETWEEN THEM", "BUT WARMTH.");
     }

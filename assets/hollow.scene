@@ -8365,6 +8365,3156 @@
    }
   },
   {
+   "id": "vigil",
+   "name": "vigil",
+   "transform_3d": {
+    "position": [
+     10.5,
+     31.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/vigil.decay",
+     "script": "Keeping",
+     "properties": {
+      "left": 2,
+      "right": 15
+     }
+    }
+   }
+  },
+  {
+   "id": "night",
+   "name": "night",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {},
+   "disabled": true
+  },
+  {
+   "id": "snuffed",
+   "name": "snuffed",
+   "transform_3d": {
+    "position": [
+     10.5,
+     31.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/white.png",
+     "size": [
+      100,
+      64
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 13,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true,
+     "shader": "shaders/snuffed.wgsl",
+     "shader_params": [
+      0,
+      0,
+      5,
+      9
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/vigil.decay",
+     "script": "Snuffed",
+     "properties": {}
+    }
+   },
+   "parent": "night"
+  },
+  {
+   "id": "comer-0",
+   "name": "comer-0",
+   "transform_3d": {
+    "position": [
+     8.5,
+     31.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/shade-child-stand.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/shade.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/vigil.decay",
+     "script": "Comer",
+     "properties": {
+      "dim": 1.0,
+      "rank": 0,
+      "from": 1.2,
+      "to": 6.8999999999999995
+     }
+    }
+   },
+   "parent": "night"
+  },
+  {
+   "id": "comer-0-0",
+   "name": "comer-0-0",
+   "transform_3d": {
+    "position": [
+     8.5,
+     31.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/awake-child-stand.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/woken.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/vigil.decay",
+     "script": "Comer",
+     "properties": {
+      "dim": 1.0,
+      "rank": 0,
+      "from": 6.6,
+      "to": 8.4,
+      "faced": true,
+      "last_from": 1.6,
+      "last_to": 3.3
+     }
+    }
+   },
+   "parent": "night"
+  },
+  {
+   "id": "comer-0-1",
+   "name": "comer-0-1",
+   "transform_3d": {
+    "position": [
+     8.5,
+     31.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/awake-child-wave.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/woken.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/vigil.decay",
+     "script": "Comer",
+     "properties": {
+      "dim": 1.0,
+      "rank": 0,
+      "from": 8.3,
+      "to": 10.5,
+      "faced": true,
+      "last_from": 3.1,
+      "last_to": 7.9
+     }
+    }
+   },
+   "parent": "night"
+  },
+  {
+   "id": "comer-0-2",
+   "name": "comer-0-2",
+   "transform_3d": {
+    "position": [
+     8.5,
+     31.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/awake-child-stand.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/woken.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/vigil.decay",
+     "script": "Comer",
+     "properties": {
+      "dim": 1.0,
+      "rank": 0,
+      "from": 10.4,
+      "to": 12.6,
+      "faced": true
+     }
+    }
+   },
+   "parent": "night"
+  },
+  {
+   "id": "comer-0-3",
+   "name": "comer-0-3",
+   "transform_3d": {
+    "position": [
+     8.5,
+     31.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/awake-child-shush.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/woken.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/vigil.decay",
+     "script": "Comer",
+     "properties": {
+      "dim": 1.0,
+      "rank": 0,
+      "from": 12.5,
+      "to": 14.6,
+      "faced": true
+     }
+    }
+   },
+   "parent": "night"
+  },
+  {
+   "id": "comer-1",
+   "name": "comer-1",
+   "transform_3d": {
+    "position": [
+     12.5,
+     31.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/shade-walk-stick.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/shade.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/vigil.decay",
+     "script": "Comer",
+     "properties": {
+      "dim": 1.0,
+      "rank": 1,
+      "from": 1.65,
+      "to": 8.1
+     }
+    }
+   },
+   "parent": "night"
+  },
+  {
+   "id": "comer-1-0",
+   "name": "comer-1-0",
+   "transform_3d": {
+    "position": [
+     12.5,
+     31.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/awake-walk-stick.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/woken.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/vigil.decay",
+     "script": "Comer",
+     "properties": {
+      "dim": 1.0,
+      "rank": 1,
+      "from": 7.8,
+      "to": 12.0,
+      "faced": true,
+      "last_from": 1.73,
+      "last_to": 6.5
+     }
+    }
+   },
+   "parent": "night"
+  },
+  {
+   "id": "comer-1-1",
+   "name": "comer-1-1",
+   "transform_3d": {
+    "position": [
+     12.5,
+     31.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/awake-shush.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/woken.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/vigil.decay",
+     "script": "Comer",
+     "properties": {
+      "dim": 1.0,
+      "rank": 1,
+      "from": 11.8,
+      "to": 14.9,
+      "faced": true
+     }
+    }
+   },
+   "parent": "night"
+  },
+  {
+   "id": "comer-2",
+   "name": "comer-2",
+   "transform_3d": {
+    "position": [
+     6.95,
+     31.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/shade-ringer-stand.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/shade.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/vigil.decay",
+     "script": "Comer",
+     "properties": {
+      "dim": 1.0,
+      "rank": 2,
+      "from": 2.1,
+      "to": 8.3
+     }
+    }
+   },
+   "parent": "night"
+  },
+  {
+   "id": "comer-2-0",
+   "name": "comer-2-0",
+   "transform_3d": {
+    "position": [
+     6.95,
+     31.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/awake-ringer-stand.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/woken.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/vigil.decay",
+     "script": "Comer",
+     "properties": {
+      "dim": 1.0,
+      "rank": 2,
+      "from": 8.0,
+      "to": 10.9,
+      "faced": true,
+      "last_from": 1.86,
+      "last_to": 6.4
+     }
+    }
+   },
+   "parent": "night"
+  },
+  {
+   "id": "comer-2-1",
+   "name": "comer-2-1",
+   "transform_3d": {
+    "position": [
+     6.95,
+     31.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/awake-look-up.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/woken.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/vigil.decay",
+     "script": "Comer",
+     "properties": {
+      "dim": 1.0,
+      "rank": 2,
+      "from": 10.8,
+      "to": 12.8,
+      "faced": true
+     }
+    }
+   },
+   "parent": "night"
+  },
+  {
+   "id": "comer-2-2",
+   "name": "comer-2-2",
+   "transform_3d": {
+    "position": [
+     6.95,
+     31.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/awake-ringer-stand.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/woken.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/vigil.decay",
+     "script": "Comer",
+     "properties": {
+      "dim": 1.0,
+      "rank": 2,
+      "from": 12.7,
+      "to": 15.0,
+      "faced": true
+     }
+    }
+   },
+   "parent": "night"
+  },
+  {
+   "id": "comer-3",
+   "name": "comer-3",
+   "transform_3d": {
+    "position": [
+     14.05,
+     31.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/shade-child-sit.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/shade.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/vigil.decay",
+     "script": "Comer",
+     "properties": {
+      "dim": 1.0,
+      "rank": 3,
+      "from": 2.55,
+      "to": 8.4
+     }
+    }
+   },
+   "parent": "night"
+  },
+  {
+   "id": "comer-3-0",
+   "name": "comer-3-0",
+   "transform_3d": {
+    "position": [
+     14.05,
+     31.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/awake-child-sit.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/woken.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/vigil.decay",
+     "script": "Comer",
+     "properties": {
+      "dim": 1.0,
+      "rank": 3,
+      "from": 8.1,
+      "to": 15.2,
+      "faced": true,
+      "last_from": 1.99,
+      "last_to": 6.3
+     }
+    }
+   },
+   "parent": "night"
+  },
+  {
+   "id": "comer-4",
+   "name": "comer-4",
+   "transform_3d": {
+    "position": [
+     5.4,
+     31.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/shade-couple.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/shade.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/vigil.decay",
+     "script": "Comer",
+     "properties": {
+      "dim": 1.0,
+      "rank": 4,
+      "from": 3.0,
+      "to": 8.600000000000001
+     }
+    }
+   },
+   "parent": "night"
+  },
+  {
+   "id": "comer-4-0",
+   "name": "comer-4-0",
+   "transform_3d": {
+    "position": [
+     5.4,
+     31.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/awake-couple.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/woken.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/vigil.decay",
+     "script": "Comer",
+     "properties": {
+      "dim": 1.0,
+      "rank": 4,
+      "from": 8.3,
+      "to": 15.4,
+      "faced": true,
+      "last_from": 2.12,
+      "last_to": 6.2
+     }
+    }
+   },
+   "parent": "night"
+  },
+  {
+   "id": "comer-5",
+   "name": "comer-5",
+   "transform_3d": {
+    "position": [
+     3.85,
+     31.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/shade-lamplighter.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/shade.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/vigil.decay",
+     "script": "Comer",
+     "properties": {
+      "dim": 1.0,
+      "rank": 5,
+      "from": 3.45,
+      "to": 8.8
+     }
+    }
+   },
+   "parent": "night"
+  },
+  {
+   "id": "comer-5-0",
+   "name": "comer-5-0",
+   "transform_3d": {
+    "position": [
+     3.85,
+     31.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/awake-lamplighter.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/woken.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/vigil.decay",
+     "script": "Comer",
+     "properties": {
+      "dim": 1.0,
+      "rank": 5,
+      "from": 8.5,
+      "to": 15.5,
+      "faced": true,
+      "last_from": 2.25,
+      "last_to": 6.1
+     }
+    }
+   },
+   "parent": "night"
+  },
+  {
+   "id": "comer-8",
+   "name": "comer-8",
+   "transform_3d": {
+    "position": [
+     13.3,
+     31.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/shade-teacher.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/shade.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/vigil.decay",
+     "script": "Comer",
+     "properties": {
+      "dim": 0.6,
+      "rank": 8,
+      "from": 3.4,
+      "to": 9.200000000000001
+     }
+    }
+   },
+   "parent": "night"
+  },
+  {
+   "id": "comer-8-0",
+   "name": "comer-8-0",
+   "transform_3d": {
+    "position": [
+     13.3,
+     31.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/awake-teacher.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/woken.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/vigil.decay",
+     "script": "Comer",
+     "properties": {
+      "dim": 0.6,
+      "rank": 8,
+      "from": 8.9,
+      "to": 15.0,
+      "faced": true,
+      "last_from": 2.64,
+      "last_to": 5.8
+     }
+    }
+   },
+   "parent": "night"
+  },
+  {
+   "id": "comer-9",
+   "name": "comer-9",
+   "transform_3d": {
+    "position": [
+     7.7,
+     31.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/shade-bucket.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/shade.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/vigil.decay",
+     "script": "Comer",
+     "properties": {
+      "dim": 0.6,
+      "rank": 9,
+      "from": 3.8,
+      "to": 9.3
+     }
+    }
+   },
+   "parent": "night"
+  },
+  {
+   "id": "comer-9-0",
+   "name": "comer-9-0",
+   "transform_3d": {
+    "position": [
+     7.7,
+     31.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/awake-bucket.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/woken.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/vigil.decay",
+     "script": "Comer",
+     "properties": {
+      "dim": 0.6,
+      "rank": 9,
+      "from": 9.0,
+      "to": 15.2,
+      "faced": true,
+      "last_from": 2.77,
+      "last_to": 5.7
+     }
+    }
+   },
+   "parent": "night"
+  },
+  {
+   "id": "comer-10",
+   "name": "comer-10",
+   "transform_3d": {
+    "position": [
+     6.15,
+     31.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/shade-watcher.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/shade.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/vigil.decay",
+     "script": "Comer",
+     "properties": {
+      "dim": 0.6,
+      "rank": 10,
+      "from": 4.2,
+      "to": 9.5
+     }
+    }
+   },
+   "parent": "night"
+  },
+  {
+   "id": "comer-10-0",
+   "name": "comer-10-0",
+   "transform_3d": {
+    "position": [
+     6.15,
+     31.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/awake-watcher.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/woken.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/vigil.decay",
+     "script": "Comer",
+     "properties": {
+      "dim": 0.6,
+      "rank": 10,
+      "from": 9.2,
+      "to": 15.4,
+      "faced": true,
+      "last_from": 2.9,
+      "last_to": 5.6
+     }
+    }
+   },
+   "parent": "night"
+  },
+  {
+   "id": "comer-11",
+   "name": "comer-11",
+   "transform_3d": {
+    "position": [
+     4.6,
+     31.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/shade-walk-bundle.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/shade.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/vigil.decay",
+     "script": "Comer",
+     "properties": {
+      "dim": 0.6,
+      "rank": 11,
+      "from": 4.6,
+      "to": 9.600000000000001
+     }
+    }
+   },
+   "parent": "night"
+  },
+  {
+   "id": "comer-11-0",
+   "name": "comer-11-0",
+   "transform_3d": {
+    "position": [
+     4.6,
+     31.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/awake-walk-bundle.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/woken.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/vigil.decay",
+     "script": "Comer",
+     "properties": {
+      "dim": 0.6,
+      "rank": 11,
+      "from": 9.3,
+      "to": 15.6,
+      "faced": true,
+      "last_from": 3.03,
+      "last_to": 5.5
+     }
+    }
+   },
+   "parent": "night"
+  },
+  {
+   "id": "forgotten-0",
+   "name": "forgotten-0",
+   "transform_3d": {
+    "position": [
+     12.5,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/forgotten.png#stand-0",
+     "size": [
+      6,
+      6
+     ],
+     "offset": [
+      0.0,
+      3
+     ],
+     "layer": 14,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "stand": {
+       "frames": [
+        "stand-0",
+        "stand-1",
+        "stand-2",
+        "stand-1"
+       ],
+       "seconds_per_frame": 0.34,
+       "looping": true
+      },
+      "draw": {
+       "frames": [
+        "draw-0",
+        "draw-1"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "reach": {
+       "frames": [
+        "reach-0",
+        "reach-1"
+       ],
+       "seconds_per_frame": 0.06,
+       "looping": true
+      },
+      "spent": {
+       "frames": [
+        "spent-0",
+        "spent-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "fall": {
+       "frames": [
+        "fall-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "stand",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 80,
+     "lifetime": 1.0,
+     "lifetime_spread": 0.4,
+     "speed": 5,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -2
+     ],
+     "drag": 1.5,
+     "size": 0.25,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      0,
+      1.6
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/forgotten.decay",
+     "script": "Forgotten",
+     "properties": {
+      "number": 0,
+      "behind": 12.5
+     }
+    }
+   },
+   "parent": "night"
+  },
+  {
+   "id": "known-0",
+   "name": "known-0",
+   "transform_3d": {
+    "position": [
+     10.5,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/awake-walk-stick.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 14,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/woken.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/forgotten.decay",
+     "script": "Known",
+     "properties": {}
+    }
+   },
+   "parent": "night"
+  },
+  {
+   "id": "forgotten-1",
+   "name": "forgotten-1",
+   "transform_3d": {
+    "position": [
+     6.95,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/forgotten.png#stand-0",
+     "size": [
+      6,
+      6
+     ],
+     "offset": [
+      0.0,
+      3
+     ],
+     "layer": 14,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "stand": {
+       "frames": [
+        "stand-0",
+        "stand-1",
+        "stand-2",
+        "stand-1"
+       ],
+       "seconds_per_frame": 0.34,
+       "looping": true
+      },
+      "draw": {
+       "frames": [
+        "draw-0",
+        "draw-1"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "reach": {
+       "frames": [
+        "reach-0",
+        "reach-1"
+       ],
+       "seconds_per_frame": 0.06,
+       "looping": true
+      },
+      "spent": {
+       "frames": [
+        "spent-0",
+        "spent-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "fall": {
+       "frames": [
+        "fall-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "stand",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 80,
+     "lifetime": 1.0,
+     "lifetime_spread": 0.4,
+     "speed": 5,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -2
+     ],
+     "drag": 1.5,
+     "size": 0.25,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      0,
+      1.6
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/forgotten.decay",
+     "script": "Forgotten",
+     "properties": {
+      "number": 1,
+      "behind": 6.95
+     }
+    }
+   },
+   "parent": "night"
+  },
+  {
+   "id": "known-1",
+   "name": "known-1",
+   "transform_3d": {
+    "position": [
+     10.5,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/awake-ringer-stand.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 14,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/woken.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/forgotten.decay",
+     "script": "Known",
+     "properties": {}
+    }
+   },
+   "parent": "night"
+  },
+  {
+   "id": "forgotten-2",
+   "name": "forgotten-2",
+   "transform_3d": {
+    "position": [
+     14.05,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/forgotten.png#stand-0",
+     "size": [
+      6,
+      6
+     ],
+     "offset": [
+      0.0,
+      3
+     ],
+     "layer": 14,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "stand": {
+       "frames": [
+        "stand-0",
+        "stand-1",
+        "stand-2",
+        "stand-1"
+       ],
+       "seconds_per_frame": 0.34,
+       "looping": true
+      },
+      "draw": {
+       "frames": [
+        "draw-0",
+        "draw-1"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "reach": {
+       "frames": [
+        "reach-0",
+        "reach-1"
+       ],
+       "seconds_per_frame": 0.06,
+       "looping": true
+      },
+      "spent": {
+       "frames": [
+        "spent-0",
+        "spent-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "fall": {
+       "frames": [
+        "fall-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "stand",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 80,
+     "lifetime": 1.0,
+     "lifetime_spread": 0.4,
+     "speed": 5,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -2
+     ],
+     "drag": 1.5,
+     "size": 0.25,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      0,
+      1.6
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/forgotten.decay",
+     "script": "Forgotten",
+     "properties": {
+      "number": 2,
+      "behind": 14.05
+     }
+    }
+   },
+   "parent": "night"
+  },
+  {
+   "id": "known-2",
+   "name": "known-2",
+   "transform_3d": {
+    "position": [
+     10.5,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/awake-child-sit.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 14,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/woken.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/forgotten.decay",
+     "script": "Known",
+     "properties": {}
+    }
+   },
+   "parent": "night"
+  },
+  {
+   "id": "forgotten-3",
+   "name": "forgotten-3",
+   "transform_3d": {
+    "position": [
+     5.4,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/forgotten.png#stand-0",
+     "size": [
+      6,
+      6
+     ],
+     "offset": [
+      0.0,
+      3
+     ],
+     "layer": 14,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "stand": {
+       "frames": [
+        "stand-0",
+        "stand-1",
+        "stand-2",
+        "stand-1"
+       ],
+       "seconds_per_frame": 0.34,
+       "looping": true
+      },
+      "draw": {
+       "frames": [
+        "draw-0",
+        "draw-1"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "reach": {
+       "frames": [
+        "reach-0",
+        "reach-1"
+       ],
+       "seconds_per_frame": 0.06,
+       "looping": true
+      },
+      "spent": {
+       "frames": [
+        "spent-0",
+        "spent-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "fall": {
+       "frames": [
+        "fall-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "stand",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 80,
+     "lifetime": 1.0,
+     "lifetime_spread": 0.4,
+     "speed": 5,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -2
+     ],
+     "drag": 1.5,
+     "size": 0.25,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      0,
+      1.6
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/forgotten.decay",
+     "script": "Forgotten",
+     "properties": {
+      "number": 3,
+      "behind": 5.4
+     }
+    }
+   },
+   "parent": "night"
+  },
+  {
+   "id": "known-3",
+   "name": "known-3",
+   "transform_3d": {
+    "position": [
+     10.5,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/awake-couple.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 14,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/woken.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/forgotten.decay",
+     "script": "Known",
+     "properties": {}
+    }
+   },
+   "parent": "night"
+  },
+  {
+   "id": "forgotten-4",
+   "name": "forgotten-4",
+   "transform_3d": {
+    "position": [
+     3.85,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/forgotten.png#stand-0",
+     "size": [
+      6,
+      6
+     ],
+     "offset": [
+      0.0,
+      3
+     ],
+     "layer": 14,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "stand": {
+       "frames": [
+        "stand-0",
+        "stand-1",
+        "stand-2",
+        "stand-1"
+       ],
+       "seconds_per_frame": 0.34,
+       "looping": true
+      },
+      "draw": {
+       "frames": [
+        "draw-0",
+        "draw-1"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "reach": {
+       "frames": [
+        "reach-0",
+        "reach-1"
+       ],
+       "seconds_per_frame": 0.06,
+       "looping": true
+      },
+      "spent": {
+       "frames": [
+        "spent-0",
+        "spent-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "fall": {
+       "frames": [
+        "fall-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "stand",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 80,
+     "lifetime": 1.0,
+     "lifetime_spread": 0.4,
+     "speed": 5,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -2
+     ],
+     "drag": 1.5,
+     "size": 0.25,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      0,
+      1.6
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/forgotten.decay",
+     "script": "Forgotten",
+     "properties": {
+      "number": 4,
+      "behind": 3.85
+     }
+    }
+   },
+   "parent": "night"
+  },
+  {
+   "id": "known-4",
+   "name": "known-4",
+   "transform_3d": {
+    "position": [
+     10.5,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/awake-lamplighter.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 14,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/woken.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/forgotten.decay",
+     "script": "Known",
+     "properties": {}
+    }
+   },
+   "parent": "night"
+  },
+  {
+   "id": "hollow",
+   "name": "hollow",
+   "transform_3d": {
+    "position": [
+     10.5,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/forgotten-tall.png#loom-0",
+     "size": [
+      12,
+      11
+     ],
+     "offset": [
+      0.0,
+      5.5
+     ],
+     "layer": 14,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "loom": {
+       "frames": [
+        "loom-0",
+        "loom-1"
+       ],
+       "seconds_per_frame": 0.8,
+       "looping": true
+      },
+      "bow": {
+       "frames": [
+        "bow-0",
+        "bow-1"
+       ],
+       "seconds_per_frame": 0.7,
+       "looping": true
+      },
+      "blow": {
+       "frames": [
+        "blow-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "hurt": {
+       "frames": [
+        "hurt-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "loom",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 160,
+     "lifetime": 1.6,
+     "lifetime_spread": 0.4,
+     "speed": 9,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      2,
+      2
+     ],
+     "gravity": [
+      0,
+      -2
+     ],
+     "drag": 1.5,
+     "size": 0.25,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      0,
+      3
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/forgotten.decay",
+     "script": "Hollow",
+     "properties": {}
+    }
+   },
+   "parent": "night"
+  },
+  {
+   "id": "forgotten-arm-0",
+   "name": "forgotten-arm-0",
+   "transform_3d": {
+    "position": [
+     10.5,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/forgotten-arm.png#over-0",
+     "size": [
+      3,
+      12
+     ],
+     "offset": [
+      0.0,
+      6
+     ],
+     "layer": 14,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "over": {
+       "frames": [
+        "over-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "down": {
+       "frames": [
+        "down-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "over",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 40,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 5,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -6
+     ],
+     "drag": 1.5,
+     "size": 0.25,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      0,
+      0.2
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/forgotten.decay",
+     "script": "Arm",
+     "properties": {}
+    }
+   },
+   "parent": "night"
+  },
+  {
+   "id": "forgotten-arm-1",
+   "name": "forgotten-arm-1",
+   "transform_3d": {
+    "position": [
+     10.5,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/forgotten-arm.png#over-0",
+     "size": [
+      3,
+      12
+     ],
+     "offset": [
+      0.0,
+      6
+     ],
+     "layer": 14,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "over": {
+       "frames": [
+        "over-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "down": {
+       "frames": [
+        "down-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "over",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 40,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 5,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -6
+     ],
+     "drag": 1.5,
+     "size": 0.25,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      0,
+      0.2
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/forgotten.decay",
+     "script": "Arm",
+     "properties": {}
+    }
+   },
+   "parent": "night"
+  },
+  {
    "id": "bars-0",
    "name": "bars-0",
    "transform_3d": {

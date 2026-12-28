@@ -60,6 +60,10 @@ script Eye {
             Run.view = NARROW;
             Run.view_up_to = 0.0;
         }
+        if Vigil.on {
+            Run.view = Vigil.view;
+            Run.view_up_to = Vigil.up;
+        }
         var pace: number = 0.9;
         if Run.home { pace = 0.35; }
         // In step with the dark lifting, not after it.

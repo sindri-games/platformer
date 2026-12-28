@@ -165,7 +165,7 @@ script HarePicture {
 
     fn pose(dt: number) {
         // Left alone by a fire, it does what anything would.
-        if this.still > 0.0 && Run.clock < Run.warm_until && !Run.reading { this.dozing += dt; } else { this.dozing = 0.0; }
+        if this.still > 0.0 && Run.clock < Run.warm_until && !Run.reading && !Run.rapt { this.dozing += dt; } else { this.dozing = 0.0; }
         this.landing = max(0.0, this.landing - dt);
         this.flaring = max(0.0, this.flaring - dt);
         let hare = Hare.on(World.find("hare"));

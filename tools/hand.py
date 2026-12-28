@@ -62,6 +62,12 @@ def pictures():
     return load(ART / "pictures")
 
 
+def awake(kinds):
+    """The people as they are when they look back, which is only once: see `vigil.decay`."""
+    there = load(ART / "awake")
+    return {f"awake-{kind}": there[f"shade-{kind}"].image for kind in kinds}, {}
+
+
 def kinds():
     """New kinds of scenery, as `props.SCENERY` has them: how each is drawn, and its layer."""
     return {name: ((lambda image=one.image: image.copy()), int(one.more.get("layer", -2))) for name, one in load(ART / "scenery").items()}

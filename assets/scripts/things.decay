@@ -97,7 +97,7 @@ script OldIce {
 
     // Until it is known how.
     fn say(quiet: number) {
-        if Run.can_great || Run.out || Run.reading || abs(Run.clock - Run.told_at) < quiet { return; }
+        if Run.can_great || Run.out || Run.reading || Vigil.on || abs(Run.clock - Run.told_at) < quiet { return; }
         Run.told_at = Run.clock;
         Voice.on(World.find("voice")).say("OLD ICE, BLUE ALL THROUGH.", "IT WANTS MORE FIRE THAN THIS.");
     }
@@ -522,7 +522,7 @@ shared fn rest_at(x: number, y: number) {
     keep_time();
     // The map is drawn by the light of a fire, and nowhere else.
     Save.set_number("rests", Save.number("rests", 0.0) + 1.0);
-    if !Run.undrawn { return; }
+    if !Run.undrawn || Run.rapt { return; }
     Run.undrawn = false;
     MapDrawn.emit();
 }
@@ -622,22 +622,53 @@ script Hearth {
         let was_near = this.near;
         this.near = hare_within(p.x, p.y, 0.7, 0.9);
         if this.lit && hare_within(p.x, p.y, 2.6, 0.9) { Run.warm_until = Run.clock + 0.2; }
+        if Vigil.on {
+            glow();
+            return;
+        }
         if !this.near || was_near { return; }
-        if !this.lit || this.last { light_up(); }
+        if !this.lit && !this.last && they_would_come() {
+            blaze();
+            Keeping.on(World.find("vigil")).begin();
+        } else if !this.lit || this.last {
+            light_up();
+        }
         rest_at(p.x, p.y - 0.06);
     }
 
     fn light_up() {
+        Save.set_flag(this.key, true);
+        if this.last { Run.home = true; }
+        blaze();
+        HearthLit.emit(this.last);
+        if !this.last { it_heard(); }
+    }
+
+    fn blaze() {
         this.lit = true;
         this.flare = 1.0;
-        Save.set_flag(this.key, true);
         Run.shake = 0.5;
-        if this.last { Run.home = true; }
         Animation.play(this.entity, "lit");
         Audio.play("audio/hearth.wav", 0.7);
         Effects.emit(this.entity, 60.0);
-        HearthLit.emit(this.last);
-        if !this.last { it_heard(); }
+    }
+
+    // Blown out, by everybody at once: see `vigil.decay`. There is something
+    // left in the coals; and when it takes, it has been lit for good.
+    fn put_out() {
+        this.lit = false;
+        this.flare = 0.0;
+        Animation.play(this.entity, "cold");
+        Effects.emit(this.entity, 24.0);
+    }
+
+    fn burns_again() {
+        Save.set_flag(this.key, true);
+        blaze();
+    }
+
+    fn glow() {
+        if !this.lit { this.light2d.intensity = 0.9 + sin(Run.clock * 3.1) * 0.15; }
     }
 }
 

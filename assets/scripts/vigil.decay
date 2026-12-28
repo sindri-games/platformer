@@ -1,0 +1,389 @@
+// The night they come to the fire.
+//
+// The fourth of the great hearths to be lit, whichever that is, brings
+// everybody who used to live here out of the dark to stand round it. They have
+// a face each. And they put it out, all of them together, as they did once
+// before: they thought it was the light that drew the thing they were afraid
+// of. Behind each of them stands what is left when nobody remembers who it was.
+//
+// Those can be remembered. A flare is enough, when one has reached for the hare
+// and has nothing left. What they all come from is taller, and wants the coals.
+//
+// If the hare goes out here it gets up here, and the coals are still warm: then
+// only what blows them out comes, and not the people. It is asleep while the
+// recorded ways are played, like all of `foes.decay`.
+state Vigil {
+    var on: bool = false;
+    // One while they gather, two in the dark, three with the tall one, and four
+    // when it burns again.
+    var part: number = 0.0;
+    var since: number = 0.0;
+    // It has been before, so nobody comes.
+    var again: bool = false;
+    var x: number = 0.0;
+    var floor_y: number = 0.0;
+    var left: number = 0.0;
+    var right: number = 0.0;
+    var dark: number = 0.0;
+    var hare_light: number = 5.0;
+    var coals: number = 9.0;
+    var known: number = 0.0;
+    // How often the tall one has been turned away.
+    var turned: number = 0.0;
+    // What it is doing: nothing, getting up, reaching down, bent over the
+    // coals, blowing on them, or flinching.
+    var tall: number = 0.0;
+    // What the camera is asked for.
+    var view: number = 13.0;
+    var up: number = 0.0;
+}
+
+shared const TO_BE_KNOWN: number = 5.0;
+shared const TURNS: number = 3.0;
+// When they put it out, and when the hare can move again.
+shared const BLOWN_AT: number = 13.6;
+const FREE_AT: number = 17.0;
+const AGAIN_BLOWN_AT: number = 1.5;
+const AGAIN_FREE_AT: number = 2.3;
+const BURNS_LOW: number = 2.4;
+
+shared fn they_would_come() -> bool {
+    return !Small.asleep && !Save.flag("shushed", false) && !Run.called && great_fires() >= 3.0;
+}
+
+// Which way the hare is thrown: never off the edge of what there is to stand on.
+shared fn strikes(from: number) {
+    if Run.spared || Run.dashing || Run.home { return; }
+    var side: number = from;
+    if Run.x > Vigil.right - 3.5 { side = Run.x + 1.0; }
+    if Run.x < Vigil.left + 3.5 { side = Run.x - 1.0; }
+    Hare.on(World.find("hare")).knocked(side);
+}
+
+script Keeping {
+    @export let left: number = 0.0;
+    @export let right: number = 0.0;
+    var next: number = 0.0;
+    var side: number = 1.0;
+    var high: bool = false;
+    var flash: number = 0.0;
+    // How long it has been over; and everybody in it is switched off again.
+    var over_for: number = 9.0;
+
+    fn start() {
+        Vigil.on = false;
+        Vigil.part = 0.0;
+        Vigil.dark = 0.0;
+        Vigil.known = 0.0;
+        Vigil.turned = 0.0;
+        Run.rapt = false;
+    }
+
+    fn begin() {
+        Vigil.on = true;
+        this.over_for = 0.0;
+        World.set_active(World.find("night"), true);
+        Vigil.x = this.transform.position.x;
+        Vigil.floor_y = this.transform.position.y;
+        Vigil.left = this.left;
+        Vigil.right = this.right;
+        Vigil.again = Save.flag("gathered", false);
+        Vigil.known = 0.0;
+        Vigil.turned = 0.0;
+        Vigil.coals = 9.0;
+        Vigil.hare_light = 5.0;
+        Vigil.view = 12.0;
+        Vigil.up = 0.0;
+        this.flash = 0.0;
+        become(1.0);
+        Run.rapt = true;
+        if !Vigil.again { play_song(9.0); }
+    }
+
+    fn become(part: number) {
+        Vigil.part = part;
+        Vigil.since = 0.0;
+    }
+
+    fn update(dt: number) {
+        if !Vigil.on {
+            Vigil.dark = max(0.0, Vigil.dark - dt * 0.7);
+            if Vigil.dark > 0.0 || this.over_for > 1.0 { return; }
+            this.over_for += dt;
+            if this.over_for > 1.0 { World.set_active(World.find("night"), false); }
+            return;
+        }
+        if Run.leaving { return; }
+        let before = Vigil.since;
+        Vigil.since += dt;
+        let t = Vigil.since;
+        if Vigil.part == 1.0 && Vigil.again { blown_again(before, t, dt); } else if Vigil.part == 1.0 { they_come(before, t, dt); } else if Vigil.part == 4.0 { it_burns(before, t, dt); } else { in_the_dark(t, dt); }
+    }
+
+    // --- The people ---------------------------------------------------
+
+    fn they_come(before: number, t: number, dt: number) {
+        // It gets dark round them, and the fire is all there is.
+        if t < BLOWN_AT {
+            Vigil.dark = clamp((t - 0.8) * 0.24, 0.0, 0.94);
+            Vigil.coals = 9.0;
+        }
+        // Nearer, once they are all there; and nearer again, to see who they are.
+        if t > 4.5 { Vigil.view = 10.0; }
+        if t > 7.2 { Vigil.view = 8.0; }
+        if passed(before, t, 6.6) {
+            // The first of them has seen it.
+            hush();
+            Audio.play("audio/breath.wav", 0.3);
+        }
+        if passed(before, t, 8.0) { Audio.play("audio/known.wav", 0.3); }
+        if passed(before, t, 10.3) {
+            Audio.play("audio/answer.wav", 0.34);
+            Run.shake = max(Run.shake, 0.3);
+        }
+        if passed(before, t, 12.0) { Audio.play("audio/shh.wav", 0.7); }
+        if passed(before, t, 13.0) { Audio.play("audio/blown.wav", 0.8); }
+        if passed(before, t, BLOWN_AT) {
+            Save.set_flag("gathered", true);
+            goes_dark();
+        }
+        if t > BLOWN_AT { Vigil.coals = lerp(Vigil.coals, 3.4, 1.0 - exp(-1.2 * dt)); }
+        // They all look up at once.
+        if passed(before, t, 16.2) { Audio.play("audio/hollow.wav", 0.6); }
+        if t > 16.2 { Vigil.view = 14.5; }
+        if t > FREE_AT { let_loose(); }
+    }
+
+    fn blown_again(before: number, t: number, dt: number) {
+        if t < AGAIN_BLOWN_AT { Vigil.dark = clamp((t - 0.2) * 0.4, 0.0, 0.5); }
+        if passed(before, t, 0.8) { Audio.play("audio/blown.wav", 0.7); }
+        if passed(before, t, AGAIN_BLOWN_AT) { goes_dark(); }
+        if t > AGAIN_BLOWN_AT { Vigil.view = 14.5; }
+        if t > AGAIN_FREE_AT { let_loose(); }
+    }
+
+    fn goes_dark() {
+        hush();
+        Hearth.on(World.find("hearth")).put_out();
+        Vigil.dark = 1.0;
+        Vigil.coals = BURNS_LOW;
+        Run.shake = max(Run.shake, 0.2);
+    }
+
+    fn let_loose() {
+        Run.rapt = false;
+        play_song(22.0);
+        this.next = 0.9;
+        this.side = 1.0;
+        if Run.x > (this.left + this.right) * 0.5 { this.side = -1.0; }
+        this.high = false;
+        become(2.0);
+    }
+
+    // --- In the dark --------------------------------------------------
+
+    fn in_the_dark(t: number, dt: number) {
+        // Whoever is left lying here is lying by the coals.
+        would_keep(Vigil.x + 1.9, Vigil.floor_y + 0.43);
+        let light = 4.4 + Vigil.known * 0.12;
+        this.flash = max(0.0, this.flash - dt * 3.0);
+        if Run.flaring { this.flash = 1.0; }
+        if great_burns() { this.flash = 2.0; }
+        Vigil.hare_light = lerp(Vigil.hare_light, light, 1.0 - exp(-1.1 * dt));
+        let given = BURNS_LOW + Vigil.known * 0.42 + Vigil.turned * 1.1;
+        Vigil.coals = lerp(Vigil.coals, given, 1.0 - exp(-1.4 * dt));
+        // Away from it, it is only a dark night; and the hearth is as it was.
+        if abs(Run.x - Vigil.x) > 17.0 || abs(Run.y - Vigil.floor_y) > 10.0 {
+            Vigil.on = false;
+            Vigil.part = 0.0;
+            Hud.on(World.find("hud")).own_song();
+            return;
+        }
+        if Run.out { return; }
+        if Vigil.part == 2.0 { sends(dt); }
+    }
+
+    fn sends(dt: number) {
+        if Vigil.known >= TO_BE_KNOWN {
+            if Vigil.since > 2.4 && anybody_about() < 1.0 { become(3.0); }
+            return;
+        }
+        this.next -= dt;
+        if this.next > 0.0 { return; }
+        var most: number = 1.0;
+        if Vigil.known >= 1.0 { most = 2.0; }
+        if anybody_about() >= min(most, TO_BE_KNOWN - Vigil.known) { return; }
+        this.next = 1.5 - Vigil.known * 0.14;
+        for i in 0..5 {
+            let one = Forgotten.on(World.find("forgotten-" + i.fixed(0)));
+            if one.doing == "away" && !one.known {
+                // The first two only reach. After that some come from above.
+                one.comes(this.side, this.high && Vigil.known >= 1.0);
+                this.side = -this.side;
+                if this.side > 0.0 { this.high = !this.high; }
+                return;
+            }
+        }
+    }
+
+    fn anybody_about() -> number {
+        var about: number = 0.0;
+        for i in 0..5 {
+            let one = Forgotten.on(World.find("forgotten-" + i.fixed(0)));
+            if one.doing != "away" && !one.known { about += 1.0; }
+        }
+        return about;
+    }
+
+    // One of them has been known again.
+    fn met() {
+        Vigil.known += 1.0;
+        Vigil.since = 0.0;
+        this.next = max(this.next, 0.8);
+    }
+
+    // --- And it burns -------------------------------------------------
+
+    fn turned_away() {
+        hush();
+        become(4.0);
+    }
+
+    fn it_burns(before: number, t: number, dt: number) {
+        if passed(before, t, 1.1) {
+            Save.set_flag("shushed", true);
+            warm_through();
+            Hearth.on(World.find("hearth")).burns_again();
+            Run.shake = 0.6;
+        }
+        if t > 1.1 {
+            Vigil.coals = lerp(Vigil.coals, 14.0, 1.0 - exp(-2.0 * dt));
+            Vigil.dark = max(0.0, 1.0 - (t - 1.1) * 0.3);
+            Vigil.view = 12.0;
+            Vigil.up = 0.0;
+        }
+        if passed(before, t, 2.2) { Audio.play("audio/known.wav", 0.6); }
+        if passed(before, t, 6.4) {
+            Hud.on(World.find("hud")).own_song();
+            HearthLit.emit(false);
+            rest_at(Vigil.x, Vigil.floor_y + 0.44);
+            it_heard();
+        }
+        if t > 8.5 {
+            Vigil.on = false;
+            Vigil.part = 0.0;
+        }
+    }
+
+    fn passed(before: number, t: number, at: number) -> bool { return before < at && t >= at; }
+}
+
+// The dark itself.
+script Snuffed {
+    var over: bool = false;
+
+    fn update(dt: number) {
+        this.sprite.tint.a = Vigil.dark;
+        let over = Vigil.dark > 0.0 && (Vigil.part != 1.0 || Vigil.dark >= 1.0);
+        if over != this.over { lift(over); }
+        if Vigil.dark <= 0.0 { return; }
+        this.sprite.shader_params.x = Run.x;
+        this.sprite.shader_params.y = Run.y;
+        var light: number = Vigil.hare_light;
+        light += Keeping.on(World.find("vigil")).flash * 2.6;
+        if Run.out { light = 2.2; }
+        this.sprite.shader_params.z = light;
+        this.sprite.shader_params.w = Vigil.coals;
+    }
+
+    // The hare is what light there is, and is seen before whatever stands in it.
+    fn lift(over: bool) {
+        this.over = over;
+        var up: number = 0.0;
+        if over { up = 9.0; }
+        World.find("hare-picture").sprite.layer = 6 + up;
+        for name in ["flare", "thrown", "great-flare", "blue-flame"] { World.find(name).sprite.layer = 7 + up; }
+    }
+}
+
+// One of the people, one way of standing, from when until when.
+script Comer {
+    // Where it is in the row, counted from the fire outward.
+    @export let rank: number = 0.0;
+    @export let from: number = 0.0;
+    @export let to: number = 0.0;
+    // How it is seen at the end, if it is: from when, and until when.
+    @export let last_from: number = -1.0;
+    @export let last_to: number = -1.0;
+    @export let faced: bool = false;
+    // Further back, and harder to make out.
+    @export let dim: number = 1.0;
+    var home: Vec2 = Vec2(0.0, 0.0);
+    var way: number = 1.0;
+    var seen: number = 0.0;
+    var layer: number = 4.0;
+
+    fn start() {
+        this.layer = this.sprite.layer;
+        this.home = Vec2(this.transform.position.x, this.transform.position.y);
+        this.way = this.transform.scale.x;
+    }
+
+    fn update(dt: number) {
+        if !Vigil.on {
+            this.seen = 0.0;
+            this.sprite.shader_params.w = 0.0;
+            return;
+        }
+        let t = Vigil.since;
+        var much: number = 0.0;
+        var x: number = this.home.x;
+        var bob: number = 0.0;
+        var leans: number = 0.0;
+        this.sprite.layer = this.layer;
+        if Vigil.part == 1.0 && !Vigil.again {
+            much = min(clamp((t - this.from) * 1.8, 0.0, 1.0), clamp((this.to - t) * 1.8, 0.0, 1.0));
+            // In from the dark, one step after another.
+            if !this.faced {
+                let left = clamp(1.0 - (t - this.from) * 0.55, 0.0, 1.0);
+                x -= this.way * left * 1.8;
+                bob = abs(sin(t * 7.0 + this.rank)) * 0.07 * min(1.0, left * 4.0);
+            } else {
+                // They breathe.
+                bob = sin(t * 2.1 + this.rank * 1.7) * 0.012;
+            }
+            // All of them, down to it, and out.
+            leans = sin(clamp((t - 12.9) / 1.3, 0.0, 1.0) * PI);
+            if t > BLOWN_AT - 0.1 { this.sprite.layer = 14; }
+            if t > BLOWN_AT { much *= 0.85; }
+        } else if Vigil.part == 3.0 && this.faced && this.last_from >= 0.0 && this.rank < Vigil.turned * 3.0 {
+            // They stand between it and the wind.
+            this.seen = min(1.0, this.seen + dt * 0.9);
+            much = this.seen * 0.85;
+            x = lerp(this.home.x, Vigil.x + (this.home.x - Vigil.x) * 0.62, this.seen);
+            leans = 0.45;
+            this.sprite.layer = 14;
+        } else if Vigil.part == 4.0 && this.last_from >= 0.0 {
+            much = min(clamp((t - this.last_from) * 1.5, 0.0, 1.0), clamp((this.last_to - t) * 0.9, 0.0, 1.0));
+            if this.rank < 9.0 && this.faced { much = max(much, min(this.seen * 0.85, clamp((this.last_to - t) * 0.9, 0.0, 1.0))); }
+            this.sprite.layer = 14;
+        }
+        this.transform.position.x = x + this.way * leans * 0.22;
+        this.transform.position.y = this.home.y + bob;
+        this.transform.rotation_z = -this.way * leans * 0.13;
+        this.sprite.shader_params.w = much;
+        if !this.faced {
+            // Only a memory yet, and fainter the further back.
+            this.sprite.shader_params.x = Run.x;
+            this.sprite.shader_params.y = Run.y;
+            this.sprite.shader_params.w = much * this.dim;
+            return;
+        }
+        this.sprite.shader_params.x = Vigil.x;
+        this.sprite.shader_params.y = 8.5 * this.dim;
+        var fire: number = 1.0;
+        if Vigil.part == 1.0 { fire = clamp((BLOWN_AT - t) * 8.0 + 0.4, 0.4, 1.0); }
+        if Vigil.part == 3.0 { fire = 0.6; }
+        this.sprite.shader_params.z = fire;
+    }
+}

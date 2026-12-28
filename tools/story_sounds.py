@@ -344,7 +344,20 @@ def music():
         parts += [(bar * 3 * beat, bowed(scale(root - 7), 6 * beat + 2.5, 0.8)) for bar, root in enumerate(BASS) if bar % 2 == 0]
         return round_again(hall(mix(48 * beat + 8, *parts), 5.0, 0.62, 2600), 8.0) + wind(48 * beat, 0.35)
 
-    return dict(house=house, road=road, wood=wood, wick=wick, warm=warm, wind=windy, north=north, caves=caves, works=works, peak=peak, under=under, green=green, lake=lake, yard=yard, tied=tied, whiteout=whiteout, covers=covers, seams=lambda: covers(0.225, 1.6), shift=shift, ashes=ashes)
+    def forgotten():
+        # The tune, from the end to the beginning, with most of it gone, over a pulse that is not quite steady.
+        beat = 0.52
+        parts = [(((48 - at) * 2 % 96) * beat, bowed(scale(step - 7), 2.2, 0.55)) for i, (at, step, _) in enumerate(TUNE) if i % 3 != 1]
+        for bar in range(32):
+            at = bar * 3 * beat
+            parts += [(at, struck(41.2, 1.1, 0.9)), (at + 0.24, struck(38.9, 0.9, 0.55))]
+            if bar % 4 == 3:
+                parts.append((at + beat, struck(scale(8) * 1.03, 1.8, 0.2)))
+            if bar % 8 == 0:
+                parts += [(at, bowed(scale(-21), 25 * beat, 1.5)), (at, bowed(scale(-21) * 1.059, 25 * beat, 0.7))]
+        return round_again(hall(mix(96 * beat + 6, *parts), 3.4, 0.5, 2200), 6.0) + wind(96 * beat, 0.3, 800)
+
+    return dict(forgotten=forgotten, house=house, road=road, wood=wood, wick=wick, warm=warm, wind=windy, north=north, caves=caves, works=works, peak=peak, under=under, green=green, lake=lake, yard=yard, tied=tied, whiteout=whiteout, covers=covers, seams=lambda: covers(0.225, 1.6), shift=shift, ashes=ashes)
 
 
 def airs():
@@ -434,6 +447,37 @@ def effects():
         return hall(hiss(6.0, 110, 700) * drawn + hiss(6.0, 60, 380) * let_go * 1.5 + np.sin(2 * np.pi * np.cumsum(46 - 5 * t / 6) / RATE) * let_go * 0.22, 3.0, 0.3, 1500)
 
     out["gives"], out["rush"], out["sleeps"] = gives, rush, sleeps
+
+    def shh():
+        t = span(1.5)
+        shape = np.minimum(1, t / 0.12) ** 1.4 * np.clip((1.45 - t) / 0.7, 0, 1) ** 1.3
+        return hall((hiss(1.5, 2200, 6800) + hiss(1.5, 1100, 2600) * 0.35) * shape, 1.2, 0.2, 6000)
+
+    def blown():
+        # A great many of them, not quite together; and then it is out.
+        out_ = np.zeros(int(2.8 * RATE))
+        rng = np.random.default_rng(77)
+        for _ in range(9):
+            at, long_ = float(rng.uniform(0, 0.22)), float(rng.uniform(0.6, 0.9))
+            puff = noise(long_, 300 * float(rng.uniform(0.8, 1.4)), 2600, 1.1, 0.12)
+            i = int(at * RATE)
+            out_[i : i + len(puff)] += puff * 0.3
+        return hall(out_ + mix(2.8, (0.6, noise(0.5, 60, 300, 1.8, 0.02) * 1.4), (0.7, noise(1.6, 1800, 5200, 2.2, 0.05) * 0.18)), 2.0, 0.3, 3000)
+
+    def hollow():
+        # Breath, the wrong way round, and a wet finger on a glass.
+        t = span(0.95)
+        swell = (t / 0.95) ** 2.2 * np.clip((0.95 - t) / 0.05, 0, 1)
+        return hall((hiss(0.95, 500, 2600) * 0.9 + np.sin(2 * np.pi * (740 + 60 * t) * t) * 0.22 + np.sin(2 * np.pi * 783 * t) * 0.18) * swell, 1.2, 0.3, 4000)
+
+    def indrawn():
+        t = span(2.4)
+        swell = (t / 2.4) ** 1.5 * np.clip((2.4 - t) / 0.08, 0, 1)
+        return hall((hiss(2.4, 120, 900) * 1.5 + hiss(2.4, 900, 3600) * 0.4 * (t / 2.4) + np.sin(2 * np.pi * np.cumsum(48 + 22 * t / 2.4) / RATE) * 0.4) * swell, 1.6, 0.3, 2600)
+
+    out["shh"], out["blown"], out["hollow"], out["indrawn"] = shh, blown, hollow, indrawn
+    # Oh: it was you.
+    out["known"] = lambda: hall(mix(3.0, (0, felt(scale(4), 2.4, 0.8)), (0.19, felt(scale(7), 2.6, 0.9)), (0.19, struck(scale(14), 2.2, 0.16))), 2.6, 0.5)
     # A burnt twig on bark: three strokes, and one back.
     out["draw"] = lambda: mix(0.9, *[(at, noise(long_, 900, 5200, 2.2, 0.03) * loud) for at, long_, loud in ((0, 0.16, 0.30), (0.19, 0.12, 0.22), (0.36, 0.22, 0.34), (0.62, 0.10, 0.16))])
     out["lamp"] = lambda: mix(1.4, (0, noise(0.3, 500, 3400, 1.8, 0.02) * 0.5), (0.03, struck(scale(7), 1.3, 0.8)), (0.12, struck(scale(11), 1.2, 0.5)))

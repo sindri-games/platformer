@@ -372,7 +372,7 @@ script Hare {
         this.pad_dash_held = thumb_dash;
         // Nor does the press that puts a page away do anything else, whichever
         // of the two hears of it first.
-        let read = Run.reading || this.was_reading;
+        let read = Run.reading || this.was_reading || Run.rapt;
         let lantern = (Action.held("lantern") || Ui.is_held(this.pad_lantern)) && !Run.home && !read;
         this.was_reading = Run.reading;
         if Run.home || read {
@@ -975,7 +975,7 @@ script Hare {
     // that sleeps.
     fn lie_down(dt: number, x: number, y: number, lantern: bool) -> bool {
         let still = this.grounded && abs(this.vx) < 0.5 && x == 0.0 && !lantern && this.dash_left <= 0.0;
-        if !still || Run.clock >= Run.warm_until || !Run.can_flare || Ashes.half || Run.home || Run.reading || !by_its_fire() {
+        if !still || Run.clock >= Run.warm_until || !Run.can_flare || Ashes.half || Run.home || Run.reading || Run.rapt || !by_its_fire() {
             this.lying = 0.0;
             this.beside = 0.0;
             return false;

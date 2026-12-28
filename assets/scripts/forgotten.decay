@@ -1,0 +1,413 @@
+// What stands behind the people when they have gone out. See `vigil.decay`.
+
+const NOWHERE: number = -400.0;
+const STANDS: number = 0.95;
+const REACHES: number = 24.0;
+const FALLS: number = 36.0;
+const BEYOND: number = 3.3;
+const SPENT: number = 1.45;
+const UP: number = 6.5;
+
+script Forgotten {
+    @export let number: number = 0.0;
+    // Whom it stands behind, and which way.
+    @export let behind: number = 0.0;
+    var doing: String = "away";
+    var since: number = 0.0;
+    var known: bool = false;
+    var x: number = 0.0;
+    var y: number = 0.0;
+    var way: number = 1.0;
+    var above: bool = false;
+    var goes_to: number = 0.0;
+    var here: number = 0.0;
+    var means: number = 0.0;
+
+    fn begin(doing: String) {
+        this.doing = doing;
+        this.since = 0.0;
+    }
+
+    fn show(clip: String) { Animation.play(this.entity, clip); }
+
+    // Out of the dark on one side, or from over it.
+    fn comes(side: number, above: bool) {
+        this.above = above;
+        this.way = -side;
+        this.x = Run.x + side * 6.6;
+        this.y = Vigil.floor_y;
+        if above {
+            this.x = Run.x + side * 2.0;
+            this.y = Vigil.floor_y + UP;
+        }
+        within();
+        begin("stands");
+        show("stand");
+    }
+
+    fn within() { this.x = clamp(this.x, Vigil.left - 2.5, Vigil.right + 2.5); }
+
+    fn update(dt: number) {
+        this.since += dt;
+        if !Vigil.on {
+            this.known = false;
+            this.doing = "away";
+            this.here = 0.0;
+        } else if Vigil.part == 1.0 {
+            first_seen();
+        } else {
+            goes_on(dt);
+        }
+        this.transform.position.x = this.x;
+        this.transform.position.y = this.y;
+        if this.here <= 0.0 { this.transform.position.y = NOWHERE; }
+        this.transform.scale.x = this.way;
+        this.sprite.shader_params.x = this.here;
+        this.sprite.shader_params.y = this.means;
+    }
+
+    // It was there all the time.
+    fn first_seen() {
+        this.known = false;
+        this.doing = "away";
+        this.here = 0.0;
+        if Vigil.again { return; }
+        let t = Vigil.since;
+        this.x = this.behind;
+        this.y = Vigil.floor_y;
+        this.way = sign(Vigil.x - this.behind);
+        this.here = min(clamp((t - 14.0 - this.number * 0.16) * 1.3, 0.0, 1.0), clamp((17.2 - t) * 2.2, 0.0, 1.0));
+        this.means = 0.1;
+        if t > 16.2 {
+            this.means = 1.0;
+            this.way = sign(Run.x - this.behind);
+        }
+        show("stand");
+    }
+
+    fn goes_on(dt: number) {
+        let t = this.since;
+        if this.known || this.doing == "away" {
+            this.here = max(0.0, this.here - dt * 2.6);
+            return;
+        }
+        if Run.out {
+            begin("away");
+            return;
+        }
+        if this.doing == "stands" {
+            this.here = min(0.8, t * 1.6);
+            this.means = 0.15;
+            if this.above { this.x = lerp(this.x, Run.x + Run.vx * 0.12, 1.0 - exp(-6.0 * dt)); }
+            within();
+            if t > STANDS { draws(); }
+        } else if this.doing == "draws" {
+            this.here = 1.0;
+            this.means = min(1.0, t * 3.0);
+            if !this.above { this.x -= this.way * dt * 0.9; }
+            if t > draws_for() { lets_go(); }
+        } else if this.doing == "reaches" {
+            this.x += this.way * REACHES * dt;
+            if hare_within(this.x + this.way * 0.9, this.y + 0.75, 0.95, 0.42) { strikes(this.x - this.way * 2.0); }
+            if (this.goes_to - this.x) * this.way <= 0.0 { is_spent(); }
+        } else if this.doing == "falls" {
+            this.y -= FALLS * dt;
+            if hare_within(this.x, this.y + 1.6, 0.42, 1.3) { strikes(this.x); }
+            if this.y <= Vigil.floor_y {
+                Run.shake = max(Run.shake, 0.18);
+                Audio.play("audio/thud.wav", 0.4);
+                is_spent();
+            }
+        } else if this.doing == "spent" {
+            this.y = lerp(this.y, Vigil.floor_y, 1.0 - exp(-9.0 * dt));
+            this.means = max(0.05, 0.6 - t);
+            if t > SPENT - 0.4 { this.here = max(0.0, this.here - dt * 2.4); }
+            if t > SPENT { begin("away"); }
+        }
+        if this.doing != "stands" && this.doing != "away" && flared(this.x, this.y + 1.2, 0.75, 1.2) { is_known(); }
+    }
+
+    fn draws() {
+        begin("draws");
+        show("draw");
+        Audio.play("audio/hollow.wav", 0.42);
+        if this.above {
+            show("fall");
+            return;
+        }
+        this.way = sign(Run.x - this.x);
+        // At the hare, wherever it is; but no lower than the floor.
+        this.y = clamp(Run.y - 0.75, Vigil.floor_y, Vigil.floor_y + 4.5);
+        this.goes_to = clamp(Run.x + this.way * BEYOND, Vigil.left + 0.8, Vigil.right - 0.8);
+    }
+
+    // The last of them have learnt something.
+    fn draws_for() -> number { return 0.68 - Vigil.known * 0.035; }
+
+    fn lets_go() {
+        Audio.play("audio/whump.wav", 0.35);
+        if this.above {
+            begin("falls");
+            return;
+        }
+        begin("reaches");
+        show("reach");
+    }
+
+    fn is_spent() {
+        begin("spent");
+        show("spent");
+        this.here = 1.0;
+    }
+
+    fn is_known() {
+        Hare.on(World.find("hare")).off_the_flare(0.0);
+        gives_back(this.x, this.y + 1.2, OF_A_FOE);
+        this.known = true;
+        begin("known");
+        Effects.emit(this.entity, 40.0);
+        Audio.play("audio/known.wav", 0.6);
+        Known.on(World.find("known-" + this.number.fixed(0))).stand(this.x, this.way);
+        Keeping.on(World.find("vigil")).met();
+    }
+}
+
+// Who it was.
+script Known {
+    var since: number = 9.0;
+
+    fn stand(x: number, way: number) {
+        this.since = 0.0;
+        this.transform.position.x = x;
+        this.transform.position.y = Vigil.floor_y;
+        this.transform.scale.x = way;
+    }
+
+    fn update(dt: number) {
+        this.since += dt;
+        let t = this.since;
+        // It looks at the hare, and then goes to the fire.
+        if t < 1.5 && abs(Run.x - this.transform.position.x) > 0.4 { this.transform.scale.x = sign(Run.x - this.transform.position.x); }
+        if t > 1.5 && t < 4.0 {
+            let way = sign(Vigil.x - this.transform.position.x);
+            this.transform.scale.x = way;
+            if abs(Vigil.x - this.transform.position.x) > 1.2 { this.transform.position.x += way * dt * 1.6; }
+        }
+        this.sprite.shader_params.x = this.transform.position.x;
+        this.sprite.shader_params.y = 4.0;
+        this.sprite.shader_params.z = 0.9;
+        this.sprite.shader_params.w = min(clamp(t * 4.0, 0.0, 1.0), clamp((3.2 - t) * 0.8, 0.0, 1.0));
+        if this.since > 5.0 { this.transform.position.y = NOWHERE; }
+    }
+}
+
+const RISES: number = 2.6;
+const BOWS: number = 2.3;
+const FACE_OUT: number = 1.35;
+const FACE_UP: number = 2.3;
+
+// What they all come from. It wants the last of the coals.
+script Hollow {
+    var doing: String = "away";
+    var since: number = 0.0;
+    var struck: number = 0.0;
+    var way: number = 1.0;
+    var here: number = 0.0;
+    var means: number = 0.0;
+
+    fn begin(doing: String, clip: String) {
+        this.doing = doing;
+        this.since = 0.0;
+        Animation.play(this.entity, clip);
+    }
+
+    fn update(dt: number) {
+        this.since += dt;
+        if !Vigil.on || Vigil.part < 3.0 {
+            this.doing = "away";
+            this.here = 0.0;
+        } else if this.doing == "away" && Vigil.part == 3.0 && !Run.out {
+            begin("rises", "loom");
+            Vigil.view = 17.0;
+            Vigil.up = 2.0;
+            Audio.play("audio/eyes.wav", 0.5);
+        } else if this.doing != "away" {
+            goes_on(dt);
+        }
+        let out: number = 1.4;
+        Vigil.tall = stance();
+        if this.doing == "bows" || this.doing == "blows" { this.transform.position.x = Vigil.x + this.way * (FACE_OUT - 1.3); } else { this.transform.position.x = Vigil.x; }
+        this.transform.position.y = Vigil.floor_y - max(0.0, 1.0 - this.since / RISES) * rising() * out * 2.0;
+        if this.here <= 0.0 { this.transform.position.y = NOWHERE; }
+        this.transform.scale.x = this.way;
+        this.sprite.shader_params.x = this.here;
+        this.sprite.shader_params.y = this.means;
+    }
+
+    fn stance() -> number {
+        if this.doing == "rises" { return 1.0; }
+        if this.doing == "slams" { return 2.0; }
+        if this.doing == "bows" { return 3.0; }
+        if this.doing == "blows" { return 4.0; }
+        if this.doing == "hurt" { return 5.0; }
+        return 0.0;
+    }
+
+    fn rising() -> number {
+        if this.doing == "rises" { return 1.0; }
+        return 0.0;
+    }
+
+    fn goes_on(dt: number) {
+        let t = this.since;
+        if this.doing == "burns" {
+            // It was never more than snow.
+            this.here = max(0.0, this.here - dt * 0.55);
+            this.means = 1.0;
+            return;
+        }
+        if Run.out {
+            this.here = max(0.0, this.here - dt);
+            if this.here <= 0.0 { this.doing = "away"; }
+            return;
+        }
+        if this.doing == "rises" {
+            this.here = min(1.0, t / RISES);
+            this.means = 0.3;
+            if t > RISES { slams(); }
+        } else if this.doing == "slams" {
+            this.means = 0.4;
+            this.here = 0.9;
+            this.way = sign(Run.x - Vigil.x + 0.01);
+            if this.struck < slams_for() && t > between() * this.struck {
+                Arm.on(World.find("forgotten-arm-" + (this.struck % 2.0).fixed(0))).comes(this.struck);
+                this.struck += 1.0;
+            }
+            if t > between() * slams_for() + 0.9 { bows(); }
+        } else if this.doing == "bows" {
+            // Down to them, and it draws a breath. All the air goes to it.
+            this.here = 1.0;
+            this.means = min(1.0, t * 0.7);
+            let off = face_x() - Run.x;
+            if t > 0.5 && abs(off) > 1.4 && abs(off) < 12.0 { Hare.on(World.find("hare")).drawn(sign(off) * 2.2); }
+            Vigil.coals = max(1.5, Vigil.coals - dt * 0.8);
+            // Straight on from the floor will do, as well as up at it.
+            if flared(face_x(), Vigil.floor_y + 1.7, 1.1, 1.6) {
+                turned_away();
+                return;
+            }
+            if t > BOWS - Vigil.turned * 0.3 {
+                begin("blows", "blow");
+                Audio.play("audio/blown.wav", 0.8);
+                Run.shake = max(Run.shake, 0.4);
+                // Not quite out. But there is less to see by, for a while.
+                Vigil.coals = 1.0;
+                Vigil.hare_light = 1.9;
+                if abs(Run.x - Vigil.x) < 11.0 { Hare.on(World.find("hare")).flung(blows_to() * 13.0, 9.0); }
+            }
+        } else if this.doing == "blows" {
+            if t > 1.0 { slams(); }
+        } else if this.doing == "hurt" {
+            this.means = 1.0;
+            this.here = 0.75 + 0.25 * sin(t * 40.0);
+            if t > 1.3 { slams(); }
+        }
+    }
+
+    fn blows_to() -> number {
+        if Run.x > Vigil.right - 5.0 { return -1.0; }
+        if Run.x < Vigil.left + 5.0 { return 1.0; }
+        return this.way;
+    }
+
+    fn slams_for() -> number { return 2.0 + Vigil.turned; }
+    fn between() -> number { return 1.12 - Vigil.turned * 0.14; }
+
+    fn slams() {
+        this.struck = 0.0;
+        begin("slams", "loom");
+    }
+
+    // From the other side of the fire, over it, toward the hare.
+    fn bows() {
+        this.way = sign(Run.x - Vigil.x + 0.01);
+        begin("bows", "bow");
+        Audio.play("audio/indrawn.wav", 0.7);
+    }
+
+    fn face_x() -> number { return Vigil.x + this.way * FACE_OUT; }
+
+    fn turned_away() {
+        Vigil.turned += 1.0;
+        Hare.on(World.find("hare")).off_the_flare(-this.way * -7.0);
+        gives_back(face_x(), Vigil.floor_y + FACE_UP, OF_A_FOE);
+        Effects.emit(this.entity, 60.0);
+        Audio.play("audio/thaw.wav", 0.5);
+        Audio.play("audio/known.wav", 0.6);
+        Run.shake = max(Run.shake, 0.5);
+        if Vigil.turned >= TURNS {
+            begin("burns", "hurt");
+            Keeping.on(World.find("vigil")).turned_away();
+            return;
+        }
+        begin("hurt", "hurt");
+    }
+}
+
+const OVER: number = 0.72;
+const ARM_UP: number = 5.0;
+
+// Its arm, from over the light.
+script Arm {
+    var doing: String = "away";
+    var since: number = 0.0;
+    var x: number = 0.0;
+    var up: number = 0.0;
+    var here: number = 0.0;
+
+    fn comes(number: number) {
+        this.doing = "over";
+        this.since = 0.0;
+        this.x = Run.x;
+        this.up = ARM_UP;
+        Animation.play(this.entity, "over");
+        Audio.play("audio/hollow.wav", 0.35);
+    }
+
+    fn update(dt: number) {
+        this.since += dt;
+        let t = this.since;
+        if !Vigil.on || Vigil.part != 3.0 || Run.out { this.doing = "away"; }
+        if this.doing == "over" {
+            this.here = min(1.0, t * 4.0);
+            // It feels for the hare, and then it has made up its mind.
+            if t < OVER - 0.26 { this.x = clamp(lerp(this.x, Run.x + Run.vx * 0.16, 1.0 - exp(-9.0 * dt)), Vigil.left, Vigil.right); }
+            this.up = ARM_UP + sin(min(1.0, t / OVER) * PI) * 0.4;
+            if t > OVER {
+                this.doing = "down";
+                this.since = 0.0;
+                Animation.play(this.entity, "down");
+            }
+        } else if this.doing == "down" {
+            let was = this.up;
+            this.up = max(0.0, this.up - dt * 46.0);
+            if was > 0.0 && this.up <= 0.0 {
+                Run.shake = max(Run.shake, 0.3);
+                Audio.play("audio/stomp.wav", 0.45);
+                Effects.emit(this.entity, 18.0);
+            }
+            if t < 0.3 && hare_within(this.x, Vigil.floor_y + this.up + 1.2, 0.62, 1.1) { strikes(this.x); }
+            if t > 0.55 { this.doing = "away"; }
+        } else {
+            this.here = max(0.0, this.here - dt * 3.5);
+            this.up = min(ARM_UP, this.up + dt * 7.0);
+        }
+        this.transform.position.x = this.x;
+        this.transform.position.y = Vigil.floor_y + this.up;
+        if this.here <= 0.0 { this.transform.position.y = NOWHERE; }
+        this.sprite.shader_params.x = this.here;
+        var means: number = 0.25;
+        if this.doing != "away" { means = 0.9; }
+        this.sprite.shader_params.y = means;
+    }
+}
