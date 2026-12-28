@@ -64,6 +64,51 @@ def pause():
                 button("settings", "SETTINGS", 0.8, 0.13, 0, -0.12, 0.062), button("leave", "SAVE AND LEAVE", 0.8, 0.13, 0, -0.29, 0.062))
 
 
+# Name, area, which of its braziers (or where, and the area and brazier rested
+# at before); then how many gifts, hearts, hearths and warmed there are by then,
+# in the order `workshop.decay` has them.
+STARTS = (
+    ("THE LAMP ROAD", "road", 0, 0, 1, 0, 0),
+    ("THE LOOKOUT", "watch", 1, 0, 6, 1, 0),
+    ("THE MILLER'S DOG", "mill", 0, 1, 6, 1, 0),
+    ("THE QUILT", "undercroft", 2, 1, 6, 1, 1),
+    ("THE SNOWMAN", "road", 1, 1, 6, 1, 3),
+    ("THE SCHOOLBELL", "school", 0, 2, 9, 1, 4),
+    ("THE BRIDGE", "gorge", (14.0, 28, "road", 0), 2, 9, 1, 4),
+    ("THE LONG DRIP", "drip", 1, 3, 12, 2, 4),
+    ("THE NIGHT THEY COME", "hollow", 0, 4, 12, 3, 4),
+    ("THE COLD WORKS", "works", 0, 4, 15, 4, 4),
+    ("THE STOKER", "works", 1, 5, 15, 4, 4),
+    ("THE GORGE, WITH THE HOOK", "gorge", 1, 8, 21, 6, 8),
+    ("THE LAST CLIMB", "peak", 0, 8, 30, 7, 8),
+    ("NEAR THE LAST HEARTH", "peak", 3, 8, 30, 7, 8),
+)
+
+
+def workshop(levels):
+    """Behind the title, for whoever makes the game: see `workshop.decay`."""
+    by = {a.slug: a for a in levels}
+    out = [panel("back-panel", 2.7, 1.8), words("heading", "THE WORKSHOP", 0.09, 0, 0.78, EMBER_TEXT), words("workshop-note", "START FROM ANYWHERE. IT BEGINS A NEW SAVE.", 0.045, 0, 0.67, PALE)]
+    for i, (name, slug, at, gifts, hearts, hearths, warmed) in enumerate(STARTS):
+        area = rest = by[slug]
+        if isinstance(at, tuple):
+            x, y, rest_in, fire = at
+            rest = by[rest_in]
+        else:
+            fire = at
+            x, y = area.braziers[at]
+        there = rest.braziers[fire]
+        b = button(f"start-{i}", name, 0.76, 0.13, -0.82 + 0.8 * (i // 7), 0.5 - 0.165 * (i % 7), 0.046, first=i == 0)
+        ground = lambda y: round(int(y) + 0.43, 2)  # noqa: E731
+        b[0]["components"].update(script("workshop", "StartFrom", area=area.number, x=x, y=ground(y), rest_area=rest.number, rest_x=there[0], rest_y=ground(there[1]),
+                                         gifts=gifts, hearts=hearts, hearths=hearths, warmed=warmed, woken=gifts > 0))
+        out.append(b)
+    for i, kind in enumerate(GIFTS):
+        out.append(button(f"gift-{i}", kind.upper(), 0.36, 0.13, 0.61 + 0.4 * (i % 2), 0.5 - 0.165 * (i // 2), 0.045))
+    out += [button("safe", "NOTHING HURTS: OFF", 0.76, 0.13, 0.81, -0.16, 0.05), button("back", "BACK", 0.76, 0.13, 0.81, -0.49, 0.06)]
+    return page("Workshop", "Bench", *out, source="workshop", starts=len(STARTS))
+
+
 def ending(levels):
     """It has lain down by the fire. It fills the sky, and it is asleep."""
     fire = thing("end-hearth", {**sprite("hearth.png#lit-0", 4, 4, 3), **clips("lit", lit=([f"lit-{k}" for k in range(4)], 0.1)), **light(WARM, 2.4, 11, 0, 2)}, 13.4, 3.92)
@@ -146,7 +191,7 @@ def middle_of(area, way):
 
 
 def all_pages(levels):
-    return {"title": title(), "map": map_page(levels), "settings": settings(), "pause": pause(), "ending": ending(levels)}
+    return {"title": title(), "map": map_page(levels), "settings": settings(), "pause": pause(), "ending": ending(levels), "workshop": workshop(levels)}
 
 
 __all__ = ["LAST", "LOOK", "all_pages", "bindings"]

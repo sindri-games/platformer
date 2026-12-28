@@ -433,7 +433,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | old-ice | 48×48 | 1 | size | First Frost, The Crossing, Glass Hollow, The Long Drip, 1 more | what is in it is seen through it, so all but the edge lets some of that by |
 | owl-bough | 34×10 | 1 | frames | The Bell Wood | **by hand**  |
 | page | 416×72 | 1 | frames | every area |  |
-| panel | 24×24 | 1 | size | First Frost, Glass Hollow, The Long Drip, Cold Works, 9 more, the pause page, the settings page |  |
+| panel | 24×24 | 1 | size | First Frost, Glass Hollow, The Long Drip, Cold Works, 9 more, the pause page, the settings page, the workshop page |  |
 | pine | 41×76 | 1 | frames | The Crossing, The Icebound Mill | **by hand**  |
 | plate | 16×16 | 1 | size | every area |  |
 | print | 8×8 | 1 | frames | every area | **by hand**  |

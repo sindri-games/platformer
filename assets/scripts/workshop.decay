@@ -1,0 +1,167 @@
+// The workshop: behind the title and the pause screen, for whoever makes the
+// game. It starts at any of the fights and the late places, with what the hare
+// would have by then, and it gives and takes what can be found.
+//
+// It is asked for by five quick taps on the name at the top of either screen,
+// by both triggers held for a second and a half, or by typing HARE.
+state Workshop {
+    // Nothing takes any warmth. Only until the game is closed.
+    var safe: bool = false;
+    var from_pause: bool = false;
+    var taps: number = 0.0;
+    var tapped_at: number = -9.0;
+    var held: number = 0.0;
+    var letters: number = 0.0;
+}
+
+const TAPS: number = 5.0;
+const QUICK: number = 0.7;
+const HELD: number = 1.5;
+
+shared fn asks_for_the_workshop(dt: number) -> bool {
+    if Pointer.just_pressed("Left") {
+        if Time.elapsed - Workshop.tapped_at > QUICK { Workshop.taps = 0.0; }
+        Workshop.tapped_at = Time.elapsed;
+        let on_the_name = abs(Pointer.overlay_x) < 0.85 && abs(Pointer.overlay_y - 0.52) < 0.16;
+        if on_the_name { Workshop.taps += 1.0; } else { Workshop.taps = 0.0; }
+    }
+    if Gamepad.is_down(0.0, "left_trigger") && Gamepad.is_down(0.0, "right_trigger") { Workshop.held += dt; } else { Workshop.held = 0.0; }
+    let word = ["H", "A", "R", "E"];
+    if Input.Keyboard.just_pressed(word[Workshop.letters]) { Workshop.letters += 1.0; } else {
+        for key in word { if Input.Keyboard.just_pressed(key) { Workshop.letters = 0.0; } }
+    }
+    if Workshop.taps < TAPS && Workshop.held < HELD && Workshop.letters < 4.0 { return false; }
+    Workshop.taps = 0.0;
+    Workshop.held = 0.0;
+    Workshop.letters = 0.0;
+    Audio.play("audio/choose.wav", 0.4);
+    return true;
+}
+
+// A place to start from: which area and where, the fire the hare rested at
+// before that, and how much was behind it by then.
+script StartFrom {
+    @export let area: number = 0.0;
+    @export let x: number = 0.0;
+    @export let y: number = 0.0;
+    @export let rest_area: number = 0.0;
+    @export let rest_x: number = 0.0;
+    @export let rest_y: number = 0.0;
+    @export let gifts: number = 0.0;
+    @export let hearts: number = 0.0;
+    @export let hearths: number = 0.0;
+    @export let warmed: number = 0.0;
+    // Whether the mountain has got up.
+    @export let woken: bool = true;
+
+    fn begin() {
+        clear_the_game();
+        Save.set_flag("workshop", true);
+        Save.set_flag("found_flare", true);
+        Save.set_flag("brazier_9_0", true);
+        Save.set_flag("told_flare", true);
+        Save.set_flag("dug", true);
+        Save.set_flag("woken", this.woken);
+        // In the order they come: these are numbers of `gift_key`.
+        let gifts = [0.0, 1.0, 6.0, 3.0, 2.0, 4.0, 5.0, 7.0];
+        for i in 0..this.gifts { Save.set_flag(gift_key(gifts[i]), true); }
+        let hearths = [11.0, 2.0, 4.0, 3.0, 5.0, 6.0, 16.0];
+        for i in 0..this.hearths { Save.set_flag(saved("hearth", hearths[i]), true); }
+        if this.hearths >= 7.0 { Save.set_flag("called", true); }
+        let warmed = ["warmed_dog", "warmed_quilt", "quilt_apart", "warmed_snowman", "belts_on", "stoker_lit", "warmed_stoker", "warmed_bridge"];
+        for i in 0..this.warmed { Save.set_flag(warmed[i], true); }
+        find_hearts();
+        Save.set_number("rest_area", this.rest_area);
+        Save.set_number("rest_x", this.rest_x);
+        Save.set_number("rest_y", this.rest_y);
+        if Workshop.from_pause { Scene.unload(area_scene(Run.area)); }
+        hush();
+        empty_handed();
+        Run.mist = 0.0;
+        Run.tumbled = false;
+        Run.dozes = false;
+        leave_for(this.area, this.x, this.y, 0.0, 0.0);
+        set_out();
+    }
+
+    // The first so many, by the way the story goes.
+    fn find_hearts() {
+        let areas = [8.0, 9.0, 10.0, 11.0, 15.0, 6.0, 12.0, 14.0, 1.0, 2.0, 13.0, 3.0, 4.0, 5.0, 16.0, 7.0];
+        let there = [1.0, 1.0, 4.0, 2.0, 2.0, 4.0, 4.0, 3.0, 4.0, 5.0, 3.0, 3.0, 5.0, 4.0, 2.0, 3.0];
+        var left: number = this.hearts;
+        for i in 0..16 {
+            for heart in 0..there[i] {
+                if left <= 0.0 { return; }
+                Save.set_flag(saved(saved("heart", areas[i]), heart), true);
+                left -= 1.0;
+                Save.set_number("hearts", this.hearts - left);
+            }
+        }
+    }
+}
+
+// What can be found, given and taken back.
+fn give(kind: number, on: bool) {
+    Save.set_flag(gift_key(kind), on);
+    if kind == 0.0 { Run.can_dash = on; }
+    if kind == 1.0 { Run.can_claws = on; }
+    if kind == 2.0 { Run.can_spark = on; }
+    if kind == 3.0 { Run.can_coat = on; }
+    if kind == 4.0 { Run.can_blue = on; }
+    if kind == 5.0 { Run.can_throw = on; }
+    if kind == 6.0 { Run.can_great = on; }
+    if kind == 7.0 { Run.can_hook = on; }
+}
+
+script Bench {
+    @export let starts: number = 0.0;
+    var sure: number = -1.0;
+
+    fn start() {
+        no_mountain();
+        show();
+    }
+
+    fn update(dt: number) {
+        frame_page();
+        if chosen("back") || Action.pressed("back") {
+            if Workshop.from_pause { Scene.go("pause.scene"); } else { Scene.restart("title.scene"); }
+            return;
+        }
+        for kind in 0..8 {
+            if chosen("gift-" + kind.fixed(0)) {
+                give(kind, !Save.flag(gift_key(kind), false));
+                show();
+            }
+        }
+        if chosen("safe") {
+            Workshop.safe = !Workshop.safe;
+            show();
+        }
+        for i in 0..this.starts {
+            let name = "start-" + i.fixed(0);
+            if chosen(name) {
+                // Somebody's own game is asked about first.
+                if this.sure != i && Save.has("rest_area") && !Save.flag("workshop", false) {
+                    this.sure = i;
+                    Ui.set_text(World.find("workshop-note"), "THAT REPLACES YOUR SAVED GAME. AGAIN IF YOU ARE SURE.");
+                    return;
+                }
+                StartFrom.on(World.find(name)).begin();
+                return;
+            }
+        }
+    }
+
+    fn show() {
+        let names = ["DASH", "CLAWS", "SPARK", "COAT", "BLUE", "THROW", "GREAT", "HOOK"];
+        for kind in 0..8 {
+            var has: String = ": OFF";
+            if Save.flag(gift_key(kind), false) { has = ": ON"; }
+            Ui.set_text(World.find("gift-" + kind.fixed(0) + "-label"), names[kind] + has);
+        }
+        var words: String = "NOTHING HURTS: OFF";
+        if Workshop.safe { words = "NOTHING HURTS: ON"; }
+        Ui.set_text(World.find("safe-label"), words);
+    }
+}

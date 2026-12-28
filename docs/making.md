@@ -41,3 +41,19 @@ cargo editor ../tinderfoot
 `docs/export.md` there says how to put it in a page, and `docs/packaging.md` how
 to make it a program. CI makes both, for every pull request, and starts the
 programs with `tools/starts.py`; the zips are under *downloads* on its run.
+
+## The workshop
+
+A hidden page for whoever makes the game, behind the title and the pause screen.
+It starts at any of the fights and the late places, with what the hare would
+have by then, gives and takes each gift, and can stop anything from hurting.
+There are three ways in:
+
+- five quick taps or clicks on the name at the top of the screen
+- both triggers of a controller, held for a second and a half
+- typing `HARE`
+
+A start begins a new save, and asks first if there is a real one to lose. The
+places are `STARTS` in `tools/pages.py`, the rest is `workshop.decay`, and
+`tests/the_workshop.rs` starts at every one. A new fight or a new late area gets
+a place there.
