@@ -148,6 +148,7 @@ fn thrower(area: &str, x: f64, y: f64) -> Run {
         flare: true,
         throw: true,
         great: false,
+        hook: false,
         wicks: false,
         ..Found::default()
     };
@@ -248,7 +249,7 @@ fn a_bowl_lit_from_far_off_lets_a_basket_go() {
         [106.3, 64.43],
         1,
         "signal_10_0",
-        "heart_10_2",
+        "heart_10_3",
         101.6,
     );
 }

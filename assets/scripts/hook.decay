@@ -1,0 +1,108 @@
+// The lamplighter's hook, and everything there is to hang it on: whatever once
+// held a lamp. How the hare swings is in `hare.decay`; this is which one it
+// would catch, and how all of it looks.
+
+state Hook {
+    // Hanging from one now, and where that is.
+    var on: bool = false;
+    var x: number = 0.0;
+    var y: number = 0.0;
+    var shown_x: number = 0.0;
+    // How hard it was caught, for a moment.
+    var jolt: number = 0.0;
+    // The one a press would catch, if there is one; and whether there is one
+    // only just too far off, that a press waits for.
+    var there: bool = false;
+    var which: number = -1.0;
+    var to_x: number = 0.0;
+    var to_y: number = 0.0;
+    var soon: bool = false;
+}
+
+// How far the hook reaches, and how much further a press is not lost.
+shared const HOOK_REACH: number = 3.6;
+shared const HOOK_SOON: number = 0.9;
+// One this much further off is taken all the same, if it is the way it faces.
+shared const HOOK_FAVOURS: number = 1.6;
+// It has to be so far over its head.
+shared const HOOK_OVER: number = 0.35;
+
+// A lamp on its chain. Whoever swings from it has embers for feet, so it is lit.
+script SwingLamp {
+    @export let key: String = "";
+    // From the ring to where the chain is made fast.
+    @export let long: number = 6.0;
+    var told: bool = false;
+    var home: Vec3 = Vec3(0.0, 0.0, 0.0);
+    var lit: bool = false;
+    var flare: number = 0.0;
+    var sway: number = 0.0;
+    var sway_speed: number = 0.0;
+    var asked: number = 0.0;
+
+    fn start() {
+        this.home = this.transform.position;
+        if this.key == "" || !Save.flag(this.key, false) { return; }
+        this.lit = true;
+        Animation.play(this.entity, "lit");
+    }
+
+    fn update(dt: number) {
+        let p = this.home;
+        if !this.told {
+            this.told = true;
+            Hare.on(World.find("hare")).may_swing(p.x, p.y);
+        }
+        let mine = Hook.on && abs(Hook.x - p.x) < 0.01 && abs(Hook.y - p.y) < 0.01;
+        // It leans the way it is pulled, and goes on rocking after.
+        var pull: number = 0.0;
+        if mine { pull = clamp((Run.x - p.x) * 0.16, -0.4, 0.4); }
+        this.sway_speed += ((pull - this.sway) * 60.0 - this.sway_speed * 3.0) * dt;
+        this.sway += this.sway_speed * dt;
+        let turned = (this.sway + sin(Run.clock * 0.8 + p.x) * 0.06) / this.long;
+        this.transform.rotation_z = turned;
+        this.transform.position.x = p.x + sin(turned) * this.long;
+        if mine { Hook.shown_x = this.transform.position.x; }
+        if !this.lit && (mine || flared(p.x, p.y - 0.5, 0.7, 0.7) || as_a_flame(p.x, p.y - 0.5, 0.8, 0.8)) {
+            this.lit = true;
+            this.flare = 1.0;
+            if this.key != "" { Save.set_flag(this.key, true); }
+            Animation.play(this.entity, "lit");
+            Audio.play("audio/lamp.wav", 0.4);
+            Effects.emit(this.entity, 9.0);
+        }
+        this.flare = max(0.0, this.flare - dt * 0.8);
+        if this.lit { this.light2d.intensity = 1.15 + this.flare * 1.3 + sin(Run.clock * 7.0 + p.x) * 0.05; }
+        // The one that would be caught says so.
+        var wanted: number = 0.0;
+        if Run.can_hook && !Hook.on && !Run.out && Hook.there && abs(Hook.to_x - p.x) < 0.01 && abs(Hook.to_y - p.y) < 0.01 { wanted = 1.0; }
+        this.asked = lerp(this.asked, wanted, 1.0 - exp(-16.0 * dt));
+        let shines = this.asked * (0.75 + 0.25 * sin(Run.clock * 9.0)) + this.flare * 0.5;
+        this.sprite.color_offset = Color(shines * 0.42, shines * 0.32, shines * 0.14, 0.0);
+    }
+}
+
+// From the hare up to it: the pole, and the hook at the end.
+script HookLine {
+    var shown: number = 0.0;
+
+    fn update(dt: number) {
+        Hook.jolt = max(0.0, Hook.jolt - dt * 6.0);
+        if Hook.on { this.shown = 1.0; } else { this.shown = max(0.0, this.shown - dt * 9.0); }
+        this.sprite.tint = Color(1.0, 1.0, 1.0, this.shown);
+        let claw = World.find("hook-claw");
+        claw.sprite.tint = Color(1.0, 1.0, 1.0, this.shown);
+        if !Hook.on { return; }
+        let from_y = Run.y + 0.25;
+        let dx = Hook.shown_x - Run.x;
+        let dy = Hook.y - from_y;
+        let far = max(0.1, sqrt(dx * dx + dy * dy));
+        this.transform.position.x = (Hook.shown_x + Run.x) / 2.0;
+        this.transform.position.y = (Hook.y + from_y) / 2.0;
+        this.transform.rotation_z = atan2(dy, dx);
+        this.transform.scale.x = far;
+        claw.transform.position.x = Hook.shown_x;
+        claw.transform.position.y = Hook.y;
+        claw.transform.rotation_z = atan2(dy, dx) - 1.5707963;
+    }
+}

@@ -72,6 +72,21 @@ const FLARE_TIME: number = 0.11;
 const FLARE_REST: number = 0.295;
 const FLARE_AWAY: number = 1.1;
 
+// Swinging: how long the pole is once it is hung up, and how fast the hare is
+// drawn to that; what pulls it down, what steering adds, how fast it can get,
+// and how fast it goes from the start if it is steered.
+const POLE: number = 2.5;
+const POLE_DRAWS: number = 8.0;
+const SWING_GRAVITY: number = 36.0;
+const SWING_PUSH: number = 17.0;
+const SWING_MOST: number = 13.6;
+const SWING_START: number = 8.0;
+const SWING_LOSES: number = 0.3;
+const SWING_BUMPS: number = -0.35;
+// Letting go is a small jump, and it cannot be the same one again at once.
+const LET_GO_UP: number = 4.6;
+const LET_GO_REST: number = 0.245;
+
 // Mending: how much of what is in the lantern one warmth costs, and how long
 // the lantern is held for it, standing still.
 const MEND: number = 4.0;
@@ -140,6 +155,22 @@ script Hare {
     var dash_rest: number = 0.0;
     var dash_ready: bool = true;
     var spark_ready: bool = true;
+    // Hung up by the lamplighter's hook, from where, how fast it goes round
+    // that, and whether it ran into something. The last one, and for how long
+    // that will not do.
+    var hooks_x: List<number> = [];
+    var hooks_y: List<number> = [];
+    var hooked: bool = false;
+    var hook_i: number = -1.0;
+    // On the boards of the bridge, and not on the ground.
+    var decked: bool = false;
+    var hook_x: number = 0.0;
+    var hook_y: number = 0.0;
+    var swing: number = 0.0;
+    var bumped: bool = false;
+    var reaching: bool = false;
+    var across: number = 0.0;
+    var let_go: number = 0.0;
     var dash_x: number = 1.0;
     var dash_y: number = 0.0;
     var blue: bool = false;
@@ -215,6 +246,8 @@ script Hare {
         if Save.flag("found_blue", false) { Run.can_blue = true; }
         if Save.flag("found_throw", false) { Run.can_throw = true; }
         if Save.flag("found_great", false) { Run.can_great = true; }
+        if Save.flag("found_hook", false) { Run.can_hook = true; }
+        Hook.on = false;
         Run.flare_half = PLAIN_HALF;
         if Save.flag("kindled_flare", false) { Run.flare_half = KINDLED_HALF; }
         if great_fires() >= 7.0 { Run.called = true; }
@@ -308,6 +341,7 @@ script Hare {
         this.on_ledge = false;
         this.lift_x = 0.0;
         this.lift_y = 0.0;
+        this.bumped = false;
         if motion == null || this.waiting {
             this.waiting = false;
             return;
@@ -317,7 +351,20 @@ script Hare {
         var floor_entity: Entity = null;
         let ground = motion.ground;
         if ground != null && motion.grounded { floor_entity = ground.entity; }
+        if this.decked && this.drop <= 0.0 && !motion.grounded {
+            // What it stands on is no body, but a line: `bridge.decay`.
+            this.grounded = true;
+            this.on_ledge = true;
+            this.jumping = false;
+            if !was_grounded {
+                HarePicture.on(World.find("hare-picture")).landed(-this.vy);
+                Run.boards_until = Run.clock + 0.3;
+            }
+            this.vy = 0.0;
+            return;
+        }
         for hit in motion.collisions {
+            if hit.normal.x * this.vx + hit.normal.y * this.vy < -0.5 { this.bumped = true; }
             if hit.normal.y > 0.7 && this.vy <= 0.0 && floor_entity == null { floor_entity = hit.entity; }
             if hit.normal.x * this.vx < 0.0 && abs(hit.normal.x) > 0.7 {
                 this.vx = 0.0;
@@ -430,9 +477,19 @@ script Hare {
 
         if this.dash_buffer > 0.0 && this.dash_ready && Run.can_dash { begin_dash(x, y); }
 
-        if this.jump_buffer > 0.0 && !between_bars() { try_jump(y); }
+        this.let_go = max(0.0, this.let_go - dt);
+        // Pressed in the air and kept down, the hook is out for as long as that.
+        if !holding || this.grounded || this.sliding { this.reaching = false; }
+        if this.jump_buffer > 0.0 && !between_bars() { try_jump(x, y); }
+        if this.reaching && !this.hooked && !between_bars() {
+            look_up();
+            if Hook.there { hang(x); }
+        }
+        if this.hooked && (!holding || this.dash_left > 0.0 || this.grounded) { unhook(); }
 
-        if this.dash_left > 0.0 {
+        if this.hooked {
+            swing_on(x, dt);
+        } else if this.dash_left > 0.0 {
             this.vx = this.dash_x * DASH;
             this.vy = this.dash_y * DASH;
             this.sliding = false;
@@ -443,7 +500,7 @@ script Hare {
         } else {
             run_and_fall(x, holding, dt);
         }
-        help_corners(x);
+        if !this.hooked { help_corners(x); }
         ease_out();
         queue_move();
     }
@@ -508,11 +565,10 @@ script Hare {
         Run.flare_dy = this.flare_y;
         Run.flare_x = Run.x + this.flare_x * FLARE_AWAY;
         Run.flare_y = Run.y + this.flare_y * FLARE_AWAY;
-        // Hot enough for ice, once there is an ember to feed it.
-        if !Run.can_dash { return; }
+        // Ice only steams at it. That wants the whole of the hare: `melt_ahead`.
         for block in Physics.overlap_box(Vec2(Run.flare_x, Run.flare_y), Vec2(Run.flare_half, Run.flare_half), 0.0, this.ice, false, this.entity) {
             let ice = IceBody.on(block);
-            if ice != null { ice.melt(); }
+            if ice != null { ice.hiss(); }
         }
     }
 
@@ -633,7 +689,7 @@ script Hare {
         if this.dash_y == 0.0 { this.vy = 0.0; }
     }
 
-    fn try_jump(y: number) {
+    fn try_jump(x: number, y: number) {
         if this.coyote > 0.0 {
             if this.on_ledge && y < 0.0 {
                 Physics.drop_through(this.entity, 0.22);
@@ -664,6 +720,8 @@ script Hare {
             this.dash_left = 0.0;
             this.wall_coyote = 0.0;
             leave_ground("audio/walljump.wav");
+        } else if held_out(x) {
+            return;
         } else if Run.can_spark && this.spark_ready {
             if this.vy < 0.0 && touches(this.solid, 0.0, -SPARK_SPARES, 0.0, 0.0) { return; }
             this.spark_ready = false;
@@ -672,6 +730,126 @@ script Hare {
             leave_ground("audio/spark.wav");
             HarePicture.on(World.find("hare-picture")).sparked();
         }
+    }
+
+    // Here is something to swing from; and it is not where it was.
+    fn may_swing(x: number, y: number) {
+        this.hooks_x.push(x);
+        this.hooks_y.push(y);
+    }
+
+    fn swings_at(which: number, x: number, y: number) {
+        if this.hooked && this.hook_i == which {
+            if y < -100.0 { unhook(); }
+            this.hook_x = x;
+            this.hook_y = y;
+            Hook.x = x;
+            Hook.y = y;
+            Hook.shown_x = x;
+        }
+        this.hooks_x[which] = x;
+        this.hooks_y[which] = y;
+    }
+
+    // Which of them a press would catch now, but not the one just let go of.
+    fn look_up() {
+        Hook.there = false;
+        Hook.soon = false;
+        var best: number = 99.0;
+        for i in 0..this.hooks_x.length {
+            let dx = this.hooks_x[i] - Run.x;
+            let dy = this.hooks_y[i] - Run.y;
+            if dy < HOOK_OVER || abs(dx) > 5.0 || dy > 5.0 { continue; }
+            if this.let_go > 0.0 && abs(this.hooks_x[i] - this.hook_x) < 0.01 && abs(this.hooks_y[i] - this.hook_y) < 0.01 { continue; }
+            let far = sqrt(dx * dx + dy * dy);
+            if far > HOOK_REACH {
+                Hook.soon = Hook.soon || far <= HOOK_REACH + HOOK_SOON;
+                continue;
+            }
+            var cost: number = far;
+            if dx * this.facing < 0.0 { cost += HOOK_FAVOURS; }
+            if cost >= best { continue; }
+            best = cost;
+            Hook.there = true;
+            Hook.which = i;
+            Hook.to_x = this.hooks_x[i];
+            Hook.to_y = this.hooks_y[i];
+        }
+    }
+
+    // The hook, held out from here on. If something is only a moment off, that
+    // is waited for, rather than jump off nothing.
+    fn held_out(x: number) -> bool {
+        if !Run.can_hook || this.hooked { return false; }
+        this.reaching = true;
+        look_up();
+        if Hook.there { hang(x); }
+        return Hook.there || (Hook.soon && this.jump_buffer > this.dt * 1.5);
+    }
+
+    fn hang(x: number) {
+        this.hooked = true;
+        this.hook_i = Hook.which;
+        this.hook_x = Hook.to_x;
+        this.hook_y = Hook.to_y;
+        this.jump_buffer = 0.0;
+        this.dash_left = 0.0;
+        this.jumping = false;
+        this.sliding = false;
+        this.lock = 0.0;
+        let dx = Run.x - this.hook_x;
+        let dy = Run.y - this.hook_y;
+        let far = sqrt(dx * dx + dy * dy);
+        this.swing = (this.vx * -dy + this.vy * dx) / far;
+        if x != 0.0 && this.swing * x < SWING_START { this.swing = x * SWING_START; }
+        this.swing = clamp(this.swing, -SWING_MOST, SWING_MOST);
+        this.bumped = false;
+        Hook.on = true;
+        Hook.x = this.hook_x;
+        Hook.y = this.hook_y;
+        Hook.shown_x = this.hook_x;
+        Hook.jolt = 1.0;
+        this.across = dx;
+        Audio.play("audio/hook.wav", 0.45);
+    }
+
+    // Round it, at the end of the pole. What it ran into sends it back.
+    fn swing_on(x: number, dt: number) {
+        let dx = Run.x - this.hook_x;
+        let dy = Run.y - this.hook_y;
+        let far = max(0.2, sqrt(dx * dx + dy * dy));
+        let along = dx / far;
+        let under = -dy / far;
+        if this.bumped { this.swing *= SWING_BUMPS; }
+        this.swing += (x * SWING_PUSH * max(under, 0.0) - SWING_GRAVITY * along) * dt;
+        this.swing = clamp(this.swing * (1.0 - SWING_LOSES * dt), -SWING_MOST, SWING_MOST);
+        if this.across * along < 0.0 && abs(this.swing) > 5.0 { Audio.play("audio/swoop.wav", abs(this.swing) * 0.026); }
+        this.across = along;
+        let long = far + clamp(POLE - far, -POLE_DRAWS * dt, POLE_DRAWS * dt);
+        let turn = this.swing * dt / long;
+        let to_x = along * cos(turn) + under * sin(turn);
+        let to_y = under * cos(turn) - along * sin(turn);
+        this.vx = (this.hook_x + long * to_x - Run.x) / dt;
+        this.vy = (this.hook_y - long * to_y - Run.y) / dt;
+        this.dash_ready = true;
+        this.spark_ready = true;
+        this.wall_last = 0.0;
+    }
+
+    // Off it, the way it was going, and a little up.
+    fn unhook() {
+        this.hooked = false;
+        Hook.on = false;
+        this.let_go = LET_GO_REST;
+        if this.grounded || this.dash_left > 0.0 { return; }
+        let dx = Run.x - this.hook_x;
+        let dy = Run.y - this.hook_y;
+        let far = max(0.2, sqrt(dx * dx + dy * dy));
+        this.vx = this.swing * -dy / far;
+        this.vy = this.swing * dx / far + LET_GO_UP;
+        this.jumping = false;
+        Audio.play("audio/unhook.wav", 0.35);
+        HarePicture.on(World.find("hare-picture")).jumped();
     }
 
     fn leave_ground(sound: String) {
@@ -814,7 +992,38 @@ script Hare {
     }
 
     fn queue_move() {
-        Physics.move_character(this.entity, Vec2((this.vx + this.wind) * this.dt, this.vy * this.dt), this.grounded && this.vy <= 0.0);
+        var up: number = this.vy * this.dt;
+        let was = this.decked;
+        this.decked = false;
+        if Span.across && this.vy <= 0.0 && this.drop <= 0.0 && !Run.out {
+            // As far down as the boards of the bridge, and with them if they rise.
+            let height = boards_at(Run.x + this.vx * this.dt);
+            let feet = Run.y - HALF_H;
+            let falls_onto = feet >= height - 0.3 && feet + up <= height;
+            if height > -800.0 && (falls_onto || (was && abs(height - feet) < 0.7)) {
+                this.decked = true;
+                up = height - feet;
+            }
+        }
+        Physics.move_character(this.entity, Vec2((this.vx + this.wind) * this.dt, up), this.grounded && this.vy <= 0.0 && !this.decked);
+    }
+
+    // How high the bridge is there, or far below everything if it has no board.
+    fn boards_at(x: number) -> number {
+        let bridge = Bridge.on(World.find("bridge"));
+        if bridge == null { return -900.0; }
+        let xs = bridge.xs;
+        let ys = bridge.ys;
+        // Its ends are made fast to the ledges, and level with them.
+        if (x > Span.left - 0.1 && x < Span.left + 0.8) || (x > Span.right - 0.8 && x < Span.right + 0.1) { return Span.floor_y + 0.03 + bump_at(x); }
+        for i in 0..xs.length - 1.0 {
+            let a = xs[i];
+            let b = xs[i + 1.0];
+            if (x - a) * (x - b) > 0.0 || abs(a - b) < 0.01 { continue; }
+            if !has_board(i) { return -900.0; }
+            return lerp(ys[i], ys[i + 1.0], (x - a) / (b - a)) + bump_at(x);
+        }
+        return -900.0;
     }
 
     fn publish() {
@@ -828,6 +1037,9 @@ script Hare {
         Run.blue = this.blue;
         Run.blue_ready = Run.can_blue && this.blue_rest <= 0.0;
         Run.spark_ready = this.spark_ready;
+        // Whatever moves it otherwise has taken it off the hook.
+        if Run.out || Run.home || !this.hooked { Hook.on = false; }
+        if Run.can_hook && !this.hooked { look_up(); }
     }
 
     // --- What the world does to the hare ---------------------------------
@@ -835,6 +1047,7 @@ script Hare {
     // Thrown by a spring, or off something stamped on. `held` lets a held
     // jump throw it higher.
     fn thrown(speed: number, held: number) {
+        this.hooked = false;
         this.vy = speed;
         if Action.held("jump") || this.pad_jump_held { this.vy = held; }
         this.dash_left = 0.0;
@@ -875,7 +1088,7 @@ script Hare {
 
     // Borne up by a draught, up to a speed.
     fn borne(push: number, most: number) {
-        if this.dash_left > 0.0 || this.vy > most { return; }
+        if this.dash_left > 0.0 || this.hooked || this.vy > most { return; }
         this.vy = min(most, this.vy + push * this.dt);
         this.jumping = false;
         publish();
@@ -886,6 +1099,7 @@ script Hare {
     // holds down lets go.
     fn swept(way: number, middle: number) {
         if this.dash_left > 0.0 { return; }
+        this.hooked = false;
         var up: number = clamp((middle - Run.y) * 4.0, -8.0, 8.0);
         if this.look < 0.0 { up = -14.0; }
         this.vx += clamp(way * SWEPT - this.vx, -SWEEPS * this.dt, SWEEPS * this.dt);
@@ -906,6 +1120,7 @@ script Hare {
 
     // Knocked off its feet, and not to be steered until it is let go.
     fn flung(vx: number, vy: number) {
+        this.hooked = false;
         this.vx = vx;
         this.vy = max(this.vy, vy);
         this.dash_left = 0.0;
@@ -935,6 +1150,7 @@ script Hare {
             go_out();
             return;
         }
+        this.hooked = false;
         this.out_for = 0.0;
         Run.out = true;
         this.vx = 0.0;
@@ -942,6 +1158,12 @@ script Hare {
         this.dash_left = 0.0;
         publish();
         HarePicture.on(World.find("hare-picture")).burnt_out();
+    }
+
+    // A long way, and there is no being spared that.
+    fn fell() {
+        this.spared = 0.0;
+        singe();
     }
 
     // Something with a cold body: a little warmth gone, and thrown back.
@@ -953,6 +1175,7 @@ script Hare {
             go_out();
             return;
         }
+        this.hooked = false;
         this.spared = SPARED;
         var away: number = 1.0;
         if Run.x < from_x { away = -1.0; }
@@ -970,6 +1193,7 @@ script Hare {
 
     // The last of it. What is left stands as it was, and the fire comes away.
     fn go_out() {
+        this.hooked = false;
         this.out_for = 0.0;
         Run.out = true;
         Run.fire = 0.0;
@@ -1021,6 +1245,7 @@ script Hare {
     }
 
     fn get_up(x: number, y: number, facing: number) {
+        this.hooked = false;
         this.transform.position.x = x;
         this.transform.position.y = y;
         this.facing = facing;
@@ -1056,6 +1281,7 @@ script Hare {
 
     // Taken up, and put down somewhere else, going.
     fn put(x: number, y: number, vx: number, vy: number) {
+        this.hooked = false;
         this.transform.position.x = x;
         this.transform.position.y = y;
         Run.x = x;

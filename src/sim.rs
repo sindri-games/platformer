@@ -30,6 +30,21 @@ const BUFFER: f64 = 0.12;
 /// between two bars before it turns back.
 const BLUE_REST: f64 = 1.495;
 const BLUE_LOST: f64 = 0.795;
+/// The lamplighter's hook, as in `hook.decay` and `hare.decay`.
+const HOOK_REACH: f64 = 3.6;
+const HOOK_SOON: f64 = 0.9;
+const HOOK_FAVOURS: f64 = 1.6;
+const HOOK_OVER: f64 = 0.35;
+const POLE: f64 = 2.5;
+const POLE_DRAWS: f64 = 8.0;
+const SWING_GRAVITY: f64 = 36.0;
+const SWING_PUSH: f64 = 17.0;
+const SWING_MOST: f64 = 13.6;
+const SWING_START: f64 = 8.0;
+const SWING_LOSES: f64 = 0.3;
+const SWING_BUMPS: f64 = -0.35;
+const LET_GO_UP: f64 = 4.6;
+const LET_GO_REST: f64 = 0.245;
 /// How near a coal the hare catches it, dashing or not.
 const COAL_REACH: f64 = 0.65;
 /// And how near a lamp it lights it.
@@ -154,13 +169,15 @@ pub struct Found {
     pub throw: bool,
     /// The old ice is as good as gone: there is nothing it is ever short of.
     pub great: bool,
+    /// The lamplighter's hook: it swings from whatever held a lamp.
+    pub hook: bool,
     /// Its flame has been in wherever only that gets in, and lit the lamps there.
     pub wicks: bool,
     /// Not a thing found, but as much of a key: all seven hearths are lit.
     pub fires: bool,
     /// Nor is this: the area's household hearths, and what they open to, were lit before.
     pub lit: bool,
-    /// Nor these: the dog, the quilt and the stoker were warmed.
+    /// Nor these: the dog, the quilt, the stoker and the bridge were warmed.
     pub friends: bool,
 }
 
@@ -206,9 +223,15 @@ pub struct Level {
     pub ice: Vec<Vec<Rect>>,
     pub hazards: Vec<Rect>,
     pub bitter: Vec<Rect>,
+    /// Too far to fall, without claws to hold on with.
+    #[serde(default)]
+    pub deep: Vec<Rect>,
     pub slabs: Vec<Slab>,
     pub springs: Vec<[f64; 2]>,
     pub coals: Vec<[f64; 2]>,
+    /// What there is to swing from.
+    #[serde(default)]
+    pub hooks: Vec<[f64; 2]>,
     pub foes: Vec<Foe>,
     /// What moths go round.
     #[serde(default)]
@@ -242,6 +265,9 @@ pub struct Level {
     /// Where the quilt lies, and what the stoker blows up, once warmed.
     #[serde(default)]
     pub quilted: Vec<[f64; 3]>,
+    /// And where the bridge belongs, once it has been helped across.
+    #[serde(default)]
+    pub mended: Vec<[f64; 3]>,
     #[serde(default)]
     pub stoked: Vec<Rect>,
 }
@@ -275,6 +301,14 @@ pub struct State {
     pub out: bool,
     pub found: Found,
     pub spark_ready: bool,
+    /// Hanging, from where, and how fast it goes round that; whether it ran
+    /// into something; and for how long the last one will not do.
+    pub hooked: bool,
+    hook: [f64; 2],
+    pub swing: f64,
+    bumped: bool,
+    pub reaching: bool,
+    pub let_go: f64,
     /// The dash is only flame; how soon the next can be; and which bars have
     /// let it in, whether it is between any, and for how long it has been.
     pub blue: bool,
@@ -343,6 +377,12 @@ fn toward(value: f64, target: f64, step: f64) -> f64 {
 }
 
 impl State {
+    /// What it hangs from, or last did.
+    #[must_use]
+    pub fn hook(&self) -> [f64; 2] {
+        self.hook
+    }
+
     /// Asks for next step's movement again, after its speed was set from outside.
     pub fn retravel(&mut self) {
         queue(self);
@@ -430,6 +470,12 @@ impl Level {
             out: false,
             found,
             spark_ready: true,
+            hooked: false,
+            hook: [0.0; 2],
+            swing: 0.0,
+            bumped: false,
+            reaching: false,
+            let_go: 0.0,
             blue: false,
             blue_rest: 0.0,
             let_in: 0,
@@ -619,6 +665,12 @@ impl Level {
                     .filter(|_| s.found.friends)
                     .map(move |l| (ledge(l), Under::Quilt)),
             )
+            .chain(
+                self.mended
+                    .iter()
+                    .filter(|_| s.found.friends)
+                    .map(move |l| (ledge(l), Under::Ledge)),
+            )
     }
 
     fn sweep(&self, s: &State, clock: f64, d: [f64; 2], ledges: bool) -> Option<Hit> {
@@ -710,6 +762,7 @@ impl Level {
         let mut left = s.travel;
         let (mut hit_wall, mut hit_ceiling) = (false, false);
         let mut landed = None;
+        s.bumped = false;
         let through = s.drop > 0.0;
         for _ in 0..4 {
             if left[0].abs() + left[1].abs() < 1e-9 {
@@ -725,6 +778,7 @@ impl Level {
                     s.x += left[0] * hit.time;
                     s.y += left[1] * hit.time;
                     let rest = 1.0 - hit.time;
+                    s.bumped |= hit.normal[0] * s.vx + hit.normal[1] * s.vy < -0.5;
                     left = [left[0] * rest, left[1] * rest];
                     if hit.normal[0] == 0.0 {
                         if hit.normal[1] > 0.0 {
@@ -793,6 +847,7 @@ impl Level {
                     .bitter
                     .iter()
                     .any(|r| overlaps(s.x, s.y, HALF_W, HALF_H, r))
+            || !s.found.claws && self.deep.iter().any(|r| overlaps(s.x, s.y, 0.0, 0.0, r))
         {
             s.out = true;
             return;
@@ -885,7 +940,7 @@ impl Level {
         if x != 0.0 && s.dash_left <= 0.0 && s.lock <= 0.0 {
             s.facing = x;
         }
-        self.flare(s, x, y);
+        Self::flare(s, x, y);
         if s.dash_buffer > 0.0 && s.dash_ready && s.found.dash {
             s.dash_buffer = 0.0;
             s.dash_ready = false;
@@ -913,10 +968,26 @@ impl Level {
                 s.facing = s.dash_x.signum();
             }
         }
-        if s.jump_buffer > 0.0 && !(s.blue && s.through) {
-            self.try_jump(s, y);
+        s.let_go = (s.let_go - DT).max(0.0);
+        if !pad.jump || s.grounded || s.sliding {
+            s.reaching = false;
         }
-        if s.dash_left > 0.0 {
+        if s.jump_buffer > 0.0 && !(s.blue && s.through) {
+            self.try_jump(s, x, y);
+        }
+        if s.reaching
+            && !s.hooked
+            && !(s.blue && s.through)
+            && let (Some(hook), _) = self.look_up(s)
+        {
+            hang(s, hook, x);
+        }
+        if s.hooked && (!pad.jump || s.dash_left > 0.0 || s.grounded) {
+            unhook(s);
+        }
+        if s.hooked {
+            swing_on(s, x);
+        } else if s.dash_left > 0.0 {
             s.vx = s.dash_x * DASH;
             s.vy = s.dash_y * DASH;
             s.sliding = false;
@@ -941,7 +1012,9 @@ impl Level {
         } else {
             run_and_fall(s, x, pad.jump);
         }
-        self.help_corners(s, x);
+        if !s.hooked {
+            self.help_corners(s, x);
+        }
         s.blue &= s.dash_left > 0.0;
         queue(s);
     }
@@ -967,7 +1040,7 @@ impl Level {
         }
     }
 
-    fn flare(&self, s: &mut State, x: f64, y: f64) {
+    fn flare(s: &mut State, x: f64, y: f64) {
         s.flare_rest = (s.flare_rest - DT).max(0.0);
         if s.flare_buffer > 0.0 && s.flare_rest <= 0.0 && s.found.flare {
             s.flare_buffer = 0.0;
@@ -986,21 +1059,13 @@ impl Level {
                 s.y + s.flare_way[1] * FLARE_AWAY,
             ]
         });
-        let Some([x, y]) = s.flaring else { return };
-        s.flare_left -= DT;
-        if s.found.dash {
-            for (i, boxes) in self.ice.iter().enumerate() {
-                if boxes
-                    .iter()
-                    .any(|r| overlaps(x, y, FLARE_HALF, FLARE_HALF, r))
-                {
-                    s.ice |= 1 << i;
-                }
-            }
+        if s.flaring.is_none() {
+            return;
         }
+        s.flare_left -= DT;
     }
 
-    fn try_jump(&self, s: &mut State, y: f64) {
+    fn try_jump(&self, s: &mut State, x: f64, y: f64) {
         if s.coyote > 0.0 {
             if s.on_ledge && y < 0.0 {
                 s.drop = 0.22;
@@ -1032,6 +1097,8 @@ impl Level {
             s.lock = 0.14;
             s.dash_left = 0.0;
             s.wall_coyote = 0.0;
+        } else if self.held_out(s, x) {
+            return;
         } else if s.found.spark && s.spark_ready {
             if s.vy < 0.0 && self.touches(s, 0.0, -0.7, 0.0, 0.0) {
                 return;
@@ -1047,6 +1114,41 @@ impl Level {
         s.grounded = false;
         s.coyote = 0.0;
         s.jump_buffer = 0.0;
+    }
+
+    /// What there is to hang from, and whether there will be in a moment.
+    fn look_up(&self, s: &State) -> (Option<[f64; 2]>, bool) {
+        let (mut best, mut soon) = (None, false);
+        for h in &self.hooks {
+            let (dx, dy) = (h[0] - s.x, h[1] - s.y);
+            let again = s.let_go > 0.0
+                && (h[0] - s.hook[0]).abs() < 0.01
+                && (h[1] - s.hook[1]).abs() < 0.01;
+            let far = dx.hypot(dy);
+            if dy < HOOK_OVER || again || far > HOOK_REACH {
+                soon |= dy >= HOOK_OVER && !again && far <= HOOK_REACH + HOOK_SOON;
+                continue;
+            }
+            let behind = dx * s.facing < 0.0;
+            let cost = far + if behind { HOOK_FAVOURS } else { 0.0 };
+            if best.is_none_or(|(c, _)| cost < c) {
+                best = Some((cost, *h));
+            }
+        }
+        (best.map(|(_, h)| h), soon)
+    }
+
+    /// The hook, held out from here on, or waiting a moment for something.
+    fn held_out(&self, s: &mut State, x: f64) -> bool {
+        if !s.found.hook || s.hooked {
+            return false;
+        }
+        s.reaching = true;
+        let (there, soon) = self.look_up(s);
+        if let Some(hook) = there {
+            hang(s, hook, x);
+        }
+        there.is_some() || (soon && s.jump_buffer > DT * 1.5)
     }
 
     fn on_ice(&self, s: &State) -> bool {
@@ -1132,21 +1234,16 @@ impl Level {
         }
     }
 
-    /// Whether there is ice or a foe near enough to be worth aiming at.
+    /// Whether there is a lamp or a foe near enough to be worth aiming at.
     #[must_use]
     pub fn worth_a_flare(&self, s: &State) -> bool {
         let clock = f64::from(s.step) * DT;
-        s.found.dash
-            && self.ice.iter().enumerate().any(|(i, boxes)| {
-                s.ice >> i & 1 == 0 && boxes.iter().any(|r| overlaps(s.x, s.y, 2.6, 2.6, r))
-            })
-            || self.lamps.iter().enumerate().any(|(i, lamp)| {
-                s.lamps >> i & 1 == 0 && (s.x - lamp[0]).abs() < 3.0 && (s.y - lamp[1]).abs() < 3.0
-            })
-            || self.foes.iter().enumerate().any(|(i, foe)| {
-                let [x, y] = foe.at(clock);
-                s.foes >> i & 1 == 0 && (s.x - x).abs() < 3.0 && (s.y - y).abs() < 3.0
-            })
+        self.lamps.iter().enumerate().any(|(i, lamp)| {
+            s.lamps >> i & 1 == 0 && (s.x - lamp[0]).abs() < 3.0 && (s.y - lamp[1]).abs() < 3.0
+        }) || self.foes.iter().enumerate().any(|(i, foe)| {
+            let [x, y] = foe.at(clock);
+            s.foes >> i & 1 == 0 && (s.x - x).abs() < 3.0 && (s.y - y).abs() < 3.0
+        })
     }
 
     /// What is walked into, and whether that was the end of it.
@@ -1167,21 +1264,19 @@ impl Level {
             }
             // What it walks by is planned to miss by more than a frame: the
             // game does not say which of the two moves first.
-            if within(s, x, y, 0.4, 0.4) && s.dash_left <= 0.0 && (s.vy >= 0.5 || s.y <= y + 0.2) {
+            if within(s, x, y, 0.4, 0.4) && !s.blue && (s.vy >= 0.5 || s.y <= y + 0.2) {
                 s.out = true;
                 return true;
             }
             if !within(s, x, y, 0.3, 0.3) {
                 continue;
             }
-            if s.dash_left > 0.0 && s.dash_left <= DT {
-                // The last moment of a dash: the game may see it a moment late.
-                s.out = true;
-                return true;
+            if s.blue && s.dash_left > DT {
+                // All flame, it goes by; but not in the last moment of it,
+                // which the game may see a moment late.
+                continue;
             }
-            if s.dash_left > 0.0 {
-                s.dash_ready = true;
-            } else if s.vy < 0.5 && s.y > y + 0.2 {
+            if s.vy < 0.5 && s.y > y + 0.2 {
                 thrown(s, if pad.jump { 16.0 } else { 12.0 });
             } else {
                 s.out = true;
@@ -1256,7 +1351,11 @@ impl Level {
         let stoked = self.stoked.iter().filter(|_| friends);
         for r in self.draughts.iter().chain(warmed).chain(stoked) {
             let (x, y) = (r.0 + r.2 / 2.0, r.1 + r.3 / 2.0);
-            if within(s, x, y, r.2 / 2.0 - 0.2, r.3 / 2.0) && s.dash_left <= 0.0 && s.vy <= 9.5 {
+            if within(s, x, y, r.2 / 2.0 - 0.2, r.3 / 2.0)
+                && s.dash_left <= 0.0
+                && !s.hooked
+                && s.vy <= 9.5
+            {
                 s.vy = (s.vy + 95.0 * DT).min(9.5);
                 s.jumping = false;
                 queue(s);
@@ -1283,6 +1382,7 @@ impl Level {
                 ((y - s.y) * 4.0).clamp(-8.0, 8.0)
             };
             let most = SWEEPS * DT;
+            s.hooked = false;
             s.vx += (stream.way * SWEPT - s.vx).clamp(-most, most);
             s.vy += (up - s.vy).clamp(-most, most);
             s.jumping = false;
@@ -1315,7 +1415,7 @@ impl Level {
                 continue;
             }
             if (clock / BREATH + sigh.phase).fract() < 0.5 {
-                if s.vy <= 9.5 {
+                if s.vy <= 9.5 && !s.hooked {
                     s.vy = (s.vy + 95.0 * DT).min(9.5);
                     s.jumping = false;
                 }
@@ -1333,7 +1433,52 @@ pub fn breathes_out(step: u32) -> bool {
     (f64::from(step) * DT / BREATH).fract() < 0.02
 }
 
+fn hang(s: &mut State, hook: [f64; 2], x: f64) {
+    (s.hooked, s.hook, s.bumped) = (true, hook, false);
+    (s.jump_buffer, s.dash_left, s.lock) = (0.0, 0.0, 0.0);
+    (s.jumping, s.sliding) = (false, false);
+    let (dx, dy) = (s.x - hook[0], s.y - hook[1]);
+    s.swing = (s.vx * -dy + s.vy * dx) / dx.hypot(dy);
+    if x != 0.0 && s.swing * x < SWING_START {
+        s.swing = x * SWING_START;
+    }
+    s.swing = s.swing.clamp(-SWING_MOST, SWING_MOST);
+}
+
+/// `swing_on` in `hare.decay`: round it, at the end of the pole.
+fn swing_on(s: &mut State, x: f64) {
+    let (dx, dy) = (s.x - s.hook[0], s.y - s.hook[1]);
+    let far = dx.hypot(dy).max(0.2);
+    let (along, under) = (dx / far, -dy / far);
+    if s.bumped {
+        s.swing *= SWING_BUMPS;
+    }
+    s.swing += (x * SWING_PUSH * under.max(0.0) - SWING_GRAVITY * along) * DT;
+    s.swing = (s.swing * (1.0 - SWING_LOSES * DT)).clamp(-SWING_MOST, SWING_MOST);
+    let long = far + (POLE - far).clamp(-POLE_DRAWS * DT, POLE_DRAWS * DT);
+    let (sin, cos) = (s.swing * DT / long).sin_cos();
+    let (to_x, to_y) = (along * cos + under * sin, under * cos - along * sin);
+    s.vx = (s.hook[0] + long * to_x - s.x) / DT;
+    s.vy = (s.hook[1] - long * to_y - s.y) / DT;
+    (s.dash_ready, s.spark_ready, s.wall_last) = (true, true, 0.0);
+}
+
+/// Off it, the way it was going, and a little up.
+fn unhook(s: &mut State) {
+    s.hooked = false;
+    s.let_go = LET_GO_REST;
+    if s.grounded || s.dash_left > 0.0 {
+        return;
+    }
+    let (dx, dy) = (s.x - s.hook[0], s.y - s.hook[1]);
+    let far = dx.hypot(dy).max(0.2);
+    s.vx = s.swing * -dy / far;
+    s.vy = s.swing * dx / far + LET_GO_UP;
+    s.jumping = false;
+}
+
 fn thrown(s: &mut State, speed: f64) {
+    s.hooked = false;
     s.vy = speed;
     s.dash_left = 0.0;
     s.dash_ready = true;

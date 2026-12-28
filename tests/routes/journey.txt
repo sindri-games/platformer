@@ -46,15 +46,15 @@ still from lakebed with dash claws spark coat: 86,4 exit:mill
 // Up everything that was looked at from below.
 wick from undercroft with dash claws: 164,34
 bells from road with dash claws spark coat: 104,64
-lay from frost with dash claws spark: 492,33
+lay from frost with dash claws spark: 186,28
 watch from mill with dash claws: 20,40 63,96
 crossing from hearth with dash claws spark coat: 45,58
 crossing from hearth with dash claws spark coat: 3,54
 crossing from hearth with dash claws spark coat fires: exit:peak
-peak from crossing with dash claws spark coat fires friends: 25,9 34,12 43,11 breath 51,22 44,25 60,19 73,21 80,23 95,25 breath 102,36 112,34 108,46 139,47 111,46 98,48 breath 90,58 80,56 71,57 65,60 54,61 breath 45,72 32,70 53,78 65,76 76,80 78,91 87,80 98,95 107,97 118,101 breath 123,112 128,114 140,115 hearth
+peak from crossing with dash claws spark coat fires friends: 25,9 34,12 43,11 breath 51,22 44,25 60,19 73,21 80,23 95,25 breath 102,36 112,34 108,46 139,47 111,46 98,48 breath 90,58 80,56 71,57 65,60 63,61 breath 45,72 32,70 53,78 65,76 76,80 78,91 87,80 98,95 107,97 118,101 breath 123,112 128,114 140,115 hearth
 frost from crossing with dash claws spark coat: 2,35
 // And up it again with nobody: none of them was warmed on the way.
-peak from crossing with dash claws spark coat fires: 25,9 34,12 43,11 breath 52,20 60,19 73,21 80,23 95,25 breath 102,36 112,34 108,46 98,48 breath 90,58 80,56 71,57 65,60 54,61 breath 45,72 32,70 53,78 76,80 92,88 107,97 118,101 breath 123,112 128,114 140,115 hearth
+peak from crossing with dash claws spark coat fires: 25,9 34,12 43,11 breath 52,20 60,19 73,21 80,23 95,25 breath 102,36 112,34 108,46 98,48 breath 90,58 80,56 71,57 65,60 63,61 breath 45,72 32,70 53,78 76,80 92,88 107,97 118,101 breath 123,112 128,114 140,115 hearth
 // Between the bars, as nothing but fire, and out again.
 works from mill with dash claws spark blue lit: 130,20 110,10 98,8 90,6 22,5
 drip from works with dash claws spark blue: 14,47 9,48 exit:works
@@ -88,3 +88,19 @@ bells from road with dash claws wicks: 110,46 155,24 gift:1 155,24
 lay from frost: 216,17 78,36
 // And the schoolhouse, once the bolt has been burnt through: the class, what she wrote, and up to the bell and down again.
 school from bells with dash claws flare wicks: 50,32 75,32 99,32 46,39 60,46 73,60 96,46 60,46 50,32 38,30 exit:wick
+// Down under the bridge, for the hook, and by it as far down as there is, and all the way up again.
+road from keeper with dash claws: exit:gorge
+gorge from road with dash claws: 13,113 exit:road
+gorge from road#2 with dash claws: 24,104 44,90 14,90 44,90 gift:0
+gorge from 50,90 with dash claws hook: 14,90 13,72 12,58 51,60 53,28
+gorge from 53,28 with dash claws hook: 12,28 6,28 10,5 52,5
+gorge from 10,5 with dash claws hook: 5,28 14,28 53,28 51,60 12,58
+gorge from 51,60 with dash claws hook: 12,58 12,76 14,90 44,90 24,104 exit:road#2
+gorge from road#3 with dash claws hook: 52,28
+gorge from road#4 with dash claws hook: 52,115 exit:road#4
+gorge from 51,60 with dash claws hook: gift:1
+road from gorge#2 with dash claws hook: 98,11 124,12
+// Then everything else he ever hung a lamp from: the treetops, the roofs, and the last one of them all.
+bells from road with dash claws spark hook: 104,53 98,54 79,55 60,55 39,57 39,58
+wick from school with dash claws spark hook: 104,44 78,49 59,49 40,50 24,53 14,34
+drip from works with dash claws spark hook: 60,95 gift:1

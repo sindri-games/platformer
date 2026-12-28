@@ -1,0 +1,773 @@
+// What became of the bridge on the lamp road. Nobody told it that there is no
+// other side any more.
+
+//
+// They built it to go across, and that is all it has ever been for. When the
+// ropes were cut on the road it still had hold of the far side; so it went down
+// into the gorge, and has been trying ever since. It throws its loose end over,
+// and takes that for the other side, whatever it is: a wall, a ledge, a hare.
+//
+// One: it is thrown over to wherever the hare is, and holds on with one knot at
+// the other end. Over it, before it tears loose, and warm the knot. Two: a
+// third of its boards are gone, what it holds on by is up among the lamps, and
+// what fell off it reaches up through the holes. Three: it has nothing left to
+// throw. It holds one end out, and it does not reach; and nothing in the world
+// is to be warmed any more, it only has to be helped the rest of the way.
+state Span {
+    var on: bool = false;
+    // Nought before, one to three as above, and four when it is across.
+    var part: number = 0.0;
+    // It can be stood on; and for how long yet.
+    var across: bool = false;
+    var tears_in: number = 0.0;
+    var left: number = 0.0;
+    var right: number = 0.0;
+    var floor_y: number = 0.0;
+    // Which side it hangs from.
+    var tied_to: number = -1.0;
+    var hand_x: number = 0.0;
+    var hand_y: number = 0.0;
+    // It has thrown it, or is about to, and to where.
+    var aims: bool = false;
+    var flies: bool = false;
+    var aim_x: number = 0.0;
+    // The one knot that counts, if there is one now.
+    var knot: bool = false;
+    var knot_x: number = 0.0;
+    var knot_y: number = 0.0;
+    var warmed: number = 0.0;
+    // Something running along it, which way; and something coming up through it.
+    var wave: bool = false;
+    var wave_x: number = 0.0;
+    var wave_way: number = 0.0;
+    var grabs: bool = false;
+    var grab_x: number = 0.0;
+    var grab_y: number = 0.0;
+    var grab_for: number = 0.0;
+    // How far it has been helped, of one.
+    var helped: number = 0.0;
+}
+
+const POINTS_OF_IT: number = 24.0;
+const BOARDS: number = 23.0;
+const APART: number = 1.487;
+const KNOTS_ONE: number = 3.0;
+const KNOTS_TWO: number = 3.0;
+// One: how long it holds, and how often something runs along it.
+const HOLDS_ONE: number = 6.4;
+const WAVE_EVERY: number = 1.9;
+const WAVE_FAST: number = 12.5;
+const WAVE_TALL: number = 1.15;
+// Two: how long it holds then; how long there is to get away, how fast it comes
+// up, how high, and how often.
+const HOLDS_TWO: number = 8.0;
+const GRAB_WARNS: number = 0.85;
+const GRAB_UP: number = 0.16;
+const GRAB_STAYS: number = 0.5;
+const GRAB_EVERY: number = 2.0;
+const GRAB_TALL: number = 13.5;
+// The throw.
+const AIMS_FOR: number = 1.0;
+const FLIES_FOR: number = 0.5;
+const HAND_HITS: number = 1.15;
+// Three: how much a swing is worth, and what it loses again.
+const HELP_WORTH: number = 0.05;
+const HELP_LOSES: number = 0.012;
+const HELD_OUT: number = 13.0;
+
+// Which of its boards it still has. A hole is under every lamp.
+shared fn has_board(board: number) -> bool {
+    if Span.part < 2.0 || Span.part >= 4.0 { return true; }
+    // The same from either end: it does not always hang by the one.
+    let off = abs(board - 11.0);
+    if Span.part >= 3.0 { return off == 4.0 || off == 10.0; }
+    return off > 1.0 && off != 6.0 && off != 7.0;
+}
+
+// How far what is running along it lifts it there.
+shared fn bump_at(x: number) -> number {
+    let off = abs(x - Span.wave_x);
+    if !Span.wave || off > 1.5 { return 0.0; }
+    return (0.5 + 0.5 * cos(off / 1.5 * 3.14159)) * WAVE_TALL;
+}
+
+fn in_the_gorge() -> bool { return Run.x > Span.left - 9.0 && Run.x < Span.right + 9.0 && Run.y > Span.floor_y - 12.5 && Run.y < Span.floor_y + 16.5; }
+
+fn eases(t: number) -> number {
+    let u = clamp(t, 0.0, 1.0);
+    return u * u * (3.0 - 2.0 * u);
+}
+
+fn hurts_from(x: number) {
+    if Run.spared || Run.blue || Run.home || Run.out || Ashes.flame { return; }
+    Hare.on(World.find("hare")).knocked(x);
+}
+
+script Bridge {
+    @export let left: number = 0.0;
+    @export let right: number = 0.0;
+    @export let floor_y: number = 0.0;
+    @export let road: number = 0.0;
+    @export let road_x: number = 0.0;
+    @export let road_y: number = 0.0;
+    var xs: List<number> = [];
+    var ys: List<number> = [];
+    var old_x: List<number> = [];
+    var old_y: List<number> = [];
+    var doing: String = "lies";
+    var since: number = 0.0;
+    var begun: bool = false;
+    // Both ends held, or only the one it hangs by.
+    var held: bool = true;
+    var from_x: number = 0.0;
+    var from_y: number = 0.0;
+    var gone_for: number = 0.0;
+    var flare_seen: number = 0.0;
+    var glow: number = 0.0;
+    var next_wave: number = 0.0;
+    var next_grab: number = 0.0;
+    var high: number = 0.0;
+    var stood: number = 0.0;
+    var up: number = 0.0;
+    var hit: bool = false;
+    // What number its hand is, among all there is to swing from.
+    var hook: number = -1.0;
+
+    fn start() {
+        Span.on = false;
+        Span.part = 0.0;
+        Span.across = false;
+        Span.tears_in = 0.0;
+        Span.left = this.left;
+        Span.right = this.right;
+        Span.floor_y = this.floor_y;
+        Span.tied_to = -1.0;
+        Span.hand_x = this.right;
+        Span.hand_y = this.floor_y;
+        Span.aims = false;
+        Span.flies = false;
+        Span.knot = false;
+        Span.warmed = 0.0;
+        Span.wave = false;
+        Span.grabs = false;
+        Span.helped = 0.0;
+        for i in 0..POINTS_OF_IT {
+            let t = i / BOARDS;
+            let x = lerp(this.left, this.right, t);
+            let y = this.floor_y - 6.4 * t * (1.0 - t);
+            this.xs.push(x);
+            this.ys.push(y);
+            this.old_x.push(x);
+            this.old_y.push(y);
+        }
+        this.flare_seen = Run.flares;
+        if Save.flag("warmed_bridge", false) { this.doing = "gone"; }
+    }
+
+    fn begin(doing: String) {
+        this.doing = doing;
+        this.since = 0.0;
+    }
+
+    fn update(dt: number) {
+        if !this.begun {
+            this.begun = true;
+            Hare.on(World.find("hare")).may_swing(0.0, -900.0);
+        }
+        if this.hook < 0.0 {
+            // It put it far below everything, to know it by.
+            let ys = Hare.on(World.find("hare")).hooks_y;
+            for i in 0..ys.length { if ys[i] < -800.0 { this.hook = i; } }
+        }
+        if this.doing == "gone" || Small.asleep { return; }
+        if Blow.hold > 0.0 { return; }
+        let before = this.since;
+        this.since += dt;
+        this.glow = max(0.0, this.glow - dt * 3.0);
+        Span.across = this.held;
+        if Span.on {
+            keeps_on(dt);
+            waves(dt);
+            grabs(dt);
+            felt_a_flare();
+        }
+        act(before, dt);
+        hangs(dt);
+    }
+
+    // --- What it does -----------------------------------------------------------
+
+    fn act(before: number, dt: number) {
+        let t = this.since;
+        if this.doing == "lies" {
+            // Only a bridge, and somebody is on it.
+            if in_the_gorge() && Hare.on(World.find("hare")).decked && abs(Run.x - middle()) < 10.0 && Run.can_flare && Run.can_hook && !Run.out && !Ashes.flame { wakes(); }
+        } else if this.doing == "wakes" {
+            Run.shake = max(Run.shake, 0.12);
+            if before < 0.5 && t >= 0.5 { Audio.play("audio/creak.wav", 0.8); }
+            if before < 1.2 && t >= 1.2 { Audio.play("audio/creak.wav", 1.0); }
+            if before < 1.9 && t >= 1.9 { Audio.play("audio/boards.wav", 0.7); }
+            if t >= 2.5 {
+                play_song(27.0);
+                tears();
+            }
+        } else if this.doing == "gives" {
+            // A moment to get off it, for whoever it was that warmed it.
+            if t < 0.5 { return; }
+            if Span.part == 1.0 || (Span.part == 2.0 && Span.warmed == KNOTS_ONE) { if this.up == Span.tied_to { turns_round(); } }
+            tears();
+        } else if this.doing == "falls" {
+            // It swings back to the side it hangs from, and gathers itself.
+            var rests: number = 1.15;
+            if Span.warmed >= 2.0 { rests = 0.9; }
+            if t >= rests { if Span.part >= 3.0 { begin("tries"); } else { aims(); } }
+        } else if this.doing == "aims" {
+            // Up out of the dark, and it looks for the other side.
+            let k = eases(t / 0.7);
+            let sway = sin(t * 9.0) * 0.5;
+            let to_x = middle() - Span.tied_to * -1.0 + sway;
+            carry(lerp(this.from_x, to_x, k), lerp(this.from_y, this.floor_y + 7.0, k) + cos(t * 7.0) * 0.3);
+            // For as long as it wavers, it follows. Then it has made up its mind.
+            if t < AIMS_FOR - 0.28 { Span.aim_x = aim(); }
+            if t >= AIMS_FOR {
+                this.from_x = Span.hand_x;
+                this.from_y = Span.hand_y;
+                this.hit = false;
+                Span.aims = false;
+                Span.flies = true;
+                Audio.play("audio/swoop.wav", 0.9);
+                begin("flies");
+            }
+        } else if this.doing == "flies" {
+            let k = min(1.0, t / FLIES_FOR);
+            carry(lerp(this.from_x, Span.aim_x, k), lerp(this.from_y, this.floor_y + 0.5, k * k) + sin(k * 3.14159) * 2.6);
+            if !this.hit && hare_within(Span.hand_x, Span.hand_y, HAND_HITS - 0.3, HAND_HITS - 0.42) {
+                this.hit = true;
+                hurts_from(Span.hand_x + Span.tied_to);
+            }
+            if k >= 1.0 { lands(); }
+        } else if this.doing == "holds" {
+            // It drags itself back as far as the edge, and holds on there.
+            carry(Span.hand_x + clamp(other_side() - Span.hand_x, -dt * 14.0, dt * 14.0), lerp(Span.hand_y, this.floor_y, min(1.0, dt * 10.0)));
+            knot_is();
+            Span.tears_in = holds_for() - t;
+            for at in [1.6, 0.9, 0.45] { if holds_for() - before > at && holds_for() - t <= at { Audio.play("audio/creak.wav", 1.0 - at * 0.3); } }
+            if Span.tears_in <= 0.0 { tears(); }
+        } else if this.doing == "tries" {
+            tries(dt);
+        } else if this.doing == "reaches" {
+            let k = min(1.0, t / 0.4);
+            carry(lerp(this.from_x, other_side(), k), lerp(this.from_y, this.floor_y, k * k));
+            if k >= 1.0 { reaches_it(); }
+        } else {
+            mended(before, dt);
+        }
+    }
+
+    fn middle() -> number { return (this.left + this.right) / 2.0; }
+
+    fn other_side() -> number { if Span.tied_to < 0.0 { return this.right; } else { return this.left; } }
+
+    fn this_side() -> number { if Span.tied_to < 0.0 { return this.left; } else { return this.right; } }
+
+    fn holds_for() -> number { if Span.part == 2.0 { return HOLDS_TWO; } else { return HOLDS_ONE - Span.warmed * 0.4; } }
+
+    // Where the hare is, if that is over there; or else as far as it has to go.
+    fn aim() -> number {
+        if Span.tied_to < 0.0 { return clamp(Run.x, this.right + 0.6, this.right + 6.8); }
+        return clamp(Run.x, this.left - 6.8, this.left - 0.6);
+    }
+
+    fn carry(x: number, y: number) {
+        Span.hand_x = x;
+        Span.hand_y = y;
+    }
+
+    fn wakes() {
+        Span.on = true;
+        Span.part = 1.0;
+        Span.warmed = 0.0;
+        this.gone_for = 0.0;
+        this.flare_seen = Run.flares;
+        this.next_wave = 99.0;
+        this.next_grab = 99.0;
+        hush();
+        Hud.on(World.find("hud")).name_it();
+        begin("wakes");
+    }
+
+    // The loose end goes: it may be the one it has only just got hold of.
+    fn tears() {
+        this.held = false;
+        Span.across = false;
+        Span.knot = false;
+        Span.wave = false;
+        Span.tears_in = 0.0;
+        Audio.play("audio/snap.wav", 0.6);
+        Run.shake = max(Run.shake, 0.35);
+        Effects.emit(World.find("bridge-hand"), 16.0);
+        begin("falls");
+    }
+
+    // It is the other end that has been let go of: everything about it is the
+    // other way round from here on.
+    fn turns_round() {
+        let last = POINTS_OF_IT - 1.0;
+        for i in 0..12 {
+            let j = last - i;
+            let x = this.xs[i];
+            let y = this.ys[i];
+            let a = this.old_x[i];
+            let b = this.old_y[i];
+            this.xs[i] = this.xs[j];
+            this.ys[i] = this.ys[j];
+            this.old_x[i] = this.old_x[j];
+            this.old_y[i] = this.old_y[j];
+            this.xs[j] = x;
+            this.ys[j] = y;
+            this.old_x[j] = a;
+            this.old_y[j] = b;
+        }
+        Span.tied_to = -Span.tied_to;
+        carry(this.xs[last], this.ys[last]);
+    }
+
+    fn aims() {
+        // It hangs from the side the hare is on: it is easier to go to it than away.
+        this.from_x = this.xs[POINTS_OF_IT - 1.0];
+        this.from_y = this.ys[POINTS_OF_IT - 1.0];
+        Span.aims = true;
+        Span.aim_x = aim();
+        Audio.play("audio/creak.wav", 0.6);
+        begin("aims");
+    }
+
+    fn lands() {
+        Span.flies = false;
+        this.held = true;
+        Audio.play("audio/boards.wav", 0.8);
+        Audio.play("audio/stomp.wav", 0.5);
+        Run.shake = max(Run.shake, 0.45);
+        Effects.emit(World.find("bridge-hand"), 22.0);
+        this.next_wave = 1.0;
+        this.next_grab = 1.3;
+        if this.high > 0.0 { this.high = 0.0; } else { this.high = 1.0; }
+        if Span.part == 2.0 {
+            // The further of the two, up where only a lamp gets anybody.
+            if Run.x < middle() { this.high = 1.0; } else { this.high = 0.0; }
+        }
+        // The knot is at whichever end the hare is not.
+        var side: number = 1.0;
+        if Run.x > middle() { side = -1.0; }
+        this.up = side;
+        begin("holds");
+    }
+
+    fn knot_is() {
+        if this.since < 0.3 { return; }
+        Span.knot = true;
+        if Span.part == 2.0 {
+            Span.knot_x = lerp(this.left, this.right, 0.37 + 0.265 * this.high);
+            Span.knot_y = this.floor_y + 7.6;
+            return;
+        }
+        if this.up > 0.0 { Span.knot_x = this.right; } else { Span.knot_x = this.left; }
+        Span.knot_y = this.floor_y + 1.1;
+    }
+
+    // The hare may always go. Then it goes back to being a bridge.
+    fn keeps_on(dt: number) {
+        would_keep(this.right + 3.0, this.floor_y + 0.43);
+        if in_the_gorge() {
+            this.gone_for = 0.0;
+            return;
+        }
+        this.gone_for += dt;
+        if this.gone_for < 0.8 || Span.part >= 4.0 { return; }
+        Span.on = false;
+        Span.part = 0.0;
+        Span.knot = false;
+        Span.wave = false;
+        Span.grabs = false;
+        Span.aims = false;
+        Span.flies = false;
+        Span.helped = 0.0;
+        Hare.on(World.find("hare")).swings_at(this.hook, 0.0, -900.0);
+        carry(other_side(), this.floor_y);
+        this.held = true;
+        Hud.on(World.find("hud")).own_song();
+        begin("lies");
+    }
+
+    // --- What runs along it, and what comes up through it -----------------------
+
+    fn waves(dt: number) {
+        if Span.part == 1.0 && this.doing == "holds" && !Span.wave {
+            this.next_wave -= dt;
+            if this.next_wave <= 0.0 && Span.tears_in > 1.0 {
+                // From the end that counts, at whoever is on the way there.
+                Span.wave = true;
+                Span.wave_way = -this.up;
+                Span.wave_x = Span.knot_x + Span.wave_way;
+                this.next_wave = WAVE_EVERY - Span.warmed * 0.4;
+                Audio.play("audio/boards.wav", 0.45);
+            }
+        }
+        if !Span.wave { return; }
+        Span.wave_x += Span.wave_way * WAVE_FAST * dt;
+        // Past whoever it was meant for, it dies away.
+        if Span.wave_x < this.left || Span.wave_x > this.right || (Span.wave_x - Run.x) * Span.wave_way > 5.0 {
+            Span.wave = false;
+            return;
+        }
+        if Hare.on(World.find("hare")).decked && abs(Run.x - Span.wave_x) < 0.62 { hurts_from(Span.wave_x - Span.wave_way); }
+    }
+
+    fn grabs(dt: number) {
+        if Span.part == 2.0 && !Span.grabs && this.doing == "holds" {
+            this.next_grab -= dt;
+            if this.next_grab <= 0.0 && Run.x > this.left && Run.x < this.right && !Run.out {
+                Span.grabs = true;
+                Span.grab_for = 0.0;
+                Span.grab_x = Run.x;
+                this.next_grab = GRAB_EVERY - (Span.warmed - KNOTS_ONE) * 0.3;
+                Audio.play("audio/creak.wav", 0.7);
+            }
+        }
+        if !Span.grabs { return; }
+        let was = Span.grab_for;
+        Span.grab_for += dt;
+        let t = Span.grab_for;
+        let low = this.floor_y - 8.5;
+        if t < GRAB_WARNS {
+            // The end of it can be seen under the boards, shaking.
+            Span.grab_y = lerp(this.floor_y - 11.0, low, eases(t / 0.4));
+            return;
+        }
+        if was < GRAB_WARNS { Audio.play("audio/swoop.wav", 0.8); }
+        let out = t - GRAB_WARNS;
+        if out < GRAB_UP + GRAB_STAYS {
+            Span.grab_y = lerp(low, low + GRAB_TALL, min(1.0, out / GRAB_UP));
+            if Run.y < Span.grab_y + 0.4 && abs(Run.x - Span.grab_x) < 0.72 { hurts_from(Span.grab_x); }
+            return;
+        }
+        Span.grab_y = lerp(low + GRAB_TALL, this.floor_y - 14.0, min(1.0, (out - GRAB_UP - GRAB_STAYS) / 0.45));
+        if out > GRAB_UP + GRAB_STAYS + 0.45 { Span.grabs = false; }
+    }
+
+    // --- Being warmed -----------------------------------------------------------
+
+    fn felt_a_flare() {
+        if !Span.knot || Run.flares == this.flare_seen || !flared(Span.knot_x, Span.knot_y, 0.8, 0.9) { return; }
+        this.flare_seen = Run.flares;
+        Span.knot = false;
+        Span.warmed += 1.0;
+        this.glow = 1.0;
+        Audio.play("audio/warmed.wav", 0.5);
+        Effects.emit(World.find("bridge-knot"), 24.0);
+        var last: bool = false;
+        if Span.part == 1.0 && Span.warmed >= KNOTS_ONE {
+            Span.part = 2.0;
+            last = true;
+        } else if Span.part == 2.0 && Span.warmed >= KNOTS_ONE + KNOTS_TWO {
+            Span.part = 3.0;
+            last = true;
+        }
+        if last { struck_last(Span.knot_x, Span.knot_y); } else { gives_back(Span.knot_x, Span.knot_y, OF_A_BLOW); }
+        if last { drops_boards(); }
+        Span.wave = false;
+        Span.tears_in = 0.5;
+        // The end that has been warmed is the one that lets go.
+        begin("gives");
+    }
+
+    fn drops_boards() {
+        Audio.play("audio/shatter.wav", 0.5);
+        for i in 0..BOARDS { if !has_board(i) { Effects.emit(World.find("board-" + i.fixed(0)), 7.0); } }
+    }
+
+    // --- And being helped -------------------------------------------------------
+
+    // One end out over the middle, and that is as far as it goes.
+    fn tries(dt: number) {
+        let way = -Span.tied_to;
+        let tired = sin(Run.clock * 1.7) * 0.16;
+        let k = eases(this.since / 1.4);
+        let to_x = this_side() + way * lerp(HELD_OUT, this.right - this.left, Span.helped);
+        let to_y = this.floor_y + lerp(6.2, 4.4, Span.helped) + tired;
+        if this.since < 0.05 {
+            this.from_x = this.xs[POINTS_OF_IT - 1.0];
+            this.from_y = this.ys[POINTS_OF_IT - 1.0];
+            hush();
+            play_song(28.0);
+        }
+        carry(lerp(this.from_x, to_x, k), lerp(this.from_y, to_y, k));
+        let hare = Hare.on(World.find("hare"));
+        hare.swings_at(this.hook, Span.hand_x, Span.hand_y - 0.35);
+        let mine = Hook.on && abs(Hook.x - Span.hand_x) < 0.6 && abs(Hook.y - Span.hand_y) < 1.0;
+        var more: number = -HELP_LOSES * dt;
+        if mine {
+            more = 0.0;
+            if Run.vx * way > 0.0 { more = Run.vx * way * HELP_WORTH * dt / 1.6; }
+            if floor(Span.helped * 6.0) < floor((Span.helped + more) * 6.0) { Audio.play("audio/creak.wav", 0.5 + Span.helped * 0.5); }
+        }
+        Span.helped = clamp(Span.helped + more, 0.0, 1.0);
+        if Span.helped < 1.0 { return; }
+        // As far as the edge of it; and the rest of the way is down.
+        hare.swings_at(this.hook, 0.0, -900.0);
+        this.from_x = Span.hand_x;
+        this.from_y = Span.hand_y;
+        Audio.play("audio/swoop.wav", 0.8);
+        begin("reaches");
+    }
+
+    fn reaches_it() {
+        Span.part = 4.0;
+        Span.on = false;
+        this.held = true;
+        Span.across = true;
+        carry(other_side(), this.floor_y);
+        Save.set_flag("warmed_bridge", true);
+        hush();
+        Audio.play("audio/boards.wav", 1.0);
+        Audio.play("audio/known.wav", 0.7);
+        Run.shake = max(Run.shake, 0.5);
+        Effects.emit(World.find("bridge-hand"), 30.0);
+        warm_through();
+        begin("mended");
+    }
+
+    // Everything it ever lost comes back up to it; and it knows the way.
+    fn mended(before: number, dt: number) {
+        let t = this.since;
+        carry(other_side(), this.floor_y + this.up);
+        if this.doing == "mended" {
+            this.up = 0.0;
+            for i in 0..6 { if before < 0.8 + i * 0.3 && t >= 0.8 + i * 0.3 { Audio.play("audio/step-wood-" + (i % 2.0).fixed(0) + ".wav", 0.5); } }
+            if before < 2.6 && t >= 2.6 { Hud.on(World.find("hud")).own_song(); }
+            if t > 3.0 && Hare.on(World.find("hare")).decked && abs(Run.x - middle()) < 11.0 && !Run.out { this.stood += dt; } else { this.stood = 0.0; }
+            if this.stood > 0.5 {
+                Audio.play("audio/creak.wav", 0.8);
+                begin("carries");
+            }
+        } else {
+            Run.shake = max(Run.shake, 0.06);
+            this.up = 9.0 * eases(t / 3.2) * min(1.0, t / 1.4);
+            for at in [0.8, 1.6, 2.3] { if before < at && t >= at { Audio.play("audio/creak.wav", 0.5); } }
+            if t >= 2.7 && !Run.leaving {
+                Save.set_flag("carried_up", true);
+                leave_for(this.road, this.road_x, this.road_y, 0.0, 0.0);
+            }
+        }
+    }
+
+    // --- How it hangs -----------------------------------------------------------
+
+    fn hangs(dt: number) {
+        let last = POINTS_OF_IT - 1.0;
+        var pull: number = 26.0;
+        if this.held { pull = 11.0; }
+        for i in 0..POINTS_OF_IT {
+            let x = this.xs[i];
+            let y = this.ys[i];
+            this.xs[i] = x + (x - this.old_x[i]) * 0.965;
+            this.ys[i] = max(this.floor_y - 11.5, y + (y - this.old_y[i]) * 0.965 - pull * dt * dt);
+            this.old_x[i] = x;
+            this.old_y[i] = y;
+        }
+        // Whoever stands on it weighs something.
+        if this.held && Hare.on(World.find("hare")).decked {
+            for i in 1..last { this.ys[i] -= max(0.0, 1.0 - abs(this.xs[i] - Run.x) / 3.0) * 0.012; }
+        }
+        let free = !this.held && this.doing != "aims" && this.doing != "flies" && this.doing != "tries" && this.doing != "reaches";
+        for turn in 0..7 {
+            this.xs[0.0] = this_side();
+            this.ys[0.0] = this.floor_y + this.up * lifted();
+            if !free {
+                this.xs[last] = Span.hand_x;
+                this.ys[last] = Span.hand_y;
+            }
+            for i in 0..last {
+                let dx = this.xs[i + 1.0] - this.xs[i];
+                let dy = this.ys[i + 1.0] - this.ys[i];
+                let long = max(0.001, sqrt(dx * dx + dy * dy));
+                if long <= APART { continue; }
+                let much = (long - APART) / long * 0.5;
+                this.xs[i] += dx * much;
+                this.ys[i] += dy * much;
+                this.xs[i + 1.0] -= dx * much;
+                this.ys[i + 1.0] -= dy * much;
+            }
+        }
+        if free { carry(this.xs[last], this.ys[last]); }
+    }
+
+    fn lifted() -> number { if this.doing == "carries" { return 1.0; } else { return 0.0; } }
+}
+
+// One of its boards, and the rope along it. It is where the bridge has it.
+script BridgeBoard {
+    @export let number: number = 0.0;
+    var there: number = 1.0;
+    var warm: number = 0.0;
+
+    fn update(dt: number) {
+        let bridge = Bridge.on(World.find("bridge"));
+        if bridge.doing == "gone" {
+            this.transform.position.y = -400.0;
+            return;
+        }
+        let i = this.number;
+        let ax = bridge.xs[i];
+        let bx = bridge.xs[i + 1.0];
+        var ay: number = bridge.ys[i];
+        var by: number = bridge.ys[i + 1.0];
+        ay += bump_at(ax);
+        by += bump_at(bx);
+        this.transform.position.x = (ax + bx) / 2.0;
+        this.transform.position.y = (ay + by) / 2.0;
+        var turn: number = atan2(by - ay, bx - ax);
+        // The same way up, whichever end it is hung by.
+        if Span.tied_to > 0.0 { turn += 3.14159265; }
+        this.transform.rotation_z = turn;
+        var wanted: number = 1.0;
+        if !has_board(i) { wanted = 0.0; }
+        if Span.part >= 4.0 && bridge.doing == "mended" && bridge.since < 0.7 + i * 0.075 { wanted = this.there; }
+        if wanted > this.there { this.warm = 1.0; }
+        this.there = wanted;
+        this.warm = max(0.0, this.warm - dt * 0.8);
+        // What it had let go of is only rope.
+        var frame: String = "rope";
+        if this.there > 0.5 { frame = "board"; }
+        Animation.play(this.entity, frame);
+        var late: number = 0.0;
+        if Span.tears_in > 0.0 && Span.tears_in < 1.6 { late = (0.5 + 0.5 * sin(Run.clock * 26.0)) * 0.3; }
+        this.sprite.color_offset = Color(this.warm * 0.6 + late * 0.2, this.warm * 0.4 + late * 0.28, this.warm * 0.15 + late * 0.5, 0.0);
+    }
+}
+
+// The loose end of it.
+script BridgeHand {
+    fn update(dt: number) {
+        let bridge = Bridge.on(World.find("bridge"));
+        if bridge.doing == "gone" {
+            this.transform.position.y = -400.0;
+            return;
+        }
+        this.transform.position.x = Span.hand_x;
+        this.transform.position.y = Span.hand_y;
+        let last = 22.0;
+        let turn = atan2(Span.hand_y - bridge.ys[last], Span.hand_x - bridge.xs[last]);
+        this.transform.rotation_z = turn;
+        var clip: String = "fist";
+        if Span.aims || Span.flies || Span.part == 3.0 { clip = "open"; }
+        Animation.play(this.entity, clip);
+        var cold: number = 0.25;
+        if Span.aims { cold = 1.0 + sin(Run.clock * 20.0) * 0.4; }
+        if Span.flies { cold = 1.6; }
+        if Span.part >= 3.0 { cold = 0.6; }
+        this.light2d.intensity = cold;
+        if Span.part >= 3.0 { this.light2d.color = Color(1.0, 0.75, 0.45, 1.0); }
+    }
+}
+
+// What it holds on by, for now.
+script BridgeKnot {
+    var shown: number = 0.0;
+
+    fn update(dt: number) {
+        var wanted: number = 0.0;
+        if Span.knot { wanted = 1.0; }
+        this.shown += clamp(wanted - this.shown, -dt * 5.0, dt * 5.0);
+        this.sprite.tint.a = this.shown;
+        this.light2d.intensity = this.shown * (1.5 + sin(Run.clock * 6.0) * 0.5);
+        let ropes = World.find("bridge-knot-ropes");
+        ropes.sprite.tint.a = 0.0;
+        if !Span.knot { return; }
+        this.transform.position.x = Span.knot_x;
+        this.transform.position.y = Span.knot_y;
+        let beats = 1.0 + 0.09 * sin(Run.clock * 6.0);
+        this.transform.scale = Vec3(beats, beats, 1.0);
+        if Span.part < 2.0 { return; }
+        ropes.sprite.tint.a = this.shown;
+        ropes.transform.position.x = Span.knot_x;
+        ropes.transform.position.y = Span.knot_y;
+    }
+}
+
+// What fell off it, and does not know that either.
+script BridgeGrab {
+    fn update(dt: number) {
+        if !Span.grabs {
+            this.transform.position.y = -400.0;
+            return;
+        }
+        var shakes: number = 0.0;
+        if Span.grab_for < GRAB_WARNS { shakes = sin(Run.clock * 47.0) * 0.12; }
+        this.transform.position.x = Span.grab_x + shakes;
+        this.transform.position.y = Span.grab_y;
+        this.light2d.intensity = 1.3;
+    }
+}
+
+// On the road again, from one post to the next: only once it has been helped.
+script LaidBridge {
+    @export let number: number = 0.0;
+    var waits: number = 0.0;
+    var home_y: number = 0.0;
+
+    fn start() {
+        this.home_y = this.transform.position.y;
+        if !Save.flag("warmed_bridge", false) {
+            this.transform.position.y -= 400.0;
+            this.waits = -1.0;
+            return;
+        }
+        if Save.flag("laid_bridge", false) { return; }
+        // The first time, it can be seen to arrive.
+        this.waits = 0.5 + this.number * 0.35;
+        this.sprite.tint.a = 0.0;
+    }
+
+    fn update(dt: number) {
+        if this.waits <= 0.0 { return; }
+        this.waits -= dt;
+        if this.waits > 0.0 { return; }
+        this.waits = 0.0;
+        this.sprite.tint.a = 1.0;
+        Audio.play("audio/boards.wav", 0.4);
+        Effects.emit(this.entity, 18.0);
+        Save.set_flag("laid_bridge", true);
+    }
+}
+
+// The end of a rope of it. It knows when there is somebody.
+const NOTICES: number = 8.5;
+
+script Reaches {
+    @export let long: number = 4.0;
+    @export let phase: number = 0.0;
+    var turned: number = 0.0;
+    var speed: number = 0.0;
+    var sure: number = 0.0;
+
+    fn update(dt: number) {
+        let p = this.transform.position;
+        let dx = Run.x - p.x;
+        let dy = Run.y - p.y;
+        let far = sqrt(dx * dx + dy * dy);
+        let idle = sin(Run.clock * 0.9 + this.phase * 6.0) * 0.04;
+        var wanted: number = idle;
+        // It takes it a moment to be sure, and then it does not hurry.
+        if far < NOTICES && !Run.out { this.sure = min(1.0, this.sure + dt * 0.6); } else { this.sure = max(0.0, this.sure - dt * 0.35); }
+        if this.sure > 0.25 && !Save.flag("warmed_bridge", false) {
+            let toward = clamp(atan2(dx, max(0.6, -dy)), -1.35, 1.35);
+            wanted = toward * (this.sure - 0.25) * 1.33 + sin(Run.clock * 23.0 + this.phase) * 0.012;
+        }
+        let was = this.turned;
+        this.speed += ((wanted - this.turned) * 7.0 - this.speed * 4.4) * dt;
+        this.turned += this.speed * dt;
+        this.transform.rotation_z = this.turned;
+        if abs(was) < 0.3 && abs(this.turned) >= 0.3 { Audio.play("audio/creak.wav", 0.22); }
+    }
+}

@@ -404,7 +404,46 @@ def music():
                     parts.append(((turn * 48 + at + 3) * beat, struck(scale(step + 14), 0.8, 0.14)))
         return round_again(hall(mix(144 * beat + 4, *parts), 2.2, 0.34, 3800), 4.0) + wind(144 * beat, 0.3)
 
-    return dict(lesson=lesson, company=company, seen=lambda: company(0.27, True), forgotten=forgotten, house=house, road=road, wood=wood, wick=wick, warm=warm, wind=windy, north=north, caves=caves, works=works, peak=peak, under=under, green=green, lake=lake, yard=yard, tied=tied, whiteout=whiteout, covers=covers, seams=lambda: covers(0.225, 1.6), shift=shift, ashes=ashes)
+    def gorge(beat=0.86):
+        # What he whistled on his way down with the lamps, and every bit of it answered from the other side.
+        parts = []
+        for i, (at, step, long_) in enumerate(TUNE):
+            if i % 7 in (0, 1, 3, 4):
+                parts += [(at * beat, felt(scale(step), long_ * beat + 3.2, 0.62)), ((at + 1.5) * beat, struck(scale(step + 7), 3.4, 0.1))]
+        for bar in range(0, 16, 2):
+            # Something long, that is let go of slowly.
+            root = BASS[bar]
+            parts += [(bar * 3 * beat, bowed(scale(root - 14), 6 * beat + 3.5, 1.2)), ((bar * 3 + 2) * beat, bowed(scale(root - 10) * 0.995, 4 * beat + 2.0, 0.55))]
+        return round_again(hall(mix(48 * beat + 7, *parts), 5.0, 0.62, 2600), 7.0) + wind(48 * beat, 0.5, 500)
+
+    def strung(beat=0.29):
+        # The bass of it running over loose boards; and the tune, always a hand short of the note it wants.
+        parts = []
+        knock, low = tone(210, 140, 0.08, 1.8, 2), tone(120, 62, 0.16, 1.5, 2)
+        for turn in range(3):
+            for bar, root in enumerate(BASS):
+                at = (turn * 48 + bar * 3) * beat
+                parts += [(at, felt(scale(root - 14), 0.9, 1.2)), (at + 1.5 * beat, felt(scale(root - 10), 0.5, 0.5)), (at + 2 * beat, felt(scale(root - 7), 0.5, 0.6)), (at + 2.5 * beat, felt(scale(root - 10), 0.4, 0.4))]
+                parts += [(at, low * 0.8), (at + beat, knock * 0.3), (at + 1.5 * beat, knock * 0.42), (at + 2.5 * beat, knock * 0.34)]
+                if bar % 2 == 0:
+                    parts.append((at, bowed(scale(root - 7 + turn * 2), 6 * beat + 0.8, 0.8 + turn * 0.4)))
+                if bar % 4 == 3:
+                    parts += [(at + k * beat / 2, knock * (0.2 + k * 0.08)) for k in range(6)]
+            for at, step, long_ in TUNE:
+                start = (turn * 48 + at) * beat
+                parts += [(start, struck(scale(step - 1), 0.5, 0.16)), (start + 0.09, struck(scale(step), 1.3, 0.34))]
+                if turn == 2:
+                    parts.append((start, bowed(scale(step + 7), long_ * beat + 0.5, 0.5)))
+        return round_again(hall(mix(144 * beat + 4, *parts), 2.6, 0.36, 3600), 4.0) + wind(144 * beat, 0.5)
+
+    def across(beat=0.7):
+        # Then only the tune, and under it something that rises a little more each time.
+        parts = [(0, lullaby(beat, 0.95, 0.7, held=0.8))]
+        for bar in range(16):
+            parts.append((bar * 3 * beat, bowed(scale(-7 + bar % 8), 3 * beat + 1.6, 0.35 + 0.05 * (bar % 8))))
+        return round_again(hall(mix(48 * beat + 6, *parts), 4.0, 0.5), 6.0) + wind(48 * beat, 0.4, 700)
+
+    return dict(gorge=gorge, strung=strung, across=across, lesson=lesson, company=company, seen=lambda: company(0.27, True), forgotten=forgotten, house=house, road=road, wood=wood, wick=wick, warm=warm, wind=windy, north=north, caves=caves, works=works, peak=peak, under=under, green=green, lake=lake, yard=yard, tied=tied, whiteout=whiteout, covers=covers, seams=lambda: covers(0.225, 1.6), shift=shift, ashes=ashes)
 
 
 def airs():

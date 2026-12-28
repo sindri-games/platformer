@@ -2,7 +2,7 @@
 
 The fires of the valley have gone out. One hare still has embers for feet.
 
-A platformer in one connected world: seventeen areas, forty-eight hearts, seven
+A platformer in one connected world: eighteen areas, fifty-one hearts, eight
 things to find that open the way on, and a mountain that gets up. Play it at
 <https://sindri-games.github.io/platformer/>.
 
@@ -29,12 +29,12 @@ is replaced each time the game changes. A save is not shared with the browser's.
 | | Keyboard | Controller | Touch |
 | --- | --- | --- | --- |
 | Run | Arrows or A D | Left stick or D-pad | Left thumb |
-| Jump | Space | South button | Larger button |
-| Dash, once found | X, J or Shift | West button or right shoulder | The arrows button |
-| Flare, after the first fire on the road | C or L | East button or right trigger | The flame button |
-| Throw an ember, once found: tap | V or I | North button or left trigger | The lantern button |
-| Great flare, once found: up + tap | Up + V or I | Up + north button or left trigger | Thumb up + the lantern button |
-| Mend: stand still and hold | V or I | North button or left trigger | The lantern button |
+| Jump | Space | South button (A) | Larger button |
+| Dash, once found | X, J or Shift | Right trigger or bumper | The arrows button |
+| Flare, after the first fire on the road | C or L | West button (X) | The flame button |
+| Throw an ember, once found: tap | V or I | East button (B) or left trigger | The lantern button |
+| Great flare, once found: up + tap | Up + V or I | Up + east button (B) or left trigger | Thumb up + the lantern button |
+| Mend: stand still and hold | V or I | East button (B) or left trigger | The lantern button |
 | Drop through a ledge | Down + jump | Down + jump | Thumb down + jump |
 | Sleep by a fire, and let the flame out: hold | Down or S | Stick or D-pad down | Thumb down |
 | Look at what glints | Up or W | Stick or D-pad up | Thumb up |
@@ -48,7 +48,8 @@ at it.
 
 A flare is a short burst of fire, any of eight ways. It melts what is made of
 frost, lights lamps and braziers from a way off, and, aimed below at something,
-throws the hare back up. Once the hare has its dash, a flare melts ice as well.
+throws the hare back up. Ice only steams at it: that is
+for the dash, which goes straight through, and does nothing at all to what is alive.
 
 Touching ice spikes, cold water or a foe costs warmth. Every three hearts is one
 more warmth.
@@ -108,6 +109,13 @@ The door is bolted from the inside, and only a flame fits through the keyhole.
 What they leave is a small bell for the hare's own coat, which rings when there
 is something hidden near.
 
+The lamplighter's bridge broke in the middle, and it has been trying to reach the
+other side of the gorge ever since, with anything it can get hold of. What he hung
+his lamps by is down there under it, and whoever has it can swing from whatever
+once held a lamp: jump, and hold it. Let go while going up. The bridge is met by
+standing on it. It runs, it lets boards fall, and it holds on; and then it only
+wants somebody to take the other end across. After that the road is whole.
+
 A place can be warmed as well. Under Hearthwick there is a stove nobody lit;
 light it, and there is steam: the gratings over the cistern drop, the lamps catch,
 and the hoist runs up the well again, which is the short way home. Until then
@@ -160,7 +168,9 @@ where the mountain lay, First Frost, the Crossing, and the mountain. Whatever ha
 one of those over it is underground, and has a roof. Under Hearthwick is the
 Undercroft. Under Still Water is the Lake Bed, and under that the Long Drip, the
 largest room there is, which everything else below opens from: Glass Hollow at
-its foot, and the Cold Works, whose chimney comes up by the mill.
+its foot, and the Cold Works, whose chimney comes up by the mill. The Gorge is by
+itself, for now: it is down over the edge of the broken bridge on the Lamp Road,
+and there is a crack of sky over all of it.
 
 The hollow where the mountain lay still has its print in it: its ribs, with warm
 air coming up between them, and the nest it slept curled round. The last of its

@@ -28,12 +28,8 @@ shared fn met_with(x: number, y: number, half_w: number, half_h: number) -> numb
         gives_back(x, y, OF_A_FOE);
         return WARMED;
     }
-    if !hare_within(x, y, half_w, half_h) || Run.home || (Run.spared && !Run.dashing) { return NOTHING; }
-    if Run.dashing {
-        hare.rekindle_dash();
-        struck_small(x, y);
-        return WARMED;
-    }
+    if !hare_within(x, y, half_w, half_h) || Run.home || Run.spared || Run.blue { return NOTHING; }
+    // A dash is only haste: it is the flare that warms anything.
     if Run.vy < 0.5 && Run.y > y + half_h * 0.6 {
         hare.thrown(12.0, 16.0);
         struck_small(x, y);
@@ -362,7 +358,7 @@ script Sack {
             light_it(0.85);
             return;
         }
-        if !hare_within(x, y, 0.36, 0.5) || Run.home || Run.spared || Run.dashing { return; }
+        if !hare_within(x, y, 0.36, 0.5) || Run.home || Run.spared || Run.blue { return; }
         let hare = Hare.on(World.find("hare"));
         if Run.vy < 0.5 && Run.y > y + 0.35 {
             hare.thrown(12.0, 16.0);
@@ -597,7 +593,7 @@ script Pike {
         }
         Animation.play(this.entity, "leap");
         // Coming up, it takes whoever is over it along.
-        if this.since < 0.48 && hare_within(this.x, this.floor_y + up, 0.4, 1.0) && !Run.home && !Run.spared && !Run.dashing && !Run.flaring {
+        if this.since < 0.48 && hare_within(this.x, this.floor_y + up, 0.4, 1.0) && !Run.home && !Run.spared && !Run.blue && !Run.flaring {
             Hare.on(World.find("hare")).knocked(this.x);
             return;
         }
@@ -735,7 +731,7 @@ script Mirrored {
             this.transform.position.y = this.floor_y - AWAY;
             return;
         }
-        if hare_within(x, y, 0.1, 0.2) && !Run.home && !Run.spared && !Run.dashing { Hare.on(World.find("hare")).knocked(x); }
+        if hare_within(x, y, 0.1, 0.2) && !Run.home && !Run.spared && !Run.blue { Hare.on(World.find("hare")).knocked(x); }
     }
 
     on Rekindled() {
@@ -842,7 +838,7 @@ script Coat {
         } else {
             this.transform.rotation_z = 0.0;
             // Only a hug, but it has been out in the cold.
-            if t < 0.35 && hare_within(x, y, 1.0, 0.9) && !Run.home && !Run.spared && !Run.dashing { Hare.on(World.find("hare")).knocked(x); }
+            if t < 0.35 && hare_within(x, y, 1.0, 0.9) && !Run.home && !Run.spared && !Run.blue { Hare.on(World.find("hare")).knocked(x); }
             if t >= 0.8 { begin("hang"); }
         }
     }
@@ -1076,7 +1072,7 @@ script Goat {
                 return;
             }
         }
-        if !hare_within(now, y, 0.7, 0.6) || Run.home || Run.spared || Run.dashing { return; }
+        if !hare_within(now, y, 0.7, 0.6) || Run.home || Run.spared || Run.blue { return; }
         if Run.vy < 0.5 && Run.y > y + 0.5 {
             Hare.on(World.find("hare")).thrown(12.0, 16.0);
             Audio.play("audio/stomp.wav", 0.3);
@@ -1171,7 +1167,7 @@ script Hill {
             begin("curl");
             return;
         }
-        if !hare_within(now, y, 1.05, 0.75) || Run.home || Run.dashing { return; }
+        if !hare_within(now, y, 1.05, 0.75) || Run.home || Run.blue { return; }
         if Run.vy < 0.5 && Run.y > y + 0.55 {
             Hare.on(World.find("hare")).thrown(15.0, 20.0);
             Audio.play("audio/whump.wav", 0.4);
@@ -1307,7 +1303,7 @@ script Drop {
                 begin("stand");
                 return;
             }
-            if hare_within(x, this.transform.position.y - 0.3, 0.12, 0.25) && !Run.home && !Run.spared && !Run.dashing { Hare.on(World.find("hare")).knocked(x); }
+            if hare_within(x, this.transform.position.y - 0.3, 0.12, 0.25) && !Run.home && !Run.spared && !Run.blue { Hare.on(World.find("hare")).knocked(x); }
         } else {
             let how = met_with(x, this.floor_y + 0.55, 0.2, 0.5);
             if how == TRODDEN { Hare.on(World.find("hare")).knocked(x); }
@@ -1386,7 +1382,7 @@ script Snuffer {
         } else if this.doing == "clap" {
             let u = min(1.0, t / 0.13);
             this.transform.position.y = lerp(this.from, this.at.y - 0.4, u * u);
-            if hare_within(this.transform.position.x, this.transform.position.y + 0.4, 0.45, 0.5) && !Run.home && !Run.spared && !Run.dashing { Hare.on(World.find("hare")).knocked(this.transform.position.x); }
+            if hare_within(this.transform.position.x, this.transform.position.y + 0.4, 0.45, 0.5) && !Run.home && !Run.spared && !Run.blue { Hare.on(World.find("hare")).knocked(this.transform.position.x); }
             if u >= 1.0 {
                 Audio.play("audio/clang.wav", 0.3);
                 Run.shake = max(Run.shake, 0.12);
@@ -1395,7 +1391,7 @@ script Snuffer {
             }
         } else {
             // Nothing under it. It takes a while to be sure.
-            if flared(this.transform.position.x, this.transform.position.y + 0.5, 0.5, 0.6) || (t > 0.1 && hare_within(this.transform.position.x, this.transform.position.y + 0.5, 0.35, 0.5) && Run.dashing) {
+            if flared(this.transform.position.x, this.transform.position.y + 0.5, 0.5, 0.6) || (t > 0.1 && hare_within(this.transform.position.x, this.transform.position.y + 0.5, 0.35, 0.5) && Run.blue) {
                 Hare.on(World.find("hare")).off_the_flare(0.0);
                 gives_back(this.transform.position.x, this.transform.position.y + 0.5, OF_A_FOE);
                 Audio.play("audio/lamp.wav", 0.5);

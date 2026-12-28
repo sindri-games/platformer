@@ -53,7 +53,7 @@ shared fn they_would_come() -> bool {
 
 // Which way the hare is thrown: never off the edge of what there is to stand on.
 shared fn strikes(from: number) {
-    if Run.spared || Run.dashing || Run.home { return; }
+    if Run.spared || Run.blue || Run.home { return; }
     var side: number = from;
     if Run.x > Vigil.right - 3.5 { side = Run.x + 1.0; }
     if Run.x < Vigil.left + 3.5 { side = Run.x - 1.0; }

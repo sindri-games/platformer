@@ -14,6 +14,7 @@ const ALL: Found = Found {
     blue: false,
     throw: false,
     great: false,
+    hook: false,
     wicks: false,
     fires: false,
     lit: false,

@@ -77,9 +77,9 @@ def bindings():
         {"name": "run", "kind": "axis", "bindings": [axis("key.ArrowLeft", "key.ArrowRight"), axis("key.A", "key.D"), "gamepad.axis.left_x", axis("gamepad.dpad_left", "gamepad.dpad_right")]},
         {"name": "look", "kind": "axis", "bindings": [axis("key.ArrowDown", "key.ArrowUp"), axis("key.S", "key.W"), axis("gamepad.dpad_down", "gamepad.dpad_up"), axis("gamepad.axis.left_y", "gamepad.dpad_up")]},
         {"name": "jump", "kind": "button", "bindings": ["key.Space", "key.Z", "key.K", "gamepad.south"]},
-        {"name": "dash", "kind": "button", "bindings": ["key.X", "key.J", "key.ShiftLeft", "key.ShiftRight", "gamepad.west", "gamepad.right_bumper"]},
-        {"name": "flare", "kind": "button", "bindings": ["key.C", "key.L", "gamepad.east", "gamepad.right_trigger"]},
-        {"name": "lantern", "kind": "button", "bindings": ["key.V", "key.I", "gamepad.north", "gamepad.left_trigger"]},
+        {"name": "dash", "kind": "button", "bindings": ["key.X", "key.J", "key.ShiftLeft", "key.ShiftRight", "gamepad.right_trigger", "gamepad.right_bumper"]},
+        {"name": "flare", "kind": "button", "bindings": ["key.C", "key.L", "gamepad.west"]},
+        {"name": "lantern", "kind": "button", "bindings": ["key.V", "key.I", "gamepad.east", "gamepad.left_trigger"]},
         {"name": "back", "kind": "button", "bindings": ["key.Escape", "key.P", "gamepad.start"]},
         {"name": "map", "kind": "button", "bindings": ["key.M", "key.Tab", "gamepad.select"]},
     ]}}
@@ -136,6 +136,9 @@ def hare(level):
                          **flecks(glow=True, speed=2.2, lifetime=0.45, gravity=[0, -2], shape_size=[0.12, 0.12], size=0.2, layer=6), **script("throw", "Thrown")}, x, y),
         thing("great-flare", {**sprite("white.png", 10, 10, 7, unlit=True, tint=[1, 1, 1, 0], shader="shaders/great.wgsl", shader_params=[1, 3.4, 0, 0]), **light(WARM, 0, 13), **flecks(glow=True, max=80, speed=11, lifetime=0.8, drag=2.5, gravity=[0, 2], size=0.26), **script("throw", "GreatFlare")}, x, y),
         thing("lookout", script("view", "Lookout"), x, y),
+        # The lamplighter's hook, when it has found one: `hook.decay`.
+        thing("hook-line", {**sprite("hook-pole.png", 1, 3 * PX, 5, unlit=True, tint=[1, 1, 1, 0]), **script("hook", "HookLine")}, 0, -400),
+        thing("hook-claw", sprite("hook-claw.png", 12 * PX, 14 * PX, 6, oy=-2 * PX, unlit=True, tint=[1, 1, 1, 0]), 0, -400),
     ]
     cold = {key: v for key, v in poses.items() if not key.startswith(("spent-", "blue-"))}
     out += [
