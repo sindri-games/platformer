@@ -85,6 +85,8 @@ fn the_last_of_seven_fires_brings_the_mountain_down_to_the_crossing() {
     let lit = ["hearth_11", "hearth_3", "hearth_4", "hearth_5", "hearth_6"];
     let mut before: Vec<_> = lit.iter().map(|key| (*key, Flag(true))).collect();
     before.push(("woken", Flag(true)));
+    // They came at the fourth: see `the_night_they_come.rs`.
+    before.push(("shushed", Flag(true)));
     run.saved_before(&before);
     run.wait(0.3);
     let to_the_hearth = |run: &mut Run| {

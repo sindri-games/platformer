@@ -91,6 +91,9 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | eye-lids | 96×64 | 6 × 1: lid-0 to 5 | size | The Crossing, The Last Hearth, The Long Watch, the ending page | six frames, from shut to open, of the left one: the other is it turned round |
 | finch | 26×22 | 7 × 1: sit, peck, doze, fly-0 to 3 | frames | The Crossing, Glass Hollow, The Long Drip, The Icebound Mill, 4 more | **by hand**  |
 | flare | 40×40 | 4 × 1: burn-0 to 3 | frames | every area | **by hand**  |
+| forgotten | 96×96 | 10 × 1: stand-0 to 2, draw-0 to 1, reach-0 to 1, spent-0 to 1, fall-0 | frames | The Crossing, Glass Hollow, The Long Drip, Cold Works, 2 more |  |
+| forgotten-arm | 48×192 | 2 × 1: over-0, down-0 | frames | The Crossing, Glass Hollow, The Long Drip, Cold Works, 2 more |  |
+| forgotten-tall | 192×176 | 6 × 1: loom-0 to 1, bow-0 to 1, blow-0, hurt-0 | frames | The Crossing, Glass Hollow, The Long Drip, Cold Works, 2 more |  |
 | frostling | 22×20 | 4 × 1: walk-0 to 3 | frames | First Frost, The Crossing, Glass Hollow, Cold Works, 2 more | **by hand**  |
 | gifts | 24×24 | 4 × 1: dash, claws, spark, coat | frames | First Frost, The Long Drip, Cold Works, The Undercroft | **by hand**  |
 | goat | 40×34 | 6 × 1: stand-0, paw-0 to 1, charge-0 to 1, skid-0 | frames | The Last Hearth | **by hand**  |
@@ -282,6 +285,22 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 
 | Picture | One frame | Frames | Keeps | Seen in | |
 |---|---|---|---|---|---|
+| awake-baker | 56×66 | 1 | frames | The Crossing, The Long Drip, Cold Works, The Lake Bed |  |
+| awake-bucket | 56×66 | 1 | frames | The Crossing, Glass Hollow, The Long Drip, Cold Works, 2 more |  |
+| awake-child-shush | 56×66 | 1 | frames | The Crossing, Glass Hollow, The Long Drip, Cold Works, 2 more |  |
+| awake-child-sit | 56×66 | 1 | frames | The Crossing, Glass Hollow, The Long Drip, Cold Works, 2 more |  |
+| awake-child-stand | 56×66 | 1 | frames | The Crossing, Glass Hollow, The Long Drip, Cold Works, 2 more |  |
+| awake-child-wave | 56×66 | 1 | frames | The Crossing, Glass Hollow, The Long Drip, Cold Works, 2 more |  |
+| awake-couple | 56×66 | 1 | frames | The Crossing, Glass Hollow, The Long Drip, Cold Works, 2 more |  |
+| awake-lamplighter | 56×66 | 1 | frames | The Crossing, Glass Hollow, The Long Drip, Cold Works, 2 more |  |
+| awake-look-up | 56×66 | 1 | frames | The Crossing, Glass Hollow, The Long Drip, Cold Works, 2 more |  |
+| awake-ringer-stand | 56×66 | 1 | frames | The Crossing, Glass Hollow, The Long Drip, Cold Works, 2 more |  |
+| awake-shush | 56×66 | 1 | frames | The Crossing, Glass Hollow, The Long Drip, Cold Works, 2 more |  |
+| awake-teacher | 56×66 | 1 | frames | The Crossing, Glass Hollow, The Long Drip, Cold Works, 2 more |  |
+| awake-walk-bundle | 56×66 | 1 | frames | The Crossing, Glass Hollow, The Long Drip, Cold Works, 2 more |  |
+| awake-walk-hand | 56×66 | 1 | frames | The Crossing, The Long Drip, Cold Works, The Icebound Mill, 1 more |  |
+| awake-walk-stick | 56×66 | 1 | frames | The Crossing, Glass Hollow, The Long Drip, Cold Works, 2 more |  |
+| awake-watcher | 56×66 | 1 | frames | The Crossing, Glass Hollow, The Long Drip, Cold Works, 2 more |  |
 | bars-grate-2x3 | 32×48 | 1 | frames | First Frost, The Crossing, Glass Hollow, The Long Drip, 3 more | **by hand**  |
 | bars-grate-3x2 | 48×32 | 1 | frames | The Bell Wood, The Undercroft | **by hand**  |
 | bars-stove-2x2 | 32×32 | 1 | frames | The Keeper's House, Hearthwick | **by hand**  |
@@ -374,32 +393,32 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | resting | 896×400 | 1 | size | The Crossing, the ending page | **by hand** its eyes open at 218,288 and 366,288 |
 | seam | 16×8 | 1 | frames | The Undercroft | **by hand**  |
 | seep | 512×512 | 1 | frames | First Frost, The Crossing, The Long Drip, Cold Works, 10 more |  |
-| shade-baker | 56×66 | 1 | frames | The Icebound Mill, The Last Hearth, Hearthwick | greys only: a shader makes it light |
-| shade-bucket | 56×66 | 1 | frames | First Frost, Hearthwick, The Undercroft | greys only: a shader makes it light |
+| shade-baker | 56×66 | 1 | frames | The Crossing, The Long Drip, Cold Works, The Icebound Mill, 3 more | greys only: a shader makes it light |
+| shade-bucket | 56×66 | 1 | frames | First Frost, The Crossing, Glass Hollow, The Long Drip, 5 more | greys only: a shader makes it light |
 | shade-cart-pull | 56×66 | 1 | frames | Cold Works, The Lamp Road | greys only: a shader makes it light |
 | shade-cart-push | 56×66 | 1 | frames | First Frost, Glass Hollow, Cold Works, The Lamp Road | greys only: a shader makes it light |
 | shade-child-shush | 56×66 | 1 | frames | The Bell Wood | greys only: a shader makes it light |
-| shade-child-sit | 56×66 | 1 | frames | First Frost, Cold Works, The Last Hearth, The Lamp Road, 5 more | greys only: a shader makes it light |
+| shade-child-sit | 56×66 | 1 | frames | First Frost, The Crossing, Glass Hollow, The Long Drip, 9 more | greys only: a shader makes it light |
 | shade-child-sleep | 56×66 | 1 | frames | The Keeper's House, The Undercroft | greys only: a shader makes it light |
-| shade-child-stand | 56×66 | 1 | frames | First Frost, The Last Hearth, The Bell Wood, Hearthwick, 2 more | greys only: a shader makes it light |
+| shade-child-stand | 56×66 | 1 | frames | First Frost, The Crossing, Glass Hollow, The Long Drip, 8 more | greys only: a shader makes it light |
 | shade-child-wave | 56×66 | 1 | frames | The Last Hearth, The Lamp Road, The Bell Wood, Hearthwick, 1 more | greys only: a shader makes it light |
-| shade-couple | 56×66 | 1 | frames | First Frost, The Crossing, Cold Works, The Last Hearth, 6 more | greys only: a shader makes it light |
+| shade-couple | 56×66 | 1 | frames | First Frost, The Crossing, Glass Hollow, The Long Drip, 10 more | greys only: a shader makes it light |
 | shade-keeper-kneel | 56×66 | 1 | frames | First Frost, The Last Hearth, The Keeper's House, Hearthwick, 1 more | greys only: a shader makes it light |
 | shade-keeper-stand | 56×66 | 1 | frames | First Frost, The Crossing, The Keeper's House, Hearthwick, 1 more | greys only: a shader makes it light |
 | shade-keeper-window | 56×66 | 1 | frames | First Frost, The Keeper's House | greys only: a shader makes it light |
 | shade-keeper-work | 56×66 | 1 | frames | Cold Works, The Keeper's House | greys only: a shader makes it light |
-| shade-lamplighter | 56×66 | 1 | frames | The Last Hearth, The Lamp Road, Still Water | greys only: a shader makes it light |
+| shade-lamplighter | 56×66 | 1 | frames | The Crossing, Glass Hollow, The Long Drip, Cold Works, 5 more | greys only: a shader makes it light |
 | shade-listen | 56×66 | 1 | frames | The Last Hearth, The Bell Wood | greys only: a shader makes it light |
 | shade-look-up | 56×66 | 1 | frames | First Frost, The Icebound Mill, The Bell Wood, Hearthwick, 2 more | greys only: a shader makes it light |
 | shade-ringer | 56×66 | 1 | frames | The Bell Wood, Hearthwick | greys only: a shader makes it light |
-| shade-ringer-stand | 56×66 | 1 | frames | Cold Works, The Last Hearth, Hearthwick, The Undercroft | greys only: a shader makes it light |
+| shade-ringer-stand | 56×66 | 1 | frames | The Crossing, Glass Hollow, The Long Drip, Cold Works, 5 more | greys only: a shader makes it light |
 | shade-shush | 56×66 | 1 | frames | The Bell Wood, Hearthwick, The Undercroft, The Lake Bed | greys only: a shader makes it light |
-| shade-teacher | 56×66 | 1 | frames | The Last Hearth, Hearthwick, The Undercroft | greys only: a shader makes it light |
+| shade-teacher | 56×66 | 1 | frames | The Crossing, Glass Hollow, The Long Drip, Cold Works, 5 more | greys only: a shader makes it light |
 | shade-tie-bell | 56×66 | 1 | frames | The Bell Wood | greys only: a shader makes it light |
-| shade-walk-bundle | 56×66 | 1 | frames | The Lamp Road, The Undercroft, Still Water | greys only: a shader makes it light |
-| shade-walk-hand | 56×66 | 1 | frames | The Lamp Road, The Long Watch, The Undercroft, Where It Lay, 1 more | greys only: a shader makes it light |
-| shade-walk-stick | 56×66 | 1 | frames | Glass Hollow, The Last Hearth, The Lamp Road, Hearthwick, 2 more | greys only: a shader makes it light |
-| shade-watcher | 56×66 | 1 | frames | The Last Hearth, The Long Watch | greys only: a shader makes it light |
+| shade-walk-bundle | 56×66 | 1 | frames | The Crossing, Glass Hollow, The Long Drip, Cold Works, 5 more | greys only: a shader makes it light |
+| shade-walk-hand | 56×66 | 1 | frames | The Crossing, The Long Drip, Cold Works, The Icebound Mill, 6 more | greys only: a shader makes it light |
+| shade-walk-stick | 56×66 | 1 | frames | The Crossing, Glass Hollow, The Long Drip, Cold Works, 7 more | greys only: a shader makes it light |
+| shade-watcher | 56×66 | 1 | frames | The Crossing, Glass Hollow, The Long Drip, Cold Works, 4 more | greys only: a shader makes it light |
 | shovel-hung | 14×56 | 1 | frames | Cold Works | **by hand**  |
 | slab | 48×14 | 1 | size | Cold Works, The Lamp Road, Hearthwick, The Undercroft | **by hand**  |
 | speck-flake | 8×8 | 1 | shape |  | tinted by what lets it go |

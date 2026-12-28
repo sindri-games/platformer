@@ -319,7 +319,8 @@ script Keepsake {
         let p = this.transform.position;
         this.transform.position.y = this.home_y + sin(Run.clock * 1.8) * 0.06;
         this.light2d.intensity = 0.55 + sin(Run.clock * 2.6) * 0.25;
-        if !Run.grounded || !hare_within(p.x, this.home_y, 0.35, 0.7) { return; }
+        // There is no reading by no light.
+        if Vigil.on || !Run.grounded || !hare_within(p.x, this.home_y, 0.35, 0.7) { return; }
         this.got = true;
         Save.set_flag(saved("keep", this.kind), true);
         Audio.play("audio/keepsake.wav", 0.55);

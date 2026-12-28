@@ -51,6 +51,8 @@ fn the_mountain_is_by_the_crossing_once_it_is_said_to_be() {
     let open = |lit: &[&'static str]| {
         let mut run = Run::open_area("crossing", [30.5, 40.44, 0.0, 0.0], ALL).unwrap();
         run.saved_before(&flags(lit));
+        // They came at the fourth: see `the_night_they_come.rs`.
+        run.saved_before(&flags(&["shushed"]));
         run.wait(0.5);
         run
     };

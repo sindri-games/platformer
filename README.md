@@ -107,6 +107,14 @@ That dash is only flame: it goes through bars, gratings and stove doors, and
 through anything that would have hurt. It takes a moment to come back, and the
 feet are blue when it has. There are places nothing else gets into.
 
+One night they come. It is at the fourth of the great hearths, whichever that is:
+everybody who used to live here, out of the dark, to stand round the fire. They
+have never had faces, and now they have, and they are looking at the hare. Then
+one of them says hush, and they blow it out, all of them, as they did once before.
+What stands behind them when they have gone is somebody nobody remembers. A flare
+is enough to know one of them again, once it has reached and has nothing left. The
+tall one wants the last of the coals, and bends down to them to get it.
+
 The last of it is the mountain itself, which is climbed while it sleeps. It
 breathes, all of it at once: out, and its clefts lift a hare and the ground
 comes up; in, and they draw it down. Now and then it dreams, and the cold comes

@@ -68,6 +68,11 @@ script Shade {
             reach *= 1.0 - this.before;
             plain *= 1.0 - this.before;
         }
+        // Tonight they are all at the fire.
+        if Vigil.on || Vigil.dark > 0.0 {
+            reach = 0.0;
+            plain = 0.0;
+        }
         if this.walks != 0.0 {
             // Off along the road, and round again: the same night, always.
             if !this.sees { this.walked += dt * 0.09; }

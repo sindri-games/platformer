@@ -694,6 +694,73 @@ BARE = ("meadow", "undercroft", "lake")  # where no snow lies on anything
 MOUTH = {1: 0.35, 2: 0.7, 3: 1.55, 5: 0.0, 6: 0.0, 7: 1.75}  # how high in each hearth its fire burns
 
 
+# Who comes to the fourth of the great hearths, from the fire outward: each as a memory, and what else it is
+# seen doing once it has a face, from when until when. The times are those of `vigil.decay`.
+FRONT = [("child-stand", [("child-stand", 6.6, 8.4), ("child-wave", 8.3, 10.5), ("child-stand", 10.4, 12.6), ("child-shush", 12.5, 14.6)]), ("walk-stick", [("walk-stick", 7.8, 12.0), ("shush", 11.8, 14.9)]),
+         ("ringer-stand", [("ringer-stand", 8.0, 10.9), ("look-up", 10.8, 12.8), ("ringer-stand", 12.7, 15.0)]), ("child-sit", [("child-sit", 8.1, 15.2)]), ("couple", [("couple", 8.3, 15.4)]),
+         ("lamplighter", [("lamplighter", 8.5, 15.5)]), ("walk-hand", [("walk-hand", 8.6, 15.7)]), ("baker", [("baker", 8.8, 15.9)])]
+BEHIND = [("teacher", [("teacher", 8.9, 15.0)]), ("bucket", [("bucket", 9.0, 15.2)]), ("watcher", [("watcher", 9.2, 15.4)]), ("walk-bundle", [("walk-bundle", 9.3, 15.6)])]
+AWAKE = sorted({kind for _, seen in FRONT + BEHIND for kind, _, _ in seen})
+HEAR_OF = 10  # how far to either side of the fire they stand, or any of it goes on
+
+
+def floor_by(level, x, y):
+    """How far there is to stand on, either way from a hearth."""
+    def stands(i):
+        row = level.height - 1 - int(y)
+        return 0 <= i < level.width and level.rows[row][i] not in "#%|^v<>" and level.rows[row + 1][i] in "#%="
+    left = right = int(x)
+    while stands(left - 1) and x - left < HEAR_OF:
+        left -= 1
+    while stands(right + 1) and right - x < HEAR_OF:
+        right += 1
+    return left, right + 1
+
+
+def vigil(level, x, y):
+    """The night they come to the fire: see `vigil.decay`."""
+    left, right = floor_by(level, x, y)
+    # All of it is switched off, but for what waits for it.
+    night = lambda name, parts, at_x, at_y, **more: thing(name, parts, at_x, at_y, parent="night", **more)  # noqa: E731
+    room = lambda off: left + 0.7 <= x + off <= right - 0.7  # noqa: E731
+    front = [o for k in range(8) for o in (-2.0 - k * 1.55, 2.0 + k * 1.55) if room(o)][: len(FRONT)]
+    back = [o for k in range(6) for o in (2.8 + k * 1.55, -2.8 - k * 1.55) if room(o)][: len(BEHIND)]
+    dark = dict(unlit=True, shader="shaders/shade.wgsl", shader_params=[0, 0, 0, 0])
+    out = [thing("vigil", script("vigil", "Keeping", left=left, right=right), x, y), thing("night", {}, off=True),
+           night("snuffed", {**sprite("white.png", 100, 64, 13, unlit=True, shader="shaders/snuffed.wgsl", shader_params=[0, 0, 5, 9], tint=[1, 1, 1, 0]), **script("vigil", "Snuffed")}, x, y)]
+
+    def person(name, texture, off, dim=1.0, **more):
+        look = {**dark, "shader": "shaders/woken.wgsl"} if more.get("faced") else dark
+        out.append(night(name, {**sprite(texture, 3.5, 4.125, 4 if dim == 1 else 3, oy=4.125 / 2 - PX, **look), **script("vigil", "Comer", dim=dim, **more)}, round(x + off, 3), y, sx=-1 if off > 0 else 1))
+
+    for row, dim, places, first in ((FRONT, 1.0, front, 0), (BEHIND, 0.6, back, len(FRONT))):
+        for i, ((kind, seen), off) in enumerate(zip(row, places)):
+            rank = first + i
+            begins = round(1.2 + i * 0.45 if not first else 3.4 + i * 0.4, 2)
+            person(f"comer-{rank}", f"shade-{kind}.png", off, dim, rank=rank, **{"from": begins}, to=seen[0][1] + 0.3)
+            last = (round(1.6 + rank * 0.13, 2), round(5.4 + (len(FRONT) + len(BEHIND) - rank) * 0.1, 2))
+            for k, (what, a, b) in enumerate(seen):
+                again = dict(last_from=last[0], last_to=last[1]) if k == 0 else {}
+                if rank == 0:  # the first of them to come is the last to go
+                    again = dict(last_from=1.6, last_to=3.3) if k == 0 else dict(last_from=3.1, last_to=7.9) if k == 1 else {}
+                person(f"comer-{rank}-{k}", f"awake-{what}.png", off, dim, rank=rank, **{"from": a}, to=b, faced=True, **again)
+    cold = dict(unlit=True, shader="shaders/forgotten.wgsl", shader_params=[0, 0, 0, 0])
+    snow = flecks("speck-puff", glow=True, max=80, speed=5, offset=[0, 1.6], lifetime=1.0, gravity=[0, -2], colors=DUST)
+    still = lambda *names: {n.rsplit("-", 1)[0]: ([n], 1) for n in names}  # noqa: E731
+    moves = {"stand": (["stand-0", "stand-1", "stand-2", "stand-1"], 0.34), "draw": (["draw-0", "draw-1"], 0.2), "reach": (["reach-0", "reach-1"], 0.06), "spent": (["spent-0", "spent-1"], 0.3), **still("fall-0")}
+    for i in range(5):
+        kind, seen = FRONT[i + 1]
+        behind = round(x + (front[i + 1] if i + 1 < len(front) else front[-1]), 3)
+        out.append(night(f"forgotten-{i}", {**sprite("forgotten.png#stand-0", 6, 6, 14, oy=3, **cold), **clips("stand", **moves), **snow, **script("forgotten", "Forgotten", number=i, behind=behind)}, behind, -400))
+        out.append(night(f"known-{i}", {**sprite(f"awake-{seen[0][0]}.png", 3.5, 4.125, 14, oy=4.125 / 2 - PX, **{**dark, "shader": "shaders/woken.wgsl"}), **script("forgotten", "Known")}, x, -400))
+    out.append(night("hollow", {**sprite("forgotten-tall.png#loom-0", 12, 11, 14, oy=5.5, **cold), **clips("loom", loom=(["loom-0", "loom-1"], 0.8), bow=(["bow-0", "bow-1"], 0.7), **still("blow-0", "hurt-0")), **flecks("speck-puff", glow=True, max=160, speed=9, offset=[0, 3], shape_size=[2, 2], lifetime=1.6, gravity=[0, -2], colors=DUST),
+                                **script("forgotten", "Hollow")}, x, -400))
+    for i in range(2):
+        out.append(night(f"forgotten-arm-{i}", {**sprite("forgotten-arm.png#over-0", 3, 12, 14, oy=6, **cold), **clips("over", **still("over-0", "down-0")), **flecks("speck-puff", glow=True, max=40, speed=5, offset=[0, 0.2], lifetime=0.8, gravity=[0, -6], colors=DUST),
+                                              **script("forgotten", "Arm")}, x, -400))
+    return out
+
+
 def homes(level):
     out = []
     for f in level.fires:
@@ -705,6 +772,8 @@ def homes(level):
         x, y = level.hearth
         out.append(thing("hearth", {**sprite("hearth.png#cold", 4, 4, 2, oy=1.47), **clips("cold", cold=(["cold"], 1), lit=([f"lit-{k}" for k in range(4)], 0.1)),
                                     **light(WARM, 0, 12, 0.5, 2.2), **script("things", "Hearth", key=f"hearth_{level.number}", last=level.slug == LAST), **flecks(glow=True, max=90, speed=9, offset=[0, 0.4], lifetime=1.3)}, x, y))
+        if level.slug != LAST:
+            out += vigil(level, x, y - 0.5)
     elif level.hearth:
         x, y = level.hearth
         out.append(thing("hearth", {**sprite("hearth.png#cold", 5, 5, 2, oy=1.97), **clips("cold", cold=(["cold"], 1), lit=([f"lit-{k}" for k in range(4)], 0.1)), **light(WARM, 0, 13, 0.8, 2.4),

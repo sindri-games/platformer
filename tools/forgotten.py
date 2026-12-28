@@ -1,0 +1,112 @@
+"""The ones nobody remembers: what stands behind the people when they have gone out.
+
+They are the shape of somebody, with nobody in it: a hole in the light with a
+pale edge, a smooth plate where there was a face, and arms that have been let
+grow. The tall one is the same, and is what all of them come from.
+"""
+
+import numpy as np
+
+from pixels import blank, paste
+
+WIDE, TALL = 96, 96  # six tiles either way
+BIG_WIDE, BIG_TALL = 192, 176  # twelve, and eleven
+ARM_WIDE, ARM_TALL = 48, 192
+
+DARK, DEEP, EDGE, PLATE, PLATE_LOW = (7, 8, 17), (15, 17, 33), (176, 196, 222), (232, 238, 246), (150, 166, 196)
+
+
+def shape(wide, tall, limbs, plate=None, frays=10, seed=1):
+    """Made of limbs, each (x, y, x, y, how thick at one end, and at the other), from the middle of the foot of it."""
+    v, u = np.mgrid[0:tall, 0:wide]
+    x, y = u + 0.5 - wide / 2, tall - v - 0.5
+    rng = np.random.default_rng(seed)
+    inside = np.zeros((tall, wide), bool)
+    for ax, ay, bx, by, ra, rb in limbs:
+        dx, dy = bx - ax, by - ay
+        along = np.clip(((x - ax) * dx + (y - ay) * dy) / max(dx * dx + dy * dy, 1e-6), 0, 1)
+        inside |= np.hypot(x - ax - along * dx, y - ay - along * dy) < ra + (rb - ra) * along
+    # What it stands in has eaten into it.
+    column = np.repeat(rng.random(wide // 3 + 1), 3)[:wide] * frays
+    inside &= y > column
+    image = blank(wide, tall)
+    near = np.pad(inside, 1)
+    rim = inside & ~(near[:-2, 1:-1] & near[2:, 1:-1] & near[1:-1, :-2] & near[1:-1, 2:])
+    fold = np.sin(x * 0.55 + y * 0.12 + seed) > 0.72
+    image[inside] = (*DARK, 255)
+    image[inside & fold & (y > frays)] = (*DEEP, 255)
+    low = np.clip(y / max(frays * 2.2, 1), 0, 1)
+    image[rim & (rng.random(rim.shape) < 0.25 + 0.75 * low)] = (*EDGE, 255)
+    if plate:
+        px, py, rx, ry = plate
+        r = ((x - px) / rx) ** 2 + ((y - py) / ry) ** 2
+        image[r <= 1] = (*PLATE_LOW, 255)
+        image[((x - px + rx * 0.14) / (rx * 0.86)) ** 2 + ((y - py - ry * 0.12) / (ry * 0.86)) ** 2 <= 1] = (*PLATE, 255)
+    return image
+
+
+def standing(sway, seed):
+    s = sway
+    return shape(WIDE, TALL, [(0, 0, s, 44, 9, 6.5), (s, 44, s * 1.6, 50, 8, 3), (s * 1.6, 55, s * 1.8, 61, 5.4, 5), (s - 6, 45, -10 + s, 26, 2.4, 1.8), (-10 + s, 26, -9 + s * 0.5, 7, 1.8, 1.2),
+                              (s + 6, 45, 10 + s, 27, 2.4, 1.8), (10 + s, 27, 11 + s * 0.4, 8, 1.8, 1.2)], (s * 1.7 + 1.4, 58, 3.7, 5), 12, seed)
+
+
+def drawing(back, seed):
+    """Facing right, and leaning away from it, with an arm drawn back."""
+    b = back
+    return shape(WIDE, TALL, [(-2, 0, -8 - b, 40, 10, 7), (-8 - b, 40, -9 - b, 47, 8, 3), (-8 - b, 50, -6 - b, 56, 5.4, 5), (-13 - b, 42, -27 - b, 50, 2.6, 2), (-27 - b, 50, -36 - b, 38, 2, 1.2),
+                              (-3 - b, 41, 9, 36, 2.6, 2), (9, 36, 20, 41, 2, 1.1)], (-4.4 - b, 53, 3.6, 5), 12, seed)
+
+
+def reaching(long_, seed):
+    """All of it goes into the one arm."""
+    return shape(WIDE, TALL, [(-40, 12, -8, 17, 1.5, 7), (-34, 22, -6, 20, 1, 6), (-8, 17, 9, 17, 8, 5), (9, 18, long_, 14, 3, 1.4), (6, 12, long_ - 9, 7, 2.4, 1), (10, 21, 17, 22, 5, 5)], (19, 21.5, 3.6, 4.8), 2, seed)
+
+
+def bent(low, seed):
+    """There is nothing left in it for a while."""
+    return shape(WIDE, TALL, [(-9, 0, -5, 26 - low, 9, 8), (-5, 26 - low, 6, 32 - low * 1.5, 8, 5), (9, 30 - low * 2, 13, 27 - low * 2, 5.2, 5), (2, 28 - low, 10, 9, 2.4, 1.6), (10, 9, 19, 3, 1.6, 1.2), (-6, 26 - low, 2, 8, 2.4, 1.4)],
+                 (15, 25.5 - low * 2, 3.6, 4.8), 7, seed)
+
+
+def falling(seed):
+    return shape(WIDE, TALL, [(0, 30, 0, 84, 7, 1), (0, 26, 0, 36, 6, 7), (-4, 30, -5, 4, 2.4, 1.2), (4, 30, 6, 7, 2.4, 1.2), (0, 19, 0, 25, 5, 5), (-5, 50, -10, 78, 1.8, 0.8), (5, 50, 8, 74, 1.8, 0.8)], (0, 20, 3.7, 5), 0, seed)
+
+
+def looming(sway, seed):
+    s = sway
+    return shape(BIG_WIDE, BIG_TALL, [(0, 0, s, 96, 30, 22), (s, 96, s, 122, 30, 13), (s, 126, s * 1.5, 134, 7, 7), (s * 1.6, 145, s * 1.8, 153, 13, 11), (-24 + s, 112, -52, 70, 7, 4.5), (-52, 70, -44, 14, 4.5, 2.5), (24 + s, 112, 52, 70, 7, 4.5), (52, 70, 46, 16, 4.5, 2.5)],
+                 (s * 1.8, 147, 9.5, 13), 26, seed)
+
+
+def bowing(low, open_, seed):
+    """Down over the fire, facing right: as if to say something to it."""
+    y = low
+    return shape(BIG_WIDE, BIG_TALL, [(-46, 0, -44, 66, 28, 24), (-44, 66, -20, 78, 26, 16), (-20, 78, 4, 58 + y, 14, 7), (12, 44 + y, 18, 36 + y, 13, 11), (-40, 76, -66, 44, 6, 4), (-66, 44, -58, 6, 4, 2.4), (-22, 74, -6, 34, 6, 4), (-6, 34, 2, 5, 4, 2.4)],
+                 (20 + open_, 38 + y, 10 + open_, 12), 24, seed)
+
+
+def arm(open_, seed):
+    """Down from above, with a hand on it like a rake."""
+    o = open_
+    fingers = [(k * 1.2, 22, k * (2.6 + o * 0.5), 10, 3, 2.2) for k in (-3, -1, 1, 3)] + [(k * (2.6 + o * 0.5), 10, k * (2.4 + o * 0.9), 0, 2.2, 1) for k in (-3, -1, 1, 3)]
+    return shape(ARM_WIDE, ARM_TALL, [(0, 30, 2, 110, 5, 7), (2, 110, 0, 200, 7, 9), (0, 32, 0, 22, 5, 7), *fingers], None, 0, seed)
+
+
+def row(made):
+    out = blank(sum(i.shape[1] for i in made), made[0].shape[0])
+    x = 0
+    for image in made:
+        paste(out, image, x, 0)
+        x += image.shape[1]
+    return out
+
+
+NAMES = ["stand-0", "stand-1", "stand-2", "draw-0", "draw-1", "reach-0", "reach-1", "spent-0", "spent-1", "fall-0"]
+BIG_NAMES = ["loom-0", "loom-1", "bow-0", "bow-1", "blow-0", "hurt-0"]
+
+
+def pictures():
+    small = [standing(-1.5, 1), standing(0, 2), standing(1.5, 3), drawing(0, 4), drawing(4, 5), reaching(41, 6), reaching(46, 7), bent(0, 8), bent(3, 9), falling(10)]
+    big = [looming(-2, 11), looming(2, 12), bowing(0, 0, 13), bowing(-3, 1, 14), bowing(-6, 4, 15), looming(9, 16)]
+    return {}, {"forgotten": (row(small), NAMES), "forgotten-tall": (row(big), BIG_NAMES), "forgotten-arm": (row([arm(0, 17), arm(4, 18)]), ["over-0", "down-0"])}

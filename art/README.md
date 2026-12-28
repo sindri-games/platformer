@@ -94,8 +94,10 @@ the areas are numbered there.
 
     --steps "save:found_dash=true save:hearth_6=true place:hare=61,6.43 wait:9 shot:lit"
 
-## `awake/`: for later
+## `awake/`: when they look back
 
-The people of the memories, with faces. The game does not use these yet, and the
-build does not look here. Everywhere they are only remembered they stay blank:
-that is what is lonely about them. These are for when they look back.
+The people of the memories, with faces. Everywhere they are only remembered they
+stay blank: that is what is lonely about them. These are for the one night they
+come to the fire and see who is there: `FRONT` and `BEHIND` in `tools/areas.py`
+say who comes, and `shaders/woken.wgsl` lights them from the side the fire is on.
+Greys, as ever, 56 by 66, feet on the bottom edge.

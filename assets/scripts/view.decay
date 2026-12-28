@@ -58,7 +58,7 @@ script Hint {
         if this.when != "" && !Save.flag(this.when, false) { return; }
         // Nobody who has come this far has to be told how to walk.
         if (this.action == "run" || this.action == "jump" || this.action == "look") && Run.can_dash { return; }
-        if abs(Run.x - p.x) < 5.5 && abs(Run.y - p.y) < 6.0 && !Run.reading { wanted = 1.0; }
+        if abs(Run.x - p.x) < 5.5 && abs(Run.y - p.y) < 6.0 && !Run.reading && !Vigil.on { wanted = 1.0; }
         this.shown = lerp(this.shown, wanted, 1.0 - exp(-7.0 * dt));
         // It is written out as the hare comes near.
         this.world_text.visible = floor(this.shown * 70.0);

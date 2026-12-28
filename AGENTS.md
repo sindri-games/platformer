@@ -59,8 +59,12 @@ how it is made.
   They glint, and whoever stops and looks up gets a page. What only says what
   can be seen anyway is left out. `Voice` is for a door that will not give, and
   for nothing else.
-- **The people of the memories have no faces.** `art/awake/` keeps drawn ones for
-  when they look back.
+- **The people of the memories have no faces**, but for one night: at the fourth
+  great hearth, whichever that is, they come, and look back, and put it out
+  (`assets/scripts/vigil.decay`, `vigil` in `tools/areas.py`). Their faces are
+  `art/awake/`. Nobody has one before that. What is left standing behind them
+  has none at all, and is what is left when nobody remembers who it was: the
+  first that is seen of the White. It is not warmed, it is known again.
 - Between two kinds of place there is a stretch that is neither, laid across the
   border: `meets` in `levels/`, said on both sides. It goes from all of one to all
   of the other, half and half at the way through, in one pattern. A way up or
