@@ -103,6 +103,9 @@ const SKIN: number = 0.012;
 const HALF_W: number = 0.3;
 const HALF_H: number = 0.42;
 const DIAGONAL: number = 0.70710678;
+// How long down is held by a fire before it is asleep, and how long it is still there before that is said.
+const LIES_DOWN: number = 0.8;
+const SAYS_SO: number = 2.4;
 
 fn toward(value: number, target: number, step: number) -> number {
     if value < target { return min(target, value + step); }
@@ -121,6 +124,9 @@ script Hare {
     var dash_buffer: number = 0.0;
     var jumping: bool = false;
     // Which side a wall is on, and the grace after leaving it.
+    // How long it has been still by its fire, and how long down has been held.
+    var beside: number = 0.0;
+    var lying: number = 0.0;
     var look: number = 0.0;
     var wall: number = 0.0;
     var wall_coyote: number = 0.0;
@@ -374,6 +380,7 @@ script Hare {
             this.flare_buffer = 0.0;
         }
         this.look = y;
+        if lie_down(dt, x, y, lantern) { return; }
 
         this.drop = max(0.0, this.drop - dt);
         this.lock = max(0.0, this.lock - dt);
@@ -947,6 +954,41 @@ script Hare {
     }
 
     // Up again, where it was left or by a fire, and warm.
+    // By the fire it last rested at it may lie down; and it is not all of it
+    // that sleeps.
+    fn lie_down(dt: number, x: number, y: number, lantern: bool) -> bool {
+        let still = this.grounded && abs(this.vx) < 0.5 && x == 0.0 && !lantern && this.dash_left <= 0.0;
+        if !still || Run.clock >= Run.warm_until || !Run.can_flare || Ashes.half || Run.home || Run.reading || !by_its_fire() {
+            this.lying = 0.0;
+            this.beside = 0.0;
+            return false;
+        }
+        this.beside += dt;
+        if this.beside > SAYS_SO && this.beside - dt <= SAYS_SO && !Save.flag("told_sleep", false) {
+            var how: String = "HOLD DOWN";
+            if Run.touch { how = "THUMB DOWN"; }
+            Hud.on(World.find("hud")).note(how + ": SLEEP");
+        }
+        if y >= 0.0 {
+            this.lying = 0.0;
+            return false;
+        }
+        this.lying += dt;
+        if this.lying < LIES_DOWN { return false; }
+        this.lying = 0.0;
+        this.beside = 0.0;
+        this.vx = 0.0;
+        this.vy = 0.0;
+        Save.set_flag("told_sleep", true);
+        Hud.on(World.find("hud")).note_no_more();
+        fall_asleep(this.transform.position.x, this.transform.position.y);
+        return true;
+    }
+
+    fn by_its_fire() -> bool {
+        return Save.number("rest_area", 8.0) == Run.area && abs(Save.number("rest_x", 14.5) - Run.x) < 1.6 && abs(Save.number("rest_y", 5.43) - Run.y) < 1.0;
+    }
+
     fn get_up(x: number, y: number, facing: number) {
         this.transform.position.x = x;
         this.transform.position.y = y;

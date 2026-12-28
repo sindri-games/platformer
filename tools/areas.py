@@ -197,7 +197,7 @@ def area_scene(level, areas):
     if level.rooms or level.hollows:
         out += cut(level, "rooms", -10, lambda c, r: room_in(level, c, r))
     out += cut(level, "ground", 0, lambda c, r: solid_in(level, c, r), normal_map="textures/{}_n.png")
-    out.append(thing("ground", {"sindri.physics2d.collider": {"pieces": [box(x + a / 2, y + b / 2, a, b) for x, y, a, b in level.solids]}}))
+    out.append(thing("ground", {"sindri.physics2d.collider": {"pieces": [box(x + a / 2, y + b / 2, a, b) for x, y, a, b in level.firm]}}))
     out += workings(level, LEDGE.get(region, "frostwood"))
     out += scenery(level) + people(level) + lights(level) + bells(level) + homes(level) + left_behind(level) + alive.about(level)
     out += met(level) + the_dog(level) + the_quilt(level) + the_stoker(level) + undercroft(level) + on_the_mountain(level) + meetings(level) + braziers(level) + beacons(level) + lines(level) + ways_out(level, areas) + zones(level)
@@ -345,6 +345,7 @@ def beacons(level):
     at += [(s["at"][0], s["at"][1] + 1.6, f"signal_{n}_{i}") for i, s in enumerate(level.signals)]
     if level.hearth:
         at.append((level.hearth[0], level.hearth[1] + 0.5, f"hearth_{n}"))
+    at += [(x, y + 0.7, f"wick_{n}_{i}") for i, (x, y) in enumerate(level.wicks)]
     return [thing(f"beacon-{i}", {**sprite("halo.png", 6, 6, 16, unlit=True, tint=[1, 0.72, 0.36, 0]), "sindri.tags": {"tags": ["beacon"]}, **script("flame", "Beacon", key=key)}, x, y) for i, (x, y, key) in enumerate(at)]
 
 
@@ -650,7 +651,9 @@ def people(level):
         out.append(thing(f"memory-{i}", {**sprite(f"memory-{m['kind']}.png", w, h, -1, oy=h / 2 - PX, **shader), **script("shades", "Shade", house=m["house"])}, m["x"], m["y"]))
     for i, s in enumerate(level.shades):
         walks = s["facing"] if s["kind"].startswith("walk") and level.slug in ("road", LAST) else 0
-        out.append(thing(f"shade-{i}", {**sprite(f"shade-{s['kind']}.png", 3.5, 4.125, 4, oy=4.125 / 2 - PX, **shader), **script("shades", "Shade", house=s["house"], walks=walks)}, s["x"], s["y"], sx=s["facing"]))
+        for turn, kind in enumerate([s["kind"], s["then"]] if s["then"] else [s["kind"]]):
+            out.append(thing(f"shade-{i}{'-then' if turn else ''}", {**sprite(f"shade-{kind}.png", 3.5, 4.125, 4, oy=4.125 / 2 - PX, **shader),
+                                                                     **script("shades", "Shade", house=s["house"], walks=walks, then=(1 + turn if s["then"] else 0))}, s["x"], s["y"], sx=s["facing"]))
     return out
 
 
@@ -698,7 +701,7 @@ def homes(level):
         x, y = level.hearth
         out.append(thing("hearth", {**sprite("hearth.png#cold", 5, 5, 2, oy=1.97), **clips("cold", cold=(["cold"], 1), lit=([f"lit-{k}" for k in range(4)], 0.1)), **light(WARM, 0, 13, 0.8, 2.4),
                                     **script("story", "GreatHearth", key=f"hearth_{level.number}"), **flecks(glow=True, max=120, speed=9, offset=[0, 0.4], lifetime=1.5)}, x, y))
-    out += shut(level) + barred(level)
+    out += shut(level) + barred(level) + for_a_flame(level)
     for d in level.doors:
         x, y, a, b = d["box"]
         if d["by"] == "fires":
@@ -709,13 +712,31 @@ def homes(level):
     return out
 
 
+def for_a_flame(level):
+    """The ways only a flame gets in by, and what it finds to light there."""
+    out = []
+    for i, c in enumerate(level.cracks):
+        x, y, a, b = c["box"]
+        out.append(thing(f"crack-body-{i}", {"sindri.physics2d.collider": {"pieces": [box(0, 0, a, b)]}}, x + a / 2, y + b / 2))
+        out.append(thing(f"crack-{i}", {**sprite(f"crack-{c['kind']}-{a}x{b}.png", a, b, 1, shader="shaders/crack.wgsl", shader_params=[0, b, 0, 0]), **light(WARM, 0, max(a, b) + 2.0), **script("cracks", "Crack", number=i, half_w=a / 2, half_h=b / 2),
+                                        **flecks(glow=True, max=40, speed=0.9, lifetime=1.3, shape="box", shape_size=[0.4, b], gravity=[0, 1.6], size=0.12)}, x + a / 2, y + b / 2))
+    for i, (x, y) in enumerate(level.wicks):
+        out.append(thing(f"wick-{i}", {**sprite("wick.png#dead", 1, 1.375, 3), **clips("dead", dead=(["dead"], 1), lit=(["lit"], 1)), **light(WARM, 0, 8.5), **script("cracks", "Wick", key=f"wick_{level.number}_{i}"),
+                                       **flecks(glow=True, speed=4, lifetime=0.9)}, x, y + 0.6875 - PX))
+    return out
+
+
 def shut(level):
     out = []
+    wicks = 0
     for i, d in enumerate(level.doors):
         x, y, a, b = d["box"]
-        by = 4 if d["by"] == "stove" and level.stove == 7 else gates.BY.index(d["by"])
+        by = 4 if d["by"] == "stove" and level.stove == 7 else gates.BY.index(d["by"]) if d["by"] in gates.BY else 0
         kind = gates.STONE if d["by"] == "seven" else gates.DOOR if b > a else gates.GRATE if a > 5 else gates.HATCH
-        name, said = f"door-{i}", ()
+        name, said, key = f"door-{i}", (), {}
+        if d["by"] == "wick":
+            by, key = 5, {"key": f"wick_{level.number}_{wicks}"}
+            wicks += 1
         parts = 1
         if kind == gates.HATCH:
             parts = 2
@@ -728,7 +749,7 @@ def shut(level):
             for k, (at, way) in enumerate(((x, 1), (x + a, -1))):
                 out.append(thing(f"{name}-{k}", sprite("gate-grate.png", a / 2, 0.875, 2, ox=a / 4), at, y + b - 0.44, sx=way))
         elif kind == gates.DOOR:
-            said = gates.SAID["bolt"] if d["by"] == "stove" else gates.SAID["bar"] if d["by"] == "hearth" else ()
+            said = gates.SAID["bolt"] if d["by"] == "stove" else gates.SAID["bar"] if d["by"] == "hearth" else gates.SAID["wick"] if key else ()
             out.append(thing(f"{name}-0", nine("gate-door", a, b, 2, ox=a / 2), x, y + b / 2))
             if d["by"] == "hearth":
                 out.append(thing(f"{name}-bar", sprite("gate-bar.png", 2.75, 0.75, 3), x + a / 2, y + b * 0.45))
@@ -741,7 +762,7 @@ def shut(level):
             out.append(thing(f"{name}-needle", sprite("white.png", 0.34, 0.1, 4, ox=0.12, unlit=True, tint=[0.12, 0.09, 0.16, 1]), at, up))
         said = dict(zip(("words", "more", "other", "other_more"), said))
         specks = flecks("speck-puff" if kind != gates.STONE else "speck-shard", max=120, lifetime=1.1, speed=2.5, gravity=[0, 2 if kind in (gates.HATCH, gates.GRATE) else -8], drag=1, shape="box", shape_size=[a, b], size=0.4, size_end=0.15, colors=FROST if kind == gates.STONE else DUST)
-        out.append(thing(name, {"sindri.physics2d.collider": {"pieces": [box(0, 0, a, b, ICE_BIT)]}, **script("gates", "Gate", kind=kind, by=by, number=i, parts=parts, half_w=a / 2, half_h=b / 2, barred=d["by"] == "hearth", **said), **specks}, x + a / 2, y + b / 2))
+        out.append(thing(name, {"sindri.physics2d.collider": {"pieces": [box(0, 0, a, b, ICE_BIT)]}, **script("gates", "Gate", kind=kind, by=by, number=i, parts=parts, half_w=a / 2, half_h=b / 2, barred=d["by"] == "hearth", **key, **said), **specks}, x + a / 2, y + b / 2))
     return out
 
 

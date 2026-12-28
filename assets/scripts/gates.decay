@@ -20,6 +20,8 @@ script Gate {
     // Nought for the three houses, one for the hall, two for all seven hearths,
     // three for the stove under the village, four for the furnace.
     @export let by: number = 0.0;
+    // Or five, for a lamp on the inside, and what it is saved as.
+    @export let key: String = "";
     @export let number: number = 0.0;
     @export let parts: number = 1.0;
     @export let half_w: number = 1.0;
@@ -44,6 +46,7 @@ script Gate {
         if this.by == 2.0 { return Run.called; }
         if this.by == 3.0 { return fire_lit(6.0); }
         if this.by == 4.0 { return fire_lit(7.0); }
+        if this.by == 5.0 { return Save.flag(this.key, false); }
         for i in 1..4 { if !fire_lit(i) { return false; } }
         return true;
     }

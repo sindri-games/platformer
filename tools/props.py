@@ -1436,7 +1436,35 @@ def keepsakes():
             p.line(13, y, 16 + y * 5 % 3, y, rgb("6a5a52"))
         p.rect(7, 3, 9, 1, rgb("8a3d2c"))
 
-    for name, draw in (("loaf", loaf), ("names", names), ("boot", boot), ("glass", glass), ("lantern", lantern), ("candle", candle), ("mittens", mittens), ("pole", pole), ("tongue", tongue), ("recipe", recipe), ("drawing", drawing), ("rope", worn)):
+    def matches(p):
+        p.poly([(3, 6), (3, 14), (17, 17), (20, 13), (20, 6)], rgb("7c4b3c"))
+        p.rect(3, 6, 14, 8, rgb("a8623f"))
+        p.rect(5, 8, 10, 4, rgb("d9cdb4"))
+        p.rect(8, 9, 4, 2, rgb("8a3d2c"))
+        p.line(9, 15, 19, 21, rgb("e6dcc2"), 2)
+        p.rect(18, 20, 3, 3, EMBER["r"])
+
+    def knitting(p):
+        wool, dark = CLOTH[0], rgb("5b3a4a")
+        for y in range(2, 14):
+            p.rect(4 + (y < 5), y, 13 - (y % 3 == 0), 1, wool if y % 2 else dark)
+        for x in range(5, 17, 2):
+            p.rect(x, 3, 1, 10, wool)
+        p.oval(17, 4, 4, 4, wool)
+        p.line(14, 2, 20, 6, dark, 1)
+        p.line(2, 14, 21, 17, rgb("d9d4cc"), 1)
+
+    def toy(p):
+        p.oval(9, 8, 6, 5, WOOD_["l"])
+        p.oval(16, 12, 4, 4, WOOD_["l"])
+        p.line(15, 15, 11, 22, WOOD_["l"], 2)
+        p.line(17, 15, 17, 20, WOOD_["l"], 2)
+        p.rect(4, 2, 4, 4, WOOD_["l"])
+        p.rect(12, 2, 3, 4, WOOD_["l"])
+        p.rect(4, 5, 5, 6, rgb("5a3a2c"))
+        p.rect(17, 12, 1, 2, LINE)
+
+    for name, draw in (("matches", matches), ("knitting", knitting), ("toy", toy), ("loaf", loaf), ("names", names), ("boot", boot), ("glass", glass), ("lantern", lantern), ("candle", candle), ("mittens", mittens), ("pole", pole), ("tongue", tongue), ("recipe", recipe), ("drawing", drawing), ("rope", worn)):
         one(name, draw)
     return out
 

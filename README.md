@@ -36,6 +36,7 @@ is replaced each time the game changes. A save is not shared with the browser's.
 | Great flare, once found: up + tap | Up + V or I | Up + north button or left trigger | Thumb up + the lantern button |
 | Mend: stand still and hold | V or I | North button or left trigger | The lantern button |
 | Drop through a ledge | Down + jump | Down + jump | Thumb down + jump |
+| Sleep by a fire, and let the flame out: hold | Down or S | Stick or D-pad down | Thumb down |
 | Look at what glints | Up or W | Stick or D-pad up | Thumb up |
 | Map | M | Select | The map button |
 | Pause | Escape | Start | The pause button |
@@ -62,6 +63,13 @@ world, and each is a bar more for the lantern to hold. Every fire rested at
 fills it, a flare that warms something gives a little back, and there are embers
 still alight in the snow, a few to a place, that are back after a rest. Going out
 empties it.
+
+By any fire it has rested at, the hare can also lie down and sleep, and then its
+flame goes for a walk without it. A flame gets in where no hare fits: down a flue,
+through a crack, between roots. Behind each of them is a door that is shut from the
+inside, and a small lamp to light, and then the door is open to the hare as well.
+Those who used to be there take no notice of a hare. A flame they turn to look at.
+Fly back into the hare to wake it.
 
 Out of warmth, the fire goes home and the hare does not. What wakes at the last
 fire is a flame: it flies, it goes through the dark with little to see by, and it

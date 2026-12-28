@@ -184,6 +184,8 @@ script HarePicture {
             clip = "dash";
         } else if this.flaring > 0.0 {
             clip = "flare";
+        } else if hare.lying > 0.12 {
+            clip = "doze";
         } else if Run.mending > 0.2 {
             // Eyes shut, and everything it has drawn in.
             clip = "doze";

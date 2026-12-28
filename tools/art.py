@@ -758,6 +758,30 @@ def old_ice():
     return image
 
 
+def wick(lit):
+    """A tin lantern small enough to be carried by somebody small, stood on the floor."""
+    image = blank(16, 22)
+    tin = ramp("2a2436", "4a4258", "716a80", "a39cab")
+    for x in (4, 11):
+        rect(image, x, 1, 1, 4, tin[2])
+    rect(image, 5, 0, 6, 1, tin[2])
+    rect(image, 3, 5, 10, 2, tin[2])
+    rect(image, 5, 3, 6, 2, tin[1])
+    rect(image, 3, 7, 10, 11, EMBER["y"] if lit else rgb("1b2440"))
+    if lit:
+        rect(image, 4, 8, 8, 9, EMBER["o"])
+        rect(image, 6, 10, 4, 7, EMBER["y"])
+        rect(image, 7, 12, 2, 5, EMBER["w"])
+    else:
+        rect(image, 5, 8, 1, 6, rgb("3b4a75"))
+        rect(image, 7, 14, 2, 4, tin[1])
+    for x in (3, 12):
+        rect(image, x, 7, 1, 11, tin[3 if x == 3 else 1])
+    rect(image, 2, 18, 12, 3, tin[1])
+    rect(image, 2, 18, 12, 1, tin[3])
+    return outline(image, NIGHT)
+
+
 def oil():
     """A tin flask of lamp oil, with a rag round its neck."""
     image = blank(16, 20)
@@ -1119,6 +1143,8 @@ def everything(levels, fonts):
                 sheet(f"ash-{tall}", stoker.ash(tall), [f"fall-{i}" for i in range(4)])
     out.update(gates.pictures())
     out.update({f"bars-{b['kind']}-{b['box'][2]}x{b['box'][3]}": gates.barred(b["kind"], *b["box"][2:]) for level in levels for b in level.bars})
+    out.update({f"crack-{c['kind']}-{c['box'][2]}x{c['box'][3]}": gates.cracked(c["kind"], *c["box"][2:]) for level in levels for c in level.cracks})
+    sheet("wick", strip([wick(False), wick(True)]), ["dead", "lit"])
     sheet("patch", quilt.patches(), [f"{stage}-{i}" for stage in ("cold", "warm") for i in range(8)])
     out["needle-big"], out["needle-dent"], out["stitch"], out["seam"], out["quilt-lump"] = quilt.big_needle(), quilt.dent(), quilt.stitch(), quilt.seam(), quilt.lump()
     out["needle"], out["quilt-shadow"] = quilt.needle(), quilt.shadow()

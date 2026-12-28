@@ -372,6 +372,7 @@ impl Visit {
                 "blue" => found.blue = true,
                 "throw" => found.throw = true,
                 "great" => found.great = true,
+                "wicks" => found.wicks = true,
                 "fires" => found.fires = true,
                 "lit" => found.lit = true,
                 "friends" => found.friends = true,
@@ -455,6 +456,13 @@ impl Visit {
             let level = crate::area(&self.area);
             for i in 0..level.old.len() {
                 let key = format!("old_{}_{i}", level.number);
+                run.saved_before(&[(key.as_str(), SaveValue::Flag(true))]);
+            }
+        }
+        if self.found.wicks {
+            let level = crate::area(&self.area);
+            for i in 0..level.within.len() {
+                let key = format!("wick_{}_{i}", level.number);
                 run.saved_before(&[(key.as_str(), SaveValue::Flag(true))]);
             }
         }

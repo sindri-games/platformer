@@ -148,6 +148,7 @@ fn thrower(area: &str, x: f64, y: f64) -> Run {
         flare: true,
         throw: true,
         great: false,
+        wicks: false,
         ..Found::default()
     };
     Run::open_area(area, [x, y, 0.0, 0.0], found).unwrap()
@@ -285,6 +286,7 @@ fn by_old_ice() -> Run {
         dash: true,
         throw: true,
         great: true,
+        wicks: false,
         ..Found::default()
     };
     let mut run = Run::open_area("frost", [85.8, 5.43, 0.0, 0.0], found).unwrap();
