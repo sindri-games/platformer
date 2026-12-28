@@ -389,7 +389,9 @@ def hollows(level):
         there[..., :3] = rock[np.clip((tone * 2.2 - (edge < 0.12) * 1.2 + BAYER[ys % 4, xs % 4] * 0.5).astype(int), 0, 1)]
         there[..., 3] = 255
         if back := hand.pieces(level.ground).get("back"):
-            there[...] = back.image[ys % back.image.shape[0], xs % back.image.shape[1]]
+            # Laid by the world, and not by the hole: two that meet are one wall.
+            down, along = ys + (level.height - y - h) * TILE, xs + x * TILE
+            there[...] = back.image[down % back.image.shape[0], along % back.image.shape[1]]
         # Where it opens on the night it has been broken off, not cut.
         for side, step in ((-1, x - 1), (1, x + w)):
             if not 0 <= step < level.width:

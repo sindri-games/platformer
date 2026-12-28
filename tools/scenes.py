@@ -72,9 +72,10 @@ def scene(name, entities):
 
 def bindings():
     axis = lambda n, p: {"axis": {"negative": n, "positive": p}}  # noqa: E731
+    # A stick is measured down, so it is taken away from what goes up.
     return {"sindri.input.actions": {"actions": [
         {"name": "run", "kind": "axis", "bindings": [axis("key.ArrowLeft", "key.ArrowRight"), axis("key.A", "key.D"), "gamepad.axis.left_x", axis("gamepad.dpad_left", "gamepad.dpad_right")]},
-        {"name": "look", "kind": "axis", "bindings": [axis("key.ArrowDown", "key.ArrowUp"), axis("key.S", "key.W"), axis("gamepad.dpad_down", "gamepad.dpad_up"), "gamepad.axis.left_y"]},
+        {"name": "look", "kind": "axis", "bindings": [axis("key.ArrowDown", "key.ArrowUp"), axis("key.S", "key.W"), axis("gamepad.dpad_down", "gamepad.dpad_up"), axis("gamepad.axis.left_y", "gamepad.dpad_up")]},
         {"name": "jump", "kind": "button", "bindings": ["key.Space", "key.Z", "key.K", "gamepad.south"]},
         {"name": "dash", "kind": "button", "bindings": ["key.X", "key.J", "key.ShiftLeft", "key.ShiftRight", "gamepad.west", "gamepad.right_bumper"]},
         {"name": "flare", "kind": "button", "bindings": ["key.C", "key.L", "gamepad.east", "gamepad.right_trigger"]},

@@ -108,10 +108,6 @@ class SmallOnes(unittest.TestCase):
                             self.assertFalse(low - 3 < x < high + 3)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class Ground(unittest.TestCase):
     def test_no_hole_is_too_low_to_be_anything(self):
         """One tile high, with a roof, and no way on: nobody would build it, and nobody can say what it is."""
@@ -163,3 +159,49 @@ class Looks(unittest.TestCase):
                     with self.subTest(area=slug, at=look["at"]):
                         self.assertFalse(abs(look["at"][0] - x) < 2.1 and abs(look["at"][1] - y) < 2)
 
+
+# What is on a wall, or hangs from something, or has come down and lies as it fell.
+OFF_THE_FLOOR = {
+    "banners", "beacon-down", "blackboard", "cards", "chalk-home", "coats", "cold-lantern", "dog-claws", "great-bell", "heave-0", "heave-1", "ladder", "ladle", "lamps-hung", "lookout-down", "pots",
+    "roots-0", "roots-1", "scratches", "shared-pot", "snapped-ladder", "tally", "trunk-great", "walkway-remains", "washing", "window-lamp",
+}  # fmt: skip
+UNDER_THE_ICE = {"ice-lamp", "plank-posts"}
+
+
+class ThingsStandOnSomething(unittest.TestCase):
+    def stands(self, level, x, y, what):
+        """Ground right under it, or water it lies in; and it is not in the ground itself."""
+        at = lambda up: level.rows[level.height - 1 - up][int(x)]  # noqa: E731
+        with self.subTest(area=level.slug, what=what, at=(x, y)):
+            foot = round(y)
+            self.assertIn(at(foot - 1), set(levels.SOLID) | set("-=%~w"), "nothing under it")
+            self.assertNotIn(at(foot), levels.SOLID, "in the ground")
+
+    def test_what_is_left_standing_about(self):
+        for level in LEVELS.values():
+            for s in level.scenery:
+                if s["kind"] not in OFF_THE_FLOOR | UNDER_THE_ICE:
+                    self.stands(level, s["x"], s["y"], s["kind"])
+
+    def test_who_is_there(self):
+        for level in LEVELS.values():
+            for s in level.shades:
+                if not s["kind"].endswith(("sleep", "sit")):  # those are on beds and benches
+                    self.stands(level, s["x"], s["y"], s["kind"])
+            for k in level.keepsakes:
+                self.stands(level, k["x"], k["y"], k["kind"])
+            for look in level.looks:
+                self.stands(level, *look["at"], "look")
+            for bird in level.birds:
+                self.stands(level, bird["x"], bird["y"], "bird")
+
+    def test_a_look_has_something_to_say(self):
+        for level in LEVELS.values():
+            for look in level.looks:
+                for page in look["pages"]:
+                    with self.subTest(area=level.slug, at=look["at"]):
+                        self.assertGreater(len(" ".join(page).strip()), 8)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -6,6 +6,8 @@
 // would be nothing but flame.
 const FOOT: number = -0.42;
 const TALL: number = 0.9;
+// How far up it is when the quilt has let it in.
+const ON_THE_BED: number = 0.72;
 const TRAIL: number = 6.0;
 
 script HarePicture {
@@ -29,7 +31,10 @@ script HarePicture {
     // Seconds stood still, which is how the glow spreads.
     var still: number = 0.0;
 
-    fn start() { this.light = World.find("hare-light"); }
+    fn start() {
+        this.light = World.find("hare-light");
+        Bed.let_in = 0.0;
+    }
 
     fn jumped() {
         kick(4.6);
@@ -115,7 +120,7 @@ script HarePicture {
         var tall: number = 1.0 + this.squash;
         if this.hidden || Run.blue || (Blow.since > 0.2 && Run.spared && Run.clock * 9.0 - floor(Run.clock * 9.0) < 0.4) { tall = 0.0; }
         this.transform.scale = Vec3(Run.facing * (1.0 - this.squash * 0.7), max(tall, 0.001), 1.0);
-        this.transform.position.y = FOOT + TALL * tall;
+        this.transform.position.y = FOOT + TALL * tall + Bed.let_in * (2.0 - Bed.let_in) * ON_THE_BED;
 
         if Run.dash_ready && !this.was_ready && !Run.out { this.flash = 1.0; }
         this.was_ready = Run.dash_ready;
