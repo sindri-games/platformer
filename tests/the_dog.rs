@@ -22,7 +22,9 @@ fn at_the_yard(x: f64) -> Run {
 
 fn dog(run: &Run) -> [f32; 2] {
     let dog = run.find("dog").expect("a dog");
-    run.position(dog)
+    let [x, y] = run.position(dog);
+    // Knocked back by a flare is not coming or going.
+    [x - run.board("Blow.gave"), y]
 }
 
 fn towards(from: f32, to: f32) -> i8 {
@@ -65,6 +67,12 @@ fn play_part_of_it(run: &mut Run, seconds: u32, hands: Hands, part: f32) -> bool
     for step in 0..seconds * 60 {
         if run.flag("warmed_dog") || yard(run, "part") > part {
             return true;
+        }
+        // While everything stands still, so does whoever plays.
+        if run.board("Blow.hold") > 0.0 {
+            run.advance();
+            was = dog(run);
+            continue;
         }
         let [x, y] = run.hare();
         let [dog_x, dog_y] = dog(run);
@@ -201,10 +209,29 @@ fn crowding_it_is_quicker_and_hurts_more() {
         stand_off: 2.4,
         ..CAREFUL
     };
-    let (slow, safe, _) = until_the_storm(CAREFUL);
-    let (quick, hurt, mut run) = until_the_storm(close);
+    // One time can go either way: so a few, by hands that are not as quick.
+    let times = |hands: Hands| {
+        std::thread::scope(|all| {
+            let each = [28, 34, 40, 46].map(|pause| {
+                all.spawn(move || {
+                    let (clock, hurts, _) = until_the_storm(Hands { pause, ..hands });
+                    (clock, hurts)
+                })
+            });
+            each.into_iter()
+                .map(|one| one.join().unwrap())
+                .fold((0.0, 0.0), |sum, one| (sum.0 + one.0, sum.1 + one.1))
+        })
+    };
+    let (slow, safe) = times(CAREFUL);
+    let (quick, hurt) = times(close);
     assert!(quick < slow, "{quick} and {slow}");
-    assert!(hurt > safe, "{hurt} and {safe}");
+    // For as long as it takes, that is.
+    assert!(
+        hurt / quick > safe / slow,
+        "{hurt} in {quick} and {safe} in {slow}"
+    );
+    let (_, _, mut run) = until_the_storm(close);
     assert!(!play_the_yard(&mut run, 60, close), "and got away with it");
 }
 
@@ -212,6 +239,8 @@ fn crowding_it_is_quicker_and_hurts_more() {
 fn tied_it_comes_no_further_than_the_chain_lets_it() {
     // Where the cart stands, and the snow has not been trodden.
     let mut run = at_the_yard(24.5);
+    // Warm enough to stand about in reach of it.
+    run.saved_before(&[("hearts", SaveValue::Number(9.0))]);
     run.wait(0.3);
     run.hold(Pad {
         x: -1,

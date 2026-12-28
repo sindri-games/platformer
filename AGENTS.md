@@ -24,6 +24,14 @@ how it is made.
   `sindri play run . --scene road.scene --shots DIR`.
 - The mountain is not evil, it is cold. What is written follows from that, says
   little, and never explains.
+- Whatever is hit shows it, at once and the same way everywhere: `blow.decay`.
+  A flare that lands calls `gives_back` (or `struck` or `struck_small`), which
+  stops everything for a moment and leaves a mark; what was hit goes white
+  (`struck_white`, or `struck_red` if it is white already) and gives way
+  (`gives_way`). A small one is handed to `Blows.takes`, so that it is seen to
+  be hit before it is gone. A flare that is no use calls `glanced`, and nothing
+  stops. Whatever moves in a fight waits while `Blow.hold` is above nothing: the
+  hare cannot get out of the way of it then.
 - What is fought is not evil either: it froze while it was still doing what it
   loved. It is warmed, not killed, and is somewhere in the world afterwards.
   Everything it does is told by how it stands before it comes, and by a sound. A

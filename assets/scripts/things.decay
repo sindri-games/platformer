@@ -351,9 +351,11 @@ script Foe {
         let hare = Hare.on(World.find("hare"));
         if Run.dashing {
             hare.rekindle_dash();
+            struck_small(x, y);
             burst("audio/melt.wav");
         } else if Run.vy < 0.5 && Run.y > y + 0.2 {
             hare.thrown(12.0, 16.0);
+            struck_small(x, y);
             burst("audio/stomp.wav");
         } else {
             hare.knocked(x);
@@ -365,7 +367,7 @@ script Foe {
         Audio.play(sound, 0.5);
         Effects.emit(this.entity, 18.0);
         Run.shake = max(Run.shake, 0.35);
-        this.transform.position.y -= AWAY;
+        Blows.on(World.find("blow")).takes(this.entity);
     }
 }
 

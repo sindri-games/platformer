@@ -129,6 +129,10 @@ script Dog {
 
     fn update(dt: number) {
         if this.doing == "gone" || Run.leaving { return; }
+        if Blow.hold > 0.0 {
+            show();
+            return;
+        }
         this.before = this.since;
         this.since += dt;
         this.glow = max(0.0, this.glow - dt * 3.0);
@@ -772,6 +776,7 @@ script Dog {
             }
             return;
         }
+        struck_last(this.x, middle());
         wall_up(false);
         hush();
         FrostRun.on(World.find("frost-run")).break_up();
@@ -877,7 +882,7 @@ script Dog {
         if this.doing == "crouch" || this.doing == "free" && this.since > 0.34 && this.since < 1.0 { shake = sin(this.since * 60.0) * 0.03; }
         // Up the wall, its feet are on it.
         if on_the_wall() { shake = this.facing * 1.6; }
-        this.transform.position.x = this.x + shake;
+        this.transform.position.x = this.x + shake + gives_way(this.glow);
         this.transform.position.y = this.floor_y + this.up;
         this.transform.rotation_z = this.tilt;
         this.transform.scale.x = this.facing;
@@ -889,7 +894,7 @@ script Dog {
             Yard.hold_y = this.floor_y + this.up + COLLAR;
         }
         let warmth = Yard.warm / WARM_THROUGH;
-        this.sprite.color_offset = Color(this.glow * 0.65, this.glow * 0.38, this.glow * 0.12, 0.0);
+        this.sprite.color_offset = struck_white(this.glow);
         this.light2d.intensity = 0.4 + warmth * 1.1 + this.glow * 1.6;
         this.light2d.color = Color(lerp(0.55, 1.0, warmth), lerp(0.8, 0.68, warmth), lerp(1.0, 0.36, warmth), 1.0);
         var solid: number = 1.0;
@@ -994,7 +999,7 @@ script FrostRun {
     }
 
     fn update(dt: number) {
-        if this.way == 0.0 { return; }
+        if this.way == 0.0 || Blow.hold > 0.0 { return; }
         this.transform.position.x += this.way * 9.5 * dt;
         let p = this.transform.position;
         Effects.emit(this.entity, 1.0);

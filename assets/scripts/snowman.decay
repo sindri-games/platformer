@@ -144,6 +144,10 @@ script Snowman {
     fn update(dt: number) {
         if this.doing == "gone" || Run.leaving { return; }
         if Small.asleep { return; }
+        if Blow.hold > 0.0 {
+            show();
+            return;
+        }
         let before = this.since;
         this.since += dt;
         this.glow = max(0.0, this.glow - dt * 3.0);
@@ -527,6 +531,8 @@ script Snowman {
         let k = size();
         var tall: number = 1.8 * k;
         if this.doing == "apart" || this.doing == "mends" { tall = 0.9; }
+        // Rolled up, or without its head, there is nothing to warm.
+        if (this.doing == "roll" || this.doing == "without") && Run.flares != this.flare_seen && flared(this.x, this.floor_y + tall, HALF_WIDE * k, tall) { glanced(this.x, this.floor_y + tall); }
         if Run.flares == this.flare_seen || !can_feel() || !flared(this.x, this.floor_y + this.up + tall, HALF_WIDE * k, tall) { return; }
         this.flare_seen = Run.flares;
         is_warmer(this.x, this.floor_y + this.up + tall);
@@ -561,6 +567,7 @@ script Snowman {
         Effects.emit(World.find("snowman-warmth"), 9.0);
         gives_back(x, y, OF_A_BLOW);
         if Company.warm < WARM_THROUGH { return; }
+        struck_last(x, y);
         SnowHead.on(World.find("snow-head")).put_by();
         wall_up(false);
         hush();
@@ -596,10 +603,11 @@ script Snowman {
         var shake: number = 0.0;
         if this.doing == "squat" || this.doing == "stirs" { shake = sin(this.since * 60.0) * 0.05; }
         if this.doing == "sink" { shake = sin(this.since * 70.0) * 0.04; }
-        this.transform.position.x = this.x + shake;
+        this.transform.position.x = this.x + shake + gives_way(this.glow);
         this.transform.position.y = this.floor_y + this.up;
         this.transform.scale.x = this.facing;
-        this.sprite.color_offset = Color(this.glow * 0.6, this.glow * 0.34, this.glow * 0.1, 0.0);
+        this.sprite.color_multiply = struck_red(this.glow);
+        this.sprite.color_offset = Color(this.glow * 0.25, this.glow * 0.1, 0.0, 0.0);
         let warmth = Company.warm / WARM_THROUGH;
         this.light2d.intensity = warmth * 1.1 + this.glow * 1.6;
         this.sprite.tint.a = 1.0;
@@ -666,6 +674,8 @@ script SnowFolk {
     var stared: number = 0.0;
     var flare_seen: number = 0.0;
     var given: bool = false;
+    // How hot it is, after a flare.
+    var hot: number = 0.0;
 
     fn start() { this.transform.position.y = -400.0; }
 
@@ -709,6 +719,9 @@ script SnowFolk {
 
     fn update(dt: number) {
         if this.doing == "away" { return; }
+        this.sprite.color_multiply = struck_red(this.hot);
+        if Blow.hold > 0.0 { return; }
+        this.hot = max(0.0, this.hot - dt * 3.0);
         this.since += dt;
         let t = this.since;
         let seen = looked_at(this.x);
@@ -798,6 +811,7 @@ script SnowFolk {
         Effects.emit(this.entity, 26.0);
         Audio.play("audio/whump.wav", 0.35);
         gives_back(this.x, Company.floor_y + 1.0, OF_A_BLOW);
+        this.hot = 1.0;
         begin("heap");
     }
 
@@ -848,6 +862,8 @@ script SnowHead {
 
     fn update(dt: number) {
         if this.doing == "away" { return; }
+        this.sprite.color_multiply = struck_red(Snowman.on(World.find("snowman")).glow);
+        if Blow.hold > 0.0 { return; }
         this.since += dt;
         let t = this.since;
         let man = Snowman.on(World.find("snowman"));

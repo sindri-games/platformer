@@ -1,0 +1,195 @@
+// What it is to be hit, for whoever is: a flare that lands, a dash through
+// something small, and what the cold does to the hare.
+//
+// Everything stops for a moment, whatever was struck goes white and gives way,
+// and there is a mark where it was. A flare that is no use there leaves a small
+// grey one, and nothing stops: the two are never to be taken for each other.
+enum Hit { Small, Big, Last, Cold, Dull }
+
+state Blow {
+    // Seconds there are left of everything standing still.
+    var hold: number = 0.0;
+    var since: number = 9.0;
+    var kind = Hit.Small;
+    var x: number = 0.0;
+    var y: number = 0.0;
+    // Which way it went, as far as one.
+    var dx: number = 1.0;
+    var dy: number = 0.0;
+    var fresh: bool = false;
+    // The flare that was last no use.
+    var dull_for: number = -1.0;
+    // How far what was hit last has given way.
+    var gave: number = 0.0;
+}
+
+const HOLDS_SMALL: number = 0.045;
+const HOLDS_BIG: number = 0.085;
+const HOLDS_LAST: number = 0.24;
+const HOLDS_COLD: number = 0.11;
+
+fn mark(kind: Hit, x: number, y: number, dx: number, dy: number, hold: number, shake: number) {
+    Blow.kind = kind;
+    Blow.x = x;
+    Blow.y = y;
+    Blow.dx = dx;
+    Blow.dy = dy;
+    Blow.since = 0.0;
+    Blow.fresh = true;
+    // The recorded ways are played blind, to the step: see `Small` in foes.decay.
+    if !Small.asleep { Blow.hold = max(Blow.hold, hold); }
+    Run.shake = max(Run.shake, shake);
+}
+
+// Something at `x`, `y` has been hit: with the flare, or whatever else the hare did.
+fn landed(kind: Hit, x: number, y: number, hold: number, shake: number) {
+    var dx: number = x - Run.x;
+    var dy: number = y - Run.y;
+    let far = max(0.01, sqrt(dx * dx + dy * dy));
+    dx /= far;
+    dy /= far;
+    var at_x: number = lerp(Run.x, x, 0.7);
+    var at_y: number = lerp(Run.y, y, 0.7);
+    if Run.flaring {
+        // Where the two of them meet, and not the middle of either.
+        dx = Run.flare_dx;
+        dy = Run.flare_dy;
+        at_x = Run.flare_x + clamp(x - Run.flare_x, -0.5, 0.5);
+        at_y = Run.flare_y + clamp(y - Run.flare_y, -0.5, 0.5);
+    } else if Throw.going {
+        dx = sign(Throw.vx);
+        dy = 0.0;
+        at_x = Throw.x;
+        at_y = Throw.y;
+    } else if Run.dashing == false {
+        at_x = x;
+        at_y = y;
+    }
+    mark(kind, at_x, at_y, dx, dy, hold, shake);
+}
+
+// One of the small ones; they do not take more than that.
+shared fn struck_small(x: number, y: number) {
+    landed(Hit.Small, x, y, HOLDS_SMALL, 0.3);
+    Audio.play("audio/struck-small.wav", 0.55);
+}
+
+// Something large, that will take a good many.
+shared fn struck(x: number, y: number) {
+    landed(Hit.Big, x, y, HOLDS_BIG, 0.55);
+    Audio.play("audio/struck.wav", 0.75);
+}
+
+// And the one that did it.
+shared fn struck_last(x: number, y: number) {
+    landed(Hit.Last, x, y, HOLDS_LAST, 1.0);
+    Audio.play("audio/struck-last.wav", 0.85);
+}
+
+// It was on something, and that made no difference. Once for each flare.
+shared fn glanced(x: number, y: number) {
+    if Blow.dull_for == Run.flares || Blow.hold > 0.0 { return; }
+    Blow.dull_for = Run.flares;
+    landed(Hit.Dull, x, y, 0.0, 0.0);
+    Audio.play("audio/glance.wav", 0.4);
+}
+
+// The hare, by the cold.
+shared fn struck_cold() {
+    mark(Hit.Cold, Run.x, Run.y + 0.1, -Run.facing, 0.0, HOLDS_COLD, 0.8);
+    Audio.play("audio/struck-cold.wav", 0.7);
+}
+
+// How white something is that was hit, `glow` having been one when it was.
+shared fn struck_white(glow: number) -> Color {
+    if glow > 0.76 { return Color(1.0, 0.96, 0.86, 0.0); }
+    return Color(glow * 0.85, glow * 0.46, glow * 0.12, 0.0);
+}
+
+// The same for whatever is as white as snow, which would not show it: it is lit
+// through, like a coal. For `color_multiply`.
+shared fn struck_red(glow: number) -> Color {
+    var much: number = glow * 0.9;
+    if glow > 0.76 { much = 1.0; }
+    return Color(1.0, 1.0 - much * 0.48, 1.0 - much * 0.86, 1.0);
+}
+
+// How far it gives way, and shudders while all is still.
+shared fn gives_way(glow: number) -> number {
+    let much = clamp((glow - 0.3) / 0.7, 0.0, 1.0);
+    Blow.gave = 0.0;
+    if much <= 0.0 { return 0.0; }
+    var way: number = Blow.dx * 0.42 * much * much;
+    if Blow.hold > 0.0 { way += sin(Blow.since * 170.0) * 0.09; }
+    Blow.gave = way;
+    return way;
+}
+
+const SEEN: number = 0.24;
+
+script Blows {
+    // A small one that has been hit is not gone at once. It is white first.
+    var taken: Entity = null;
+    var taken_for: number = 0.0;
+    var from_x: number = 0.0;
+
+    fn takes(one: Entity) {
+        lets_go(true);
+        this.taken = one;
+        this.taken_for = 0.0;
+        this.from_x = one.transform.position.x;
+        one.sprite.color_offset = Color(1.0, 0.96, 0.86, 0.0);
+    }
+
+    fn lets_go(gone: bool) {
+        if this.taken == null { return; }
+        this.taken.sprite.color_offset = Color(0.0, 0.0, 0.0, 0.0);
+        this.taken.transform.position.x = this.from_x;
+        if gone { this.taken.transform.position.y -= 400.0; }
+        this.taken = null;
+    }
+
+    fn update(dt: number) {
+        Blow.hold = max(0.0, Blow.hold - dt);
+        if this.taken != null {
+            this.taken_for += dt;
+            this.taken.transform.position.x = this.from_x + Blow.dx * min(1.0, this.taken_for / 0.1) * 0.45;
+            if this.taken_for >= 0.1 { lets_go(true); }
+        }
+        if Blow.fresh {
+            Blow.fresh = false;
+            this.transform.position.x = Blow.x;
+            this.transform.position.y = Blow.y;
+            this.transform.rotation_z = atan2(Blow.dy, Blow.dx);
+            let bits = World.find("blow-bits");
+            bits.transform.position.x = Blow.x;
+            bits.transform.position.y = Blow.y;
+            if Blow.kind == Hit.Small { Effects.emit(bits, 14.0); }
+            if Blow.kind == Hit.Big { Effects.emit(bits, 26.0); }
+            if Blow.kind == Hit.Last { Effects.emit(bits, 80.0); }
+            let shards = World.find("blow-shards");
+            shards.transform.position.x = Blow.x;
+            shards.transform.position.y = Blow.y;
+            if Blow.kind == Hit.Cold { Effects.emit(shards, 30.0); }
+            if Blow.kind == Hit.Dull { Effects.emit(shards, 4.0); }
+        }
+        this.sprite.tint.a = 0.0;
+        this.light2d.intensity = 0.0;
+        if Blow.since >= SEEN { return; }
+        let t = Blow.since / SEEN;
+        this.sprite.tint.a = 1.0;
+        let name = match Blow.kind {
+            Hit.Small => "small-",
+            Hit.Big => "big-",
+            Hit.Last => "last-",
+            Hit.Cold => "cold-",
+            Hit.Dull => "dull-",
+        };
+        Animation.play(this.entity, name + min(4.0, floor(t * 5.0)).fixed(0));
+        if Blow.kind == Hit.Cold { this.light2d.color = Color(0.5, 0.78, 1.0, 1.0); } else { this.light2d.color = Color(1.0, 0.86, 0.62, 1.0); }
+        if Blow.kind != Hit.Dull { this.light2d.intensity = 4.5 * (1.0 - t) * (1.0 - t); }
+        Blow.since += dt;
+    }
+
+    on Rekindled() { lets_go(false); }
+}

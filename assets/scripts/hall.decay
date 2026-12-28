@@ -203,6 +203,7 @@ script Furnace {
             if Save.flag("stoker_lit", false) && !Save.flag("found_blue", false) { bring_it_out(); }
             return;
         }
+        if Blow.hold > 0.0 { return; }
         this.before = this.since;
         this.since += dt;
         find_the_next();

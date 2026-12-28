@@ -113,7 +113,7 @@ script HarePicture {
         this.squash_speed += (-this.squash * 420.0 - this.squash_speed * 24.0) * dt;
         this.squash = clamp(this.squash + this.squash_speed * dt, -0.36, 0.4);
         var tall: number = 1.0 + this.squash;
-        if this.hidden || Run.blue || (Run.spared && Run.clock * 9.0 - floor(Run.clock * 9.0) < 0.4) { tall = 0.0; }
+        if this.hidden || Run.blue || (Blow.since > 0.2 && Run.spared && Run.clock * 9.0 - floor(Run.clock * 9.0) < 0.4) { tall = 0.0; }
         this.transform.scale = Vec3(Run.facing * (1.0 - this.squash * 0.7), max(tall, 0.001), 1.0);
         this.transform.position.y = FOOT + TALL * tall;
 
@@ -127,6 +127,9 @@ script HarePicture {
         this.was_blue = Run.blue_ready;
         this.flash = max(0.0, this.flash - dt * 5.0);
         this.sprite.color_offset = Color(this.flash * 0.7, this.flash * 0.5, this.flash * 0.25, 0.0);
+        // Struck by the cold, it is white too, and there to be seen.
+        let cold = Blow.kind == Hit.Cold && Blow.since < 0.13;
+        if cold { this.sprite.color_offset = Color(0.8, 0.95, 1.0, 0.0); }
 
         var wanted: number = 1.0;
         if Run.can_dash && !Run.dash_ready { wanted = 0.55; }

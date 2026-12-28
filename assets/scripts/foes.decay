@@ -31,10 +31,12 @@ shared fn met_with(x: number, y: number, half_w: number, half_h: number) -> numb
     if !hare_within(x, y, half_w, half_h) || Run.home || (Run.spared && !Run.dashing) { return NOTHING; }
     if Run.dashing {
         hare.rekindle_dash();
+        struck_small(x, y);
         return WARMED;
     }
     if Run.vy < 0.5 && Run.y > y + half_h * 0.6 {
         hare.thrown(12.0, 16.0);
+        struck_small(x, y);
         return TRODDEN;
     }
     hare.knocked(x);
@@ -120,7 +122,7 @@ script Heap {
         Audio.play(sound, 0.5);
         Effects.emit(this.entity, 24.0);
         Run.shake = max(Run.shake, 0.3);
-        this.transform.position.y -= AWAY;
+        Blows.on(World.find("blow")).takes(this.entity);
         this.doing = "gone";
     }
 
@@ -263,13 +265,14 @@ script Clinker {
             Audio.play("audio/warmed.wav", 0.5);
             Audio.play("audio/hinge.wav", 0.3);
             Effects.emit(this.entity, 20.0);
-            this.transform.position.y -= AWAY;
+            Blows.on(World.find("blow")).takes(this.entity);
             this.doing = "gone";
             return;
         }
         if flared(x, y, 0.6, 0.5) && this.seen != Run.flares {
             this.seen = Run.flares;
             Audio.play("audio/clang.wav", 0.4);
+            glanced(x, y);
             if Run.flare_dy < 0.0 {
                 // From above, it only rings.
                 hare.off_the_flare(0.0);
@@ -512,7 +515,7 @@ script Owl {
         Audio.play("audio/warmed.wav", 0.4);
         Audio.play("audio/wings.wav", 0.4);
         Effects.emit(this.entity, 24.0);
-        this.transform.position.y -= AWAY;
+        Blows.on(World.find("blow")).takes(this.entity);
         this.doing = "gone";
     }
 
@@ -602,7 +605,7 @@ script Pike {
         if how == WARMED || how == TRODDEN {
             Audio.play("audio/warmed.wav", 0.5);
             Effects.emit(World.find(this.ice), 24.0);
-            this.transform.position.y -= AWAY;
+            Blows.on(World.find("blow")).takes(this.entity);
             this.doing = "gone";
         }
     }
@@ -675,7 +678,7 @@ script Cat {
         if how != WARMED && how != TRODDEN { return; }
         Audio.play("audio/warmed.wav", 0.4);
         Effects.emit(this.entity, 22.0);
-        this.transform.position.y -= AWAY;
+        Blows.on(World.find("blow")).takes(this.entity);
         this.doing = "gone";
     }
 
@@ -899,12 +902,13 @@ script Goat {
             // Never from the front: it has a very thick head.
             if this.doing == "charge" && off * this.facing > 0.0 {
                 Audio.play("audio/thud.wav", 0.4);
+                glanced(now, y);
             } else {
                 Hare.on(World.find("hare")).off_the_flare(0.0);
                 gives_back(now, y, OF_A_FOE);
                 Audio.play("audio/warmed.wav", 0.5);
                 Effects.emit(this.entity, 26.0);
-                this.transform.position.y -= AWAY;
+                Blows.on(World.find("blow")).takes(this.entity);
                 this.doing = "gone";
                 return;
             }
@@ -1086,7 +1090,7 @@ script Skates {
         if how != WARMED && how != TRODDEN { return; }
         Audio.play("audio/warmed.wav", 0.4);
         Effects.emit(this.entity, 22.0);
-        this.transform.position.y -= AWAY;
+        Blows.on(World.find("blow")).takes(this.entity);
         this.doing = "gone";
     }
 
@@ -1233,7 +1237,7 @@ script Snuffer {
                 gives_back(this.transform.position.x, this.transform.position.y + 0.5, OF_A_FOE);
                 Audio.play("audio/lamp.wav", 0.5);
                 Effects.emit(this.entity, 24.0);
-                this.transform.position.y -= AWAY;
+                Blows.on(World.find("blow")).takes(this.entity);
                 this.doing = "gone";
                 return;
             }
@@ -1280,7 +1284,7 @@ script Bellows {
             Audio.play("audio/whump.wav", 0.6);
             Effects.emit(this.entity, 40.0);
             Run.shake = max(Run.shake, 0.3);
-            this.transform.position.y -= AWAY;
+            Blows.on(World.find("blow")).takes(this.entity);
             this.doing = "gone";
             return;
         }

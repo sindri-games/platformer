@@ -96,8 +96,9 @@ script GreatFlare {
     }
 }
 
-// A flare that warms something gives a little back. An ember is spent.
+// A flare that warms something is felt, and gives a little back. An ember is spent.
 shared fn gives_back(x: number, y: number, much: number) {
+    if much == OF_A_FOE { struck_small(x, y); } else { struck(x, y); }
     if Run.flaring { FireBack.emit(x, y, much); }
 }
 

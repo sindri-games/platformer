@@ -387,6 +387,9 @@ def flame(image, cx, foot, tall, wide, beat, colours="drow"):
                     put(image, x, foot - y, EMBER[ch])
 
 
+BLOWS = ["small", "big", "last", "cold", "dull"]
+
+
 def flare():
     """A burst of fire going to the right, over in four pictures: wide, wider, torn, and sparks."""
     frames = []
@@ -406,6 +409,47 @@ def flare():
                 image[y, x] = (*EMBER["w" if heat > 0.62 else "y" if heat > 0.4 else "o" if heat > 0.1 else "r"], 255)
         frames.append(image)
     return strip(frames)
+
+
+def blow(kind):
+    """What is to be seen where something was hit, over in five pictures: all white, torn open, a ring, and bits."""
+    tones = {"cold": ("ffffff", "cdeeff", "6fb8f0", "2f5fae"), "dull": ("c9c6d8", "8f8ba6", "5f5a78", "443f5a")}.get(kind, ("ffffff", "fff1b0", "ffb03a", "e2502a"))
+    tones = [(*rgb(t)[:3], 255) for t in tones]
+    size = {"small": 0.62, "dull": 0.4, "big": 1.0, "cold": 0.82, "last": 1.25}[kind]
+    rng = np.random.default_rng(len(kind) * 7 + 3)
+    spikes = [(a + rng.uniform(-0.16, 0.16), rng.uniform(0.62, 1)) for a in np.arange(0, math.tau, math.tau / 11)]
+    frames = []
+    for i in range(5):
+        image = blank(80, 80)
+        for y in range(80):
+            for x in range(80):
+                dx, dy = (x + 0.5 - 40) / size, (y + 0.5 - 40) / size
+                r, a = math.hypot(dx, dy), math.atan2(dy, dx) % math.tau
+                # Longest across the way it went, as when anything is hit flat.
+                across = 0.72 + 0.28 * abs(math.sin(a))
+                off, long_ = min(((abs((a - b + math.pi) % math.tau - math.pi), k) for b, k in spikes))
+                tip = max(0.0, 1 - off / 0.2)
+                if i == 0:
+                    if r < 11 + 11 * tip * long_ * across:
+                        image[y, x] = tones[0]
+                elif i == 1:
+                    reach = (9 + 22 * tip * long_) * across
+                    if r < reach:
+                        image[y, x] = tones[0 if r < reach * 0.66 else 1]
+                elif i == 2:
+                    reach = (8 + 23 * tip * long_) * across
+                    if 9 < r < reach + 1 and tip > 0.12:
+                        image[y, x] = tones[1 if r < reach * 0.7 else 2]
+                    elif abs(r - 17 * across) < 1.5:
+                        image[y, x] = tones[1]
+                else:
+                    out = (24, 28)[i - 3] * across * long_
+                    if tip > (0.45, 0.62)[i - 3] and abs(r - out) < (5, 2.5)[i - 3]:
+                        image[y, x] = tones[2 if i == 3 else 3]
+                    elif i == 3 and abs(r - 23 * across) < 0.9 and math.sin(a * 5) > -0.2:
+                        image[y, x] = tones[3]
+        frames.append(image)
+    return frames
 
 
 def brazier():
@@ -1124,6 +1168,7 @@ def everything(levels, fonts):
     out.update(line_pictures[0])
     sheet("line-basket", strip(line_pictures[1]), ["shut", "open"])
     sheet("hearth", hearth(), flames)
+    sheet("blow", strip([f for kind in BLOWS for f in blow(kind)]), [f"{kind}-{i}" for kind in BLOWS for i in range(5)])
     sheet("flare", flare(), [f"burn-{i}" for i in range(4)])
     out["frost-run"] = frost_run()
     sheet("dog", dog.sheet(), dog.NAMES)
