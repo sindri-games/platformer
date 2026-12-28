@@ -61,7 +61,7 @@ music and its own reason. You have to work out what it wants before you can give
 - **One connected world** of nineteen places, and no level select
 - **Movement that does what you meant**, from the first jump to the last climb
 - **Nine things to find** that change how you move, and where you can go
-- **Seven boss fights**, and a good many smaller creatures with habits of their own
+- **Eight boss fights**, and a good many smaller creatures with habits of their own
 - **Fifty-five hearts, sixteen keepsakes** and more hidden rooms than anyone will tell you about
 - **Dying is not the end of it.** When the hare goes out, you are the fire
 - **A story with no cutscenes to sit through**, told by what was left behind

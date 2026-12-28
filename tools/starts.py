@@ -14,7 +14,10 @@ import time
 import zipfile
 from pathlib import Path
 
-WAIT = 25  # seconds, which is long enough for a machine with no graphics card
+STAYS = 25  # seconds it has to go on for, at the least
+# And how long its title may take. A machine with no graphics card draws every bit of it
+# by hand, and a busy one has taken more than 25 for what it mostly does in less.
+TITLE = 90
 
 
 def main():
@@ -41,8 +44,13 @@ def main():
             screen = subprocess.Popen(["Xvfb", ":91", "-screen", "0", "1280x720x24"])
             time.sleep(2)
         running = subprocess.Popen([str(program)], env=env, cwd=here)
-        time.sleep(WAIT)
-        ended = running.poll()
+        began = time.monotonic()
+        while (ended := running.poll()) is None:
+            so_far = time.monotonic() - began
+            if so_far > TITLE or so_far > STAYS and any(saves.rglob("*.json")):
+                break
+            time.sleep(0.5)
+        print(f"Looked at after {time.monotonic() - began:.0f} s.")
         running.kill()
         running.wait()
         if screen:

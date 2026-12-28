@@ -1,0 +1,489 @@
+// What sleeps under the children's den. They dug down with a tin spade, every
+// spring, and it dug up to them. It has no eyes to speak of, and it has been
+// listening ever since for somebody to come and dig.
+//
+// It hears feet, and landings, and a dash, and a flare, and that is where it
+// comes up. Whoever stands still is not there. But nothing stands still for long
+// in this wood without being taken hold of, and that can be heard too.
+//
+// There is no song to it. There is only what the two of them can hear.
+state Digger {
+    var on: bool = false;
+    // One to three, and four when it is over.
+    var part: number = 0.0;
+    var warm: number = 0.0;
+    var x: number = 0.0;
+    var y: number = 0.0;
+    // What it can be seen to be about: `stance` has the numbers.
+    var stance: number = 0.0;
+    var way: number = 1.0;
+    // The last thing it heard, and when.
+    var heard_x: number = 0.0;
+    var heard_at: number = -99.0;
+}
+
+const ROOF_AT: number = 3.0;
+const RUNS_AT: number = 6.0;
+const WOKEN_AT: number = 10.0;
+const AWAY: number = 400.0;
+const STEPS: number = 3.2;
+// There is a way up in the middle of the roof, and no coming down out of that.
+const ROOF_FROM: number = 161.6;
+const ROOF: number = 7.0;
+
+script DiggerBody {
+    @export let left: number = 0.0;
+    @export let right: number = 0.0;
+    var doing: String = "waits";
+    var since: number = 0.0;
+    var x: number = 0.0;
+    var up: number = 0.0;
+    var home_x: number = 0.0;
+    var floor_y: number = 0.0;
+    var turned: number = 0.0;
+    var flips: bool = false;
+    var rests: number = 0.0;
+    var chased: number = 0.0;
+    var passes: number = 0.0;
+    var turns: number = 0.0;
+    var flare_seen: number = 0.0;
+    var was_down: bool = true;
+    var fell: number = 0.0;
+    var stepped: number = 0.0;
+    var held: bool = false;
+    var glow: number = 0.0;
+    var sunk: number = 0.0;
+    var clip: String = "";
+    var dug: number = 0.0;
+    var hit: bool = false;
+    var cup_y: number = 0.0;
+
+    fn start() {
+        this.cup_y = World.find("gift-cup-0").transform.position.y;
+        this.x = this.transform.position.x;
+        this.home_x = this.x;
+        this.floor_y = this.transform.position.y;
+        this.flare_seen = Run.flares;
+        Digger.on = false;
+        Digger.part = 0.0;
+        Digger.warm = 0.0;
+        Digger.heard_at = -99.0;
+        // Whoever has the spade got it from somebody.
+        if Save.flag("warmed_digger", false) || Save.flag("found_burrow", false) {
+            this.x = this.home_x + 4.6;
+            begin("sits");
+        }
+        show(0.0);
+    }
+
+    fn begin(doing: String) {
+        this.doing = doing;
+        this.since = 0.0;
+        this.hit = false;
+    }
+
+    fn update(dt: number) {
+        if Run.leaving { return; }
+        if Blow.hold > 0.0 {
+            show(dt);
+            return;
+        }
+        let before = this.since;
+        this.since += dt;
+        this.glow = max(0.0, this.glow - dt * 2.5);
+        this.rests = max(0.0, this.rests - dt);
+        if Digger.on || this.doing == "sits" { listen(dt); }
+        if Digger.on { felt_a_flare(); }
+        act(before, dt);
+        this.x = clamp(this.x, this.left + 1.3, this.right - 1.3);
+        show(dt);
+    }
+
+    // Earth, from wherever it is coming through.
+    fn throws(many: number) {
+        let earth = World.find("digger-earth");
+        earth.transform.position.x = this.x;
+        earth.transform.position.y = this.floor_y;
+        if this.flips { earth.transform.position.y = this.floor_y + ROOF - 0.4; }
+        Effects.emit(earth, many);
+    }
+
+    // --- What it hears ----------------------------------------------------------
+
+    fn listen(dt: number) {
+        if Run.out || Run.under {
+            this.was_down = true;
+            return;
+        }
+        if !Run.grounded { this.fell = min(this.fell, Run.vy); }
+        if Run.grounded && !this.was_down && this.fell < -3.0 { hears(1.4); }
+        if Run.grounded { this.fell = 0.0; }
+        this.was_down = Run.grounded;
+        this.stepped = max(0.0, this.stepped - dt);
+        if Run.grounded && abs(Run.vx) > STEPS && this.stepped <= 0.0 {
+            this.stepped = 0.24;
+            hears(0.7);
+        }
+        if Run.dashing && this.stepped <= 0.0 {
+            this.stepped = 0.3;
+            hears(1.5);
+        }
+        if Run.flaring && this.stepped <= 0.0 {
+            this.stepped = 0.3;
+            hears(1.7);
+        }
+        // Taken hold of, all the way up; and that rustles.
+        let held = Wood.held >= 3.0;
+        if held && !this.held {
+            Audio.play("audio/rustle.wav", 0.6);
+            hears(1.7);
+        }
+        this.held = held;
+    }
+
+    fn hears(loud: number) {
+        Digger.heard_x = Run.x;
+        Digger.heard_at = Run.clock;
+        this.glow = max(this.glow, 0.5);
+        for i in 0..4 {
+            let ring = Heard.on(World.find("heard-" + i.fixed(0)));
+            if ring.since > 0.7 {
+                ring.goes(Run.x, Run.y, loud);
+                return;
+            }
+        }
+    }
+
+    // --- What it does about it --------------------------------------------------
+
+    fn quick() -> number { return 1.0 + Digger.part * 0.12; }
+
+    fn act(before: number, dt: number) {
+        let t = this.since;
+        if this.doing == "waits" { waits(); }
+        else if this.doing == "takes" { takes(before, t); }
+        else if this.doing == "listens" { listens(dt); }
+        else if this.doing == "bulges" {
+            Run.shake = max(Run.shake, 0.12);
+            throws(1.0);
+            if t >= 0.66 / quick() { bursts(); }
+        } else if this.doing == "bursts" {
+            this.up = min(1.0, t / 0.1);
+            if t < 0.26 { strikes(1.25, 2.7); }
+            if t >= 0.4 { begin("out"); }
+        } else if this.doing == "out" || this.doing == "dazed" {
+            this.up = 1.0;
+            if t > 0.1 { strikes(0.7, 1.3); }
+            var long: number = 1.75;
+            if this.doing == "dazed" { long = 2.3; }
+            if t >= long { dives(); }
+        } else if this.doing == "dives" {
+            this.up = max(0.0, 1.0 - t / 0.22);
+            if t >= 0.3 {
+                this.rests = 0.75 / quick();
+                begin("listens");
+            }
+        } else if this.doing == "climbs" {
+            // Up through the wall, and along over the roof. It can be heard.
+            if t < 0.5 { return; }
+            if before < 0.5 {
+                this.flips = true;
+                this.x = clamp(Digger.heard_x, ROOF_FROM, this.right - 1.6);
+                Audio.play("audio/dig.wav", 0.6);
+            }
+            Run.shake = max(Run.shake, 0.1);
+            throws(1.0);
+            this.up = 0.22;
+            if t >= 1.35 / quick() + 0.2 {
+                Audio.play("audio/swoop.wav", 0.5);
+                begin("drops");
+            }
+        } else if this.doing == "drops" {
+            // All of it, at once, with a good deal of roof.
+            this.up = 1.0 + (t * t * 46.0) / 5.0;
+            strikes(1.2, 1.5);
+            if body_y() <= this.floor_y + 0.4 {
+                this.flips = false;
+                Audio.play("audio/thud.wav", 0.8);
+                throws(40.0);
+                Run.shake = max(Run.shake, 0.6);
+                begin("dazed");
+            }
+        } else if this.doing == "backs" {
+            // To the end of its run, and there it gets its breath.
+            let to = run_from();
+            this.x += clamp(to - this.x, -15.0 * dt, 15.0 * dt);
+            this.up = 0.0;
+            if abs(to - this.x) > 0.05 { this.since = 0.0; }
+            else if t > 0.15 {
+                this.up = 0.45;
+                if before <= 0.15 { Audio.play("audio/growl.wav", 0.6); }
+                Run.shake = max(Run.shake, 0.16);
+                throws(1.0);
+                if t > 0.95 { begin("runs"); }
+            }
+        } else if this.doing == "runs" {
+            this.up = 0.5;
+            this.x += Digger.way * min(14.0, 5.0 + t * 26.0) * dt;
+            throws(1.0);
+            Run.shake = max(Run.shake, 0.14);
+            strikes(0.95, 0.95);
+            let end = Digger.way > 0.0 && this.x >= this.right - 1.35 || Digger.way < 0.0 && this.x <= this.left + 1.35;
+            if !end { return; }
+            Audio.play("audio/thud.wav", 0.7);
+            throws(24.0);
+            Run.shake = max(Run.shake, 0.5);
+            this.passes -= 1.0;
+            Digger.way = -Digger.way;
+            if this.passes > 0.0 { begin("backs"); } else { begin("dazed"); }
+        } else if this.doing == "warms" { warms(before, t, dt); }
+        else if this.doing == "sits" { this.up = 1.0; }
+    }
+
+    fn run_from() -> number {
+        if Digger.way > 0.0 { return this.left + 1.35; }
+        return this.right - 1.35;
+    }
+
+    fn waits() {
+        this.up = 0.0;
+        if Run.out || !Run.grounded || abs(Run.x - this.home_x) > 4.2 || abs(Run.y - this.floor_y) > 3.0 { return; }
+        hush();
+        Hud.on(World.find("hud")).name_it();
+        Digger.on = true;
+        Digger.part = 1.0;
+        Digger.warm = 0.0;
+        this.turns = 0.0;
+        this.flare_seen = Run.flares;
+        Audio.play("audio/dig.wav", 0.8);
+        begin("takes");
+    }
+
+    // From below, as if it was hers to have.
+    fn takes(before: number, t: number) {
+        Run.shake = max(Run.shake, 0.2);
+        throws(1.0);
+        this.sunk = clamp((t - 0.35) / 0.75, 0.0, 1.0) * 3.0;
+        if before < 0.35 && t >= 0.35 { Audio.play("audio/dug.wav", 0.7); }
+        if t < 1.9 { return; }
+        Digger.heard_x = this.x;
+        this.rests = 0.6;
+        begin("listens");
+    }
+
+    // Along under the grass, to wherever that was.
+    fn listens(dt: number) {
+        this.up = 0.0;
+        this.flips = false;
+        if Run.out { return; }
+        let fresh = Run.clock - Digger.heard_at < 2.6;
+        if !fresh || this.rests > 0.0 { return; }
+        if Digger.part >= 2.0 && this.turns >= 2.0 {
+            this.turns = 0.0;
+            if Digger.part >= 3.0 && Random.range(0.0, 1.0) < 0.6 {
+                this.passes = 2.0;
+                Digger.way = 1.0;
+                if this.x > (this.left + this.right) / 2.0 { Digger.way = -1.0; }
+                begin("backs");
+                return;
+            }
+            if Digger.heard_x > ROOF_FROM - 0.8 {
+                Audio.play("audio/dig.wav", 0.5);
+                throws(16.0);
+                begin("climbs");
+                return;
+            }
+        }
+        let off = Digger.heard_x - this.x;
+        let step = 9.2 * quick() * dt;
+        this.x += clamp(off, -step, step);
+        this.dug += abs(clamp(off, -step, step));
+        if this.dug > 1.1 {
+            this.dug = 0.0;
+            Audio.play("audio/dig.wav", 0.22);
+            throws(3.0);
+        }
+        if abs(Digger.heard_x - this.x) > 0.5 { return; }
+        this.turns += 1.0;
+        Audio.play("audio/growl.wav", 0.35);
+        begin("bulges");
+    }
+
+    fn bursts() {
+        Audio.play("audio/dug.wav", 0.9);
+        Audio.play("audio/roar.wav", 0.4);
+        throws(34.0);
+        Run.shake = max(Run.shake, 0.55);
+        begin("bursts");
+    }
+
+    fn dives() {
+        Audio.play("audio/dig.wav", 0.6);
+        throws(18.0);
+        begin("dives");
+    }
+
+    // The middle of what there is of it over the ground, or under the roof.
+    fn body_y() -> number {
+        if this.flips { return this.floor_y + ROOF - this.up * 1.5 + 0.1; }
+        return this.floor_y + this.up * 1.35;
+    }
+
+    fn strikes(half_w: number, half_h: number) {
+        if this.hit || Run.spared || Run.blue || Run.home || !hare_within(this.x, body_y(), half_w, half_h) { return; }
+        this.hit = true;
+        Hare.on(World.find("hare")).knocked(this.x);
+    }
+
+    // --- What it wants ------------------------------------------------------------
+
+    fn felt_a_flare() {
+        if Run.flares == this.flare_seen && !Throw.going && !great_burns() { return; }
+        if this.doing != "out" && this.doing != "dazed" && this.doing != "bursts" { return; }
+        if this.hit && this.since < 0.3 || !flared(this.x, body_y(), 1.35, 1.5) { return; }
+        this.flare_seen = Run.flares;
+        var away: number = 5.0;
+        if Run.x < this.x { away = -5.0; }
+        Hare.on(World.find("hare")).off_the_flare(away);
+        Digger.warm += how_warm();
+        if Digger.part == 1.0 { Digger.warm = min(Digger.warm, ROOF_AT); }
+        if Digger.part == 2.0 { Digger.warm = min(Digger.warm, RUNS_AT); }
+        this.glow = 1.6;
+        Audio.play("audio/warmed.wav", 0.55);
+        gives_back(this.x, body_y() + 0.6, OF_A_BLOW);
+        if Digger.warm >= WOKEN_AT {
+            breaks_open(this.x, body_y() + 0.3, 1.6, 1.5, 2.0, true);
+            Digger.part = 4.0;
+            begin("warms");
+            return;
+        }
+        struck(this.x, body_y() + 0.5);
+        if Digger.warm >= RUNS_AT { Digger.part = 3.0; } else if Digger.warm >= ROOF_AT { Digger.part = 2.0; }
+        // The next one is one of the new ones.
+        if Digger.warm == ROOF_AT || Digger.warm == RUNS_AT { this.turns = 2.0; }
+        dives();
+    }
+
+    // Somebody came to dig.
+    fn warms(before: number, t: number, dt: number) {
+        if is_breaking() { return; }
+        this.up = 1.0;
+        if before <= 0.0 { Audio.play("audio/wheeze.wav", 0.5); }
+        if t < 1.4 { return; }
+        if before < 1.4 {
+            Digger.on = false;
+            Save.set_flag("warmed_digger", true);
+            warm_through();
+            throws(30.0);
+            Audio.play("audio/dug.wav", 0.6);
+        }
+        // And there it is again, held up.
+        this.sunk = max(0.0, 3.0 - (t - 1.4) * 2.6);
+        if t < 3.4 { return; }
+        Hud.on(World.find("hud")).own_song();
+        begin("sits");
+    }
+
+    // --- And what is seen of it ----------------------------------------------------
+
+    fn show(dt: number) {
+        Digger.x = this.x;
+        Digger.stance = stance();
+        // Once it is under it is not to be seen through the ground.
+        var down: number = this.sunk;
+        if down > 1.7 { down = AWAY; }
+        if this.doing != "sits" || this.since < 1.0 {
+            Gift.on(World.find("gift-0")).sunk = down;
+            World.find("gift-cup-0").transform.position.y = this.cup_y - down;
+        }
+        this.transform.position.x = this.x;
+        var clip: String = "out-0";
+        if this.doing == "bursts" || this.doing == "drops" || this.doing == "runs" { clip = "burst"; }
+        else if this.doing == "dazed" { clip = "daze"; }
+        else if this.doing == "sits" || this.doing == "warms" && this.since > 1.4 {
+            // It goes on listening. It cannot help it.
+            clip = "sits-0";
+            if Run.clock - Digger.heard_at < 0.5 { clip = "sits-1"; }
+        } else if sin(this.since * 9.0) > 0.0 { clip = "out-1"; }
+        if clip != this.clip {
+            this.clip = clip;
+            Animation.play(this.entity, clip);
+        }
+        var lean: number = 0.0;
+        if this.doing == "out" { lean = sin(this.since * 4.4) * 0.09; }
+        if this.doing == "dazed" { lean = sin(this.since * 6.0) * 0.12; }
+        if this.doing == "runs" { lean = -Digger.way * 0.25; }
+        this.transform.rotation_z = lean;
+        // Its picture stands on the ground, and has the rest of it under that.
+        if this.flips {
+            this.transform.scale.y = -1.0;
+            this.transform.position.y = this.floor_y + ROOF + (1.0 - this.up) * 3.4;
+        } else {
+            this.transform.scale.y = 1.0;
+            this.transform.position.y = this.floor_y - (1.0 - this.up) * 3.4;
+        }
+        Digger.y = body_y();
+        var seen: number = 1.0;
+        if this.up <= 0.0 || this.doing == "climbs" && this.since < 0.5 { seen = 0.0; }
+        this.sprite.tint = Color(1.0, 1.0, 1.0, seen);
+        this.light2d.intensity = this.glow * 0.9;
+        if this.doing == "sits" { this.light2d.intensity = 0.6 + sin(Run.clock * 1.4) * 0.05; }
+        // What there is of it to be seen from above.
+        let mound = World.find("digger-mound");
+        var there: number = 0.0;
+        if this.doing == "listens" || this.doing == "takes" || this.doing == "backs" || this.doing == "bulges" { there = 1.0; }
+        mound.sprite.tint = Color(1.0, 1.0, 1.0, there);
+        mound.transform.position.x = this.x;
+        mound.transform.scale.y = 1.0 + sin(Run.clock * 2.4) * 0.06;
+        if this.doing == "bulges" {
+            mound.transform.position.x = this.x + sin(this.since * 70.0) * 0.05;
+            mound.transform.scale.y = 1.0 + this.since * 2.4;
+        }
+    }
+
+    // Nought is under, one coming up, two out, three over the roof, four at the
+    // end of its run and five on it.
+    fn stance() -> number {
+        if this.doing == "bulges" || this.doing == "bursts" { return 1.0; }
+        if this.doing == "out" || this.doing == "dazed" { return 2.0; }
+        if this.doing == "climbs" || this.doing == "drops" { return 3.0; }
+        if this.doing == "backs" { return 4.0; }
+        if this.doing == "runs" { return 5.0; }
+        return 0.0;
+    }
+
+    on Rekindled() {
+        if Digger.part >= 4.0 || this.doing == "sits" { return; }
+        Digger.on = false;
+        Digger.part = 0.0;
+        Digger.warm = 0.0;
+        this.sunk = 0.0;
+        this.up = 0.0;
+        this.flips = false;
+        this.x = this.home_x;
+        Hud.on(World.find("hud")).own_song();
+        begin("waits");
+    }
+}
+
+// Something that was heard, going out from where it was.
+script Heard {
+    var since: number = 9.0;
+    var loud: number = 1.0;
+
+    fn goes(x: number, y: number, loud: number) {
+        this.since = 0.0;
+        this.loud = loud;
+        this.transform.position.x = x;
+        this.transform.position.y = y - 0.3;
+    }
+
+    fn update(dt: number) {
+        this.since += dt;
+        let k = min(1.0, this.since / 0.7);
+        let wide = this.loud * (0.4 + 1.3 * k);
+        this.transform.scale.x = wide;
+        this.transform.scale.y = wide * 0.45;
+        this.sprite.tint = Color(1.0, 0.93, 0.8, (1.0 - k) * 0.6);
+    }
+}

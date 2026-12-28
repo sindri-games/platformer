@@ -25349,7 +25349,7 @@
    "name": "grown-184",
    "transform_3d": {
     "position": [
-     152.62129,
+     169.29891,
      4.0,
      0.0
     ],
@@ -25360,8 +25360,192 @@
      1
     ],
     "scale": [
-     1.211,
-     1.211,
+     1.241,
+     1.241,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/grown-bloom.png#open-0",
+     "size": [
+      2.5,
+      3.0
+     ],
+     "offset": [
+      0.0,
+      1.375
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "shader": "shaders/season.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "open-0": {
+       "frames": [
+        "open-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "open-1": {
+       "frames": [
+        "open-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "open-2": {
+       "frames": [
+        "open-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "open-3": {
+       "frames": [
+        "open-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "open-0",
+     "speed": 1
+    },
+    "sindri.script": {
+     "source": "scripts/buried.decay",
+     "script": "Leans",
+     "properties": {
+      "phase": 0.948,
+      "much": 0.62,
+      "opens": true
+     }
+    }
+   }
+  },
+  {
+   "id": "grown-185",
+   "name": "grown-185",
+   "transform_3d": {
+    "position": [
+     180.20884,
+     4.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.356,
+     1.356,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/grown-fern.png#open-0",
+     "size": [
+      2.5,
+      3.0
+     ],
+     "offset": [
+      0.0,
+      1.375
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "shader": "shaders/season.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "open-0": {
+       "frames": [
+        "open-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "open-1": {
+       "frames": [
+        "open-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "open-2": {
+       "frames": [
+        "open-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "open-3": {
+       "frames": [
+        "open-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "open-0",
+     "speed": 1
+    },
+    "sindri.script": {
+     "source": "scripts/buried.decay",
+     "script": "Leans",
+     "properties": {
+      "phase": 0.512,
+      "much": 0.42,
+      "opens": true
+     }
+    }
+   }
+  },
+  {
+   "id": "grown-186",
+   "name": "grown-186",
+   "transform_3d": {
+    "position": [
+     190.72339,
+     4.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     0.645,
+     0.645,
      1
     ]
    },
@@ -25429,192 +25613,8 @@
      "source": "scripts/buried.decay",
      "script": "Leans",
      "properties": {
-      "phase": 0.926,
+      "phase": 0.83,
       "much": 0.42,
-      "opens": true
-     }
-    }
-   }
-  },
-  {
-   "id": "grown-185",
-   "name": "grown-185",
-   "transform_3d": {
-    "position": [
-     153.77921,
-     4.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.174,
-     1.174,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/grown-fern.png#open-0",
-     "size": [
-      2.5,
-      3.0
-     ],
-     "offset": [
-      0.0,
-      1.375
-     ],
-     "layer": 1,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "shader": "shaders/season.wgsl",
-     "shader_params": [
-      0,
-      0,
-      0,
-      0
-     ]
-    },
-    "sindri.animation.sprite": {
-     "clips": {
-      "open-0": {
-       "frames": [
-        "open-0"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      },
-      "open-1": {
-       "frames": [
-        "open-1"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      },
-      "open-2": {
-       "frames": [
-        "open-2"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      },
-      "open-3": {
-       "frames": [
-        "open-3"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      }
-     },
-     "playing": "open-0",
-     "speed": 1
-    },
-    "sindri.script": {
-     "source": "scripts/buried.decay",
-     "script": "Leans",
-     "properties": {
-      "phase": 0.898,
-      "much": 0.42,
-      "opens": true
-     }
-    }
-   }
-  },
-  {
-   "id": "grown-186",
-   "name": "grown-186",
-   "transform_3d": {
-    "position": [
-     158.68104,
-     4.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.693,
-     0.693,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/grown-star.png#open-0",
-     "size": [
-      2.5,
-      3.0
-     ],
-     "offset": [
-      0.0,
-      1.375
-     ],
-     "layer": 1,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "shader": "shaders/season.wgsl",
-     "shader_params": [
-      0,
-      0,
-      0,
-      0
-     ]
-    },
-    "sindri.animation.sprite": {
-     "clips": {
-      "open-0": {
-       "frames": [
-        "open-0"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      },
-      "open-1": {
-       "frames": [
-        "open-1"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      },
-      "open-2": {
-       "frames": [
-        "open-2"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      },
-      "open-3": {
-       "frames": [
-        "open-3"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      }
-     },
-     "playing": "open-0",
-     "speed": 1
-    },
-    "sindri.script": {
-     "source": "scripts/buried.decay",
-     "script": "Leans",
-     "properties": {
-      "phase": 0.866,
-      "much": 0.62,
       "opens": true
      }
     }
@@ -25625,7 +25625,7 @@
    "name": "grown-187",
    "transform_3d": {
     "position": [
-     159.54891,
+     192.70453,
      4.0,
      0.0
     ],
@@ -25636,14 +25636,14 @@
      1
     ],
     "scale": [
-     1.016,
-     1.016,
+     0.622,
+     0.622,
      1
     ]
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/grown-star.png#open-0",
+     "texture": "textures/grown-reed.png#open-0",
      "size": [
       2.5,
       3.0
@@ -25705,8 +25705,8 @@
      "source": "scripts/buried.decay",
      "script": "Leans",
      "properties": {
-      "phase": 0.798,
-      "much": 0.62,
+      "phase": 0.878,
+      "much": 0.42,
       "opens": true
      }
     }
@@ -25717,8 +25717,8 @@
    "name": "grown-188",
    "transform_3d": {
     "position": [
-     160.45362,
-     4.0,
+     22.65004,
+     3.0,
      0.0
     ],
     "rotation": [
@@ -25728,8 +25728,8 @@
      1
     ],
     "scale": [
-     1.346,
-     1.346,
+     1.079,
+     1.079,
      1
     ]
    },
@@ -25797,7 +25797,7 @@
      "source": "scripts/buried.decay",
      "script": "Leans",
      "properties": {
-      "phase": 0.019,
+      "phase": 0.162,
       "much": 0.42,
       "opens": true
      }
@@ -25809,8 +25809,8 @@
    "name": "grown-189",
    "transform_3d": {
     "position": [
-     166.59862,
-     4.0,
+     23.73343,
+     3.0,
      0.0
     ],
     "rotation": [
@@ -25820,14 +25820,14 @@
      1
     ],
     "scale": [
-     0.627,
-     0.627,
+     1.019,
+     1.019,
      1
     ]
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/grown-fern.png#open-0",
+     "texture": "textures/grown-reed.png#open-0",
      "size": [
       2.5,
       3.0
@@ -25836,7 +25836,7 @@
       0.0,
       1.375
      ],
-     "layer": 1,
+     "layer": 5,
      "tint": [
       1,
       1,
@@ -25889,7 +25889,7 @@
      "source": "scripts/buried.decay",
      "script": "Leans",
      "properties": {
-      "phase": 0.647,
+      "phase": 0.164,
       "much": 0.42,
       "opens": true
      }
@@ -25901,559 +25901,7 @@
    "name": "grown-190",
    "transform_3d": {
     "position": [
-     168.4077,
-     4.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.768,
-     0.768,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/grown-bloom.png#open-0",
-     "size": [
-      2.5,
-      3.0
-     ],
-     "offset": [
-      0.0,
-      1.375
-     ],
-     "layer": 1,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "shader": "shaders/season.wgsl",
-     "shader_params": [
-      0,
-      0,
-      0,
-      0
-     ]
-    },
-    "sindri.animation.sprite": {
-     "clips": {
-      "open-0": {
-       "frames": [
-        "open-0"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      },
-      "open-1": {
-       "frames": [
-        "open-1"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      },
-      "open-2": {
-       "frames": [
-        "open-2"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      },
-      "open-3": {
-       "frames": [
-        "open-3"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      }
-     },
-     "playing": "open-0",
-     "speed": 1
-    },
-    "sindri.script": {
-     "source": "scripts/buried.decay",
-     "script": "Leans",
-     "properties": {
-      "phase": 0.442,
-      "much": 0.62,
-      "opens": true
-     }
-    }
-   }
-  },
-  {
-   "id": "grown-191",
-   "name": "grown-191",
-   "transform_3d": {
-    "position": [
-     169.30957,
-     4.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.641,
-     0.641,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/grown-fern.png#open-0",
-     "size": [
-      2.5,
-      3.0
-     ],
-     "offset": [
-      0.0,
-      1.375
-     ],
-     "layer": 5,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "shader": "shaders/season.wgsl",
-     "shader_params": [
-      0,
-      0,
-      0,
-      0
-     ]
-    },
-    "sindri.animation.sprite": {
-     "clips": {
-      "open-0": {
-       "frames": [
-        "open-0"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      },
-      "open-1": {
-       "frames": [
-        "open-1"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      },
-      "open-2": {
-       "frames": [
-        "open-2"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      },
-      "open-3": {
-       "frames": [
-        "open-3"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      }
-     },
-     "playing": "open-0",
-     "speed": 1
-    },
-    "sindri.script": {
-     "source": "scripts/buried.decay",
-     "script": "Leans",
-     "properties": {
-      "phase": 0.08,
-      "much": 0.42,
-      "opens": true
-     }
-    }
-   }
-  },
-  {
-   "id": "grown-192",
-   "name": "grown-192",
-   "transform_3d": {
-    "position": [
-     179.56392,
-     4.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.871,
-     0.871,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/grown-bloom.png#open-0",
-     "size": [
-      2.5,
-      3.0
-     ],
-     "offset": [
-      0.0,
-      1.375
-     ],
-     "layer": 1,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "shader": "shaders/season.wgsl",
-     "shader_params": [
-      0,
-      0,
-      0,
-      0
-     ]
-    },
-    "sindri.animation.sprite": {
-     "clips": {
-      "open-0": {
-       "frames": [
-        "open-0"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      },
-      "open-1": {
-       "frames": [
-        "open-1"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      },
-      "open-2": {
-       "frames": [
-        "open-2"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      },
-      "open-3": {
-       "frames": [
-        "open-3"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      }
-     },
-     "playing": "open-0",
-     "speed": 1
-    },
-    "sindri.script": {
-     "source": "scripts/buried.decay",
-     "script": "Leans",
-     "properties": {
-      "phase": 0.57,
-      "much": 0.62,
-      "opens": true
-     }
-    }
-   }
-  },
-  {
-   "id": "grown-193",
-   "name": "grown-193",
-   "transform_3d": {
-    "position": [
-     181.69803,
-     4.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.119,
-     1.119,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/grown-star.png#open-0",
-     "size": [
-      2.5,
-      3.0
-     ],
-     "offset": [
-      0.0,
-      1.375
-     ],
-     "layer": 5,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "shader": "shaders/season.wgsl",
-     "shader_params": [
-      0,
-      0,
-      0,
-      0
-     ]
-    },
-    "sindri.animation.sprite": {
-     "clips": {
-      "open-0": {
-       "frames": [
-        "open-0"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      },
-      "open-1": {
-       "frames": [
-        "open-1"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      },
-      "open-2": {
-       "frames": [
-        "open-2"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      },
-      "open-3": {
-       "frames": [
-        "open-3"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      }
-     },
-     "playing": "open-0",
-     "speed": 1
-    },
-    "sindri.script": {
-     "source": "scripts/buried.decay",
-     "script": "Leans",
-     "properties": {
-      "phase": 0.187,
-      "much": 0.62,
-      "opens": true
-     }
-    }
-   }
-  },
-  {
-   "id": "grown-194",
-   "name": "grown-194",
-   "transform_3d": {
-    "position": [
-     190.59893,
-     4.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.365,
-     1.365,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/grown-fern.png#open-0",
-     "size": [
-      2.5,
-      3.0
-     ],
-     "offset": [
-      0.0,
-      1.375
-     ],
-     "layer": 5,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "shader": "shaders/season.wgsl",
-     "shader_params": [
-      0,
-      0,
-      0,
-      0
-     ]
-    },
-    "sindri.animation.sprite": {
-     "clips": {
-      "open-0": {
-       "frames": [
-        "open-0"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      },
-      "open-1": {
-       "frames": [
-        "open-1"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      },
-      "open-2": {
-       "frames": [
-        "open-2"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      },
-      "open-3": {
-       "frames": [
-        "open-3"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      }
-     },
-     "playing": "open-0",
-     "speed": 1
-    },
-    "sindri.script": {
-     "source": "scripts/buried.decay",
-     "script": "Leans",
-     "properties": {
-      "phase": 0.24,
-      "much": 0.42,
-      "opens": true
-     }
-    }
-   }
-  },
-  {
-   "id": "grown-195",
-   "name": "grown-195",
-   "transform_3d": {
-    "position": [
-     191.54309,
-     4.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.014,
-     1.014,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/grown-fern.png#open-0",
-     "size": [
-      2.5,
-      3.0
-     ],
-     "offset": [
-      0.0,
-      1.375
-     ],
-     "layer": 1,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "shader": "shaders/season.wgsl",
-     "shader_params": [
-      0,
-      0,
-      0,
-      0
-     ]
-    },
-    "sindri.animation.sprite": {
-     "clips": {
-      "open-0": {
-       "frames": [
-        "open-0"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      },
-      "open-1": {
-       "frames": [
-        "open-1"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      },
-      "open-2": {
-       "frames": [
-        "open-2"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      },
-      "open-3": {
-       "frames": [
-        "open-3"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      }
-     },
-     "playing": "open-0",
-     "speed": 1
-    },
-    "sindri.script": {
-     "source": "scripts/buried.decay",
-     "script": "Leans",
-     "properties": {
-      "phase": 0.844,
-      "much": 0.42,
-      "opens": true
-     }
-    }
-   }
-  },
-  {
-   "id": "grown-196",
-   "name": "grown-196",
-   "transform_3d": {
-    "position": [
-     22.70286,
+     27.56285,
      3.0,
      0.0
     ],
@@ -26464,8 +25912,8 @@
      1
     ],
     "scale": [
-     0.987,
-     0.987,
+     1.017,
+     1.017,
      1
     ]
    },
@@ -26533,7 +25981,7 @@
      "source": "scripts/buried.decay",
      "script": "Leans",
      "properties": {
-      "phase": 0.873,
+      "phase": 0.42,
       "much": 0.42,
       "opens": true
      }
@@ -26541,11 +25989,11 @@
    }
   },
   {
-   "id": "grown-197",
-   "name": "grown-197",
+   "id": "grown-191",
+   "name": "grown-191",
    "transform_3d": {
     "position": [
-     23.69139,
+     32.69139,
      3.0,
      0.0
     ],
@@ -26633,11 +26081,11 @@
    }
   },
   {
-   "id": "grown-198",
-   "name": "grown-198",
+   "id": "grown-192",
+   "name": "grown-192",
    "transform_3d": {
     "position": [
-     26.74919,
+     34.27257,
      3.0,
      0.0
     ],
@@ -26648,8 +26096,8 @@
      1
     ],
     "scale": [
-     0.781,
-     0.781,
+     1.248,
+     1.248,
      1
     ]
    },
@@ -26717,7 +26165,7 @@
      "source": "scripts/buried.decay",
      "script": "Leans",
      "properties": {
-      "phase": 0.002,
+      "phase": 0.126,
       "much": 0.42,
       "opens": true
      }
@@ -26725,11 +26173,11 @@
    }
   },
   {
-   "id": "grown-199",
-   "name": "grown-199",
+   "id": "grown-193",
+   "name": "grown-193",
    "transform_3d": {
     "position": [
-     27.50711,
+     35.20114,
      3.0,
      0.0
     ],
@@ -26740,14 +26188,14 @@
      1
     ],
     "scale": [
-     0.624,
-     0.624,
+     0.816,
+     0.816,
      1
     ]
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/grown-star.png#open-0",
+     "texture": "textures/grown-reed.png#open-0",
      "size": [
       2.5,
       3.0
@@ -26756,7 +26204,7 @@
       0.0,
       1.375
      ],
-     "layer": 5,
+     "layer": 1,
      "tint": [
       1,
       1,
@@ -26809,7 +26257,99 @@
      "source": "scripts/buried.decay",
      "script": "Leans",
      "properties": {
-      "phase": 0.135,
+      "phase": 0.833,
+      "much": 0.42,
+      "opens": true
+     }
+    }
+   }
+  },
+  {
+   "id": "grown-194",
+   "name": "grown-194",
+   "transform_3d": {
+    "position": [
+     36.28088,
+     3.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.082,
+     1.082,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/grown-star.png#open-0",
+     "size": [
+      2.5,
+      3.0
+     ],
+     "offset": [
+      0.0,
+      1.375
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "shader": "shaders/season.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "open-0": {
+       "frames": [
+        "open-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "open-1": {
+       "frames": [
+        "open-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "open-2": {
+       "frames": [
+        "open-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "open-3": {
+       "frames": [
+        "open-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "open-0",
+     "speed": 1
+    },
+    "sindri.script": {
+     "source": "scripts/buried.decay",
+     "script": "Leans",
+     "properties": {
+      "phase": 0.766,
       "much": 0.62,
       "opens": true
      }
@@ -26817,11 +26357,103 @@
    }
   },
   {
-   "id": "grown-200",
-   "name": "grown-200",
+   "id": "grown-195",
+   "name": "grown-195",
    "transform_3d": {
     "position": [
-     34.62174,
+     38.44453,
+     3.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.246,
+     1.246,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/grown-fern.png#open-0",
+     "size": [
+      2.5,
+      3.0
+     ],
+     "offset": [
+      0.0,
+      1.375
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "shader": "shaders/season.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "open-0": {
+       "frames": [
+        "open-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "open-1": {
+       "frames": [
+        "open-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "open-2": {
+       "frames": [
+        "open-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "open-3": {
+       "frames": [
+        "open-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "open-0",
+     "speed": 1
+    },
+    "sindri.script": {
+     "source": "scripts/buried.decay",
+     "script": "Leans",
+     "properties": {
+      "phase": 0.608,
+      "much": 0.42,
+      "opens": true
+     }
+    }
+   }
+  },
+  {
+   "id": "grown-196",
+   "name": "grown-196",
+   "transform_3d": {
+    "position": [
+     40.62174,
      3.0,
      0.0
     ],
@@ -26909,11 +26541,11 @@
    }
   },
   {
-   "id": "grown-201",
-   "name": "grown-201",
+   "id": "grown-197",
+   "name": "grown-197",
    "transform_3d": {
     "position": [
-     36.55498,
+     42.55498,
      3.0,
      0.0
     ],
@@ -27001,11 +26633,11 @@
    }
   },
   {
-   "id": "grown-202",
-   "name": "grown-202",
+   "id": "grown-198",
+   "name": "grown-198",
    "transform_3d": {
     "position": [
-     37.59844,
+     43.59844,
      3.0,
      0.0
     ],
@@ -27086,466 +26718,6 @@
      "script": "Leans",
      "properties": {
       "phase": 0.647,
-      "much": 0.42,
-      "opens": true
-     }
-    }
-   }
-  },
-  {
-   "id": "grown-203",
-   "name": "grown-203",
-   "transform_3d": {
-    "position": [
-     38.45947,
-     3.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.627,
-     0.627,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/grown-fern.png#open-0",
-     "size": [
-      2.5,
-      3.0
-     ],
-     "offset": [
-      0.0,
-      1.375
-     ],
-     "layer": 5,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "shader": "shaders/season.wgsl",
-     "shader_params": [
-      0,
-      0,
-      0,
-      0
-     ]
-    },
-    "sindri.animation.sprite": {
-     "clips": {
-      "open-0": {
-       "frames": [
-        "open-0"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      },
-      "open-1": {
-       "frames": [
-        "open-1"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      },
-      "open-2": {
-       "frames": [
-        "open-2"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      },
-      "open-3": {
-       "frames": [
-        "open-3"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      }
-     },
-     "playing": "open-0",
-     "speed": 1
-    },
-    "sindri.script": {
-     "source": "scripts/buried.decay",
-     "script": "Leans",
-     "properties": {
-      "phase": 0.341,
-      "much": 0.42,
-      "opens": true
-     }
-    }
-   }
-  },
-  {
-   "id": "grown-204",
-   "name": "grown-204",
-   "transform_3d": {
-    "position": [
-     39.27614,
-     3.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.099,
-     1.099,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/grown-fern.png#open-0",
-     "size": [
-      2.5,
-      3.0
-     ],
-     "offset": [
-      0.0,
-      1.375
-     ],
-     "layer": 1,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "shader": "shaders/season.wgsl",
-     "shader_params": [
-      0,
-      0,
-      0,
-      0
-     ]
-    },
-    "sindri.animation.sprite": {
-     "clips": {
-      "open-0": {
-       "frames": [
-        "open-0"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      },
-      "open-1": {
-       "frames": [
-        "open-1"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      },
-      "open-2": {
-       "frames": [
-        "open-2"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      },
-      "open-3": {
-       "frames": [
-        "open-3"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      }
-     },
-     "playing": "open-0",
-     "speed": 1
-    },
-    "sindri.script": {
-     "source": "scripts/buried.decay",
-     "script": "Leans",
-     "properties": {
-      "phase": 0.87,
-      "much": 0.42,
-      "opens": true
-     }
-    }
-   }
-  },
-  {
-   "id": "grown-205",
-   "name": "grown-205",
-   "transform_3d": {
-    "position": [
-     40.58035,
-     3.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.665,
-     0.665,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/grown-reed.png#open-0",
-     "size": [
-      2.5,
-      3.0
-     ],
-     "offset": [
-      0.0,
-      1.375
-     ],
-     "layer": 5,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "shader": "shaders/season.wgsl",
-     "shader_params": [
-      0,
-      0,
-      0,
-      0
-     ]
-    },
-    "sindri.animation.sprite": {
-     "clips": {
-      "open-0": {
-       "frames": [
-        "open-0"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      },
-      "open-1": {
-       "frames": [
-        "open-1"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      },
-      "open-2": {
-       "frames": [
-        "open-2"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      },
-      "open-3": {
-       "frames": [
-        "open-3"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      }
-     },
-     "playing": "open-0",
-     "speed": 1
-    },
-    "sindri.script": {
-     "source": "scripts/buried.decay",
-     "script": "Leans",
-     "properties": {
-      "phase": 0.249,
-      "much": 0.42,
-      "opens": true
-     }
-    }
-   }
-  },
-  {
-   "id": "grown-206",
-   "name": "grown-206",
-   "transform_3d": {
-    "position": [
-     41.76101,
-     3.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.978,
-     0.978,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/grown-bloom.png#open-0",
-     "size": [
-      2.5,
-      3.0
-     ],
-     "offset": [
-      0.0,
-      1.375
-     ],
-     "layer": 1,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "shader": "shaders/season.wgsl",
-     "shader_params": [
-      0,
-      0,
-      0,
-      0
-     ]
-    },
-    "sindri.animation.sprite": {
-     "clips": {
-      "open-0": {
-       "frames": [
-        "open-0"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      },
-      "open-1": {
-       "frames": [
-        "open-1"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      },
-      "open-2": {
-       "frames": [
-        "open-2"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      },
-      "open-3": {
-       "frames": [
-        "open-3"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      }
-     },
-     "playing": "open-0",
-     "speed": 1
-    },
-    "sindri.script": {
-     "source": "scripts/buried.decay",
-     "script": "Leans",
-     "properties": {
-      "phase": 0.604,
-      "much": 0.62,
-      "opens": true
-     }
-    }
-   }
-  },
-  {
-   "id": "grown-207",
-   "name": "grown-207",
-   "transform_3d": {
-    "position": [
-     43.34515,
-     3.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.345,
-     1.345,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/grown-fern.png#open-0",
-     "size": [
-      2.5,
-      3.0
-     ],
-     "offset": [
-      0.0,
-      1.375
-     ],
-     "layer": 5,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "shader": "shaders/season.wgsl",
-     "shader_params": [
-      0,
-      0,
-      0,
-      0
-     ]
-    },
-    "sindri.animation.sprite": {
-     "clips": {
-      "open-0": {
-       "frames": [
-        "open-0"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      },
-      "open-1": {
-       "frames": [
-        "open-1"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      },
-      "open-2": {
-       "frames": [
-        "open-2"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      },
-      "open-3": {
-       "frames": [
-        "open-3"
-       ],
-       "seconds_per_frame": 1,
-       "looping": true
-      }
-     },
-     "playing": "open-0",
-     "speed": 1
-    },
-    "sindri.script": {
-     "source": "scripts/buried.decay",
-     "script": "Leans",
-     "properties": {
-      "phase": 0.127,
       "much": 0.42,
       "opens": true
      }
@@ -29781,6 +28953,480 @@
     }
    },
    "parent": "wood-bell"
+  },
+  {
+   "id": "digger",
+   "name": "digger",
+   "transform_3d": {
+    "position": [
+     162.0,
+     4.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/digger.png#out-0",
+     "size": [
+      6,
+      5
+     ],
+     "offset": [
+      0.0,
+      2.4375
+     ],
+     "layer": -1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "out-0": {
+       "frames": [
+        "out-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "out-1": {
+       "frames": [
+        "out-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "burst": {
+       "frames": [
+        "burst"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "daze": {
+       "frames": [
+        "daze"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "sits-0": {
+       "frames": [
+        "sits-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "sits-1": {
+       "frames": [
+        "sits-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "out-0",
+     "speed": 1
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.68,
+      0.36,
+      1
+     ],
+     "intensity": 0,
+     "radius": 6,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      1.8
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    },
+    "sindri.script": {
+     "source": "scripts/digger.decay",
+     "script": "DiggerBody",
+     "properties": {
+      "left": 145.0,
+      "right": 171.0
+     }
+    }
+   }
+  },
+  {
+   "id": "digger-earth",
+   "name": "digger-earth",
+   "transform_3d": {
+    "position": [
+     162.0,
+     4.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 160,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 6.5,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 130,
+     "shape": "box",
+     "shape_size": [
+      1.8,
+      0.5
+     ],
+     "gravity": [
+      0,
+      -13
+     ],
+     "drag": 0.4,
+     "size": 0.32,
+     "size_end": 0.14,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.52,
+       0.37,
+       0.24,
+       1
+      ],
+      [
+       0.36,
+       0.25,
+       0.18,
+       1
+      ],
+      [
+       0.24,
+       0.17,
+       0.14,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      0.4
+     ]
+    }
+   }
+  },
+  {
+   "id": "digger-mound",
+   "name": "digger-mound",
+   "transform_3d": {
+    "position": [
+     162.0,
+     3.9,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/digger-mound.png",
+     "size": [
+      3,
+      1
+     ],
+     "offset": [
+      0.0,
+      0.4375
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "id": "foe-name",
+   "name": "foe-name",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.46,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "anchor": "center",
+     "font": "fonts/PixelifySans.ttf",
+     "font_size": 0.1,
+     "line_height": 0.125,
+     "layer": 100,
+     "text": "SOMEBODY LISTENING",
+     "color": [
+      0.72,
+      0.77,
+      0.95,
+      1
+     ],
+     "bold": false,
+     "line_align": "center",
+     "outline": {
+      "color": [
+       0.08,
+       0.075,
+       0.16,
+       1
+      ],
+      "width": 0.009
+     }
+    }
+   },
+   "disabled": true
+  },
+  {
+   "id": "heard-0",
+   "name": "heard-0",
+   "transform_3d": {
+    "position": [
+     162.0,
+     4.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/digger-ring.png",
+     "size": [
+      2,
+      2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 7,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/digger.decay",
+     "script": "Heard",
+     "properties": {}
+    }
+   }
+  },
+  {
+   "id": "heard-1",
+   "name": "heard-1",
+   "transform_3d": {
+    "position": [
+     162.0,
+     4.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/digger-ring.png",
+     "size": [
+      2,
+      2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 7,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/digger.decay",
+     "script": "Heard",
+     "properties": {}
+    }
+   }
+  },
+  {
+   "id": "heard-2",
+   "name": "heard-2",
+   "transform_3d": {
+    "position": [
+     162.0,
+     4.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/digger-ring.png",
+     "size": [
+      2,
+      2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 7,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/digger.decay",
+     "script": "Heard",
+     "properties": {}
+    }
+   }
+  },
+  {
+   "id": "heard-3",
+   "name": "heard-3",
+   "transform_3d": {
+    "position": [
+     162.0,
+     4.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/digger-ring.png",
+     "size": [
+      2,
+      2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 7,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/digger.decay",
+     "script": "Heard",
+     "properties": {}
+    }
+   }
   },
   {
    "id": "keepsake-0",
@@ -38032,7 +37678,7 @@
       "a0": "A TIN SPADE. THE HANDLE",
       "a1": "HAS BEEN PAINTED TWICE.",
       "b0": "SHE WAS GOING TO DIG TO THE SEA.",
-      "b1": "SHE GOT THIS FAR."
+      "b1": "SOMEBODY CAME UP TO MEET HER."
      }
     }
    }

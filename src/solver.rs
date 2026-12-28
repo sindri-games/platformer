@@ -476,6 +476,7 @@ impl Visit {
             ("warmed_quilt", SaveValue::Flag(warmed)),
             ("warmed_stoker", SaveValue::Flag(warmed)),
             ("warmed_snowman", SaveValue::Flag(warmed)),
+            ("warmed_digger", SaveValue::Flag(true)),
             (
                 "warmed_bridge",
                 SaveValue::Flag(self.area == "gorge" || self.found.friends),

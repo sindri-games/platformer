@@ -86,8 +86,10 @@ Bell Wood that went under has had no sun since, and nobody has told it that the
 year went on, so whatever comes by with a light in it is the sun: everything that
 grows there turns to look, opens as the hare passes, and takes hold of it if it
 stands still for long. A leaf that is rolled up lies open for a flare, until it
-finds out that it was only a hare. Down a hole there is a child's tin spade.
-Whoever has it goes into loose earth with a dash, steers in it, and leaps out at
+finds out that it was only a hare. Down a hole there is a child's tin spade,
+and somebody who has been listening ever since for whoever dug with it. It is blind:
+it comes up where there was a noise, and there is no song to it, only what the two
+of them can hear. Whoever has the spade goes into loose earth with a dash, steers in it, and leaps out at
 the other end; and there is loose earth in places that were passed long ago.
 In the middle of the wood hangs a bell that was rung twice a year, once to wake it
 and once so that it could sleep. The last time was in spring.

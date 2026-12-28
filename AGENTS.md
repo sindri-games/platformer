@@ -73,6 +73,10 @@ spoilers and nothing technical in it, but keep its counts, controls and pictures
   `hare.decay` and `src/sim.rs` how it catches, swings and lets go, and
   `tests/the_hook.rs` holds the two together. `swing X Y LONG` hangs a lamp and
   `line` a rope to hang them from. Leave no two further apart than it forgives.
+- **What listens under the wood goes by noise and nothing else.** `listen` in
+  `digger.decay` is all that it hears, and each of those is seen as a ring. It never
+  comes up without the ground saying so first, and it does not know where the hare
+  is; a new thing it does has to go by `Digger.heard_x` too.
 - **Loose earth is ground, but for a hare with the spade.** `:` in `levels/*.txt`.
   A dash into it does not end until the hare is out: `dig` in `hare.decay` and in
   `src/sim.rs`, and `Loose` in `buried.decay` lets go of it for as long as the hare
