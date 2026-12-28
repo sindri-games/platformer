@@ -89,6 +89,15 @@ under it does no harm at once: it is dark, it gets cold, and there is a stitch
 that was never pulled tight. After that it comes apart, and then it sews itself
 to the room; what a flare has warmed can be stood on, and threads burn through.
 
+There is one that nobody has to meet. Beside the lamp road stands what three
+children made while the grown ones talked about the cart. It only moves when it
+is not looked at, and the first time that is all there is to it: it comes along
+behind. But whoever comes back that way with the dash is not let go again. It
+gets behind them; then it makes some company, and there are only two ways to
+look; and then it does not mind being seen. What is left of it, warm, is what
+they made. One of its coals was still in, and a flare lit at that reaches
+further.
+
 A place can be warmed as well. Under Hearthwick there is a stove nobody lit;
 light it, and there is steam: the gratings over the cistern drop, the lamps catch,
 and the hoist runs up the well again, which is the short way home. Until then

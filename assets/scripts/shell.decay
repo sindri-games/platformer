@@ -18,6 +18,8 @@
 //   warmed_quilt, quilt_apart     the quilt under Hearthwick; and it has come apart
 //   belts_on, been_swallowed,     the stoker of the works: the lever is down, it has had the hare
 //   stoker_lit, warmed_stoker     for its dinner, all of it is alight, and it knows
+//   warmed_snowman                what the children made; and the coal it had, which is in the flare now
+//   kindled_flare
 //   tucked_in                     and it has gone round all of the beds
 //   dug                           it has rested since the works were dug out
 //   heart_A_I, hearts             each heart, and how many
@@ -164,6 +166,8 @@ shared fn play_song(song: number) {
     if song == 20.0 { Audio.loop("audio/story-whiteout.ogg", 0.7); }
     if song == 21.0 { Audio.loop("audio/story-seams.ogg", 0.65); }
     if song == 22.0 { Audio.loop("audio/story-forgotten.ogg", 0.6); }
+    if song == 23.0 { Audio.loop("audio/story-company.ogg", 0.6); }
+    if song == 24.0 { Audio.loop("audio/story-seen.ogg", 0.65); }
     if song == 18.0 { Audio.loop("audio/story-ashes.ogg", 0.6); }
 }
 

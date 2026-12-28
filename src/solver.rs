@@ -438,6 +438,7 @@ impl Visit {
             ("warmed_dog", SaveValue::Flag(warmed)),
             ("warmed_quilt", SaveValue::Flag(warmed)),
             ("warmed_stoker", SaveValue::Flag(warmed)),
+            ("warmed_snowman", SaveValue::Flag(warmed)),
             ("fire_6", SaveValue::Flag(self.found.lit)),
             ("fire_7", SaveValue::Flag(self.found.lit)),
         ]);

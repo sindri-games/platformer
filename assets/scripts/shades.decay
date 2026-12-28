@@ -69,7 +69,7 @@ script Shade {
             plain *= 1.0 - this.before;
         }
         // Tonight they are all at the fire.
-        if Vigil.on || Vigil.dark > 0.0 {
+        if Vigil.on || Vigil.dark > 0.0 || Company.on {
             reach = 0.0;
             plain = 0.0;
         }

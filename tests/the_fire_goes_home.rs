@@ -323,9 +323,14 @@ fn what_keeps_it_lets_it_go() {
         ("mill", 6.0, 18.0, 5.0, 26.0),
         ("undercroft", 13.0, 110.0, 26.0, 100.0),
         ("works", 5.0, 82.0, 4.0, 74.0),
+        ("road", 9.0, 187.0, 24.0, 214.0),
     ] {
         let up = f64::from(floor) + 0.43;
-        let mut run = Run::open_area(area, [start, up, 0.0, 0.0], found()).unwrap();
+        let with = Found {
+            dash: area == "road",
+            ..found()
+        };
+        let mut run = Run::open_area(area, [start, up, 0.0, 0.0], with).unwrap();
         run.saved_before(&[
             ("dug", Flag(true)),
             ("rest_area", Number(number)),
@@ -335,7 +340,12 @@ fn what_keeps_it_lets_it_go() {
         let mut steps = 0;
         while run.shared("falls") < 0.5 {
             // Nothing is done about anything, up and down the room.
-            let x = if steps / 150 % 2 == 0 { -1 } else { 1 };
+            // But by the road, where standing about is what does it.
+            let x = match steps / 150 % 2 {
+                _ if area == "road" => 0,
+                0 => -1,
+                _ => 1,
+            };
             run.hold(Pad { x, ..REST });
             run.advance();
             steps += 1;

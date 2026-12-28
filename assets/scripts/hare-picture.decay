@@ -255,7 +255,9 @@ script Flare {
         // Not the same fire twice running.
         this.turned = -this.turned;
         this.transform.rotation_z = atan2(y, x);
-        this.transform.scale.y = this.turned;
+        let big = Run.flare_half / PLAIN_HALF;
+        this.transform.scale.x = big;
+        this.transform.scale.y = this.turned * big;
         follow();
     }
 

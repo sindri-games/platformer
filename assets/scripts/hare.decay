@@ -71,7 +71,6 @@ const BLUE_LOST: number = 0.795;
 const FLARE_TIME: number = 0.11;
 const FLARE_REST: number = 0.295;
 const FLARE_AWAY: number = 1.1;
-const FLARE_HALF: number = 0.75;
 
 // Mending: how much of what is in the lantern one warmth costs, and how long
 // the lantern is held for it, standing still.
@@ -215,6 +214,8 @@ script Hare {
         if Save.flag("found_blue", false) { Run.can_blue = true; }
         if Save.flag("found_throw", false) { Run.can_throw = true; }
         if Save.flag("found_great", false) { Run.can_great = true; }
+        Run.flare_half = PLAIN_HALF;
+        if Save.flag("kindled_flare", false) { Run.flare_half = KINDLED_HALF; }
         if great_fires() >= 7.0 { Run.called = true; }
         Run.fire_most = lantern_holds();
         Run.fire = min(Run.fire, Run.fire_most);
@@ -496,7 +497,7 @@ script Hare {
         Run.flare_y = Run.y + this.flare_y * FLARE_AWAY;
         // Hot enough for ice, once there is an ember to feed it.
         if !Run.can_dash { return; }
-        for block in Physics.overlap_box(Vec2(Run.flare_x, Run.flare_y), Vec2(FLARE_HALF, FLARE_HALF), 0.0, this.ice, false, this.entity) {
+        for block in Physics.overlap_box(Vec2(Run.flare_x, Run.flare_y), Vec2(Run.flare_half, Run.flare_half), 0.0, this.ice, false, this.entity) {
             let ice = IceBody.on(block);
             if ice != null { ice.melt(); }
         }

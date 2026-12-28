@@ -36,7 +36,10 @@ how it is made.
   saved for that: `dog_loose`, `quilt_apart`, `belts_on`, `been_swallowed`. It is hard by what comes together, never
   by taking longer. There is something of it before, seen or heard, and after it
   the music stops and the place stays as it was left. `tests/the_dog.rs`,
-  `the_quilt.rs` and `the_stoker.rs` play them by watching, as a person would. `the_fall.rs`
+  `the_quilt.rs`, `the_stoker.rs` and `the_snowman.rs` play them by watching, as a person would.
+  The snowman is a small one, beside the way and not in it: it goes by where the
+  hare is facing, `looked_at` in `snowman.decay`, and what it leaves is a kindling,
+  something the flare is better for. `the_fall.rs`
   watches the mountain go over the lookout, and falls with it.
   The mountain is never a fight. The Last Hearth is climbed while it sleeps:
   everything there keeps one breath, `BREATH` in `tools/levels.py`, `BREATHS` in
