@@ -978,10 +978,11 @@ impl Level {
                 self.try_jump(s, y);
             }
         }
+        let hidden = s.blue && s.through;
         if s.reaching
             && !s.hooked
             && !s.grounded
-            && !(s.blue && s.through)
+            && !hidden
             && let Some(hook) = self.look_up(s)
         {
             hang(s, hook, x);
