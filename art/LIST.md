@@ -109,8 +109,8 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | forgotten-arm | 48×192 | 2 × 1: over-0, down-0 | frames | The Crossing, Glass Hollow, The Long Drip, Cold Works, 2 more |  |
 | forgotten-tall | 192×176 | 6 × 1: loom-0 to 1, bow-0 to 1, blow-0, hurt-0 | frames | The Crossing, Glass Hollow, The Long Drip, Cold Works, 2 more |  |
 | frostling | 22×20 | 4 × 1: walk-0 to 3 | frames | First Frost, The Crossing, Glass Hollow, Cold Works, 2 more | **by hand**  |
-| giant-hand | 128×96 | 4 × 1: feels, fist, flat, open | frames | The Long Drip |  |
-| giant-head | 224×208 | 6 × 1: shut, looks-0 to 2, winces, sleeps | frames | The Long Drip |  |
+| giant-hand | 128×96 | 4 × 1: feels, fist, flat, open | frames | The Long Drip | **by hand**  |
+| giant-head | 224×208 | 6 × 1: shut, looks-0 to 2, winces, sleeps | frames | The Long Drip | **by hand**  |
 | gifts | 24×24 | 4 × 1: dash, claws, spark, coat | frames | First Frost, The Long Drip, Cold Works, The Undercroft | **by hand**  |
 | goat | 40×34 | 6 × 1: stand-0, paw-0 to 1, charge-0 to 1, skid-0 | frames | The Last Hearth | **by hand**  |
 | great-bloom | 96×96 | 5 × 1: look-0 to 4 | frames | The Buried Wood |  |
@@ -391,11 +391,11 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | gate-hatch | 32×32 | 1 | size | Cold Works | **by hand**  |
 | gate-stone | 64×136 | 1 | frames | The Crossing | **by hand**  |
 | gauge | 18×18 | 1 | frames | Cold Works, The Undercroft | **by hand**  |
-| giant | 640×608 | 1 | frames | The Long Drip |  |
-| giant-heart | 48×48 | 1 | frames | The Long Drip |  |
-| giant-ice | 24×40 | 1 | frames | The Long Drip |  |
-| giant-knee | 128×48 | 1 | frames | The Long Drip |  |
-| giant-palm | 128×64 | 1 | frames | The Long Drip |  |
+| giant | 640×608 | 1 | frames | The Long Drip | **by hand**  |
+| giant-heart | 48×48 | 1 | frames | The Long Drip | **by hand**  |
+| giant-ice | 24×40 | 1 | frames | The Long Drip | **by hand**  |
+| giant-knee | 128×48 | 1 | frames | The Long Drip | **by hand**  |
+| giant-palm | 128×64 | 1 | frames | The Long Drip | **by hand**  |
 | gift-blue | 24×24 | 1 | shape | First Frost, Glass Hollow, The Long Drip, Cold Works, 4 more, the map page | **by hand**  |
 | gift-burrow | 24×24 | 1 | shape | First Frost, Glass Hollow, The Long Drip, Cold Works, 4 more, the map page |  |
 | gift-great | 24×24 | 1 | shape | First Frost, Glass Hollow, The Long Drip, Cold Works, 4 more, the map page | **by hand**  |

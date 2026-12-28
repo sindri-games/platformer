@@ -272,9 +272,9 @@ def the_giant(level, name):
     ice = dict(colors=[[0.85, 0.96, 1, 1], [0.5, 0.75, 0.95, 0.9], [0.3, 0.5, 0.8, 0]])
     rides = {"sindri.physics2d.collider": {"pieces": [box(0, 0, 7, LEDGE_THICK, LEDGE_BIT)]}, **one_way(),
              "sindri.physics2d.rigid_body": {"kind": "kinematic_velocity", "pose": {"position": [0, 0], "rotation": 0}, "linear_velocity": [0, 0], "angular_velocity": 0, "gravity_scale": 0, "linear_damping": 0, "angular_damping": 0, "lock_rotation": True, "continuous_collision": False}}
-    out = [thing("giant", {**sprite("giant.png", 40, 38, -9, tint=[0.42, 0.42, 0.42, 1]), **script("giant", "GiantBody")}, 51, 87.5),
+    out = [thing("giant", {**sprite("giant.png", 40, 38, -9, tint=[0.24, 0.3, 0.46, 0.5]), **script("giant", "GiantBody")}, 51, 87.5),
            thing("giant-heart", {**sprite("giant-heart.png", 3, 3, -8, unlit=True, tint=[1, 1, 1, 0]), **light(WARM, 0, 13, 0.5)}, 51, 98.6),
-           thing("giant-head", {**sprite("giant-head.png#shut", 14, 13, -7, tint=[0.42, 0.42, 0.42, 1]), **clips("shut", **still(FACES))}, 51, 89),
+           thing("giant-head", {**sprite("giant-head.png#shut", 14, 13, -7, tint=[0.24, 0.3, 0.46, 0.5]), **clips("shut", **still(FACES))}, 51, 89),
            thing("giant-dust", flecks("speck-puff", max=220, direction=-90, spread=30, speed=3, lifetime=2.4, shape="box", shape_size=[40, 1], gravity=[0, -9], drag=0.4, size=0.4, size_end=0.15, layer=6, colors=[[0.75, 0.85, 1, 0.9], [0.4, 0.55, 0.8, 0]]), 52, 103),
            thing("giant-drip", flecks("speck-shard", max=60, direction=-90, spread=20, speed=7, lifetime=0.9, shape_size=[0.4, 0.2], gravity=[0, -16], drag=0, size=0.3, size_end=0.2, layer=7, **ice), 52, 103), name]
     for i, (x, y) in enumerate(((39.5, 76.9), (62.8, 69.9))):

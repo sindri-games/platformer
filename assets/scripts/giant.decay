@@ -353,9 +353,10 @@ script GiantBody {
         if Giant.shakes > 0.0 || this.doing == "wakes" { shiver = sin(this.since * 61.0) * 0.06; }
         this.transform.position.x = MID + shiver;
         this.transform.position.y = this.home_y - Giant.down + breath;
-        // Before, it is as dark as what it stands against.
-        let k = 0.3 + 0.7 * Giant.woken;
-        this.sprite.tint = Color(k, k, k, 1.0);
+        // Before, it is as dark and as blue as the wall, and the wall is seen in it.
+        let w = Giant.woken;
+        let stone = Color(0.24 + 0.76 * w, 0.3 + 0.7 * w, 0.46 + 0.54 * w, 0.5 + 0.5 * w);
+        this.sprite.tint = stone;
         let head = World.find("giant-head");
         this.looks = lerp(this.looks, clamp((Run.x - MID) * 0.05, -1.4, 1.4) * Giant.woken, 1.0 - exp(-1.8 * dt));
         var droop: number = -1.0 + Giant.woken;
@@ -366,7 +367,7 @@ script GiantBody {
         head.transform.position.x = MID + shiver * 1.4 + this.looks;
         head.transform.position.y = HEAD_Y - Giant.down * 1.1 + breath * 1.6 + droop + aside;
         head.transform.rotation_z = -this.looks * 0.05;
-        head.sprite.tint = Color(k, k, k, 1.0);
+        head.sprite.tint = stone;
         var clip: String = "shut";
         if Giant.on {
             clip = "looks-1";
