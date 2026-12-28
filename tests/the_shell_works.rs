@@ -1,6 +1,7 @@
 //! What lies round the areas, used as a person uses it: by pressing the
 //! buttons that are drawn.
 
+use sindri_core::SaveValue;
 use sindri_platform::Key;
 use tinderfoot::sim::{Found, Pad};
 use tinderfoot::{AREAS, Run};
@@ -74,6 +75,56 @@ fn every_area_can_be_left_for_the_pause_screen_and_come_back_to() {
             run.wait(0.5);
             assert_eq!(run.scene(), format!("{slug}.scene"));
         }
+    }
+}
+
+#[test]
+fn a_fight_goes_on_where_it_was_paused() {
+    let found = Found {
+        flare: true,
+        dash: true,
+        claws: true,
+        hook: true,
+        ..Found::default()
+    };
+    // The school's, and the bridge's: once on, and a while into it.
+    for (slug, x, y, to, before, on) in [
+        (
+            "school",
+            70.0,
+            32.43,
+            70.0,
+            ["wick_17_0", "bell_let_down"],
+            "Class.on",
+        ),
+        ("gorge", 52.0, 28.43, 42.5, ["dug", "woken"], "Span.on"),
+    ] {
+        let mut run = Run::open_area(slug, [x, y, 0.0, 0.0], found).unwrap();
+        run.saved_before(&before.map(|name| (name, SaveValue::Flag(true))));
+        for _ in 0..40 * 60 {
+            run.hold(Pad {
+                x: -i8::from(run.hare()[0] > to + 0.3),
+                ..Pad::default()
+            });
+            run.advance();
+            if run.board(on) > 0.5 {
+                break;
+            }
+        }
+        assert!(run.board(on) > 0.5, "{slug}: it never began");
+        run.hold(Pad::default());
+        run.wait(1.0);
+        let clock = run.shared("clock");
+        for (key, screen) in [(Key::Escape, "pause.scene"), (Key::M, "map.scene")] {
+            tap(&mut run, key);
+            assert_eq!(run.scene(), screen);
+            run.wait(1.0);
+            tap(&mut run, Key::Escape);
+            assert_eq!(run.scene(), format!("{slug}.scene"));
+            assert!(run.board(on) > 0.5, "{slug}: it began again");
+        }
+        let since = run.shared("clock") - clock;
+        assert!(since > 0.0 && since < 1.0, "{slug}: {since}");
     }
 }
 
