@@ -4,6 +4,7 @@
 //! cargo run --bin solve            # every visit of tests/routes/journey.txt
 //! cargo run --bin solve -- 3 5     # just these, counting from one
 //! cargo run --bin solve -- gates   # that tests/routes/gates.txt stay shut
+//! cargo run --bin solve -- gates 1/2  # the first of two halves of them
 //! cargo run --bin solve -- tops    # where the hare gets out over the top of an area
 //! ```
 
@@ -34,7 +35,7 @@ fn main() {
         .map(|(i, line)| (i + 1, line))
         .filter(|(i, _)| {
             let rest = &wanted[usize::from(gates)..];
-            rest.is_empty() || rest.contains(&i.to_string())
+            rest.is_empty() || rest.iter().any(|w| asked_for(w, *i))
         })
         .collect();
     let next = std::sync::Mutex::new(lines.into_iter());
@@ -91,6 +92,19 @@ fn main() {
     });
     if stuck.into_inner() {
         std::process::exit(1);
+    }
+}
+
+/// Whether `5`, or `1/2` for every second one from the first, means this one.
+fn asked_for(wanted: &str, number: usize) -> bool {
+    let read = |text: &str| -> usize { text.parse().expect("a number, or a part like 1/2") };
+    match wanted.split_once('/') {
+        Some((part, parts)) => {
+            let (part, parts) = (read(part), read(parts));
+            assert!((1..=parts).contains(&part), "there is no part {wanted}");
+            number % parts == part % parts
+        }
+        None => read(wanted) == number,
     }
 }
 

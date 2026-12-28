@@ -4,6 +4,10 @@ name: Tinderfoot
 # .sindri-engine; main also deploys to Pages. The nightly run checks against
 # the engine's main instead, so an engine change that breaks this game shows up
 # within a day rather than at the next pin bump. It never deploys.
+#
+# What a pull request has shown is not shown again when it is merged. If main
+# did not move meanwhile, the merge is the very files that were checked, so
+# main only puts them together and deploys (tools/already_checked.py).
 on:
   push:
     branches: [main]
@@ -14,6 +18,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -30,12 +35,15 @@ env:
   RUSTFLAGS: -D warnings
 
 jobs:
-  # Which engine, once, so that every job below uses the same one.
+  # Which engine, once, so that every job below uses the same one. And whether
+  # a pull request's run has already checked exactly this: its number, or
+  # nothing.
   pin:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
       engine: ${{ steps.engine.outputs.sha }}
+      checked: ${{ steps.checked.outputs.run }}
     steps:
       - uses: actions/checkout@v4
       - id: engine
@@ -48,11 +56,21 @@ jobs:
           fi
           [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
           echo "sha=$sha" >>"$GITHUB_OUTPUT"
+      - id: checked
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run=$(python3 tools/already_checked.py "$GITHUB_REPOSITORY" "$(git rev-parse 'HEAD^{tree}')")
+          echo "run=$run" >>"$GITHUB_OUTPUT"
+          echo "Already checked by: ${run:-nobody}" >>"$GITHUB_STEP_SUMMARY"
 
   # Every picture and scene is made by a script, the scenes from the drawn
   # areas in levels/. Making them again must change nothing, or what is
   # checked in has drifted from its source.
   pictures:
+    needs: pin
+    if: needs.pin.outputs.checked == ''
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -67,12 +85,23 @@ jobs:
   test:
     name: test (${{ matrix.part }})
     needs: pin
+    if: needs.pin.outputs.checked == ''
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        part: [harness, gates]
+        # The whole game played from end to end takes as long as all the rest.
+        # The gates are searched in two halves.
+        include:
+          - part: journey
+          - part: rest
+          - part: gates 1
+            half: 1/2
+          - part: gates 2
+            half: 2/2
+    env:
+      JOURNEY: binary(the_world_can_be_finished) + binary(the_story_goes_through)
     steps:
       - uses: actions/checkout@v4
       - name: Use the engine's main
@@ -81,21 +110,59 @@ jobs:
       - uses: dtolnay/rust-toolchain@1.95.0
         with:
           components: clippy, rustfmt
+      # One for all of them, kept by the part that builds the most.
       - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: game
+          save-if: ${{ matrix.part == 'rest' }}
       - name: Install Linux build dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y libasound2-dev libudev-dev pkg-config
-      - name: Format, lint and test the harness
-        if: matrix.part == 'harness'
+      # Runs the tests of every file at once, not a file after another.
+      - uses: taiki-e/install-action@v2
+        if: matrix.half == ''
+        with:
+          tool: nextest
+      - name: Play it from end to end
+        if: matrix.part == 'journey'
+        run: cargo nextest run --no-fail-fast -E "$JOURNEY"
+      - name: Format, lint and test the rest
+        if: matrix.part == 'rest'
         run: |
           cargo fmt --check
           cargo clippy --all-targets
-          cargo test
+          cargo nextest run --no-fail-fast -E "not ($JOURNEY)"
+          cargo test --doc
       # No way past any gate without what opens it.
       - name: Try every gate without what opens it
-        if: matrix.part == 'gates'
-        run: cargo run --bin solve -- gates
+        if: matrix.half != ''
+        run: cargo run --bin solve -- gates ${{ matrix.half }}
+
+  # A pull request can only use what main has kept. When main has nothing to
+  # test but the engine has moved, this builds what the next ones start from.
+  # Nothing waits for it.
+  keep:
+    needs: pin
+    if: needs.pin.outputs.checked != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.95.0
+        with:
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@v2
+        id: kept
+        with:
+          shared-key: game
+      - name: Build it
+        if: steps.kept.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libasound2-dev libudev-dev pkg-config
+          cargo clippy --all-targets
+          cargo test --no-run
 
   # The engine's tools and its browser player, kept by engine commit: they are
   # only built again when the pin moves.
@@ -115,27 +182,39 @@ jobs:
         with:
           path: made
           key: sindri-${{ matrix.part }}-${{ needs.pin.outputs.engine }}
+      # What the pull request built of the same commit, rather than again.
+      - name: Take it from the run that checked this
+        id: taken
+        if: steps.made.outputs.cache-hit != 'true' && needs.pin.outputs.checked != ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          rm -rf made
+          gh run download "${{ needs.pin.outputs.checked }}" --name "engine-${{ matrix.part }}" --dir made ||
+            { rm -rf made; exit 1; }
       - uses: actions/checkout@v4
-        if: steps.made.outputs.cache-hit != 'true'
+        if: steps.made.outputs.cache-hit != 'true' && steps.taken.outcome != 'success'
         with:
           repository: vardirhq/sindri-engine
           ref: ${{ needs.pin.outputs.engine }}
           path: sindri-engine
       - uses: dtolnay/rust-toolchain@1.95.0
-        if: steps.made.outputs.cache-hit != 'true'
+        if: steps.made.outputs.cache-hit != 'true' && steps.taken.outcome != 'success'
         with:
           targets: wasm32-unknown-unknown
       - uses: Swatinem/rust-cache@v2
-        if: steps.made.outputs.cache-hit != 'true'
+        if: steps.made.outputs.cache-hit != 'true' && steps.taken.outcome != 'success'
         with:
           workspaces: sindri-engine -> target
           key: ${{ matrix.part }}
       - uses: taiki-e/install-action@v2
-        if: steps.made.outputs.cache-hit != 'true' && matrix.part != 'tools'
+        if: steps.made.outputs.cache-hit != 'true' && steps.taken.outcome != 'success' && matrix.part != 'tools'
         with:
           tool: wasm-pack@0.13.1
       - name: Build it
-        if: steps.made.outputs.cache-hit != 'true'
+        if: steps.made.outputs.cache-hit != 'true' && steps.taken.outcome != 'success'
         working-directory: sindri-engine
         env:
           CARGO_PROFILE_DEV_DEBUG: 0
@@ -270,16 +349,28 @@ jobs:
         with:
           path: made
           key: sindri-program-${{ matrix.system }}-${{ needs.pin.outputs.engine }}
+      # What the pull request built of the same commit, rather than again.
+      - name: Take it from the run that checked this
+        id: taken
+        if: steps.made.outputs.cache-hit != 'true' && needs.pin.outputs.checked != ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          rm -rf made
+          gh run download "${{ needs.pin.outputs.checked }}" --name "player-${{ matrix.system }}" --dir made ||
+            { rm -rf made; exit 1; }
       - uses: actions/checkout@v4
-        if: steps.made.outputs.cache-hit != 'true'
+        if: steps.made.outputs.cache-hit != 'true' && steps.taken.outcome != 'success'
         with:
           repository: vardirhq/sindri-engine
           ref: ${{ needs.pin.outputs.engine }}
           path: sindri-engine
       - uses: dtolnay/rust-toolchain@1.95.0
-        if: steps.made.outputs.cache-hit != 'true'
+        if: steps.made.outputs.cache-hit != 'true' && steps.taken.outcome != 'success'
       - name: Build it, and write down whose libraries are in it
-        if: steps.made.outputs.cache-hit != 'true'
+        if: steps.made.outputs.cache-hit != 'true' && steps.taken.outcome != 'success'
         working-directory: sindri-engine
         run: |
           if [[ "$RUNNER_OS" == Linux ]]; then
@@ -365,10 +456,34 @@ jobs:
       - name: Start it
         run: python tools/starts.py "zips/Tinderfoot-${{ matrix.system }}.zip"
 
+  # Everything passed, of exactly these files. The nightly run says nothing
+  # about them, as its engine is another.
+  checked:
+    if: github.event_name != 'schedule'
+    needs: [pin, pictures, test, build, starts]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - id: tree
+        run: |
+          git rev-parse 'HEAD^{tree}' | tee tree.txt
+          echo "tree=$(cat tree.txt)" >>"$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checked-${{ steps.tree.outputs.tree }}
+          path: tree.txt
+          retention-days: 14
+
   # The last of main that passed everything, always at the same address.
   release:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
-    needs: [pictures, test, build, starts]
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main'
+      && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+      && needs.build.result == 'success' && needs.starts.result == 'success'
+      && (needs.pin.outputs.checked != ''
+          || needs.pictures.result == 'success' && needs.test.result == 'success')
+    needs: [pin, pictures, test, build, starts]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -401,8 +516,13 @@ jobs:
           gh release upload latest zips/*.zip --clobber
 
   deploy:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
-    needs: [pictures, test, build]
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main'
+      && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+      && needs.build.result == 'success'
+      && (needs.pin.outputs.checked != ''
+          || needs.pictures.result == 'success' && needs.test.result == 'success')
+    needs: [pin, pictures, test, build]
     runs-on: ubuntu-latest
     environment:
       name: github-pages

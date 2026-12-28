@@ -67,11 +67,11 @@ const STARTS: [(&str, usize, usize); 14] = [
     ("undercroft", 1, 6),
     ("road", 1, 6),
     ("school", 2, 9),
-    ("gorge", 2, 9),
-    ("drip", 3, 12),
-    ("hollow", 4, 12),
-    ("works", 4, 15),
+    ("gorge", 3, 9),
+    ("drip", 4, 12),
+    ("hollow", 5, 12),
     ("works", 5, 15),
+    ("works", 6, 15),
     ("gorge", 8, 21),
     ("peak", 8, 30),
     ("peak", 8, 30),
@@ -92,12 +92,12 @@ fn starts(range: std::ops::Range<usize>) {
         let can = [
             found.dash,
             found.claws,
+            found.hook,
             found.great,
             found.coat,
             found.spark,
             found.blue,
             found.throw,
-            found.hook,
         ];
         for (n, can) in can.into_iter().enumerate() {
             assert_eq!(can, n < gifts, "{i}: {n}");
@@ -133,6 +133,24 @@ fn it_starts_at_each_of_the_middle_ones() {
 #[test]
 fn it_starts_at_each_of_the_late_ones() {
     starts(10..14);
+}
+
+#[test]
+fn the_bridge_wakes_for_whoever_starts_there() {
+    let mut run = workshop(&[]);
+    run.press("start-6");
+    run.until_in("gorge.scene");
+    for _ in 0..10 * 60 {
+        run.hold(tinderfoot::sim::Pad {
+            x: -1,
+            ..Default::default()
+        });
+        run.advance();
+        if run.board("Span.on") > 0.5 {
+            return;
+        }
+    }
+    panic!("nothing woke: {:?}", run.hare());
 }
 
 #[test]
@@ -174,17 +192,17 @@ fn from_the_pause_screen_it_gives_and_takes_and_nothing_hurts() {
         assert_eq!(run.scene(), "gorge.scene");
     };
     pause(&mut run);
-    run.press("gift-7");
+    run.press("gift-5");
     run.press("gift-0");
     run.press("safe");
     back(&mut run);
-    assert!(run.found().hook && !run.found().dash);
+    assert!(run.found().throw && !run.found().dash);
     // Out on the bridge, which minds.
     let warmth = run.shared("warmth");
     for _ in 0..60 * 60 {
         // As far as the middle, and there it stands.
         run.hold(tinderfoot::sim::Pad {
-            x: i8::from(run.hare()[0] < 33.0),
+            x: -i8::from(run.hare()[0] > 42.5),
             ..Default::default()
         });
         run.advance();
