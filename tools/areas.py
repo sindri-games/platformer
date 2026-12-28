@@ -12,6 +12,7 @@ import foes
 import gates
 import land
 import quilt
+import snowman
 import stoker
 from land import CHUNK, met_at, way_to
 from levels import CELL, GIFTS, HEARTHS, KEEPSAKES, LAST, LEDGE_THICK, LINE
@@ -200,7 +201,7 @@ def area_scene(level, areas):
     out.append(thing("ground", {"sindri.physics2d.collider": {"pieces": [box(x + a / 2, y + b / 2, a, b) for x, y, a, b in level.firm]}}))
     out += workings(level, LEDGE.get(region, "frostwood"))
     out += scenery(level) + people(level) + lights(level) + bells(level) + homes(level) + left_behind(level) + alive.about(level)
-    out += met(level) + the_dog(level) + the_quilt(level) + the_stoker(level) + undercroft(level) + on_the_mountain(level) + meetings(level) + braziers(level) + beacons(level) + lines(level) + ways_out(level, areas) + zones(level)
+    out += met(level) + the_dog(level) + the_snowman(level) + the_quilt(level) + the_stoker(level) + undercroft(level) + on_the_mountain(level) + meetings(level) + braziers(level) + beacons(level) + lines(level) + ways_out(level, areas) + zones(level)
     signs = [dict(s, when="") for s in level.signs]
     if level.hearth and level.slug != LAST:
         out.append(thing("travel", script("things", "Travel", key=f"hearth_{n}"), *level.hearth))
@@ -390,6 +391,33 @@ def the_dog(level):
         # Down, it is in the ground, and behind it.
         out.append(thing(f"rime-{i}", {**nine("ice", wide, tall, -1), "sindri.physics2d.collider": {"pieces": [box(0, 0, wide, tall)]}, **script("dog", "Rime", tall=tall),
                                        **flecks("speck-shard", shape="box", shape_size=[wide, 1], offset=[0, tall / 2 - 0.5], speed=3, gravity=[0, -12], size=0.3, colors=FROST)}, at, y - tall / 2 - 0.02))
+    return out
+
+
+def the_snowman(level):
+    """What three children made by the lamp road; whom it made; and what is left when it is warm."""
+    out = [thing(f"strayed-{i}", {**sprite("snowman.png#whole-stand-0", 6, 6, 4, oy=3 - PX), **script("snowman", "Strayed", to=to)}, x, y) for i, (x, y, to) in enumerate(level.strayed)]
+    if not level.snowman:
+        return out
+    (x, y), (left, right) = level.snowman["at"], level.snowman["ends"]
+    still = lambda names: {n: ([n], 1) for n in names}  # noqa: E731
+    snow = flecks("speck-puff", max=160, direction=90, spread=140, speed=4, lifetime=0.7, shape="box", shape_size=[1.8, 0.5], offset=[0, 0.4], gravity=[0, -8], size=0.34, size_end=0.1, colors=DUST)
+    out += [thing("snowman", {**sprite("snowman.png#whole-stand-0", 6, 6, 5, oy=3 - PX, color_transform={"multiply": [1, 1, 1, 1], "offset": [0, 0, 0, 0]}), **clips("whole-stand-0", **still(snowman.NAMES)), **light(WARM, 0, 5, 1.8),
+                              **script("snowman", "Snowman", left=left, right=right), **snow}, x, y),
+            thing("closer", {**sprite("white.png", 120, 50, 3, unlit=True, tint=[0.012, 0.012, 0.055, 0]), **script("snowman", "Closer")}, (left + right) / 2, y + 6),
+            thing("snowman-warmth", flecks(glow=True, max=90, speed=5, lifetime=0.8, shape_size=[1, 1], offset=[0, 1.8]), parent="snowman"),
+            thing("snow-head", {**sprite("snowman.png#whole-head-0", 6, 6, 6), **clips("whole-head-0", **still([n for n in snowman.NAMES if n.endswith("head-0")])), **script("snowman", "SnowHead"), **snow}, x, y),
+            thing("snow-small", {**sprite("snow-small.png#stand-0", 6, 6, 4, oy=3 - PX), **clips("stand-0", **still(snowman.SMALL)), **script("snowman", "SnowSmall", left=left + 1, right=right - 1)}, x + 13.6, y),
+            thing("kindling", {**sprite("kindling.png", 1, 1, 6, unlit=True), **light(WARM, 1, 4), **script("snowman", "Kindling"), **flecks(glow=True, speed=5, lifetime=0.9)}, x + 11, y),
+            words("foe-name", "SOMEBODY TO WAIT WITH", 0.1, 0, 0.46, PALE, off=True)]
+    for i in range(3):
+        out.append(thing(f"snow-folk-{i}", {**sprite("snow-folk.png#stand-0", 6, 6, 4, oy=3 - PX), **clips("stand-0", **still(snowman.OTHERS)), **script("snowman", "SnowFolk", number=i), **snow}, x, y))
+    memory = dict(unlit=True, shader="shaders/shade.wgsl", shader_params=[0, -400, 0, 0])
+    for i, (kind, off, after) in enumerate((("child-stand", -1.9, 2.6), ("child-wave", 2.1, 3.1), ("child-stand", 3.7, 3.5))):
+        out.append(thing(f"maker-{i}", {**sprite(f"shade-{kind}.png", 3.5, 4.125, 4, oy=4.125 / 2 - PX, **memory), **script("snowman", "Makers", off=off, after=after)}, x, y - 400, sx=-1 if off > 0 else 1))
+    for i, at in enumerate((left - 1, right + 1)):
+        # Down, it is in the ground, and behind it.
+        out.append(thing(f"rime-{i}", {**sprite("snow-wall.png", 2, 7, -1), "sindri.physics2d.collider": {"pieces": [box(0, 0, 2, 7)]}, **script("dog", "Rime", tall=7), **flecks("speck-puff", shape="box", shape_size=[2, 1], offset=[0, 3], speed=3, gravity=[0, -8], size=0.34, colors=DUST)}, at, y - 3.52))
     return out
 
 
@@ -595,6 +623,8 @@ def on_the_mountain(level):
         kinds = {what: [n for n in dog.NAMES if n.startswith(f"warm-{what}-")] for what in ("sit", "run", "bark")}
         out.append(thing("guide", {**sprite("dog.png#warm-sit-0", 4, 3, 12, oy=1.5 - PX, unlit=True), **clips("warm-sit", **{f"warm-{what}": (frames, 0.075 if what == "run" else 0.3) for what, frames in kinds.items()}),
                                    **light(WARM, 1.5, 6.5, 1.0), **script("peak", "Guide", stops=len(level.guides)), **flecks(glow=True, speed=3, lifetime=0.9, offset=[0, 1.2], layer=12)}, *level.guides[0]))
+    if level.slug == LAST:  # as near a fire as it can be, which is not very
+        out.append(thing("snowed", {**sprite("snow-small.png#stand-0", 6, 6, 4, oy=3 - PX), **script("peak", "Came", key="warmed_snowman")}, level.hearth[0] - 14.2, 115))
     for i, (x, y, w) in enumerate(level.quilted):
         out.append(thing(f"quilted-{i}", {**sprite("quilt.png#warm-flat-0", 8, 6, 4, oy=3 - PX + LEDGE_THICK / 2 - 0.5), **clips("lies", lies=([n for n in quilt.NAMES if n.startswith("warm-flat-")], 0.9)), **light(WARM, 0.8, 6, 0.6),
                                           "sindri.physics2d.collider": {"pieces": [box(0, 0, w, LEDGE_THICK, LEDGE_BIT)]}, **one_way(), **script("peak", "Came", key="warmed_quilt")}, x + w / 2, y - LEDGE_THICK / 2))

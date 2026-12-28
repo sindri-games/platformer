@@ -13802,179 +13802,6 @@
    "name": "snuffer-2",
    "transform_3d": {
     "position": [
-     212.0,
-     27.4,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/snuffer.png#hang-0",
-     "size": [
-      1.625,
-      2.75
-     ],
-     "offset": [
-      0.0,
-      1.3125
-     ],
-     "layer": 5,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "color_transform": {
-      "multiply": [
-       1,
-       1,
-       1,
-       1
-      ],
-      "offset": [
-       0,
-       0,
-       0,
-       0
-      ]
-     }
-    },
-    "sindri.animation.sprite": {
-     "clips": {
-      "hang": {
-       "frames": [
-        "hang-0"
-       ],
-       "seconds_per_frame": 0.2,
-       "looping": true
-      },
-      "aim": {
-       "frames": [
-        "aim-0"
-       ],
-       "seconds_per_frame": 0.2,
-       "looping": true
-      },
-      "clap": {
-       "frames": [
-        "clap-0"
-       ],
-       "seconds_per_frame": 0.2,
-       "looping": true
-      },
-      "down": {
-       "frames": [
-        "down-0"
-       ],
-       "seconds_per_frame": 0.2,
-       "looping": true
-      }
-     },
-     "playing": "hang",
-     "speed": 1
-    },
-    "sindri.particles": {
-     "playing": false,
-     "texture": "textures/speck-puff.png",
-     "rate": 0,
-     "max": 50,
-     "lifetime": 0.7,
-     "lifetime_spread": 0.4,
-     "speed": 3,
-     "speed_spread": 0.6,
-     "direction": 90,
-     "spread": 160,
-     "shape": "circle",
-     "shape_size": [
-      0.3,
-      0.3
-     ],
-     "gravity": [
-      0,
-      -2
-     ],
-     "drag": 1.5,
-     "size": 0.3,
-     "size_end": 0.05,
-     "space": "world",
-     "layer": 9,
-     "colors": [
-      [
-       0.93,
-       0.96,
-       1,
-       0.9
-      ],
-      [
-       0.75,
-       0.84,
-       1,
-       0
-      ]
-     ],
-     "offset": [
-      0,
-      0.2
-     ]
-    },
-    "sindri.script": {
-     "source": "scripts/foes.decay",
-     "script": "Snuffer",
-     "properties": {
-      "range": 14.0
-     }
-    }
-   }
-  },
-  {
-   "id": "later-2",
-   "name": "later-2",
-   "transform_3d": {
-    "position": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.script": {
-     "source": "scripts/foes.decay",
-     "script": "Later",
-     "properties": {
-      "of": "snuffer-2",
-      "after": "found_dash"
-     }
-    }
-   }
-  },
-  {
-   "id": "snuffer-3",
-   "name": "snuffer-3",
-   "transform_3d": {
-    "position": [
      306.0,
      42.4,
      0.0
@@ -14112,8 +13939,8 @@
    }
   },
   {
-   "id": "later-3",
-   "name": "later-3",
+   "id": "later-2",
+   "name": "later-2",
    "transform_3d": {
     "position": [
      0.0,
@@ -14137,7 +13964,7 @@
      "source": "scripts/foes.decay",
      "script": "Later",
      "properties": {
-      "of": "snuffer-3",
+      "of": "snuffer-2",
       "after": "found_dash"
      }
     }
@@ -14622,6 +14449,1950 @@
       ]
      ],
      "glow": true
+    }
+   }
+  },
+  {
+   "id": "snowman",
+   "name": "snowman",
+   "transform_3d": {
+    "position": [
+     204.0,
+     24.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/snowman.png#whole-stand-0",
+     "size": [
+      6,
+      6
+     ],
+     "offset": [
+      0.0,
+      2.9375
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "whole-stand-0": {
+       "frames": [
+        "whole-stand-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "whole-stand-1": {
+       "frames": [
+        "whole-stand-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "whole-stand-2": {
+       "frames": [
+        "whole-stand-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "whole-stand-3": {
+       "frames": [
+        "whole-stand-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "whole-reach-0": {
+       "frames": [
+        "whole-reach-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "whole-reach-1": {
+       "frames": [
+        "whole-reach-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "whole-squat-0": {
+       "frames": [
+        "whole-squat-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "whole-lift-0": {
+       "frames": [
+        "whole-lift-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "whole-without-0": {
+       "frames": [
+        "whole-without-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "whole-without-1": {
+       "frames": [
+        "whole-without-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "whole-sink-0": {
+       "frames": [
+        "whole-sink-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "whole-sink-1": {
+       "frames": [
+        "whole-sink-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "whole-apart-0": {
+       "frames": [
+        "whole-apart-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "whole-apart-1": {
+       "frames": [
+        "whole-apart-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "whole-roll-0": {
+       "frames": [
+        "whole-roll-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "whole-roll-1": {
+       "frames": [
+        "whole-roll-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "whole-roll-2": {
+       "frames": [
+        "whole-roll-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "whole-roll-3": {
+       "frames": [
+        "whole-roll-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "whole-head-0": {
+       "frames": [
+        "whole-head-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "whole-mound-0": {
+       "frames": [
+        "whole-mound-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "less-stand-0": {
+       "frames": [
+        "less-stand-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "less-stand-1": {
+       "frames": [
+        "less-stand-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "less-stand-2": {
+       "frames": [
+        "less-stand-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "less-stand-3": {
+       "frames": [
+        "less-stand-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "less-reach-0": {
+       "frames": [
+        "less-reach-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "less-reach-1": {
+       "frames": [
+        "less-reach-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "less-squat-0": {
+       "frames": [
+        "less-squat-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "less-lift-0": {
+       "frames": [
+        "less-lift-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "less-without-0": {
+       "frames": [
+        "less-without-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "less-without-1": {
+       "frames": [
+        "less-without-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "less-sink-0": {
+       "frames": [
+        "less-sink-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "less-sink-1": {
+       "frames": [
+        "less-sink-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "less-apart-0": {
+       "frames": [
+        "less-apart-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "less-apart-1": {
+       "frames": [
+        "less-apart-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "less-roll-0": {
+       "frames": [
+        "less-roll-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "less-roll-1": {
+       "frames": [
+        "less-roll-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "less-roll-2": {
+       "frames": [
+        "less-roll-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "less-roll-3": {
+       "frames": [
+        "less-roll-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "less-head-0": {
+       "frames": [
+        "less-head-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "less-mound-0": {
+       "frames": [
+        "less-mound-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "little-stand-0": {
+       "frames": [
+        "little-stand-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "little-stand-1": {
+       "frames": [
+        "little-stand-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "little-stand-2": {
+       "frames": [
+        "little-stand-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "little-stand-3": {
+       "frames": [
+        "little-stand-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "little-reach-0": {
+       "frames": [
+        "little-reach-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "little-reach-1": {
+       "frames": [
+        "little-reach-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "little-squat-0": {
+       "frames": [
+        "little-squat-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "little-lift-0": {
+       "frames": [
+        "little-lift-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "little-without-0": {
+       "frames": [
+        "little-without-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "little-without-1": {
+       "frames": [
+        "little-without-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "little-sink-0": {
+       "frames": [
+        "little-sink-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "little-sink-1": {
+       "frames": [
+        "little-sink-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "little-apart-0": {
+       "frames": [
+        "little-apart-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "little-apart-1": {
+       "frames": [
+        "little-apart-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "little-roll-0": {
+       "frames": [
+        "little-roll-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "little-roll-1": {
+       "frames": [
+        "little-roll-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "little-roll-2": {
+       "frames": [
+        "little-roll-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "little-roll-3": {
+       "frames": [
+        "little-roll-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "little-head-0": {
+       "frames": [
+        "little-head-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "little-mound-0": {
+       "frames": [
+        "little-mound-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "whole-stand-0",
+     "speed": 1
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.68,
+      0.36,
+      1
+     ],
+     "intensity": 0,
+     "radius": 5,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      1.8
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    },
+    "sindri.script": {
+     "source": "scripts/snowman.decay",
+     "script": "Snowman",
+     "properties": {
+      "left": 192.0,
+      "right": 227.0
+     }
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 160,
+     "lifetime": 0.7,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 140,
+     "shape": "box",
+     "shape_size": [
+      1.8,
+      0.5
+     ],
+     "gravity": [
+      0,
+      -8
+     ],
+     "drag": 1.5,
+     "size": 0.34,
+     "size_end": 0.1,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      0.4
+     ]
+    }
+   }
+  },
+  {
+   "id": "closer",
+   "name": "closer",
+   "transform_3d": {
+    "position": [
+     209.5,
+     30.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/white.png",
+     "size": [
+      120,
+      50
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 3,
+     "tint": [
+      0.012,
+      0.012,
+      0.055,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/snowman.decay",
+     "script": "Closer",
+     "properties": {}
+    }
+   }
+  },
+  {
+   "id": "snowman-warmth",
+   "name": "snowman-warmth",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-spark.png",
+     "rate": 0,
+     "max": 90,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 5,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      1,
+      1
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.25,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       0.93,
+       0.6,
+       1
+      ],
+      [
+       1,
+       0.5,
+       0.2,
+       1
+      ],
+      [
+       0.7,
+       0.2,
+       0.2,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      0,
+      1.8
+     ]
+    }
+   },
+   "parent": "snowman"
+  },
+  {
+   "id": "snow-head",
+   "name": "snow-head",
+   "transform_3d": {
+    "position": [
+     204.0,
+     24.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/snowman.png#whole-head-0",
+     "size": [
+      6,
+      6
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 6,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "whole-head-0": {
+       "frames": [
+        "whole-head-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "less-head-0": {
+       "frames": [
+        "less-head-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "little-head-0": {
+       "frames": [
+        "little-head-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "whole-head-0",
+     "speed": 1
+    },
+    "sindri.script": {
+     "source": "scripts/snowman.decay",
+     "script": "SnowHead",
+     "properties": {}
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 160,
+     "lifetime": 0.7,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 140,
+     "shape": "box",
+     "shape_size": [
+      1.8,
+      0.5
+     ],
+     "gravity": [
+      0,
+      -8
+     ],
+     "drag": 1.5,
+     "size": 0.34,
+     "size_end": 0.1,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      0.4
+     ]
+    }
+   }
+  },
+  {
+   "id": "snow-small",
+   "name": "snow-small",
+   "transform_3d": {
+    "position": [
+     217.6,
+     24.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/snow-small.png#stand-0",
+     "size": [
+      6,
+      6
+     ],
+     "offset": [
+      0.0,
+      2.9375
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "stand-0": {
+       "frames": [
+        "stand-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "stand-1": {
+       "frames": [
+        "stand-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "wave-0": {
+       "frames": [
+        "wave-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "wave-1": {
+       "frames": [
+        "wave-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "lean-0": {
+       "frames": [
+        "lean-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "stand-0",
+     "speed": 1
+    },
+    "sindri.script": {
+     "source": "scripts/snowman.decay",
+     "script": "SnowSmall",
+     "properties": {
+      "left": 193.0,
+      "right": 226.0
+     }
+    }
+   }
+  },
+  {
+   "id": "kindling",
+   "name": "kindling",
+   "transform_3d": {
+    "position": [
+     215.0,
+     24.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/kindling.png",
+     "size": [
+      1,
+      1
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 6,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.68,
+      0.36,
+      1
+     ],
+     "intensity": 1,
+     "radius": 4,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      0.0
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    },
+    "sindri.script": {
+     "source": "scripts/snowman.decay",
+     "script": "Kindling",
+     "properties": {}
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-spark.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.9,
+     "lifetime_spread": 0.4,
+     "speed": 5,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.25,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       0.93,
+       0.6,
+       1
+      ],
+      [
+       1,
+       0.5,
+       0.2,
+       1
+      ],
+      [
+       0.7,
+       0.2,
+       0.2,
+       0
+      ]
+     ],
+     "glow": true
+    }
+   }
+  },
+  {
+   "id": "foe-name",
+   "name": "foe-name",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.46,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "anchor": "center",
+     "font": "fonts/PixelifySans.ttf",
+     "font_size": 0.1,
+     "line_height": 0.125,
+     "layer": 100,
+     "text": "SOMEBODY TO WAIT WITH",
+     "color": [
+      0.72,
+      0.77,
+      0.95,
+      1
+     ],
+     "bold": false,
+     "line_align": "center",
+     "outline": {
+      "color": [
+       0.08,
+       0.075,
+       0.16,
+       1
+      ],
+      "width": 0.009
+     }
+    }
+   },
+   "disabled": true
+  },
+  {
+   "id": "snow-folk-0",
+   "name": "snow-folk-0",
+   "transform_3d": {
+    "position": [
+     204.0,
+     24.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/snow-folk.png#stand-0",
+     "size": [
+      6,
+      6
+     ],
+     "offset": [
+      0.0,
+      2.9375
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "stand-0": {
+       "frames": [
+        "stand-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "stand-1": {
+       "frames": [
+        "stand-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "stand-2": {
+       "frames": [
+        "stand-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "reach-0": {
+       "frames": [
+        "reach-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "reach-1": {
+       "frames": [
+        "reach-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "sink-0": {
+       "frames": [
+        "sink-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "sink-1": {
+       "frames": [
+        "sink-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "heap-0": {
+       "frames": [
+        "heap-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "mound-0": {
+       "frames": [
+        "mound-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "stand-0",
+     "speed": 1
+    },
+    "sindri.script": {
+     "source": "scripts/snowman.decay",
+     "script": "SnowFolk",
+     "properties": {
+      "number": 0
+     }
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 160,
+     "lifetime": 0.7,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 140,
+     "shape": "box",
+     "shape_size": [
+      1.8,
+      0.5
+     ],
+     "gravity": [
+      0,
+      -8
+     ],
+     "drag": 1.5,
+     "size": 0.34,
+     "size_end": 0.1,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      0.4
+     ]
+    }
+   }
+  },
+  {
+   "id": "snow-folk-1",
+   "name": "snow-folk-1",
+   "transform_3d": {
+    "position": [
+     204.0,
+     24.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/snow-folk.png#stand-0",
+     "size": [
+      6,
+      6
+     ],
+     "offset": [
+      0.0,
+      2.9375
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "stand-0": {
+       "frames": [
+        "stand-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "stand-1": {
+       "frames": [
+        "stand-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "stand-2": {
+       "frames": [
+        "stand-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "reach-0": {
+       "frames": [
+        "reach-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "reach-1": {
+       "frames": [
+        "reach-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "sink-0": {
+       "frames": [
+        "sink-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "sink-1": {
+       "frames": [
+        "sink-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "heap-0": {
+       "frames": [
+        "heap-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "mound-0": {
+       "frames": [
+        "mound-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "stand-0",
+     "speed": 1
+    },
+    "sindri.script": {
+     "source": "scripts/snowman.decay",
+     "script": "SnowFolk",
+     "properties": {
+      "number": 1
+     }
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 160,
+     "lifetime": 0.7,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 140,
+     "shape": "box",
+     "shape_size": [
+      1.8,
+      0.5
+     ],
+     "gravity": [
+      0,
+      -8
+     ],
+     "drag": 1.5,
+     "size": 0.34,
+     "size_end": 0.1,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      0.4
+     ]
+    }
+   }
+  },
+  {
+   "id": "snow-folk-2",
+   "name": "snow-folk-2",
+   "transform_3d": {
+    "position": [
+     204.0,
+     24.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/snow-folk.png#stand-0",
+     "size": [
+      6,
+      6
+     ],
+     "offset": [
+      0.0,
+      2.9375
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "stand-0": {
+       "frames": [
+        "stand-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "stand-1": {
+       "frames": [
+        "stand-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "stand-2": {
+       "frames": [
+        "stand-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "reach-0": {
+       "frames": [
+        "reach-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "reach-1": {
+       "frames": [
+        "reach-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "sink-0": {
+       "frames": [
+        "sink-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "sink-1": {
+       "frames": [
+        "sink-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "heap-0": {
+       "frames": [
+        "heap-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "mound-0": {
+       "frames": [
+        "mound-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "stand-0",
+     "speed": 1
+    },
+    "sindri.script": {
+     "source": "scripts/snowman.decay",
+     "script": "SnowFolk",
+     "properties": {
+      "number": 2
+     }
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 160,
+     "lifetime": 0.7,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 140,
+     "shape": "box",
+     "shape_size": [
+      1.8,
+      0.5
+     ],
+     "gravity": [
+      0,
+      -8
+     ],
+     "drag": 1.5,
+     "size": 0.34,
+     "size_end": 0.1,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      0.4
+     ]
+    }
+   }
+  },
+  {
+   "id": "maker-0",
+   "name": "maker-0",
+   "transform_3d": {
+    "position": [
+     204.0,
+     -376.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/shade-child-stand.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/shade.wgsl",
+     "shader_params": [
+      0,
+      -400,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/snowman.decay",
+     "script": "Makers",
+     "properties": {
+      "off": -1.9,
+      "after": 2.6
+     }
+    }
+   }
+  },
+  {
+   "id": "maker-1",
+   "name": "maker-1",
+   "transform_3d": {
+    "position": [
+     204.0,
+     -376.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/shade-child-wave.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/shade.wgsl",
+     "shader_params": [
+      0,
+      -400,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/snowman.decay",
+     "script": "Makers",
+     "properties": {
+      "off": 2.1,
+      "after": 3.1
+     }
+    }
+   }
+  },
+  {
+   "id": "maker-2",
+   "name": "maker-2",
+   "transform_3d": {
+    "position": [
+     204.0,
+     -376.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/shade-child-stand.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/shade.wgsl",
+     "shader_params": [
+      0,
+      -400,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/snowman.decay",
+     "script": "Makers",
+     "properties": {
+      "off": 3.7,
+      "after": 3.5
+     }
+    }
+   }
+  },
+  {
+   "id": "rime-0",
+   "name": "rime-0",
+   "transform_3d": {
+    "position": [
+     191.0,
+     20.48,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/snow-wall.png",
+     "size": [
+      2,
+      7
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.physics2d.collider": {
+     "pieces": [
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
+         1.0,
+         3.5
+        ]
+       },
+       "offset": [
+        0,
+        0
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 1,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      }
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/dog.decay",
+     "script": "Rime",
+     "properties": {
+      "tall": 7
+     }
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.5,
+     "lifetime_spread": 0.4,
+     "speed": 3,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "box",
+     "shape_size": [
+      2,
+      1
+     ],
+     "gravity": [
+      0,
+      -8
+     ],
+     "drag": 1.5,
+     "size": 0.34,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "id": "rime-1",
+   "name": "rime-1",
+   "transform_3d": {
+    "position": [
+     228.0,
+     20.48,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/snow-wall.png",
+     "size": [
+      2,
+      7
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.physics2d.collider": {
+     "pieces": [
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
+         1.0,
+         3.5
+        ]
+       },
+       "offset": [
+        0,
+        0
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 1,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      }
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/dog.decay",
+     "script": "Rime",
+     "properties": {
+      "tall": 7
+     }
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.5,
+     "lifetime_spread": 0.4,
+     "speed": 3,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "box",
+     "shape_size": [
+      2,
+      1
+     ],
+     "gravity": [
+      0,
+      -8
+     ],
+     "drag": 1.5,
+     "size": 0.34,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      3
+     ]
     }
    }
   },
@@ -16252,8 +18023,8 @@
    "name": "look-0",
    "transform_3d": {
     "position": [
-     33.0,
-     13.0,
+     204.0,
+     24.0,
      0.0
     ],
     "rotation": [
@@ -16317,11 +18088,11 @@
       "pages": 2,
       "key": "look_9_0",
       "after": "",
-      "until": "",
-      "a0": "HEARTHWICK, ONE MILE.",
-      "b0": "AND ON THE OTHER SIDE, SCRATCHED IN",
-      "b1": "WITH SOMETHING SMALL AND SHARP:",
-      "b2": "THE SEA, ELEVEN DAYS."
+      "until": "warmed_snowman",
+      "a0": "THEY MADE IT WHILE THE GROWN ONES",
+      "a1": "TALKED ABOUT THE CART.",
+      "b0": "SO THAT THERE WOULD BE SOMEBODY",
+      "b1": "TO WAIT WITH."
      }
     }
    }
@@ -16331,7 +18102,7 @@
    "name": "look-1",
    "transform_3d": {
     "position": [
-     45.0,
+     33.0,
      13.0,
      0.0
     ],
@@ -16397,6 +18168,85 @@
       "key": "look_9_1",
       "after": "",
       "until": "",
+      "a0": "HEARTHWICK, ONE MILE.",
+      "b0": "AND ON THE OTHER SIDE, SCRATCHED IN",
+      "b1": "WITH SOMETHING SMALL AND SHARP:",
+      "b2": "THE SEA, ELEVEN DAYS."
+     }
+    }
+   }
+  },
+  {
+   "id": "look-2",
+   "name": "look-2",
+   "transform_3d": {
+    "position": [
+     45.0,
+     13.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
+    "sindri.script": {
+     "source": "scripts/look.decay",
+     "script": "Look",
+     "properties": {
+      "pages": 2,
+      "key": "look_9_2",
+      "after": "",
+      "until": "",
       "a0": "THEY CAME PAST THE HOUSE ALL NIGHT.",
       "a1": "NOBODY SANG.",
       "b0": "THE SMALL ONE ASKS IF IT IS FAR.",
@@ -16406,8 +18256,8 @@
    }
   },
   {
-   "id": "look-2",
-   "name": "look-2",
+   "id": "look-3",
+   "name": "look-3",
    "transform_3d": {
     "position": [
      58.0,
@@ -16473,7 +18323,7 @@
      "script": "Look",
      "properties": {
       "pages": 1,
-      "key": "look_9_2",
+      "key": "look_9_3",
       "after": "",
       "until": "",
       "a0": "HE THOUGHT IT WAS A HOLIDAY."
@@ -16482,8 +18332,8 @@
    }
   },
   {
-   "id": "look-3",
-   "name": "look-3",
+   "id": "look-4",
+   "name": "look-4",
    "transform_3d": {
     "position": [
      122.0,
@@ -16549,7 +18399,7 @@
      "script": "Look",
      "properties": {
       "pages": 2,
-      "key": "look_9_3",
+      "key": "look_9_4",
       "after": "",
       "until": "",
       "a0": "THE BRIDGE WENT FIRST.",
@@ -16560,8 +18410,8 @@
    }
   },
   {
-   "id": "look-4",
-   "name": "look-4",
+   "id": "look-5",
+   "name": "look-5",
    "transform_3d": {
     "position": [
      170.0,
@@ -16627,7 +18477,7 @@
      "script": "Look",
      "properties": {
       "pages": 2,
-      "key": "look_9_4",
+      "key": "look_9_5",
       "after": "",
       "until": "",
       "a0": "TWENTY YEARS HE CAME BY AT DUSK",
@@ -16639,8 +18489,8 @@
    }
   },
   {
-   "id": "look-5",
-   "name": "look-5",
+   "id": "look-6",
+   "name": "look-6",
    "transform_3d": {
     "position": [
      220.0,
@@ -16706,89 +18556,11 @@
      "script": "Look",
      "properties": {
       "pages": 1,
-      "key": "look_9_5",
+      "key": "look_9_6",
       "after": "",
       "until": "",
       "a0": "THE BRAKE IS ON.",
       "a1": "THEY MEANT TO COME BACK FOR IT."
-     }
-    }
-   }
-  },
-  {
-   "id": "look-6",
-   "name": "look-6",
-   "transform_3d": {
-    "position": [
-     306.0,
-     39.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/look.png#glint-0",
-     "size": [
-      0.6875,
-      0.6875
-     ],
-     "offset": [
-      0.0,
-      1.7
-     ],
-     "layer": 8,
-     "tint": [
-      1,
-      1,
-      1,
-      0
-     ],
-     "unlit": true
-    },
-    "sindri.animation.sprite": {
-     "clips": {
-      "glint": {
-       "frames": [
-        "glint-0",
-        "glint-1"
-       ],
-       "seconds_per_frame": 0.3,
-       "looping": true
-      },
-      "up": {
-       "frames": [
-        "up-0",
-        "up-1"
-       ],
-       "seconds_per_frame": 0.35,
-       "looping": true
-      }
-     },
-     "playing": "glint",
-     "speed": 1
-    },
-    "sindri.script": {
-     "source": "scripts/look.decay",
-     "script": "Look",
-     "properties": {
-      "pages": 2,
-      "key": "look_9_6",
-      "after": "",
-      "until": "woken",
-      "a0": "THEY SAT HERE ON WARM EVENINGS.",
-      "b0": "THE MOUNTAIN STOOD FURTHER OFF,",
-      "b1": "WHEN THE LAMPS WERE LIT."
      }
     }
    }
@@ -16860,8 +18632,86 @@
      "source": "scripts/look.decay",
      "script": "Look",
      "properties": {
-      "pages": 1,
+      "pages": 2,
       "key": "look_9_7",
+      "after": "",
+      "until": "woken",
+      "a0": "THEY SAT HERE ON WARM EVENINGS.",
+      "b0": "THE MOUNTAIN STOOD FURTHER OFF,",
+      "b1": "WHEN THE LAMPS WERE LIT."
+     }
+    }
+   }
+  },
+  {
+   "id": "look-8",
+   "name": "look-8",
+   "transform_3d": {
+    "position": [
+     306.0,
+     39.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
+    "sindri.script": {
+     "source": "scripts/look.decay",
+     "script": "Look",
+     "properties": {
+      "pages": 1,
+      "key": "look_9_8",
       "after": "woken",
       "until": "",
       "a0": "THERE IS NO MOUNTAIN NOW."
@@ -16870,8 +18720,8 @@
    }
   },
   {
-   "id": "look-8",
-   "name": "look-8",
+   "id": "look-9",
+   "name": "look-9",
    "transform_3d": {
     "position": [
      331.6,
@@ -16937,7 +18787,7 @@
      "script": "Look",
      "properties": {
       "pages": 1,
-      "key": "look_9_8",
+      "key": "look_9_9",
       "after": "found_claws",
       "until": "",
       "a0": "SOMETHING STOOD ON THIS,",
@@ -16947,8 +18797,8 @@
    }
   },
   {
-   "id": "look-9",
-   "name": "look-9",
+   "id": "look-10",
+   "name": "look-10",
    "transform_3d": {
     "position": [
      287.0,
@@ -17014,7 +18864,7 @@
      "script": "Look",
      "properties": {
       "pages": 2,
-      "key": "look_9_9",
+      "key": "look_9_10",
       "after": "",
       "until": "",
       "a0": "HE KEPT THE MATCHES IN HERE,",
@@ -17026,8 +18876,8 @@
    }
   },
   {
-   "id": "look-10",
-   "name": "look-10",
+   "id": "look-11",
+   "name": "look-11",
    "transform_3d": {
     "position": [
      340.0,
@@ -17093,7 +18943,7 @@
      "script": "Look",
      "properties": {
       "pages": 2,
-      "key": "look_9_10",
+      "key": "look_9_11",
       "after": "",
       "until": "",
       "a0": "HE SLEPT UP HERE, SOME NIGHTS.",

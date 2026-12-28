@@ -357,7 +357,33 @@ def music():
                 parts += [(at, bowed(scale(-21), 25 * beat, 1.5)), (at, bowed(scale(-21) * 1.059, 25 * beat, 0.7))]
         return round_again(hall(mix(96 * beat + 6, *parts), 3.4, 0.5, 2200), 6.0) + wind(96 * beat, 0.3, 800)
 
-    return dict(forgotten=forgotten, house=house, road=road, wood=wood, wick=wick, warm=warm, wind=windy, north=north, caves=caves, works=works, peak=peak, under=under, green=green, lake=lake, yard=yard, tied=tied, whiteout=whiteout, covers=covers, seams=lambda: covers(0.225, 1.6), shift=shift, ashes=ashes)
+    def company(beat=0.36, seen=False):
+        # A box with a tune in it, for children to go round to; and it has been out in the snow. Something goes round with it.
+        rng = np.random.default_rng(23)
+        parts = []
+        for turn in range(2):
+            for i, (at, step, long_) in enumerate(TUNE):
+                when = (turn * 48 + at) * beat
+                off = 1 + (0.012 if i % 5 == 3 else 0.0) + float(rng.uniform(-0.002, 0.002))
+                parts.append((when, struck(scale(step + 14) * off, 1.5, 0.26)))
+                if i % 7 != 6:  # a tooth is missing
+                    parts.append((when, struck(scale(step + 7) * off, 1.1, 0.13)))
+            for bar, root in enumerate(BASS):
+                when = (turn * 48 + bar * 3) * beat
+                parts.append((when, struck(scale(root), 1.2, 0.2)))
+                if seen:
+                    parts += [(when, struck(scale(root - 21), 0.9, 0.95)), (when + 1.5 * beat, struck(scale(root - 21), 0.7, 0.6)), (when + beat, noise(0.09, 700, 3600, 2.2) * 0.16), (when + 2 * beat, noise(0.09, 700, 3600, 2.2) * 0.16)]
+                    if bar % 2 == 0:
+                        parts += [(when, bowed(scale(root - 14), 6 * beat + 0.8, 1.0)), (when, bowed(scale(root - 14) * 1.06, 6 * beat + 0.8, 0.35))]
+                else:
+                    if bar % 4 == 0:
+                        parts += [(when, bowed(scale(-21), 12 * beat + 1.2, 1.1)), (when, bowed(scale(-21) * 1.059, 12 * beat + 1.2, 0.4))]
+                    # Two steps. They are not in time.
+                    if bar % 4 == 2:
+                        parts += [(when + 0.11, noise(0.16, 500, 2800, 1.6, 0.03) * 0.22), (when + 0.11 + beat * 1.4, noise(0.16, 500, 2800, 1.6, 0.03) * 0.2)]
+        return round_again(hall(mix(96 * beat + 4, *parts), 2.8, 0.36, 4200), 4.0) + wind(96 * beat, 0.3)
+
+    return dict(company=company, seen=lambda: company(0.27, True), forgotten=forgotten, house=house, road=road, wood=wood, wick=wick, warm=warm, wind=windy, north=north, caves=caves, works=works, peak=peak, under=under, green=green, lake=lake, yard=yard, tied=tied, whiteout=whiteout, covers=covers, seams=lambda: covers(0.225, 1.6), shift=shift, ashes=ashes)
 
 
 def airs():
@@ -475,6 +501,9 @@ def effects():
         swell = (t / 2.4) ** 1.5 * np.clip((2.4 - t) / 0.08, 0, 1)
         return hall((hiss(2.4, 120, 900) * 1.5 + hiss(2.4, 900, 3600) * 0.4 * (t / 2.4) + np.sin(2 * np.pi * np.cumsum(48 + 22 * t / 2.4) / RATE) * 0.4) * swell, 1.6, 0.3, 2600)
 
+    # Snow, stepped on by something heavy that is taking care.
+    for i, (low, at) in enumerate(((420, 0.09), (360, 0.11))):
+        out[f"crunch-{i}"] = lambda low=low, at=at: mix(0.42, (0, noise(0.2, low, low * 6, 1.4, 0.02)), (at, noise(0.24, low * 0.7, low * 5, 1.8, 0.03) * 0.8), (0, tone(80, 52, 0.16, 1.6) * 0.35))
     out["shh"], out["blown"], out["hollow"], out["indrawn"] = shh, blown, hollow, indrawn
     # Oh: it was you.
     out["known"] = lambda: hall(mix(3.0, (0, felt(scale(4), 2.4, 0.8)), (0.19, felt(scale(7), 2.6, 0.9)), (0.19, struck(scale(14), 2.2, 0.16))), 2.6, 0.5)

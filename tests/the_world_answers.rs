@@ -175,7 +175,12 @@ fn whoever_was_warmed_has_come_up_the_mountain() {
         let open = |at: [f64; 2]| {
             let mut run = Run::open_area("peak", [at[0], at[1], 0.0, 0.0], ALL).unwrap();
             if warm {
-                run.saved_before(&flags(&["warmed_dog", "warmed_quilt", "warmed_stoker"]));
+                run.saved_before(&flags(&[
+                    "warmed_dog",
+                    "warmed_quilt",
+                    "warmed_stoker",
+                    "warmed_snowman",
+                ]));
             }
             run.wait(1.6);
             run
@@ -183,6 +188,7 @@ fn whoever_was_warmed_has_come_up_the_mountain() {
         let run = open([65.0, 77.5]);
         assert_eq!(run.hare()[1] > 76.0 && run.shared("hurts") < 0.5, warm);
         assert_eq!(place(&run, "guide")[1] > 0.0, warm);
+        assert_eq!(place(&run, "snowed")[1] > 0.0, warm);
         let run = open([98.0, 79.0]);
         assert_eq!(run.hare()[1] > 86.0, warm, "{:?}", run.hare());
     }

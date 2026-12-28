@@ -19,10 +19,14 @@ shared fn as_a_flame(x: number, y: number, half_w: number, half_h: number) -> bo
     return Ashes.flame && Ashes.meeting < 0.0 && abs(Run.x - x) < half_w && abs(Run.y - y) < half_h;
 }
 
+// A flare, and one with a coal in it that never went out: `Kindling` in snowman.decay.
+shared const PLAIN_HALF: number = 0.75;
+shared const KINDLED_HALF: number = 0.98;
+
 // Whether the hare's flare is on something, or a great one, or an ember it threw. Only what
 // has a use for fire asks: an ember is spent on whatever gets a yes.
 shared fn flared(x: number, y: number, half_w: number, half_h: number) -> bool {
-    if Run.flaring && abs(Run.flare_x - x) < half_w + 0.75 && abs(Run.flare_y - y) < half_h + 0.75 { return true; }
+    if Run.flaring && abs(Run.flare_x - x) < half_w + Run.flare_half && abs(Run.flare_y - y) < half_h + Run.flare_half { return true; }
     if great_on(x, y, half_w, half_h) { return true; }
     if !ember_near(x, y, half_w, half_h) { return false; }
     Throw.struck = true;

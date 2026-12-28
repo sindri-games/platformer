@@ -305,6 +305,8 @@ script Hud {
         if Run.can_flare { Run.fire = min(Run.fire_most, Run.fire + much); }
     }
 
+    on FlareKindled() { note("A COAL THAT NEVER WENT OUT. THE FLARE REACHES FURTHER"); }
+
     on OilFound() { note("LAMP OIL. THE LANTERN HOLDS MORE"); }
 
     on HeartFound() {

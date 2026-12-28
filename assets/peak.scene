@@ -13063,6 +13063,55 @@
    }
   },
   {
+   "id": "snowed",
+   "name": "snowed",
+   "transform_3d": {
+    "position": [
+     139.3,
+     115.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/snow-small.png#stand-0",
+     "size": [
+      6,
+      6
+     ],
+     "offset": [
+      0.0,
+      2.9375
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/peak.decay",
+     "script": "Came",
+     "properties": {
+      "key": "warmed_snowman"
+     }
+    }
+   }
+  },
+  {
    "id": "quilted-0",
    "name": "quilted-0",
    "transform_3d": {

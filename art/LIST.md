@@ -118,6 +118,9 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | signal | 24×40 | 5 × 1: cold, lit-0 to 3 | frames | The Bell Wood, The Long Watch | **by hand**  |
 | skates | 26×20 | 4 × 1: glide-0 to 1, dip-0, leap-0 | frames | The Crossing, Still Water | **by hand**  |
 | small | 32×32 | 11 × 1: grass-0 to 2, bush, crystal-0 to 1, valve, boulder, flower-0 to 1, turf | frames | every area | **by hand** each stands on the ground by itself |
+| snow-folk | 96×96 | 9 × 1: stand-0 to 2, reach-0 to 1, sink-0 to 1, heap-0, mound-0 | frames | The Lamp Road |  |
+| snow-small | 96×96 | 5 × 1: stand-0 to 1, wave-0 to 1, lean-0 | frames | The Last Hearth, The Lamp Road |  |
+| snowman | 96×96 | 20 × 3: 60 of them, named in assets/textures | frames | The Lamp Road, The Bell Wood, Hearthwick |  |
 | snuffer | 26×44 | 4 × 1: hang-0, aim-0, clap-0, down-0 | frames | The Lamp Road | **by hand**  |
 | spirit | 24×28 | 4 × 1: burn-0 to 3 | frames | every area | **by hand**  |
 | stoker | 128×96 | 16 × 6: 96 of them, named in assets/textures | frames | Cold Works, The Last Hearth | **by hand**  |
@@ -354,6 +357,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | keepsake-toy | 24×24 | 1 | shape | The Bell Wood |  |
 | kiln | 150×84 | 1 | frames | First Frost | **by hand** comes with kiln-glow |
 | kiln-glow | 150×84 | 1 | frames | First Frost | **by hand** comes with kiln |
+| kindling | 16×16 | 1 | frames | The Lamp Road |  |
 | ledge-caves | 48×12 | 1 | size | Glass Hollow, The Long Drip, The Undercroft, Still Water, 1 more | **by hand**  |
 | ledge-frostwood | 48×12 | 1 | size | First Frost, The Crossing, The Icebound Mill, The Keeper's House, 5 more | **by hand**  |
 | ledge-meadow | 48×12 | 1 | size | Where It Lay | **by hand**  |
@@ -400,7 +404,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | shade-child-shush | 56×66 | 1 | frames | The Bell Wood | greys only: a shader makes it light |
 | shade-child-sit | 56×66 | 1 | frames | First Frost, The Crossing, Glass Hollow, The Long Drip, 9 more | greys only: a shader makes it light |
 | shade-child-sleep | 56×66 | 1 | frames | The Keeper's House, The Undercroft | greys only: a shader makes it light |
-| shade-child-stand | 56×66 | 1 | frames | First Frost, The Crossing, Glass Hollow, The Long Drip, 8 more | greys only: a shader makes it light |
+| shade-child-stand | 56×66 | 1 | frames | First Frost, The Crossing, Glass Hollow, The Long Drip, 9 more | greys only: a shader makes it light |
 | shade-child-wave | 56×66 | 1 | frames | The Last Hearth, The Lamp Road, The Bell Wood, Hearthwick, 1 more | greys only: a shader makes it light |
 | shade-couple | 56×66 | 1 | frames | First Frost, The Crossing, Glass Hollow, The Long Drip, 10 more | greys only: a shader makes it light |
 | shade-keeper-kneel | 56×66 | 1 | frames | First Frost, The Last Hearth, The Keeper's House, Hearthwick, 1 more | greys only: a shader makes it light |
@@ -421,6 +425,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | shade-watcher | 56×66 | 1 | frames | The Crossing, Glass Hollow, The Long Drip, Cold Works, 4 more | greys only: a shader makes it light |
 | shovel-hung | 14×56 | 1 | frames | Cold Works | **by hand**  |
 | slab | 48×14 | 1 | size | Cold Works, The Lamp Road, Hearthwick, The Undercroft | **by hand**  |
+| snow-wall | 32×112 | 1 | frames | The Lamp Road |  |
 | speck-flake | 8×8 | 1 | shape |  | tinted by what lets it go |
 | speck-puff | 8×8 | 1 | shape | every area | tinted by what lets it go |
 | speck-shard | 8×8 | 1 | shape | every area | tinted by what lets it go |

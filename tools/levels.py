@@ -64,6 +64,8 @@ mountain has stood, each FROM TO Y, trodden down to ice.
                                             up; on the floor; `/` starts a line, up to three, and `|` a page, up to three
     view X Y WIDTH HEIGHT SIZE [UP]         how much is seen from here, in tiles from top to bottom
     dog yard X Y LEFT RIGHT POST            the miller's dog, as far as it goes, and what it is tied to; `dog hearth X Y` once home
+    snowman X Y LEFT RIGHT                  what three children made, and as far along its bit of road as it goes
+    strayed X Y TO                          where it stands looking for whoever went by, and which way it goes when nobody looks
     foe KIND X Y [MORE] [found_X]            one of those that belong to a place, by its feet, from the start or once found_X
                                             has been saved; `foes.decay` has what they do:
                                             heap, clinker, sack X Y RANGE, as far as it goes either way
@@ -194,6 +196,8 @@ class Level:
     kilns: list = field(default_factory=list)
     sifts: list = field(default_factory=list)
     dog: dict = None
+    snowman: dict = None
+    strayed: list = field(default_factory=list)
     quilt: dict = None
     stoker: dict = None
     hall: dict = field(default_factory=lambda: dict(belts=None, lift=[], tip=[], furnace=None, embers=[], ashfall=[]))
@@ -512,6 +516,10 @@ def standing(level, words):
         level.views.append(dict(box=num(0, 1, 2, 3), size=float(rest[4]), up=float(rest[5]) if len(rest) > 5 else 0.0))
     elif kind == "dog":
         level.dog = dict(at=num(1, 2), ends=num(3, 4) if rest[0] == "yard" else None, post=float(rest[5]) if rest[0] == "yard" else 0.0)
+    elif kind == "snowman":
+        level.snowman = dict(at=num(0, 1), ends=num(2, 3))
+    elif kind == "strayed":
+        level.strayed.append(num(0, 1, 2))
     elif kind == "quilt":
         level.quilt = dict(ends=num(0, 1), at=num(2, 3))
     elif kind == "stoker":
