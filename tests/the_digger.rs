@@ -93,7 +93,7 @@ fn answer(run: &Run, jumped: &mut u32) -> Pad {
         }
         "4" => {
             // As far from where it will come from as there is.
-            let end = if it > (LEFT + RIGHT) / 2.0 {
+            let end = if it > f32::midpoint(LEFT, RIGHT) {
                 LEFT + 6.0
             } else {
                 RIGHT - 6.0
