@@ -7,8 +7,10 @@
 enum Hit { Small, Big, Last, Cold, Dull }
 
 state Blow {
-    // Seconds there are left of everything standing still.
+    // Seconds there are left of everything standing still; and of the hare
+    // doing so, which goes on before something that is breaking open does.
     var hold: number = 0.0;
+    var still: number = 0.0;
     var since: number = 9.0;
     var kind = Hit.Small;
     var x: number = 0.0;
@@ -37,7 +39,10 @@ fn mark(kind: Hit, x: number, y: number, dx: number, dy: number, hold: number, s
     Blow.since = 0.0;
     Blow.fresh = true;
     // The recorded ways are played blind, to the step: see `Small` in foes.decay.
-    if !Small.asleep { Blow.hold = max(Blow.hold, hold); }
+    if !Small.asleep {
+        Blow.hold = max(Blow.hold, hold);
+        Blow.still = max(Blow.still, hold);
+    }
     Run.shake = max(Run.shake, shake);
 }
 
@@ -86,6 +91,60 @@ shared fn struck_last(x: number, y: number) {
     Audio.play("audio/struck-last.wav", 0.85);
 }
 
+// What the cold had hold of, once it is warm enough: nobody is struck down here,
+// something is let out. It cannot be held in any longer, and shows through; and
+// then what was round it goes, and the light goes over the whole place. The
+// blow that did it, `x` and `y` being the middle of whatever it is in, which is
+// `wide` and `tall` either way. It stands where it is for as long as that takes
+// (`Blow.hold`), and what it was all along is seen after it.
+state Breaks {
+    var since: number = 99.0;
+    var lasts: number = 0.0;
+    var x: number = 0.0;
+    var y: number = 0.0;
+    var wide: number = 1.0;
+    var tall: number = 1.0;
+    // How far the light goes, and whether the lullaby is heard in it.
+    var far: number = 40.0;
+    var sung: bool = true;
+}
+
+// Everything stops, and that long nothing is heard at all.
+const STILL: number = 0.36;
+const GOES_FOR: number = 3.4;
+
+shared fn breaks_open(x: number, y: number, wide: number, tall: number, lasts: number, sung: bool) {
+    hush();
+    struck_last(x, y);
+    if Small.asleep { return; }
+    Blow.hold = lasts;
+    Blow.still = STILL;
+    let_out(x, y, wide, tall, sung);
+    Breaks.lasts = lasts;
+    Audio.play("audio/strains.wav", 0.8);
+}
+
+// The light of it by itself, there and then.
+shared fn let_out(x: number, y: number, wide: number, tall: number, sung: bool) {
+    Breaks.since = 0.0;
+    Breaks.lasts = 0.0;
+    Breaks.x = x;
+    Breaks.y = y;
+    Breaks.wide = wide;
+    Breaks.tall = tall;
+    Breaks.sung = sung;
+}
+
+shared fn is_breaking() -> bool { return Breaks.since < Breaks.lasts; }
+// Nothing hurts while it goes on, or just after.
+shared fn is_let_out() -> bool { return Breaks.since < Breaks.lasts + 1.5; }
+
+// How far the camera goes over to it, and how near.
+shared fn drawn_to_it() -> number {
+    if is_breaking() { return clamp(Breaks.since / 0.7, 0.0, 1.0); }
+    return clamp(1.0 - (Breaks.since - Breaks.lasts - 1.2) / 1.6, 0.0, 1.0);
+}
+
 // It was on something, and that made no difference. Once for each flare.
 shared fn glanced(x: number, y: number) {
     if Blow.dull_for == Run.flares || Blow.hold > 0.0 { return; }
@@ -102,6 +161,12 @@ shared fn struck_cold() {
 
 // How white something is that was hit, `glow` having been one when it was.
 shared fn struck_white(glow: number) -> Color {
+    if is_breaking() && Breaks.since > STILL && glow > 0.76 {
+        // Through all of it, more and more.
+        let k = Breaks.since / Breaks.lasts;
+        let beat = k * k * (0.75 + 0.25 * sin(Breaks.since * 34.0));
+        return Color(beat * 0.8, beat * 0.46, beat * 0.16, 0.0);
+    }
     if glow > 0.76 { return Color(1.0, 0.96, 0.86, 0.0); }
     return Color(glow * 0.85, glow * 0.46, glow * 0.12, 0.0);
 }
@@ -111,6 +176,10 @@ shared fn struck_white(glow: number) -> Color {
 shared fn struck_red(glow: number) -> Color {
     var much: number = glow * 0.9;
     if glow > 0.76 { much = 1.0; }
+    if is_breaking() && Breaks.since > STILL {
+        let k = Breaks.since / Breaks.lasts;
+        much = k * (0.6 + 0.3 * sin(Breaks.since * 34.0));
+    }
     return Color(1.0, 1.0 - much * 0.48, 1.0 - much * 0.86, 1.0);
 }
 
@@ -119,6 +188,11 @@ shared fn gives_way(glow: number) -> number {
     let much = clamp((glow - 0.3) / 0.7, 0.0, 1.0);
     Blow.gave = 0.0;
     if much <= 0.0 { return 0.0; }
+    if is_breaking() && Breaks.since > STILL {
+        let k = Breaks.since / Breaks.lasts;
+        Blow.gave = sin(Breaks.since * 95.0) * (0.02 + 0.16 * k * k);
+        return Blow.gave;
+    }
     var way: number = Blow.dx * 0.42 * much * much;
     if Blow.hold > 0.0 { way += sin(Blow.since * 170.0) * 0.09; }
     Blow.gave = way;
@@ -151,6 +225,7 @@ script Blows {
 
     fn update(dt: number) {
         Blow.hold = max(0.0, Blow.hold - dt);
+        Blow.still = max(0.0, Blow.still - dt);
         if this.taken != null {
             this.taken_for += dt;
             this.taken.transform.position.x = this.from_x + Blow.dx * min(1.0, this.taken_for / 0.1) * 0.45;
@@ -192,4 +267,74 @@ script Blows {
     }
 
     on Rekindled() { lets_go(false); }
+}
+
+// All of that, over everything.
+script LetsOut {
+    var next: number = 0.0;
+
+    fn start() {
+        Breaks.since = 99.0;
+        Breaks.lasts = 0.0;
+        Blow.hold = 0.0;
+        Blow.still = 0.0;
+    }
+
+    fn update(dt: number) {
+        this.sprite.shader_params.x = 0.0;
+        this.light2d.intensity = 0.0;
+        let gone = Breaks.since - Breaks.lasts;
+        if gone >= GOES_FOR {
+            this.transform.position.y = -900.0;
+            return;
+        }
+        let before = Breaks.since;
+        Breaks.since += dt;
+        let t = Breaks.since;
+        this.transform.position.x = Breaks.x;
+        this.transform.position.y = Breaks.y;
+        this.sprite.shader_params.y = Breaks.wide;
+        this.sprite.shader_params.z = Breaks.tall;
+        this.sprite.shader_params.w = Breaks.far;
+        if t < Breaks.lasts {
+            strains(t, dt);
+            return;
+        }
+        let q = (t - Breaks.lasts) / GOES_FOR;
+        if before < Breaks.lasts || before <= 0.0 { goes(); }
+        this.sprite.shader_params.x = 1.0001 + min(0.9998, q);
+        this.light2d.radius = 30.0;
+        this.light2d.intensity = 2.6 * (1.0 - q) * (1.0 - q);
+        // And what is left of it comes down, slowly.
+        if q < 0.4 { Effects.emit(this.entity, 2.0); }
+        if Breaks.sung && t - dt < Breaks.lasts + 1.5 && t >= Breaks.lasts + 1.5 { Audio.play("audio/let-go.wav", 0.6); }
+    }
+
+    fn strains(t: number, dt: number) {
+        if t < STILL { return; }
+        let k = (t - STILL) / (Breaks.lasts - STILL);
+        this.sprite.shader_params.x = clamp(k, 0.001, 0.999);
+        this.light2d.radius = 5.0 + 9.0 * k;
+        this.light2d.intensity = 0.3 + 1.5 * k * k;
+        Run.shake = max(Run.shake, 0.05 + 0.26 * k * k);
+        this.next -= dt;
+        if this.next > 0.0 { return; }
+        // Bits of it come off, oftener and oftener.
+        this.next = lerp(0.3, 0.07, k);
+        chips(5.0 + 5.0 * k);
+    }
+
+    fn goes() {
+        Audio.play("audio/lets-out.wav", 0.95);
+        Run.shake = 1.3;
+        chips(80.0);
+        Effects.emit(this.entity, 70.0);
+    }
+
+    fn chips(many: number) {
+        let ice = World.find("let-out-ice");
+        ice.transform.position.x = Breaks.x;
+        ice.transform.position.y = Breaks.y;
+        Effects.emit(ice, many);
+    }
 }

@@ -188,6 +188,13 @@ def sounds():
     out["swoop"] = mix(0.5, (0, noise(0.46, 260, 2100, 1.1, 0.2) * 0.8))
     # Boards, one after another, as a weight goes over them.
     out["boards"] = mix(0.75, *[(at, tone(hz, hz * 0.7, 0.1, 1.8, 2) * k) for at, hz, k in ((0, 190, 1.0), (0.07, 250, 0.7), (0.13, 170, 0.8), (0.2, 280, 0.5), (0.29, 210, 0.45), (0.4, 240, 0.25))], *[(at, noise(0.04, 700, 4200, 2.4) * k) for at, k in ((0, 0.6), (0.07, 0.4), (0.13, 0.45), (0.2, 0.3), (0.29, 0.25))])
+    # Ice that has something in it that is coming out: it ticks, and cracks, and
+    # sings, all of it faster and higher; and then it does come out.
+    ticks = [2.5 * (1 - (1 - i / 34) ** 1.7) for i in range(34)]
+    out["strains"] = mix(3.1, (0.3, tone(52, 118, 2.3, 0.15, 1.6, 1.6) * np.linspace(0.05, 0.8, int(2.3 * RATE))), (0.3, hiss(2.3, 1200, 6500) * np.linspace(0, 0.75, int(2.3 * RATE)) ** 2),
+                         *[(0.1 + at, noise(0.07, 1500 + 60 * i, 9000, 3.0) * (0.3 + 0.02 * i)) for i, at in enumerate(ticks)], *[(0.3 + at, bell(note(8 + (i * 5) % 17), 0.3, 0.5) * 0.012 * i) for i, at in enumerate(ticks[::2])])
+    out["lets-out"] = mix(3.6, (0, noise(0.09, 700, 9000, 2) * 1.0), (0, tone(120, 24, 1.3, 1.1, 2.4) * 1.5), (0, noise(1.9, 90, 2200, 2.0, 0.01) * 1.0), *[(0.02 + i * 0.045, noise(0.16, 2200, 9500, 2.6) * (0.55 - i * 0.03)) for i in range(14)],
+                          *[(0.1 + i * 0.03, bell(note(s), 3.2 - i * 0.2, 0.3) * 0.3) for i, s in enumerate((-21, -9, -2, 3, 7, 10, 15))])
     return out
 
 

@@ -266,6 +266,10 @@ fn whoever_comes_back_is_kept_until_it_is_warm() {
     }
     println!("{hurts:?}");
     run.hold(Pad::default());
+    // It is some time breaking open.
+    while run.board("Blow.hold") > 0.0 {
+        run.advance();
+    }
     run.wait(3.0);
     assert!(run.flag("warmed_snowman"));
     assert!((run.shared("warmth") - run.shared("warmth_most")).abs() < 0.1);

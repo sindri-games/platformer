@@ -469,7 +469,9 @@ script Bridge {
             Span.part = 3.0;
             last = true;
         }
-        if last { struck_last(Span.knot_x, Span.knot_y); } else { gives_back(Span.knot_x, Span.knot_y, OF_A_BLOW); }
+        let done = last && Span.part == 3.0;
+        // What it was angry with is all out of it. What it is for is still to come.
+        if done { breaks_open(Span.knot_x, Span.knot_y, 5.5, 2.0, 2.4, false); } else if last { struck_last(Span.knot_x, Span.knot_y); } else { gives_back(Span.knot_x, Span.knot_y, OF_A_BLOW); }
         if last { drops_boards(); }
         Span.wave = false;
         Span.tears_in = 0.5;
@@ -525,6 +527,7 @@ script Bridge {
         carry(other_side(), this.floor_y);
         Save.set_flag("warmed_bridge", true);
         hush();
+        let_out(other_side(), this.floor_y + 0.6, 3.0, 2.0, true);
         Audio.play("audio/boards.wav", 1.0);
         Audio.play("audio/known.wav", 0.7);
         Run.shake = max(Run.shake, 0.5);
@@ -539,7 +542,7 @@ script Bridge {
         let t = this.since;
         carry(other_side(), this.floor_y);
         for i in 0..6 { if before < 0.8 + i * 0.3 && t >= 0.8 + i * 0.3 { Audio.play("audio/step-wood-" + (i % 2.0).fixed(0) + ".wav", 0.5); } }
-        if before < 2.6 && t >= 2.6 { Hud.on(World.find("hud")).own_song(); }
+        if before < 8.6 && t >= 8.6 { Hud.on(World.find("hud")).own_song(); }
     }
 
     // --- How it hangs -----------------------------------------------------------

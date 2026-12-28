@@ -321,3 +321,41 @@ fn a_chain_that_has_been_broken_is_broken_after_a_fall_as_well() {
     assert!((yard(&run, "part") - 2.0).abs() < 0.1);
     assert!((yard(&run, "warm") - 9.0).abs() < 0.1);
 }
+
+/// It is let out, and that is seen: the hare can go on moving about in it, and
+/// nothing can be done to it meanwhile; and the ice stands until it is over.
+#[test]
+fn it_breaks_open_before_it_is_warm() {
+    let mut run = at_the_yard(19.0);
+    run.wait(0.3);
+    assert!(
+        play_part_of_it(&mut run, 150, CAREFUL, 2.0),
+        "still guarding"
+    );
+    run.set_board("Yard.warm", 25.5);
+    for _ in 0..60 * 60 {
+        assert!(play_part_of_it(&mut run, 1, CAREFUL, 9.0) || !run.flag("warmed_dog"));
+        if run.board("Breaks.since") < run.board("Breaks.lasts") {
+            break;
+        }
+    }
+    assert!(run.board("Blow.hold") > 1.0, "nothing has happened");
+    let wall = run.find("rime-1").expect("ice");
+    assert!(run.position(wall)[1] > 5.0);
+    let (hurts, from) = (run.shared("hurts"), run.hare()[0]);
+    let way = towards(from, 29.5);
+    run.hold(Pad {
+        x: way,
+        ..Pad::default()
+    });
+    run.wait(0.6);
+    assert!((run.hare()[0] - from).abs() > 0.5, "held still");
+    run.hold(Pad::default());
+    while run.board("Blow.hold") > 0.05 {
+        assert!(run.position(wall)[1] > 5.0 && !run.flag("warmed_dog"));
+        run.advance();
+    }
+    run.wait(2.5);
+    assert!(run.position(wall)[1] < 1.0 && run.flag("warmed_dog"));
+    assert!((run.shared("hurts") - hurts).abs() < 0.1);
+}

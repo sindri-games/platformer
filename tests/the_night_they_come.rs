@@ -243,6 +243,11 @@ fn lit_again(areas: &[&str]) {
         );
         assert!(won, "{area}: still dark");
         run.hold(Pad::default());
+        // It is some time breaking open, and it is dark until it has.
+        while run.board("Blow.hold") > 0.0 {
+            assert!(!lit(&run, area));
+            run.advance();
+        }
         run.wait(4.5);
         assert!(lit(&run, area) && run.flag("shushed"));
         // One of them is still there when the rest have gone.

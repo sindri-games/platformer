@@ -125,7 +125,7 @@ script Stoker {
         // It stops when it is hit, as everything does. The song does not, so
         // it is a little quicker after, until it is in time again.
         if Blow.hold > 0.0 {
-            this.owed += dt;
+            if !is_breaking() { this.owed += dt; }
             show();
             return;
         }
@@ -581,11 +581,9 @@ script Stoker {
     }
 
     fn catches() {
-        Rime.on(World.find("rime-0")).up = false;
-        hush();
         clear_the_floor();
-        struck_last(this.x, this.floor_y + 2.0);
-        Audio.play("audio/roar.wav", 0.6);
+        breaks_open(this.x, this.floor_y + 2.6, 2.4, 2.7, 2.8, false);
+        Audio.play("audio/roar.wav", 0.4);
         Run.shake = max(Run.shake, 0.8);
         Effects.emit(World.find("stoker-warmth"), 60.0);
         this.glow = 1.0;
@@ -593,12 +591,14 @@ script Stoker {
     }
 
     fn catch_light(dt: number) {
+        if is_breaking() { return; }
+        Rime.on(World.find("rime-0")).up = false;
         this.near += dt;
         if this.near > 0.06 {
             this.near = 0.0;
             Effects.emit(World.find("stoker-warmth"), 3.0);
         }
-        if this.since < 2.2 { return; }
+        if this.since < 3.2 { return; }
         this.near = 0.0;
         Audio.play("audio/heart.wav", 0.5);
         Save.set_flag("warmed_stoker", true);
@@ -671,6 +671,7 @@ script Stoker {
         if done() { warmth = 1.0; }
         this.sprite.color_offset = struck_white(this.glow);
         this.light2d.intensity = 0.5 + warmth * 0.9 + this.glow * 1.6;
+        if is_breaking() { this.light2d.intensity = 1.2; }
         this.light2d.color = Color(lerp(0.55, 1.0, warmth), lerp(0.8, 0.66, warmth), lerp(1.0, 0.34, warmth), 1.0);
         var stage: String = "cold-";
         if Shift.warm >= BELTS_AT { stage = "half-"; }

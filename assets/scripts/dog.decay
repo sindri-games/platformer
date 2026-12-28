@@ -776,9 +776,7 @@ script Dog {
             }
             return;
         }
-        struck_last(this.x, middle());
-        wall_up(false);
-        hush();
+        breaks_open(this.x, middle(), 2.4, 1.5, 2.6, true);
         FrostRun.on(World.find("frost-run")).break_up();
         FrostRun.on(World.find("frost-run-1")).break_up();
         Yard.swing = HANGS;
@@ -816,6 +814,9 @@ script Dog {
     fn thaw(dt: number) {
         this.up = max(0.0, this.up - dt * 16.0);
         let before = this.since - dt;
+        // All the ice there is goes with it, and not sooner.
+        if is_breaking() { return; }
+        wall_up(false);
         if this.since < 1.9 {
             this.kicked += dt;
             if this.since > 0.4 && this.kicked > 0.05 {
@@ -896,6 +897,7 @@ script Dog {
         let warmth = Yard.warm / WARM_THROUGH;
         this.sprite.color_offset = struck_white(this.glow);
         this.light2d.intensity = 0.4 + warmth * 1.1 + this.glow * 1.6;
+        if is_breaking() { this.light2d.intensity = 1.1; }
         this.light2d.color = Color(lerp(0.55, 1.0, warmth), lerp(0.8, 0.68, warmth), lerp(1.0, 0.36, warmth), 1.0);
         var solid: number = 1.0;
         if hidden() {

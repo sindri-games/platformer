@@ -292,7 +292,7 @@ script Hare {
         Run.time += dt;
         if Run.leaving { return; }
         // Something has been hit. What is pressed meanwhile is not forgotten.
-        if Blow.hold > 0.0 && !Run.out && !Ashes.flame && !Run.home {
+        if Blow.still > 0.0 && !Run.out && !Ashes.flame && !Run.home {
             hear_buttons(0.0);
             this.held = true;
             return;
@@ -1145,7 +1145,8 @@ script Hare {
     // firm ground at once.
     fn singe() {
         if Run.out || Run.home || this.spared > 0.0 { return; }
-        lose_warmth();
+        // Not in the middle of that: it is only put back.
+        if !is_let_out() { lose_warmth(); }
         if Run.warmth <= 0.0 {
             go_out();
             return;
@@ -1169,7 +1170,7 @@ script Hare {
     // Something with a cold body: a little warmth gone, and thrown back.
     // There is nothing of a flame to knock.
     fn knocked(from_x: number) {
-        if Run.out || Run.home || this.blue || this.spared > 0.0 { return; }
+        if Run.out || Run.home || this.blue || this.spared > 0.0 || is_let_out() { return; }
         lose_warmth();
         if Run.warmth <= 0.0 {
             go_out();

@@ -215,6 +215,10 @@ fn somebody_who_has_read_the_board_gets_them_all_home() {
     }
     println!("{hurts:?}");
     run.hold(Pad::default());
+    // It is some time breaking open.
+    while run.board("Blow.hold") > 0.0 {
+        run.advance();
+    }
     run.wait(3.0);
     assert!(run.flag("school_warm") && !run.flag("school_home"));
     assert!((run.shared("warmth") - run.shared("warmth_most")).abs() < 0.1);
