@@ -26,6 +26,9 @@ state Run {
     var can_throw: bool = false;
     var can_great: bool = false;
     var can_hook: bool = false;
+    var can_burrow: bool = false;
+    // It is in loose earth, and swims there.
+    var under: bool = false;
     // The flare: whether it burns now, the middle of it, which way it went,
     // and how many there have been, so that each can count once.
     var flaring: bool = false;

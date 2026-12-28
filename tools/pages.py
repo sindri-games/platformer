@@ -80,8 +80,9 @@ STARTS = (
     ("THE COLD WORKS", "works", 0, 5, 15, 4, 4),
     ("THE STOKER", "works", 1, 6, 15, 4, 4),
     ("THE TOP OF THE GORGE", "gorge", 1, 8, 21, 6, 8),
-    ("THE LAST CLIMB", "peak", 0, 8, 30, 7, 8),
-    ("NEAR THE LAST HEARTH", "peak", 3, 8, 30, 7, 8),
+    ("THE BURIED WOOD", "buried", 0, 8, 21, 6, 8),
+    ("THE LAST CLIMB", "peak", 0, 9, 30, 7, 8),
+    ("NEAR THE LAST HEARTH", "peak", 3, 9, 30, 7, 8),
 )
 
 
@@ -98,14 +99,14 @@ def workshop(levels):
             fire = at
             x, y = area.braziers[at]
         there = rest.braziers[fire]
-        b = button(f"start-{i}", name, 0.76, 0.13, -0.82 + 0.8 * (i // 7), 0.5 - 0.165 * (i % 7), 0.046, first=i == 0)
+        b = button(f"start-{i}", name, 0.76, 0.12, -0.82 + 0.8 * (i // 8), 0.5 - 0.145 * (i % 8), 0.046, first=i == 0)
         ground = lambda y: round(int(y) + 0.43, 2)  # noqa: E731
         b[0]["components"].update(script("workshop", "StartFrom", area=area.number, x=x, y=ground(y), rest_area=rest.number, rest_x=there[0], rest_y=ground(there[1]),
                                          gifts=gifts, hearts=hearts, hearths=hearths, warmed=warmed, woken=gifts > 0))
         out.append(b)
     for i, kind in enumerate(GIFTS):
-        out.append(button(f"gift-{i}", kind.upper(), 0.36, 0.13, 0.61 + 0.4 * (i % 2), 0.5 - 0.165 * (i // 2), 0.045))
-    out += [button("safe", "NOTHING HURTS: OFF", 0.76, 0.13, 0.81, -0.16, 0.05), button("back", "BACK", 0.76, 0.13, 0.81, -0.49, 0.06)]
+        out.append(button(f"gift-{i}", kind.upper(), 0.36, 0.12, 0.61 + 0.4 * (i % 2), 0.5 - 0.145 * (i // 2), 0.045))
+    out += [button("safe", "NOTHING HURTS: OFF", 0.76, 0.12, 0.81, -0.225, 0.05), button("back", "BACK", 0.76, 0.12, 0.81, -0.515, 0.06)]
     return page("Workshop", "Bench", *out, source="workshop", starts=len(STARTS))
 
 

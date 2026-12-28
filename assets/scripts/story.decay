@@ -22,7 +22,7 @@ shared fn lamp_lit(number: number) -> bool {
 
 shared fn keepsakes_kept() -> number {
     var kept: number = 0.0;
-    for i in 0..15 { if Save.flag(saved("keep", i), false) { kept += 1.0; } }
+    for i in 0..16 { if Save.flag(saved("keep", i), false) { kept += 1.0; } }
     return kept;
 }
 

@@ -26,12 +26,13 @@ LEDGES = {
     "frostwood": ("6d4a4a", "9a6c5a", "3f2a3c", "f2f8ff"), "caves": ("3f7d8c", "6fb6b8", "1f4458", "dff6f6"),
     "works": ("a8623f", "e09a58", "5a3034", "e8d3c4"), "peak": ("6a5fae", "9d94dc", "3b3272", "fbf6ff"),
     "meadow": ("4e4038", "75614c", "2a2428", "5a6f38"),
+    "buried": ("5a4a34", "86714a", "2a2620", "7fb04a"),
 }
 # On the map: rock, its edge, and the air.
 TONES = {
     "frostwood": ("5a6796", "cfdcf5", "232a52"), "caves": ("2f6b78", "9adbe0", "10283a"), "works": ("7d5350", "d8b08c", "2f1f33"), "peak": ("6d61ab", "f2ecff", "2a2354"),
     "house": ("4c5a92", "d6e0f8", "20264c"), "gorge": ("4c5a92", "d6e0f8", "20264c"), "snowfield": ("4c5a92", "d6e0f8", "20264c"), "bellwood": ("3f6f80", "bfe0e0", "16303e"), "village": ("5b569c", "dcd4f6", "26214a"),
-    "watch": ("5c5ca4", "e2defa", "24224e"), "undercroft": ("554a78", "a99cc4", "1c1830"), "meadow": ("4a5e44", "a3b06a", "17251f"), "lake": ("2c5f86", "a5e4f4", "0f2440"),
+    "watch": ("5c5ca4", "e2defa", "24224e"), "undercroft": ("554a78", "a99cc4", "1c1830"), "meadow": ("4a5e44", "a3b06a", "17251f"), "lake": ("2c5f86", "a5e4f4", "0f2440"), "buried": ("3d6b52", "b2df7a", "10281f"),
 }
 
 
@@ -1090,8 +1091,8 @@ def map_of(areas, cell):
         down = whole.shape[0] - area.height
         for r, line in enumerate(area.rows):
             for c, ch in enumerate(line):
-                solid = ch in "#%|"
-                near = any(area.at(c + dx, r + dy) not in "#%|" for dx in (-1, 0, 1) for dy in (-1, 0, 1))
+                solid = ch in "#%|:"
+                near = any(area.at(c + dx, r + dy) not in "#%|:" for dx in (-1, 0, 1) for dy in (-1, 0, 1))
                 colour = (edge if near else rock) if solid else ICE["m"] if ch == "=" else edge if ch in "-~" else rgb("3a6fc0") if ch == "w" else air
                 put(whole, c, r + down, colour)
         for c, r in map_cells(area, cell):

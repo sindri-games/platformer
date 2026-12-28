@@ -60,7 +60,7 @@ fn five_quick_taps_on_the_name_and_no_fewer() {
 }
 
 /// Where each leaves the hare, how many gifts it has there and how many hearts.
-const STARTS: [(&str, usize, usize); 14] = [
+const STARTS: [(&str, usize, usize); 15] = [
     ("road", 0, 1),
     ("watch", 0, 6),
     ("mill", 1, 6),
@@ -73,8 +73,9 @@ const STARTS: [(&str, usize, usize); 14] = [
     ("works", 5, 15),
     ("works", 6, 15),
     ("gorge", 8, 21),
-    ("peak", 8, 30),
-    ("peak", 8, 30),
+    ("buried", 8, 21),
+    ("peak", 9, 30),
+    ("peak", 9, 30),
 ];
 
 fn starts(range: std::ops::Range<usize>) {
@@ -98,6 +99,7 @@ fn starts(range: std::ops::Range<usize>) {
             found.spark,
             found.blue,
             found.throw,
+            found.burrow,
         ];
         for (n, can) in can.into_iter().enumerate() {
             assert_eq!(can, n < gifts, "{i}: {n}");
@@ -132,7 +134,7 @@ fn it_starts_at_each_of_the_middle_ones() {
 
 #[test]
 fn it_starts_at_each_of_the_late_ones() {
-    starts(10..14);
+    starts(10..15);
 }
 
 #[test]

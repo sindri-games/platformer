@@ -195,6 +195,10 @@ def sounds():
                          *[(0.1 + at, noise(0.07, 1500 + 60 * i, 9000, 3.0) * (0.3 + 0.02 * i)) for i, at in enumerate(ticks)], *[(0.3 + at, bell(note(8 + (i * 5) % 17), 0.3, 0.5) * 0.012 * i) for i, at in enumerate(ticks[::2])])
     out["lets-out"] = mix(3.6, (0, noise(0.09, 700, 9000, 2) * 1.0), (0, tone(120, 24, 1.3, 1.1, 2.4) * 1.5), (0, noise(1.9, 90, 2200, 2.0, 0.01) * 1.0), *[(0.02 + i * 0.045, noise(0.16, 2200, 9500, 2.6) * (0.55 - i * 0.03)) for i in range(14)],
                           *[(0.1 + i * 0.03, bell(note(s), 3.2 - i * 0.2, 0.3) * 0.3) for i, s in enumerate((-21, -9, -2, 3, 7, 10, 15))])
+    # Loose earth, gone into, and come out of; and a leaf that has had news.
+    out["dig"] = mix(0.5, (0, noise(0.3, 180, 1700, 1.4, 0.01) * 1.0), (0, tone(170, 62, 0.2, 1.4, 1.6) * 0.8), *[(at, noise(0.05, 900, 4200, 2.4) * k) for at, k in ((0.05, 0.4), (0.12, 0.3), (0.2, 0.25), (0.3, 0.15))])
+    out["dug"] = mix(0.55, (0, noise(0.22, 260, 3000, 1.6, 0.01) * 1.0), (0, tone(90, 300, 0.16, 1.3, 1.4) * 0.7), *[(0.1 + i * 0.05, noise(0.05, 1400, 6000, 2.6) * (0.4 - i * 0.05)) for i in range(7)])
+    out["unrolls"] = mix(0.7, (0, noise(0.4, 700, 5200, 1.3, 0.12) * 0.55), (0, tone(220, 520, 0.3, 1.4, 1.2) * 0.35), *[(0.06 + i * 0.06, bell(note(s), 0.4, 0.3) * 0.2) for i, s in enumerate((3, 8, 12, 15))])
     return out
 
 

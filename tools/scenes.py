@@ -57,6 +57,7 @@ def flecks(texture="speck-spark", **more):
 
 FROST = [[1, 1, 1, 1], [0.7, 0.9, 1, 0.9], [0.4, 0.65, 0.9, 0]]
 DUST = [[0.93, 0.96, 1, 0.9], [0.75, 0.84, 1, 0]]
+LOAM = [[0.52, 0.37, 0.24, 1], [0.36, 0.25, 0.18, 1], [0.24, 0.17, 0.14, 0]]
 WARM = (1.0, 0.68, 0.36)
 BLUE = (0.35, 0.72, 1.0)
 BLUE_SPARKS = [[0.95, 1, 1, 1], [0.35, 0.8, 1, 1], [0.12, 0.3, 0.9, 0]]
@@ -137,6 +138,9 @@ def hare(level):
         thing("let-out-ice", flecks("speck-shard", max=200, speed=13, speed_spread=0.8, lifetime=1.1, lifetime_spread=0.5, drag=1.2, gravity=[0, -22], size=0.5, size_end=0.2, shape_size=[1.1, 1.1], layer=17, colors=FROST), x, y),
         thing("blue-flame", {**sprite("blue-flame.png#burn-0", 3, 1.75, 7, unlit=True, tint=[1, 1, 1, 0]), **clips("burn", burn=([f"burn-{i}" for i in range(3)], 0.035)), **light(BLUE, 0, 8),
                              **flecks(glow=True, speed=2.5, lifetime=0.5, gravity=[0, 1.5], shape_size=[0.4, 0.4], size=0.24, layer=6, colors=BLUE_SPARKS), **script("hare-picture", "BlueFlame")}, x, y),
+        # And under the ground: `buried.decay`.
+        thing("mole", {**sprite("mole.png#dig-0", 1.75, 1.25, 3, unlit=True, tint=[1, 1, 1, 0]), **clips("dig", dig=(["dig-0", "dig-1"], 0.07)), **light(WARM, 0, 5),
+                       **flecks("speck-puff", max=120, speed=4.5, speed_spread=0.7, lifetime=0.55, gravity=[0, -13], drag=0.6, shape_size=[0.35, 0.35], size=0.24, size_end=0.14, layer=6, colors=LOAM), **script("buried", "Mole")}, x, -400),
         thing("thrown", {**sprite("thrown.png#burn-0", 1.25, 0.75, 7, ox=-0.25, unlit=True, tint=[1, 1, 1, 0]), **clips("burn", burn=([f"burn-{i}" for i in range(3)], 0.04)), **light(WARM, 0, 6),
                          **flecks(glow=True, speed=2.2, lifetime=0.45, gravity=[0, -2], shape_size=[0.12, 0.12], size=0.2, layer=6), **script("throw", "Thrown")}, x, y),
         thing("great-flare", {**sprite("white.png", 10, 10, 7, unlit=True, tint=[1, 1, 1, 0], shader="shaders/great.wgsl", shader_params=[1, 3.4, 0, 0]), **light(WARM, 0, 13), **flecks(glow=True, max=80, speed=11, lifetime=0.8, drag=2.5, gravity=[0, 2], size=0.26), **script("throw", "GreatFlare")}, x, y),
@@ -166,7 +170,7 @@ def nine(texture, w, h, layer, **more):
 
 
 OLD = [[0.8, 0.92, 1, 1], [0.2, 0.42, 0.85, 0]]
-LEDGE = {"caves": "caves", "undercroft": "caves", "lake": "caves", "works": "works", "peak": "peak", "meadow": "meadow"}
+LEDGE = {"caves": "caves", "undercroft": "caves", "lake": "caves", "works": "works", "peak": "peak", "meadow": "meadow", "buried": "buried"}
 
 
 def ledge_of(level, x, y, usual):

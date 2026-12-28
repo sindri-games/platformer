@@ -93,6 +93,7 @@ fn what_comes_in_from_beyond_is_what_is_there() {
         throw: false,
         great: false,
         hook: false,
+        burrow: false,
         wicks: false,
         fires: true,
         lit: true,

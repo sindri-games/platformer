@@ -30,6 +30,7 @@ fn all() -> Found {
         throw: false,
         great: false,
         hook: false,
+        burrow: false,
         wicks: false,
         fires: true,
         lit: true,

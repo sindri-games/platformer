@@ -73,6 +73,12 @@ spoilers and nothing technical in it, but keep its counts, controls and pictures
   `hare.decay` and `src/sim.rs` how it catches, swings and lets go, and
   `tests/the_hook.rs` holds the two together. `swing X Y LONG` hangs a lamp and
   `line` a rope to hang them from. Leave no two further apart than it forgives.
+- **Loose earth is ground, but for a hare with the spade.** `:` in `levels/*.txt`.
+  A dash into it does not end until the hare is out: `dig` in `hare.decay` and in
+  `src/sim.rs`, and `Loose` in `buried.decay` lets go of it for as long as the hare
+  is under. A leaf (`leaf X Y W FOOT`) is in both as well, and lies open for `LIES`.
+  `tests/the_buried_wood.rs` holds them together. A plug of earth keeps three tiles
+  from an edge of its area, or whoever arrives there arrives inside it.
 - **What a sign says to press follows what is in the hands**: `Run.touch`,
   `Run.pad`, or else a keyboard. A new hint needs all three.
 - **What is hidden can be heard**, by whoever has the little bell: `Hidden` in

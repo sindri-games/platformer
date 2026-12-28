@@ -333,10 +333,10 @@ script Hud {
 
     on GiftTaken(kind) {
         this.read_for = 0.0;
-        for i in 0..8 { World.set_active(World.find("gift-icon-" + i.fixed(0)), i == kind); }
-        let names = ["EMBER DASH", "CLAWS", "SECOND SPARK", "WARM COAT", "BLUE FLAME", "THROWN EMBER", "GREAT FLARE", "LAMP HOOK"];
-        let what = ["A BURST OF HEAT, EIGHT WAYS.", "HOP UP ONE WALL ALONE,", "JUMP AGAIN IN MID-AIR.", "BITTER AIR IS ONLY", "A DASH IS NOTHING BUT FIRE.", "OUT OF THE LANTERN, AND OVER.", "ALL ROUND, AND A LONG WAY.", "SWING FROM WHATEVER HELD A LAMP."];
-        let more = ["ICE DOES NOT STAND UP TO IT.", "AND IT BRINGS THE DASH BACK.", "WALL OR GROUND BRINGS IT BACK.", "WEATHER NOW.", "BARS DO NOT KEEP IT. NOTHING HURTS IT.", "IT WARMS WHAT IT HITS, OR LIGHTS IT.", "OLD ICE GIVES WAY TO IT.", "LET GO, AND IT THROWS YOU."];
+        for i in 0..9 { World.set_active(World.find("gift-icon-" + i.fixed(0)), i == kind); }
+        let names = ["EMBER DASH", "CLAWS", "SECOND SPARK", "WARM COAT", "BLUE FLAME", "THROWN EMBER", "GREAT FLARE", "LAMP HOOK", "TIN SPADE"];
+        let what = ["A BURST OF HEAT, EIGHT WAYS.", "HOP UP ONE WALL ALONE,", "JUMP AGAIN IN MID-AIR.", "BITTER AIR IS ONLY", "A DASH IS NOTHING BUT FIRE.", "OUT OF THE LANTERN, AND OVER.", "ALL ROUND, AND A LONG WAY.", "SWING FROM WHATEVER HELD A LAMP.", "LOOSE EARTH IS A WAY THROUGH."];
+        let more = ["ICE DOES NOT STAND UP TO IT.", "AND IT BRINGS THE DASH BACK.", "WALL OR GROUND BRINGS IT BACK.", "WEATHER NOW.", "BARS DO NOT KEEP IT. NOTHING HURTS IT.", "IT WARMS WHAT IT HITS, OR LIGHTS IT.", "OLD ICE GIVES WAY TO IT.", "LET GO, AND IT THROWS YOU.", "SWIM IN IT, AND LEAP OUT OF IT."];
         var how: String = "";
         if kind == 0.0 { how = "X, J OR SHIFT"; }
         if kind == 1.0 { how = "HOLD TO THE WALL, SPACE"; }
@@ -345,6 +345,7 @@ script Hud {
         if kind == 5.0 { how = "V OR I: A BAR OF THE LANTERN"; }
         if kind == 6.0 { how = "UP, AND V OR I: TWO BARS OF IT"; }
         if kind == 7.0 { how = "IN THE AIR, HOLD E OR U"; }
+        if kind == 8.0 { how = "DASH INTO BROWN EARTH, THEN STEER"; }
         if Run.pad {
             if kind == 0.0 { how = "RIGHT TRIGGER"; }
             if kind == 1.0 { how = "HOLD TO THE WALL, A"; }
@@ -369,24 +370,24 @@ script Hud {
     }
     on KeepsakeFound(kind) {
         this.read_for = 0.0;
-        for i in 0..15 {
+        for i in 0..16 {
             let icon = World.find("keep-icon-" + i.fixed(0));
             if icon != null { World.set_active(icon, i == kind); }
         }
-        let names = ["SMALL MITTENS", "THE LAMPLIGHTER'S POLE", "A BELL'S TONGUE", "A RECIPE", "A DRAWING", "A BELL ROPE", "AN ICE CUTTER'S LANTERN", "HALF A CANDLE", "A BOOT", "A BEAD OF GLASS", "A SMALL LOAF", "FORTY NAMES", "A BOX OF MATCHES", "SOME KNITTING", "A WOODEN HARE"];
+        let names = ["SMALL MITTENS", "THE LAMPLIGHTER'S POLE", "A BELL'S TONGUE", "A RECIPE", "A DRAWING", "A BELL ROPE", "AN ICE CUTTER'S LANTERN", "HALF A CANDLE", "A BOOT", "A BEAD OF GLASS", "A SMALL LOAF", "FORTY NAMES", "A BOX OF MATCHES", "SOME KNITTING", "A WOODEN HARE", "THINGS TO DO"];
         let one = [
             "LEFT ON THE STAIR, ONE INSIDE THE OTHER.", "TWENTY YEARS HE WALKED THE ROAD AT DUSK", "TAKEN OUT, AND WRAPPED IN WOOL.",
             "BREAD FOR FORTY. CROSSED OUT: FOR THIRTY.", "A MOUNTAIN, IN BLUE CHALK.", "WORN THIN AS A FINGER AT THE HEIGHT OF A HAND.",
             "THE WICK IS TRIMMED, AND THE GLASS IS CLEAN.", "THE LAST NIGHT, THEY VOTED ON IT.", "SMALL, AND FULL OF EARTH, AND IN FLOWER.", "THERE IS A FLAME IN IT.",
             "IN THE SHAPE OF A HARE.", "EVERY HOUSE IN HEARTHWICK, AND WHO WAS IN IT.",
-            "ONE LEFT. ALL THE OTHERS HAVE BEEN USED.", "THE LENGTH OF ONE NIGHT, AND A BIT.", "ONE EAR IS LONGER. ALL OF THEM HELPED."
+            "ONE LEFT. ALL THE OTHERS HAVE BEEN USED.", "THE LENGTH OF ONE NIGHT, AND A BIT.", "ONE EAR IS LONGER. ALL OF THEM HELPED.", "WAKE IT. TELL IT ABOUT THE CHILDREN. LET IT SLEEP."
         ];
         let two = [
             "SHE KEPT THINKING THEY WOULD NEED THEM.", "TO LIGHT THEM. THE LAST TIME, TO PUT THEM OUT.", "THIS WAS THE FIRST ONE IT HEARD.",
             "CROSSED OUT: FOR TWELVE.", "SOMEONE HAS GIVEN IT EYES.", "RUNG ALL ONE NIGHT. NOT ONCE AFTER.",
             "HE MEANT TO BE BACK BEFORE DARK.", "NOBODY PUT A HAND UP. IT WAS NEVER LIT.", "SOMETHING VERY LARGE HAS STEPPED ROUND IT.", "IT HAS NOT GONE OUT. IT HAS NOWHERE TO GO.",
             "THE LAST ONE HE BAKED. HE NEVER SAID WHO FOR.", "AND AT THE BOTTOM, SMALLER: AND THE HARE.",
-            "THIS HOUSE NEVER PUT ITS FIRE OUT.", "SHE TOOK THE NEEDLES. SHE MEANT TO GO ON.", "IT HAS BEEN SAT BY A FIRE. ONE SIDE IS BROWN."
+            "THIS HOUSE NEVER PUT ITS FIRE OUT.", "SHE TOOK THE NEEDLES. SHE MEANT TO GO ON.", "IT HAS BEEN SAT BY A FIRE. ONE SIDE IS BROWN.", "TWO OF THEM ARE CROSSED OUT."
         ];
         if Viewport.aspect < 1.0 {
             // A phone held upright is narrower than the page: it is said instead.

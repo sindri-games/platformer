@@ -35,6 +35,7 @@ LOOKS = {
     "works": dict(rock=ramp("17101f", "24182b", "362436", "4d3441", "694a4b", "8b665a"), stone=12, seed=48, lies=ramp("4d3441", "6d4e4e", "94705f", "bd9a80", "e0c6a8"), deep=0.34),
     "peak": dict(rock=ramp("130f2c", "1e1842", "2e2660", "433a80", "5f55a2", "857ac4"), stone=17, seed=49),
     "meadow": dict(rock=ramp("0d1418", "161f22", "232d2c", "343d36", "4a5142", "646650"), stone=16, seed=51, lies=ramp("16281f", "243d2a", "3a5631", "5a6f38", "87904a")),
+    "buried": dict(rock=ramp("0b1c1c", "12302a", "1b4438", "275c48", "38785a", "549a6c"), stone=16, seed=54, lies=ramp("1f4a30", "2f6b3a", "4c9145", "7fbf55", "c2ea83"), deep=0.75, runs=ramp("16231f", "273a2c", "44573a", "6b7a4a", "9aa365", "d3d69a")),
     "lake": dict(rock=ramp("07142a", "0d2140", "14335a", "1f4b76", "2f6a92", "4b8fb0"), stone=17, seed=52, glass=True, deep=0.7),
     "undercroft": dict(rock=ramp("0f0e1e", "1a182f", "282442", "3a3459", "514870", "6d6289"), stone=13, seed=50, lies=ramp("2c2647", "3d3560", "544a78", "6f6394", "9186b4"), deep=0.3),
 }
@@ -53,7 +54,8 @@ def ground(level):
     earth_t = np.array([[ch in "#|" for ch in row] for row in level.rows])
     timber_t = np.array([[ch == "%" for ch in row] for row in level.rows])
     earth, timber = big(earth_t), big(timber_t)
-    any_solid = earth | timber
+    loose = big(np.array([[ch == ":" for ch in row] for row in level.rows]))
+    any_solid = earth | timber | loose
     soften(earth, earth_t | timber_t)
     ys, xs = np.mgrid[0:H, 0:W]
     dither = BAYER[ys % 4, xs % 4] - 0.5
@@ -158,11 +160,13 @@ def ground(level):
         was, leant = image[stood], normal[stood]
         hand.lay(image, normal, kit, look["seed"], earth, timber, earth_t | timber_t, depth, below, thick, np.broadcast_to(cap, (H, W)), top_indoors, dither, bool(look.get("glass")))
         image[stood], normal[stood] = was, leant
-    if level.region == "meadow":
+    if level.region in ("meadow", "buried"):
         roots(image, any_solid, rng)
-    if not hand.icicles(image, kit, level.rows):
+    if level.region == "buried":
+        thorns(image, normal, level)
+    elif not hand.icicles(image, kit, level.rows):
         spikes(image, normal, level)
-    frozen_fall(image, normal, big(np.array([[ch == "|" for ch in row] for row in level.rows])) & earth, any_solid)
+    frozen_fall(image, normal, big(np.array([[ch == "|" for ch in row] for row in level.rows])) & earth, any_solid, look.get("runs"))
     normal[..., 2] = np.sqrt(np.clip(1 - normal[..., 0] ** 2 - normal[..., 1] ** 2, 0.1, 1))
     bumps = blank(W, H)
     bumps[..., :3] = np.round(normal * 127 + 128).astype(np.uint8)
@@ -172,8 +176,9 @@ def ground(level):
     return image, bumps
 
 
-def frozen_fall(image, normal, there, solid):
-    """Water that came down over a cliff and stayed: flutes of ice, thick at the face of it and gone a few feet in."""
+def frozen_fall(image, normal, there, solid, runs=None):
+    """Water that came down over a cliff and stayed: flutes of ice, thick at the face of it and gone a few feet in. Or, where
+    nothing freezes, wet clay that RUNS."""
     if not there.any():
         return
     H, W = there.shape
@@ -186,11 +191,44 @@ def frozen_fall(image, normal, there, solid):
     bulge = smooth_noise(rng, H, 38)[(ys + across * 7) % H] * 0.6 + smooth_noise(rng, H, 13)[(ys + across * 23) % H] * 0.35
     reach = 20 + smooth_noise(rng, H, 30)[:, None] * 24
     dither = BAYER[ys % 4, xs % 4] - 0.5
-    ice = ramp("142a4a", "234872", "3f73a0", "6ea6c8", "a8d4e6", "e2f5fb")
+    ice = ramp("142a4a", "234872", "3f73a0", "6ea6c8", "a8d4e6", "e2f5fb") if runs is None else runs
     lit = 5.2 - deep / reach * 4.6 + (flute - 0.6) * 3.4 + (bulge - 0.48) * 1.8 + dither
     cold = there & (deep + dither * 14 < reach)
     image[cold, :3] = ice[np.clip(np.floor(lit), 0, 5).astype(int)][cold]
     normal[cold] = np.stack([np.clip((np.roll(flute, 1, 1) - flute) * 3, -0.5, 0.5), np.zeros((H, W)), np.zeros((H, W))], axis=2)[cold]
+
+
+def thorns(image, normal, level):
+    """What it has instead of icicles: brambles, as pale at the tips as those are."""
+    rng = np.random.default_rng(LOOKS[level.region]["seed"] + 7)
+    H = image.shape[0]
+    for r, row in enumerate(level.rows):
+        for c, ch in enumerate(row):
+            if ch != "^":
+                continue
+            x0, foot = c * TILE, (r + 1) * TILE - 1
+            tile = np.zeros((26, 28, 4), dtype=np.uint8)
+            for k in range(2):  # a loop of it, from one place in the ground to another
+                a, wide, tall = rng.random() * 8 + 4, 9 + rng.random() * 7, 5 + rng.random() * 6
+                for step in range(26):
+                    t = step / 25
+                    x, y = a + wide * t, 25 - math.sin(math.pi * t) * tall
+                    ellipse(tile, x, y, 1.3, 1.3, rgb("5a2f4a" if k else "6e3a4c"))
+                    if step % 5 == 2:
+                        side = -1 if step % 2 else 0.4
+                        for j in range(5):
+                            put(tile, x + side * j * 0.4, y - j, rgb("fff0d8" if j > 2 else "e0a08a"))
+            for k in range(2):
+                x, tall = 7 + k * 8 + rng.random() * 5, 8 + rng.random() * 6
+                for j in range(int(tall)):
+                    half = 2.0 * (1 - j / tall)
+                    for i in range(-round(half), round(half) + 1):
+                        put(tile, x + i + j * 0.12, 25 - j, rgb("fff0d8" if j > tall - 4 else "e0a08a" if i < 0 else "8a4a58"))
+            tile = outline(tile, rgb("1c0f1c"))
+            for y, x in np.argwhere(tile[..., 3] > 0):
+                yy, xx = foot - 25 + y, x0 - 6 + x
+                if 0 <= yy < H and 0 <= xx < image.shape[1]:
+                    image[yy, xx], normal[yy, xx] = tile[y, x], 0
 
 
 def blots(rng, wide, tall, step, rows=None):
@@ -410,7 +448,7 @@ def hollows(level):
             torn = np.random.default_rng(x * 100 + y + side)
             bite = 2 + smooth_noise(torn, ph, 24) * 20 + smooth_noise(torn, ph, 7) * 9
             edge = x if side < 0 else x + w - 1
-            shut = np.array([level.rows[level.height - y - h + r][step] in "#%|" or (step, y + h - 1 - r) in inside or (edge, y + h - 1 - r) in barred for r in range(h)]).repeat(TILE)
+            shut = np.array([level.rows[level.height - y - h + r][step] in "#%|:" or (step, y + h - 1 - r) in inside or (edge, y + h - 1 - r) in barred for r in range(h)]).repeat(TILE)
             far = xs if side < 0 else pw - 1 - xs
             there[(far < bite[:, None]) & ~shut[:, None], 3] = 0
         # And so it has where there is nothing under it.
@@ -872,6 +910,14 @@ def backdrop(region):
             shaggy(rng, tree, ("1d3a2c", "2f5237"))
             paste(near, tree, x, H - int(c[(x + 40) % W]) - 88)
         bank_up(near, fall(c, "0a181c", "1f3a2c", 90), c, "33502f")
+    elif region == "buried":
+        # Not sky: the light has nowhere to come from, and is green all the way through.
+        sky = wash(640, 400, ["0a2a20", "10392a", "184a34", "245f40", "35774c", "4d905a", "6ca96a", "8cbd78"])
+        far = trunks(rng, "3f7a55", "64a06c", 40, 12, 70, "7db376")
+        mid = trunks(rng, "235440", "468a5a", 110, 26, 56, "5c9a63")
+        near = trunks(rng, "0f3127", "2a6a48", 260, 44, 44, "2f7049")
+        shaggy(rng, mid, ("3f8a50", "5fae5a"))
+        shaggy(rng, near, ("1f5a3c", "3f8a4a"))
     elif region == "lake":
         sky = wash(640, 400, ["030a18", "051022", "08182f", "0c2340", "123252", "1a4566"])
         far, mid, near = (cavern(rng, W, H, *shade, high, tall) for shade, high, tall in ((("0c2340", "1f4f78"), 74, 120), (("081a32", "2a6a94"), 52, 104), (("051022", "3f8fb8"), 30, 84)))

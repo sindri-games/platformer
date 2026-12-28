@@ -1445,6 +1445,132 @@
    }
   },
   {
+   "id": "mole",
+   "name": "mole",
+   "transform_3d": {
+    "position": [
+     153.5,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/mole.png#dig-0",
+     "size": [
+      1.75,
+      1.25
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "dig": {
+       "frames": [
+        "dig-0",
+        "dig-1"
+       ],
+       "seconds_per_frame": 0.07,
+       "looping": true
+      }
+     },
+     "playing": "dig",
+     "speed": 1
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.68,
+      0.36,
+      1
+     ],
+     "intensity": 0,
+     "radius": 5,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      0.0
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 120,
+     "lifetime": 0.55,
+     "lifetime_spread": 0.4,
+     "speed": 4.5,
+     "speed_spread": 0.7,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.35,
+      0.35
+     ],
+     "gravity": [
+      0,
+      -13
+     ],
+     "drag": 0.6,
+     "size": 0.24,
+     "size_end": 0.14,
+     "space": "world",
+     "layer": 6,
+     "colors": [
+      [
+       0.52,
+       0.37,
+       0.24,
+       1
+      ],
+      [
+       0.36,
+       0.25,
+       0.18,
+       1
+      ],
+      [
+       0.24,
+       0.17,
+       0.14,
+       0
+      ]
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/buried.decay",
+     "script": "Mole",
+     "properties": {}
+    }
+   }
+  },
+  {
    "id": "thrown",
    "name": "thrown",
    "transform_3d": {
@@ -6312,6 +6438,111 @@
        "shape": {
         "shape": "box",
         "half_extents": [
+         0.5,
+         1.5
+        ]
+       },
+       "offset": [
+        0.5,
+        130.5
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 1,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      },
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
+         1.0,
+         1.5
+        ]
+       },
+       "offset": [
+        167.0,
+        130.5
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 1,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      },
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
+         0.5,
+         1.0
+        ]
+       },
+       "offset": [
+        1.5,
+        130.0
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 1,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      },
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
+         0.5,
+         1.0
+        ]
+       },
+       "offset": [
+        165.5,
+        130.0
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 1,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      },
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
+         0.5,
+         0.5
+        ]
+       },
+       "offset": [
+        164.5,
+        129.5
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 1,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      },
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
          3.0,
          7.5
         ]
@@ -7495,13 +7726,34 @@
        "shape": {
         "shape": "box",
         "half_extents": [
+         0.5,
+         0.5
+        ]
+       },
+       "offset": [
+        1.5,
+        131.5
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 32,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      },
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
          1.0,
-         28.0
+         26.5
         ]
        },
        "offset": [
         1.0,
-        104.0
+        102.5
        ],
        "rotation": 0,
        "sensor": false,
@@ -7516,34 +7768,13 @@
        "shape": {
         "shape": "box",
         "half_extents": [
-         1.5,
-         3.5
+         2.0,
+         2.0
         ]
        },
        "offset": [
-        166.5,
-        128.5
-       ],
-       "rotation": 0,
-       "sensor": false,
-       "layers": {
-        "memberships": 32,
-        "filter": 2
-       },
-       "friction": 0,
-       "restitution": 0
-      },
-      {
-       "shape": {
-        "shape": "box",
-        "half_extents": [
-         0.5,
-         3.0
-        ]
-       },
-       "offset": [
-        164.5,
-        128.0
+        166.0,
+        127.0
        ],
        "rotation": 0,
        "sensor": false,
@@ -7726,12 +7957,12 @@
        "shape": {
         "shape": "box",
         "half_extents": [
-         1.5,
+         1.0,
          81.0
         ]
        },
        "offset": [
-        166.5,
+        167.0,
         213.0
        ],
        "rotation": 0,

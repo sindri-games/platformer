@@ -44,12 +44,12 @@ state Shell {
 }
 
 shared fn area_scene(number: number) -> String {
-    let names = ["frost", "crossing", "hollow", "drip", "works", "mill", "peak", "keeper", "road", "bells", "wick", "watch", "undercroft", "lay", "still", "lakebed", "school", "gorge"];
+    let names = ["frost", "crossing", "hollow", "drip", "works", "mill", "peak", "keeper", "road", "bells", "wick", "watch", "undercroft", "lay", "still", "lakebed", "school", "gorge", "buried"];
     return names[number - 1.0] + ".scene";
 }
 
 shared fn gift_key(kind: number) -> String {
-    let names = ["found_dash", "found_claws", "found_spark", "found_coat", "found_blue", "found_throw", "found_great", "found_hook"];
+    let names = ["found_dash", "found_claws", "found_spark", "found_coat", "found_blue", "found_throw", "found_great", "found_hook", "found_burrow"];
     return names[kind];
 }
 
@@ -173,6 +173,7 @@ shared fn play_song(song: number) {
     if song == 26.0 { Audio.loop("audio/story-gorge.ogg", 0.6); }
     if song == 27.0 { Audio.loop("audio/story-strung.ogg", 0.6); }
     if song == 28.0 { Audio.loop("audio/story-across.ogg", 0.65); }
+    if song == 29.0 { Audio.loop("audio/story-buried.ogg", 0.6); }
     if song == 18.0 { Audio.loop("audio/story-ashes.ogg", 0.6); }
 }
 
@@ -290,6 +291,7 @@ shared fn empty_handed() {
     Run.can_throw = false;
     Run.can_great = false;
     Run.can_hook = false;
+    Run.can_burrow = false;
     Run.fire_most = 12.0;
     Run.called = false;
     Run.undrawn = false;

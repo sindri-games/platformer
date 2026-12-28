@@ -42,7 +42,7 @@ struct Distances {
     clippy::cast_precision_loss
 )]
 impl Distances {
-    fn to(level: &Level, goal: [f64; 2]) -> Self {
+    fn to(level: &Level, goal: [f64; 2], digs: bool) -> Self {
         let (width, height) = (level.width, level.height + 6);
         let mut cost = vec![1.0_f64; width * height];
         let mut paint = |x: f64, y: f64, w: f64, h: f64, value: f64| {
@@ -56,6 +56,9 @@ impl Distances {
         };
         for r in &level.hazards {
             paint(r.0, r.1, r.2, r.3, 6.0);
+        }
+        for r in level.loose.iter().filter(|_| !digs) {
+            paint(r.0, r.1, r.2, r.3, f64::INFINITY);
         }
         for r in level.solids.iter().chain(&level.sheer) {
             paint(r.0, r.1, r.2, r.3, f64::INFINITY);
@@ -123,6 +126,19 @@ const WAYS: [(i8, i8); 8] = [
 
 fn choices(level: &Level, state: &State) -> Vec<Pad> {
     let mut out = Vec::with_capacity(16);
+    if state.under {
+        for (x, y) in WAYS {
+            for jump in [false, true] {
+                out.push(Pad {
+                    x,
+                    y,
+                    jump,
+                    ..Pad::default()
+                });
+            }
+        }
+        return out;
+    }
     for x in [1, -1, 0] {
         for jump in [false, true] {
             out.push(Pad {
@@ -184,6 +200,7 @@ fn key(level: &Level, s: &State, held: Pad) -> [i64; 6] {
     let moving = !level.slabs.is_empty()
         || !level.foes.is_empty()
         || !level.breaths.is_empty()
+        || !level.leaves.is_empty()
         || level.moves();
     [
         (s.x * 4.0).floor() as i64,
@@ -204,11 +221,13 @@ fn key(level: &Level, s: &State, held: Pad) -> [i64; 6] {
             + 16384 * i64::from(s.hooked)
             + 32768 * i64::from(s.let_go > 0.0)
             + 65536 * i64::from(s.reaching)
-            + 131_072 * i64::from(held.hook),
+            + 131_072 * i64::from(held.hook)
+            + 262_144 * i64::from(s.under),
         (s.ice
             ^ s.foes.rotate_left(32)
             ^ u64::from(s.lamps).rotate_left(48)
-            ^ u64::from(s.fires).rotate_left(56))
+            ^ u64::from(s.fires).rotate_left(56)
+            ^ level.open_leaves(s).rotate_left(16))
         .cast_signed(),
         if moving { i64::from(s.step / 24) } else { 0 },
     ]
@@ -287,7 +306,7 @@ pub fn reach(
         return Err("it cannot be waited for here".to_owned());
     }
     let place = goal.place(level);
-    let far = Distances::to(level, place);
+    let far = Distances::to(level, place, from.found.burrow);
     let mut nodes = vec![Node {
         state: from.clone(),
         parent: 0,
@@ -389,6 +408,7 @@ impl Visit {
                 "throw" => found.throw = true,
                 "great" => found.great = true,
                 "hook" => found.hook = true,
+                "burrow" => found.burrow = true,
                 "wicks" => found.wicks = true,
                 "fires" => found.fires = true,
                 "lit" => found.lit = true,
@@ -627,8 +647,8 @@ pub fn places(level: &Level, mut state: State, route: &Route) -> Vec<[f64; 2]> {
 }
 
 /// A route as text: one line for each run of the same inputs, as
-/// `steps x y jump dash`, and a last `1` for the hook held out. There is
-/// always a way without a flare.
+/// `steps x y jump dash`, and then whether the hook is held out, and whether
+/// there is a flare, if there is either.
 #[must_use]
 pub fn write(route: &Route) -> String {
     let mut merged: Route = Vec::new();
@@ -641,7 +661,11 @@ pub fn write(route: &Route) -> String {
     let mut text = String::new();
     for (steps, p) in merged {
         let (jump, dash) = (u8::from(p.jump), u8::from(p.dash));
-        let hook = if p.hook { " 1" } else { "" };
+        let hook = match (p.hook, p.flare) {
+            (hook, true) => format!(" {} 1", u8::from(hook)),
+            (true, false) => " 1".to_owned(),
+            _ => String::new(),
+        };
         writeln!(text, "{steps} {} {} {jump} {dash}{hook}", p.x, p.y).expect("a string");
     }
     text
@@ -662,16 +686,17 @@ pub fn read(text: &str) -> Route {
             let steps = next().unsigned_abs();
             let small = |n: i32| i8::try_from(n).expect("-1, 0 or 1");
             let (x, y) = (small(next()), small(next()));
+            let [jump, dash, hook, flare] = std::array::from_fn(|_| next() == 1);
             (
                 steps,
                 Pad {
                     x,
                     y,
-                    jump: next() == 1,
-                    dash: next() == 1,
-                    flare: false,
+                    jump,
+                    dash,
+                    flare,
                     lantern: false,
-                    hook: next() == 1,
+                    hook,
                 },
             )
         })
