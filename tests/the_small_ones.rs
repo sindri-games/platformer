@@ -495,3 +495,46 @@ fn the_bellows_blow_along_and_swallow_a_flare() {
     run.wait(0.2);
     assert!(gone(&run, &bellows));
 }
+
+#[test]
+fn a_hill_gets_up_and_comes_along_and_sleeps_once_it_is_warm() {
+    let mut run = there("lay", 225.5, 11.0);
+    let (hill, home) = nearest(&run, "hill");
+    // It opens its eyes first, and is where it was.
+    run.wait(1.2);
+    assert!((at(&run, &hill)[0] - home[0]).abs() < 0.2 && !hurt(&run));
+    run.wait(1.2);
+    assert!(at(&run, &hill)[0] < home[0] - 0.5, "it comes along");
+    // Its back is good to land on, whatever it is doing.
+    let off = at(&run, &hill)[0] - run.hare()[0];
+    assert!(off > 1.2, "{off}");
+    flare(&mut run, 1, 0);
+    run.wait(0.4);
+    let lies = at(&run, &hill);
+    assert!(lies[1] > 0.0, "it is never gone");
+    run.wait(2.0);
+    assert!(
+        (at(&run, &hill)[0] - lies[0]).abs() < 0.05,
+        "it is asleep where it was warmed"
+    );
+    // The hare can sit down in it, and nothing comes of that.
+    while run.hare()[0] < lies[0] - 0.2 {
+        hold(&mut run, 1, Pad { x: 1, ..STILL });
+    }
+    run.wait(0.3);
+    assert!(!hurt(&run));
+    hold(
+        &mut run,
+        14,
+        Pad {
+            jump: true,
+            ..STILL
+        },
+    );
+    let mut most: f32 = 0.0;
+    for _ in 0..90 {
+        run.advance();
+        most = most.max(run.hare()[1] - lies[1]);
+    }
+    assert!(most > 4.4, "thrown {most} up off its back");
+}

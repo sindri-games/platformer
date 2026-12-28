@@ -42,6 +42,9 @@ const DRAWS: f64 = 24.0;
 /// How far under the hare the cold is when it wakes, and at the most.
 const COLD_UNDER: f64 = 10.0;
 /// No dream: which one the mountain is in.
+/// How fast the mountain's breath goes, and how soon the hare does.
+const SWEPT: f64 = 21.0;
+const SWEEPS: f64 = 170.0;
 const NONE: u8 = u8::MAX;
 
 #[derive(Clone, Copy, Debug, Deserialize, PartialEq)]
@@ -80,6 +83,14 @@ pub struct Breath {
     /// Nought for one that is only ever warm.
     pub period: f64,
     pub phase: f64,
+}
+
+/// Air that goes along, `way`, once the ice it was shut in behind is gone.
+#[derive(Clone, Debug, Deserialize)]
+pub struct Stream {
+    pub r#box: Rect,
+    pub way: f64,
+    pub ice: usize,
 }
 
 /// A cleft the mountain breathes by: out, and then in.
@@ -222,6 +233,8 @@ pub struct Level {
     /// Doors with a lamp on the inside, where only a flame gets to.
     #[serde(default)]
     pub within: Vec<Rect>,
+    #[serde(default)]
+    pub streams: Vec<Stream>,
     #[serde(default)]
     pub sighs: Vec<Sigh>,
     #[serde(default)]
@@ -1250,6 +1263,32 @@ impl Level {
             }
         }
         self.sigh(s, clock);
+        self.carry(s);
+    }
+
+    /// `swept` in `hare.decay`: to the middle of it, and along.
+    fn carry(&self, s: &mut State) {
+        for stream in &self.streams {
+            let r = &stream.r#box;
+            let (x, y) = (r.0 + r.2 / 2.0, r.1 + r.3 / 2.0);
+            if s.ice >> stream.ice & 1 == 0
+                || s.dash_left > 0.0
+                || !within(s, x, y, r.2 / 2.0, r.3 / 2.0)
+            {
+                continue;
+            }
+            let up = if s.held.y < 0 {
+                -14.0
+            } else {
+                ((y - s.y) * 4.0).clamp(-8.0, 8.0)
+            };
+            let most = SWEEPS * DT;
+            s.vx += (stream.way * SWEPT - s.vx).clamp(-most, most);
+            s.vy += (up - s.vy).clamp(-most, most);
+            s.jumping = false;
+            s.grounded = false;
+            queue(s);
+        }
     }
 
     /// Whether it is among any that have let it in, and which of them it has left.

@@ -103,7 +103,7 @@ fn what_comes_in_from_beyond_is_what_is_there() {
         ("bells", [200.0, 21.43], 1, "wick", 0),
         ("still", [200.0, 14.43], 0, "mill", 0),
         ("mill", [150.0, 32.43], 1, "watch", 0),
-        ("lay", [570.0, 26.43], 0, "frost", 0),
+        ("lay", [280.0, 26.43], 0, "frost", 0),
         ("crossing", [52.0, 68.43], 0, "peak", 0),
     ] {
         let mut run = Run::open_area(from, [at[0], at[1], 0.0, 0.0], all).unwrap();

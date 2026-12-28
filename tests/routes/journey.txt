@@ -9,11 +9,11 @@ still from wick: 8,10 60,10 68,19 86,4 137,13 188,14 exit:mill
 mill from still: 8,5 9,14 9,26 86,32 exit:watch
 watch from mill: 45,20 48,29 36,36 25,41 50,49 51,56 56,63 48,68 33,74 21,79 42,89 63,96 86,96
 // Down off the edge of it, into the hollow, and no way back up but round.
-lay from watch: 70,36 120,22 163,26 316,8 gift 372,22 524,21 574,26 exit:frost
+lay from watch: 70,36 108,21 124,23 134,11 152,22 186,28 190,3 gift 216,17 229,24 240,24 298,26 exit:frost
 frost from lay: 50,20 gift 41,31 50,20 71,31 88,25 100,21 124,28 exit:crossing
 crossing from frost with dash: hearth 40,6 8,6 exit:frost
 frost from crossing with dash: 50,20 0,20 exit:lay
-lay from frost with dash: 333,11 316,8 120,22 70,36 31,36 14,36 exit:watch#2
+lay from frost with dash: 294,36 78,36 31,36 14,36 exit:watch#2
 watch from lay#2 with dash: 22,9 exit:mill
 mill from watch with dash: 86,32 8,5 24,5 59,6 exit:still
 still from mill with dash: 8,10 exit:wick
@@ -83,3 +83,5 @@ still from wick with dash: gift:0 exit:wick
 wick from bells with dash claws wicks: gift:4 50,42 81,29
 frost from lay with dash claws wicks: gift:1 50,20
 bells from road with dash claws wicks: 110,46 155,24 gift:1 155,24
+// Nor is anybody ever kept in where it lay for want of a dash: it is a walk up to the shelf from either end.
+lay from frost: 216,17 78,36

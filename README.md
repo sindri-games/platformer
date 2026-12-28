@@ -135,6 +135,12 @@ Undercroft. Under Still Water is the Lake Bed, and under that the Long Drip, the
 largest room there is, which everything else below opens from: Glass Hollow at
 its foot, and the Cold Works, whose chimney comes up by the mill.
 
+The hollow where the mountain lay still has its print in it: its ribs, with warm
+air coming up between them, and the nest it slept curled round. The last of its
+breath is shut in behind ice, by the way to First Frost, and whoever lets it out
+is carried home over all of that. The small hills down there get up and come along
+to whatever is warm. Their backs are good to land on.
+
 The way in is one path. It falls twice, off the Watch and out of the Undercroft,
 and neither can be climbed again until something is found that does it; there is
 always a fire near where a way has shut.

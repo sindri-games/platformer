@@ -40,6 +40,8 @@ mountain has stood, each FROM TO Y, trodden down to ice.
     draught X Y WIDTH HEIGHT                a column of rising air
     breath X Y WIDTH HEIGHT PERIOD [PHASE]  the same, once the furnace is lit; until then it breathes out cold every
                                             PERIOD seconds, or for a PERIOD of nought not at all
+    stream X Y WIDTH HEIGHT WAY             air that goes along, 1 to the right or -1, once the ice it is shut in behind is gone: that is
+                                            the block of ice that is in it. Whatever is in the air there goes with it
     sign X Y ACTION TEXT                    a hint; ACTION picks its key names
     room X Y WIDTH HEIGHT                   the inside of a house, seen as if cut open
     hollow X Y WIDTH HEIGHT                 the same, but only rock behind it
@@ -65,6 +67,7 @@ mountain has stood, each FROM TO Y, trodden down to ice.
     foe KIND X Y [MORE] [found_X]            one of those that belong to a place, by its feet, from the start or once found_X
                                             has been saved; `foes.decay` has what they do:
                                             heap, clinker, sack X Y RANGE, as far as it goes either way
+                                            hill X Y RANGE, the same, and it comes along to whatever is warm
                                             hanger X Y FLOOR, by what it hangs from, over that floor
                                             owl X Y RANGE, where it sits, and how far it hears
                                             pike, cat, goat, skates X Y LEFT RIGHT, and as far as they go; a pike is under the ice at Y
@@ -200,6 +203,7 @@ class Level:
     cracks: list = field(default_factory=list)
     wicks: list = field(default_factory=list)
     moth_lamps: list = field(default_factory=list)
+    streams: list = field(default_factory=list)
     sighs: list = field(default_factory=list)
     dreams: list = field(default_factory=list)
     storms: list = field(default_factory=list)
@@ -429,6 +433,12 @@ def load(path):
         elif words[0] == "draught":
             x, y, w, h = map(float, words[1:])
             level.draughts.append((x, y, w, h))
+        elif words[0] == "stream":
+            x, y, w, h = box = tuple(map(int, words[1:5]))
+            shut = [i for i, boxes in enumerate(level.ice) if any(a < x + w and a + c > x and b < y + h and b + d > y for a, b, c, d in boxes)]
+            if len(shut) != 1:
+                raise ValueError(f"{level.name}: a stream is shut in behind one block of ice, and not {len(shut)}")
+            level.streams.append(dict(box=box, way=int(words[5]), ice=shut[0]))
         elif words[0] == "breath":
             x, y, w, h, period, *phase = map(float, words[1:])
             level.breaths.append(dict(box=(x, y, w, h), period=period, phase=phase[0] if phase else 0.0))
@@ -638,5 +648,5 @@ def for_the_solver(level):
         exits=[dict(side=e["side"], low=e["low"], high=e["high"], to=e["to"], arrive=arrival(level, e)) for e in level.exits],
         gifts=[(g["x"], g["y"]) for g in level.gifts] + [(k["x"], k["y"] + 0.5) for k in level.keepsakes] + [(x, y + 0.5) for x, y in level.oils],
         fires=[(f["x"], f["y"]) for f in level.fires], doors=[(d["box"], ["fires", "hearth", "seven"].index("fires" if d["by"] == "stove" else d["by"])) for d in level.doors if d["by"] != "wick"],
-        within=[d["box"] for d in level.doors if d["by"] == "wick"], bars=[b["box"] for b in level.bars], old=[o["box"] for o in level.old], sighs=level.sighs, dreams=[dict(zip(("from", "to", "speed"), d)) for d in level.dreams], quilted=level.quilted, stoked=[(x - w / 2, y, w, h) for x, y, w, h in level.stoked],
+        within=[d["box"] for d in level.doors if d["by"] == "wick"], bars=[b["box"] for b in level.bars], old=[o["box"] for o in level.old], sighs=level.sighs, streams=level.streams, dreams=[dict(zip(("from", "to", "speed"), d)) for d in level.dreams], quilted=level.quilted, stoked=[(x - w / 2, y, w, h) for x, y, w, h in level.stoked],
     )

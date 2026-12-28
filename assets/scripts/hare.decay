@@ -30,6 +30,9 @@ const AIR_STOP: number = 34.0;
 // Speed past a run, from a dash or a spring, is kept a while, not snatched.
 const GROUND_OVER: number = 34.0;
 const AIR_OVER: number = 12.0;
+// How fast the mountain's breath goes, and how soon the hare does.
+const SWEPT: number = 21.0;
+const SWEEPS: number = 170.0;
 
 const JUMP: number = 15.0;
 const JUMP_CUT: number = 0.45;
@@ -861,6 +864,20 @@ script Hare {
         if this.dash_left > 0.0 || this.vy > most { return; }
         this.vy = min(most, this.vy + push * this.dt);
         this.jumping = false;
+        publish();
+        queue_move();
+    }
+
+    // Taken along by air that is going somewhere, in the middle of it; whoever
+    // holds down lets go.
+    fn swept(way: number, middle: number) {
+        if this.dash_left > 0.0 { return; }
+        var up: number = clamp((middle - Run.y) * 4.0, -8.0, 8.0);
+        if this.look < 0.0 { up = -14.0; }
+        this.vx += clamp(way * SWEPT - this.vx, -SWEEPS * this.dt, SWEEPS * this.dt);
+        this.vy += clamp(up - this.vy, -SWEEPS * this.dt, SWEEPS * this.dt);
+        this.jumping = false;
+        this.grounded = false;
         publish();
         queue_move();
     }

@@ -98,12 +98,13 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | hare | 32×32 | 23 × 3: 69 of them, named in assets/textures | size | every area | **by hand** the hare: everything about how it moves is timed to it |
 | heap | 30×26 | 6 × 1: heap-0, wake-0 to 1, leap-0, pant-0 to 1 | frames | First Frost, The Crossing, The Last Hearth | **by hand**  |
 | hearth | 64×64 | 5 × 1: cold, lit-0 to 3 | frames | The Crossing, Glass Hollow, The Long Drip, Cold Works, 4 more, the ending page | **by hand**  |
+| hill | 48×34 | 9 × 1: lie-0, wake-0 to 1, walk-0 to 3, curl-0 to 1 | frames | Where It Lay |  |
 | house-fire | 48×40 | 4 × 1: lit-0 to 3 | frames | Cold Works, The Keeper's House, Hearthwick, The Undercroft | **by hand**  |
 | kite | 24×44 | 2 × 1: fly-0 to 1 | frames | The Long Watch | **by hand**  |
 | lamp | 112×110 | 2 × 1: dead, lit | frames | The Keeper's House, The Lamp Road, Hearthwick, the ending page, the title page | **by hand**  |
 | line-basket | 24×28 | 2 × 1: shut, open | frames | The Bell Wood, The Long Watch | **by hand**  |
 | look | 11×11 | 5 × 1: glint-0 to 1, up-0 to 1, more | frames | every area |  |
-| map | 16×12 | 16 × 56: 896 of them, named in assets/textures | size | the map page | one cell of each area to a frame |
+| map | 16×12 | 16 × 55: 880 of them, named in assets/textures | size | the map page | one cell of each area to a frame |
 | moth | 12×12 | 6 × 1: cold-0 to 2, warm-0 to 2 | frames | The Undercroft | **by hand**  |
 | moth-lamp | 16×40 | 2 × 1: dead, lit | frames | The Undercroft | **by hand**  |
 | owl | 34×26 | 7 × 1: sit-0, hark-0, alert-0, fly-0 to 3 | frames | The Bell Wood | **by hand**  |
@@ -126,7 +127,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | Picture | One frame | Frames | Keeps | Seen in | |
 |---|---|---|---|---|---|
 | prop-ash | 60×20 | 1 | shape |  |  |
-| prop-ash-bare | 60×20 | 1 | frames | The Undercroft | **by hand**  |
+| prop-ash-bare | 60×20 | 1 | frames | The Undercroft, Where It Lay | **by hand**  |
 | prop-banners | 96×76 | 1 | frames | Hearthwick | **by hand**  |
 | prop-barrel | 26×32 | 1 | frames | Hearthwick |  |
 | prop-beacon | 44×40 | 1 | frames | Hearthwick | **by hand**  |
@@ -430,6 +431,6 @@ Laid by `tools/land.py` for each area, from the pieces in `art/ground` if it has
 | Hearthwick | village | end, indoor-0, indoor-1, indoor-2, rock, timber, top-0, top-1, top-2, under | 256×84 |
 | The Long Watch | watch | end, rock, top-0, top-1, top-2, under, wall | 140×112 |
 | The Undercroft | undercroft | back, deep, end, icicle-0, icicle-1, rock, timber, top-0, top-1, top-2, top-3, top-4, under, wall | 224×72 |
-| Where It Lay | meadow | back, deep, end, rock, top-0, top-1, top-2, top-3, top-4, top-5, top-6, top-7, under, wall | 576×60 |
+| Where It Lay | meadow | back, deep, end, rock, top-0, top-1, top-2, top-3, top-4, top-5, top-6, top-7, under, wall | 300×60 |
 | Still Water | lake | back, deep, end, rock, timber, top-0, top-1, top-2, top-3, top-4, top-5, top-6, under, wall | 204×58 |
 | The Lake Bed | lake | back, deep, end, rock, timber, top-0, top-1, top-2, top-3, top-4, top-5, top-6, under, wall | 204×25 |
