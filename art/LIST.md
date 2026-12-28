@@ -29,10 +29,10 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | frostwood-mid | 1280×448 | 1 | size | The Crossing, The Icebound Mill, The Last Hearth, The Long Watch, 1 more | **by hand**  |
 | frostwood-near | 1280×448 | 1 | size | The Crossing, The Icebound Mill, The Last Hearth, The Long Watch, 1 more | **by hand**  |
 | frostwood-sky | 640×400 | 1 | size | The Crossing, The Icebound Mill, The Last Hearth, The Long Watch, 1 more | **by hand**  |
-| gorge-far | 1280×448 | 1 | size | The Gorge |  |
-| gorge-mid | 1280×448 | 1 | size | The Gorge |  |
-| gorge-near | 1280×448 | 1 | size | The Gorge |  |
-| gorge-sky | 640×400 | 1 | size | The Gorge |  |
+| gorge-far | 1280×448 | 1 | size | The Gorge | **by hand**  |
+| gorge-mid | 1280×448 | 1 | size | The Gorge | **by hand**  |
+| gorge-near | 1280×448 | 1 | size | The Gorge | **by hand**  |
+| gorge-sky | 640×400 | 1 | size | The Gorge | **by hand**  |
 | lake-far | 1280×448 | 1 | size | The Lake Bed | **by hand**  |
 | lake-mid | 1280×448 | 1 | size | The Lake Bed | **by hand**  |
 | lake-near | 1280×448 | 1 | size | The Lake Bed | **by hand**  |
@@ -86,8 +86,8 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | blue-flame | 48×28 | 3 × 1: burn-0 to 2 | frames | every area | **by hand**  |
 | bolt | 16×22 | 2 × 1: dead, lit | frames | The Schoolhouse |  |
 | brazier | 24×40 | 5 × 1: cold, lit-0 to 3 | frames | First Frost, The Crossing, Glass Hollow, The Long Drip, 14 more | **by hand**  |
-| bridge-board | 28×32 | 2 × 1: board, rope | frames | The Gorge |  |
-| bridge-hand | 56×56 | 2 × 1: fist, open | frames | The Gorge |  |
+| bridge-board | 28×32 | 2 × 1: board, rope | frames | The Gorge | **by hand**  |
+| bridge-hand | 56×56 | 2 × 1: fist, open | frames | The Gorge | **by hand**  |
 | cat | 30×22 | 6 × 1: wash-0 to 1, creep-0 to 1, crouch-0, pounce-0 | frames | Hearthwick | **by hand**  |
 | cinder | 12×14 | 6 × 1: burn-0 to 5 | frames | First Frost, The Crossing, Glass Hollow, The Long Drip, 13 more | **by hand**  |
 | clinker | 30×20 | 9 × 1: walk-0 to 3, ring-0, rush-0 to 1, over-0 to 1 | frames | Cold Works | **by hand**  |
@@ -147,13 +147,13 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | skates | 26×20 | 4 × 1: glide-0 to 1, dip-0, leap-0 | frames | The Crossing, Still Water | **by hand**  |
 | small | 32×32 | 11 × 1: grass-0 to 2, bush, crystal-0 to 1, valve, boulder, flower-0 to 1, turf | frames | every area | **by hand** each stands on the ground by itself |
 | snapper | 36×32 | 5 × 1: shut, gape, wide, snap, bloom | frames | The Buried Wood |  |
-| snow-folk | 96×96 | 9 × 1: stand-0 to 2, reach-0 to 1, sink-0 to 1, heap-0, mound-0 | frames | The Lamp Road |  |
-| snow-small | 96×96 | 5 × 1: stand-0 to 1, wave-0 to 1, lean-0 | frames | The Last Hearth, The Lamp Road |  |
-| snowman | 96×96 | 20 × 3: 60 of them, named in assets/textures | frames | The Lamp Road, The Bell Wood, Hearthwick |  |
+| snow-folk | 96×96 | 9 × 1: stand-0 to 2, reach-0 to 1, sink-0 to 1, heap-0, mound-0 | frames | The Lamp Road | **by hand**  |
+| snow-small | 96×96 | 5 × 1: stand-0 to 1, wave-0 to 1, lean-0 | frames | The Last Hearth, The Lamp Road | **by hand**  |
+| snowman | 96×96 | 20 × 3: 60 of them, named in assets/textures | frames | The Lamp Road, The Bell Wood, Hearthwick | **by hand**  |
 | snuffer | 26×44 | 4 × 1: hang-0, aim-0, clap-0, down-0 | frames | The Lamp Road | **by hand**  |
 | spirit | 24×28 | 4 × 1: burn-0 to 3 | frames | every area | **by hand**  |
 | stoker | 128×96 | 16 × 6: 96 of them, named in assets/textures | frames | Cold Works, The Last Hearth | **by hand**  |
-| swing-lamp | 28×34 | 2 × 1: dead, lit | frames | The Long Drip, The Bell Wood, Hearthwick, The Gorge |  |
+| swing-lamp | 28×34 | 2 × 1: dead, lit | frames | The Long Drip, The Bell Wood, Hearthwick, The Gorge | **by hand**  |
 | tendrils | 40×28 | 4 × 1: up-0 to 3 | frames | The Buried Wood |  |
 | thrown | 20×12 | 3 × 1: burn-0 to 2 | frames | every area | **by hand**  |
 | wick | 16×22 | 2 × 1: dead, lit | frames | First Frost, The Bell Wood, Hearthwick | **by hand**  |
@@ -348,9 +348,9 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | bell-great | 96×104 | 1 | frames | The Bell Wood, The Buried Wood | **by hand**  |
 | bell-pull | 8×64 | 1 | frames | The Schoolhouse |  |
 | boiler-alight | 180×190 | 1 | frames | Cold Works | **by hand** comes with prop-boiler |
-| bridge-grab | 48×256 | 1 | frames | The Gorge |  |
-| bridge-knot | 32×32 | 1 | frames | The Gorge |  |
-| bridge-knot-ropes | 160×288 | 1 | frames | The Gorge |  |
+| bridge-grab | 48×256 | 1 | frames | The Gorge | **by hand**  |
+| bridge-knot | 32×32 | 1 | frames | The Gorge | **by hand**  |
+| bridge-knot-ropes | 160×288 | 1 | frames | The Gorge | **by hand**  |
 | chain-link | 12×7 | 1 | frames | The Icebound Mill | **by hand**  |
 | cloud | 704×224 | 1 | size | The Long Watch, Where It Lay |  |
 | crack-crack-2x3 | 32×48 | 1 | frames | First Frost | **by hand**  |
@@ -389,7 +389,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | gift-blue | 24×24 | 1 | shape | First Frost, Glass Hollow, The Long Drip, Cold Works, 4 more, the map page | **by hand**  |
 | gift-burrow | 24×24 | 1 | shape | First Frost, Glass Hollow, The Long Drip, Cold Works, 4 more, the map page |  |
 | gift-great | 24×24 | 1 | shape | First Frost, Glass Hollow, The Long Drip, Cold Works, 4 more, the map page | **by hand**  |
-| gift-hook | 24×24 | 1 | shape | First Frost, Glass Hollow, The Long Drip, Cold Works, 4 more, the map page |  |
+| gift-hook | 24×24 | 1 | shape | First Frost, Glass Hollow, The Long Drip, Cold Works, 4 more, the map page | **by hand**  |
 | gift-throw | 24×24 | 1 | shape | First Frost, Glass Hollow, The Long Drip, Cold Works, 4 more, the map page | **by hand**  |
 | grating | 64×10 | 1 | frames | Cold Works | **by hand**  |
 | halo | 112×112 | 1 | frames | every area | white: it is tinted |
@@ -400,8 +400,8 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | held-19-7 | 256×208 | 1 | frames | The Buried Wood |  |
 | held-19-8 | 256×208 | 1 | frames | The Buried Wood |  |
 | held-19-9 | 256×208 | 1 | frames | The Buried Wood |  |
-| hook-claw | 12×14 | 1 | frames | every area |  |
-| hook-pole | 16×3 | 1 | frames | every area |  |
+| hook-claw | 12×14 | 1 | frames | every area | **by hand**  |
+| hook-pole | 16×3 | 1 | frames | every area | **by hand**  |
 | hud-cinder | 12×14 | 1 | shape | every area | **by hand**  |
 | ice | 32×32 | 1 | size | First Frost, The Crossing, Glass Hollow, Cold Works, 9 more | **by hand**  |
 | keepsake-boot | 24×24 | 1 | shape | Where It Lay | **by hand**  |
@@ -423,7 +423,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | keyhole | 8×14 | 1 | frames | The Schoolhouse |  |
 | kiln | 150×84 | 1 | frames | First Frost | **by hand** comes with kiln-glow |
 | kiln-glow | 150×84 | 1 | frames | First Frost | **by hand** comes with kiln |
-| kindling | 16×16 | 1 | frames | The Lamp Road |  |
+| kindling | 16×16 | 1 | frames | The Lamp Road | **by hand**  |
 | laid-12 | 192×40 | 1 | frames | The Lamp Road |  |
 | laid-16 | 256×40 | 1 | frames | The Lamp Road |  |
 | laid-4 | 64×40 | 1 | frames | The Lamp Road |  |
@@ -451,8 +451,8 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | line-wire | 8×2 | 1 | frames | The Bell Wood, The Long Watch | **by hand** stretched along its length |
 | little-bell | 12×14 | 1 | frames | every area |  |
 | looming | 432×1088 | 1 | size | The Last Hearth, The Long Watch | **by hand** its eyes open at 138,402 and 294,402 |
-| loose-end-4 | 20×64 | 1 | frames | The Gorge |  |
-| loose-end-5 | 20×80 | 1 | frames | The Gorge |  |
+| loose-end-4 | 20×64 | 1 | frames | The Gorge | **by hand**  |
+| loose-end-5 | 20×80 | 1 | frames | The Gorge | **by hand**  |
 | map-hearth | 16×16 | 1 | frames | Hearthwick, the map page | **by hand**  |
 | memory-bread | 66×18 | 1 | frames | Hearthwick | **by hand** greys only: a shader makes it light |
 | memory-bread-shelf | 58×60 | 1 | frames | Hearthwick | **by hand** greys only: a shader makes it light |
@@ -528,11 +528,11 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | stalk-9.0 | 32×144 | 1 | frames | The Buried Wood |  |
 | stalk-bead | 10×10 | 1 | frames | The Buried Wood |  |
 | stitch | 20×20 | 1 | frames | The Undercroft | **by hand**  |
-| strung-18-0 | 236×109 | 1 | frames | The Gorge |  |
-| strung-18-1 | 284×105 | 1 | frames | The Gorge |  |
-| strung-18-2 | 108×64 | 1 | frames | The Gorge |  |
-| strung-18-3 | 92×162 | 1 | frames | The Gorge |  |
-| strung-18-4 | 252×109 | 1 | frames | The Gorge |  |
+| strung-18-0 | 236×109 | 1 | frames | The Gorge | **by hand**  |
+| strung-18-1 | 284×105 | 1 | frames | The Gorge | **by hand**  |
+| strung-18-2 | 108×64 | 1 | frames | The Gorge | **by hand**  |
+| strung-18-3 | 92×162 | 1 | frames | The Gorge | **by hand**  |
+| strung-18-4 | 252×109 | 1 | frames | The Gorge | **by hand**  |
 | thin-ice | 48×12 | 1 | size | First Frost, Glass Hollow, The Long Drip, The Last Hearth, 4 more | **by hand**  |
 | tip | 48×36 | 1 | frames | Cold Works | **by hand**  |
 | toadstool | 24×16 | 1 | frames | The Icebound Mill, Where It Lay | **by hand**  |
