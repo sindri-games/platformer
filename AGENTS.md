@@ -77,6 +77,11 @@ spoilers and nothing technical in it, but keep its counts, controls and pictures
   `digger.decay` is all that it hears, and each of those is seen as a ring. It never
   comes up without the ground saying so first, and it does not know where the hare
   is; a new thing it does has to go by `Digger.heard_x` too.
+- **What holds up the lake is looked at, stood on and hit in three different ways.**
+  `giant.decay` has where all of it is: the knees are the tops of the two pillars in
+  `levels/drip.txt`, the hands and what falls are told by the script, and only
+  `GiantPalm` can be stood on. A picture of any of it may be anything that keeps to
+  those places. Whoever drops is caught, never lost, and it has no other way to end it.
 - **Loose earth is ground, but for a hare with the spade.** `:` in `levels/*.txt`.
   A dash into it does not end until the hare is out: `dig` in `hare.decay` and in
   `src/sim.rs`, and `Loose` in `buried.decay` lets go of it for as long as the hare

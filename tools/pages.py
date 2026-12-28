@@ -82,6 +82,7 @@ STARTS = (
     ("THE TOP OF THE GORGE", "gorge", 1, 8, 21, 6, 8),
     ("THE BURIED WOOD", "buried", 0, 8, 21, 6, 8),
     ("THE DIGGER", "buried", (152.0, 4, "buried", 5), 8, 21, 6, 8),
+    ("THE GIANT", "drip", (24.0, 84, "drip", 0), 8, 24, 6, 8),
     ("THE LAST CLIMB", "peak", 0, 9, 30, 7, 8),
     ("NEAR THE LAST HEARTH", "peak", 3, 9, 30, 7, 8),
 )
@@ -100,7 +101,7 @@ def workshop(levels):
             fire = at
             x, y = area.braziers[at]
         there = rest.braziers[fire]
-        b = button(f"start-{i}", name, 0.76, 0.12, -0.82 + 0.8 * (i // 8), 0.5 - 0.145 * (i % 8), 0.046, first=i == 0)
+        b = button(f"start-{i}", name, 0.76, 0.108, -0.82 + 0.8 * (i // 9), 0.51 - 0.13 * (i % 9), 0.044, first=i == 0)
         ground = lambda y: round(int(y) + 0.43, 2)  # noqa: E731
         b[0]["components"].update(script("workshop", "StartFrom", area=area.number, x=x, y=ground(y), rest_area=rest.number, rest_x=there[0], rest_y=ground(there[1]),
                                          gifts=gifts, hearts=hearts, hearths=hearths, warmed=warmed, woken=gifts > 0))

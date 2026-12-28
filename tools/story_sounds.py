@@ -436,6 +436,25 @@ def music():
                     parts.append((start, bowed(scale(step + 7), long_ * beat + 0.5, 0.5)))
         return round_again(hall(mix(144 * beat + 4, *parts), 2.6, 0.36, 3600), 4.0) + wind(144 * beat, 0.5)
 
+    def holds(beat=0.42):
+        # All of it from far down, a step at a time, with the lake groaning over it; and the tune as something that big would hum it.
+        rng = np.random.default_rng(31)
+        parts, foot, ice = [], tone(74, 34, 0.7, 1.1, 1.6), tone(190, 96, 1.6, 0.8, 5.0, 1.2)
+        for turn in range(2):
+            for bar, root in enumerate(BASS):
+                at = (turn * 48 + bar * 3) * beat
+                parts += [(at, foot * 1.5), (at + 2 * beat, foot * 0.7), (at, bowed(scale(root - 21), 3 * beat + 1.0, 1.5)), (at + beat, felt(scale(root - 14), 1.2, 0.8))]
+                if turn or bar >= 8:
+                    parts += [(at + k * beat, struck(scale(root - 7 + (0, 4, 2)[k]), 0.9, 0.3)) for k in range(3)]
+                if bar % 4 == 2:
+                    parts.append((at + float(rng.random()), ice * 0.28))
+            for at, step, long_ in TUNE:
+                start = (turn * 48 + at) * beat
+                parts.append((start, bowed(scale(step - 7), long_ * beat + 0.8, 0.9)))
+                if turn:
+                    parts.append((start, bowed(scale(step), long_ * beat + 0.6, 0.55)))
+        return round_again(hall(mix(96 * beat + 6, *parts), 5.0, 0.5, 2800), 6.0) + wind(96 * beat, 0.4, 400)
+
     def across(beat=0.7):
         # Then only the tune, and under it something that rises a little more each time.
         parts = [(0, lullaby(beat, 0.95, 0.7, held=0.8))]
@@ -463,7 +482,7 @@ def music():
             parts += [(at + i * 0.055, tone(hz, hz * 1.02, 0.03, 1.0, 1.0) * 0.022) for i in range(int(rng.integers(4, 11)))]
         return round_again(hall(mix(48 * beat + 7, *parts), 4.4, 0.55, 4200), 7.0) + wind(48 * beat, 0.16, 420)
 
-    return dict(buried=buried, gorge=gorge, strung=strung, across=across, lesson=lesson, company=company, seen=lambda: company(0.27, True), forgotten=forgotten, house=house, road=road, wood=wood, wick=wick, warm=warm, wind=windy, north=north, caves=caves, works=works, peak=peak, under=under, green=green, lake=lake, yard=yard, tied=tied, whiteout=whiteout, covers=covers, seams=lambda: covers(0.225, 1.6), shift=shift, ashes=ashes)
+    return dict(buried=buried, gorge=gorge, strung=strung, holds=holds, across=across, lesson=lesson, company=company, seen=lambda: company(0.27, True), forgotten=forgotten, house=house, road=road, wood=wood, wick=wick, warm=warm, wind=windy, north=north, caves=caves, works=works, peak=peak, under=under, green=green, lake=lake, yard=yard, tied=tied, whiteout=whiteout, covers=covers, seams=lambda: covers(0.225, 1.6), shift=shift, ashes=ashes)
 
 
 def airs():

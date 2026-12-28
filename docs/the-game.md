@@ -120,6 +120,17 @@ What stands behind them when they have gone is somebody nobody remembers. A flar
 is enough to know one of them again, once it has reached and has nothing left. The
 tall one wants the last of the coals, and bends down to them to get it.
 
+Anybody who looks can see that the two pillars in the Long Drip are shins. When the
+ice of the lake began to give it got in under it and held it up, so that nobody
+would fall through, and nobody has told it since that they have gone. It wakes for
+a hare on one of its knees, once five of the seven are lit. It is not cross: it
+feels for what is hot with a hand as big as a house, and shivers, and pieces of the
+lake come down. Its knees are warmed first, then its hands while they lie there,
+and then it holds them out, one up as the other goes down, and they are the way to
+its heart. Whoever falls is caught, because that is all it has ever done. In the end
+it puts the lake down, and sits; and its hand goes up and down between the bottom
+of the drip and the top of it for whoever wants to.
+
 The last of it is the mountain itself, which is climbed while it sleeps. It
 breathes, all of it at once: out, and its clefts lift a hare and the ground
 comes up; in, and they draw it down. Now and then it dreams, and the cold comes

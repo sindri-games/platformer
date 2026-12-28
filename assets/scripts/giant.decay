@@ -1,0 +1,750 @@
+// What holds up the lake. The two pillars in the Long Drip are its shins, and
+// the two that hang down on either side of the way up are its arms. It got in
+// under the ice when it began to give, so that nobody would fall through, and
+// nobody has told it since that they have gone.
+//
+// It has been there all along, and anybody can see it who looks. It wakes when
+// there is enough fire about for it to feel that it is cold.
+//
+// It is not cross. Something hot is walking on it. It feels for that with a hand;
+// and what falls, it catches, because that is all it has ever done.
+state Giant {
+    var on: bool = false;
+    // One the knees, two the hands, three the heart, and four when it is over.
+    var part: number = 0.0;
+    var left_knee: number = 0.0;
+    var right_knee: number = 0.0;
+    var warm: number = 0.0;
+    // How far it has come down, and how much of it is awake.
+    var down: number = 0.0;
+    var woken: number = 0.0;
+    // The last ground the hare stood on.
+    var ground: number = 77.0;
+    var catching: bool = false;
+    var shakes: number = 0.0;
+    // Its hands: what each is about (`stance`), where, and how warm it is.
+    var doing_0: number = 0.0;
+    var doing_1: number = 0.0;
+    var x_0: number = 0.0;
+    var x_1: number = 0.0;
+    var y_0: number = 0.0;
+    var y_1: number = 0.0;
+    var warm_0: number = 0.0;
+    var warm_1: number = 0.0;
+}
+
+const LIES: number = 4.0;
+
+const AWAY: number = 400.0;
+const MID: number = 51.0;
+const HEAD_Y: number = 90.0;
+const HEART_Y: number = 98.6;
+const KNEE: number = 4.0;
+const EACH_HAND: number = 3.0;
+const HEART: number = 6.0;
+const ROOF: number = 104.0;
+// Lower than this, and it has been dropped.
+const DROPPED: number = 62.5;
+const FIRES: number = 5.0;
+
+shared fn giant_hurts(x: number, y: number, half_w: number, half_h: number) -> bool {
+    if Giant.catching || Run.spared || Run.blue || Run.home || Giant.part >= 4.0 || !hare_within(x, y, half_w, half_h) { return false; }
+    Hare.on(World.find("hare")).knocked(x);
+    return true;
+}
+
+script GiantBody {
+    var doing: String = "waits";
+    var since: number = 0.0;
+    var home_y: number = 0.0;
+    var next: number = 0.0;
+    var turn: number = 0.0;
+    var rest: number = 0.0;
+    var gone_for: number = 0.0;
+    var flare_seen: number = 0.0;
+    var glow: number = 0.0;
+    var looks: number = 0.0;
+    var clip: String = "";
+    var hid: bool = false;
+
+    fn start() {
+        this.home_y = this.transform.position.y;
+        this.flare_seen = Run.flares;
+        Giant.on = false;
+        Giant.part = 0.0;
+        Giant.left_knee = 0.0;
+        Giant.right_knee = 0.0;
+        Giant.warm = 0.0;
+        Giant.warm_0 = 0.0;
+        Giant.warm_1 = 0.0;
+        Giant.down = 0.0;
+        Giant.woken = 0.0;
+        Giant.catching = false;
+        if Save.flag("warmed_giant", false) {
+            Giant.part = 4.0;
+            Giant.down = 5.0;
+            Giant.woken = 1.0;
+            begin("sits");
+        }
+    }
+
+    fn begin(doing: String) {
+        this.doing = doing;
+        this.since = 0.0;
+    }
+
+    fn hand(side: number) -> GiantHand { return GiantHand.on(World.find("giant-hand-" + side.fixed(0))); }
+
+    fn update(dt: number) {
+        if Run.leaving { return; }
+        if Blow.hold > 0.0 {
+            show(dt);
+            return;
+        }
+        let before = this.since;
+        this.since += dt;
+        this.rest = max(0.0, this.rest - dt);
+        this.glow = max(0.0, this.glow - dt * 1.6);
+        Giant.shakes = max(0.0, Giant.shakes - dt);
+        if Run.grounded && !Giant.catching { Giant.ground = Run.y - 0.43; }
+        if this.doing == "waits" { waits(); }
+        else if this.doing == "wakes" { wakes(before); }
+        else if this.doing == "holds" { holds(dt); }
+        else if this.doing == "lowers" { lowers(before); }
+        show(dt);
+    }
+
+    // --- Before --------------------------------------------------------------------
+
+    fn waits() {
+        if Small.asleep || great_fires() < FIRES || !Run.can_spark || Run.out || !Run.grounded { return; }
+        let on_a_knee = Run.x > 36.0 && Run.x < 43.0 && abs(Run.y - 77.4) < 0.6 || Run.x > 60.0 && Run.x < 66.0 && abs(Run.y - 70.4) < 0.6;
+        if !on_a_knee { return; }
+        hush();
+        Giant.on = true;
+        Giant.part = 1.0;
+        this.gone_for = 0.0;
+        this.turn = 0.0;
+        Audio.play("audio/creak.wav", 0.9);
+        begin("wakes");
+    }
+
+    // First a foot, and then the rest of what everybody took for the wall.
+    fn wakes(before: number) {
+        let t = this.since;
+        Run.shake = max(Run.shake, 0.25 + 0.2 * min(1.0, t / 2.0));
+        Giant.woken = clamp((t - 0.8) / 2.2, 0.0, 1.0);
+        if before < 0.8 && t >= 0.8 {
+            Audio.play("audio/hollow.wav", 0.9);
+            dust(40.0);
+        }
+        if before < 2.4 && t >= 2.4 {
+            Audio.play("audio/roar.wav", 0.7);
+            Hud.on(World.find("hud")).name_it();
+            play_song(30.0);
+            dust(60.0);
+        }
+        if t < 4.0 { return; }
+        this.next = 1.0;
+        this.flare_seen = Run.flares;
+        begin("holds");
+    }
+
+    fn dust(many: number) { Effects.emit(World.find("giant-dust"), many); }
+
+    // --- What it does ----------------------------------------------------------------
+
+    fn holds(dt: number) {
+        if Run.out { return; }
+        if is_gone(dt) { return; }
+        felt();
+        if this.doing != "holds" { return; }
+        if Giant.catching { return; }
+        // Sooner from the heart, which is a long way to fall from.
+        var low: number = DROPPED;
+        if Giant.part == 3.0 { low = 74.0; }
+        if Run.y < low && !Run.grounded && Run.vy < -7.0 {
+            // It has never let go of anybody; but whoever has hold of the rock is left to climb.
+            for side in 0..2 { hand(side).lets_be(); }
+            var by: number = 0.0;
+            if Giant.part == 3.0 && Run.x > MID { by = 1.0; }
+            GiantPalm.on(World.find("giant-palm-" + by.fixed(0))).catches();
+            return;
+        }
+        this.next -= dt;
+        if this.next > 0.0 { return; }
+        this.turn += 1.0;
+        let k = this.turn % 4.0;
+        if Giant.part == 1.0 {
+            if k == 0.0 { ice(3.0); this.next = 1.9; }
+            else { hand(nearest()).feels(); this.next = 3.3 - quick(); }
+        } else if Giant.part == 2.0 {
+            if k == 0.0 {
+                hand(0.0).claps();
+                hand(1.0).claps();
+                this.next = 3.6;
+            } else if k == 2.0 { ice(3.0); this.next = 2.2; }
+            else { hand(nearest()).feels(); this.next = 3.1; }
+        } else {
+            ice(2.0 + min(2.0, Giant.warm / 2.0));
+            this.next = 2.3 - Giant.warm * 0.12;
+        }
+    }
+
+    fn quick() -> number { return (Giant.left_knee + Giant.right_knee) * 0.09; }
+
+    // The hand on that side, unless it is busy.
+    fn nearest() -> number {
+        var side: number = 0.0;
+        if Run.x > MID { side = 1.0; }
+        if side == 0.0 && Giant.doing_0 > 0.0 || side == 1.0 && Giant.doing_1 > 0.0 { return 1.0 - side; }
+        return side;
+    }
+
+    fn ice(many: number) {
+        Giant.shakes = 0.7;
+        Audio.play("audio/crack.wav", 0.5);
+        for i in 0..many {
+            // One of them over the hare, and room between them.
+            let x = Run.x + (i - floor(many / 2.0)) * 3.8 + Random.range(-0.3, 0.3);
+            GiantIce.on(World.find("giant-ice-" + i.fixed(0))).falls(clamp(x, 25.0, 85.0), i * 0.28);
+        }
+    }
+
+    // Whoever goes home, or away over the edge of it, has gone; and it forgets.
+    fn is_gone(dt: number) -> bool {
+        if Run.x > 20.0 && Run.x < 88.0 || Giant.catching {
+            this.gone_for = 0.0;
+            return false;
+        }
+        this.gone_for += dt;
+        if this.gone_for < 2.5 { return false; }
+        again();
+        return true;
+    }
+
+    fn again() {
+        Giant.on = false;
+        Giant.part = 0.0;
+        Giant.left_knee = 0.0;
+        Giant.right_knee = 0.0;
+        Giant.warm = 0.0;
+        Giant.warm_0 = 0.0;
+        Giant.warm_1 = 0.0;
+        Giant.woken = 0.0;
+        Giant.down = 0.0;
+        Giant.catching = false;
+        for side in 0..2 {
+            hand(side).lets_be();
+            GiantPalm.on(World.find("giant-palm-" + side.fixed(0))).goes();
+        }
+        Hud.on(World.find("hud")).own_song();
+        begin("waits");
+    }
+
+    // --- What it feels -----------------------------------------------------------------
+
+    fn felt() {
+        if this.rest > 0.0 { return; }
+        if Run.flares == this.flare_seen && !Throw.going && !great_burns() { return; }
+        if Giant.part == 1.0 {
+            if Giant.left_knee < KNEE && flared(39.5, 77.2, 3.0, 1.2) {
+                Giant.left_knee = min(KNEE, Giant.left_knee + how_warm());
+                warmer(39.5, 77.4);
+            } else if Giant.right_knee < KNEE && flared(62.8, 70.2, 2.8, 1.2) {
+                Giant.right_knee = min(KNEE, Giant.right_knee + how_warm());
+                warmer(62.8, 70.4);
+            } else { return; }
+            this.next = min(this.next, 0.35);
+            if Giant.left_knee < KNEE || Giant.right_knee < KNEE { return; }
+            Giant.part = 2.0;
+            this.turn = 0.0;
+            comes_down();
+        } else if Giant.part == 2.0 {
+            if Giant.doing_0 == LIES && Giant.warm_0 < EACH_HAND && flared(Giant.x_0, Giant.y_0, 3.0, 1.8) {
+                Giant.warm_0 += how_warm();
+                warmer(Giant.x_0, Giant.y_0);
+                hand(0.0).lets_go();
+            } else if Giant.doing_1 == LIES && Giant.warm_1 < EACH_HAND && flared(Giant.x_1, Giant.y_1, 3.0, 1.8) {
+                Giant.warm_1 += how_warm();
+                warmer(Giant.x_1, Giant.y_1);
+                hand(1.0).lets_go();
+            }
+            if Giant.warm_0 < EACH_HAND || Giant.warm_1 < EACH_HAND { return; }
+            Giant.part = 3.0;
+            this.turn = 0.0;
+            for side in 0..2 { GiantPalm.on(World.find("giant-palm-" + side.fixed(0))).holds_out(); }
+            comes_down();
+        } else if Giant.part == 3.0 {
+            if !flared(MID, HEART_Y - Giant.down, 2.0, 2.0) { return; }
+            Giant.warm += how_warm();
+            if Giant.warm >= HEART {
+                breaks_open(MID, HEAD_Y, 9.0, 9.0, 3.0, true);
+                Hare.on(World.find("hare")).off_the_flare(0.0);
+                Giant.part = 4.0;
+                for side in 0..2 { hand(side).lets_be(); }
+                begin("lowers");
+                return;
+            }
+            warmer(MID, HEART_Y - Giant.down);
+            ice(3.0);
+            this.next = 2.4;
+        }
+    }
+
+    fn warmer(x: number, y: number) {
+        this.flare_seen = Run.flares;
+        this.rest = 0.75;
+        this.glow = 1.0;
+        var away: number = 5.0;
+        if Run.x < x { away = -5.0; }
+        Hare.on(World.find("hare")).off_the_flare(away);
+        Audio.play("audio/warmed.wav", 0.55);
+        struck(x, y);
+        gives_back(x, y, OF_A_BLOW);
+        dust(14.0);
+        Giant.shakes = 0.6;
+    }
+
+    // The lake with it, by so much.
+    fn comes_down() {
+        this.next = 2.6;
+        Giant.shakes = 2.0;
+        Run.shake = max(Run.shake, 0.8);
+        Audio.play("audio/roar.wav", 0.6);
+        Audio.play("audio/shatter.wav", 0.6);
+        dust(90.0);
+    }
+
+    // --- And then it may put it down -----------------------------------------------------
+
+    fn lowers(before: number) {
+        if is_breaking() { return; }
+        let t = this.since;
+        if before <= 0.0 {
+            Audio.play("audio/creak.wav", 0.9);
+            GiantPalm.on(World.find("giant-palm-1")).goes();
+            GiantPalm.on(World.find("giant-palm-0")).goes();
+        }
+        if t < 4.5 { Run.shake = max(Run.shake, 0.3); }
+        if before < 4.5 && t >= 4.5 {
+            Giant.on = false;
+            Save.set_flag("warmed_giant", true);
+            warm_through();
+            Run.shake = 0.8;
+            Audio.play("audio/whump.wav", 0.9);
+            dust(80.0);
+        }
+        if t < 7.0 { return; }
+        Hud.on(World.find("hud")).own_song();
+        begin("sits");
+    }
+
+    fn show(dt: number) {
+        var to: number = Giant.down;
+        if Giant.part == 2.0 { to = 1.2; }
+        if Giant.part == 3.0 { to = 2.4; }
+        if Giant.part == 4.0 && !is_breaking() { to = 5.0; }
+        if Giant.part == 0.0 { to = 0.0; }
+        Giant.down += clamp(to - Giant.down, -1.0 * dt, 1.0 * dt);
+        // It breathes, and always has.
+        let breath = sin(Run.clock * 0.55) * (0.1 + Giant.woken * 0.12);
+        var shiver: number = 0.0;
+        if Giant.shakes > 0.0 || this.doing == "wakes" { shiver = sin(this.since * 61.0) * 0.06; }
+        this.transform.position.x = MID + shiver;
+        this.transform.position.y = this.home_y - Giant.down + breath;
+        // Before, it is as dark as what it stands against.
+        let k = 0.3 + 0.7 * Giant.woken;
+        this.sprite.tint = Color(k, k, k, 1.0);
+        let head = World.find("giant-head");
+        this.looks = lerp(this.looks, clamp((Run.x - MID) * 0.05, -1.4, 1.4) * Giant.woken, 1.0 - exp(-1.8 * dt));
+        var droop: number = -1.0 + Giant.woken;
+        if this.doing == "sits" || this.doing == "lowers" { droop = -1.4; }
+        // From the heart, it holds its head out of the way.
+        var aside: number = 0.0;
+        if Giant.part == 3.0 { aside = -1.6; }
+        head.transform.position.x = MID + shiver * 1.4 + this.looks;
+        head.transform.position.y = HEAD_Y - Giant.down * 1.1 + breath * 1.6 + droop + aside;
+        head.transform.rotation_z = -this.looks * 0.05;
+        head.sprite.tint = Color(k, k, k, 1.0);
+        var clip: String = "shut";
+        if Giant.on {
+            clip = "looks-1";
+            if this.looks < -0.45 { clip = "looks-0"; }
+            if this.looks > 0.45 { clip = "looks-2"; }
+            if this.glow > 0.4 || Giant.shakes > 0.4 { clip = "winces"; }
+            if Run.clock % 5.3 < 0.13 || this.doing == "wakes" && this.since < 2.4 { clip = "shut"; }
+        }
+        if this.doing == "sits" || this.doing == "lowers" && this.since > 1.5 { clip = "sleeps"; }
+        if clip != this.clip {
+            this.clip = clip;
+            Animation.play(head, clip);
+        }
+        // Frost on the knees for as long as they are cold, and what is under it.
+        knee("giant-knee-0", Giant.left_knee);
+        knee("giant-knee-1", Giant.right_knee);
+        let heart = World.find("giant-heart");
+        heart.transform.position.y = HEART_Y - Giant.down + breath;
+        var open: number = 0.0;
+        if Giant.part >= 3.0 { open = 1.0; }
+        let beat = 1.0 + max(0.0, sin(Run.clock * (3.0 + Giant.warm * 0.5))) * 0.12;
+        heart.transform.scale.x = beat;
+        heart.transform.scale.y = beat;
+        heart.sprite.tint = Color(0.45 + 0.1 * Giant.warm, 0.5 + 0.07 * Giant.warm, 0.7 + 0.03 * Giant.warm, open);
+        heart.light2d.intensity = open * (0.5 + Giant.warm * 0.3);
+        if this.doing == "sits" { heart.light2d.intensity = 1.5 + breath * 2.0; }
+    }
+
+    fn knee(name: String, warm: number) {
+        let it = World.find(name);
+        let k = warm / KNEE;
+        it.sprite.tint = Color(1.0, 1.0, 1.0, Giant.woken * (1.0 - k * 0.85));
+        it.light2d.intensity = Giant.woken * (0.25 + k * 1.3);
+        if Giant.part == 1.0 && warm < KNEE { it.light2d.intensity += sin(Run.clock * 4.0) * 0.2 + 0.2; }
+    }
+
+    on Rekindled() { if Giant.part > 0.0 && Giant.part < 4.0 { again(); } }
+}
+
+// A hand as big as a house, that cannot see what it is after.
+script GiantHand {
+    @export let side: number = 0.0;
+    var doing: String = "away";
+    var since: number = 0.0;
+    var x: number = 0.0;
+    var y: number = 0.0;
+    var to_y: number = 0.0;
+    var to_x: number = 0.0;
+    var fast: number = 0.0;
+    var hit: bool = false;
+    var seen: number = 0.0;
+    var clip: String = "";
+
+    fn start() { rest_x(); }
+
+    fn rest_x() {
+        this.x = MID - 14.0 + this.side * 28.0;
+        this.y = ROOF + 6.0;
+    }
+
+    fn begin(doing: String) {
+        this.doing = doing;
+        this.since = 0.0;
+    }
+
+    fn free() -> bool { return this.doing == "away"; }
+
+    // For the test, and for whoever has to know: what it is about.
+    fn stance() -> number {
+        if this.doing == "lifts" { return 7.0; }
+        if this.doing == "feels" { return 1.0; }
+        if this.doing == "stops" { return 2.0; }
+        if this.doing == "falls" { return 3.0; }
+        if this.doing == "lies" { return 4.0; }
+        if this.doing == "wide" { return 5.0; }
+        if this.doing == "claps" { return 6.0; }
+        return 0.0;
+    }
+
+    fn feels() {
+        if !free() { return; }
+        this.hit = false;
+        begin("feels");
+    }
+
+    fn claps() {
+        if !free() { return; }
+        this.hit = false;
+        this.x = MID - 24.0 + this.side * 48.0;
+        this.y = Giant.ground + 1.4;
+        begin("wide");
+    }
+
+    fn lets_go() { begin("lifts"); }
+
+    fn lets_be() {
+        if this.doing != "away" { begin("lifts"); }
+    }
+
+    fn update(dt: number) {
+        if Run.leaving || Blow.hold > 0.0 { return; }
+        this.since += dt;
+        let t = this.since;
+        if this.doing == "feels" {
+            // Over the hare, and with it, but not as quick.
+            this.x += clamp(Run.x - this.x, -13.0 * dt, 13.0 * dt);
+            this.y = lerp(this.y, Giant.ground + 11.0, 1.0 - exp(-6.0 * dt));
+            if t > 1.05 {
+                this.to_y = Giant.ground + 1.6;
+                Audio.play("audio/growl.wav", 0.4);
+                begin("stops");
+            }
+        } else if this.doing == "stops" {
+            this.y += dt * 2.6;
+            if t > 0.42 {
+                this.fast = 12.0;
+                Audio.play("audio/swoop.wav", 0.6);
+                begin("falls");
+            }
+        } else if this.doing == "falls" {
+            this.fast = min(62.0, this.fast + dt * 260.0);
+            this.y -= this.fast * dt;
+            if !this.hit { this.hit = giant_hurts(this.x, this.y, 2.2, 1.4); }
+            if this.y <= this.to_y {
+                this.y = this.to_y;
+                Run.shake = max(Run.shake, 0.75);
+                Audio.play("audio/whump.wav", 0.9);
+                Audio.play("audio/thud.wav", 0.7);
+                Effects.emit(this.entity, 40.0);
+                begin("lies");
+            }
+        } else if this.doing == "lies" {
+            var long: number = 1.1;
+            if Giant.part == 2.0 { long = 2.1; }
+            if t > long { begin("lifts"); }
+        } else if this.doing == "wide" {
+            // To either side, and level with it: there is time to jump, if it is looked for.
+            let want = Run.x - 11.0 + this.side * 22.0;
+            this.x += clamp(want - this.x, -34.0 * dt, 34.0 * dt);
+            this.y = lerp(this.y, Giant.ground + 1.4, 1.0 - exp(-8.0 * dt));
+            if t > 1.25 {
+                this.to_x = Run.x - 2.0 + this.side * 4.0;
+                this.fast = 8.0;
+                Audio.play("audio/swoop.wav", 0.6);
+                begin("claps");
+            }
+        } else if this.doing == "claps" {
+            this.fast = min(46.0, this.fast + dt * 150.0);
+            let way = 1.0 - this.side * 2.0;
+            this.x += way * this.fast * dt;
+            if !this.hit { this.hit = giant_hurts(this.x, this.y, 1.8, 0.9); }
+            if (this.to_x - this.x) * way <= 0.0 {
+                this.x = this.to_x;
+                if this.side == 0.0 {
+                    Run.shake = max(Run.shake, 0.7);
+                    Audio.play("audio/whump.wav", 0.9);
+                    Effects.emit(this.entity, 30.0);
+                }
+                begin("lies");
+            }
+        } else if this.doing == "lifts" {
+            this.fast = min(30.0, 6.0 + t * 40.0);
+            this.y += this.fast * dt;
+            if this.y > ROOF + 6.0 {
+                rest_x();
+                begin("away");
+            }
+        }
+        var warm: number = Giant.warm_0;
+        if this.side == 0.0 {
+            Giant.doing_0 = stance();
+            Giant.x_0 = this.x;
+            Giant.y_0 = this.y;
+        } else {
+            Giant.doing_1 = stance();
+            Giant.x_1 = this.x;
+            Giant.y_1 = this.y;
+            warm = Giant.warm_1;
+        }
+        var shows: number = 1.0;
+        if this.doing == "away" { shows = 0.0; }
+        this.seen = lerp(this.seen, shows, 1.0 - exp(-12.0 * dt));
+        this.transform.position.x = this.x;
+        this.transform.position.y = this.y;
+        if this.doing == "stops" || this.doing == "wide" && t > 0.85 { this.transform.position.x = this.x + sin(t * 70.0) * 0.08; }
+        this.sprite.tint = Color(1.0, 1.0, 1.0, this.seen);
+        // Lying open, there is something to be seen in the middle of it.
+        var lit: number = 0.0;
+        if this.doing == "lies" && Giant.part == 2.0 && warm < EACH_HAND { lit = 1.0; }
+        this.light2d.intensity = lit * (0.9 + sin(Run.clock * 9.0) * 0.3) + warm * 0.12 * this.seen;
+        var clip: String = "fist";
+        if this.doing == "feels" { clip = "feels"; }
+        if this.doing == "wide" || this.doing == "claps" { clip = "flat"; }
+        if this.doing == "lies" && Giant.part >= 2.0 { clip = "open"; }
+        if clip != this.clip {
+            this.clip = clip;
+            Animation.play(this.entity, clip);
+        }
+    }
+}
+
+// The same hand, held out. It can be stood on: once to be caught by, then to
+// climb by, and after that for good, to be carried up by from the bottom of it all.
+script GiantPalm {
+    @export let side: number = 0.0;
+    var doing: String = "away";
+    var since: number = 0.0;
+    var y: number = 0.0;
+    var x: number = 0.0;
+    var vx: number = 0.0;
+    var vy: number = 0.0;
+    var held: number = 0.0;
+
+    fn start() {
+        this.x = this.transform.position.x;
+        this.y = this.transform.position.y;
+        if !Save.flag("warmed_giant", false) || Small.asleep || this.side > 0.0 { return; }
+        is_put(30.6, 83.0);
+        begin("lifts");
+    }
+
+    fn begin(doing: String) {
+        this.doing = doing;
+        this.since = 0.0;
+        this.held = 0.0;
+    }
+
+    fn is_put(x: number, y: number) {
+        this.x = x;
+        this.y = y;
+        this.vx = 0.0;
+        this.vy = 0.0;
+        this.transform.position.x = x;
+        this.transform.position.y = y;
+        Physics.set_velocity(this.entity, 0.0, 0.0);
+    }
+
+    fn goes() {
+        Giant.catching = false;
+        begin("away");
+        is_put(MID, -AWAY);
+    }
+
+    fn catches() {
+        Giant.catching = true;
+        is_put(clamp(Run.x, 30.0, 84.0), Run.y - 2.6);
+        Audio.play("audio/whump.wav", 0.5);
+        begin("catches");
+    }
+
+    fn holds_out() {
+        is_put(MID - 8.0 + this.side * 16.0, 70.0);
+        begin("steps");
+    }
+
+    fn stood_on() -> bool { return Run.grounded && abs(Run.x - this.transform.position.x) < 3.3 && abs(Run.y - 0.43 - this.transform.position.y) < 0.7; }
+
+    fn update(dt: number) {
+        if Run.leaving || this.doing == "away" { return; }
+        this.since += dt;
+        let t = this.since;
+        let p = this.transform.position;
+        var to_x: number = p.x;
+        var to_y: number = p.y;
+        var most: number = 9.0;
+        if this.doing == "catches" {
+            // Up to where it can be looked at; and then put back where it was.
+            var knee: number = 39.5;
+            var over: number = 77.6;
+            if p.x > MID { knee = 62.8; over = 70.6; }
+            if Giant.part == 3.0 { over += 1.0; }
+            most = 26.0;
+            if t < 1.0 && !stood_on() && this.held == 0.0 && this.vy < 0.5 {
+                // Under it, until it is on it. If it has got away, that is that.
+                most = 0.0;
+                if t > 0.9 || Run.grounded && t > 0.2 {
+                    goes();
+                    return;
+                }
+            }
+            else if p.y < over + 2.4 && this.held == 0.0 { to_y = over + 3.0; }
+            else {
+                this.held += dt;
+                if this.held > 0.5 {
+                    most = 11.0;
+                    to_x = knee;
+                    if abs(p.x - knee) < 0.6 { to_y = over - 0.9; }
+                }
+            }
+            let put_down = this.held > 0.5 && abs(p.x - knee) < 0.6 && p.y < over - 0.5;
+            let got_off = this.held > 0.0 && !stood_on() && Run.grounded;
+            if put_down || got_off || t > 6.5 || Run.out {
+                Giant.catching = false;
+                if Giant.part == 3.0 { holds_out(); } else { goes(); }
+                return;
+            }
+        } else if this.doing == "steps" {
+            // Held out, one up as the other goes down.
+            to_x = MID - 8.0 + this.side * 16.0;
+            to_y = 86.0 + sin(t * 0.8 + this.side * 3.14) * 5.5;
+        } else {
+            // It has nothing else to hold any more.
+            most = 10.0;
+            if stood_on() { this.held += dt; } else { this.held = 0.0; }
+            to_y = 83.95;
+            // By the hearth at the bottom, near enough to step on to.
+            if this.held <= 0.35 && Run.y < 60.0 { to_y = 25.0; }
+            // Up between the wall and the ledges, and out from under the shelf at the top.
+            to_x = 24.6;
+            if p.y > 64.0 { to_x = 30.6; }
+            if p.y > 74.0 && abs(p.x - to_x) > 1.0 && to_y > 74.0 { to_y = p.y; }
+        }
+        let much = 1.0 - exp(-7.0 * dt);
+        this.vx = lerp(this.vx, clamp((to_x - p.x) * 3.0, -most, most), much);
+        this.vy = lerp(this.vy, clamp((to_y - p.y) * 3.0, -most, most), much);
+        Physics.set_velocity(this.entity, this.vx, this.vy);
+        this.sprite.tint = Color(1.0, 1.0, 1.0, min(1.0, t * 5.0));
+    }
+
+    on Rekindled() { if Giant.part < 4.0 && this.doing != "away" { goes(); } }
+}
+
+// A piece of the lake.
+script GiantIce {
+    var doing: String = "away";
+    var since: number = 0.0;
+    var x: number = 0.0;
+    var fast: number = 0.0;
+    var after: number = 0.0;
+    var to_y: number = 0.0;
+
+    fn falls(x: number, after: number) {
+        if this.doing != "away" { return; }
+        this.x = x;
+        this.after = after;
+        this.since = 0.0;
+        this.to_y = Giant.ground;
+        this.doing = "hangs";
+        this.transform.position.x = x;
+        this.transform.position.y = ROOF - 0.5;
+        this.transform.rotation_z = 0.0;
+    }
+
+    fn update(dt: number) {
+        if this.doing == "away" { return; }
+        this.since += dt;
+        if this.doing == "gone" {
+            // Once what there is of it has been seen to fly.
+            if this.since < 0.7 { return; }
+            this.transform.position.y = ROOF;
+            this.doing = "away";
+            return;
+        }
+        let t = this.since - this.after;
+        if this.doing == "hangs" {
+            this.transform.position.x = this.x + sin(this.since * 64.0) * 0.07;
+            this.sprite.tint = Color(1.0, 1.0, 1.0, min(1.0, this.since * 4.0));
+            // What comes down first, so that it can be seen from under it.
+            if t > 0.0 && t < 0.8 && floor(t * 20.0) != floor((t - dt) * 20.0) {
+                let drip = World.find("giant-drip");
+                drip.transform.position.x = this.x;
+                drip.transform.position.y = Run.y + 7.0;
+                Effects.emit(drip, 2.0);
+            }
+            if t < 0.8 { return; }
+            this.doing = "falls";
+            this.fast = 6.0;
+            return;
+        }
+        this.fast = min(34.0, this.fast + dt * 60.0);
+        this.transform.position.y -= this.fast * dt;
+        let y = this.transform.position.y;
+        let hit = giant_hurts(this.x, y, 0.55, 1.0);
+        if !hit && y > this.to_y + 1.0 && y > 14.0 { return; }
+        Audio.play("audio/shatter.wav", 0.35);
+        Effects.emit(this.entity, 18.0);
+        this.doing = "gone";
+        this.since = 0.0;
+        this.sprite.tint = Color(1.0, 1.0, 1.0, 0.0);
+    }
+}
