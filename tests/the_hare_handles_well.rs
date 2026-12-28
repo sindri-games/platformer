@@ -513,3 +513,25 @@ fn a_gate_is_not_ice_and_says_what_it_waits_for() {
     hold(&mut run, DOWN, 2);
     assert!(run.shared("dash_ready") < 0.5);
 }
+
+#[test]
+fn a_stick_goes_the_way_it_is_pushed() {
+    // Up and down used to be the wrong way about, on every pad there is.
+    let dashed = |x: f32, up: f32| {
+        let mut run = frost(100.0, 21.43, all());
+        run.stick(x, up);
+        hold(&mut run, REST, 1);
+        let [from, floor] = run.hare();
+        hold(&mut run, Pad { dash: true, ..REST }, 8);
+        let [to, y] = run.hare();
+        [to - from, y - floor]
+    };
+    let up = dashed(0.0, 1.0);
+    assert!(up[1] > 1.0 && up[0].abs() < 0.3, "up went {up:?}");
+    let down = dashed(0.0, -1.0);
+    assert!(down[1] < 0.1, "down went {down:?}");
+    let right = dashed(1.0, 0.0);
+    assert!(right[0] > 1.0 && right[1] < 0.3, "right went {right:?}");
+    let left = dashed(-1.0, 0.0);
+    assert!(left[0] < -1.0, "left went {left:?}");
+}

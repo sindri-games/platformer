@@ -7,6 +7,8 @@ state Bed {
     // One while it is whole, two once it has come apart, three when it has
     // sewn itself to the room.
     var part: number = 1.0;
+    // How far the hare is let in under it, once it lies where it was made for.
+    var let_in: number = 0.0;
     // How warm it is by now, out of DRY in quilt.decay.
     var warm: number = 0.0;
     var floor_y: number = 0.0;

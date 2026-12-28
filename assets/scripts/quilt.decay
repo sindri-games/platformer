@@ -915,11 +915,14 @@ script Quilt {
         this.up = 0.0;
         Bed.round = 0.0;
         this.shown = min(1.0, this.shown + dt * 2.0);
-        let by = hare_within(this.x + 1.0, this.floor_y + 1.0, 2.6, 1.2) && Run.grounded && abs(Run.vx) < 0.5;
+        let by = hare_within(this.x - 0.2, this.floor_y + 1.0, 2.4, 1.2) && Run.grounded && abs(Run.vx) < 0.5;
         if !by {
             this.near = max(0.0, this.near - dt * 1.6);
+            Bed.let_in = max(0.0, Bed.let_in - dt * 6.0);
             return;
         }
+        // Up on the bed, and not on the floor behind it.
+        Bed.let_in = min(1.0, Bed.let_in + dt * 5.0);
         let was = this.near;
         this.near = min(1.0, this.near + dt * 1.6);
         if was >= 0.6 || this.near < 0.6 { return; }

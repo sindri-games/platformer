@@ -3993,7 +3993,12 @@
           "positive": "gamepad.dpad_up"
          }
         },
-        "gamepad.axis.left_y"
+        {
+         "axis": {
+          "negative": "gamepad.axis.left_y",
+          "positive": "gamepad.dpad_up"
+         }
+        }
        ]
       },
       {
@@ -8360,8 +8365,8 @@
    "name": "scenery-22",
    "transform_3d": {
     "position": [
-     166.0,
-     6.2,
+     168.0,
+     6.0,
      0.0
     ],
     "rotation": [
@@ -13920,11 +13925,13 @@
      "source": "scripts/look.decay",
      "script": "Look",
      "properties": {
-      "pages": 1,
+      "pages": 2,
       "key": "look_16_2",
       "after": "",
       "until": "",
-      "a0": ""
+      "a0": "SOMEBODY ROWED OUT",
+      "a1": "TO FETCH THEIR LAMP BACK.",
+      "b0": "THE WATER LEFT BEFORE THEY DID."
      }
     }
    }

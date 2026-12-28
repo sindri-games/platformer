@@ -510,6 +510,8 @@ def standing(level, words):
     elif kind == "keepsake":
         level.keepsakes.append(dict(x=float(rest[0]), y=float(rest[1]), kind=rest[2]))
     elif kind == "look":
+        if not any(len(w) > 1 and "=" not in w for w in rest[2:]):
+            raise ValueError(f"a look at {rest[0]} {rest[1]} that says nothing")
         when = dict(w.split("=") for w in rest[2:4] if "=" in w)
         level.looks.append(dict(at=num(0, 1), after=when.get("after", ""), until=when.get("until", ""), pages=[page.split("/") for page in " ".join(w for w in rest[2:] if "=" not in w).split("|")]))
     elif kind == "view":

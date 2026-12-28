@@ -14,7 +14,7 @@ use std::ops::{Deref, DerefMut};
 use std::path::{Path, PathBuf};
 
 use sindri_core::{EntityId, SaveDocument, SaveValue};
-use sindri_platform::{InputEvent, Key, MemorySaves, MouseButton};
+use sindri_platform::{GamepadAxis, InputEvent, Key, MemorySaves, MouseButton, PadId};
 use sindri_runtime::ProjectRun;
 
 use sim::{Found, Level, Pad};
@@ -209,6 +209,17 @@ impl Run {
         self.key(Key::X, pad.dash);
         self.key(Key::C, pad.flare);
         self.key(Key::V, pad.lantern);
+    }
+
+    /// Pushes the left stick of a pad, right and up being one, as hands would.
+    pub fn stick(&mut self, x: f32, up: f32) {
+        let pad = PadId(0);
+        self.input.apply(InputEvent::GamepadConnected(pad));
+        // A pad measures down.
+        for (axis, value) in [(GamepadAxis::LeftX, x), (GamepadAxis::LeftY, -up)] {
+            self.input
+                .apply(InputEvent::GamepadAxisMoved { pad, axis, value });
+        }
     }
 
     /// The scene being played.

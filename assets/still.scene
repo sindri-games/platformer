@@ -3993,7 +3993,12 @@
           "positive": "gamepad.dpad_up"
          }
         },
-        "gamepad.axis.left_y"
+        {
+         "axis": {
+          "negative": "gamepad.axis.left_y",
+          "positive": "gamepad.dpad_up"
+         }
+        }
        ]
       },
       {
@@ -9072,8 +9077,8 @@
    "name": "scenery-16",
    "transform_3d": {
     "position": [
-     167.0,
-     6.0,
+     168.0,
+     9.0,
      0.0
     ],
     "rotation": [
@@ -9199,7 +9204,7 @@
    "transform_3d": {
     "position": [
      176.0,
-     9.0,
+     12.0,
      0.0
     ],
     "rotation": [
@@ -9839,8 +9844,8 @@
    "name": "bird-0",
    "transform_3d": {
     "position": [
-     172.0,
-     9.0,
+     172.4,
+     12.0,
      0.0
     ],
     "rotation": [
@@ -9969,8 +9974,8 @@
    "name": "bird-1",
    "transform_3d": {
     "position": [
-     174.0,
-     9.0,
+     173.3,
+     12.0,
      0.0
     ],
     "rotation": [
@@ -12566,11 +12571,13 @@
      "source": "scripts/look.decay",
      "script": "Look",
      "properties": {
-      "pages": 1,
+      "pages": 2,
       "key": "look_15_5",
       "after": "",
       "until": "",
-      "a0": "S"
+      "a0": "THEY LENT OUT SKATES, FROM HERE.",
+      "b0": "ONE PAIR NEVER CAME BACK.",
+      "b1": "SOME NIGHTS IT CAN STILL BE HEARD."
      }
     }
    }
@@ -13385,8 +13392,8 @@
    "name": "small-4",
    "transform_3d": {
     "position": [
-     6.5,
-     10.0,
+     15.5,
+     8.0,
      0.0
     ],
     "rotation": [
@@ -13428,8 +13435,8 @@
    "name": "small-5",
    "transform_3d": {
     "position": [
-     164.5,
-     9.0,
+     133.5,
+     7.0,
      0.0
     ],
     "rotation": [
@@ -13446,7 +13453,7 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/small.png#grass-1",
+     "texture": "textures/small.png#grass-2",
      "size": [
       2,
       2
@@ -13469,92 +13476,6 @@
   {
    "id": "small-6",
    "name": "small-6",
-   "transform_3d": {
-    "position": [
-     168.5,
-     9.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/small.png#grass-1",
-     "size": [
-      2,
-      2
-     ],
-     "offset": [
-      0.0,
-      0.97
-     ],
-     "layer": 5,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "sway": 0.05
-    }
-   }
-  },
-  {
-   "id": "small-7",
-   "name": "small-7",
-   "transform_3d": {
-    "position": [
-     16.5,
-     8.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/small.png#grass-1",
-     "size": [
-      2,
-      2
-     ],
-     "offset": [
-      0.0,
-      0.97
-     ],
-     "layer": 5,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "sway": 0.05
-    }
-   }
-  },
-  {
-   "id": "small-8",
-   "name": "small-8",
    "transform_3d": {
     "position": [
      161.5,
@@ -13596,51 +13517,8 @@
    }
   },
   {
-   "id": "small-9",
-   "name": "small-9",
-   "transform_3d": {
-    "position": [
-     33.5,
-     1.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/small.png#grass-1",
-     "size": [
-      2,
-      2
-     ],
-     "offset": [
-      0.0,
-      0.97
-     ],
-     "layer": 5,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "sway": 0.05
-    }
-   }
-  },
-  {
-   "id": "small-10",
-   "name": "small-10",
+   "id": "small-7",
+   "name": "small-7",
    "transform_3d": {
     "position": [
      35.5,
@@ -13661,7 +13539,7 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/small.png#grass-2",
+     "texture": "textures/small.png#grass-1",
      "size": [
       2,
       2
