@@ -380,6 +380,63 @@ script Draught {
     }
 }
 
+// The last of the mountain's breath, that was shut in behind ice when it got up.
+// Once the ice is gone it goes the way it always went, home, and takes along
+// whatever is light enough. It is never shut in again. `Stream` in src/sim.rs
+// is the same, but for that.
+script Stream {
+    @export let half_w: number = 10.0;
+    @export let half_h: number = 3.0;
+    @export let way: number = -1.0;
+    @export let ice: String = "";
+    @export let key: String = "";
+    var out: bool = false;
+    var much: number = 0.0;
+    var told: number = 0.0;
+    var sounded: number = 0.0;
+
+    fn start() {
+        this.sprite.shader_params.w = 0.0;
+        if Save.flag(this.key, false) {
+            this.out = true;
+            this.much = 1.0;
+            let block = World.find(this.ice);
+            IceBody.on(block).gone = true;
+            block.transform.position.y -= AWAY;
+        }
+    }
+
+    fn update(dt: number) {
+        let p = this.transform.position;
+        if !this.out {
+            let block = IceBody.on(World.find(this.ice));
+            if !block.gone {
+                // It is still breathing, in there.
+                this.told -= dt;
+                if this.told <= 0.0 && hare_within(p.x - this.way * this.half_w, p.y, 14.0, 9.0) {
+                    this.told = 6.4;
+                    Audio.play("audio/sleeps.wav", 0.4);
+                }
+                return;
+            }
+            this.out = true;
+            Save.set_flag(this.key, true);
+            Audio.play("audio/rush.wav", 0.8);
+            Audio.play("audio/roar.wav", 0.35);
+            Run.shake = max(Run.shake, 0.8);
+        }
+        this.much = min(1.0, this.much + dt * 1.6);
+        this.sprite.shader_params.w = this.much;
+        this.sounded -= dt;
+        if !hare_within(p.x, p.y, this.half_w, this.half_h) { return; }
+        if this.sounded <= 0.0 {
+            this.sounded = 4.0;
+            Audio.play("audio/rush.wav", 0.35);
+        }
+        Hare.on(World.find("hare")).swept(this.way, p.y);
+    }
+}
+
 // What goes into the lantern: a flare that does what it is for gives back more
 // than it took, and an ember is one still alight in the snow. Four of these
 // mend one warmth, as `MEND` in hare.decay has it.

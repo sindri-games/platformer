@@ -361,3 +361,34 @@ fn what_there_is_to_know_is_only_for_whoever_looks() {
     look(&mut run);
     assert_eq!(page(&run), "THEY CAME PAST THE HOUSE ALL NIGHT.");
 }
+
+/// The breath that was left under the ice goes home, takes the hare along, and
+/// is not shut in again.
+#[test]
+fn what_was_shut_in_behind_the_ice_carries_the_hare_home() {
+    let found = Found { dash: true, ..ALL };
+    let mut run = Run::open_area("lay", [287.4, 36.43, 0.0, 0.0], found).unwrap();
+    run.set_board("Small.asleep", 1.0);
+    run.wait(1.0);
+    assert!(run.hare()[0] > 287.0, "nothing blows yet");
+    run.hold(Pad {
+        x: 1,
+        dash: true,
+        ..Pad::default()
+    });
+    run.wait(0.2);
+    run.hold(Pad::default());
+    let mut steps = 0;
+    while run.hare()[0] > 90.0 {
+        run.advance();
+        steps += 1;
+        assert!(steps < 60 * 14, "still at {:?}", run.hare());
+    }
+    run.wait(2.0);
+    let [x, y] = run.hare();
+    assert!(
+        x > 70.0 && (36.0..37.5).contains(&y),
+        "on the shelf: {x} {y}"
+    );
+    assert!(run.flag("stream_14_0"));
+}

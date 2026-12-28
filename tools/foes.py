@@ -17,13 +17,14 @@ LOOK = {  # kind: one frame's size, and its frames, by what it is doing
     "kite": ((24, 44), dict(fly=2)),
     "coat": ((44, 44), dict(hang=1, stir=2, hug=1, warm=1)),
     "goat": ((40, 34), dict(stand=1, paw=2, charge=2, skid=1)),
+    "hill": ((48, 34), dict(lie=1, wake=2, walk=4, curl=2)),
     "skates": ((26, 20), dict(glide=2, dip=1, leap=1)),
     "drop": ((12, 40), dict(swell=1, fall=1, stand=1)),
     "snuffer": ((26, 44), dict(hang=1, aim=1, clap=1, down=1)),
     "bellows": ((38, 26), dict(rest=1, draw=2, blow=2)),
     "pike": ((28, 52), dict(swim=2, leap=1)),
 }
-PACE = dict(wake=0.09, pant=0.22, walk=0.13, rush=0.06, over=0.18, lit=0.08, fly=0.09, swim=0.3, wash=0.35, creep=0.12, stir=0.1, paw=0.14, charge=0.1, glide=0.28, draw=0.4, blow=0.2)
+PACE = dict(curl=1.1, wake=0.09, pant=0.22, walk=0.13, rush=0.06, over=0.18, lit=0.08, fly=0.09, swim=0.3, wash=0.35, creep=0.12, stir=0.1, paw=0.14, charge=0.1, glide=0.28, draw=0.4, blow=0.2)
 
 
 def heap(doing, i):
@@ -51,6 +52,59 @@ def heap(doing, i):
     if doing != "wake":  # its tongue is out
         rect(image, 18, round(cy) + 2, 2, 3, rgb("5b8fd8"))
     return outline(image, D)
+
+
+def hill(doing, i):
+    """A hill with a hare's idea of how big a hill is. What is up on it is grass, and what is under that is rock."""
+    image = blank(48, 34)
+    rock = [rgb(c) for c in ("191a24", "262633", "353442", "474553")]
+    moss = [rgb(c) for c in ("2c3f2a", "42592f", "63793a", "8a9a4c")]
+    up = dict(lie=0, wake=2 + i * 3, walk=6 + (i % 2), curl=0)[doing]
+    lean = dict(lie=0, wake=0, walk=2, curl=-2)[doing]
+    tops = {}
+    for x in range(3, 45):
+        u = (x - 3) / 41
+        back = math.sin(u * math.pi) ** 0.62 * (19 if doing != "curl" else 16)
+        head = (3 + up * 0.5) * math.exp(-(((x - 36) / 6.5) ** 2))  # it is only a bump, until it looks up
+        tops[x] = back + head + (1.3 * math.sin(x * 1.1) + 0.9 * math.sin(x * 2.7 + 1)) * 0.6
+    foot = 33 - up
+    for x, tall in tops.items():
+        for k in range(math.ceil(tall)):
+            y = foot - k
+            depth = tall - k
+            if depth < 3.4 + 1.4 * math.sin(x * 0.9):
+                tone = moss[3 if depth < 1.2 and x % 3 else 2 if depth < 2.4 else 1 if depth < 3.6 else 0]
+            else:
+                chip = math.sin(x * 0.55 + (y // 4) * 2.1) + math.sin(y * 0.8 + x * 0.15)
+                tone = rock[3 if chip > 1.25 and depth < 11 else 2 if chip > 0.2 else 1]
+                if k < 3:
+                    tone = rock[0]
+            put(image, x, y, tone)
+    for x in range(5, 44, 4):  # what grows on it
+        high = foot - math.ceil(tops[x])
+        for j in range(1 + (x * 7) % 3):
+            put(image, x + lean * j // 3, high - j, moss[3 if j else 2])
+    if up:  # four feet, like four stones
+        for n, x in enumerate((8, 16, 29, 37)):
+            step = (1 if (n + i) % 2 else -1) if doing == "walk" else 0
+            lifted = 2 if doing == "walk" and (n + i) % 4 == 0 else 0
+            rect(image, x + step, foot - 1, 6, 34 - foot - lifted, rock[1])
+            rect(image, x + step + 1, foot - 1, 3, max(1, 32 - foot - lifted), rock[2])
+    high = foot - 12
+    if doing in ("wake", "walk"):  # the same eyes as the big one, and as cold
+        for x in (32, 39):
+            tall = 1 if doing == "wake" and i == 0 else 3
+            rect(image, x - 1, high - 1, 5, tall + 2, rock[0])
+            rect(image, x, high, 3, tall, rgb("8fc4e8"))
+            rect(image, x + 1, high, 2, max(1, tall - 1), rgb("eaf8ff"))
+    elif doing == "curl":  # shut, and pleased about it
+        for x in (31, 38):
+            rect(image, x, high + 2, 4, 1, rock[0])
+            put(image, x - 1, high + 1, rock[0])
+            put(image, x + 4, high + 1, rock[0])
+        if i:
+            rect(image, 20, foot - math.ceil(tops[20]) - 1, 3, 1, moss[3])
+    return outline(image, rgb("0f1018"))
 
 
 def hanger(doing, _):
@@ -414,7 +468,7 @@ def bellows(doing, i):
     return outline(image, rgb("21172a"))
 
 
-DRAWN = dict(skates=skates, drop=drop, snuffer=snuffer, bellows=bellows, cat=cat, kite=kite, coat=coat, goat=goat, heap=heap, hanger=hanger, clinker=clinker, sack=sack, owl=owl, pike=pike)
+DRAWN = dict(hill=hill, skates=skates, drop=drop, snuffer=snuffer, bellows=bellows, cat=cat, kite=kite, coat=coat, goat=goat, heap=heap, hanger=hanger, clinker=clinker, sack=sack, owl=owl, pike=pike)
 
 
 def names(kind):

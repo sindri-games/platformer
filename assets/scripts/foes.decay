@@ -925,6 +925,102 @@ script Goat {
     }
 }
 
+// A small hill, where a big one slept. It lies as that did until something warm
+// goes by, and then it gets up and comes along: it only wants to lie by it. It
+// is very cold. Given a flare it curls up where it is and sleeps, and asleep or
+// not its back is all moss, and as good as a bell to land on.
+script Hill {
+    // How far it will go from where it lies.
+    @export let range: number = 6.0;
+    var home: Vec2 = Vec2(0.0, 0.0);
+    var doing: String = "lie";
+    var since: number = 0.0;
+    var facing: number = 1.0;
+    var given: number = 0.0;
+
+    fn start() {
+        this.home = Vec2(this.transform.position.x, this.transform.position.y);
+        this.light2d.intensity = 0.0;
+    }
+
+    fn begin(doing: String) {
+        this.doing = doing;
+        this.since = 0.0;
+        Animation.play(this.entity, doing);
+    }
+
+    fn update(dt: number) {
+        if Small.asleep { return; }
+        this.since += dt;
+        let t = this.since;
+        let x = this.transform.position.x;
+        let off = Run.x - x;
+        let there = !Run.out && abs(Run.y - this.home.y - 0.8) < 4.0 && abs(Run.x - this.home.x) < this.range + 3.0;
+        var deep: number = 0.02;
+        var now = x;
+        if this.doing == "lie" {
+            deep = 0.05;
+            if t > 0.8 && there && abs(off) < 5.0 {
+                Audio.play("audio/tread.wav", 0.25);
+                Effects.emit(this.entity, 6.0);
+                begin("wake");
+            }
+        } else if this.doing == "wake" {
+            // Two eyes, and it has not decided yet.
+            if t >= 0.9 { begin("walk"); }
+        } else if this.doing == "walk" {
+            var to = this.home.x;
+            var pace: number = 1.7;
+            if there { to = Run.x; pace = 2.7; }
+            if abs(to - x) > 0.15 {
+                this.facing = sign(to - x);
+                now = clamp(x + this.facing * pace * dt, this.home.x - this.range, this.home.x + this.range);
+            } else if !there {
+                begin("lie");
+            }
+            if floor(t * 1.9) != floor((t - dt) * 1.9) && abs(off) < 14.0 {
+                Audio.play("audio/tread.wav", 0.14);
+                Effects.emit(this.entity, 2.0);
+            }
+        } else {
+            deep = 0.05;
+            if t > 11.0 && this.given <= 0.02 { begin("lie"); }
+        }
+        this.transform.position.x = now;
+        this.transform.scale.x = this.facing;
+        this.transform.scale.y = 1.0 + sin(Run.clock * 1.5 + this.home.x) * deep;
+        if this.doing != "curl" || t > 9.0 { this.given = max(0.0, this.given - dt * 0.5); }
+        this.light2d.intensity = this.given * 0.9;
+        this.sprite.color_offset = Color(this.given * 0.16, this.given * 0.07, 0.0, 0.0);
+
+        let y = this.home.y + 0.85;
+        if this.doing != "curl" && flared(now, y, 1.1, 0.8) {
+            Hare.on(World.find("hare")).off_the_flare(0.0);
+            gives_back(now, y, OF_A_FOE);
+            Audio.play("audio/warmed.wav", 0.5);
+            Audio.play("audio/sleeps.wav", 0.35);
+            Effects.emit(this.entity, 18.0);
+            this.given = 1.0;
+            begin("curl");
+            return;
+        }
+        if !hare_within(now, y, 1.05, 0.75) || Run.home || Run.dashing { return; }
+        if Run.vy < 0.5 && Run.y > y + 0.55 {
+            Hare.on(World.find("hare")).thrown(15.0, 20.0);
+            Audio.play("audio/whump.wav", 0.4);
+            Effects.emit(this.entity, 8.0);
+            return;
+        }
+        if this.doing == "walk" && !Run.spared { Hare.on(World.find("hare")).knocked(now); }
+    }
+
+    on Rekindled() {
+        this.transform.position.x = this.home.x;
+        this.given = 0.0;
+        begin("lie");
+    }
+}
+
 // Some are not about until something else has been found: nobody hunts in the
 // wood the first time through it.
 script Later {

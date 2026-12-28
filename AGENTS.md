@@ -71,7 +71,8 @@ how it is made.
 - **Where a place is has to make sense.** `at` in `levels/*.txt` puts them all in
   one world. What has land over it is underground and has a roof; what has a sky
   has nothing over it. README.md says how they lie. When a place, a gate, a
-  power or a fight moves, move it in `tools/worldmap/page.py` too, and run it:
+  power or a fight moves, or there is a new one, or something new to find or a
+  new way through, it goes into `tools/worldmap/page.py` in the same change, and run it:
   that is the map at `/map`, and nothing of it may load before the warning on it
   has been accepted.
 - A way that shuts behind the hare has a fire near it, and a way out that needs
@@ -81,6 +82,10 @@ how it is made.
   that says why, mostly `|`, a cliff under a frozen fall that nothing can hold on
   to, and where there is only sky there is no wall. `cargo run --release --bin solve -- tops`
   looks for ways out over the top of an area and should print nothing.
+- **Nobody walks the same long way twice.** Where a new power sends the hare back
+  the way it came, that power opens a quicker way there: the breath over Where It
+  Lay, `stream` in `levels/*.txt`. And no wall it has to climb takes more than a
+  jump, unless it is a gate and in `gates.txt`.
 - Where It Lay is a place, not a dream: the bed of the mountain, wet, dark and
   green under the same night as everywhere else.
 - What is far away keeps still. The strips of a sky give a little up and down

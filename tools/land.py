@@ -400,6 +400,12 @@ def hollows(level):
             shut = np.array([level.rows[level.height - y - h + r][step] in "#%|" or (step, y + h - 1 - r) in inside or (edge, y + h - 1 - r) in barred for r in range(h)]).repeat(TILE)
             far = xs if side < 0 else pw - 1 - xs
             there[(far < bite[:, None]) & ~shut[:, None], 3] = 0
+        # And so it has where there is nothing under it.
+        under = level.rows[level.height - y] if y else ""
+        torn = np.random.default_rng(x * 100 + y)
+        bite = 2 + smooth_noise(torn, pw, 24) * 14 + smooth_noise(torn, pw, 7) * 7
+        free = np.array([y > 0 and under[a] not in "#%|=-~^" and (a, y - 1) not in inside and not any(c <= a < c + e and d <= y - 1 < d + f for c, d, e, f in level.rooms) for a in range(x, x + w)]).repeat(TILE)
+        there[((ph - 1 - ys) < bite[None, :]) & free[None, :], 3] = 0
     seen = image[..., 3].copy()
     for m in level.meets:
         turn((image,), hollows, level, m)

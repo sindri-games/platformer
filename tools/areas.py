@@ -185,7 +185,7 @@ def hanging(x, y, texture, w, h, layer, oy, who, **more):
 def area_scene(level, areas):
     region, w, h, n = level.region, level.width, level.height, level.number
     dug = bool(level.rooms) or region in UNDER or level.slug in ("crossing", "mill")
-    outdoors = h + (0 if region in ("bellwood", *UNDER) or any(way_to(level, m)["side"] == "top" for m in level.meets) else 12 if region in ("frostwood", "peak") else 24)
+    outdoors = h + (0 if region in ("bellwood", *UNDER) or any(e["side"] == "top" for e in level.exits) else 12 if region in ("frostwood", "peak") else 24)
     # The hare is first, so that everything else sees where it is this step.
     out = [*hare(level), camera([w, outdoors])]
     out[-1]["components"]["sindri.camera"]["vertical_size"] = 13
@@ -252,6 +252,9 @@ def small_one(i, f):
         return [thing(name, {**look, **blast, **script("foes", "Bellows", way=more[0], reach=more[1])}, x, y)]
     if kind == "cat":
         return [thing(name, {**look, **shards, **script("foes", "Cat", left=more[0], right=more[1])}, x, y)]
+    if kind == "hill":
+        moss = flecks("speck-puff", max=60, speed=2.4, lifetime=0.7, direction=90, spread=150, shape="box", shape_size=[2, 0.2], gravity=[0, -6], size=0.2, size_end=0.1, colors=[[0.45, 0.6, 0.35, 1], [0.3, 0.4, 0.25, 0]])
+        return [thing(name, {**look, **moss, **light(WARM, 0, 4.5, 0.6), **script("foes", "Hill", range=more[0])}, x, y)]
     if kind == "goat":
         snow = flecks("speck-puff", max=60, speed=4, lifetime=0.6, direction=90, spread=130, offset=[0, 0.3], gravity=[0, -5], size=0.3, size_end=0.1, colors=DUST)
         return [thing(name, {**look, **snow, **script("foes", "Goat", left=more[0], right=more[1])}, x, y)]
@@ -570,6 +573,11 @@ def meetings(level):
 def on_the_mountain(level):
     """What it does in its sleep, who has come along to help, and what is to be seen from the top of it."""
     out = []
+    for i, s in enumerate(level.streams):
+        x, y, w, h = s["box"]
+        out.append(thing(f"stream-{i}", {**sprite("white.png", w, h, 3, unlit=True, shader="shaders/stream.wgsl", shader_params=[w, h, s["way"], 0]), **script("things", "Stream", half_w=w / 2, half_h=h / 2, way=s["way"], ice=f"ice-{s['ice']}", key=f"stream_{level.number}_{i}")}, x + w / 2, y + h / 2))
+        gx, gy, gw, gh = level.ice[s["ice"]][0]
+        out.append(thing(f"stream-{i}-glow", light(WARM, 1.0, 5.0, 0.5), gx + gw / 2 - s["way"] * (gw / 2 + 1), gy + gh / 2))
     for i, s in enumerate(level.sighs):
         x, y, w, h = s["box"]
         out.append(thing(f"sigh-{i}", {**sprite("white.png", w, h, 3, unlit=True, shader="shaders/draught.wgsl", shader_params=[w, h, 0, 1]), **script("peak", "Sigh", half_w=w / 2, half_h=h / 2, phase=s["phase"]),

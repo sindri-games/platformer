@@ -91,7 +91,7 @@ def goes(f):
         return more[0], more[1]
     if f["kind"] == "bellows":
         return min(x, x + more[0] * more[1]), max(x, x + more[0] * more[1])
-    reach = more[0] if f["kind"] in ("heap", "clinker", "sack", "snuffer", "mirrored", "kite") else 1
+    reach = more[0] if f["kind"] in ("heap", "clinker", "sack", "snuffer", "mirrored", "kite", "hill") else 1
     return x - reach, x + reach
 
 
