@@ -714,6 +714,8 @@ script Gift {
     @export let kind: number = 0.0;
     var home_y: number = 0.0;
     var got: bool = false;
+    // How far something has pulled it down: `digger.decay`.
+    var sunk: number = 0.0;
 
     fn start() {
         this.home_y = this.transform.position.y;
@@ -725,8 +727,8 @@ script Gift {
     fn update(dt: number) {
         if this.got { return; }
         let p = this.transform.position;
-        this.transform.position.y = this.home_y + sin(Run.clock * 2.2) * 0.1;
-        if !hare_within(p.x, this.home_y, 0.4, 0.8) { return; }
+        this.transform.position.y = this.home_y + sin(Run.clock * 2.2) * 0.1 - this.sunk;
+        if this.sunk > 0.05 || !hare_within(p.x, this.home_y, 0.4, 0.8) { return; }
         this.got = true;
         Save.set_flag(gift_key(this.kind), true);
         if this.kind == 0.0 { Run.can_dash = true; }

@@ -471,6 +471,9 @@ def grows(level):
         out.append(thing(f"great-bloom-{i}", {**sprite("great-bloom.png#look-2", 6, 6, -6, tint=[0.66, 0.70, 0.62, 1], **SEASON), **clips("look-2", **{f"look-{k}": ([f"look-{k}"], 1) for k in range(5)}), **script("buried", "GreatBloom", number=i, phase=(i * 0.37) % 1)}, x, y))
     rng = np.random.default_rng(6100 + level.number)
     taken = [(s["x"], s["y"], 1.5) for s in level.scenery] + [(x, y, 1.4) for x, y in level.braziers] + [(g["x"], g["y"], 1.8) for g in level.gifts] + [(*f["at"], 1.4) for f in level.small] + [(*k["at"], 0.9) for k in level.looks]
+    if level.digger:  # nothing to hide behind, for either of them
+        left, right = level.digger["ends"]
+        taken.append(((left + right) / 2, level.digger["at"][1], (right - left) / 2 - 2))
     last = -9
     for r in range(1, level.height):
         for c in range(level.width):

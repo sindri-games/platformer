@@ -98,6 +98,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | crow | 26×22 | 7 × 1: sit, peck, doze, fly-0 to 3 | frames | First Frost, The Crossing, The Icebound Mill, The Keeper's House, 6 more | **by hand**  |
 | curl | 28×24 | 5 × 1: ball, peek, walk-0 to 1, lie | frames | The Buried Wood |  |
 | dead-coal | 20×20 | 2 × 1: dead, lit | frames | Cold Works | **by hand**  |
+| digger | 96×80 | 6 × 1: out-0 to 1, burst, daze, sits-0 to 1 | frames | The Buried Wood |  |
 | dog | 64×48 | 24 × 3: 72 of them, named in assets/textures | frames | The Icebound Mill, The Last Hearth, Hearthwick | **by hand**  |
 | drop | 12×40 | 3 × 1: swell-0, fall-0, stand-0 | frames | The Long Drip | **by hand**  |
 | embers | 56×24 | 7 × 1: cold, lit-0 to 2, blue-0 to 2 | frames | Cold Works | **by hand**  |
@@ -358,6 +359,8 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | crack-roots-2x3 | 32×48 | 1 | frames | The Bell Wood | **by hand**  |
 | cup | 24×16 | 1 | frames | First Frost, Glass Hollow, The Long Drip, Cold Works, 4 more | **by hand**  |
 | deep-dark | 16×64 | 1 | frames | The Lamp Road |  |
+| digger-mound | 48×16 | 1 | frames | The Buried Wood |  |
+| digger-ring | 64×64 | 1 | frames | The Buried Wood |  |
 | dog-eyes | 16×9 | 1 | frames | The Icebound Mill | **by hand**  |
 | dog-post | 16×18 | 1 | frames | The Icebound Mill | **by hand**  |
 | dog-post-top | 16×26 | 1 | frames | The Icebound Mill | **by hand**  |

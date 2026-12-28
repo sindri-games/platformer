@@ -81,6 +81,7 @@ STARTS = (
     ("THE STOKER", "works", 1, 6, 15, 4, 4),
     ("THE TOP OF THE GORGE", "gorge", 1, 8, 21, 6, 8),
     ("THE BURIED WOOD", "buried", 0, 8, 21, 6, 8),
+    ("THE DIGGER", "buried", (152.0, 4, "buried", 5), 8, 21, 6, 8),
     ("THE LAST CLIMB", "peak", 0, 9, 30, 7, 8),
     ("NEAR THE LAST HEARTH", "peak", 3, 9, 30, 7, 8),
 )

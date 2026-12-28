@@ -28,6 +28,8 @@ state Wood {
     // How much of it has turned, and since when it has known.
     var turned: number = 0.0;
     var since: number = 99.0;
+    // How far up whoever stands still has been taken hold of; under nought is not at all.
+    var held: number = -1.0;
 }
 
 // A bed of it, by the middle: solid, but for whoever is under.
@@ -289,6 +291,7 @@ script Tendrils {
     var fades: number = 0.0;
 
     fn update(dt: number) {
+        Wood.held = this.up;
         let moved = abs(Run.x - this.at_x) > 0.12 || abs(Run.y - this.at_y) > 0.12;
         if moved || Run.out || Run.under || !Run.grounded || Wood.turned > 0.1 {
             if this.up >= 0.0 {

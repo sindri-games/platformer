@@ -60,7 +60,7 @@ fn five_quick_taps_on_the_name_and_no_fewer() {
 }
 
 /// Where each leaves the hare, how many gifts it has there and how many hearts.
-const STARTS: [(&str, usize, usize); 15] = [
+const STARTS: [(&str, usize, usize); 16] = [
     ("road", 0, 1),
     ("watch", 0, 6),
     ("mill", 1, 6),
@@ -73,6 +73,7 @@ const STARTS: [(&str, usize, usize); 15] = [
     ("works", 5, 15),
     ("works", 6, 15),
     ("gorge", 8, 21),
+    ("buried", 8, 21),
     ("buried", 8, 21),
     ("peak", 9, 30),
     ("peak", 9, 30),
@@ -134,7 +135,7 @@ fn it_starts_at_each_of_the_middle_ones() {
 
 #[test]
 fn it_starts_at_each_of_the_late_ones() {
-    starts(10..15);
+    starts(10..16);
 }
 
 #[test]

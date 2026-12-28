@@ -77,6 +77,7 @@ mountain has stood, each FROM TO Y, trodden down to ice.
                                             up; on the floor; `/` starts a line, up to three, and `|` a page, up to three
     view X Y WIDTH HEIGHT SIZE [UP]         how much is seen from here, in tiles from top to bottom
     dog yard X Y LEFT RIGHT POST            the miller's dog, as far as it goes, and what it is tied to; `dog hearth X Y` once home
+    digger X Y LEFT RIGHT                   what listens under a wood, and how far along it goes
     snowman X Y LEFT RIGHT                  what three children made, and as far along its bit of road as it goes
     school LEFT RIGHT X Y FREE TIED         the classroom, wall to wall, and its floor; by the middle, where the bell comes down into it; the
                                             desk that is nobody's; and how high the bell is tied. Whoever is there sits at the desks
@@ -229,6 +230,7 @@ class Level:
     sifts: list = field(default_factory=list)
     dog: dict = None
     snowman: dict = None
+    digger: dict = None
     school: dict = None
     older: tuple = None
     strayed: list = field(default_factory=list)
@@ -583,6 +585,8 @@ def standing(level, words):
         level.views.append(dict(box=num(0, 1, 2, 3), size=float(rest[4]), up=float(rest[5]) if len(rest) > 5 else 0.0))
     elif kind == "dog":
         level.dog = dict(at=num(1, 2), ends=num(3, 4) if rest[0] == "yard" else None, post=float(rest[5]) if rest[0] == "yard" else 0.0)
+    elif kind == "digger":
+        level.digger = dict(at=num(0, 1), ends=num(2, 3))
     elif kind == "snowman":
         level.snowman = dict(at=num(0, 1), ends=num(2, 3))
     elif kind == "school":
