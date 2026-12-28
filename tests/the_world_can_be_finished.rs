@@ -5,7 +5,7 @@
 //! fails after a change to `hare.decay` or to an area, solve again: a way will
 //! be found, or the game can no longer be finished.
 
-use platformer::{AREAS, area, project, solver::Visit};
+use tinderfoot::{AREAS, area, project, solver::Visit};
 
 fn journey() -> Vec<Visit> {
     let text = std::fs::read_to_string(project().join("tests/routes/journey.txt")).unwrap();

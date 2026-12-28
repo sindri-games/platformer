@@ -1,9 +1,9 @@
 //! What lies round the areas, used as a person uses it: by pressing the
 //! buttons that are drawn.
 
-use platformer::Run;
-use platformer::sim::{Found, Pad};
 use sindri_platform::Key;
+use tinderfoot::sim::{Found, Pad};
+use tinderfoot::{AREAS, Run};
 
 fn tap(run: &mut Run, key: Key) {
     run.key(key, true);
@@ -43,6 +43,41 @@ fn play_starts_the_game_and_pausing_finds_it_as_it_was() {
 }
 
 #[test]
+fn every_area_can_be_left_for_the_pause_screen_and_come_back_to() {
+    let found = Found {
+        flare: true,
+        dash: true,
+        claws: true,
+        ..Found::default()
+    };
+    for slug in AREAS {
+        let level = tinderfoot::area(slug);
+        // By a fire, and in the peak not where the last of it is.
+        let [x, y] = match slug {
+            "peak" => [92.5, 25.5],
+            "gorge" => [14.0, 28.0],
+            "road" => [124.5, 12.5],
+            "bells" => [20.5, 19.5],
+            "watch" => [50.5, 49.5],
+            "undercroft" => [24.5, 8.5],
+            "lay" => [70.5, 36.5],
+            "still" => [8.5, 10.5],
+            "school" => [38.5, 30.5],
+            _ => level.start.or(level.hearth).expect(slug),
+        };
+        let mut run = Run::open_area(slug, [x, y.floor() + 0.43, 0.0, 0.0], found).unwrap();
+        run.wait(0.5);
+        for _ in 0..2 {
+            tap(&mut run, Key::Escape);
+            assert_eq!(run.scene(), "pause.scene", "{slug}");
+            run.press("resume");
+            run.wait(0.5);
+            assert_eq!(run.scene(), format!("{slug}.scene"));
+        }
+    }
+}
+
+#[test]
 fn the_map_opens_from_play_and_from_the_pause_screen() {
     let mut run = new_game();
     run.wait(0.5);
@@ -74,10 +109,10 @@ fn settings_are_kept() {
 fn a_game_left_is_taken_up_at_its_last_fire_and_a_new_one_asks_twice() {
     let rested = |run: &Run| run.session.saves().number("rest_area", 0.0);
     // Through the house, to the first brazier of all.
-    let route = std::fs::read_to_string(platformer::project().join("tests/routes/visit-1.txt"));
+    let route = std::fs::read_to_string(tinderfoot::project().join("tests/routes/visit-1.txt"));
     let mut run = new_game();
     assert!(rested(&run) < 0.5, "nothing rested at yet");
-    'play: for (steps, pad) in platformer::solver::read(&route.unwrap()) {
+    'play: for (steps, pad) in tinderfoot::solver::read(&route.unwrap()) {
         for _ in 0..steps {
             run.hold(pad);
             run.advance();

@@ -2,9 +2,9 @@
 //! bell goes is what the board says, and somebody who has read that can get
 //! them home.
 
-use platformer::Run;
-use platformer::sim::{Found, Pad};
 use sindri_core::SaveValue;
+use tinderfoot::Run;
+use tinderfoot::sim::{Found, Pad};
 
 const FLOOR: f32 = 32.0;
 const LEFT: f32 = 58.0;

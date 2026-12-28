@@ -248,6 +248,8 @@ script Hare {
         if Save.flag("found_great", false) { Run.can_great = true; }
         if Save.flag("found_hook", false) { Run.can_hook = true; }
         Hook.on = false;
+        // Until it says so itself: the hare is the first to run, here and after a pause.
+        Span.across = false;
         Run.flare_half = PLAIN_HALF;
         if Save.flag("kindled_flare", false) { Run.flare_half = KINDLED_HALF; }
         if great_fires() >= 7.0 { Run.called = true; }
@@ -1302,7 +1304,7 @@ script Hare {
     }
 
     fn lose_warmth() {
-        Run.warmth -= 1.0;
+        if !Workshop.safe { Run.warmth -= 1.0; }
         Run.hurts += 1.0;
         Save.set_number("hurts", Save.number("hurts", 0.0) + 1.0);
         Audio.play("audio/out.wav", 0.5);

@@ -1,9 +1,9 @@
 //! The stoker of the old works, met by somebody who watches it: it throws dead
 //! coal, and what is lit goes back in at its door.
 
-use platformer::Run;
-use platformer::sim::{Found, Pad};
 use sindri_core::SaveValue;
+use tinderfoot::Run;
+use tinderfoot::sim::{Found, Pad};
 
 /// The furnace room, from the shaft at its far end to the way in.
 const ROOM: [f32; 2] = [46.0, 86.0];

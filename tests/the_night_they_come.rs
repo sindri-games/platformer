@@ -1,9 +1,9 @@
 //! The fourth great hearth, whichever it is: who comes to it, what they do, and
 //! what is there when they have done it.
 
-use platformer::Run;
-use platformer::sim::{Found, Pad};
 use sindri_core::SaveValue;
+use tinderfoot::Run;
+use tinderfoot::sim::{Found, Pad};
 
 fn found() -> Found {
     Found {
@@ -15,7 +15,7 @@ fn found() -> Found {
 
 /// A little to the left of the hearth of a place, with so many of the others lit.
 fn by_the_hearth(area: &str, others: usize, before: &[&str]) -> Run {
-    let level = platformer::area(area);
+    let level = tinderfoot::area(area);
     let [x, y] = level.hearth.expect("a hearth");
     let mut run =
         Run::open_area(area, [x - 1.6, y.floor() + 0.43, 0.0, 0.0], found()).expect("a run");
@@ -38,7 +38,7 @@ fn by_the_hearth(area: &str, others: usize, before: &[&str]) -> Run {
 }
 
 fn lit(run: &Run, area: &str) -> bool {
-    run.flag(&format!("hearth_{}", platformer::area(area).number))
+    run.flag(&format!("hearth_{}", tinderfoot::area(area).number))
 }
 
 fn night(run: &Run, name: &str) -> f32 {

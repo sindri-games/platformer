@@ -124,7 +124,7 @@ or with a wall once the hare has claws.
 
 ## How it lies
 
-There is a map of it at <https://sindri-games.github.io/platformer/map/>, behind
+There is a map of it at <https://sindri-games.github.io/tinderfoot/map/>, behind
 a warning, because it gives everything away.
 
 Along the top, under the sky, from the west: the keeper's house, the Lamp Road,

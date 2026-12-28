@@ -1,8 +1,8 @@
 //! What is in the hare's lantern: what fills it, and what it is for.
 
-use platformer::Run;
-use platformer::sim::{Found, Pad};
 use sindri_core::SaveValue::Number;
+use tinderfoot::Run;
+use tinderfoot::sim::{Found, Pad};
 
 const STILL: Pad = Pad {
     x: 0,

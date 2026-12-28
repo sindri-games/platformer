@@ -1,9 +1,9 @@
 //! The miller's dog, met by somebody who watches it: every attack is told
 //! before it comes, and can be got out of the way of by moving and jumping.
 
-use platformer::Run;
-use platformer::sim::{Found, Pad};
 use sindri_core::SaveValue;
+use tinderfoot::Run;
+use tinderfoot::sim::{Found, Pad};
 
 /// The yard's floor, from the ice at the way in to the edge of the pond.
 const YARD: [f32; 2] = [17.0, 42.0];

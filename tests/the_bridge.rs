@@ -1,9 +1,9 @@
 //! The bridge under the road. It throws itself over, and somebody who has seen
 //! that a few times can get across it, swing to what it holds on by, and help
 //! it to the other side.
-use platformer::Run;
-use platformer::sim::{Found, Pad};
 use sindri_core::SaveValue;
+use tinderfoot::Run;
+use tinderfoot::sim::{Found, Pad};
 
 fn at_the_bridge(x: f64, hook: bool) -> Run {
     let found = Found {

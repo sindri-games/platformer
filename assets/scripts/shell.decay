@@ -35,6 +35,7 @@
 //   volume_music, volume_effects  0 to 1
 //   reduced_motion                no shaking
 //   one_world                     saved since there was only the one game
+//   workshop                      begun from the workshop, so there is nothing in it to lose
 state Shell {
     var song: number = 0.0;
     // Settings was opened from the pause screen; the map, from a hearth.
@@ -232,6 +233,11 @@ script Title {
         let wide = min(1.62, Viewport.aspect * 1.86);
         World.find("logo").transform.scale = Vec3(wide, wide * 0.1445, 1.0);
         if Touch.count > 0.0 { Run.touch = true; }
+        if asks_for_the_workshop(dt) {
+            Workshop.from_pause = false;
+            Scene.restart("workshop.scene");
+            return;
+        }
         if chosen("play") {
             begin();
             return;
@@ -242,15 +248,7 @@ script Title {
                 Ui.set_text(World.find("new-label"), "SURE? AGAIN TO START OVER");
                 return;
             }
-            // Everything but how it is set up.
-            let music = Save.number("volume_music", 0.7);
-            let effects = Save.number("volume_effects", 0.9);
-            let calm = Save.flag("reduced_motion", false);
-            Save.clear();
-            Save.set_number("volume_music", music);
-            Save.set_number("volume_effects", effects);
-            Save.set_flag("reduced_motion", calm);
-            Save.set_flag("one_world", true);
+            clear_the_game();
             begin();
             return;
         }
@@ -262,30 +260,51 @@ script Title {
     }
 
     fn begin() {
-        Run.can_flare = false;
-        Run.flares = 0.0;
-        Run.can_dash = false;
-        Run.can_claws = false;
-        Run.can_spark = false;
-        Run.can_coat = false;
-        Run.can_blue = false;
-        Run.can_throw = false;
-        Run.can_great = false;
-        Run.can_hook = false;
-        Run.fire_most = 12.0;
-        Run.called = false;
-        Run.undrawn = false;
-        Run.warmth = 0.0;
-        Run.fire = Run.fire_most;
-        Run.mending = 0.0;
-        Run.time = 0.0;
+        empty_handed();
         to_the_last_fire();
-        // Nothing of a place is here, whatever was left to get here.
-        Ashes.begun = false;
-        still_cold();
-        if !Ashes.flame { forget_the_way(); }
-        arrive();
+        set_out();
     }
+}
+
+// Everything that is saved, but for how it is set up.
+shared fn clear_the_game() {
+    let music = Save.number("volume_music", 0.7);
+    let effects = Save.number("volume_effects", 0.9);
+    let calm = Save.flag("reduced_motion", false);
+    Save.clear();
+    Save.set_number("volume_music", music);
+    Save.set_number("volume_effects", effects);
+    Save.set_flag("reduced_motion", calm);
+    Save.set_flag("one_world", true);
+}
+
+// Nothing found and nothing known, until what is saved says otherwise.
+shared fn empty_handed() {
+    Run.can_flare = false;
+    Run.flares = 0.0;
+    Run.can_dash = false;
+    Run.can_claws = false;
+    Run.can_spark = false;
+    Run.can_coat = false;
+    Run.can_blue = false;
+    Run.can_throw = false;
+    Run.can_great = false;
+    Run.can_hook = false;
+    Run.fire_most = 12.0;
+    Run.called = false;
+    Run.undrawn = false;
+    Run.warmth = 0.0;
+    Run.fire = Run.fire_most;
+    Run.mending = 0.0;
+    Run.time = 0.0;
+}
+
+// Nothing of a place is here, whatever was left to get here.
+shared fn set_out() {
+    Ashes.begun = false;
+    still_cold();
+    if !Ashes.flame { forget_the_way(); }
+    arrive();
 }
 
 // Once it has got up, it is not behind the road any more.
@@ -341,6 +360,11 @@ script Pause {
     fn update(dt: number) {
         frame_page();
         let area = area_scene(Run.area);
+        if asks_for_the_workshop(dt) {
+            Workshop.from_pause = true;
+            Scene.restart("workshop.scene");
+            return;
+        }
         if chosen("resume") || Action.pressed("back") { Scene.go(area); }
         if chosen("map") {
             Shell.travel = false;

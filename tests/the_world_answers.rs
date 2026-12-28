@@ -1,9 +1,9 @@
 //! What is said to have happened can be seen to have: the mountain lies where
 //! it lay down, the village is lit by its fires, and the end is watched.
 
-use platformer::Run;
-use platformer::sim::{Found, Pad};
 use sindri_core::SaveValue::{self, Flag};
+use tinderfoot::Run;
+use tinderfoot::sim::{Found, Pad};
 
 const ALL: Found = Found {
     flare: true,
@@ -294,7 +294,7 @@ fn a_hare_left_by_a_fire_falls_asleep_and_wakes_to_run() {
 /// does not list is heard here and is silent once it is shipped.
 #[test]
 fn every_sound_there_is_ships() {
-    let root = platformer::project();
+    let root = tinderfoot::project();
     let listed = std::fs::read_to_string(root.join("sindri.toml")).unwrap();
     let mut listed: Vec<_> = listed
         .split('"')

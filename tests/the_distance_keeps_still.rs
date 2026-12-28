@@ -1,14 +1,14 @@
 //! What is far away stays where it is: however high the hare climbs, and
 //! however much more is seen from there, the backdrop is not to swim.
 
-use platformer::sim::{Found, Pad};
-use platformer::{Run, solver, solver::Visit};
+use tinderfoot::sim::{Found, Pad};
+use tinderfoot::{Run, solver, solver::Visit};
 
 /// The most the nearest strip moves over the screen in one step, sideways and
 /// up and down, beyond what the camera's own moving gives it; and how far it
 /// was ever from the middle.
 fn sways(number: usize) -> [f32; 3] {
-    let routes = platformer::project().join("tests/routes");
+    let routes = tinderfoot::project().join("tests/routes");
     let journey = std::fs::read_to_string(routes.join("journey.txt")).unwrap();
     let line = journey
         .lines()
@@ -16,7 +16,7 @@ fn sways(number: usize) -> [f32; 3] {
         .nth(number - 1)
         .unwrap();
     let route = std::fs::read_to_string(routes.join(format!("visit-{number}.txt"))).unwrap();
-    let mut run: Run = Visit::read(line, &platformer::area).open().unwrap();
+    let mut run: Run = Visit::read(line, &tinderfoot::area).open().unwrap();
     // As the routes were made: nothing there looks up at the hare.
     run.set_board("Small.asleep", 1.0);
     let mut most = [0.0_f32; 3];
@@ -131,7 +131,7 @@ fn what_comes_in_from_beyond_is_what_is_there() {
         run.hold(Pad::default());
         run.wait(0.3);
         let (sky, own, near, camera) = before.unwrap();
-        let wide = f32::from(u16::try_from(platformer::area(from).width).unwrap());
+        let wide = f32::from(u16::try_from(tinderfoot::area(from).width).unwrap());
         let gone = run.position(run.find("camera").unwrap())[0] + wide - camera[0];
         let same = |a: [f32; 2], b: [f32; 2]| (a[0] - b[0]).hypot(a[1] - b[1]);
         let [now, back] = ["sky", &format!("beyond-{j}-sky")].map(|n| seen(&run, n));
