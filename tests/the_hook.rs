@@ -1,8 +1,8 @@
 //! The lamplighter's hook: it catches what is near, swings as a hare would
 //! like to, and lets go well; and the solver swings as the game does.
 
-use platformer::sim::{Found, Level, Pad, State};
-use platformer::{Run, area};
+use tinderfoot::sim::{Found, Level, Pad, State};
+use tinderfoot::{Run, area};
 
 const REST: Pad = Pad {
     x: 0,

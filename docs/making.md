@@ -35,7 +35,7 @@ it in the editor and press play:
 
 ```sh
 cd ../sindri-engine
-cargo editor ../platformer
+cargo editor ../tinderfoot
 ```
 
 `docs/export.md` there says how to put it in a page, and `docs/packaging.md` how

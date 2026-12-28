@@ -5,9 +5,9 @@
 <p align="center"><b>One warm hare. A winter that got up.</b></p>
 
 <p align="center">
-  <a href="https://sindri.vardir.no/play/platformer/"><b>Play in the browser</b></a> &nbsp;·&nbsp;
-  <a href="https://github.com/sindri-games/platformer/releases/download/latest/Tinderfoot-windows.zip"><b>Windows</b></a> &nbsp;·&nbsp;
-  <a href="https://github.com/sindri-games/platformer/releases/download/latest/Tinderfoot-linux.zip"><b>Linux</b></a>
+  <a href="https://sindri.vardir.no/play/tinderfoot/"><b>Play in the browser</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/sindri-games/tinderfoot/releases/download/latest/Tinderfoot-windows.zip"><b>Windows</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/sindri-games/tinderfoot/releases/download/latest/Tinderfoot-linux.zip"><b>Linux</b></a>
 </p>
 
 <p align="center">
@@ -83,10 +83,10 @@ music and its own reason. You have to work out what it wants before you can give
 
 Tinderfoot is free, and still being made: new places keep opening.
 
-- **[In the browser](https://sindri.vardir.no/play/platformer/)**, on a computer or a phone. Hold the phone sideways.
-- **[Windows](https://github.com/sindri-games/platformer/releases/download/latest/Tinderfoot-windows.zip)** or **[Linux](https://github.com/sindri-games/platformer/releases/download/latest/Tinderfoot-linux.zip)**, handhelds included. Unzip it and run `Tinderfoot`.
+- **[In the browser](https://sindri.vardir.no/play/tinderfoot/)**, on a computer or a phone. Hold the phone sideways.
+- **[Windows](https://github.com/sindri-games/tinderfoot/releases/download/latest/Tinderfoot-windows.zip)** or **[Linux](https://github.com/sindri-games/tinderfoot/releases/download/latest/Tinderfoot-linux.zip)**, handhelds included. Unzip it and run `Tinderfoot`.
 
-The [latest build](https://github.com/sindri-games/platformer/releases/tag/latest) is
+The [latest build](https://github.com/sindri-games/tinderfoot/releases/tag/latest) is
 replaced each time the game changes, and your save is kept. The browser and the
 program each have their own.
 
@@ -107,7 +107,7 @@ program each have their own.
 | Map | M | Select | The map button |
 | Pause | Escape | Start | The pause button |
 
-Lost? There is [a map of everything](https://sindri-games.github.io/platformer/map/).
+Lost? There is [a map of everything](https://sindri-games.github.io/tinderfoot/map/).
 It asks before it spoils anything, and then it spoils all of it.
 
 ## Who made it

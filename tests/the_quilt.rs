@@ -1,9 +1,9 @@
 //! The quilt under Hearthwick, met by somebody who watches it: what it does is
 //! told by how it hangs, and can be got out from under by moving and jumping.
 
-use platformer::Run;
-use platformer::sim::{Found, Pad};
 use sindri_core::SaveValue;
+use tinderfoot::Run;
+use tinderfoot::sim::{Found, Pad};
 
 /// The dormitory, from the door the stove opens to the ice at the way in.
 const ROOM: [f32; 2] = [66.0, 120.0];

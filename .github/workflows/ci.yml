@@ -19,7 +19,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: platformer-${{ github.event_name }}-${{ github.ref }}
+  group: tinderfoot-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
@@ -196,9 +196,9 @@ jobs:
       - name: Export for the browser
         working-directory: game
         run: |
-          sindri-export . "$RUNNER_TEMP/web" --base /platformer/ --build-id "${GITHUB_SHA:0:7}"
+          sindri-export . "$RUNNER_TEMP/web" --base /tinderfoot/ --build-id "${GITHUB_SHA:0:7}"
           touch "$RUNNER_TEMP/web/.nojekyll"
-          # The map of the world, at /platformer/map/, behind its warning.
+          # The map of the world, at /tinderfoot/map/, behind its warning.
           cp -R site/. "$RUNNER_TEMP/web/"
       - uses: actions/download-artifact@v4
         with:
@@ -228,13 +228,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: platformer-browser-${{ github.run_id }}
+          name: tinderfoot-browser-${{ github.run_id }}
           path: ${{ runner.temp }}/browser
           if-no-files-found: ignore
           retention-days: 14
       - uses: actions/upload-artifact@v4
         with:
-          name: platformer-web-${{ github.run_id }}
+          name: tinderfoot-web-${{ github.run_id }}
           path: ${{ runner.temp }}/web
           include-hidden-files: true
           retention-days: 14

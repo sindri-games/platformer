@@ -4,7 +4,7 @@
 //
 //   node tools/browser/play.mjs EXPORT PICTURE [webgl2]
 //
-// EXPORT is what `sindri-export --base /platformer/` wrote, with the player in
+// EXPORT is what `sindri-export --base /tinderfoot/` wrote, with the player in
 // its `pkg`. `webgl2` withholds WebGPU, as many phones do. SINDRI_BROWSER is the
 // engine's scripts/browser, with its packages installed.
 import { createServer } from 'node:http';
@@ -21,7 +21,7 @@ const { imageStatistics } = await import(pathToFileURL(join(engine, 'png.mjs')).
 // Without a graphics card WebGPU takes seconds over a frame of the full size,
 // and a picture of the page waits for several. What it costs is its pixels.
 const [WIDTH, HEIGHT] = webgl2 ? [960, 540] : [480, 270];
-const BASE = '/platformer/';
+const BASE = '/tinderfoot/';
 const SAVE = 'sindri.title.save';
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.wasm': 'application/wasm' };
 

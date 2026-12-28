@@ -1,10 +1,10 @@
 //! What is left when the hare burns out: its fire goes home, the hare gets up
 //! without it, and the two have to find each other again.
 
-use platformer::Run;
-use platformer::sim::{Found, Pad};
 use sindri_core::SaveValue;
 use sindri_core::SaveValue::{Flag, Number};
+use tinderfoot::Run;
+use tinderfoot::sim::{Found, Pad};
 
 const REST: Pad = Pad {
     x: 0,

@@ -7,7 +7,7 @@
 //! cargo run --bin solve -- tops    # where the hare gets out over the top of an area
 //! ```
 
-use platformer::{AREAS, area, project, sim::Found, solver, solver::Visit};
+use tinderfoot::{AREAS, area, project, sim::Found, solver, solver::Visit};
 
 /// Moments a search may try before it gives up on finding a way.
 const MOST: usize = 1_200_000;
@@ -122,7 +122,7 @@ fn tops(only: &[String]) {
         for way in &level.exits {
             for column in (4..level.width).step_by(16) {
                 let x = column as f64 + 0.5;
-                let up = |e: &platformer::sim::Exit| {
+                let up = |e: &tinderfoot::sim::Exit| {
                     e.side == "top" && x > e.low - 3.0 && x < e.high + 3.0
                 };
                 if !level.exits.iter().any(up) {

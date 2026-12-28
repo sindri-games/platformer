@@ -1,8 +1,8 @@
 //! Whatever is hit is seen to be: everything stops for a moment, and nothing
 //! that was pressed meanwhile is lost. A flare that is no use does neither.
 
-use platformer::Run;
-use platformer::sim::{Found, Pad};
+use tinderfoot::Run;
+use tinderfoot::sim::{Found, Pad};
 
 const FLARE: Pad = Pad {
     x: 0,

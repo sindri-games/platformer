@@ -1,9 +1,9 @@
 //! What lies round the areas, used as a person uses it: by pressing the
 //! buttons that are drawn.
 
-use platformer::Run;
-use platformer::sim::{Found, Pad};
 use sindri_platform::Key;
+use tinderfoot::Run;
+use tinderfoot::sim::{Found, Pad};
 
 fn tap(run: &mut Run, key: Key) {
     run.key(key, true);
@@ -74,10 +74,10 @@ fn settings_are_kept() {
 fn a_game_left_is_taken_up_at_its_last_fire_and_a_new_one_asks_twice() {
     let rested = |run: &Run| run.session.saves().number("rest_area", 0.0);
     // Through the house, to the first brazier of all.
-    let route = std::fs::read_to_string(platformer::project().join("tests/routes/visit-1.txt"));
+    let route = std::fs::read_to_string(tinderfoot::project().join("tests/routes/visit-1.txt"));
     let mut run = new_game();
     assert!(rested(&run) < 0.5, "nothing rested at yet");
-    'play: for (steps, pad) in platformer::solver::read(&route.unwrap()) {
+    'play: for (steps, pad) in tinderfoot::solver::read(&route.unwrap()) {
         for _ in 0..steps {
             run.hold(pad);
             run.advance();

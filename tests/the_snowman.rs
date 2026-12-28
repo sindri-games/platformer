@@ -1,9 +1,9 @@
 //! What stands by the lamp road, met by somebody who has understood it: look
 //! at it, and it stands still; look away, and it does not.
 
-use platformer::Run;
-use platformer::sim::{Found, Pad};
 use sindri_core::SaveValue;
+use tinderfoot::Run;
+use tinderfoot::sim::{Found, Pad};
 
 const LEFT: f32 = 192.0;
 const RIGHT: f32 = 227.0;

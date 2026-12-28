@@ -1,9 +1,9 @@
 //! The end of the lookout, before and after the mountain has gone over it, and
 //! the way down from there to where it lay.
 
-use platformer::Run;
-use platformer::sim::{Found, Pad};
 use sindri_core::SaveValue;
+use tinderfoot::Run;
+use tinderfoot::sim::{Found, Pad};
 
 const TOP: f32 = 96.0;
 

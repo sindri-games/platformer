@@ -3,9 +3,9 @@
 //! through the ice and down the well; and on from there to where the world opens. And what comes of
 //! the seven hearths, and of saves from when there were two games here.
 
-use platformer::sim::Found;
-use platformer::{Run, area, project, solver::Visit};
 use sindri_core::SaveValue::{Flag, Number};
+use tinderfoot::sim::Found;
+use tinderfoot::{Run, area, project, solver::Visit};
 
 /// Visits 1 to 17 of `tests/routes/journey.txt`, and where each is.
 const OPENING: [&str; 17] = [
@@ -91,14 +91,14 @@ fn the_last_of_seven_fires_brings_the_mountain_down_to_the_crossing() {
     run.saved_before(&before);
     run.wait(0.3);
     let to_the_hearth = |run: &mut Run| {
-        run.hold(platformer::sim::Pad {
+        run.hold(tinderfoot::sim::Pad {
             x: -1,
             ..Default::default()
         });
         while run.hare()[0] > 24.6 {
             run.advance();
         }
-        run.hold(platformer::sim::Pad::default());
+        run.hold(tinderfoot::sim::Pad::default());
         run.wait(0.3);
     };
     to_the_hearth(&mut run);
@@ -122,7 +122,7 @@ fn the_fire_it_woke_by_waits_for_the_one_under_the_house() {
     let up_to_it = |before: bool| {
         let mut run = Run::open_area("keeper", [17.5, 5.44, 0.0, 0.0], Found::default()).unwrap();
         run.saved_before(&[("hearth_16", Flag(before))]);
-        run.hold(platformer::sim::Pad {
+        run.hold(tinderfoot::sim::Pad {
             x: -1,
             ..Default::default()
         });

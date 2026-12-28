@@ -3,8 +3,8 @@
 //!
 //! Most of it is tried in First Frost, in the yard of the house, by tiles 98 to 105.
 
-use platformer::Run;
-use platformer::sim::{Found, Pad};
+use tinderfoot::Run;
+use tinderfoot::sim::{Found, Pad};
 
 const REST: Pad = Pad {
     x: 0,
@@ -345,7 +345,7 @@ fn ice_only_steams_at_a_flare_and_gives_way_to_a_dash() {
 
 #[test]
 fn a_dash_into_a_foe_warms_nobody() {
-    let mill = platformer::area("mill");
+    let mill = tinderfoot::area("mill");
     let foe = mill.foes.iter().find(|f| f.walks).expect("a frostling");
     let [x, y] = foe.at(0.5);
     let hurts = |found: Found| {
@@ -371,7 +371,7 @@ fn a_dash_into_a_foe_warms_nobody() {
 #[test]
 fn a_flare_aimed_below_at_a_foe_throws_the_hare_up() {
     // One of the frostlings of the mill, and the hare falling at it.
-    let mill = platformer::area("mill");
+    let mill = tinderfoot::area("mill");
     let foe = mill.foes.iter().find(|f| f.walks).expect("a frostling");
     let [x, y] = foe.at(0.3);
     let mut run = Run::open_area("mill", [x, y + 3.2, 0.0, 0.0], all()).unwrap();
@@ -472,11 +472,11 @@ fn over_open_country_there_is_no_wall() {
 /// icicles laid over the shaft, there is only straight over.
 #[test]
 fn the_step_on_the_road_is_not_jumped_before_the_dash() {
-    use platformer::solver::{Goal, reach};
-    let mut level = platformer::area("road");
+    use tinderfoot::solver::{Goal, reach};
+    let mut level = tinderfoot::area("road");
     level
         .hazards
-        .push(platformer::sim::Rect(154.0, 16.0, 6.0, 0.5));
+        .push(tinderfoot::sim::Rect(154.0, 16.0, 6.0, 0.5));
     let over = |dash: bool, most: usize| {
         let found = Found {
             flare: true,

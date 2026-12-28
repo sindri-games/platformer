@@ -1,9 +1,9 @@
 //! Those that belong to one place each: what they do is told first, and each
 //! can be got out of the way of, and warmed.
 
-use platformer::Run;
-use platformer::sim::{Found, Pad};
 use sindri_core::SaveValue;
+use tinderfoot::Run;
+use tinderfoot::sim::{Found, Pad};
 
 const FOUND: Found = Found {
     flare: true,

@@ -1,8 +1,8 @@
 //! A dash that is nothing but fire: through bars and thorns, once in a while,
 //! and never left standing between two bars.
 
-use platformer::Run;
-use platformer::sim::{Found, Pad};
+use tinderfoot::Run;
+use tinderfoot::sim::{Found, Pad};
 
 fn there(blue: bool, area: &str, x: f64, floor: f64) -> Run {
     let found = Found {
