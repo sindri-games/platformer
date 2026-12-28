@@ -33,8 +33,8 @@ shared fn flared(x: number, y: number, half_w: number, half_h: number) -> bool {
     return true;
 }
 
-// A block of ice: solid until a dash goes through it or a flare finds it, and back when the hare
-// has been away.
+// A block of ice: solid until a dash goes through it, and back when the hare has been away. A
+// flare only makes it steam, whatever a great one does.
 script IceBody {
     var gone: bool = false;
 
@@ -44,6 +44,12 @@ script IceBody {
         Audio.play("audio/melt.wav", 0.55);
         Effects.emit(this.entity, 22.0);
         this.transform.position.y -= AWAY;
+    }
+
+    fn hiss() {
+        if this.gone || Blow.dull_for == Run.flares { return; }
+        glanced(Run.flare_x, Run.flare_y);
+        Effects.emit(this.entity, 3.0);
     }
 }
 
@@ -347,13 +353,9 @@ script Foe {
             burst("audio/melt.wav");
             return;
         }
-        if !hare_within(x, y, 0.3, 0.3) || Run.home || (Run.spared && !Run.dashing) { return; }
+        if !hare_within(x, y, 0.3, 0.3) || Run.home || Run.spared || Run.blue { return; }
         let hare = Hare.on(World.find("hare"));
-        if Run.dashing {
-            hare.rekindle_dash();
-            struck_small(x, y);
-            burst("audio/melt.wav");
-        } else if Run.vy < 0.5 && Run.y > y + 0.2 {
+        if Run.vy < 0.5 && Run.y > y + 0.2 {
             hare.thrown(12.0, 16.0);
             struck_small(x, y);
             burst("audio/stomp.wav");
@@ -731,6 +733,7 @@ script Gift {
         if this.kind == 4.0 { Run.can_blue = true; }
         if this.kind == 5.0 { Run.can_throw = true; }
         if this.kind == 6.0 { Run.can_great = true; }
+        if this.kind == 7.0 { Run.can_hook = true; }
         warm_through();
         Run.reading = true;
         Run.shake = 0.4;
@@ -742,6 +745,18 @@ script Gift {
 }
 
 event GiftTaken(kind: number);
+
+// A long way down. With claws there is always a wall to hold on to.
+script Deep {
+    @export let half_w: number = 1.0;
+    @export let half_h: number = 1.0;
+
+    fn update(dt: number) {
+        if Run.can_claws || Ashes.flame { return; }
+        let p = this.transform.position;
+        if hare_within(p.x, p.y, this.half_w, this.half_h - 0.9) { Hare.on(World.find("hare")).fell(); }
+    }
+}
 
 // Air too cold to be in. The coat makes nothing of it.
 script Bitter {

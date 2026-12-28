@@ -1532,6 +1532,97 @@
    }
   },
   {
+   "id": "hook-line",
+   "name": "hook-line",
+   "transform_3d": {
+    "position": [
+     0.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/hook-pole.png",
+     "size": [
+      1,
+      0.1875
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/hook.decay",
+     "script": "HookLine",
+     "properties": {}
+    }
+   }
+  },
+  {
+   "id": "hook-claw",
+   "name": "hook-claw",
+   "transform_3d": {
+    "position": [
+     0.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/hook-claw.png",
+     "size": [
+      0.75,
+      0.875
+     ],
+     "offset": [
+      0.0,
+      -0.125
+     ],
+     "layer": 6,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    }
+   }
+  },
+  {
    "id": "cold-hare",
    "name": "cold-hare",
    "transform_3d": {
@@ -4019,7 +4110,7 @@
         "key.J",
         "key.ShiftLeft",
         "key.ShiftRight",
-        "gamepad.west",
+        "gamepad.right_trigger",
         "gamepad.right_bumper"
        ]
       },
@@ -4029,8 +4120,7 @@
        "bindings": [
         "key.C",
         "key.L",
-        "gamepad.east",
-        "gamepad.right_trigger"
+        "gamepad.west"
        ]
       },
       {
@@ -4039,7 +4129,7 @@
        "bindings": [
         "key.V",
         "key.I",
-        "gamepad.north",
+        "gamepad.east",
         "gamepad.left_trigger"
        ]
       },
@@ -33450,6 +33540,42 @@
    "components": {
     "sindri.ui.image": {
      "texture": "textures/gift-great.png",
+     "anchor": "center",
+     "layer": 106,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "gift-panel"
+  },
+  {
+   "id": "gift-icon-7",
+   "name": "gift-icon-7",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.37,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     0.26,
+     0.26,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.image": {
+     "texture": "textures/gift-hook.png",
      "anchor": "center",
      "layer": 106,
      "tint": [

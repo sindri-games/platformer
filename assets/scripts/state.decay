@@ -25,6 +25,7 @@ state Run {
     var can_blue: bool = false;
     var can_throw: bool = false;
     var can_great: bool = false;
+    var can_hook: bool = false;
     // The flare: whether it burns now, the middle of it, which way it went,
     // and how many there have been, so that each can count once.
     var flaring: bool = false;
@@ -115,6 +116,8 @@ state Run {
     var pose: number = 0.0;
     // The last thing a person used was a finger, so the thumb controls show.
     var touch: bool = false;
+    // The last thing pressed was on a controller: what it says to press is named after that.
+    var pad: bool = false;
 }
 
 // The hare is back on firm ground after a hit.

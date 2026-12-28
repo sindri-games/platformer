@@ -30,7 +30,7 @@ LEDGES = {
 # On the map: rock, its edge, and the air.
 TONES = {
     "frostwood": ("5a6796", "cfdcf5", "232a52"), "caves": ("2f6b78", "9adbe0", "10283a"), "works": ("7d5350", "d8b08c", "2f1f33"), "peak": ("6d61ab", "f2ecff", "2a2354"),
-    "house": ("4c5a92", "d6e0f8", "20264c"), "snowfield": ("4c5a92", "d6e0f8", "20264c"), "bellwood": ("3f6f80", "bfe0e0", "16303e"), "village": ("5b569c", "dcd4f6", "26214a"),
+    "house": ("4c5a92", "d6e0f8", "20264c"), "gorge": ("4c5a92", "d6e0f8", "20264c"), "snowfield": ("4c5a92", "d6e0f8", "20264c"), "bellwood": ("3f6f80", "bfe0e0", "16303e"), "village": ("5b569c", "dcd4f6", "26214a"),
     "watch": ("5c5ca4", "e2defa", "24224e"), "undercroft": ("554a78", "a99cc4", "1c1830"), "meadow": ("4a5e44", "a3b06a", "17251f"), "lake": ("2c5f86", "a5e4f4", "0f2440"),
 }
 
@@ -1039,8 +1039,9 @@ def icon(kind):
     return image
 
 
-ALONE = ("blue", "throw", "great")  # came after the sheet was drawn, and have a picture each
+ALONE = ("blue", "throw", "great", "hook")  # came after the sheet was drawn, and have a picture each
 GIFT_PICTURES = {
+    "hook": ["....oooo........", "...oy..yo.......", "..oy....yo......", "..oy....oy......", "..o.....oy......", ".......oyo......", "......oyo.......", ".....ddd........", ".....dld........", "......dld.......", "......dld.......", ".......dld......", ".......dld......", "........dld.....", "........dld.....", ".........ddd...."],
     "great": ["y......oo......y", ".o....oyyo....o.", "..o..oywwyo..o..", "...ooywwwwyoo...", "...oywwwwwwyo...", "..oywwyyyywwyo..", ".oywwyo..oywwyo.", "oywwyo....oywwyo", "oywwyo....oywwyo", ".oywwyo..oywwyo.", "..oywwyyyywwyo..", "...oywwwwwwyo...", "...ooywwwwyoo...", "..o..oywwyo..o..", ".o....oyyo....o.", "y......oo......y"],
     "throw": ["..........rr....", ".........royr...", "........royyor..", ".......royywyor.", ".......royywwyr.", "......rroyywyor.", "....rr.rroyyor..", "...r..r.rrrrr...", "..ddddd.........", ".d.....d........", "dddddddd........", ".d.ry.d.........", ".droyrd.........", ".doyyod.........", "dddddddd........"],
     "blue": [".......1........", "......11....1...", "..1...121...1...", "..11.1221..11...", "..121122211121..", "..122222222221..", ".1222233222221..", ".12223333322221.", ".12233343332221.", ".12233444332221.", ".12233444433221.", "..122344443221..", "..112334433211..", "...1122332211...", ".....111111....."],

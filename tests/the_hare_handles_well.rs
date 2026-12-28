@@ -28,6 +28,7 @@ fn all() -> Found {
         blue: false,
         throw: false,
         great: false,
+        hook: false,
         wicks: false,
         fires: true,
         lit: true,
@@ -325,17 +326,46 @@ fn a_flare_lights_a_fire_from_further_off_than_it_is_lit_by_touch() {
 }
 
 #[test]
-fn a_flare_melts_ice_once_there_is_an_ember_to_feed_it() {
+fn ice_only_steams_at_a_flare_and_gives_way_to_a_dash() {
     // The pillar at the way into the mill, at 14.
-    let through = |dash: bool| {
-        let found = Found { dash, ..all() };
-        let mut run = Run::open_area("mill", [12.6, 5.43, 0.0, 0.0], found).unwrap();
+    let through = |pad: Pad| {
+        let mut run = Run::open_area("mill", [12.6, 5.43, 0.0, 0.0], all()).unwrap();
         hold(&mut run, REST, 10);
-        hold(&mut run, flare(1, 0), 4);
+        hold(&mut run, pad, 4);
         hold(&mut run, RIGHT, 24);
         run.hare()[0] > 14.5
     };
-    assert!(through(true) && !through(false));
+    assert!(!through(flare(1, 0)));
+    assert!(through(Pad {
+        x: 1,
+        dash: true,
+        ..REST
+    }));
+}
+
+#[test]
+fn a_dash_into_a_foe_warms_nobody() {
+    let mill = platformer::area("mill");
+    let foe = mill.foes.iter().find(|f| f.walks).expect("a frostling");
+    let [x, y] = foe.at(0.5);
+    let hurts = |found: Found| {
+        let mut run = Run::open_area("mill", [x - 1.6, y, 0.0, 0.0], found).unwrap();
+        hold(&mut run, REST, 20);
+        let dash = Pad {
+            x: 1,
+            dash: true,
+            ..REST
+        };
+        // As far as past it, and no further: it is not the only one there.
+        hold(&mut run, dash, 11);
+        run.shared("hurts") > 0.5
+    };
+    assert!(hurts(all()));
+    // But one that is nothing but fire goes straight by.
+    assert!(!hurts(Found {
+        blue: true,
+        ..all()
+    }));
 }
 
 #[test]

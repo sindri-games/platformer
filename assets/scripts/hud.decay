@@ -142,6 +142,7 @@ script Hud {
     fn tell_flare(dt: number) {
         this.told_for += dt;
         var how: String = "C OR L";
+        if Run.pad { how = "X"; }
         if Run.touch { how = "FLAME BUTTON"; }
         note(how + ": A FLARE, ANY WAY");
         if Run.flares < 1.0 && this.told_for < 14.0 { return; }
@@ -215,7 +216,10 @@ script Hud {
         if !shown || this.told_mend || !Run.can_flare || !Run.grounded || Run.fire < A_BAR || Run.warmth >= Run.warmth_most || Run.spared || this.note_left > 0.0 { return; }
         this.told_mend = true;
         if Save.flag("mended", false) { return; }
-        if Run.touch { note("STAND AND HOLD THE LANTERN: MEND"); } else { note("STAND AND HOLD V OR I: MEND"); }
+        var held: String = "V OR I";
+        if Run.pad { held = "B"; }
+        if Run.touch { held = "THE LANTERN"; }
+        note("STAND AND HOLD " + held + ": MEND");
     }
 
     // The lantern: a bar of it is a warmth, once it is a whole one.
@@ -329,10 +333,10 @@ script Hud {
 
     on GiftTaken(kind) {
         this.read_for = 0.0;
-        for i in 0..7 { World.set_active(World.find("gift-icon-" + i.fixed(0)), i == kind); }
-        let names = ["EMBER DASH", "CLAWS", "SECOND SPARK", "WARM COAT", "BLUE FLAME", "THROWN EMBER", "GREAT FLARE"];
-        let what = ["A BURST OF HEAT, EIGHT WAYS.", "HOP UP ONE WALL ALONE,", "JUMP AGAIN IN MID-AIR.", "BITTER AIR IS ONLY", "A DASH IS NOTHING BUT FIRE.", "OUT OF THE LANTERN, AND OVER.", "ALL ROUND, AND A LONG WAY."];
-        let more = ["ICE DOES NOT STAND UP TO IT.", "AND IT BRINGS THE DASH BACK.", "WALL OR GROUND BRINGS IT BACK.", "WEATHER NOW.", "BARS DO NOT KEEP IT. NOTHING HURTS IT.", "IT WARMS WHAT IT HITS, OR LIGHTS IT.", "OLD ICE GIVES WAY TO IT."];
+        for i in 0..8 { World.set_active(World.find("gift-icon-" + i.fixed(0)), i == kind); }
+        let names = ["EMBER DASH", "CLAWS", "SECOND SPARK", "WARM COAT", "BLUE FLAME", "THROWN EMBER", "GREAT FLARE", "LAMP HOOK"];
+        let what = ["A BURST OF HEAT, EIGHT WAYS.", "HOP UP ONE WALL ALONE,", "JUMP AGAIN IN MID-AIR.", "BITTER AIR IS ONLY", "A DASH IS NOTHING BUT FIRE.", "OUT OF THE LANTERN, AND OVER.", "ALL ROUND, AND A LONG WAY.", "SWING FROM WHATEVER HELD A LAMP."];
+        let more = ["ICE DOES NOT STAND UP TO IT.", "AND IT BRINGS THE DASH BACK.", "WALL OR GROUND BRINGS IT BACK.", "WEATHER NOW.", "BARS DO NOT KEEP IT. NOTHING HURTS IT.", "IT WARMS WHAT IT HITS, OR LIGHTS IT.", "OLD ICE GIVES WAY TO IT.", "LET GO, AND IT THROWS YOU."];
         var how: String = "";
         if kind == 0.0 { how = "X, J OR SHIFT"; }
         if kind == 1.0 { how = "HOLD TO THE WALL, SPACE"; }
@@ -340,12 +344,22 @@ script Hud {
         if kind == 4.0 { how = "DASH, WHENEVER YOUR FEET BURN BLUE"; }
         if kind == 5.0 { how = "V OR I: A BAR OF THE LANTERN"; }
         if kind == 6.0 { how = "UP, AND V OR I: TWO BARS OF IT"; }
+        if kind == 7.0 { how = "IN THE AIR, HOLD SPACE"; }
+        if Run.pad {
+            if kind == 0.0 { how = "RIGHT TRIGGER"; }
+            if kind == 1.0 { how = "HOLD TO THE WALL, A"; }
+            if kind == 2.0 { how = "A, TWICE"; }
+            if kind == 5.0 { how = "B: A BAR OF THE LANTERN"; }
+            if kind == 6.0 { how = "UP, AND B: TWO BARS OF IT"; }
+            if kind == 7.0 { how = "IN THE AIR, HOLD A"; }
+        }
         if Run.touch {
             if kind == 0.0 { how = "THE DASH BUTTON"; }
             if kind == 1.0 { how = "HOLD TO THE WALL, JUMP"; }
             if kind == 2.0 { how = "JUMP, TWICE"; }
             if kind == 5.0 { how = "TAP THE LANTERN: A BAR OF IT"; }
             if kind == 6.0 { how = "UP, AND TAP THE LANTERN: TWO BARS"; }
+            if kind == 7.0 { how = "IN THE AIR, HOLD JUMP"; }
         }
         Ui.set_text(World.find("gift-name"), names[kind]);
         Ui.set_text(World.find("gift-what"), what[kind]);
@@ -390,9 +404,20 @@ script Hud {
 const TRAVEL: number = 0.12;
 
 script Thumbs {
+    fn on_a_pad() -> bool {
+        for button in ["south", "west", "east", "right_trigger", "right_bumper", "left_trigger", "dpad_left", "dpad_right"] { if Gamepad.is_down(0.0, button) { return true; } }
+        return abs(Gamepad.axis(0.0, "left_x")) > 0.35;
+    }
+
     fn update(dt: number) {
-        if Touch.count > 0.0 { Run.touch = true; }
-        if Action.pressed("jump") || Action.pressed("dash") || Action.pressed("flare") || Action.pressed("lantern") || abs(Action.axis("run")) > 0.35 { Run.touch = false; }
+        if Touch.count > 0.0 {
+            Run.touch = true;
+            Run.pad = false;
+        }
+        if Action.pressed("jump") || Action.pressed("dash") || Action.pressed("flare") || Action.pressed("lantern") || abs(Action.axis("run")) > 0.35 {
+            Run.touch = false;
+            Run.pad = on_a_pad();
+        }
         let shown = Run.touch && !Run.home && !Run.reading;
         for name in ["stick-ring", "stick-knob", "pad-jump", "pad-dash", "pad-flare", "pad-jump-icon", "pad-dash-icon", "pad-flare-icon", "pad-lantern", "pad-lantern-icon"] {
             World.set_active(World.find(name), shown);

@@ -76,6 +76,14 @@ script Hint {
             if action == "drop" { return "THUMB DOWN + JUMP"; }
             return "";
         }
+        if Run.pad {
+            if action == "run" { return "LEFT STICK"; }
+            if action == "jump" || action == "wall" { return "A"; }
+            if action == "dash" { return "RIGHT TRIGGER"; }
+            if action == "travel" || action == "look" { return "UP"; }
+            if action == "drop" { return "DOWN + A"; }
+            return "";
+        }
         if action == "run" { return "ARROWS OR A D"; }
         if action == "jump" || action == "wall" { return "SPACE"; }
         if action == "dash" { return "X, J OR SHIFT"; }

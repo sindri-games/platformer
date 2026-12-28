@@ -1532,6 +1532,97 @@
    }
   },
   {
+   "id": "hook-line",
+   "name": "hook-line",
+   "transform_3d": {
+    "position": [
+     0.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/hook-pole.png",
+     "size": [
+      1,
+      0.1875
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/hook.decay",
+     "script": "HookLine",
+     "properties": {}
+    }
+   }
+  },
+  {
+   "id": "hook-claw",
+   "name": "hook-claw",
+   "transform_3d": {
+    "position": [
+     0.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/hook-claw.png",
+     "size": [
+      0.75,
+      0.875
+     ],
+     "offset": [
+      0.0,
+      -0.125
+     ],
+     "layer": 6,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    }
+   }
+  },
+  {
    "id": "cold-hare",
    "name": "cold-hare",
    "transform_3d": {
@@ -4019,7 +4110,7 @@
         "key.J",
         "key.ShiftLeft",
         "key.ShiftRight",
-        "gamepad.west",
+        "gamepad.right_trigger",
         "gamepad.right_bumper"
        ]
       },
@@ -4029,8 +4120,7 @@
        "bindings": [
         "key.C",
         "key.L",
-        "gamepad.east",
-        "gamepad.right_trigger"
+        "gamepad.west"
        ]
       },
       {
@@ -4039,7 +4129,7 @@
        "bindings": [
         "key.V",
         "key.I",
-        "gamepad.north",
+        "gamepad.east",
         "gamepad.left_trigger"
        ]
       },
@@ -5348,12 +5438,12 @@
         "shape": "box",
         "half_extents": [
          9.0,
-         3.5
+         3.0
         ]
        },
        "offset": [
         89.0,
-        118.5
+        119.0
        ],
        "rotation": 0,
        "sensor": false,
@@ -5389,13 +5479,34 @@
        "shape": {
         "shape": "box",
         "half_extents": [
-         6.0,
-         4.5
+         3.0,
+         0.5
         ]
        },
        "offset": [
-        92.0,
-        110.5
+        83.0,
+        115.5
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 1,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      },
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
+         2.5,
+         5.0
+        ]
+       },
+       "offset": [
+        95.5,
+        111.0
        ],
        "rotation": 0,
        "sensor": false,
@@ -5438,6 +5549,27 @@
        "offset": [
         56.0,
         108.0
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 1,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      },
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
+         2.5,
+         3.0
+        ]
+       },
+       "offset": [
+        90.5,
+        109.0
        ],
        "rotation": 0,
        "sensor": false,
@@ -6568,6 +6700,27 @@
    "components": {
     "sindri.physics2d.collider": {
      "pieces": [
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
+         1.0,
+         3.0
+        ]
+       },
+       "offset": [
+        87.0,
+        109.0
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 32,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      },
       {
        "shape": {
         "shape": "box",
@@ -9898,6 +10051,832 @@
      ]
     }
    }
+  },
+  {
+   "id": "scenery-16",
+   "name": "scenery-16",
+   "transform_3d": {
+    "position": [
+     89.0,
+     112.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/prop-stool.png",
+     "size": [
+      1.0,
+      0.875
+     ],
+     "offset": [
+      0.0,
+      0.375
+     ],
+     "layer": -3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "swing-0",
+   "name": "swing-0",
+   "transform_3d": {
+    "position": [
+     66.0,
+     101.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/swing-lamp.png#dead",
+     "size": [
+      1.75,
+      2.125
+     ],
+     "offset": [
+      0.0,
+      0.8125
+     ],
+     "layer": -1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "dead": {
+       "frames": [
+        "dead"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "lit": {
+       "frames": [
+        "lit"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "dead",
+     "speed": 1
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.68,
+      0.36,
+      1
+     ],
+     "intensity": 0,
+     "radius": 6.4,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      1.0
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    },
+    "sindri.script": {
+     "source": "scripts/hook.decay",
+     "script": "SwingLamp",
+     "properties": {
+      "key": "swing_4_0",
+      "long": 18.125
+     }
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-spark.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 2.6,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -3
+     ],
+     "drag": 1.5,
+     "size": 0.24,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       0.93,
+       0.6,
+       1
+      ],
+      [
+       1,
+       0.5,
+       0.2,
+       1
+      ],
+      [
+       0.7,
+       0.2,
+       0.2,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "swing-0-chain",
+   "name": "swing-0-chain",
+   "transform_3d": {
+    "position": [
+     0.0,
+     9.8125,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/lamp-chain-16.0.png",
+     "size": [
+      0.5,
+      16.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "swing-0"
+  },
+  {
+   "id": "swing-1",
+   "name": "swing-1",
+   "transform_3d": {
+    "position": [
+     73.0,
+     105.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/swing-lamp.png#dead",
+     "size": [
+      1.75,
+      2.125
+     ],
+     "offset": [
+      0.0,
+      0.8125
+     ],
+     "layer": -1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "dead": {
+       "frames": [
+        "dead"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "lit": {
+       "frames": [
+        "lit"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "dead",
+     "speed": 1
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.68,
+      0.36,
+      1
+     ],
+     "intensity": 0,
+     "radius": 6.4,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      1.0
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    },
+    "sindri.script": {
+     "source": "scripts/hook.decay",
+     "script": "SwingLamp",
+     "properties": {
+      "key": "swing_4_1",
+      "long": 14.125
+     }
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-spark.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 2.6,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -3
+     ],
+     "drag": 1.5,
+     "size": 0.24,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       0.93,
+       0.6,
+       1
+      ],
+      [
+       1,
+       0.5,
+       0.2,
+       1
+      ],
+      [
+       0.7,
+       0.2,
+       0.2,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "swing-1-chain",
+   "name": "swing-1-chain",
+   "transform_3d": {
+    "position": [
+     0.0,
+     7.8125,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/lamp-chain-12.0.png",
+     "size": [
+      0.5,
+      12.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "swing-1"
+  },
+  {
+   "id": "swing-2",
+   "name": "swing-2",
+   "transform_3d": {
+    "position": [
+     78.0,
+     108.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/swing-lamp.png#dead",
+     "size": [
+      1.75,
+      2.125
+     ],
+     "offset": [
+      0.0,
+      0.8125
+     ],
+     "layer": -1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "dead": {
+       "frames": [
+        "dead"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "lit": {
+       "frames": [
+        "lit"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "dead",
+     "speed": 1
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.68,
+      0.36,
+      1
+     ],
+     "intensity": 0,
+     "radius": 6.4,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      1.0
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    },
+    "sindri.script": {
+     "source": "scripts/hook.decay",
+     "script": "SwingLamp",
+     "properties": {
+      "key": "swing_4_2",
+      "long": 14.125
+     }
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-spark.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 2.6,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -3
+     ],
+     "drag": 1.5,
+     "size": 0.24,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       0.93,
+       0.6,
+       1
+      ],
+      [
+       1,
+       0.5,
+       0.2,
+       1
+      ],
+      [
+       0.7,
+       0.2,
+       0.2,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "swing-2-chain",
+   "name": "swing-2-chain",
+   "transform_3d": {
+    "position": [
+     0.0,
+     7.8125,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/lamp-chain-12.0.png",
+     "size": [
+      0.5,
+      12.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "swing-2"
+  },
+  {
+   "id": "swing-3",
+   "name": "swing-3",
+   "transform_3d": {
+    "position": [
+     82.5,
+     111.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/swing-lamp.png#dead",
+     "size": [
+      1.75,
+      2.125
+     ],
+     "offset": [
+      0.0,
+      0.8125
+     ],
+     "layer": -1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "dead": {
+       "frames": [
+        "dead"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "lit": {
+       "frames": [
+        "lit"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "dead",
+     "speed": 1
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.68,
+      0.36,
+      1
+     ],
+     "intensity": 0,
+     "radius": 6.4,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      1.0
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    },
+    "sindri.script": {
+     "source": "scripts/hook.decay",
+     "script": "SwingLamp",
+     "properties": {
+      "key": "swing_4_3",
+      "long": 6.125
+     }
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-spark.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 2.6,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -3
+     ],
+     "drag": 1.5,
+     "size": 0.24,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       0.93,
+       0.6,
+       1
+      ],
+      [
+       1,
+       0.5,
+       0.2,
+       1
+      ],
+      [
+       0.7,
+       0.2,
+       0.2,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "swing-3-chain",
+   "name": "swing-3-chain",
+   "transform_3d": {
+    "position": [
+     0.0,
+     3.8125,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/lamp-chain-4.0.png",
+     "size": [
+      0.5,
+      4.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "swing-3"
   },
   {
    "id": "hearth",
@@ -16190,6 +17169,120 @@
    }
   },
   {
+   "id": "oil-0",
+   "name": "oil-0",
+   "transform_3d": {
+    "position": [
+     90.6,
+     112.6,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/oil.png",
+     "size": [
+      1,
+      1.25
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.68,
+      0.36,
+      1
+     ],
+     "intensity": 0.75,
+     "radius": 3.2,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      0.0
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    },
+    "sindri.script": {
+     "source": "scripts/things.decay",
+     "script": "Oil",
+     "properties": {
+      "key": "oil_4_0"
+     }
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-spark.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.9,
+     "lifetime_spread": 0.4,
+     "speed": 5,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.25,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       0.93,
+       0.6,
+       1
+      ],
+      [
+       1,
+       0.5,
+       0.2,
+       1
+      ],
+      [
+       0.7,
+       0.2,
+       0.2,
+       0
+      ]
+     ],
+     "glow": true
+    }
+   }
+  },
+  {
    "id": "bitter-0",
    "name": "bitter-0",
    "transform_3d": {
@@ -17751,6 +18844,86 @@
    }
   },
   {
+   "id": "look-4",
+   "name": "look-4",
+   "transform_3d": {
+    "position": [
+     89.0,
+     112.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
+    "sindri.script": {
+     "source": "scripts/look.decay",
+     "script": "Look",
+     "properties": {
+      "pages": 3,
+      "key": "look_4_4",
+      "after": "",
+      "until": "",
+      "a0": "THE LAST LAMP HE EVER HUNG.",
+      "b0": "FROM UP HERE HE COULD SEE",
+      "b1": "EVERY ONE OF THEM.",
+      "c0": "HE SAT WITH THEM UNTIL THE OIL",
+      "c1": "WAS ALMOST GONE."
+     }
+    }
+   }
+  },
+  {
    "id": "view-0",
    "name": "view-0",
    "transform_3d": {
@@ -18398,8 +19571,8 @@
    "name": "small-1",
    "transform_3d": {
     "position": [
-     7.5,
-     106.0,
+     92.5,
+     112.0,
      0.0
     ],
     "rotation": [
@@ -18441,7 +19614,7 @@
    "name": "small-2",
    "transform_3d": {
     "position": [
-     10.5,
+     8.5,
      106.0,
      0.0
     ],
@@ -18484,7 +19657,7 @@
    "name": "small-3",
    "transform_3d": {
     "position": [
-     12.5,
+     10.5,
      106.0,
      0.0
     ],
@@ -18527,8 +19700,8 @@
    "name": "small-4",
    "transform_3d": {
     "position": [
-     90.5,
-     99.0,
+     13.5,
+     106.0,
      0.0
     ],
     "rotation": [
@@ -18570,7 +19743,7 @@
    "name": "small-5",
    "transform_3d": {
     "position": [
-     92.5,
+     89.5,
      99.0,
      0.0
     ],
@@ -18588,7 +19761,7 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/small.png#grass-1",
+     "texture": "textures/small.png#crystal-0",
      "size": [
       2,
       2
@@ -18597,14 +19770,14 @@
       0.0,
       0.97
      ],
-     "layer": 5,
+     "layer": -1,
      "tint": [
       1,
       1,
       1,
       1
      ],
-     "sway": 0.05
+     "sway": 0
     }
    }
   },
@@ -18613,8 +19786,8 @@
    "name": "small-6",
    "transform_3d": {
     "position": [
-     4.5,
-     94.0,
+     93.5,
+     99.0,
      0.0
     ],
     "rotation": [
@@ -18631,7 +19804,7 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/small.png#grass-1",
+     "texture": "textures/small.png#crystal-1",
      "size": [
       2,
       2
@@ -18640,14 +19813,14 @@
       0.0,
       0.97
      ],
-     "layer": 5,
+     "layer": -1,
      "tint": [
       1,
       1,
       1,
       1
      ],
-     "sway": 0.05
+     "sway": 0
     }
    }
   },
@@ -18656,7 +19829,7 @@
    "name": "small-7",
    "transform_3d": {
     "position": [
-     10.5,
+     1.5,
      94.0,
      0.0
     ],
@@ -18699,180 +19872,8 @@
    "name": "small-8",
    "transform_3d": {
     "position": [
-     89.5,
-     91.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/small.png#crystal-1",
-     "size": [
-      2,
-      2
-     ],
-     "offset": [
-      0.0,
-      0.97
-     ],
-     "layer": -1,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "sway": 0
-    }
-   }
-  },
-  {
-   "id": "small-9",
-   "name": "small-9",
-   "transform_3d": {
-    "position": [
-     91.5,
-     91.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/small.png#crystal-0",
-     "size": [
-      2,
-      2
-     ],
-     "offset": [
-      0.0,
-      0.97
-     ],
-     "layer": -1,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "sway": 0
-    }
-   }
-  },
-  {
-   "id": "small-10",
-   "name": "small-10",
-   "transform_3d": {
-    "position": [
-     94.5,
-     91.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/small.png#crystal-1",
-     "size": [
-      2,
-      2
-     ],
-     "offset": [
-      0.0,
-      0.97
-     ],
-     "layer": -1,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "sway": 0
-    }
-   }
-  },
-  {
-   "id": "small-11",
-   "name": "small-11",
-   "transform_3d": {
-    "position": [
-     5.5,
-     84.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/small.png#crystal-0",
-     "size": [
-      2,
-      2
-     ],
-     "offset": [
-      0.0,
-      0.97
-     ],
-     "layer": -1,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "sway": 0
-    }
-   }
-  },
-  {
-   "id": "small-12",
-   "name": "small-12",
-   "transform_3d": {
-    "position": [
      7.5,
-     84.0,
+     94.0,
      0.0
     ],
     "rotation": [
@@ -18910,12 +19911,184 @@
    }
   },
   {
+   "id": "small-9",
+   "name": "small-9",
+   "transform_3d": {
+    "position": [
+     10.5,
+     94.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/small.png#crystal-1",
+     "size": [
+      2,
+      2
+     ],
+     "offset": [
+      0.0,
+      0.97
+     ],
+     "layer": -1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "sway": 0
+    }
+   }
+  },
+  {
+   "id": "small-10",
+   "name": "small-10",
+   "transform_3d": {
+    "position": [
+     88.5,
+     91.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/small.png#crystal-0",
+     "size": [
+      2,
+      2
+     ],
+     "offset": [
+      0.0,
+      0.97
+     ],
+     "layer": -1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "sway": 0
+    }
+   }
+  },
+  {
+   "id": "small-11",
+   "name": "small-11",
+   "transform_3d": {
+    "position": [
+     91.5,
+     91.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/small.png#crystal-1",
+     "size": [
+      2,
+      2
+     ],
+     "offset": [
+      0.0,
+      0.97
+     ],
+     "layer": -1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "sway": 0
+    }
+   }
+  },
+  {
+   "id": "small-12",
+   "name": "small-12",
+   "transform_3d": {
+    "position": [
+     94.5,
+     91.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/small.png#crystal-0",
+     "size": [
+      2,
+      2
+     ],
+     "offset": [
+      0.0,
+      0.97
+     ],
+     "layer": -1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "sway": 0
+    }
+   }
+  },
+  {
    "id": "small-13",
    "name": "small-13",
    "transform_3d": {
     "position": [
-     87.5,
-     80.0,
+     4.5,
+     84.0,
      0.0
     ],
     "rotation": [
@@ -18957,8 +20130,8 @@
    "name": "small-14",
    "transform_3d": {
     "position": [
-     97.5,
-     80.0,
+     23.5,
+     84.0,
      0.0
     ],
     "rotation": [
@@ -18975,7 +20148,7 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/small.png#valve",
+     "texture": "textures/small.png#grass-1",
      "size": [
       2,
       2
@@ -18984,14 +20157,14 @@
       0.0,
       0.97
      ],
-     "layer": -1,
+     "layer": 5,
      "tint": [
       1,
       1,
       1,
       1
      ],
-     "sway": 0
+     "sway": 0.05
     }
    }
   },
@@ -19000,8 +20173,8 @@
    "name": "small-15",
    "transform_3d": {
     "position": [
-     84.5,
-     64.0,
+     25.5,
+     84.0,
      0.0
     ],
     "rotation": [
@@ -19018,7 +20191,7 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/small.png#crystal-0",
+     "texture": "textures/small.png#grass-1",
      "size": [
       2,
       2
@@ -19027,14 +20200,14 @@
       0.0,
       0.97
      ],
-     "layer": -1,
+     "layer": 5,
      "tint": [
       1,
       1,
       1,
       1
      ],
-     "sway": 0
+     "sway": 0.05
     }
    }
   },
@@ -19043,8 +20216,8 @@
    "name": "small-16",
    "transform_3d": {
     "position": [
-     86.5,
-     64.0,
+     81.5,
+     72.0,
      0.0
     ],
     "rotation": [
@@ -19086,7 +20259,7 @@
    "name": "small-17",
    "transform_3d": {
     "position": [
-     91.5,
+     83.5,
      64.0,
      0.0
     ],
@@ -19104,7 +20277,7 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/small.png#grass-1",
+     "texture": "textures/small.png#crystal-0",
      "size": [
       2,
       2
@@ -19113,14 +20286,14 @@
       0.0,
       0.97
      ],
-     "layer": 5,
+     "layer": -1,
      "tint": [
       1,
       1,
       1,
       1
      ],
-     "sway": 0.05
+     "sway": 0
     }
    }
   },
@@ -19129,8 +20302,8 @@
    "name": "small-18",
    "transform_3d": {
     "position": [
-     3.5,
-     60.0,
+     88.5,
+     64.0,
      0.0
     ],
     "rotation": [
@@ -19172,8 +20345,51 @@
    "name": "small-19",
    "transform_3d": {
     "position": [
-     9.5,
-     58.0,
+     91.5,
+     64.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/small.png#grass-1",
+     "size": [
+      2,
+      2
+     ],
+     "offset": [
+      0.0,
+      0.97
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "sway": 0.05
+    }
+   }
+  },
+  {
+   "id": "small-20",
+   "name": "small-20",
+   "transform_3d": {
+    "position": [
+     5.5,
+     60.0,
      0.0
     ],
     "rotation": [
@@ -19191,49 +20407,6 @@
    "components": {
     "sindri.sprite": {
      "texture": "textures/small.png#crystal-1",
-     "size": [
-      2,
-      2
-     ],
-     "offset": [
-      0.0,
-      0.97
-     ],
-     "layer": -1,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "sway": 0
-    }
-   }
-  },
-  {
-   "id": "small-20",
-   "name": "small-20",
-   "transform_3d": {
-    "position": [
-     11.5,
-     58.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/small.png#crystal-0",
      "size": [
       2,
       2
@@ -19258,7 +20431,50 @@
    "name": "small-21",
    "transform_3d": {
     "position": [
-     14.5,
+     7.5,
+     58.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/small.png#crystal-0",
+     "size": [
+      2,
+      2
+     ],
+     "offset": [
+      0.0,
+      0.97
+     ],
+     "layer": -1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "sway": 0
+    }
+   }
+  },
+  {
+   "id": "small-22",
+   "name": "small-22",
+   "transform_3d": {
+    "position": [
+     11.5,
      58.0,
      0.0
     ],
@@ -19297,12 +20513,12 @@
    }
   },
   {
-   "id": "small-22",
-   "name": "small-22",
+   "id": "small-23",
+   "name": "small-23",
    "transform_3d": {
     "position": [
-     35.5,
-     30.0,
+     17.5,
+     58.0,
      0.0
     ],
     "rotation": [
@@ -19340,12 +20556,12 @@
    }
   },
   {
-   "id": "small-23",
-   "name": "small-23",
+   "id": "small-24",
+   "name": "small-24",
    "transform_3d": {
     "position": [
-     94.5,
-     29.0,
+     16.5,
+     47.0,
      0.0
     ],
     "rotation": [
@@ -19383,55 +20599,12 @@
    }
   },
   {
-   "id": "small-24",
-   "name": "small-24",
-   "transform_3d": {
-    "position": [
-     0.5,
-     27.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/small.png#crystal-0",
-     "size": [
-      2,
-      2
-     ],
-     "offset": [
-      0.0,
-      0.97
-     ],
-     "layer": -1,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "sway": 0
-    }
-   }
-  },
-  {
    "id": "small-25",
    "name": "small-25",
    "transform_3d": {
     "position": [
-     2.5,
-     27.0,
+     35.5,
+     30.0,
      0.0
     ],
     "rotation": [
@@ -19448,7 +20621,7 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/small.png#crystal-1",
+     "texture": "textures/small.png#grass-1",
      "size": [
       2,
       2
@@ -19457,14 +20630,14 @@
       0.0,
       0.97
      ],
-     "layer": -1,
+     "layer": 5,
      "tint": [
       1,
       1,
       1,
       1
      ],
-     "sway": 0
+     "sway": 0.05
     }
    }
   },
@@ -19473,8 +20646,8 @@
    "name": "small-26",
    "transform_3d": {
     "position": [
-     5.5,
-     27.0,
+     94.5,
+     29.0,
      0.0
     ],
     "rotation": [
@@ -19516,7 +20689,7 @@
    "name": "small-27",
    "transform_3d": {
     "position": [
-     10.5,
+     2.5,
      27.0,
      0.0
     ],
@@ -19559,7 +20732,7 @@
    "name": "small-28",
    "transform_3d": {
     "position": [
-     12.5,
+     4.5,
      27.0,
      0.0
     ],
@@ -19577,7 +20750,7 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/small.png#crystal-0",
+     "texture": "textures/small.png#crystal-1",
      "size": [
       2,
       2
@@ -19602,8 +20775,8 @@
    "name": "small-29",
    "transform_3d": {
     "position": [
-     69.5,
-     20.0,
+     6.5,
+     27.0,
      0.0
     ],
     "rotation": [
@@ -19645,8 +20818,8 @@
    "name": "small-30",
    "transform_3d": {
     "position": [
-     80.5,
-     20.0,
+     45.5,
+     23.0,
      0.0
     ],
     "rotation": [
@@ -19688,7 +20861,7 @@
    "name": "small-31",
    "transform_3d": {
     "position": [
-     83.5,
+     77.5,
      20.0,
      0.0
     ],
@@ -19706,7 +20879,7 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/small.png#crystal-1",
+     "texture": "textures/small.png#crystal-0",
      "size": [
       2,
       2
@@ -19731,7 +20904,7 @@
    "name": "small-32",
    "transform_3d": {
     "position": [
-     86.5,
+     80.5,
      20.0,
      0.0
     ],
@@ -19774,8 +20947,51 @@
    "name": "small-33",
    "transform_3d": {
     "position": [
-     71.5,
-     14.0,
+     83.5,
+     20.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/small.png#crystal-1",
+     "size": [
+      2,
+      2
+     ],
+     "offset": [
+      0.0,
+      0.97
+     ],
+     "layer": -1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "sway": 0
+    }
+   }
+  },
+  {
+   "id": "small-34",
+   "name": "small-34",
+   "transform_3d": {
+    "position": [
+     86.5,
+     20.0,
      0.0
     ],
     "rotation": [
@@ -19793,6 +21009,49 @@
    "components": {
     "sindri.sprite": {
      "texture": "textures/small.png#crystal-0",
+     "size": [
+      2,
+      2
+     ],
+     "offset": [
+      0.0,
+      0.97
+     ],
+     "layer": -1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "sway": 0
+    }
+   }
+  },
+  {
+   "id": "small-35",
+   "name": "small-35",
+   "transform_3d": {
+    "position": [
+     88.5,
+     20.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/small.png#crystal-1",
      "size": [
       2,
       2
@@ -19963,6 +21222,37 @@
      "script": "Hidden",
      "properties": {
       "key": "heart_4_4"
+     }
+    }
+   }
+  },
+  {
+   "id": "hidden-5",
+   "name": "hidden-5",
+   "transform_3d": {
+    "position": [
+     90.6,
+     112.6,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/school.decay",
+     "script": "Hidden",
+     "properties": {
+      "key": "oil_4_0"
      }
     }
    }
@@ -23220,6 +24510,42 @@
    "components": {
     "sindri.ui.image": {
      "texture": "textures/gift-great.png",
+     "anchor": "center",
+     "layer": 106,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "gift-panel"
+  },
+  {
+   "id": "gift-icon-7",
+   "name": "gift-icon-7",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.37,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     0.26,
+     0.26,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.image": {
+     "texture": "textures/gift-hook.png",
      "anchor": "center",
      "layer": 106,
      "tint": [

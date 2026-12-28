@@ -518,6 +518,7 @@ script Spirit {
 
     fn jump_words() -> String {
         if Run.touch { return "JUMP BUTTON"; }
+        if Run.pad { return "A"; }
         return "SPACE";
     }
 

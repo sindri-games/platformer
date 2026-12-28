@@ -20,7 +20,7 @@ use sindri_runtime::ProjectRun;
 use sim::{Found, Level, Pad};
 
 /// The areas of the world, in the order they are numbered, from one.
-pub const AREAS: [&str; 17] = [
+pub const AREAS: [&str; 18] = [
     "frost",
     "crossing",
     "hollow",
@@ -38,6 +38,7 @@ pub const AREAS: [&str; 17] = [
     "still",
     "lakebed",
     "school",
+    "gorge",
 ];
 
 /// One fixed step, as every host takes it.
@@ -101,6 +102,7 @@ impl Run {
             ("can_blue", f32::from(u8::from(found.blue))),
             ("can_throw", f32::from(u8::from(found.throw))),
             ("can_great", f32::from(u8::from(found.great))),
+            ("can_hook", f32::from(u8::from(found.hook))),
             ("called", f32::from(u8::from(found.fires))),
         ] {
             run.set_board(&format!("Run.{name}"), value);
@@ -121,6 +123,7 @@ impl Run {
             blue: can("blue"),
             throw: can("throw"),
             great: can("great"),
+            hook: can("hook"),
             wicks: (1..=AREAS.len()).any(|n| self.flag(&format!("wick_{n}_0"))),
             fires: self.shared("called") > 0.5,
             lit: false,

@@ -19,7 +19,13 @@ mountain has stood, each FROM TO Y, trodden down to ice.
     exit SIDE FROM TO AREA [far]            a way out; FROM and TO are tiles along that side. A `far` one
                                             need not meet its other half: there is a way between, in the dark.
                                             One with nothing but sky over it, on both sides, has no top to it
-    gift X Y KIND                           dash, claws, spark, coat, blue, throw or great, found here
+    gift X Y KIND                           dash, claws, spark, coat, blue, throw, great or hook, found here
+    swing X Y LONG                          a lamp to swing from, by the ring under it, on so many tiles of chain
+    bridge LEFT RIGHT Y                     what is left of the bridge, from one ledge to the other
+    mended X Y WIDE                         where it belongs, by its left end, once it has been helped across
+    line X Y X Y SAG TALL TALL              a rope over the roofs, for lamps to hang on, and how long a post it has at either end
+    strung X Y X Y SAG                      a piece of the bridge, from one place to another, where nobody would put one
+    reaches X Y LONG                        the end of a rope of it, by where it is tied, that holds itself out to whoever comes by
     old X Y WIDTH HEIGHT [heart]            ice so old that it is blue: only a great flare opens it, and then it is gone for good.
                                             What is in it, if there is, is a heart
     crack X Y WIDTH HEIGHT KIND             a way through the ground that only a flame fits: a `flue`, a `crack` or a hole between `roots`. The
@@ -29,6 +35,7 @@ mountain has stood, each FROM TO Y, trodden down to ice.
                                             holds the bolt of such a door
     oil X Y                                 a flask of lamp oil, by its foot: the lantern holds a bar more
     bitter X Y WIDTH HEIGHT                 air too cold to be in without the coat
+    deep X Y WIDTH HEIGHT                   where it goes down into the dark: it is a fall, without claws to hold on with
     slab X Y WIDTH DX DY PERIOD [PHASE] [thaw]
                                             a moving slab, by its left end; one that is to `thaw` hangs still
                                             until the area's stove or furnace is
@@ -128,12 +135,12 @@ LEVELS = ROOT / "levels"
 
 # By number, from one, which is how a save knows them. A new game starts in the
 # keeper's house, the eighth.
-AREAS = ["frost", "crossing", "hollow", "drip", "works", "mill", "peak", "keeper", "road", "bells", "wick", "watch", "undercroft", "lay", "still", "lakebed", "school"]
+AREAS = ["frost", "crossing", "hollow", "drip", "works", "mill", "peak", "keeper", "road", "bells", "wick", "watch", "undercroft", "lay", "still", "lakebed", "school", "gorge"]
 LAST = "peak"
 CELL = (16, 12)  # a square of the map, in tiles; `hud.decay` marks the same ones
 KEEPSAKES = ["mittens", "pole", "tongue", "recipe", "drawing", "rope", "lantern", "candle", "boot", "glass", "loaf", "names", "matches", "knitting", "toy"]
 HEARTHS = ["wick", "crossing", "hollow", "drip", "works", "mill", "lakebed"]  # the seven that bring the mountain down; `things.decay` knows them too
-GIFTS = ["dash", "claws", "spark", "coat", "blue", "throw", "great"]
+GIFTS = ["dash", "claws", "spark", "coat", "blue", "throw", "great", "hook"]
 BARS = ["grate", "window", "stove"]
 CRACKS = ["flue", "crack", "roots"]
 OPPOSITE = {"left": "right", "right": "left", "top": "bottom", "bottom": "top"}
@@ -176,10 +183,17 @@ class Level:
     exits: list = field(default_factory=list)
     gifts: list = field(default_factory=list)
     bitter: list = field(default_factory=list)
+    deep: list = field(default_factory=list)
     rooms: list = field(default_factory=list)
     hollows: list = field(default_factory=list)
     scenery: list = field(default_factory=list)
     lamps: list = field(default_factory=list)
+    swings: list = field(default_factory=list)
+    strung: list = field(default_factory=list)
+    lines: list = field(default_factory=list)
+    bridge: tuple | None = None
+    mended: list = field(default_factory=list)
+    reaches: list = field(default_factory=list)
     shades: list = field(default_factory=list)
     memories: list = field(default_factory=list)
     bells: list = field(default_factory=list)
@@ -448,6 +462,8 @@ def load(path):
             level.gifts.append(dict(x=float(words[1]) + 0.5, y=float(words[2]) + 0.5, kind=words[3]))
         elif words[0] == "bitter":
             level.bitter.append(tuple(map(int, words[1:5])))
+        elif words[0] == "deep":
+            level.deep.append(tuple(map(int, words[1:5])))
         elif words[0] == "draught":
             x, y, w, h = map(float, words[1:])
             level.draughts.append((x, y, w, h))
@@ -486,6 +502,18 @@ def standing(level, words):
         level.scenery.append(dict(kind=rest[0], x=float(rest[1]), y=float(rest[2]), layer=int(rest[3]) if len(rest) > 3 else None))
     elif kind == "lamp":
         level.lamps.append(num(0, 1))
+    elif kind == "bridge":
+        level.bridge = num(0, 1, 2)
+    elif kind == "mended":
+        level.mended.append(tuple(map(int, rest)))
+    elif kind == "line":
+        level.lines.append(num(0, 1, 2, 3, 4, 5, 6))
+    elif kind == "strung":
+        level.strung.append(num(0, 1, 2, 3, 4))
+    elif kind == "reaches":
+        level.reaches.append((*num(0, 1), int(rest[2])))
+    elif kind == "swing":
+        level.swings.append(num(0, 1, 2))
     elif kind == "shade":
         then = next((w[5:] for w in rest if w.startswith("then:")), "")
         rest = [w for w in rest if not w.startswith("then:")]
@@ -633,6 +661,7 @@ def every():
             back = next((m for m in there.meets if m["to"] == area.slug), None)
             if back is None or there.region != meets["region"]:
                 raise ValueError(f"{area.slug} says it meets {meets['to']}, which is {there.region} and does not say so")
+            meets["ground"] = there.keys.get("ground", there.region)
             meets["back"] = back["reach"]  # how far the same stretch goes on over there
     return areas
 
@@ -673,8 +702,8 @@ def for_the_solver(level):
     """What `src/sim.rs` reads: the same area with nothing in it but shapes."""
     return dict(
         name=level.name, number=level.number, width=level.width, height=level.height, start=level.start, hearth=level.hearth,
-        solids=level.solids + (level.lip["solids"] if level.lip else []), lip=level.lip["solids"] if level.lip else [], sheer=level.sheer + level.edges, ledges=level.ledges + level.boards, thin=level.thin, ice=level.ice, hazards=level.hazards, bitter=level.bitter,
-        slabs=level.slabs, springs=level.springs, coals=level.coals, foes=level.foes, lamps=level.moth_lamps, draughts=level.draughts, breaths=level.breaths,
+        solids=level.solids + (level.lip["solids"] if level.lip else []), lip=level.lip["solids"] if level.lip else [], sheer=level.sheer + level.edges, ledges=level.ledges + level.boards, thin=level.thin, ice=level.ice, hazards=level.hazards, bitter=level.bitter, deep=level.deep,
+        slabs=level.slabs, springs=level.springs, coals=level.coals, hooks=[(x, y) for x, y, _ in level.swings], mended=level.mended, foes=level.foes, lamps=level.moth_lamps, draughts=level.draughts, breaths=level.breaths,
         exits=[dict(side=e["side"], low=e["low"], high=e["high"], to=e["to"], arrive=arrival(level, e)) for e in level.exits],
         gifts=[(g["x"], g["y"]) for g in level.gifts] + [(k["x"], k["y"] + 0.5) for k in level.keepsakes] + [(x, y + 0.5) for x, y in level.oils],
         fires=[(f["x"], f["y"]) for f in level.fires], doors=[(d["box"], ["fires", "hearth", "seven"].index("fires" if d["by"] == "stove" else d["by"])) for d in level.doors if d["by"] != "wick"],

@@ -44,11 +44,16 @@ how it is made.
   saved for that: `dog_loose`, `quilt_apart`, `belts_on`, `been_swallowed`. It is hard by what comes together, never
   by taking longer. There is something of it before, seen or heard, and after it
   the music stops and the place stays as it was left. `tests/the_dog.rs`,
-  `the_quilt.rs`, `the_stoker.rs`, `the_snowman.rs` and `the_schoolbell.rs` play them by watching, as a person would.
+  `the_quilt.rs`, `the_stoker.rs`, `the_snowman.rs`, `the_schoolbell.rs` and
+  `the_bridge.rs` play them by watching, as a person would.
   The school's class does what the bell strikes and nothing else: `Class` in
   `school.decay` is the order everybody there is following, and what each does is
   the same every time. It is read off the board, heard as strokes and seen as the
   bell swings, so that no one of them is needed.
+  The bridge (`bridge.decay`) is the floor of its own fight: it is a chain of
+  points that sags, waves and has holes in it, and the hare is held up by
+  `boards_at` in `hare.decay`, which the solver knows nothing about. Nothing it
+  does takes a board away without showing it first.
   The snowman is a small one, beside the way and not in it: it goes by where the
   hare is facing, `looked_at` in `snowman.decay`, and what it leaves is a kindling,
   something the flare is better for. `the_fall.rs`
@@ -57,6 +62,18 @@ how it is made.
   everything there keeps one breath, `BREATH` in `tools/levels.py`, `BREATHS` in
   `peak.decay` and again in `src/sim.rs`, and each of the three helpers has a
   way round for whoever left them frozen. `journey.txt` goes up both ways.
+- **Every button has one job.** The flare warms creatures, and lights things. The
+  dash gets the hare somewhere, and through ice. Neither does the other's: ice
+  only steams at a flare, and a plain dash into a creature hurts. The blue dash
+  goes through both, and warms nobody. Only the great flare and a hare that is a
+  flame do more. A new creature goes through `met_with` in `foes.decay`; the same
+  rules are `flare` and `met` in `src/sim.rs`.
+- **The hook is in three places too**: `hook.decay` says where the lamps are,
+  `hare.decay` and `src/sim.rs` how it catches, swings and lets go, and
+  `tests/the_hook.rs` holds the two together. `swing X Y LONG` hangs a lamp and
+  `line` a rope to hang them from. Leave no two further apart than it forgives.
+- **What a sign says to press follows what is in the hands**: `Run.touch`,
+  `Run.pad`, or else a keyboard. A new hint needs all three.
 - **What is hidden can be heard**, by whoever has the little bell: `Hidden` in
   `school.decay` is put by everything in `put_away` in `tools/areas.py`, which is
   every heart, keepsake, flask of oil and small lamp. A new kind of thing to

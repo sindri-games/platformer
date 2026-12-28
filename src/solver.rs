@@ -188,7 +188,10 @@ fn key(level: &Level, s: &State, held: Pad) -> [i64; 6] {
             + 1024 * i64::from(s.flare_rest > 0.0)
             + 2048 * i64::from(s.blue_rest > 0.0)
             + 4096 * i64::from(s.blue)
-            + 8192 * i64::from(s.through),
+            + 8192 * i64::from(s.through)
+            + 16384 * i64::from(s.hooked)
+            + 32768 * i64::from(s.let_go > 0.0)
+            + 65536 * i64::from(s.reaching),
         (s.ice
             ^ s.foes.rotate_left(32)
             ^ u64::from(s.lamps).rotate_left(48)
@@ -372,6 +375,7 @@ impl Visit {
                 "blue" => found.blue = true,
                 "throw" => found.throw = true,
                 "great" => found.great = true,
+                "hook" => found.hook = true,
                 "wicks" => found.wicks = true,
                 "fires" => found.fires = true,
                 "lit" => found.lit = true,
@@ -439,6 +443,11 @@ impl Visit {
             ("warmed_quilt", SaveValue::Flag(warmed)),
             ("warmed_stoker", SaveValue::Flag(warmed)),
             ("warmed_snowman", SaveValue::Flag(warmed)),
+            (
+                "warmed_bridge",
+                SaveValue::Flag(self.area == "gorge" || self.found.friends),
+            ),
+            ("laid_bridge", SaveValue::Flag(self.found.friends)),
             ("fire_6", SaveValue::Flag(self.found.lit)),
             ("fire_7", SaveValue::Flag(self.found.lit)),
         ]);

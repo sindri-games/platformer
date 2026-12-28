@@ -28,6 +28,7 @@ script HarePicture {
     var dozing: number = 0.0;
     var breath: number = 0.0;
     var glimmer: number = 0.0;
+    var tilt: number = 0.0;
     // Seconds stood still, which is how the glow spreads.
     var still: number = 0.0;
 
@@ -122,6 +123,12 @@ script HarePicture {
         this.transform.scale = Vec3(Run.facing * (1.0 - this.squash * 0.7), max(tall, 0.001), 1.0);
         this.transform.position.y = FOOT + TALL * tall + Bed.let_in * (2.0 - Bed.let_in) * ON_THE_BED;
 
+        // It hangs along the pole, and comes upright again in the air.
+        var tilt: number = 0.0;
+        if Hook.on { tilt = -atan2(Hook.shown_x - Run.x, max(0.5, Hook.y - Run.y)) * 0.8; }
+        this.tilt = lerp(this.tilt, tilt, 1.0 - exp(-18.0 * dt));
+        this.transform.rotation_z = this.tilt;
+
         if Run.dash_ready && !this.was_ready && !Run.out { this.flash = 1.0; }
         this.was_ready = Run.dash_ready;
         // It takes again, from the feet up.
@@ -205,6 +212,8 @@ script HarePicture {
         } else if hare.sliding {
             clip = "cling";
             if Random.range(0.0, 1.0) < 0.25 { Effects.emit(World.find("hare-smoke"), 1.0); }
+        } else if Hook.on {
+            clip = "jump";
         } else if !Run.grounded {
             clip = "hang";
             if Run.vy > 3.5 { clip = "jump"; }

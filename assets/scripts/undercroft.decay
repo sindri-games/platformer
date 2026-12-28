@@ -75,13 +75,9 @@ script Moth {
             warmed();
             return;
         }
-        if !hare_within(x, y, 0.3, 0.3) || Run.home || (Run.spared && !Run.dashing) { return; }
+        if !hare_within(x, y, 0.3, 0.3) || Run.home || Run.spared || Run.blue { return; }
         let hare = Hare.on(World.find("hare"));
-        if Run.dashing {
-            hare.rekindle_dash();
-            struck_small(x, y);
-            warmed();
-        } else if Run.vy < 0.5 && Run.y > y + 0.2 {
+        if Run.vy < 0.5 && Run.y > y + 0.2 {
             hare.thrown(12.0, 16.0);
             struck_small(x, y);
             warmed();

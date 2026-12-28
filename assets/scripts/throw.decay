@@ -151,11 +151,6 @@ script Thrown {
         this.transform.rotation_z = atan2(Throw.vy, Throw.vx);
         Effects.emit(this.entity, 1.0);
         if Physics.overlap_box(Vec2(Throw.x, Throw.y), Vec2(0.14, 0.14), 0.0, this.solid, false, this.entity).length == 0 && Throw.left > 0.0 { return; }
-        // Hot enough for ice, as a flare is.
-        for block in Physics.overlap_box(Vec2(Throw.x, Throw.y), Vec2(0.4, 0.4), 0.0, this.ice, false, this.entity) {
-            let ice = IceBody.on(block);
-            if ice != null { ice.melt(); }
-        }
         burst();
     }
 

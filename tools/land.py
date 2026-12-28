@@ -28,6 +28,7 @@ LOOKS = {
     "snowfield": dict(rock=ramp("0f1330", "1a2147", "26315f", "35447a", "485a93", "6074ae"), stone=15, seed=42),
     "bellwood": dict(rock=ramp("0c1926", "14283b", "1e3a4e", "2c5165", "3d6b7c", "578690"), stone=12, seed=43),
     "village": dict(rock=ramp("14112f", "1f1c43", "2e2b5c", "403f77", "565694", "7171b2"), stone=14, seed=44),
+    "gorge": dict(rock=ramp("0c0f26", "141a3a", "1e2850", "2d3b6a", "415486", "5a71a4"), stone=17, seed=53, deep=0.6),
     "watch": dict(rock=ramp("131133", "1f1d4a", "302e66", "444484", "5c5ca2", "7a7bc0"), stone=16, seed=45),
     "frostwood": dict(rock=ramp("0d1530", "162245", "21335c", "314a76", "456490", "5f82ab"), stone=13, seed=46),
     "caves": dict(rock=ramp("081626", "0e2338", "15354b", "214f64", "326f80", "50949c"), stone=15, seed=47, lies=ramp("214f64", "3a7f8c", "6fb3b6", "a9dcd6", "e2f8f0"), deep=0.5),
@@ -206,7 +207,10 @@ AROUND = 11  # how far round a way out it can be seen that there is another plac
 
 
 def way_to(level, meets):
-    return next(e for e in level.exits if e["to"] == meets["to"])
+    """The way there; and where there are several side by side, as between the posts of a bridge, all of them as one."""
+    ways = [e for e in level.exits if e["to"] == meets["to"]]
+    ways = [e for e in ways if e["side"] == ways[0]["side"]]
+    return {**ways[0], "low": min(e["low"] for e in ways), "high": max(e["high"] for e in ways)}
 
 
 def between_box(level, meets):
@@ -228,25 +232,31 @@ def fades(patch, off, reach):
     return patch * 2.6 > gone * 0.8 + np.clip((gone - 0.7) / 0.3, 0, 1) * 1.2
 
 
+def reaching(wide):
+    """How far each way for a way through that is so wide."""
+    return max(SPAN, wide + (AROUND + 1) * TILE)
+
+
 @cache
 def pattern(one, other, up, wide, reaches):
     """What the two halves of a border are both cut from: the first of many in which one goes over into the other by turns.
 
     Left to itself it is as likely as not to be all of one kind just where the hare goes, and then there is no between.
     """
+    span = reaching(wide)
     ways = (-6, wide + 6) if up else (-4,)  # where it is looked at: the rock on both sides of a shaft, or the ground
 
     def drawn(go, rows=None):
         rng = np.random.default_rng([go, *(ord(c) for c in one + other)])
-        return sum(blots(rng, SPAN * 2, SPAN * 2, step, rows) * much for step, much in ((48, 0.6), (18, 0.26), (6, 0.14))) - 0.5
+        return sum(blots(rng, span * 2, span * 2, step, rows) * much for step, much in ((48, 0.6), (18, 0.26), (6, 0.14))) - 0.5
 
     best = None
     for go in range(60):
         worst = 0
-        for line in drawn(go, [way + SPAN for way in ways]):
+        for line in drawn(go, [way + span for way in ways]):
             for sign, reach in zip((1, -1), reaches):
                 off = np.arange(reach)
-                along = fades(line[SPAN - 1 - off if sign > 0 else SPAN + off] * sign, off, reach)
+                along = fades(line[span - 1 - off if sign > 0 else span + off] * sign, off, reach)
                 worst = max(worst, abs(along.mean() - 0.3) + 0.1 * (np.count_nonzero(along[1:] != along[:-1]) < 3))
         if best is None or worst < best[0]:
             best = (worst, go)
@@ -274,8 +284,9 @@ def between(level, meets):
     first = side in ("right", "top")  # of the two, the one to the west or underneath
     here, there = (level.slug, meets["reach"] * TILE), (meets["to"], meets["back"] * TILE)
     one, other = (here, there) if first else (there, here)
+    span = reaching(wide)
     drawn = pattern(one[0], other[0], side in ("top", "bottom"), wide, (one[1], other[1]))
-    patch = drawn[np.clip(along + SPAN, 0, SPAN * 2 - 1), np.clip(SPAN + (-1 - off if first else off), 0, SPAN * 2 - 1)]
+    patch = drawn[np.clip(along + span, 0, span * 2 - 1), np.clip(span + (-1 - off if first else off), 0, span * 2 - 1)]
     patch = patch * (1 if first else -1) + (BAYER[ys % 4, xs % 4] - 0.5) * 0.05
     past = np.maximum(np.maximum(-along, along - wide), 0) / TILE
     return fades(patch - np.clip((past - 5) / (AROUND - 5), 0, 1) * 0.5, off, meets["reach"] * TILE)
@@ -311,7 +322,7 @@ def turn(images, draw, level, meets):
         return [(x0 - left, y0 - foot, x1 - x0, y1 - y0) for x0, y0, x1, y1 in cut if x1 > x0 and y1 > y0]
 
     rows = [row[left:right] for row in level.rows[top:bottom]]
-    others = draw(replace(level, region=meets["region"], keys={"name": level.name, "region": meets["region"]}, rows=rows, rooms=moved(level.rooms), hollows=moved(level.hollows), exits=[], meets=[], hazards=[]))
+    others = draw(replace(level, region=meets["region"], keys={"name": level.name, "region": meets["region"], "ground": meets["ground"]}, rows=rows, rooms=moved(level.rooms), hollows=moved(level.hollows), exits=[], meets=[], hazards=[]))
     over = between(level, meets)
     up = level.height - b - h  # the box's top row
     for image, other in zip(images, others):
@@ -869,6 +880,17 @@ def backdrop(region):
         sky = wash(640, 400, ["0b0a16", "0e0d1b", "131124", "19162e", "1f1b38"] if deep else ["04101c", "061725", "0a2233", "0f3142", "154250"])
         shades = (("1c1930", "2c2745"), ("16142a", "393152"), ("0f0e1e", "4a4063")) if deep else (("0f2c40", "1d4f62"), ("0b2032", "2a7082"), ("071522", "3f9fa8"))
         far, mid, near = (cavern(rng, W, H, *shades[i], high, tall) for i, (high, tall) in enumerate(((74, 120), (52, 104), (30, 84))))
+    elif region == "gorge":
+        # Along the crack: its two sides, one behind the other, and at the end of it a strip of the night.
+        sky = wash(640, 400, ["0a0d2c", "10153c", "1a2150", "283264", "3a4678", "4b578a"])
+        stars(sky, rng, 900)
+        moon(sky, 338, 96, 15, 5.0)
+        far = sides(rng, 677, (150, 74), ("1a2148", "2a3465", "3d4b80"), "7183b8")
+        mid = sides(rng, 735, (292, 190), ("111737", "1c2450", "2a3566"), "5568a2")
+        near = sides(rng, 840, (470, 380), ("090c22", "0f1431", "182046"), "36467c")
+        for image, x, wide, tone, light in ((far, 677, 190, "232c57", "4c5b90"), (mid, 735, 330, "151b3e", "36437a")):
+            for k in range(5):
+                strung(rng, image, x, wide, 50 + k * 84 + int(rng.random() * 30), tone, light)
     elif region == "works":
         sky = wash(640, 400, ["0f0a18", "160f20", "20152a", "301d30", "472a35", "66393a", "7d4a3c"])
         far, mid, near = machines(rng, W, H, "3a2434", "573541", 150), machines(rng, W, H, "281a2a", "4a2e3b", 104), machines(rng, W, H, "170f1d", "51333c", 58)
@@ -891,6 +913,43 @@ def backdrop(region):
         mid = fall(b, "343970", "7d7fae", 80)
         near = clouds(rng, c)
     return {"sky": sky, "far": far, "mid": mid, "near": near, **more}
+
+
+def sides(rng, middle, half, tones, edge):
+    """Both walls of a crack, from top to bottom, standing `half` as far apart at the top as at the foot."""
+    image = blank(W, H)
+    ys, xs = np.mgrid[0:H, 0:W]
+    down = np.arange(H) / H
+    apart = half[0] * (1 - down) + half[1] * down
+    lines = [apart + (smooth_noise(rng, H, 74) - 0.5) * 70 + (smooth_noise(rng, H, 17) - 0.5) * 20 for _ in range(2)]
+    left, right = (middle - lines[0]).astype(int)[:, None], (middle + lines[1]).astype(int)[:, None]
+    wall = (xs < left) | (xs > right)
+    into = np.where(xs < left, left - xs, xs - right)
+    # It stands in columns, broken off at all heights, and catches what light there is on the side it comes from.
+    face = smooth_noise(rng, W, 26, True)[xs] + (smooth_noise(rng, H, 40)[ys] - 0.5) * 0.7 + (smooth_noise(rng, W, 7, True)[xs] - 0.5) * 0.3
+    tone = 1.5 + face * 1.5 - into / 90 - ys / H * 0.6 + (BAYER[ys % 4, xs % 4] - 0.5) * 0.7
+    image[..., :3] = np.array([rgb(c) for c in tones])[np.clip(tone, 0, 2).astype(int)]
+    image[wall & (into <= 2 + (BAYER[ys % 4, xs % 4] > 0.6)), :3] = rgb(edge)
+    image[..., 3] = np.where(wall, 255, 0)
+    return image
+
+
+def strung(rng, image, middle, wide, y, tone, light):
+    """A bit of bridge between the two of them, where nobody would put one."""
+    a, b = middle - wide, middle + wide
+    drop, sag = (rng.random() - 0.5) * 120, 14 + rng.random() * 34
+    missing = rng.random(64) < 0.3
+    for x in range(a, b):
+        t = (x - a) / (b - a)
+        at = int(y + (t - 0.5) * drop + sag * 4 * t * (1 - t))
+        for up, colour in ((-9, tone), (0, tone)):
+            if 0 <= at + up < H:
+                image[at + up, x % W] = (*rgb(colour), 255)
+        if x % 9 < 6 and not missing[(x - a) // 9 % 64] and 0 <= at and at + 3 < H:
+            image[at : at + 3, x % W] = (*rgb(tone), 255)
+            image[at, x % W] = (*rgb(light), 255)
+        if x % 27 == 0:
+            image[max(0, at - 9) : max(0, at), x % W] = (*rgb(tone), 255)
 
 
 def clouds(rng, tops):

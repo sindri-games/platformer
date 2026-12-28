@@ -1532,6 +1532,97 @@
    }
   },
   {
+   "id": "hook-line",
+   "name": "hook-line",
+   "transform_3d": {
+    "position": [
+     0.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/hook-pole.png",
+     "size": [
+      1,
+      0.1875
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/hook.decay",
+     "script": "HookLine",
+     "properties": {}
+    }
+   }
+  },
+  {
+   "id": "hook-claw",
+   "name": "hook-claw",
+   "transform_3d": {
+    "position": [
+     0.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/hook-claw.png",
+     "size": [
+      0.75,
+      0.875
+     ],
+     "offset": [
+      0.0,
+      -0.125
+     ],
+     "layer": 6,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    }
+   }
+  },
+  {
    "id": "cold-hare",
    "name": "cold-hare",
    "transform_3d": {
@@ -4019,7 +4110,7 @@
         "key.J",
         "key.ShiftLeft",
         "key.ShiftRight",
-        "gamepad.west",
+        "gamepad.right_trigger",
         "gamepad.right_bumper"
        ]
       },
@@ -4029,8 +4120,7 @@
        "bindings": [
         "key.C",
         "key.L",
-        "gamepad.east",
-        "gamepad.right_trigger"
+        "gamepad.west"
        ]
       },
       {
@@ -4039,7 +4129,7 @@
        "bindings": [
         "key.V",
         "key.I",
-        "gamepad.north",
+        "gamepad.east",
         "gamepad.left_trigger"
        ]
       },
@@ -8137,8 +8227,8 @@
    "name": "ledge-0",
    "transform_3d": {
     "position": [
-     109.5,
-     53.85,
+     39.5,
+     56.85,
      0.0
     ],
     "rotation": [
@@ -8157,7 +8247,7 @@
     "sindri.sprite": {
      "texture": "textures/ledge-frostwood.png",
      "size": [
-      3,
+      5,
       0.75
      ],
      "offset": [
@@ -8185,7 +8275,7 @@
        "shape": {
         "shape": "box",
         "half_extents": [
-         1.5,
+         2.5,
          0.15
         ]
        },
@@ -8218,8 +8308,8 @@
    "name": "ledge-1",
    "transform_3d": {
     "position": [
-     97.5,
-     42.85,
+     109.5,
+     53.85,
      0.0
     ],
     "rotation": [
@@ -8299,8 +8389,8 @@
    "name": "ledge-2",
    "transform_3d": {
     "position": [
-     133.5,
-     37.85,
+     97.5,
+     42.85,
      0.0
     ],
     "rotation": [
@@ -8380,6 +8470,87 @@
    "name": "ledge-3",
    "transform_3d": {
     "position": [
+     133.5,
+     37.85,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/ledge-frostwood.png",
+     "size": [
+      3,
+      0.75
+     ],
+     "offset": [
+      0.0,
+      -0.13125
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "draw": "sliced",
+     "border_scale": 0.0625
+    },
+    "sindri.tags": {
+     "tags": [
+      "ledge"
+     ]
+    },
+    "sindri.physics2d.collider": {
+     "pieces": [
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
+         1.5,
+         0.15
+        ]
+       },
+       "offset": [
+        0,
+        0
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 16,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      }
+     ]
+    },
+    "sindri.physics2d.one_way": {
+     "normal": [
+      0,
+      1
+     ],
+     "angle": 0.7853982
+    }
+   }
+  },
+  {
+   "id": "ledge-4",
+   "name": "ledge-4",
+   "transform_3d": {
+    "position": [
      41.0,
      36.85,
      0.0
@@ -8457,8 +8628,8 @@
    }
   },
   {
-   "id": "ledge-4",
-   "name": "ledge-4",
+   "id": "ledge-5",
+   "name": "ledge-5",
    "transform_3d": {
     "position": [
      45.5,
@@ -8538,8 +8709,8 @@
    }
   },
   {
-   "id": "ledge-5",
-   "name": "ledge-5",
+   "id": "ledge-6",
+   "name": "ledge-6",
    "transform_3d": {
     "position": [
      48.5,
@@ -8619,8 +8790,8 @@
    }
   },
   {
-   "id": "ledge-6",
-   "name": "ledge-6",
+   "id": "ledge-7",
+   "name": "ledge-7",
    "transform_3d": {
     "position": [
      151.5,
@@ -8700,8 +8871,8 @@
    }
   },
   {
-   "id": "ledge-7",
-   "name": "ledge-7",
+   "id": "ledge-8",
+   "name": "ledge-8",
    "transform_3d": {
     "position": [
      31.5,
@@ -8781,8 +8952,8 @@
    }
   },
   {
-   "id": "ledge-8",
-   "name": "ledge-8",
+   "id": "ledge-9",
+   "name": "ledge-9",
    "transform_3d": {
     "position": [
      147.5,
@@ -8862,8 +9033,8 @@
    }
   },
   {
-   "id": "ledge-9",
-   "name": "ledge-9",
+   "id": "ledge-10",
+   "name": "ledge-10",
    "transform_3d": {
     "position": [
      145.5,
@@ -8943,8 +9114,8 @@
    }
   },
   {
-   "id": "ledge-10",
-   "name": "ledge-10",
+   "id": "ledge-11",
+   "name": "ledge-11",
    "transform_3d": {
     "position": [
      22.0,
@@ -9024,8 +9195,8 @@
    }
   },
   {
-   "id": "ledge-11",
-   "name": "ledge-11",
+   "id": "ledge-12",
+   "name": "ledge-12",
    "transform_3d": {
     "position": [
      148.0,
@@ -11103,6 +11274,1182 @@
      }
     }
    }
+  },
+  {
+   "id": "swing-0",
+   "name": "swing-0",
+   "transform_3d": {
+    "position": [
+     98.0,
+     57.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/swing-lamp.png#dead",
+     "size": [
+      1.75,
+      2.125
+     ],
+     "offset": [
+      0.0,
+      0.8125
+     ],
+     "layer": -1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "dead": {
+       "frames": [
+        "dead"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "lit": {
+       "frames": [
+        "lit"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "dead",
+     "speed": 1
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.68,
+      0.36,
+      1
+     ],
+     "intensity": 0,
+     "radius": 6.4,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      1.0
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    },
+    "sindri.script": {
+     "source": "scripts/hook.decay",
+     "script": "SwingLamp",
+     "properties": {
+      "key": "swing_10_0",
+      "long": 18.125
+     }
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-spark.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 2.6,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -3
+     ],
+     "drag": 1.5,
+     "size": 0.24,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       0.93,
+       0.6,
+       1
+      ],
+      [
+       1,
+       0.5,
+       0.2,
+       1
+      ],
+      [
+       0.7,
+       0.2,
+       0.2,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "swing-0-chain",
+   "name": "swing-0-chain",
+   "transform_3d": {
+    "position": [
+     0.0,
+     9.8125,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/lamp-chain-16.0.png",
+     "size": [
+      0.5,
+      16.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "swing-0"
+  },
+  {
+   "id": "swing-1",
+   "name": "swing-1",
+   "transform_3d": {
+    "position": [
+     88.5,
+     58.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/swing-lamp.png#dead",
+     "size": [
+      1.75,
+      2.125
+     ],
+     "offset": [
+      0.0,
+      0.8125
+     ],
+     "layer": -1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "dead": {
+       "frames": [
+        "dead"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "lit": {
+       "frames": [
+        "lit"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "dead",
+     "speed": 1
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.68,
+      0.36,
+      1
+     ],
+     "intensity": 0,
+     "radius": 6.4,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      1.0
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    },
+    "sindri.script": {
+     "source": "scripts/hook.decay",
+     "script": "SwingLamp",
+     "properties": {
+      "key": "swing_10_1",
+      "long": 17.125
+     }
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-spark.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 2.6,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -3
+     ],
+     "drag": 1.5,
+     "size": 0.24,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       0.93,
+       0.6,
+       1
+      ],
+      [
+       1,
+       0.5,
+       0.2,
+       1
+      ],
+      [
+       0.7,
+       0.2,
+       0.2,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "swing-1-chain",
+   "name": "swing-1-chain",
+   "transform_3d": {
+    "position": [
+     0.0,
+     9.3125,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/lamp-chain-15.0.png",
+     "size": [
+      0.5,
+      15.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "swing-1"
+  },
+  {
+   "id": "swing-2",
+   "name": "swing-2",
+   "transform_3d": {
+    "position": [
+     79.0,
+     58.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/swing-lamp.png#dead",
+     "size": [
+      1.75,
+      2.125
+     ],
+     "offset": [
+      0.0,
+      0.8125
+     ],
+     "layer": -1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "dead": {
+       "frames": [
+        "dead"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "lit": {
+       "frames": [
+        "lit"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "dead",
+     "speed": 1
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.68,
+      0.36,
+      1
+     ],
+     "intensity": 0,
+     "radius": 6.4,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      1.0
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    },
+    "sindri.script": {
+     "source": "scripts/hook.decay",
+     "script": "SwingLamp",
+     "properties": {
+      "key": "swing_10_2",
+      "long": 16.125
+     }
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-spark.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 2.6,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -3
+     ],
+     "drag": 1.5,
+     "size": 0.24,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       0.93,
+       0.6,
+       1
+      ],
+      [
+       1,
+       0.5,
+       0.2,
+       1
+      ],
+      [
+       0.7,
+       0.2,
+       0.2,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "swing-2-chain",
+   "name": "swing-2-chain",
+   "transform_3d": {
+    "position": [
+     0.0,
+     8.8125,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/lamp-chain-14.0.png",
+     "size": [
+      0.5,
+      14.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "swing-2"
+  },
+  {
+   "id": "swing-3",
+   "name": "swing-3",
+   "transform_3d": {
+    "position": [
+     69.5,
+     58.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/swing-lamp.png#dead",
+     "size": [
+      1.75,
+      2.125
+     ],
+     "offset": [
+      0.0,
+      0.8125
+     ],
+     "layer": -1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "dead": {
+       "frames": [
+        "dead"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "lit": {
+       "frames": [
+        "lit"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "dead",
+     "speed": 1
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.68,
+      0.36,
+      1
+     ],
+     "intensity": 0,
+     "radius": 6.4,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      1.0
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    },
+    "sindri.script": {
+     "source": "scripts/hook.decay",
+     "script": "SwingLamp",
+     "properties": {
+      "key": "swing_10_3",
+      "long": 16.125
+     }
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-spark.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 2.6,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -3
+     ],
+     "drag": 1.5,
+     "size": 0.24,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       0.93,
+       0.6,
+       1
+      ],
+      [
+       1,
+       0.5,
+       0.2,
+       1
+      ],
+      [
+       0.7,
+       0.2,
+       0.2,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "swing-3-chain",
+   "name": "swing-3-chain",
+   "transform_3d": {
+    "position": [
+     0.0,
+     8.8125,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/lamp-chain-14.0.png",
+     "size": [
+      0.5,
+      14.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "swing-3"
+  },
+  {
+   "id": "swing-4",
+   "name": "swing-4",
+   "transform_3d": {
+    "position": [
+     60.0,
+     58.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/swing-lamp.png#dead",
+     "size": [
+      1.75,
+      2.125
+     ],
+     "offset": [
+      0.0,
+      0.8125
+     ],
+     "layer": -1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "dead": {
+       "frames": [
+        "dead"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "lit": {
+       "frames": [
+        "lit"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "dead",
+     "speed": 1
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.68,
+      0.36,
+      1
+     ],
+     "intensity": 0,
+     "radius": 6.4,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      1.0
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    },
+    "sindri.script": {
+     "source": "scripts/hook.decay",
+     "script": "SwingLamp",
+     "properties": {
+      "key": "swing_10_4",
+      "long": 16.125
+     }
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-spark.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 2.6,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -3
+     ],
+     "drag": 1.5,
+     "size": 0.24,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       0.93,
+       0.6,
+       1
+      ],
+      [
+       1,
+       0.5,
+       0.2,
+       1
+      ],
+      [
+       0.7,
+       0.2,
+       0.2,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "swing-4-chain",
+   "name": "swing-4-chain",
+   "transform_3d": {
+    "position": [
+     0.0,
+     8.8125,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/lamp-chain-14.0.png",
+     "size": [
+      0.5,
+      14.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "swing-4"
+  },
+  {
+   "id": "swing-5",
+   "name": "swing-5",
+   "transform_3d": {
+    "position": [
+     50.5,
+     58.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/swing-lamp.png#dead",
+     "size": [
+      1.75,
+      2.125
+     ],
+     "offset": [
+      0.0,
+      0.8125
+     ],
+     "layer": -1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "dead": {
+       "frames": [
+        "dead"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "lit": {
+       "frames": [
+        "lit"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "dead",
+     "speed": 1
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.68,
+      0.36,
+      1
+     ],
+     "intensity": 0,
+     "radius": 6.4,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      1.0
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    },
+    "sindri.script": {
+     "source": "scripts/hook.decay",
+     "script": "SwingLamp",
+     "properties": {
+      "key": "swing_10_5",
+      "long": 16.125
+     }
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-spark.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 2.6,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -3
+     ],
+     "drag": 1.5,
+     "size": 0.24,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       0.93,
+       0.6,
+       1
+      ],
+      [
+       1,
+       0.5,
+       0.2,
+       1
+      ],
+      [
+       0.7,
+       0.2,
+       0.2,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "swing-5-chain",
+   "name": "swing-5-chain",
+   "transform_3d": {
+    "position": [
+     0.0,
+     8.8125,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/lamp-chain-14.0.png",
+     "size": [
+      0.5,
+      14.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "swing-5"
   },
   {
    "id": "chime-cord-0",
@@ -15752,8 +17099,8 @@
    "name": "heart-1",
    "transform_3d": {
     "position": [
-     10.5,
-     11.5,
+     39.5,
+     58.5,
      0.0
     ],
     "rotation": [
@@ -15867,6 +17214,121 @@
    "name": "heart-2",
    "transform_3d": {
     "position": [
+     10.5,
+     11.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/heart.png",
+     "size": [
+      1,
+      1
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    },
+    "sindri.light2d": {
+     "color": [
+      1,
+      0.5,
+      0.3,
+      1
+     ],
+     "intensity": 0.9,
+     "radius": 3,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      0.0
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    },
+    "sindri.script": {
+     "source": "scripts/things.decay",
+     "script": "Heart",
+     "properties": {
+      "key": "heart_10_2"
+     }
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-spark.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 5,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.25,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       0.93,
+       0.6,
+       1
+      ],
+      [
+       1,
+       0.5,
+       0.2,
+       1
+      ],
+      [
+       0.7,
+       0.2,
+       0.2,
+       0
+      ]
+     ],
+     "glow": true
+    }
+   }
+  },
+  {
+   "id": "heart-3",
+   "name": "heart-3",
+   "transform_3d": {
+    "position": [
      135.0,
      66.18,
      0.0
@@ -15925,7 +17387,7 @@
      "source": "scripts/things.decay",
      "script": "Heart",
      "properties": {
-      "key": "heart_10_2"
+      "key": "heart_10_3"
      }
     },
     "sindri.particles": {
@@ -17495,7 +18957,7 @@
       "key": "signal_10_0",
       "number": 0,
       "ties": 2,
-      "heart": 2,
+      "heart": 3,
       "from_x": 135.0,
       "from_y": 67.0,
       "to_x": 101.6,
@@ -18280,6 +19742,83 @@
       "a0": "THEY CAME HERE WITH A LAMP,",
       "a1": "WHEN THE HOUSES WENT DARK.",
       "b0": "NOBODY TOLD ON THEM."
+     }
+    }
+   }
+  },
+  {
+   "id": "look-9",
+   "name": "look-9",
+   "transform_3d": {
+    "position": [
+     38.6,
+     57.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
+    "sindri.script": {
+     "source": "scripts/look.decay",
+     "script": "Look",
+     "properties": {
+      "pages": 2,
+      "key": "look_10_9",
+      "after": "",
+      "until": "",
+      "a0": "HE HUNG THESE FOR THE OWLS.",
+      "b0": "HE SAID SOMEBODY OUGHT TO."
      }
     }
    }
@@ -19736,8 +21275,8 @@
    "name": "hidden-1",
    "transform_3d": {
     "position": [
-     10.5,
-     11.5,
+     39.5,
+     58.5,
      0.0
     ],
     "rotation": [
@@ -19767,8 +21306,8 @@
    "name": "hidden-2",
    "transform_3d": {
     "position": [
-     135.0,
-     66.18,
+     10.5,
+     11.5,
      0.0
     ],
     "rotation": [
@@ -19798,6 +21337,37 @@
    "name": "hidden-3",
    "transform_3d": {
     "position": [
+     135.0,
+     66.18,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/school.decay",
+     "script": "Hidden",
+     "properties": {
+      "key": "heart_10_3"
+     }
+    }
+   }
+  },
+  {
+   "id": "hidden-4",
+   "name": "hidden-4",
+   "transform_3d": {
+    "position": [
      41.0,
      37.6,
      0.0
@@ -19825,8 +21395,8 @@
    }
   },
   {
-   "id": "hidden-4",
-   "name": "hidden-4",
+   "id": "hidden-5",
+   "name": "hidden-5",
    "transform_3d": {
     "position": [
      166.8,
@@ -19856,8 +21426,8 @@
    }
   },
   {
-   "id": "hidden-5",
-   "name": "hidden-5",
+   "id": "hidden-6",
+   "name": "hidden-6",
    "transform_3d": {
     "position": [
      160.4,

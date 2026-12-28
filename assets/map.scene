@@ -192,7 +192,7 @@
         "key.J",
         "key.ShiftLeft",
         "key.ShiftRight",
-        "gamepad.west",
+        "gamepad.right_trigger",
         "gamepad.right_bumper"
        ]
       },
@@ -202,8 +202,7 @@
        "bindings": [
         "key.C",
         "key.L",
-        "gamepad.east",
-        "gamepad.right_trigger"
+        "gamepad.west"
        ]
       },
       {
@@ -212,7 +211,7 @@
        "bindings": [
         "key.V",
         "key.I",
-        "gamepad.north",
+        "gamepad.east",
         "gamepad.left_trigger"
        ]
       },
@@ -29653,6 +29652,56 @@
    }
   },
   {
+   "id": "cell-10-2-4",
+   "name": "cell-10-2-4",
+   "transform_3d": {
+    "position": [
+     51.2,
+     69.2,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#bells-2-4",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_10_2_4"
+     }
+    }
+   }
+  },
+  {
    "id": "cell-10-6-4",
    "name": "cell-10-6-4",
    "transform_3d": {
@@ -30008,6 +30057,57 @@
    "name": "map-heart-10-1",
    "transform_3d": {
     "position": [
+     51.15,
+     69.65,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/heart.png",
+     "size": [
+      0.42,
+      0.42
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_10_2_4",
+      "gone": "heart_10_1"
+     }
+    }
+   }
+  },
+  {
+   "id": "map-heart-10-2",
+   "name": "map-heart-10-2",
+   "transform_3d": {
+    "position": [
      48.25,
      64.95,
      0.0
@@ -30049,14 +30149,14 @@
      "script": "Mark",
      "properties": {
       "seen": "seen_10_0_0",
-      "gone": "heart_10_1"
+      "gone": "heart_10_2"
      }
     }
    }
   },
   {
-   "id": "map-heart-10-2",
-   "name": "map-heart-10-2",
+   "id": "map-heart-10-3",
+   "name": "map-heart-10-3",
    "transform_3d": {
     "position": [
      60.7,
@@ -30100,7 +30200,7 @@
      "script": "Mark",
      "properties": {
       "seen": "seen_10_8_5",
-      "gone": "heart_10_2"
+      "gone": "heart_10_3"
      }
     }
    }
@@ -30207,7 +30307,7 @@
      "properties": {
       "seen": "named_10",
       "found": "heart_10_0",
-      "along": -1.0
+      "along": -1.5
      }
     }
    }
@@ -30259,7 +30359,7 @@
      "properties": {
       "seen": "named_10",
       "found": "heart_10_1",
-      "along": 0.0
+      "along": -0.5
      }
     }
    }
@@ -30311,7 +30411,59 @@
      "properties": {
       "seen": "named_10",
       "found": "heart_10_2",
-      "along": 1.0
+      "along": 0.5
+     }
+    }
+   }
+  },
+  {
+   "id": "pip-10-3",
+   "name": "pip-10-3",
+   "transform_3d": {
+    "position": [
+     57.4,
+     71.35,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/heart.png",
+     "size": [
+      0.27,
+      0.27
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Pip",
+     "properties": {
+      "seen": "named_10",
+      "found": "heart_10_3",
+      "along": 1.5
      }
     }
    }
@@ -33217,6 +33369,56 @@
    }
   },
   {
+   "id": "cell-11-1-4",
+   "name": "cell-11-1-4",
+   "transform_3d": {
+    "position": [
+     82.8,
+     67.9,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#wick-1-4",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_11_1_4"
+     }
+    }
+   }
+  },
+  {
    "id": "cell-11-9-4",
    "name": "cell-11-9-4",
    "transform_3d": {
@@ -33871,6 +34073,57 @@
    "name": "map-heart-11-0",
    "transform_3d": {
     "position": [
+     82.85,
+     67.95,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/heart.png",
+     "size": [
+      0.42,
+      0.42
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_11_1_4",
+      "gone": "heart_11_0"
+     }
+    }
+   }
+  },
+  {
+   "id": "map-heart-11-1",
+   "name": "map-heart-11-1",
+   "transform_3d": {
+    "position": [
      96.75,
      65.35,
      0.0
@@ -33912,7 +34165,7 @@
      "script": "Mark",
      "properties": {
       "seen": "seen_11_10_2",
-      "gone": "heart_11_0"
+      "gone": "heart_11_1"
      }
     }
    }
@@ -34070,7 +34323,59 @@
      "properties": {
       "seen": "named_11",
       "found": "heart_11_0",
-      "along": 0.0
+      "along": -0.5
+     }
+    }
+   }
+  },
+  {
+   "id": "pip-11-1",
+   "name": "pip-11-1",
+   "transform_3d": {
+    "position": [
+     93.2,
+     71.25,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/heart.png",
+     "size": [
+      0.27,
+      0.27
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Pip",
+     "properties": {
+      "seen": "named_11",
+      "found": "heart_11_1",
+      "along": 0.5
      }
     }
    }
@@ -51899,6 +52204,2714 @@
    }
   },
   {
+   "id": "cell-18-0-0",
+   "name": "cell-18-0-0",
+   "transform_3d": {
+    "position": [
+     20.2,
+     50.4,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-0-0",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_0_0"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-1-0",
+   "name": "cell-18-1-0",
+   "transform_3d": {
+    "position": [
+     21.8,
+     50.4,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-1-0",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_1_0"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-2-0",
+   "name": "cell-18-2-0",
+   "transform_3d": {
+    "position": [
+     23.4,
+     50.4,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-2-0",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_2_0"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-3-0",
+   "name": "cell-18-3-0",
+   "transform_3d": {
+    "position": [
+     25.0,
+     50.4,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-3-0",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_3_0"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-4-0",
+   "name": "cell-18-4-0",
+   "transform_3d": {
+    "position": [
+     26.6,
+     50.4,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-4-0",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_4_0"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-0-1",
+   "name": "cell-18-0-1",
+   "transform_3d": {
+    "position": [
+     20.2,
+     51.6,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-0-1",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_0_1"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-1-1",
+   "name": "cell-18-1-1",
+   "transform_3d": {
+    "position": [
+     21.8,
+     51.6,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-1-1",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_1_1"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-2-1",
+   "name": "cell-18-2-1",
+   "transform_3d": {
+    "position": [
+     23.4,
+     51.6,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-2-1",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_2_1"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-3-1",
+   "name": "cell-18-3-1",
+   "transform_3d": {
+    "position": [
+     25.0,
+     51.6,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-3-1",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_3_1"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-4-1",
+   "name": "cell-18-4-1",
+   "transform_3d": {
+    "position": [
+     26.6,
+     51.6,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-4-1",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_4_1"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-0-2",
+   "name": "cell-18-0-2",
+   "transform_3d": {
+    "position": [
+     20.2,
+     52.8,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-0-2",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_0_2"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-3-2",
+   "name": "cell-18-3-2",
+   "transform_3d": {
+    "position": [
+     25.0,
+     52.8,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-3-2",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_3_2"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-4-2",
+   "name": "cell-18-4-2",
+   "transform_3d": {
+    "position": [
+     26.6,
+     52.8,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-4-2",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_4_2"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-0-3",
+   "name": "cell-18-0-3",
+   "transform_3d": {
+    "position": [
+     20.2,
+     54.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-0-3",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_0_3"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-1-3",
+   "name": "cell-18-1-3",
+   "transform_3d": {
+    "position": [
+     21.8,
+     54.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-1-3",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_1_3"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-2-3",
+   "name": "cell-18-2-3",
+   "transform_3d": {
+    "position": [
+     23.4,
+     54.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-2-3",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_2_3"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-3-3",
+   "name": "cell-18-3-3",
+   "transform_3d": {
+    "position": [
+     25.0,
+     54.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-3-3",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_3_3"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-4-3",
+   "name": "cell-18-4-3",
+   "transform_3d": {
+    "position": [
+     26.6,
+     54.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-4-3",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_4_3"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-0-4",
+   "name": "cell-18-0-4",
+   "transform_3d": {
+    "position": [
+     20.2,
+     55.2,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-0-4",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_0_4"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-1-4",
+   "name": "cell-18-1-4",
+   "transform_3d": {
+    "position": [
+     21.8,
+     55.2,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-1-4",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_1_4"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-2-4",
+   "name": "cell-18-2-4",
+   "transform_3d": {
+    "position": [
+     23.4,
+     55.2,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-2-4",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_2_4"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-3-4",
+   "name": "cell-18-3-4",
+   "transform_3d": {
+    "position": [
+     25.0,
+     55.2,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-3-4",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_3_4"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-4-4",
+   "name": "cell-18-4-4",
+   "transform_3d": {
+    "position": [
+     26.6,
+     55.2,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-4-4",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_4_4"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-0-5",
+   "name": "cell-18-0-5",
+   "transform_3d": {
+    "position": [
+     20.2,
+     56.4,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-0-5",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_0_5"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-3-5",
+   "name": "cell-18-3-5",
+   "transform_3d": {
+    "position": [
+     25.0,
+     56.4,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-3-5",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_3_5"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-4-5",
+   "name": "cell-18-4-5",
+   "transform_3d": {
+    "position": [
+     26.6,
+     56.4,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-4-5",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_4_5"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-0-6",
+   "name": "cell-18-0-6",
+   "transform_3d": {
+    "position": [
+     20.2,
+     57.6,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-0-6",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_0_6"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-1-6",
+   "name": "cell-18-1-6",
+   "transform_3d": {
+    "position": [
+     21.8,
+     57.6,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-1-6",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_1_6"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-2-6",
+   "name": "cell-18-2-6",
+   "transform_3d": {
+    "position": [
+     23.4,
+     57.6,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-2-6",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_2_6"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-3-6",
+   "name": "cell-18-3-6",
+   "transform_3d": {
+    "position": [
+     25.0,
+     57.6,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-3-6",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_3_6"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-4-6",
+   "name": "cell-18-4-6",
+   "transform_3d": {
+    "position": [
+     26.6,
+     57.6,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-4-6",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_4_6"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-0-7",
+   "name": "cell-18-0-7",
+   "transform_3d": {
+    "position": [
+     20.2,
+     58.8,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-0-7",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_0_7"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-1-7",
+   "name": "cell-18-1-7",
+   "transform_3d": {
+    "position": [
+     21.8,
+     58.8,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-1-7",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_1_7"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-2-7",
+   "name": "cell-18-2-7",
+   "transform_3d": {
+    "position": [
+     23.4,
+     58.8,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-2-7",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_2_7"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-3-7",
+   "name": "cell-18-3-7",
+   "transform_3d": {
+    "position": [
+     25.0,
+     58.8,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-3-7",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_3_7"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-4-7",
+   "name": "cell-18-4-7",
+   "transform_3d": {
+    "position": [
+     26.6,
+     58.8,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-4-7",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_4_7"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-0-8",
+   "name": "cell-18-0-8",
+   "transform_3d": {
+    "position": [
+     20.2,
+     60.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-0-8",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_0_8"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-1-8",
+   "name": "cell-18-1-8",
+   "transform_3d": {
+    "position": [
+     21.8,
+     60.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-1-8",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_1_8"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-2-8",
+   "name": "cell-18-2-8",
+   "transform_3d": {
+    "position": [
+     23.4,
+     60.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-2-8",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_2_8"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-3-8",
+   "name": "cell-18-3-8",
+   "transform_3d": {
+    "position": [
+     25.0,
+     60.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-3-8",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_3_8"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-4-8",
+   "name": "cell-18-4-8",
+   "transform_3d": {
+    "position": [
+     26.6,
+     60.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-4-8",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_4_8"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-0-9",
+   "name": "cell-18-0-9",
+   "transform_3d": {
+    "position": [
+     20.2,
+     61.2,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-0-9",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_0_9"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-1-9",
+   "name": "cell-18-1-9",
+   "transform_3d": {
+    "position": [
+     21.8,
+     61.2,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-1-9",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_1_9"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-2-9",
+   "name": "cell-18-2-9",
+   "transform_3d": {
+    "position": [
+     23.4,
+     61.2,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-2-9",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_2_9"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-3-9",
+   "name": "cell-18-3-9",
+   "transform_3d": {
+    "position": [
+     25.0,
+     61.2,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-3-9",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_3_9"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-4-9",
+   "name": "cell-18-4-9",
+   "transform_3d": {
+    "position": [
+     26.6,
+     61.2,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-4-9",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_4_9"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-0-10",
+   "name": "cell-18-0-10",
+   "transform_3d": {
+    "position": [
+     20.2,
+     62.4,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-0-10",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_0_10"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-1-10",
+   "name": "cell-18-1-10",
+   "transform_3d": {
+    "position": [
+     21.8,
+     62.4,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-1-10",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_1_10"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-2-10",
+   "name": "cell-18-2-10",
+   "transform_3d": {
+    "position": [
+     23.4,
+     62.4,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-2-10",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_2_10"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-3-10",
+   "name": "cell-18-3-10",
+   "transform_3d": {
+    "position": [
+     25.0,
+     62.4,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-3-10",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_3_10"
+     }
+    }
+   }
+  },
+  {
+   "id": "cell-18-4-10",
+   "name": "cell-18-4-10",
+   "transform_3d": {
+    "position": [
+     26.6,
+     62.4,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map.png#gorge-4-10",
+     "size": [
+      1.6,
+      1.2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_4_10"
+     }
+    }
+   }
+  },
+  {
+   "id": "map-heart-18-0",
+   "name": "map-heart-18-0",
+   "transform_3d": {
+    "position": [
+     24.65,
+     61.35,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/heart.png",
+     "size": [
+      0.42,
+      0.42
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_18_3_9",
+      "gone": "heart_18_0"
+     }
+    }
+   }
+  },
+  {
+   "id": "map-name-18",
+   "name": "map-name-18",
+   "transform_3d": {
+    "position": [
+     22.7,
+     63.15,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.text": {
+     "anchor": "center",
+     "font": "fonts/Jersey10.ttf",
+     "font_size": 0.5,
+     "line_height": 0.5,
+     "layer": 8,
+     "text": "THE GORGE",
+     "color": [
+      1,
+      0.95,
+      0.84,
+      1
+     ],
+     "line_align": "center",
+     "outline": {
+      "color": [
+       0.03,
+       0.03,
+       0.1,
+       1
+      ],
+      "width": 0.05
+     }
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Name",
+     "properties": {
+      "seen": "named_18"
+     }
+    }
+   }
+  },
+  {
+   "id": "pip-18-0",
+   "name": "pip-18-0",
+   "transform_3d": {
+    "position": [
+     22.7,
+     63.15,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/heart.png",
+     "size": [
+      0.27,
+      0.27
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Pip",
+     "properties": {
+      "seen": "named_18",
+      "found": "heart_18_0",
+      "along": 0.0
+     }
+    }
+   }
+  },
+  {
    "id": "map-cold",
    "name": "map-cold",
    "transform_3d": {
@@ -52054,8 +55067,8 @@
      "script": "Map",
      "properties": {
       "tile": 0.1,
-      "hearts_in_all": 48,
-      "areas": 17
+      "hearts_in_all": 51,
+      "areas": 18
      }
     }
    }
@@ -53606,6 +56619,91 @@
     }
    },
    "parent": "can-6"
+  },
+  {
+   "id": "can-7",
+   "name": "can-7",
+   "transform_3d": {
+    "position": [
+     1.33,
+     0.16,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     0.13,
+     0.13,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.image": {
+     "texture": "textures/gift-hook.png",
+     "anchor": "bottom_left",
+     "layer": 96,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "can-label-7",
+   "name": "can-label-7",
+   "transform_3d": {
+    "position": [
+     0.0,
+     -0.085,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "anchor": "center",
+     "font": "fonts/Jersey10.ttf",
+     "font_size": 0.0488,
+     "line_height": 0.05,
+     "layer": 97,
+     "text": "HOOK",
+     "color": [
+      0.72,
+      0.77,
+      0.95,
+      1
+     ],
+     "bold": false,
+     "line_align": "center",
+     "outline": {
+      "color": [
+       0.08,
+       0.075,
+       0.16,
+       1
+      ],
+      "width": 0.0036
+     }
+    }
+   },
+   "parent": "can-7"
   },
   {
    "id": "back",
