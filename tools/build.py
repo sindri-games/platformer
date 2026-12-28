@@ -28,6 +28,7 @@ import land
 import levels
 import pages
 import props
+import school
 import snowman
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -38,7 +39,7 @@ BORDERS = {"panel": [6, 6, 6, 6], "ice": [6, 6, 6, 6], "old-ice": [6, 6, 6, 6], 
 
 def grid(name, names):
     """How many frames across, and down."""
-    rows = 3 if name in ("hare", "dog", "snowman") else 6 if name in ("quilt", "stoker") else len(names) // 16 if name == "map" else 1
+    rows = 3 if name in ("hare", "dog", "snowman") else 6 if name in ("quilt", "stoker", "school-coat", "school-reach") else len(names) // 16 if name == "map" else 1
     return len(names) // rows, rows
 
 
@@ -92,7 +93,7 @@ def make(only=None):
         everything = hands.submit(art.everything, all_levels, ASSETS / "fonts")
         of_areas = area_pictures(hands, all_levels, only)
         pictures, sheets = everything.result()
-    for made in (of_areas, alive.pictures(), eyes.pictures(), forgotten.pictures(), snowman.pictures(), hand.awake(areas.AWAKE), props.everything({s["kind"] for level in all_levels if level.region in areas.BARE for s in level.scenery})):
+    for made in (of_areas, alive.pictures(), eyes.pictures(), forgotten.pictures(), snowman.pictures(), school.pictures(), hand.awake(areas.AWAKE), props.everything({s["kind"] for level in all_levels if level.region in areas.BARE for s in level.scenery})):
         pictures.update(made[0])
         for name, (image, names) in made[1].items():
             pictures[name], sheets[name] = image, names

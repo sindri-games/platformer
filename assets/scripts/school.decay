@@ -1,0 +1,1366 @@
+// The school on the hill. When the bell goes: one, coats. Two, hands. Three,
+// nobody cries. The children went down the hill a long time ago, and out to
+// sea; what they had on was frozen to the pegs. Nobody told the coats that the
+// game was over, so they have gone on with it.
+//
+// Until the bell comes down there is nothing the matter with them: they sit,
+// and count, and turn round to look at a flame. When it does come down, it
+// gives the orders. One stroke, and they are all up and across the room. Two,
+// and their sleeves come up out of the desks, and stay up for a while. Three,
+// and the lights go, and whoever moves is taken hold of.
+//
+// A coat that is warmed goes home to its peg. The bell hangs lower the fewer
+// there are left to hold it up, and it is the bell that has to be warmed. There
+// are three parts to it: the orders as they come on the board; then in any
+// order, all of them back, and the bell among them; and then in the dark, where
+// the strokes are all there is to go by. And at the end of it somebody has to
+// ring the fourth.
+state Class {
+    var on: bool = false;
+    // Nought before, one to three as above, four while it is waiting to be
+    // rung, and five from then on.
+    var part: number = 0.0;
+    // One, two or three while it lasts, and since when; and how many there have been.
+    var order: number = 0.0;
+    var at: number = 0.0;
+    var turn: number = 0.0;
+    // Some of them do one thing and some another; and the last to run, run high.
+    var mixed: bool = false;
+    var high: bool = false;
+    // The wall they gather by: the one the hare is further from.
+    var side: number = 1.0;
+    var gone: number = 0.0;
+    // Nobody may move now; and somebody has.
+    var watched: bool = false;
+    var told_on: number = -1.0;
+    var warmed: number = 0.0;
+    var left: number = 0.0;
+    var right: number = 0.0;
+    var floor_y: number = 0.0;
+    // The desk that nobody sits at.
+    var free_x: number = 0.0;
+    // Where the bell is, by its middle; and whether it can be got at.
+    var bell_x: number = 0.0;
+    var bell_y: number = 0.0;
+    var low: bool = false;
+    // How dark it is in there, of one.
+    var dark: number = 0.0;
+    // When one of them last tapped on its desk.
+    var tapped: number = -9.0;
+}
+
+shared const PUPILS: number = 6.0;
+const ALL_OF_THEM: number = 6.0;
+// How often the bell has to be warmed in each part.
+const HITS_ONE: number = 3.0;
+const HITS_TWO: number = 4.0;
+const HITS_THREE: number = 3.0;
+// One: how long before the first two run, how long between, and how fast.
+const RUN_FROM: number = 1.95;
+const RUN_EVERY: number = 1.2;
+const RUN_PACE: number = 13.0;
+// And once the bell is among them.
+const QUICKER: number = 1.16;
+const RUN_HIGH: number = 2.7;
+// Two: how long the lids rattle, and how long a sleeve stands.
+const RATTLES: number = 0.75;
+const STANDS: number = 1.8;
+shared const SLEEVE: number = 5.0;
+// Three: how long there is to stop in, and until when.
+const HUSH_FROM: number = 1.15;
+const HUSH_UNTIL: number = 2.9;
+// How the bell hangs: from the edge of the hole in the ceiling, on so much rope.
+const EDGE_UP: number = 12.2;
+const ROPE: number = 9.9;
+const WIDE_SWING: number = 1.08;
+const BELL_W: number = 1.4;
+const BELL_H: number = 1.8;
+
+shared fn pupil(number: number) -> SchoolCoat { return SchoolCoat.on(World.find("pupil-" + number.fixed(0))); }
+
+fn in_the_class() -> bool { return Run.x > Class.left - 0.6 && Run.x < Class.right + 0.6 && Run.y > Class.floor_y - 0.5 && Run.y < Class.floor_y + 12.5; }
+
+// By whatever is at `x`, unless nothing can be done to it.
+fn taken_by(x: number) {
+    if Run.spared || Run.blue || Run.home || Ashes.flame { return; }
+    Hare.on(World.find("hare")).knocked(x);
+}
+
+// What it is that one of them has been told to do.
+fn told(number: number) -> number {
+    if Class.mixed && number - floor(number / 2.0) * 2.0 == 1.0 { return 2.0; }
+    return Class.order;
+}
+
+fn eased(t: number) -> number {
+    let u = clamp(t, 0.0, 1.0);
+    return u * u * (3.0 - 2.0 * u);
+}
+
+// The bell, and all it has them do.
+script SchoolBell {
+    @export let left: number = 0.0;
+    @export let right: number = 0.0;
+    @export let floor_y: number = 0.0;
+    @export let free_x: number = 0.0;
+    var doing: String = "tied";
+    var since: number = 0.0;
+    var hung_x: number = 0.0;
+    var tied_y: number = 0.0;
+    var x: number = 0.0;
+    var y: number = 0.0;
+    var falls: number = 0.0;
+    var tilt: number = 0.0;
+    var kick: number = 0.0;
+    var kicked: number = 9.0;
+    var glow: number = 0.0;
+    var strokes: number = 0.0;
+    var rung: number = 0.0;
+    var last_order: number = 0.0;
+    var next_order: number = 1.0;
+    var flare_seen: number = 0.0;
+    var gone_for: number = 0.0;
+    var from_side: number = 1.0;
+    var pulls: number = 0.0;
+    var may_pull: bool = true;
+    var scarf: bool = true;
+
+    fn start() {
+        this.hung_x = this.transform.position.x;
+        this.tied_y = this.transform.position.y;
+        this.x = this.hung_x;
+        this.y = this.tied_y;
+        this.flare_seen = Run.flares;
+        Class.on = false;
+        Class.part = 0.0;
+        Class.order = 0.0;
+        Class.turn = 0.0;
+        Class.warmed = 0.0;
+        Class.gone = 0.0;
+        Class.watched = false;
+        Class.told_on = -1.0;
+        Class.low = false;
+        Class.dark = 0.0;
+        Class.tapped = -9.0;
+        Class.left = this.left;
+        Class.right = this.right;
+        Class.floor_y = this.floor_y;
+        Class.free_x = this.free_x;
+        if Save.flag("bell_let_down", false) {
+            this.doing = "waits";
+            this.y = height();
+        }
+        if Save.flag("school_warm", false) {
+            this.doing = "asks";
+            Class.part = 4.0;
+            this.y = this.floor_y + 9.4;
+        }
+        if Save.flag("school_home", false) {
+            this.doing = "rests";
+            Class.part = 5.0;
+        }
+        show();
+    }
+
+    fn begin(doing: String) {
+        this.doing = doing;
+        this.since = 0.0;
+    }
+
+    // The fewer there are to hold it up, the lower.
+    fn height() -> number { return this.floor_y + 13.4 - Class.gone * 1.3; }
+
+    fn update(dt: number) {
+        if Small.asleep { return; }
+        if Blow.hold > 0.0 {
+            show();
+            return;
+        }
+        let before = this.since;
+        this.since += dt;
+        this.kicked += dt;
+        this.glow = max(0.0, this.glow - dt * 3.0);
+        if Class.on { keep_school(dt); }
+        darkens(dt);
+        act(before, dt);
+        if Class.on { felt_a_flare(); }
+        show();
+    }
+
+    // The hare may always go; and then they sit down again, and wait.
+    fn keep_school(dt: number) {
+        would_keep(this.left - 3.6, this.floor_y + 0.43);
+        if in_the_class() {
+            this.gone_for = 0.0;
+            return;
+        }
+        this.gone_for += dt;
+        if this.gone_for < 0.8 { return; }
+        doors(false);
+        Class.on = false;
+        Class.part = 0.0;
+        Class.order = 0.0;
+        Class.warmed = 0.0;
+        Class.watched = false;
+        Class.low = false;
+        for i in 0..ALL_OF_THEM { pupil(i).sits_down(); }
+        Class.gone = 0.0;
+        Hud.on(World.find("hud")).own_song();
+        begin("waits");
+    }
+
+    fn doors(shut: bool) { for name in ["rime-0", "rime-1"] { Rime.on(World.find(name)).up = shut; } }
+
+    fn darkens(dt: number) {
+        var wanted: number = 0.0;
+        if Class.on {
+            wanted = 0.34;
+            if Class.order == 3.0 { wanted = 0.86; }
+            if Class.part == 3.0 { wanted = 0.965; }
+        }
+        Class.dark += clamp(wanted - Class.dark, -dt * 1.6, dt * 1.6);
+    }
+
+    fn act(before: number, dt: number) {
+        let t = this.since;
+        if this.doing == "tied" {
+            // Her scarf is round the tongue of it.
+            this.tilt = sin(Run.clock * 0.9) * 0.02;
+            if !Run.can_flare || Run.flares == this.flare_seen || !flared(this.x, this.y - 1.6, 1.3, 0.9) { return; }
+            this.flare_seen = Run.flares;
+            this.scarf = false;
+            gives_back(this.x, this.y - 1.8, OF_A_FOE);
+            Audio.play("audio/rustle.wav", 0.6);
+            Effects.emit(this.entity, 20.0);
+            Save.set_flag("bell_let_down", true);
+            begin("slips");
+        } else if this.doing == "slips" {
+            // One stroke of its own; and then what it hangs by.
+            if before < 0.7 && t >= 0.7 { rings(1.0); }
+            if before < 1.5 && t >= 1.5 { Audio.play("audio/creak.wav", 0.7); }
+            if t >= 2.1 {
+                Audio.play("audio/snap.wav", 0.5);
+                this.falls = 0.0;
+                begin("falls");
+            }
+        } else if this.doing == "falls" {
+            let was = this.y;
+            this.falls = min(26.0, this.falls + dt * 34.0);
+            this.y -= this.falls * dt;
+            let boards = this.floor_y + 14.0;
+            if was > boards && this.y <= boards {
+                SchoolBoards.on(World.find("school-boards")).give();
+                Run.shake = max(Run.shake, 0.7);
+            }
+            if this.y > height() { return; }
+            this.y = height();
+            rings(1.6);
+            Run.shake = max(Run.shake, 0.5);
+            begin("waits");
+        } else if this.doing == "waits" {
+            this.x = this.hung_x;
+            goes_to(height(), 6.0, dt);
+            sways();
+            if in_the_class() && Run.x > Class.left + 0.5 && Run.x < Class.right - 0.5 && Run.grounded && !Run.out && !Ashes.flame && Run.can_flare && t > 0.6 { starts(); }
+        } else if this.doing == "opens" {
+            // They all stand up, as they were taught to.
+            goes_to(height(), 6.0, dt);
+            sways();
+            if before < 0.4 && t >= 0.4 { doors(true); }
+            if t >= 1.9 {
+                play_song(25.0);
+                rest_of(0.0);
+            }
+        } else if this.doing == "rest" {
+            hangs(dt);
+            if t >= 0.0 { gives_order(); }
+        } else if this.doing == "strokes" {
+            hangs(dt);
+            strikes(before, t);
+        } else if this.doing == "order" {
+            hangs(dt);
+            Class.at += dt;
+            if Class.order == 3.0 { nobody_cries(); }
+            if !is_over() { return; }
+            Class.order = 0.0;
+            Class.watched = false;
+            if Class.part > 1.0 { begin("draws"); } else { rest_of(0.9); }
+        } else if this.doing == "draws" {
+            draws(before, t, dt);
+        } else if this.doing == "sweeps" {
+            sweeps(before, t, dt);
+        } else if this.doing == "low" {
+            Class.low = true;
+            sways();
+            this.x = this.hung_x;
+            goes_to(this.floor_y + 2.35, 9.0, dt);
+            var stays: number = 2.1;
+            if Class.part == 3.0 { stays = 2.3; }
+            if t >= stays {
+                Class.low = false;
+                rest_of(0.3);
+            }
+        } else if this.doing == "struck" {
+            Class.low = false;
+            this.x += (this.hung_x - this.x) * min(1.0, dt * 6.0);
+            goes_to(height() + 1.0, 9.0, dt);
+            if t >= 1.1 { rest_of(0.0); }
+        } else if this.doing == "calls" {
+            calls(before, t, dt);
+        } else {
+            warm(before, t, dt);
+        }
+    }
+
+    fn goes_to(y: number, pace: number, dt: number) { this.y += clamp(y - this.y, -pace * dt, pace * dt); }
+
+    fn sways() { this.tilt = sin(Run.clock * 1.9) * 0.05; }
+
+    // Between times. With nobody left to hold it, it goes to and fro by itself.
+    fn hangs(dt: number) {
+        goes_to(height(), 5.0, dt);
+        var wide: number = 0.0;
+        if Class.part == 1.0 && Class.gone >= ALL_OF_THEM { wide = 2.0; }
+        this.x += clamp(this.hung_x + sin(Run.clock * 1.3) * wide - this.x, -4.0 * dt, 4.0 * dt);
+        Class.low = Class.part == 1.0 && Class.gone >= 3.0;
+        sways();
+    }
+
+    fn rest_of(seconds: number) {
+        begin("rest");
+        this.since = -seconds;
+    }
+
+    fn starts() {
+        Class.on = true;
+        Class.part = 1.0;
+        Class.warmed = 0.0;
+        Class.gone = 0.0;
+        Class.told_on = -1.0;
+        this.next_order = 1.0;
+        this.last_order = 0.0;
+        this.gone_for = 0.0;
+        this.flare_seen = Run.flares;
+        hush();
+        rings(1.3);
+        Hud.on(World.find("hud")).name_it();
+        for i in 0..ALL_OF_THEM { pupil(i).stands_up(); }
+        begin("opens");
+    }
+
+    // --- What it says -----------------------------------------------------------
+
+    fn rings(loud: number) {
+        this.kicked = 0.0;
+        this.kick = loud;
+        Audio.play("audio/school-bell.wav", min(1.0, 0.55 * loud));
+        Effects.emit(World.find("bell-shine"), 6.0);
+    }
+
+    fn gives_order() {
+        Class.mixed = false;
+        Class.high = false;
+        if Class.gone >= ALL_OF_THEM {
+            // There is nobody to tell.
+            if Class.part > 1.0 {
+                begin("draws");
+                return;
+            }
+            rest_of(2.4);
+            rings(0.7);
+            return;
+        }
+        if Class.part == 1.0 {
+            Class.order = this.next_order;
+            this.next_order += 1.0;
+            if this.next_order > 3.0 { this.next_order = 1.0; }
+        } else {
+            var next: number = 1.0 + floor(Random.range(0.0, 2.999));
+            if next == this.last_order { next = next - floor(next / 3.0) * 3.0 + 1.0; }
+            Class.order = next;
+            if next != 3.0 && Class.warmed >= 1.0 && Class.gone < 4.0 && Random.range(0.0, 1.0) < 0.7 {
+                Class.mixed = true;
+                Class.order = 1.0;
+            }
+            Class.high = Class.part == 2.0 && !Class.mixed && Random.range(0.0, 1.0) < 0.65;
+        }
+        this.last_order = Class.order;
+        Class.at = 0.0;
+        this.strokes = Class.order;
+        if Class.mixed { this.strokes = 3.0; }
+        this.rung = 0.0;
+        begin("strokes");
+    }
+
+    // A stroke for each; and one, and then two, when it is both.
+    fn strikes(before: number, t: number) {
+        let when = this.rung * 0.42 + mixed_wait();
+        if this.rung < this.strokes && t >= when {
+            this.rung += 1.0;
+            rings(1.0);
+        }
+        if this.rung < this.strokes || t < (this.strokes - 1.0) * 0.42 + mixed_wait() + 0.5 { return; }
+        Class.at = 0.0;
+        Class.turn += 1.0;
+        Class.told_on = -1.0;
+        if Run.x > (this.left + this.right) * 0.5 { Class.side = -1.0; } else { Class.side = 1.0; }
+        in_twos();
+        begin("order");
+    }
+
+    // Two by two, as many as are left to run.
+    fn in_twos() {
+        var all: number = 0.0;
+        for i in 0..ALL_OF_THEM {
+            let one = pupil(i);
+            if one.home || one.doing == "limps" || told(i) != 1.0 { continue; }
+            one.group = floor(all / 2.0);
+            one.place = all - floor(all / 2.0) * 2.0;
+            all += 1.0;
+        }
+        for i in 0..ALL_OF_THEM { pupil(i).groups = ceil(all / 2.0); }
+    }
+
+    fn mixed_wait() -> number {
+        if Class.mixed && this.rung >= 1.0 { return 0.45; }
+        return 0.0;
+    }
+
+    fn is_over() -> bool {
+        if Class.at < 1.0 { return false; }
+        if Class.order == 3.0 && Class.at < HUSH_UNTIL + 0.3 { return false; }
+        for i in 0..ALL_OF_THEM { if pupil(i).busy { return false; } }
+        return true;
+    }
+
+    // Whoever moves. Only once: it is only a game.
+    fn nobody_cries() {
+        let was = Class.watched;
+        Class.watched = Class.at >= HUSH_FROM && Class.at < HUSH_UNTIL && Class.told_on < 0.0;
+        if Class.watched && !was { Audio.play("audio/indrawn.wav", 0.35); }
+        if !Class.watched || Run.out || Run.spared || !in_the_class() { return; }
+        if abs(Run.vx) < 0.8 && abs(Run.vy) < 0.8 && !Run.flaring && !Run.dashing { return; }
+        var by: number = -1.0;
+        var near: number = 99.0;
+        for i in 0..ALL_OF_THEM {
+            let one = pupil(i);
+            if !one.home && abs(one.x - Run.x) < near {
+                near = abs(one.x - Run.x);
+                by = i;
+            }
+        }
+        if by < 0.0 { return; }
+        Class.told_on = Class.at;
+        Class.watched = false;
+        Audio.play("audio/hollow.wav", 0.5);
+        SchoolReach.on(World.find("school-reach")).goes(by, pupil(by).x);
+    }
+
+    // --- When it comes down itself ----------------------------------------------
+
+    fn draws(before: number, t: number, dt: number) {
+        if before == 0.0 {
+            Audio.play("audio/creak.wav", 0.5);
+            // From the side the hare is on: it can be got away from, under it, before it comes.
+            if Run.x > this.hung_x { this.from_side = 1.0; } else { this.from_side = -1.0; }
+        }
+        let u = eased(t / 1.1);
+        let a = this.from_side * WIDE_SWING * u;
+        let far = lerp(this.floor_y + EDGE_UP - this.y, ROPE, u);
+        if t < 1.1 {
+            this.x = lerp(this.x, this.hung_x + sin(a) * ROPE, min(1.0, dt * 5.0));
+            this.y = lerp(this.y, this.floor_y + EDGE_UP - cos(a) * ROPE, min(1.0, dt * 5.0));
+            this.tilt = a * 0.8;
+            return;
+        }
+        if far > 0.0 && t >= 1.35 {
+            Audio.play("audio/dash.wav", 0.4);
+            begin("sweeps");
+        }
+    }
+
+    fn sweeps(before: number, t: number, dt: number) {
+        // There, and back, and there; and then it has run down.
+        let a = this.from_side * WIDE_SWING * cos(t * PI / 1.25);
+        let wants_x = this.hung_x + sin(a) * ROPE;
+        let wants_y = this.floor_y + EDGE_UP - cos(a) * ROPE;
+        this.x = lerp(this.x, wants_x, min(1.0, dt * 14.0));
+        this.y = lerp(this.y, wants_y, min(1.0, dt * 14.0));
+        this.tilt = a * 0.8;
+        for turn in [0.62, 1.87, 3.12] { if before < turn && t >= turn { rings(0.8); } }
+        if hare_within(this.x, this.y, BELL_W - 0.2, BELL_H - 0.15) { taken_by(this.x); }
+        if t >= 3.12 { begin("low"); }
+    }
+
+    fn calls(before: number, t: number, dt: number) {
+        // Every one of them, back from wherever it had got to.
+        goes_to(this.floor_y + 13.4, 12.0, dt);
+        this.x += (this.hung_x - this.x) * min(1.0, dt * 6.0);
+        for turn in [0.3, 0.7, 1.1] { if before < turn && t >= turn { rings(1.5); } }
+        if before < 1.2 && t >= 1.2 { for i in 0..ALL_OF_THEM { pupil(i).comes_back(i * 0.16); } }
+        if t < 3.6 { return; }
+        rest_of(0.0);
+    }
+
+    // --- Being warmed -----------------------------------------------------------
+
+    fn may_be_struck() -> bool { return this.doing == "low" || Class.part == 1.0 && this.doing != "struck" && this.doing != "opens"; }
+
+    fn felt_a_flare() {
+        if Class.part >= 4.0 || Run.flares == this.flare_seen || !flared(this.x, this.y - 0.1, BELL_W, BELL_H) { return; }
+        this.flare_seen = Run.flares;
+        if !may_be_struck() {
+            glanced(this.x, this.y - 0.6);
+            return;
+        }
+        var away: number = 5.0;
+        if Run.x < this.x { away = -5.0; }
+        Hare.on(World.find("hare")).off_the_flare(away);
+        Class.warmed += how_warm();
+        this.glow = 1.0;
+        rings(1.2);
+        Audio.play("audio/warmed.wav", 0.5);
+        Effects.emit(World.find("bell-warmth"), 10.0);
+        gives_back(this.x, this.y - 0.4, OF_A_BLOW);
+        var enough: number = HITS_ONE;
+        if Class.part == 2.0 { enough = HITS_TWO; }
+        if Class.part == 3.0 { enough = HITS_THREE; }
+        if Class.warmed < enough {
+            // In the first of it whatever they are at goes on: it only draws itself up.
+            if Class.part > 1.0 { begin("struck"); } else { this.y += 1.2; }
+            return;
+        }
+        Class.warmed = 0.0;
+        Class.low = false;
+        if Class.part < 3.0 {
+            Class.part += 1.0;
+            Class.order = 0.0;
+            Class.watched = false;
+            Run.shake = max(Run.shake, 0.7);
+            begin("calls");
+            return;
+        }
+        struck_last(this.x, this.y);
+        doors(false);
+        hush();
+        Class.part = 4.0;
+        Class.order = 0.0;
+        Class.watched = false;
+        Class.on = false;
+        Save.set_flag("school_warm", true);
+        warm_through();
+        for i in 0..ALL_OF_THEM { pupil(i).sits_down(); }
+        Class.gone = 0.0;
+        Effects.emit(World.find("bell-warmth"), 60.0);
+        begin("cools");
+    }
+
+    // --- What is left to be done --------------------------------------------------
+
+    fn warm(before: number, t: number, dt: number) {
+        this.x += (this.hung_x - this.x) * min(1.0, dt * 3.0);
+        goes_to(this.floor_y + 9.4, 4.0, dt);
+        this.tilt = sin(Run.clock * 1.1) * 0.03;
+        if this.doing == "cools" {
+            if before < 2.2 && t >= 2.2 { Hud.on(World.find("hud")).own_song(); }
+            if t >= 2.4 { begin("asks"); }
+        } else if this.doing == "asks" {
+            // The end of the rope, for whoever can jump that high. Nobody else has.
+            if Run.grounded { this.may_pull = true; }
+            if !this.may_pull || t < 0.35 || Run.out || Ashes.flame || !hare_within(this.hung_x, this.floor_y + 3.5, 0.45, 0.55) { return; }
+            this.may_pull = false;
+            this.pulls += 1.0;
+            rings(1.3);
+            Run.shake = max(Run.shake, 0.15);
+            Class.tapped = Run.clock;
+            begin("asks");
+            if this.pulls >= 4.0 { begin("four"); }
+        } else if this.doing == "four" {
+            if before < 1.2 && t >= 1.2 {
+                Audio.play("audio/known.wav", 0.6);
+                Save.set_flag("school_home", true);
+                Class.part = 5.0;
+                for i in 0..ALL_OF_THEM { pupil(i).goes_down_the_hill(i * 0.45); }
+            }
+            if before < 2.4 && t >= 2.4 { LittleBell.on(World.find("little-bell")).falls(this.hung_x, this.y - 1.6); }
+            if t >= 5.0 { begin("rests"); }
+        }
+    }
+
+    // How far the end of the rope has been pulled.
+    fn pulled() -> number { return exp(-this.kicked * 2.6) * cos(this.kicked * 11.0) * this.kick; }
+
+    fn show() {
+        let ring = exp(-this.kicked * 2.2) * sin(this.kicked * 13.0) * this.kick * 0.2;
+        this.transform.position.x = this.x + gives_way(this.glow);
+        this.transform.position.y = this.y;
+        this.transform.rotation_z = this.tilt + ring;
+        Class.bell_x = this.x;
+        Class.bell_y = this.y;
+        if Class.part >= 4.0 {
+            Animation.play(this.entity, "warm");
+        } else if this.scarf && this.doing == "tied" {
+            Animation.play(this.entity, "tied");
+        } else {
+            Animation.play(this.entity, "cold");
+        }
+        this.sprite.color_offset = struck_white(this.glow);
+        var bright: number = 0.0;
+        if Class.part >= 4.0 { bright = 1.5 + sin(Run.clock * 3.0) * 0.08; }
+        this.light2d.intensity = bright + this.glow * 1.6;
+        // The rope: down the tower, and from the edge of the hole to the bell.
+        let top = this.y + 1.95;
+        let edge = this.floor_y + EDGE_UP;
+        let high = this.tied_y + 6.0;
+        var foot: number = max(top, edge);
+        var foot_x: number = this.hung_x;
+        if top > edge { foot_x = this.x; }
+        strung("bell-rope-0", this.hung_x, high, foot_x, foot);
+        if top > edge { World.find("bell-rope-1").transform.position.y = -400.0; } else { strung("bell-rope-1", this.hung_x, edge, this.x - sin(this.tilt + ring) * -1.95, this.y + cos(this.tilt + ring) * 1.95); }
+        let pull = World.find("bell-pull");
+        pull.transform.position.x = this.hung_x + sin(Run.clock * 1.4) * 0.08;
+        if Class.part >= 4.0 { pull.transform.position.y = this.y - 1.9 - pulled() * 0.35; } else { pull.transform.position.y = -400.0; }
+        // What can be seen of it in the dark.
+        let shine = World.find("bell-shine");
+        shine.transform.position.x = this.x - 0.45;
+        shine.transform.position.y = this.y - 0.2;
+        var glint: number = 0.0;
+        if Class.on { glint = Class.dark * (0.34 + exp(-this.kicked * 3.0) * 0.66); }
+        shine.sprite.tint.a = glint;
+    }
+
+    fn strung(name: String, x0: number, y0: number, x1: number, y1: number) {
+        let rope = World.find(name);
+        let dx = x1 - x0;
+        let dy = y1 - y0;
+        rope.transform.position.x = (x0 + x1) * 0.5;
+        rope.transform.position.y = (y0 + y1) * 0.5;
+        rope.transform.scale.y = max(0.01, sqrt(dx * dx + dy * dy));
+        rope.transform.rotation_z = atan2(dy, dx) + PI * 0.5;
+    }
+}
+
+// One of them, by number, and where it sits.
+script SchoolCoat {
+    @export let number: number = 0.0;
+    var doing: String = "sits";
+    var since: number = 0.0;
+    var x: number = 0.0;
+    var up: number = 0.0;
+    var seat_x: number = 0.0;
+    var facing: number = 1.0;
+    var home: bool = false;
+    // Still at what it was told, which nobody waits for once it is warm.
+    var busy: bool = false;
+    var turn_seen: number = 0.0;
+    var flare_seen: number = 0.0;
+    var glow: number = 0.0;
+    var from: Vec2 = Vec2(0.0, 0.0);
+    var to: Vec2 = Vec2(0.0, 0.0);
+    var group: number = 0.0;
+    var place: number = 0.0;
+    var groups: number = 0.0;
+    var waits: number = 0.0;
+    var stared: number = 0.0;
+    var fade: number = 1.0;
+    var squash: number = 1.0;
+    var was_in: bool = false;
+    var asks_for: number = 0.0;
+
+    fn start() {
+        this.seat_x = this.transform.position.x;
+        this.x = this.seat_x;
+        this.flare_seen = Run.flares;
+        if Save.flag("school_home", false) { this.home = true; }
+        show(0.0);
+    }
+
+    fn begin(doing: String) {
+        this.doing = doing;
+        this.since = 0.0;
+        this.from = Vec2(this.x, this.up);
+        this.busy = doing != "sits" && doing != "limps";
+    }
+
+    fn update(dt: number) {
+        if Small.asleep || this.home && this.doing != "comes" { return; }
+        if Blow.hold > 0.0 {
+            show(0.0);
+            return;
+        }
+        this.since += dt;
+        this.glow = max(0.0, this.glow - dt * 3.0);
+        if this.doing == "sits" { sits(dt); } else { goes(dt); }
+        felt_a_flare();
+        show(dt);
+    }
+
+    fn sits_down() {
+        this.home = false;
+        this.fade = 1.0;
+        this.squash = 1.0;
+        this.x = this.seat_x;
+        this.up = 0.0;
+        this.facing = 1.0;
+        this.turn_seen = Class.turn;
+        SchoolArm.on(arm()).away();
+        begin("sits");
+    }
+
+    fn stands_up() {
+        sits_down();
+        this.waits = 0.25 + this.number * 0.07;
+        begin("stands");
+    }
+
+    fn arm() -> Entity { return World.find("school-arm-" + this.number.fixed(0)); }
+
+    // --- At its desk -------------------------------------------------------------
+
+    fn sits(dt: number) {
+        this.x = this.seat_x;
+        this.up = 0.0;
+        this.facing = 1.0;
+        this.asks_for = max(0.0, this.asks_for - dt);
+        // One of them always knows the answer.
+        let inside = in_the_class() && !Run.out;
+        if inside && !this.was_in && !Class.on && Class.part < 4.0 && this.number == 3.0 { this.asks_for = 2.6; }
+        this.was_in = inside;
+        if inside && abs(Run.x - Class.free_x) < 0.8 && abs(Run.vx) < 0.3 { this.stared += dt; } else { this.stared = 0.0; }
+        if Class.order == 0.0 || Class.turn == this.turn_seen { return; }
+        this.turn_seen = Class.turn;
+        let what = told(this.number);
+        if what == 1.0 {
+            begin("up");
+        } else if what == 2.0 {
+            // The nearest first; and then the rest of them, like a wave.
+            this.waits = RATTLES + abs(this.seat_x - Run.x) * 0.045;
+            begin("sinks");
+        } else {
+            begin("looks");
+        }
+    }
+
+    fn runs_high() -> bool { return Class.high && this.groups > 1.0 && this.group == this.groups - 1.0; }
+
+    fn quick() -> number {
+        if Class.part > 1.0 { return QUICKER; }
+        return 1.0;
+    }
+
+    fn runs_at() -> number { return RUN_FROM + this.group * RUN_EVERY / quick(); }
+
+    // How high over the floor it waits: the ones that are next are on it.
+    fn waits_at() -> number {
+        if runs_high() { return RUN_HIGH; }
+        return clamp((runs_at() - Class.at - 0.55) / 0.6, 0.0, 1.0) * (2.3 + this.group * 1.3);
+    }
+
+    // --- What it was told ----------------------------------------------------------
+
+    fn goes(dt: number) {
+        let t = this.since;
+        let wall = wall_x();
+        if this.doing == "stands" {
+            if t >= this.waits + 1.2 { begin("sits"); }
+        } else if this.doing == "up" {
+            this.facing = Class.side;
+            this.up = 0.0;
+            if t < 0.3 + this.number * 0.05 { return; }
+            if this.number == 0.0 || this.number == 1.0 { Audio.play("audio/flap.wav", 0.35); }
+            this.to = Vec2(wall, waits_at());
+            begin("over");
+        } else if this.doing == "over" {
+            let u = t / 0.95;
+            this.to.y = waits_at();
+            flies(u, 4.6);
+            if u >= 1.0 {
+                this.facing = -Class.side;
+                begin("lines");
+            }
+        } else if this.doing == "lines" {
+            this.x = wall;
+            this.up = waits_at();
+            this.facing = -Class.side;
+            if Class.at < runs_at() { return; }
+            if this.place == 0.0 { Audio.play("audio/flap.wav", 0.5); }
+            begin("runs");
+        } else if this.doing == "runs" {
+            this.x -= Class.side * RUN_PACE * quick() * dt;
+            this.up = waits_at();
+            if Class.at - runs_at() < 0.2 { this.x += Class.side * RUN_PACE * dt * 0.6; }
+            if hare_within(this.x, Class.floor_y + this.up + 0.95, 0.42, 0.7) { taken_by(this.x); }
+            if this.x > Class.left + 1.0 && this.x < Class.right - 1.0 { return; }
+            this.facing = Class.side;
+            this.to = Vec2(this.seat_x, 0.0);
+            begin("back");
+        } else if this.doing == "back" {
+            let u = t / 0.8;
+            flies(u, 4.0);
+            if u >= 1.0 { settles(); }
+        } else if this.doing == "sinks" {
+            // Under the lid, with both hands.
+            this.fade = 1.0 - clamp((t - this.waits + 0.2) / 0.2, 0.0, 1.0);
+            if t < this.waits { return; }
+            SchoolArm.on(arm()).comes();
+            begin("under");
+        } else if this.doing == "under" {
+            this.fade = 0.0;
+            if SchoolArm.on(arm()).doing != "away" { return; }
+            settles();
+        } else if this.doing == "looks" {
+            this.x = this.seat_x;
+            if Class.order != 3.0 || Class.at > HUSH_UNTIL + 0.2 { settles(); }
+        } else if this.doing == "limps" {
+            let u = t / 1.3;
+            flies(u, 5.0);
+            this.fade = 1.0 - clamp((t - 1.3) / 0.3, 0.0, 1.0);
+            this.squash = 1.0 - 0.7 * clamp((t - 1.2) / 0.3, 0.0, 1.0);
+            if t < 1.6 { return; }
+            this.home = true;
+            Audio.play("audio/lamp.wav", 0.25);
+        } else if this.doing == "comes" {
+            // It was called, and it had only just hung itself up.
+            if t < this.waits {
+                this.fade = 0.0;
+                return;
+            }
+            this.home = false;
+            this.fade = clamp((t - this.waits) / 0.2, 0.0, 1.0);
+            this.squash = 1.0;
+            flies((t - this.waits) / 1.2, 5.0);
+            if t >= this.waits + 1.2 { settles(); }
+        } else if this.doing == "leaves" {
+            if t < this.waits { return; }
+            let u = (t - this.waits) / 1.9;
+            this.facing = -1.0;
+            this.x = lerp(this.from.x, Class.left - 0.6, min(1.0, u));
+            this.up = abs(sin(u * 14.0)) * 0.35;
+            this.fade = clamp((1.0 - u) * 8.0, 0.0, 1.0);
+            if u >= 1.0 { this.home = true; }
+        }
+    }
+
+    // By the wall, one a little before the other.
+    fn wall_x() -> number {
+        if Class.side > 0.0 { return Class.right - 1.3 - (1.0 - this.place) * 1.5; }
+        return Class.left + 1.3 + (1.0 - this.place) * 1.5;
+    }
+
+    fn flies(u: number, over: number) {
+        let k = clamp(u, 0.0, 1.0);
+        this.x = lerp(this.from.x, this.to.x, eased(k));
+        this.up = lerp(this.from.y, this.to.y, k) + over * 4.0 * k * (1.0 - k);
+        if abs(this.to.x - this.from.x) > 0.5 { this.facing = sign(this.to.x - this.from.x); }
+    }
+
+    fn settles() {
+        this.turn_seen = Class.turn;
+        this.fade = 1.0;
+        this.x = this.seat_x;
+        this.up = 0.0;
+        begin("sits");
+    }
+
+    // --- Being warmed ---------------------------------------------------------------
+
+    fn felt_a_flare() {
+        if Run.flares == this.flare_seen || this.home || Class.part >= 4.0 { return; }
+        if this.doing == "limps" || this.doing == "comes" || this.doing == "under" || this.doing == "leaves" { return; }
+        let mid = this.up + 1.2;
+        if !flared(this.x, Class.floor_y + mid, 0.55, 0.9) { return; }
+        this.flare_seen = Run.flares;
+        // In its seat it is only good, and holds on to the desk.
+        if !Class.on || this.doing == "sits" || this.doing == "stands" || this.doing == "sinks" {
+            glanced(this.x, Class.floor_y + mid);
+            this.asks_for = 0.0;
+            return;
+        }
+        goes_home(Class.floor_y + mid);
+    }
+
+    // Warm: and that is what coats are for. It goes and hangs itself up.
+    fn goes_home(y: number) {
+        if this.home || this.doing == "limps" { return; }
+        this.flare_seen = Run.flares;
+        var away: number = 4.0;
+        if Run.x < this.x { away = -4.0; }
+        Hare.on(World.find("hare")).off_the_flare(away);
+        gives_back(this.x, y, OF_A_BLOW);
+        Audio.play("audio/warmed.wav", 0.5);
+        Audio.play("audio/rustle.wav", 0.4);
+        Effects.emit(this.entity, 18.0);
+        this.glow = 1.0;
+        this.fade = 1.0;
+        Class.gone += 1.0;
+        begin("limps");
+        this.to = Vec2(Class.left + 0.9, 0.0);
+    }
+
+    fn comes_back(waits: number) {
+        if !this.home && this.doing != "limps" {
+            sits_down();
+            return;
+        }
+        Class.gone -= 1.0;
+        this.home = true;
+        this.x = Class.left + 0.9;
+        this.up = 0.0;
+        this.waits = waits;
+        this.glow = 0.0;
+        begin("comes");
+        this.to = Vec2(this.seat_x, 0.0);
+    }
+
+    // Four. It is over, and they may go.
+    fn goes_down_the_hill(waits: number) {
+        this.waits = waits;
+        begin("leaves");
+    }
+
+    // --- What is seen of it -----------------------------------------------------------
+
+    fn show(dt: number) {
+        var shake: number = 0.0;
+        if this.doing == "sinks" { shake = sin(this.since * 70.0) * 0.05; }
+        this.transform.position.x = this.x + shake + gives_way(this.glow);
+        this.transform.position.y = Class.floor_y + this.up;
+        this.transform.scale.x = this.facing;
+        this.transform.scale.y = this.squash;
+        this.sprite.color_offset = struck_white(this.glow);
+        this.light2d.intensity = this.glow * 1.2;
+        this.sprite.tint.a = this.fade;
+        if this.home { this.sprite.tint.a = 0.0; }
+        Animation.play(this.entity, this.number.fixed(0) + "-" + pose());
+    }
+
+    fn pose() -> String {
+        let t = this.since;
+        if this.doing == "sits" { return sitting(); }
+        if this.doing == "stands" {
+            if t > this.waits && t < this.waits + 1.0 { return "up"; }
+            return "out";
+        }
+        if this.doing == "up" { return "up"; }
+        if this.doing == "sinks" || this.doing == "looks" { return "reach"; }
+        if this.doing == "limps" { return "limp"; }
+        if this.doing == "lines" && this.up < 0.1 { return "run-0"; }
+        if this.doing == "runs" && this.up < 1.0 || this.doing == "leaves" {
+            let step = floor(t * 11.0);
+            return "run-" + (step - floor(step / 3.0) * 3.0).fixed(0);
+        }
+        let flap = floor(t * 8.0 + this.number);
+        return "fly-" + (flap - floor(flap / 2.0) * 2.0).fixed(0);
+    }
+
+    // All that happens until the bell does. They know a flame when they see one.
+    fn sitting() -> String {
+        let off = Run.x - this.seat_x;
+        let seen = in_the_class() && Run.clock > 0.5;
+        if Class.part >= 4.0 { return "out"; }
+        if Ashes.flame && seen {
+            if abs(off) < 1.6 { return "out"; }
+            if off < 0.0 { return "turn"; }
+            return "sit";
+        }
+        if this.asks_for > 0.0 && this.asks_for < 2.2 { return "asks"; }
+        if this.stared > 1.6 + this.number * 0.12 && !Class.on {
+            if abs(off) < 4.5 { return "out"; }
+            if off < 0.0 { return "turn"; }
+        }
+        return "sit";
+    }
+}
+
+// What comes up out of a desk: one sleeve, and more of it than there can be.
+// It hurts to be under it, and it is as good as a floor to be on.
+script SchoolArm {
+    @export let number: number = 0.0;
+    var doing: String = "away";
+    var since: number = 0.0;
+    var up: number = 0.0;
+    var x: number = 0.0;
+    var flare_seen: number = 0.0;
+
+    fn start() {
+        this.x = this.transform.position.x;
+        away();
+    }
+
+    fn away() {
+        this.doing = "away";
+        this.up = 0.0;
+        this.transform.position.y = -400.0;
+    }
+
+    fn comes() {
+        this.doing = "grows";
+        this.since = 0.0;
+        this.flare_seen = Run.flares;
+        Audio.play("audio/spring.wav", 0.3);
+        Effects.emit(this.entity, 6.0);
+    }
+
+    fn update(dt: number) {
+        if this.doing == "away" || Small.asleep || Blow.hold > 0.0 { return; }
+        this.since += dt;
+        let t = this.since;
+        if this.doing == "grows" {
+            let u = min(1.0, t / 0.24);
+            this.up = SLEEVE * (1.0 - (1.0 - u) * (1.0 - u));
+            if hare_within(this.x, Class.floor_y + this.up * 0.5, 0.32, this.up * 0.5 - 0.1) { taken_by(this.x); }
+            if u >= 1.0 {
+                this.doing = "stands";
+                this.since = 0.0;
+            }
+        } else if this.doing == "stands" {
+            if t >= STANDS {
+                this.doing = "goes";
+                this.since = 0.0;
+                Audio.play("audio/rustle.wav", 0.2);
+            }
+        } else {
+            this.up = SLEEVE * (1.0 - eased(t / 0.5));
+            if t >= 0.5 {
+                away();
+                return;
+            }
+        }
+        this.transform.position.x = this.x;
+        this.transform.position.y = Class.floor_y + this.up;
+        if this.doing == "goes" || Run.flares == this.flare_seen { return; }
+        let half = this.up * 0.5;
+        if !flared(this.x, Class.floor_y + half, 0.4, half) { return; }
+        this.flare_seen = Run.flares;
+        let whose = pupil(this.number);
+        whose.x = this.x;
+        whose.up = 0.0;
+        whose.goes_home(clamp(Run.flare_y, Class.floor_y, Class.floor_y + this.up));
+        this.doing = "goes";
+        this.since = 0.0;
+        // The others have seen that.
+        SleeveWarmed.emit();
+    }
+
+    on SleeveWarmed() { if this.doing == "stands" { this.since = max(this.since, STANDS - 0.7); } }
+}
+
+event SleeveWarmed();
+
+// And what comes for whoever moved, out of the dark, from the nearest of them.
+script SchoolReach {
+    var since: number = 9.0;
+    var from: Vec2 = Vec2(0.0, 0.0);
+    var had: bool = false;
+
+    fn start() { this.transform.position.y = -400.0; }
+
+    fn goes(number: number, x: number) {
+        this.since = 0.0;
+        this.had = false;
+        this.from = Vec2(x, Class.floor_y + 1.5);
+        Animation.play(this.entity, number.fixed(0));
+    }
+
+    fn update(dt: number) {
+        if this.since > 0.9 || Small.asleep || Blow.hold > 0.0 { return; }
+        this.since += dt;
+        let t = this.since;
+        if t > 0.9 || !Class.on {
+            this.transform.position.y = -400.0;
+            return;
+        }
+        // Out, and it does not miss; and back.
+        var much: number = min(1.0, t / 0.2);
+        if t > 0.35 { much = clamp((0.9 - t) / 0.5, 0.0, 1.0); }
+        let dx = Run.x - this.from.x;
+        let dy = Run.y - this.from.y;
+        let far = max(0.4, sqrt(dx * dx + dy * dy));
+        this.transform.position.x = this.from.x;
+        this.transform.position.y = this.from.y;
+        this.transform.rotation_z = atan2(dy, dx);
+        this.transform.scale.x = max(0.05, far * much / 3.75);
+        if this.had || t < 0.2 { return; }
+        this.had = true;
+        taken_by(this.from.x);
+    }
+}
+
+// The dark in there, and how much of it the hare's light keeps off.
+script SchoolDark {
+    fn update(dt: number) {
+        let camera = World.find("Camera").transform.position;
+        this.transform.position.x = camera.x;
+        this.transform.position.y = camera.y;
+        let size = Run.seen * 1.1;
+        this.transform.scale = Vec3(size * max(1.0, Viewport.aspect), size, 1.0);
+        this.sprite.shader_params.x = Run.x;
+        this.sprite.shader_params.y = Run.y;
+        var far: number = 6.2;
+        if Run.flaring { far = 8.6; }
+        this.sprite.shader_params.z = lerp(this.sprite.shader_params.z, far, 1.0 - exp(-9.0 * dt));
+        this.sprite.shader_params.w = Class.dark;
+        this.sprite.tint.a = min(1.0, Class.dark * 100.0);
+    }
+}
+
+// What is chalked up. The line that is wanted is the one that can be read; and
+// there was a fourth.
+script SchoolBoard {
+    var shown: String = "";
+
+    fn update(dt: number) {
+        var wanted: String = "plain";
+        if Class.order == 1.0 { wanted = "one"; }
+        if Class.order == 2.0 { wanted = "two"; }
+        if Class.order == 3.0 { wanted = "three"; }
+        if Class.mixed { wanted = "both"; }
+        if Class.part >= 4.0 { wanted = "four"; }
+        if Class.part >= 5.0 { wanted = "home"; }
+        if wanted == this.shown { return; }
+        this.shown = wanted;
+        Animation.play(this.entity, wanted);
+    }
+}
+
+// The boards over the hole that the rope goes down through.
+script SchoolBoards {
+    fn start() { if Save.flag("bell_let_down", false) { this.transform.position.y -= 400.0; } }
+
+    fn give() {
+        Audio.play("audio/shatter.wav", 0.5);
+        Audio.play("audio/thud.wav", 0.7);
+        Effects.emit(this.entity, 40.0);
+        this.transform.position.y -= 400.0;
+    }
+}
+
+// A peg, and whose it is; the coat is on it when the coat is home.
+script SchoolPeg {
+    @export let number: number = 0.0;
+    var there: number = 0.0;
+
+    fn start() { if Save.flag("school_home", false) { this.there = 1.0; } }
+
+    fn update(dt: number) {
+        var wanted: number = 0.0;
+        if this.number >= PUPILS { if Save.flag("school_home", false) { wanted = 1.0; } } else { if pupil(this.number).home { wanted = 1.0; } }
+        if wanted > this.there && this.there == 0.0 { Effects.emit(this.entity, 5.0); }
+        this.there += clamp(wanted - this.there, -dt * 6.0, dt * 6.0);
+        this.sprite.tint.a = this.there;
+        this.transform.rotation_z = sin(Run.clock * 5.0) * 0.12 * this.there * (1.0 - this.there) * 4.0;
+    }
+}
+
+// The three oldest, upstairs. They never move. They have only always been
+// sitting somewhere else.
+const BENCHES: number = 5.0;
+script SchoolOlder {
+    @export let number: number = 0.0;
+    @export let first_x: number = 0.0;
+    @export let every: number = 4.0;
+    var floor_y: number = 0.0;
+    var been_in: bool = false;
+    var moves: number = 0.0;
+
+    fn start() {
+        this.floor_y = this.transform.position.y;
+        this.moves = Save.number("school_moves", 0.0);
+        sit_at();
+    }
+
+    fn sit_at() {
+        let round = this.moves - floor(this.moves / 4.0) * 4.0;
+        let where = [0.0, 2.0, 3.0, 1.0, 2.0, 4.0, 0.0, 1.0, 4.0, 1.0, 3.0, 4.0];
+        this.transform.position.x = this.first_x + where[round * 3.0 + this.number] * this.every;
+        if Save.flag("school_home", false) { this.transform.position.y = -400.0; }
+    }
+
+    fn update(dt: number) {
+        if Small.asleep { return; }
+        let from = this.first_x - 5.0;
+        let inside = Run.x > from + 1.5 && abs(Run.y - this.floor_y - 3.0) < 5.0;
+        if inside && !this.been_in {
+            this.been_in = true;
+            if this.moves >= 1.0 { Save.set_flag("school_moved", true); }
+        }
+        if this.been_in && (Run.x < from - 9.0 || Run.y < this.floor_y - 4.0) {
+            this.been_in = false;
+            this.moves += 1.0;
+            if this.number == 0.0 { Save.set_number("school_moves", this.moves); }
+            sit_at();
+        }
+        let off = Run.x - this.transform.position.x;
+        this.transform.scale.x = 1.12;
+        var how: String = "-sit";
+        if Ashes.flame && inside {
+            if off < 0.0 { how = "-turn"; }
+            if abs(off) < 1.6 { how = "-out"; }
+        }
+        Animation.play(this.entity, (this.number + 1.0).fixed(0) + how);
+    }
+}
+
+// Somebody in there is counting. One. One, two. One, two, three. It stops when
+// there is a foot on the steps, and waits, and begins again.
+script SchoolCount {
+    @export let steps_x: number = 0.0;
+    var at: number = 0.0;
+    var quiet: number = 1.5;
+
+    fn update(dt: number) {
+        if Small.asleep || Class.part >= 1.0 || Class.on { return; }
+        let on_the_way = Run.x > this.steps_x && Run.x < Class.right + 30.0 && Run.y > Class.floor_y - 7.6;
+        if on_the_way && !(Ashes.flame && Run.x < Class.left - 14.0) {
+            this.quiet = 3.4;
+            this.at = 0.0;
+            return;
+        }
+        this.quiet = max(0.0, this.quiet - dt);
+        if this.quiet > 0.0 { return; }
+        let before = this.at;
+        this.at += dt;
+        for tap in [0.02, 1.5, 2.05, 3.6, 4.15, 4.7] { if before < tap && this.at >= tap { taps(); } }
+        if this.at > 7.4 { this.at = 0.0; }
+    }
+
+    fn taps() {
+        Class.tapped = Run.clock;
+        let off = Vec2((Run.x - (Class.left + Class.right) * 0.5) * 0.8, Run.y - Class.floor_y).length;
+        let near = clamp(1.0 - (off - 8.0) / 44.0, 0.0, 1.0);
+        if near <= 0.0 { return; }
+        Audio.play("audio/count.wav", near * near * 0.6);
+        // It can be seen as well, underneath: a little comes down off the roof of the lane.
+        if Run.y > Class.floor_y - 4.0 || Run.x < Class.left - 16.0 || Run.x > Class.right + 20.0 { return; }
+        this.transform.position.x = clamp(Run.x + Run.vx * 0.2, Class.left - 15.0, Class.right + 19.0);
+        this.transform.position.y = Class.floor_y - 4.1;
+        Effects.emit(this.entity, 7.0);
+    }
+}
+
+// The cord that holds the bolt of the front door, burning back to it.
+script SchoolCord {
+    @export let key: String = "";
+    @export let wide: number = 1.0;
+    @export let from_x: number = 0.0;
+    var left: number = 1.0;
+
+    fn start() { if Save.flag(this.key, false) { this.left = 0.0; } }
+
+    fn update(dt: number) {
+        if this.left > 0.0 && Save.flag(this.key, false) {
+            this.left = max(0.0, this.left - dt / 1.0);
+            let end = World.find("cord-end");
+            end.transform.position.x = this.from_x + this.wide * this.left;
+            end.transform.position.y = this.transform.position.y;
+            Effects.emit(end, 2.0);
+            end.light2d.intensity = 1.6;
+            if this.left <= 0.0 { end.light2d.intensity = 0.0; }
+        }
+        this.transform.scale.x = max(0.001, this.left);
+        this.transform.position.x = this.from_x + this.wide * this.left * 0.5;
+    }
+}
+
+// What was at the end of the rope, all along: a bell for a coat, so that nobody
+// is ever lost in the snow. It rings by whatever has been hidden.
+script LittleBell {
+    var here: bool = false;
+    var fell: number = 9.0;
+    var from_y: number = 0.0;
+    var floor_y: number = 0.0;
+
+    fn start() {
+        this.floor_y = this.transform.position.y;
+        this.from_y = this.floor_y;
+        this.here = Save.flag("school_home", false) && !Save.flag("found_bell", false);
+        if !this.here { this.transform.position.y -= 400.0; }
+    }
+
+    fn falls(x: number, y: number) {
+        this.here = true;
+        this.fell = 0.0;
+        this.from_y = y;
+        this.transform.position.x = x;
+    }
+
+    fn update(dt: number) {
+        if !this.here { return; }
+        let before = this.fell;
+        this.fell += dt;
+        let u = min(1.0, this.fell / 0.8);
+        if before < 0.8 && u >= 1.0 { Audio.play("audio/jingle.wav", 0.5); }
+        this.transform.position.y = lerp(this.from_y, this.floor_y + 0.55, u * u) + sin(Run.clock * 2.0) * 0.06;
+        this.transform.rotation_z = sin(Run.clock * 6.0) * 0.12;
+        this.light2d.intensity = 0.9;
+        let p = this.transform.position;
+        if u < 1.0 || !hare_within(p.x, p.y, 0.45, 0.6) { return; }
+        this.here = false;
+        Save.set_flag("found_bell", true);
+        Audio.play("audio/gift.wav", 0.5);
+        Audio.play("audio/jingle.wav", 0.6);
+        Effects.emit(this.entity, 30.0);
+        BellFound.emit();
+        this.transform.position.y -= 400.0;
+    }
+}
+
+event BellFound();
+
+// --- What it is for ---------------------------------------------------------
+
+const RINGS_FROM: number = 15.0;
+
+state Little {
+    // How far off the nearest of what has not been found is.
+    var near: number = 99.0;
+    // How often it has rung.
+    var rung: number = 0.0;
+}
+
+// Something put away where it might not be found: known by what it is saved as.
+script Hidden {
+    @export let key: String = "";
+    var x: number = 0.0;
+    var y: number = 0.0;
+
+    fn start() {
+        this.x = this.transform.position.x;
+        this.y = this.transform.position.y;
+    }
+
+    fn update(dt: number) {
+        let off = Vec2(this.x - Run.x, this.y - Run.y).length;
+        if off > RINGS_FROM || off > Little.near || Save.flag(this.key, false) { return; }
+        Little.near = off;
+    }
+}
+
+script Jingle {
+    var wait: number = 1.0;
+    var shaken: number = 9.0;
+
+    fn start() { this.sprite.tint.a = 0.0; }
+
+    fn update(dt: number) {
+        let near = Little.near;
+        Little.near = 99.0;
+        this.shaken += dt;
+        this.sprite.tint.a = clamp((0.75 - this.shaken) * 5.0, 0.0, 1.0);
+        this.transform.position.x = Run.x;
+        this.transform.position.y = Run.y + 1.45;
+        this.transform.rotation_z = sin(this.shaken * 32.0) * exp(-this.shaken * 3.0) * 0.6;
+        if near > RINGS_FROM || Run.out || Run.home || Run.reading || Ashes.flame || Class.on || !Save.flag("found_bell", false) {
+            this.wait = max(this.wait, 0.5);
+            return;
+        }
+        this.wait -= dt;
+        // The nearer, the oftener.
+        let close = 1.0 - near / RINGS_FROM;
+        if this.wait > 0.0 { return; }
+        this.wait = lerp(3.2, 0.55, close);
+        this.shaken = 0.0;
+        Little.rung += 1.0;
+        Audio.play("audio/jingle.wav", 0.12 + close * 0.28);
+    }
+}

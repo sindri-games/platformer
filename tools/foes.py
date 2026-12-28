@@ -22,9 +22,11 @@ LOOK = {  # kind: one frame's size, and its frames, by what it is doing
     "drop": ((12, 40), dict(swell=1, fall=1, stand=1)),
     "snuffer": ((26, 44), dict(hang=1, aim=1, clap=1, down=1)),
     "bellows": ((38, 26), dict(rest=1, draw=2, blow=2)),
+    "satchel": ((30, 24), dict(shut=1, rattle=2, snap=1, gape=2)),
+    "paper": ((26, 22), dict(hang=2, crackle=1, dive=1, up=2)),
     "pike": ((28, 52), dict(swim=2, leap=1)),
 }
-PACE = dict(curl=1.1, wake=0.09, pant=0.22, walk=0.13, rush=0.06, over=0.18, lit=0.08, fly=0.09, swim=0.3, wash=0.35, creep=0.12, stir=0.1, paw=0.14, charge=0.1, glide=0.28, draw=0.4, blow=0.2)
+PACE = dict(rattle=0.07, gape=0.16, hang=0.4, up=0.09, curl=1.1, wake=0.09, pant=0.22, walk=0.13, rush=0.06, over=0.18, lit=0.08, fly=0.09, swim=0.3, wash=0.35, creep=0.12, stir=0.1, paw=0.14, charge=0.1, glide=0.28, draw=0.4, blow=0.2)
 
 
 def heap(doing, i):
@@ -468,7 +470,57 @@ def bellows(doing, i):
     return outline(image, rgb("21172a"))
 
 
-DRAWN = dict(hill=hill, skates=skates, drop=drop, snuffer=snuffer, bellows=bellows, cat=cat, kite=kite, coat=coat, goat=goat, heap=heap, hanger=hanger, clinker=clinker, sack=sack, owl=owl, pike=pike)
+def satchel(doing, i):
+    """Leather, two straps, and nothing in it but teeth somebody drew on the flap."""
+    image = blank(30, 24)
+    hide, strap = [rgb(c) for c in ("4a2a22", "7a4a32", "a06c44")], rgb("d8b26a")
+    lift = 1 + i if doing == "rattle" else 4 if doing == "snap" else 0
+    wide = dict(shut=0, rattle=2 + i, snap=9, gape=7 - i)[doing]
+    foot = 23 - lift
+    rect(image, 4, foot - 9, 20, 9, hide[1])
+    rect(image, 4, foot - 9, 3, 9, hide[2])
+    rect(image, 4, foot - 1, 20, 1, hide[0])
+    if wide:
+        rect(image, 5, foot - 9 - wide, 19, wide + 1, rgb("120b18"))
+        for k in range(5):  # a pencil, a ruler; all that sticks up
+            rect(image, 7 + k * 4, foot - 10, 2, 2 + k % 2, rgb("f4ecd8"))
+    for x in range(4, 26):  # the flap
+        dip = 1 if x % 5 < 2 else 0
+        rect(image, x, foot - 12 - wide, 1, 4 + dip, hide[2 if x < 9 else 1])
+        if wide:
+            rect(image, x, foot - 8 - wide, 1, 1 + dip, rgb("f4ecd8"))
+    for x in (9, 18):
+        rect(image, x, foot - 12 - wide, 2, 5, hide[0])
+        rect(image, x, foot - 6 - (3 if wide else 0), 2, 3, strap)
+    rect(image, 22, foot - 10 - wide, 2, 1, rgb("fff0c8"))
+    return outline(image, INK)
+
+
+def paper(doing, i):
+    """A page of sums, folded. It was thrown a long time ago and has not come down."""
+    image = blank(26, 22)
+    p, q, r = rgb("f4ecd8"), rgb("cfc6b4"), rgb("9a93a0")
+    if doing in ("hang", "up"):
+        rise = (i * 4) if doing == "hang" else (6 - i * 9)
+        line(image, 4, 13, 22, 11, q, 4)
+        line(image, 12, 12, 4, 9 - rise, p, 4)
+        line(image, 13, 12, 19, 7 - rise, q, 4)
+    elif doing == "crackle":
+        ellipse(image, 13, 12, 6, 5, q)
+        line(image, 8, 14, 18, 8, p, 3)
+        line(image, 9, 8, 17, 15, r, 1)
+    else:
+        line(image, 3, 6, 21, 15, p, 5)
+        line(image, 4, 12, 20, 16, q, 3)
+        line(image, 6, 5, 22, 16, r, 1)
+    for k in range(3):
+        put(image, 9 + k * 3, 12, rgb("6d74b0"))
+    if doing != "crackle":  # a beak
+        rect(image, 22, 11 if doing != "dive" else 16, 2, 1, rgb("e0843c"))
+    return outline(image, INK)
+
+
+DRAWN = dict(satchel=satchel, paper=paper, hill=hill, skates=skates, drop=drop, snuffer=snuffer, bellows=bellows, cat=cat, kite=kite, coat=coat, goat=goat, heap=heap, hanger=hanger, clinker=clinker, sack=sack, owl=owl, pike=pike)
 
 
 def names(kind):

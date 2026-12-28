@@ -423,19 +423,19 @@ fn nothing_can_hold_on_to_a_frozen_fall() {
 
 #[test]
 fn over_open_country_there_is_no_wall() {
-    // Out of the wood toward the village, from well over the way out.
+    // Out of the wood toward the school, from well over the way out.
     let mut run = Run::open_area("bells", [202.0, 35.0, 8.0, 0.0], all()).unwrap();
     for _ in 0..240 {
         run.hold(RIGHT);
         run.advance();
-        if run.scene().contains("wick") {
+        if run.scene().contains("school") {
             break;
         }
     }
-    assert!(run.scene().contains("wick"), "still in {}", run.scene());
+    assert!(run.scene().contains("school"), "still in {}", run.scene());
     hold(&mut run, REST, 2);
     let [_, y] = run.hare();
-    assert!(y > 38.0, "as high up as it left, not at {y}");
+    assert!(y > 27.0, "as high up as it left, not at {y}");
 }
 
 /// The step on the road is a way down, until the dash is a way across. With

@@ -12,6 +12,7 @@ from PIL import Image, ImageDraw
 
 import dog
 import hand
+import school
 from art import BAYER, EMBER, HARE, flame, hare, pine
 from pixels import blank, outline, paste, put, rgb, smooth_noise, strip
 from land import LINE, SNOW, bare_tree, green_tree
@@ -1501,6 +1502,7 @@ SCENERY = {  # what it is drawn by, and the layer it stands on unless told other
 }
 SCENERY["dog-bowl"] = (dog.bowl, -1)
 SCENERY["dog-claws"] = (dog.clawed, -1)
+SCENERY.update(school.SCENERY)
 NEW = hand.kinds()  # and what is only drawn by hand
 hand.check_kinds(SCENERY)
 SCENERY.update(NEW)

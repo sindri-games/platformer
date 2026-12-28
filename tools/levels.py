@@ -24,8 +24,9 @@ mountain has stood, each FROM TO Y, trodden down to ice.
                                             What is in it, if there is, is a heart
     crack X Y WIDTH HEIGHT KIND             a way through the ground that only a flame fits: a `flue`, a `crack` or a hole between `roots`. The
                                             ground there stays as it is, and is as solid as ever to a hare
-    wick X Y                                a small lamp, by its foot, where only a flame gets to it; the doors by a `wick` open once it is
-                                            lit, the first of them by the first lamp
+    wick X Y [bolt]                         a small lamp, by its foot, where only a flame gets to it; the doors by a `wick` open once it is
+                                            lit, the first of them by the first lamp. A `bolt` is no lamp but the end of the cord that
+                                            holds the bolt of such a door
     oil X Y                                 a flask of lamp oil, by its foot: the lantern holds a bar more
     bitter X Y WIDTH HEIGHT                 air too cold to be in without the coat
     slab X Y WIDTH DX DY PERIOD [PHASE] [thaw]
@@ -56,7 +57,7 @@ mountain has stood, each FROM TO Y, trodden down to ice.
     fire X Y HOUSE                          a household's hearth, to be lit
     door X Y WIDTH HEIGHT BY                a gate that opens when the `fires` of the village are lit, or its
                                             `hearth`, or all `seven` great ones, or the area's `stove`, or a `wick`; what
-                                            it is made of, and why it opens, is in tools/gates.py
+                                            it is made of, and why it opens, is in tools/gates.py. One with a `keyhole` lets a flame by
     bars X Y WIDTH HEIGHT KIND              iron that never opens, and that a dash goes through once it is only flame: a `grate`, across a way or
                                             let into a floor, the bars of a `window`, or a `stove` with its door shut
     keepsake X Y KIND                       something left behind, to be read
@@ -65,6 +66,9 @@ mountain has stood, each FROM TO Y, trodden down to ice.
     view X Y WIDTH HEIGHT SIZE [UP]         how much is seen from here, in tiles from top to bottom
     dog yard X Y LEFT RIGHT POST            the miller's dog, as far as it goes, and what it is tied to; `dog hearth X Y` once home
     snowman X Y LEFT RIGHT                  what three children made, and as far along its bit of road as it goes
+    school LEFT RIGHT X Y FREE TIED         the classroom, wall to wall, and its floor; by the middle, where the bell comes down into it; the
+                                            desk that is nobody's; and how high the bell is tied. Whoever is there sits at the desks
+    class older X Y EVERY                   the first of the five seats of the three oldest, and how far apart they are
     strayed X Y TO                          where it stands looking for whoever went by, and which way it goes when nobody looks
     foe KIND X Y [MORE] [found_X]            one of those that belong to a place, by its feet, from the start or once found_X
                                             has been saved; `foes.decay` has what they do:
@@ -76,6 +80,8 @@ mountain has stood, each FROM TO Y, trodden down to ice.
                                             mirrored X Y RANGE, where the two hares meet, and how far off the other is seen
                                             kite X Y RANGE, by the foot of its string
                                             coat X Y, by its peg
+                                            satchel X Y RANGE, as far as it goes either way
+                                            paper X Y RANGE, by its middle, in the air, and as far as it goes
                                             drop X Y FLOOR PHASE, by what it hangs from, over that floor
                                             snuffer X Y RANGE, where it hangs, and how far it goes after a light
                                             bellows X Y WAY REACH, 1 to the right or -1, and how far it blows
@@ -122,7 +128,7 @@ LEVELS = ROOT / "levels"
 
 # By number, from one, which is how a save knows them. A new game starts in the
 # keeper's house, the eighth.
-AREAS = ["frost", "crossing", "hollow", "drip", "works", "mill", "peak", "keeper", "road", "bells", "wick", "watch", "undercroft", "lay", "still", "lakebed"]
+AREAS = ["frost", "crossing", "hollow", "drip", "works", "mill", "peak", "keeper", "road", "bells", "wick", "watch", "undercroft", "lay", "still", "lakebed", "school"]
 LAST = "peak"
 CELL = (16, 12)  # a square of the map, in tiles; `hud.decay` marks the same ones
 KEEPSAKES = ["mittens", "pole", "tongue", "recipe", "drawing", "rope", "lantern", "candle", "boot", "glass", "loaf", "names", "matches", "knitting", "toy"]
@@ -197,6 +203,8 @@ class Level:
     sifts: list = field(default_factory=list)
     dog: dict = None
     snowman: dict = None
+    school: dict = None
+    older: tuple = None
     strayed: list = field(default_factory=list)
     quilt: dict = None
     stoker: dict = None
@@ -206,6 +214,7 @@ class Level:
     oils: list = field(default_factory=list)
     cracks: list = field(default_factory=list)
     wicks: list = field(default_factory=list)
+    bolts: list = field(default_factory=list)
     moth_lamps: list = field(default_factory=list)
     streams: list = field(default_factory=list)
     sighs: list = field(default_factory=list)
@@ -221,6 +230,11 @@ class Level:
     vista: float = None
     start: tuple = None
     hearth: tuple = None
+
+    @property
+    def boards(self):
+        """What goes over the hole in the school's ceiling, until the bell comes through it: (x, y, wide)."""
+        return [(self.school["at"][0] - 3.5, self.school["at"][1] + 14, 7)] if self.school else []
 
     @property
     def firm(self):
@@ -488,7 +502,7 @@ def standing(level, words):
     elif kind == "fire":
         level.fires.append(dict(x=float(rest[0]), y=float(rest[1]), house=int(rest[2])))
     elif kind == "door":
-        level.doors.append(dict(box=tuple(map(int, rest[:4])), by=rest[4]))
+        level.doors.append(dict(box=tuple(map(int, rest[:4])), by=rest[4], keyhole=rest[5:] == ["keyhole"]))
     elif kind == "bars":
         x, y, w, h = map(int, rest[:4])
         if rest[4] not in BARS:
@@ -505,6 +519,8 @@ def standing(level, words):
         level.cracks.append(dict(box=tuple(map(int, rest[:4])), kind=rest[4]))
     elif kind == "wick":
         level.wicks.append(num(0, 1))
+        if rest[2:] == ["bolt"]:
+            level.bolts.append(len(level.wicks) - 1)
     elif kind == "oil":
         level.oils.append(num(0, 1))
     elif kind == "keepsake":
@@ -520,6 +536,10 @@ def standing(level, words):
         level.dog = dict(at=num(1, 2), ends=num(3, 4) if rest[0] == "yard" else None, post=float(rest[5]) if rest[0] == "yard" else 0.0)
     elif kind == "snowman":
         level.snowman = dict(at=num(0, 1), ends=num(2, 3))
+    elif kind == "school":
+        level.school = dict(ends=num(0, 1), at=num(2, 3), free=num(4)[0], tied=num(5)[0])
+    elif kind == "class":
+        level.older = num(1, 2, 3)
     elif kind == "strayed":
         level.strayed.append(num(0, 1, 2))
     elif kind == "quilt":
@@ -653,7 +673,7 @@ def for_the_solver(level):
     """What `src/sim.rs` reads: the same area with nothing in it but shapes."""
     return dict(
         name=level.name, number=level.number, width=level.width, height=level.height, start=level.start, hearth=level.hearth,
-        solids=level.solids + (level.lip["solids"] if level.lip else []), lip=level.lip["solids"] if level.lip else [], sheer=level.sheer + level.edges, ledges=level.ledges, thin=level.thin, ice=level.ice, hazards=level.hazards, bitter=level.bitter,
+        solids=level.solids + (level.lip["solids"] if level.lip else []), lip=level.lip["solids"] if level.lip else [], sheer=level.sheer + level.edges, ledges=level.ledges + level.boards, thin=level.thin, ice=level.ice, hazards=level.hazards, bitter=level.bitter,
         slabs=level.slabs, springs=level.springs, coals=level.coals, foes=level.foes, lamps=level.moth_lamps, draughts=level.draughts, breaths=level.breaths,
         exits=[dict(side=e["side"], low=e["low"], high=e["high"], to=e["to"], arrive=arrival(level, e)) for e in level.exits],
         gifts=[(g["x"], g["y"]) for g in level.gifts] + [(k["x"], k["y"] + 0.5) for k in level.keepsakes] + [(x, y + 0.5) for x, y in level.oils],

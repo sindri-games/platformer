@@ -955,6 +955,8 @@ script Dog {
 // The yard's two ends: ice that stands up out of the ground while it guards.
 script Rime {
     @export let tall: number = 6.0;
+    // A door, and not frost.
+    @export let wood: bool = false;
     var up: bool = false;
     var risen: number = 0.0;
     var foot: number = 0.0;
@@ -965,8 +967,13 @@ script Rime {
         let was = this.risen;
         if this.up { this.risen = min(1.0, this.risen + dt * 3.4); } else { this.risen = max(0.0, this.risen - dt * 1.4); }
         if was == this.risen { return; }
-        if was == 0.0 { Audio.play("audio/crack.wav", 0.5); }
-        if this.risen == 0.0 { Audio.play("audio/melt.wav", 0.4); }
+        if this.wood {
+            if was < 0.9 && this.risen >= 0.9 { Audio.play("audio/thud.wav", 0.7); }
+            if was == 1.0 { Audio.play("audio/creak.wav", 0.5); }
+        } else {
+            if was == 0.0 { Audio.play("audio/crack.wav", 0.5); }
+            if this.risen == 0.0 { Audio.play("audio/melt.wav", 0.4); }
+        }
         Effects.emit(this.entity, 2.0);
         // Up fast, and over the last of it slowly.
         let eased = 1.0 - (1.0 - this.risen) * (1.0 - this.risen);

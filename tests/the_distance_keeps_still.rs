@@ -57,7 +57,7 @@ fn sways(number: usize) -> [f32; 3] {
 
 #[test]
 fn a_climb_does_not_turn_the_country_over() {
-    for visit in [6, 7, 9, 45, 44, 46] {
+    for visit in [7, 8, 10, 46, 45, 47] {
         let [side, up, far] = sways(visit);
         println!("{visit}: {side:.3} {up:.3} {far:.2}");
         assert!(side < 0.02, "{visit}: slides along by {side}");
@@ -100,7 +100,7 @@ fn what_comes_in_from_beyond_is_what_is_there() {
     // From, where, which of its borders; to, and which of its.
     for (from, at, i, to, j) in [
         ("road", [338.0, 30.43], 0, "bells", 0),
-        ("bells", [200.0, 21.43], 1, "wick", 0),
+        ("bells", [200.0, 21.43], 1, "school", 0),
         ("still", [200.0, 14.43], 0, "mill", 0),
         ("mill", [150.0, 32.43], 1, "watch", 0),
         ("lay", [280.0, 26.43], 0, "frost", 0),

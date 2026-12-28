@@ -2,7 +2,7 @@
 
 The fires of the valley have gone out. One hare still has embers for feet.
 
-A platformer in one connected world: sixteen areas, forty-eight hearts, seven
+A platformer in one connected world: seventeen areas, forty-eight hearts, seven
 things to find that open the way on, and a mountain that gets up. Play it at
 <https://sindri-games.github.io/platformer/>.
 
@@ -98,6 +98,16 @@ look; and then it does not mind being seen. What is left of it, warm, is what
 they made. One of its coals was still in, and a flare lit at that reaches
 further.
 
+On the hill over the village is the school. The children went down to the sea
+with the rest, but their coats had frozen to the pegs, and nobody told the coats
+that the game was over. *When the bell goes: one, coats. Two, hands. Three,
+nobody cries.* Whatever the bell strikes, they do, so they can be played with by
+anybody who has read the board, or is counting. A warm coat goes home to its peg,
+and the bell hangs lower for every one that has. There was a fourth line, once.
+The door is bolted from the inside, and only a flame fits through the keyhole.
+What they leave is a small bell for the hare's own coat, which rings when there
+is something hidden near.
+
 A place can be warmed as well. Under Hearthwick there is a stove nobody lit;
 light it, and there is steam: the gratings over the cistern drop, the lamps catch,
 and the hoist runs up the well again, which is the short way home. Until then
@@ -145,7 +155,7 @@ There is a map of it at <https://sindri-games.github.io/platformer/map/>, behind
 a warning, because it gives everything away.
 
 Along the top, under the sky, from the west: the keeper's house, the Lamp Road,
-the Bell Wood, Hearthwick, Still Water, the mill, the Long Watch, the hollow
+the Bell Wood, the Schoolhouse, Hearthwick, Still Water, the mill, the Long Watch, the hollow
 where the mountain lay, First Frost, the Crossing, and the mountain. Whatever has
 one of those over it is underground, and has a roof. Under Hearthwick is the
 Undercroft. Under Still Water is the Lake Bed, and under that the Long Drip, the

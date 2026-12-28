@@ -538,3 +538,89 @@ fn a_hill_gets_up_and_comes_along_and_sleeps_once_it_is_warm() {
     }
     assert!(most > 4.4, "thrown {most} up off its back");
 }
+
+#[test]
+fn a_satchel_is_only_open_when_it_has_bitten() {
+    // Far off, it is a bag.
+    let mut run = there("school", 97.0, 46.0);
+    let (bag, home) = nearest(&run, "satchel");
+    run.wait(3.0);
+    assert!((at(&run, &bag)[0] - home[0]).abs() < 0.1);
+    // Near, it rattles; and whoever goes back as it does is not bitten.
+    hold(&mut run, 24, Pad { x: -1, ..STILL });
+    let mut rattled = 0;
+    while (at(&run, &bag)[0] - home[0]).abs() < 0.1 {
+        run.advance();
+        rattled += 1;
+        assert!(rattled < 120, "it never went for anybody");
+    }
+    assert!(rattled > 20, "it did not say so first: {rattled}");
+    // Shut, it is only leather; gaping, it can be warmed.
+    let mut run = there("school", 91.8, 46.0);
+    flare(&mut run, -1, 0);
+    run.wait(0.1);
+    assert!(!gone(&run, &bag), "through a shut bag");
+    let mut steps = 0;
+    while !gone(&run, &bag) {
+        let off = at(&run, &bag)[0] - run.hare()[0];
+        let shut = (at(&run, &bag)[0] - home[0]).abs() < 0.1;
+        // Over it as it comes, and round.
+        run.hold(Pad {
+            x: if off > 0.0 { 1 } else { -1 },
+            jump: !shut && steps % 40 < 16,
+            flare: !shut && off.abs() < 1.8 && steps % 24 == 0,
+            ..STILL
+        });
+        run.advance();
+        steps += 1;
+        assert!(steps < 60 * 10, "never warmed");
+    }
+}
+
+#[test]
+fn a_paper_bird_crackles_and_comes_down_where_somebody_was() {
+    // Where the satchel does not get to.
+    let mut run = there("school", 67.4, 46.0);
+    let (bird, home) = nearest(&run, "paper");
+    let mut told = 0;
+    while home[1] - at(&run, &bird)[1] < 0.8 {
+        run.advance();
+        told += 1;
+        assert!(told < 240, "it only hangs there");
+    }
+    assert!(told > 24, "it did not say so first: {told}");
+    // It has made up its mind by then, and goes on past: in under it.
+    let mut run = there("school", 67.4, 46.0);
+    let mut low = home[1];
+    for step in 0..told + 40 {
+        run.hold(Pad {
+            x: -i8::from(step + 5 > told && step < told + 12),
+            ..STILL
+        });
+        run.advance();
+        low = low.min(at(&run, &bird)[1]);
+    }
+    assert!(low < 47.6, "it never came down: {low}");
+    assert!(!hurt(&run));
+    // Whoever has not, is; or warms it as it comes.
+    let mut run = there("school", 67.4, 46.0);
+    run.wait(3.0);
+    assert!(hurt(&run));
+    let mut run = there("school", 67.4, 46.0);
+    for _ in 0..240 {
+        let [x, y] = at(&run, &bird);
+        let [hare_x, hare_y] = run.hare();
+        if (x - hare_x).hypot(y - hare_y) < 2.4 {
+            flare(&mut run, if x > hare_x { 1 } else { -1 }, 1);
+            run.wait(0.2);
+            break;
+        }
+        run.advance();
+    }
+    assert!(
+        gone(&run, &bird) && !hurt(&run),
+        "{:?} {:?}",
+        at(&run, &bird),
+        run.hare()
+    );
+}

@@ -383,7 +383,28 @@ def music():
                         parts += [(when + 0.11, noise(0.16, 500, 2800, 1.6, 0.03) * 0.22), (when + 0.11 + beat * 1.4, noise(0.16, 500, 2800, 1.6, 0.03) * 0.2)]
         return round_again(hall(mix(96 * beat + 4, *parts), 2.8, 0.36, 4200), 4.0) + wind(96 * beat, 0.3)
 
-    return dict(company=company, seen=lambda: company(0.27, True), forgotten=forgotten, house=house, road=road, wood=wood, wick=wick, warm=warm, wind=windy, north=north, caves=caves, works=works, peak=peak, under=under, green=green, lake=lake, yard=yard, tied=tied, whiteout=whiteout, covers=covers, seams=lambda: covers(0.225, 1.6), shift=shift, ashes=ashes)
+    def lesson(beat=0.33):
+        # What was sung in a ring in the yard; tapped out on the desks, by whoever is left.
+        parts = []
+        tap = noise(0.05, 900, 4200, 3, 0.002)
+        for turn in range(3):
+            for bar, root in enumerate(BASS):
+                at = (turn * 48 + bar * 3) * beat
+                parts += [(at, felt(scale(root - 14), 1.0, 1.0)), (at + beat, felt(scale(root - 5), 0.6, 0.35)), (at + 2 * beat, felt(scale(root - 3), 0.6, 0.35))]
+                # One. One, two. One, two, three.
+                for k in range(bar % 4 if bar % 4 else 0):
+                    parts.append((at + k * beat, tap * 0.42))
+                if turn and bar % 4 == 3:
+                    parts.append((at + 2 * beat, struck(scale(root + 7), 1.4, 0.12)))
+                if turn == 2 and bar % 2 == 0:
+                    parts.append((at, bowed(scale(root - 7), 6 * beat + 1.0, 1.1)))
+            for i, (at, step, long_) in enumerate(TUNE):
+                parts.append(((turn * 48 + at) * beat, struck(scale(step + 7), 1.0, 0.3)))
+                if turn and i % 2 == 0:  # and somebody comes in late with it
+                    parts.append(((turn * 48 + at + 3) * beat, struck(scale(step + 14), 0.8, 0.14)))
+        return round_again(hall(mix(144 * beat + 4, *parts), 2.2, 0.34, 3800), 4.0) + wind(144 * beat, 0.3)
+
+    return dict(lesson=lesson, company=company, seen=lambda: company(0.27, True), forgotten=forgotten, house=house, road=road, wood=wood, wick=wick, warm=warm, wind=windy, north=north, caves=caves, works=works, peak=peak, under=under, green=green, lake=lake, yard=yard, tied=tied, whiteout=whiteout, covers=covers, seams=lambda: covers(0.225, 1.6), shift=shift, ashes=ashes)
 
 
 def airs():

@@ -43,7 +43,7 @@ state Shell {
 }
 
 shared fn area_scene(number: number) -> String {
-    let names = ["frost", "crossing", "hollow", "drip", "works", "mill", "peak", "keeper", "road", "bells", "wick", "watch", "undercroft", "lay", "still", "lakebed"];
+    let names = ["frost", "crossing", "hollow", "drip", "works", "mill", "peak", "keeper", "road", "bells", "wick", "watch", "undercroft", "lay", "still", "lakebed", "school"];
     return names[number - 1.0] + ".scene";
 }
 
@@ -168,6 +168,7 @@ shared fn play_song(song: number) {
     if song == 22.0 { Audio.loop("audio/story-forgotten.ogg", 0.6); }
     if song == 23.0 { Audio.loop("audio/story-company.ogg", 0.6); }
     if song == 24.0 { Audio.loop("audio/story-seen.ogg", 0.65); }
+    if song == 25.0 { Audio.loop("audio/story-lesson.ogg", 0.6); }
     if song == 18.0 { Audio.loop("audio/story-ashes.ogg", 0.6); }
 }
 
