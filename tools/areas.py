@@ -286,7 +286,7 @@ def met(level):
         frames = [f"walk-{k}" for k in range(4)] if f["walks"] else [f"drift-{k}" for k in range(4)]
         size, lift = ((22 * PX, 20 * PX), 0.22) if f["walks"] else ((22 * PX, 24 * PX), 0.0)
         extra = {} if f["walks"] else light((0.55, 0.8, 1.0), 0.6, 2.6)
-        out.append(thing(f"{kind}-{i}", {**sprite(f"{kind}.png#{frames[0]}", *size, 4, oy=lift), **clips("go", go=(frames, 0.13)), **extra,
+        out.append(thing(f"{kind}-{i}", {**sprite(f"{kind}.png#{frames[0]}", *size, 4, oy=lift, color_transform={"multiply": [1, 1, 1, 1], "offset": [0, 0, 0, 0]}), **clips("go", go=(frames, 0.13)), **extra,
                                          **script("things", "Foe", to_x=f["dx"], to_y=f["dy"], period=round(f["period"], 5), phase=f["phase"], walks=f["walks"]),
                                          **flecks("speck-shard", speed=5, gravity=[0, -12], size=0.34, colors=FROST)}, f["x"], f["y"]))
     for i, f in enumerate(level.small):
@@ -406,12 +406,12 @@ def the_snowman(level):
                               **script("snowman", "Snowman", left=left, right=right), **snow}, x, y),
             thing("closer", {**sprite("white.png", 120, 50, 3, unlit=True, tint=[0.012, 0.012, 0.055, 0]), **script("snowman", "Closer")}, (left + right) / 2, y + 6),
             thing("snowman-warmth", flecks(glow=True, max=90, speed=5, lifetime=0.8, shape_size=[1, 1], offset=[0, 1.8]), parent="snowman"),
-            thing("snow-head", {**sprite("snowman.png#whole-head-0", 6, 6, 6), **clips("whole-head-0", **still([n for n in snowman.NAMES if n.endswith("head-0")])), **script("snowman", "SnowHead"), **snow}, x, y),
+            thing("snow-head", {**sprite("snowman.png#whole-head-0", 6, 6, 6, color_transform={"multiply": [1, 1, 1, 1], "offset": [0, 0, 0, 0]}), **clips("whole-head-0", **still([n for n in snowman.NAMES if n.endswith("head-0")])), **script("snowman", "SnowHead"), **snow}, x, y),
             thing("snow-small", {**sprite("snow-small.png#stand-0", 6, 6, 4, oy=3 - PX), **clips("stand-0", **still(snowman.SMALL)), **script("snowman", "SnowSmall", left=left + 1, right=right - 1)}, x + 13.6, y),
             thing("kindling", {**sprite("kindling.png", 1, 1, 6, unlit=True), **light(WARM, 1, 4), **script("snowman", "Kindling"), **flecks(glow=True, speed=5, lifetime=0.9)}, x + 11, y),
             words("foe-name", "SOMEBODY TO WAIT WITH", 0.1, 0, 0.46, PALE, off=True)]
     for i in range(3):
-        out.append(thing(f"snow-folk-{i}", {**sprite("snow-folk.png#stand-0", 6, 6, 4, oy=3 - PX), **clips("stand-0", **still(snowman.OTHERS)), **script("snowman", "SnowFolk", number=i), **snow}, x, y))
+        out.append(thing(f"snow-folk-{i}", {**sprite("snow-folk.png#stand-0", 6, 6, 4, oy=3 - PX, color_transform={"multiply": [1, 1, 1, 1], "offset": [0, 0, 0, 0]}), **clips("stand-0", **still(snowman.OTHERS)), **script("snowman", "SnowFolk", number=i), **snow}, x, y))
     memory = dict(unlit=True, shader="shaders/shade.wgsl", shader_params=[0, -400, 0, 0])
     for i, (kind, off, after) in enumerate((("child-stand", -1.9, 2.6), ("child-wave", 2.1, 3.1), ("child-stand", 3.7, 3.5))):
         out.append(thing(f"maker-{i}", {**sprite(f"shade-{kind}.png", 3.5, 4.125, 4, oy=4.125 / 2 - PX, **memory), **script("snowman", "Makers", off=off, after=after)}, x, y - 400, sx=-1 if off > 0 else 1))

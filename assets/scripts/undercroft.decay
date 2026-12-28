@@ -79,9 +79,11 @@ script Moth {
         let hare = Hare.on(World.find("hare"));
         if Run.dashing {
             hare.rekindle_dash();
+            struck_small(x, y);
             warmed();
         } else if Run.vy < 0.5 && Run.y > y + 0.2 {
             hare.thrown(12.0, 16.0);
+            struck_small(x, y);
             warmed();
         } else {
             hare.knocked(x);

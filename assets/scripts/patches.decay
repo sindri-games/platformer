@@ -124,6 +124,10 @@ script Patch {
     }
 
     fn update(dt: number) {
+        if Blow.hold > 0.0 {
+            show();
+            return;
+        }
         this.shown = lerp(this.shown, Bed.seen, 1.0 - exp(-9.0 * dt));
         this.glow = max(0.0, this.glow - dt * 2.0);
         if Bed.seen == 0.0 && this.shown < 0.02 {
@@ -262,7 +266,7 @@ script Patch {
             Animation.play(this.entity, clip);
         }
         this.sprite.tint.a = this.shown;
-        this.sprite.color_offset = Color(this.glow * 0.5, this.glow * 0.3, this.glow * 0.1, 0.0);
+        this.sprite.color_offset = struck_white(this.glow);
         if clip == "warm" { this.light2d.intensity = (0.55 + this.glow) * this.shown; } else { this.light2d.intensity = 0.0; }
     }
 
@@ -368,6 +372,7 @@ script Stitch {
         Audio.play("audio/flap.wav", 0.4);
         Audio.play("audio/warmed.wav", 0.6);
         Effects.emit(this.entity, 24.0);
+        struck(p.x, p.y);
         Bed.undone += 1.0;
         put_by();
     }

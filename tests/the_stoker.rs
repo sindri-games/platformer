@@ -140,6 +140,24 @@ impl Hand {
         let [x, y] = run.hare();
         let mut pad = Pad::default();
         self.rest = self.rest.saturating_sub(1);
+        // What is thrown up after them goes back the way it came.
+        for i in 0..9 {
+            let at = place(run, &format!("dead-coal-{i}"));
+            let (dx, dy) = (at[0] - x, at[1] - y);
+            if at[1] > 0.0 && dx.abs() < 1.9 && dy.abs() < 1.9 && self.rest == 0 {
+                pad.y = if dy > 0.9 {
+                    1
+                } else if dy < -0.9 {
+                    -1
+                } else {
+                    0
+                };
+                pad.x = if dx.abs() > 0.5 { towards(0.0, dx) } else { 0 };
+                pad.flare = true;
+                self.rest = 20;
+                return pad;
+            }
+        }
         // The ledges there are, by their tops, and where to be on each.
         let way = [
             (25.0, 119.0),
@@ -174,11 +192,11 @@ impl Hand {
                 0
             };
             // From the edge of what it is on, and not into what is coming down.
-            let edge = if to > x { 113.6 } else { 116.4 };
+            let edge = if to > x { 113.3 } else { 116.7 };
             let beat = run.board("Shift.clock") / 0.27 % 12.0;
             let ash = beat > 0.4 && beat < 8.0;
-            let there = on.is_multiple_of(2) && x > 116.0 || on % 2 == 1 && x < 114.0;
-            if grounded && there && (x - edge).abs() < 0.5 {
+            let there = on.is_multiple_of(2) && x > 116.3 || on % 2 == 1 && x < 113.7;
+            if grounded && there && (x - edge).abs() < 0.4 {
                 if ash {
                     pad.x = 0;
                 } else if self.jump_for == 0 {
@@ -211,6 +229,11 @@ fn work_the_shift(run: &mut Run, seconds: u32) -> f32 {
         }
         if run.shared("falls") > 0.5 {
             break;
+        }
+        // While everything stands still, so does whoever plays.
+        if run.board("Blow.hold") > 0.0 {
+            run.advance();
+            continue;
         }
         let pad = if run.board("Shift.inside") < 0.5 {
             hand.shift(run)

@@ -122,6 +122,7 @@ script Hare {
     var on_ledge: bool = false;
     var coyote: number = 0.0;
     var was_reading: bool = false;
+    var held: bool = false;
     var jump_buffer: number = 0.0;
     var dash_buffer: number = 0.0;
     var jumping: bool = false;
@@ -252,7 +253,14 @@ script Hare {
         Run.clock += dt;
         Run.time += dt;
         if Run.leaving { return; }
-        read_motion();
+        // Something has been hit. What is pressed meanwhile is not forgotten.
+        if Blow.hold > 0.0 && !Run.out && !Ashes.flame && !Run.home {
+            hear_buttons(0.0);
+            this.held = true;
+            return;
+        }
+        // It has not moved since, so there is nothing to be told of that.
+        if this.held { this.held = false; } else { read_motion(); }
         Run.x = this.transform.position.x;
         Run.y = this.transform.position.y;
         this.spared = max(0.0, this.spared - dt);
@@ -336,23 +344,11 @@ script Hare {
         }
     }
 
-    fn steer(dt: number) {
-        // Every way in at once: keys, pad and thumbs share one path.
-        var x: number = 0.0;
-        var y: number = 0.0;
-        let run = Action.axis("run");
-        let look = Action.axis("look");
-        if abs(run) > 0.35 { x = sign(run); }
-        if abs(look) > 0.5 { y = sign(look); }
-        if Stick.held && Stick.anchor.x < 0.0 {
-            // A thumb aims by angle, so eight clean directions come out of it.
-            if abs(Stick.x) > 0.3 { x = sign(Stick.x); }
-            if abs(Stick.y) > 0.55 { y = -sign(Stick.y); }
-        }
+    // What was pressed, and it is not forgotten at once.
+    fn hear_buttons(dt: number) {
         let thumb_jump = Ui.is_held(this.pad_jump);
         let thumb_dash = Ui.is_held(this.pad_dash);
         let thumb_flare = Ui.is_held(this.pad_flare);
-        let holding = Action.held("jump") || thumb_jump;
         if Action.pressed("jump") || (thumb_jump && !this.pad_jump_held) {
             this.jump_buffer = BUFFER;
         } else {
@@ -371,6 +367,23 @@ script Hare {
         this.pad_flare_held = thumb_flare;
         this.pad_jump_held = thumb_jump;
         this.pad_dash_held = thumb_dash;
+    }
+
+    fn steer(dt: number) {
+        // Every way in at once: keys, pad and thumbs share one path.
+        var x: number = 0.0;
+        var y: number = 0.0;
+        let run = Action.axis("run");
+        let look = Action.axis("look");
+        if abs(run) > 0.35 { x = sign(run); }
+        if abs(look) > 0.5 { y = sign(look); }
+        if Stick.held && Stick.anchor.x < 0.0 {
+            // A thumb aims by angle, so eight clean directions come out of it.
+            if abs(Stick.x) > 0.3 { x = sign(Stick.x); }
+            if abs(Stick.y) > 0.55 { y = -sign(Stick.y); }
+        }
+        let holding = Action.held("jump") || Ui.is_held(this.pad_jump);
+        hear_buttons(dt);
         // Nor does the press that puts a page away do anything else, whichever
         // of the two hears of it first.
         let read = Run.reading || this.was_reading || Run.rapt;
@@ -1066,8 +1079,8 @@ script Hare {
         Run.warmth -= 1.0;
         Run.hurts += 1.0;
         Save.set_number("hurts", Save.number("hurts", 0.0) + 1.0);
-        Run.shake = max(Run.shake, 0.7);
         Audio.play("audio/out.wav", 0.5);
+        struck_cold();
     }
 
     // A breath, then back on firm ground; or, with no warmth left, the fire

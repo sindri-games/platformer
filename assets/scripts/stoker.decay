@@ -57,6 +57,7 @@ script Stoker {
     var vx: number = 0.0;
     var facing: number = 1.0;
     var glow: number = 0.0;
+    var owed: number = 0.0;
     var flare_seen: number = 0.0;
     var last: String = "";
     var throws_left: number = 0.0;
@@ -121,6 +122,19 @@ script Stoker {
 
     fn update(dt: number) {
         if Run.leaving { return; }
+        // It stops when it is hit, as everything does. The song does not, so
+        // it is a little quicker after, until it is in time again.
+        if Blow.hold > 0.0 {
+            this.owed += dt;
+            show();
+            return;
+        }
+        let more = min(this.owed, dt * 0.3);
+        this.owed -= more;
+        works(dt + more);
+    }
+
+    fn works(dt: number) {
         this.before = this.since;
         this.since += dt;
         this.glow = max(0.0, this.glow - dt * 2.6);
@@ -525,7 +539,7 @@ script Stoker {
         Hare.on(World.find("hare")).off_the_flare(away);
         let open = (this.doing == "draw" && (Run.x - this.x) * this.facing > 0.0) || this.doing == "choke";
         if open && this.swallowed < 3.0 {
-            gives_back(Run.flare_x, Run.flare_y, OF_A_BLOW);
+            gives_back(this.door_x, this.door_y, OF_A_BLOW);
             fed(how_warm());
             this.swallowed += 1.0;
             if this.swallowed >= 3.0 && this.doing == "draw" {
@@ -535,7 +549,8 @@ script Stoker {
             return;
         }
         // On iron, it is only a noise.
-        Audio.play("audio/clang.wav", 0.18);
+        Audio.play("audio/clang.wav", 0.3);
+        glanced(this.x, this.floor_y + 2.0);
         if idle() && this.doing != "back" { wake(); }
     }
 
@@ -569,6 +584,7 @@ script Stoker {
         Rime.on(World.find("rime-0")).up = false;
         hush();
         clear_the_floor();
+        struck_last(this.x, this.floor_y + 2.0);
         Audio.play("audio/roar.wav", 0.6);
         Run.shake = max(Run.shake, 0.8);
         Effects.emit(World.find("stoker-warmth"), 60.0);
@@ -639,7 +655,7 @@ script Stoker {
         var trembling: number = 0.0;
         if this.doing == "catch" || this.doing == "bend" || this.doing == "full" || this.doing == "gape" { trembling = sin(this.since * 70.0) * 0.05; }
         if (this.doing == "raise" || this.doing == "lower") && after(1.6) { trembling = sin(this.since * 90.0) * 0.03; }
-        this.transform.position.x = this.x + trembling;
+        this.transform.position.x = this.x + trembling + gives_way(this.glow);
         this.transform.position.y = this.floor_y;
         this.transform.scale.x = this.facing;
         this.door_x = this.x + this.facing * DOOR_OUT;
@@ -653,7 +669,7 @@ script Stoker {
         if this.doing == "sit" { World.find("shovel-hung").sprite.tint.a = 1.0; }
         var warmth = Shift.warm / SWALLOWS_AT;
         if done() { warmth = 1.0; }
-        this.sprite.color_offset = Color(this.glow * 0.5, this.glow * 0.3, this.glow * 0.1, 0.0);
+        this.sprite.color_offset = struck_white(this.glow);
         this.light2d.intensity = 0.5 + warmth * 0.9 + this.glow * 1.6;
         this.light2d.color = Color(lerp(0.55, 1.0, warmth), lerp(0.8, 0.66, warmth), lerp(1.0, 0.34, warmth), 1.0);
         var stage: String = "cold-";
@@ -756,7 +772,7 @@ script DeadCoal {
     }
 
     fn update(dt: number) {
-        if this.state == 0.0 { return; }
+        if this.state == 0.0 || Blow.hold > 0.0 { return; }
         this.since += dt;
         if this.state == 2.0 {
             home_in();
@@ -766,6 +782,7 @@ script DeadCoal {
         if flared(p.x, p.y, 0.45, 0.45) {
             Hare.on(World.find("hare")).off_the_flare(0.0);
             Audio.play("audio/lamp.wav", 0.5);
+            struck_small(p.x, p.y);
             Effects.emit(this.entity, 14.0);
             send_back(p.x, p.y, 2.0);
             return;

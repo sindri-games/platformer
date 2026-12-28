@@ -111,6 +111,10 @@ script Quilt {
 
     fn update(dt: number) {
         if Run.leaving { return; }
+        if Blow.hold > 0.0 {
+            show();
+            return;
+        }
         this.before = this.since;
         this.since += dt;
         this.glow = max(0.0, this.glow - dt * 3.0);
@@ -756,7 +760,7 @@ script Quilt {
             if Run.flares == this.flare_seen || !flared(this.x, middle(), half_wide(), half_tall()) { return; }
             this.flare_seen = Run.flares;
             away_from(this.x);
-            gives_back(Run.flare_x, Run.flare_y, OF_A_BLOW);
+            gives_back(this.x, middle(), OF_A_BLOW);
             warmer(how_warm());
             // On its feet, it does not stay to be warmed twice.
             if Bed.part > 1.0 || this.doing != "stand" && this.doing != "gather" { return; }
@@ -773,7 +777,7 @@ script Quilt {
             this.flare_seen = Bed.flare;
             this.had = Bed.warmed;
             away_from(Bed.x);
-            gives_back(Run.flare_x, Run.flare_y, OF_A_BLOW);
+            gives_back(Bed.x, Bed.y, OF_A_BLOW);
             warmer(how_warm());
             // Twice, and the rest of them are off.
             if this.doing == "rests" { this.more = min(this.more, this.since + 0.55); }
@@ -928,13 +932,13 @@ script Quilt {
         var trembling: number = 0.0;
         if this.doing == "hold" { trembling = sin(this.since * 90.0) * 0.06; }
         if this.doing == "curl" { trembling = sin(this.since * 60.0) * 0.03; }
-        this.transform.position.x = this.x + trembling;
+        this.transform.position.x = this.x + trembling + gives_way(this.glow);
         this.transform.position.y = this.floor_y + this.up;
         var way: number = 1.0;
         if this.doing == "curl" || this.doing == "roll" { way = this.facing; }
         this.transform.scale.x = way;
         this.sprite.tint.a = this.shown;
-        this.sprite.color_offset = Color(this.glow * 0.5, this.glow * 0.3, this.glow * 0.1, 0.0);
+        this.sprite.color_offset = struck_white(this.glow);
         var warmth = Bed.warm / DRY;
         if done() { warmth = 1.0; }
         this.light2d.intensity = (0.5 + warmth * 0.7 + this.glow * 1.4) * this.shown;
