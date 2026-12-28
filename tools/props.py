@@ -1465,7 +1465,15 @@ def keepsakes():
         p.rect(4, 5, 5, 6, rgb("5a3a2c"))
         p.rect(17, 12, 1, 2, LINE)
 
-    for name, draw in (("matches", matches), ("knitting", knitting), ("toy", toy), ("loaf", loaf), ("names", names), ("boot", boot), ("glass", glass), ("lantern", lantern), ("candle", candle), ("mittens", mittens), ("pole", pole), ("tongue", tongue), ("recipe", recipe), ("drawing", drawing), ("rope", worn)):
+    def list_(p):
+        p.poly([(5, 1), (6, 22), (18, 21), (17, 2)], rgb("d9cdb4"))
+        for y, wide in ((18, 8), (14, 6), (10, 7), (6, 5)):
+            p.rect(8, y, wide, 1, rgb("7a6656"))
+            if y > 8:
+                p.line(7, y - 1, 8 + wide, y + 1, rgb("a8553a"))
+        p.rect(10, 21, 4, 2, IRON["l"])
+
+    for name, draw in (("list", list_), ("matches", matches), ("knitting", knitting), ("toy", toy), ("loaf", loaf), ("names", names), ("boot", boot), ("glass", glass), ("lantern", lantern), ("candle", candle), ("mittens", mittens), ("pole", pole), ("tongue", tongue), ("recipe", recipe), ("drawing", drawing), ("rope", worn)):
         one(name, draw)
     return out
 

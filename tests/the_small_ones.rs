@@ -15,6 +15,7 @@ const FOUND: Found = Found {
     throw: false,
     great: false,
     hook: false,
+    burrow: false,
     wicks: false,
     fires: false,
     lit: false,

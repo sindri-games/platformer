@@ -150,6 +150,7 @@ fn thrower(area: &str, x: f64, y: f64) -> Run {
         throw: true,
         great: false,
         hook: false,
+        burrow: false,
         wicks: false,
         ..Found::default()
     };

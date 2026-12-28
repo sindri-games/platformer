@@ -81,6 +81,17 @@ once held a lamp: jump, and hold it. Let go while going up. The bridge is met by
 standing on it. It runs, it lets boards fall, and it holds on; and then it only
 wants somebody to take the other end across. After that the road is whole.
 
+Through the roots at the back of the gorge it is still summer. The part of the
+Bell Wood that went under has had no sun since, and nobody has told it that the
+year went on, so whatever comes by with a light in it is the sun: everything that
+grows there turns to look, opens as the hare passes, and takes hold of it if it
+stands still for long. A leaf that is rolled up lies open for a flare, until it
+finds out that it was only a hare. Down a hole there is a child's tin spade.
+Whoever has it goes into loose earth with a dash, steers in it, and leaps out at
+the other end; and there is loose earth in places that were passed long ago.
+In the middle of the wood hangs a bell that was rung twice a year, once to wake it
+and once so that it could sleep. The last time was in spring.
+
 A place can be warmed as well. Under Hearthwick there is a stove nobody lit;
 light it, and there is steam: the gratings over the cistern drop, the lamps catch,
 and the hoist runs up the well again, which is the short way home. Until then
@@ -133,9 +144,11 @@ where the mountain lay, First Frost, the Crossing, and the mountain. Whatever ha
 one of those over it is underground, and has a roof. Under Hearthwick is the
 Undercroft. Under Still Water is the Lake Bed, and under that the Long Drip, the
 largest room there is, which everything else below opens from: Glass Hollow at
-its foot, and the Cold Works, whose chimney comes up by the mill. The Gorge is by
-itself, for now: it is down over the edge of the broken bridge on the Lamp Road,
-and there is a crack of sky over all of it.
+its foot, and the Cold Works, whose chimney comes up by the mill. The Gorge is
+down over the edge of the broken bridge on the Lamp Road, and there is a crack of
+sky over all of it. Between the two, under the Bell Wood, is the Buried Wood: in
+through the roots from the Gorge, up through the earth into the children's den, and
+out at the side of the well in the Undercroft.
 
 The hollow where the mountain lay still has its print in it: its ribs, with warm
 air coming up between them, and the nest it slept curled round. The last of its

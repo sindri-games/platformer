@@ -443,7 +443,27 @@ def music():
             parts.append((bar * 3 * beat, bowed(scale(-7 + bar % 8), 3 * beat + 1.6, 0.35 + 0.05 * (bar % 8))))
         return round_again(hall(mix(48 * beat + 6, *parts), 4.0, 0.5), 6.0) + wind(48 * beat, 0.4, 700)
 
-    return dict(gorge=gorge, strung=strung, across=across, lesson=lesson, company=company, seen=lambda: company(0.27, True), forgotten=forgotten, house=house, road=road, wood=wood, wick=wick, warm=warm, wind=windy, north=north, caves=caves, works=works, peak=peak, under=under, green=green, lake=lake, yard=yard, tied=tied, whiteout=whiteout, covers=covers, seams=lambda: covers(0.225, 1.6), shift=shift, ashes=ashes)
+    def buried(beat=0.95):
+        # The green tune, and only the first half of it, over and over: it has not been told that there is any more.
+        half = [(at, step, long_) for at, step, long_ in TUNE if at < 24]
+        parts = []
+        for turn in range(2):
+            for i, (at, step, long_) in enumerate(half):
+                start = (turn * 24 + at) * beat
+                parts.append((start, felt(scale(step + 2), long_ * beat + 3.0, 0.8)))
+                if turn or i % 3 == 0:  # and something that hums it after, a little flat, from underneath
+                    parts.append((start + 0.5 * beat, bowed(scale(step - 5) * 0.991, long_ * beat + 1.2, 0.34)))
+        for bar in range(16):
+            root = (2, 2, 5, 2, 2, 7, 4, 4)[bar % 8]
+            parts += [(bar * 3 * beat, bowed(scale(root - 14), 6 * beat + 2, 0.7)), (bar * 3 * beat, felt(scale(root - 14), 4 * beat, 0.5))]
+        # Whatever it is that sings in a hedge all August.
+        rng = np.random.default_rng(29)
+        for k in range(46):
+            at, hz = float(rng.uniform(0, 48 * beat)), float(rng.uniform(3300, 4300))
+            parts += [(at + i * 0.055, tone(hz, hz * 1.02, 0.03, 1.0, 1.0) * 0.022) for i in range(int(rng.integers(4, 11)))]
+        return round_again(hall(mix(48 * beat + 7, *parts), 4.4, 0.55, 4200), 7.0) + wind(48 * beat, 0.16, 420)
+
+    return dict(buried=buried, gorge=gorge, strung=strung, across=across, lesson=lesson, company=company, seen=lambda: company(0.27, True), forgotten=forgotten, house=house, road=road, wood=wood, wick=wick, warm=warm, wind=windy, north=north, caves=caves, works=works, peak=peak, under=under, green=green, lake=lake, yard=yard, tied=tied, whiteout=whiteout, covers=covers, seams=lambda: covers(0.225, 1.6), shift=shift, ashes=ashes)
 
 
 def airs():

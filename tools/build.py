@@ -21,6 +21,7 @@ from PIL import Image
 import alive
 import areas
 import art
+import buried
 import eyes
 import forgotten
 import gorge
@@ -94,7 +95,7 @@ def make(only=None):
         everything = hands.submit(art.everything, all_levels, ASSETS / "fonts")
         of_areas = area_pictures(hands, all_levels, only)
         pictures, sheets = everything.result()
-    for made in (of_areas, alive.pictures(), eyes.pictures(), forgotten.pictures(), snowman.pictures(), gorge.pictures(all_levels), school.pictures(), hand.awake(areas.AWAKE), props.everything({s["kind"] for level in all_levels if level.region in areas.BARE for s in level.scenery})):
+    for made in (of_areas, alive.pictures(), eyes.pictures(), forgotten.pictures(), snowman.pictures(), gorge.pictures(all_levels), buried.pictures(all_levels), school.pictures(), hand.awake(areas.AWAKE), props.everything({s["kind"] for level in all_levels if level.region in areas.BARE for s in level.scenery})):
         pictures.update(made[0])
         for name, (image, names) in made[1].items():
             pictures[name], sheets[name] = image, names

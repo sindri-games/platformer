@@ -14,12 +14,17 @@ mountain has stood, each FROM TO Y, trodden down to ice.
     o  ember             *  heart                 S  spring
     c  coal, a dash back E  frostling             F  chillwisp
     B  brazier           H  the area's hearth     P  where the hare first stands
+    :  loose earth, as solid as the ground but for a hare with the spade
     %  timber, as solid as the ground            |  ground under a frozen fall, which nothing can hold on to
 
     exit SIDE FROM TO AREA [far]            a way out; FROM and TO are tiles along that side. A `far` one
                                             need not meet its other half: there is a way between, in the dark.
                                             One with nothing but sky over it, on both sides, has no top to it
-    gift X Y KIND                           dash, claws, spark, coat, blue, throw, great or hook, found here
+    gift X Y KIND                           dash, claws, spark, coat, blue, throw, great, hook or burrow, found here
+    leaf X Y W FOOT                         a leaf on a stalk, rolled up at Y until there is a flare on it, and then W wide from X; it grows from FOOT
+    vine X Y LONG                           one let down from the roof at Y, 2, 3 or 5 long. Others come up by themselves
+    great-bloom X Y FOOT                    a flower as big as a door, behind everything, by its middle
+    wood-bell X Y FOOT                      the ringer's, by what it hangs from; its rope comes down to where it can be jumped at from FOOT
     swing X Y LONG                          a lamp to swing from, by the ring under it, on so many tiles of chain
     bridge LEFT RIGHT Y                     what is left of the bridge, from one ledge to the other
     mended X Y WIDE                         where it belongs, by its left end, once it has been helped across
@@ -92,6 +97,8 @@ mountain has stood, each FROM TO Y, trodden down to ice.
                                             drop X Y FLOOR PHASE, by what it hangs from, over that floor
                                             snuffer X Y RANGE, where it hangs, and how far it goes after a light
                                             bellows X Y WAY REACH, 1 to the right or -1, and how far it blows
+                                            snapper X Y, by the foot of its stalk
+                                            curl X Y RANGE, as far as it rolls either way
     howl X Y WIDTH HEIGHT LOUD              where the miller's dog is heard, for as long as it is left out there
     quilt LEFT RIGHT X Y                    the quilt, as far as it goes, and the beds it belongs on
     stoker LEFT RIGHT X Y                   the stoker, as far as it goes, and where it stood its shift
@@ -135,12 +142,12 @@ LEVELS = ROOT / "levels"
 
 # By number, from one, which is how a save knows them. A new game starts in the
 # keeper's house, the eighth.
-AREAS = ["frost", "crossing", "hollow", "drip", "works", "mill", "peak", "keeper", "road", "bells", "wick", "watch", "undercroft", "lay", "still", "lakebed", "school", "gorge"]
+AREAS = ["frost", "crossing", "hollow", "drip", "works", "mill", "peak", "keeper", "road", "bells", "wick", "watch", "undercroft", "lay", "still", "lakebed", "school", "gorge", "buried"]
 LAST = "peak"
 CELL = (16, 12)  # a square of the map, in tiles; `hud.decay` marks the same ones
-KEEPSAKES = ["mittens", "pole", "tongue", "recipe", "drawing", "rope", "lantern", "candle", "boot", "glass", "loaf", "names", "matches", "knitting", "toy"]
+KEEPSAKES = ["mittens", "pole", "tongue", "recipe", "drawing", "rope", "lantern", "candle", "boot", "glass", "loaf", "names", "matches", "knitting", "toy", "list"]
 HEARTHS = ["wick", "crossing", "hollow", "drip", "works", "mill", "lakebed"]  # the seven that bring the mountain down; `things.decay` knows them too
-GIFTS = ["dash", "claws", "spark", "coat", "blue", "throw", "great", "hook"]
+GIFTS = ["dash", "claws", "spark", "coat", "blue", "throw", "great", "hook", "burrow"]
 BARS = ["grate", "window", "stove"]
 CRACKS = ["flue", "crack", "roots"]
 OPPOSITE = {"left": "right", "right": "left", "top": "bottom", "bottom": "top"}
@@ -153,7 +160,7 @@ BREATH = 6.4  # how long the mountain takes over one; `alive.decay` and `src/sim
 FROSTLING_PACE = 1.7
 
 
-SOLID = "#%|"  # what nothing goes through
+SOLID = "#%|:"  # what nothing goes through
 
 
 @dataclass
@@ -166,6 +173,11 @@ class Level:
     rows: list
     solids: list = field(default_factory=list)
     sheer: list = field(default_factory=list)
+    loose: list = field(default_factory=list)
+    leaves: list = field(default_factory=list)
+    vines: list = field(default_factory=list)
+    great_blooms: list = field(default_factory=list)
+    wood_bells: list = field(default_factory=list)
     ledges: list = field(default_factory=list)
     thin: list = field(default_factory=list)
     ice: list = field(default_factory=list)
@@ -407,6 +419,7 @@ def load(path):
 
     level.solids = [rect(*piece) for box in rectangles(solid) for piece in in_pieces(*box)]
     level.sheer = [rect(*box) for box in rectangles(sheer)]
+    level.loose = [rect(*box) for cells in groups(level, ":") for box in rectangles(cells)]
     # What goes out of the top of the picture goes on, too smooth to be followed.
     level.sheer += [(c, height, w, height + 30) for c, _, w, _ in rectangles([(c, 0) for c, ch in enumerate(rows[0]) if ch in SOLID])]
     level.ledges = [(c, height - r, w) for c, r, w in runs(level, "-")]
@@ -512,6 +525,14 @@ def standing(level, words):
         level.strung.append(num(0, 1, 2, 3, 4))
     elif kind == "reaches":
         level.reaches.append((*num(0, 1), int(rest[2])))
+    elif kind == "leaf":
+        level.leaves.append(num(0, 1, 2, 3))
+    elif kind == "vine":
+        level.vines.append(num(0, 1, 2))
+    elif kind == "great-bloom":
+        level.great_blooms.append(num(0, 1, 2))
+    elif kind == "wood-bell":
+        level.wood_bells.append(num(0, 1, 2))
     elif kind == "swing":
         level.swings.append(num(0, 1, 2))
     elif kind == "shade":
@@ -639,7 +660,7 @@ def standing(level, words):
 def frostling(level, column, row):
     """Walks as far as the ground under it goes, up to six tiles either way."""
     def open_floor(c):
-        return level.at(c, row) not in "#=^wv<>" and level.at(c, row + 1) in "#=-" and 0 <= c < level.width
+        return level.at(c, row) not in "#=^wv<>" and level.at(c, row + 1) in "#=-:" and 0 <= c < level.width
 
     left = right = column
     while left > column - 6 and open_floor(left - 1):
@@ -702,7 +723,7 @@ def for_the_solver(level):
     """What `src/sim.rs` reads: the same area with nothing in it but shapes."""
     return dict(
         name=level.name, number=level.number, width=level.width, height=level.height, start=level.start, hearth=level.hearth,
-        solids=level.solids + (level.lip["solids"] if level.lip else []), lip=level.lip["solids"] if level.lip else [], sheer=level.sheer + level.edges, ledges=level.ledges + level.boards, thin=level.thin, ice=level.ice, hazards=level.hazards, bitter=level.bitter, deep=level.deep,
+        solids=level.solids + (level.lip["solids"] if level.lip else []), lip=level.lip["solids"] if level.lip else [], sheer=level.sheer + level.edges, loose=level.loose, leaves=[dict(x=x, y=y, w=w, bud=(x + w / 2, y + 0.1)) for x, y, w, _ in level.leaves], ledges=level.ledges + level.boards, thin=level.thin, ice=level.ice, hazards=level.hazards, bitter=level.bitter, deep=level.deep,
         slabs=level.slabs, springs=level.springs, coals=level.coals, hooks=[(x, y) for x, y, _ in level.swings], mended=level.mended, foes=level.foes, lamps=level.moth_lamps, draughts=level.draughts, breaths=level.breaths,
         exits=[dict(side=e["side"], low=e["low"], high=e["high"], to=e["to"], arrive=arrival(level, e)) for e in level.exits],
         gifts=[(g["x"], g["y"]) for g in level.gifts] + [(k["x"], k["y"] + 0.5) for k in level.keepsakes] + [(x, y + 0.5) for x, y in level.oils],

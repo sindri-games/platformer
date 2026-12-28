@@ -35,10 +35,10 @@ remembers.
 
 ## A world that opens
 
-Eighteen places join up into one, from the rooftops of a buried village to the
+Nineteen places join up into one, from the rooftops of a buried village to the
 drowned halls far below it. Paths you could not take become ways through: a dash of
 heat that goes through ice, claws for bare walls, a hook for whatever once held a
-lamp. Behind every one of them is somewhere you had already seen, and wondered about.
+lamp, a child's tin spade. Behind every one of them is somewhere you had already seen, and wondered about.
 
 <img src="docs/pictures/gorge.webp" alt="The hare swings from a lamp on a chain, high over a gorge" width="800">
 
@@ -58,11 +58,11 @@ music and its own reason. You have to work out what it wants before you can give
 
 ## What is in it
 
-- **One connected world** of eighteen places, and no level select
+- **One connected world** of nineteen places, and no level select
 - **Movement that does what you meant**, from the first jump to the last climb
-- **Eight things to find** that change how you move, and where you can go
+- **Nine things to find** that change how you move, and where you can go
 - **Seven boss fights**, and a good many smaller creatures with habits of their own
-- **Fifty-one hearts, fifteen keepsakes** and more hidden rooms than anyone will tell you about
+- **Fifty-five hearts, sixteen keepsakes** and more hidden rooms than anyone will tell you about
 - **Dying is not the end of it.** When the hare goes out, you are the fire
 - **A story with no cutscenes to sit through**, told by what was left behind
 - **Its own music**: one lullaby, and what each place still remembers of it
@@ -101,6 +101,7 @@ program each have their own.
 | Throw an ember, once found: tap | V or I | B or left trigger | The lantern button |
 | Great flare, once found: up + tap | Up + V or I | Up + B or left trigger | Thumb up + the lantern button |
 | Lamp hook, once found: hold in the air | E or U | Right bumper | The hook button |
+| Tin spade, once found: into loose earth | Dash into it, then steer | Dash into it, then steer | Dash into it, then steer |
 | Mend: stand still and hold | V or I | B or left trigger | The lantern button |
 | Drop through a ledge | Down + jump | Down + jump | Thumb down + jump |
 | Sleep by a fire, and let the flame out: hold | Down or S | Stick or D-pad down | Thumb down |

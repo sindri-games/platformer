@@ -44,6 +44,17 @@ const SWING_LOSES: f64 = 0.3;
 const SWING_BUMPS: f64 = -0.35;
 const LET_GO_UP: f64 = 4.6;
 const LET_GO_REST: f64 = 0.245;
+/// Loose earth: how fast it swims there, how soon it turns, and how it comes
+/// up, with a held jump or without.
+const DIGS: f64 = 12.0;
+const DIG_TURNS: f64 = 110.0;
+const OUT_X: f64 = 12.0;
+const OUT_UP: f64 = 15.0;
+const OUT_HELD: f64 = 18.5;
+const OUT_HOP: f64 = 4.0;
+/// A leaf: how many steps it lies open, and how near its bud a flare is on it.
+const LEAF_LASTS: u32 = 312;
+const BUD: [f64; 2] = [0.7, 0.8];
 /// How near a coal the hare catches it, dashing or not.
 const COAL_REACH: f64 = 0.65;
 /// And how near a lamp it lights it.
@@ -97,6 +108,15 @@ pub struct Breath {
     /// Nought for one that is only ever warm.
     pub period: f64,
     pub phase: f64,
+}
+
+/// A leaf, rolled up until there is light on its bud, and then to be stood on.
+#[derive(Clone, Copy, Debug, Deserialize)]
+pub struct Leaf {
+    pub x: f64,
+    pub y: f64,
+    pub w: f64,
+    pub bud: [f64; 2],
 }
 
 /// Air that goes along, `way`, once the ice it was shut in behind is gone.
@@ -170,6 +190,8 @@ pub struct Found {
     pub great: bool,
     /// The lamplighter's hook: it swings from whatever held a lamp.
     pub hook: bool,
+    /// The spade: a dash into loose earth goes on through it.
+    pub burrow: bool,
     /// Its flame has been in wherever only that gets in, and lit the lamps there.
     pub wicks: bool,
     /// Not a thing found, but as much of a key: all seven hearths are lit.
@@ -217,6 +239,12 @@ pub struct Level {
     /// As solid, but nothing can hold on to it.
     #[serde(default)]
     pub sheer: Vec<Rect>,
+    /// And this, but for whoever digs.
+    #[serde(default)]
+    pub loose: Vec<Rect>,
+    /// Leaves a flare opens for a while: where, how wide, and the middle of the bud.
+    #[serde(default)]
+    pub leaves: Vec<Leaf>,
     pub ledges: Vec<[f64; 3]>,
     pub thin: Vec<[f64; 3]>,
     pub ice: Vec<Vec<Rect>>,
@@ -309,6 +337,10 @@ pub struct State {
     bumped: bool,
     pub reaching: bool,
     pub let_go: f64,
+    /// In loose earth; whether it has been all the way in; and for how long.
+    pub under: bool,
+    been_in: bool,
+    under_for: f64,
     /// The dash is only flame; how soon the next can be; and which bars have
     /// let it in, whether it is between any, and for how long it has been.
     pub blue: bool,
@@ -358,6 +390,8 @@ pub struct State {
     thin: [(u32, u32); 24],
     coals: [u32; 24],
     spring_rest: [u32; 24],
+    /// Until when each leaf is open, in steps.
+    leaves: [u32; 32],
 }
 
 fn overlaps(x: f64, y: f64, w: f64, h: f64, r: &Rect) -> bool {
@@ -476,6 +510,9 @@ impl Level {
             bumped: false,
             reaching: false,
             let_go: 0.0,
+            under: false,
+            been_in: false,
+            under_for: 0.0,
             blue: false,
             blue_rest: 0.0,
             let_in: 0,
@@ -521,6 +558,7 @@ impl Level {
             thin: [(0, 0); 24],
             coals: [0; 24],
             spring_rest: [0; 24],
+            leaves: [0; 32],
         }
     }
 
@@ -591,6 +629,7 @@ impl Level {
     fn solid_boxes<'a>(&'a self, s: &'a State) -> impl Iterator<Item = &'a Rect> {
         self.sheer
             .iter()
+            .chain(self.loose.iter().filter(|_| !s.under))
             .chain(self.old.iter().filter(|_| !s.found.great))
             .chain(self.within.iter().filter(|_| !s.found.wicks))
             .chain(self.held_boxes(s))
@@ -651,6 +690,13 @@ impl Level {
                     .enumerate()
                     .filter(|(i, _)| Self::thin_there(s, *i))
                     .map(move |(i, l)| (ledge(l), Under::Thin(i as u8))),
+            )
+            .chain(
+                self.leaves
+                    .iter()
+                    .enumerate()
+                    .filter(|(i, _)| s.leaves[*i] > s.step)
+                    .map(move |(_, l)| (ledge(&[l.x, l.y, l.w]), Under::Ledge)),
             )
             .chain(self.slabs.iter().enumerate().map(move |(i, slab)| {
                 let [x, y] = self.slab_at(s, slab, clock);
@@ -824,7 +870,11 @@ impl Level {
         }
         s.grounded = false;
         s.on_ledge = false;
-        if let (Some(on), true) = (landed, s.drop <= 0.0) {
+        if s.under {
+            if landed.is_some() {
+                s.vy = s.vy.max(0.0);
+            }
+        } else if let (Some(on), true) = (landed, s.drop <= 0.0) {
             s.grounded = true;
             s.vy = s.vy.max(0.0);
             s.jumping = false;
@@ -902,8 +952,12 @@ impl Level {
         } else {
             (s.flare_buffer - DT).max(0.0)
         };
-        s.reaching = pad.hook && s.found.hook && (s.reaching || !s.held.hook);
+        s.reaching = pad.hook && s.found.hook && !s.under && (s.reaching || !s.held.hook);
         s.held = pad;
+        if s.under {
+            self.dig(s, x, y);
+            return;
+        }
         s.drop = (s.drop - DT).max(0.0);
         s.lock = (s.lock - DT).max(0.0);
         s.dash_rest = (s.dash_rest - DT).max(0.0);
@@ -958,7 +1012,8 @@ impl Level {
                 s.blue_rest = BLUE_REST;
                 s.blue_for = 0.0;
             }
-            if s.grounded && y < 0.0 && !self.on_ice(s) {
+            let dug = s.found.burrow && self.in_earth(s.x, s.y - 0.2, HALF_W, HALF_H - 0.06);
+            if s.grounded && y < 0.0 && !self.on_ice(s) && !dug {
                 (s.dash_x, s.dash_y) = (s.facing, 0.0);
             }
             if s.dash_x != 0.0 && s.dash_y != 0.0 {
@@ -1001,7 +1056,8 @@ impl Level {
             if s.blue {
                 self.pass_ahead(s);
             }
-            if s.dash_left <= 0.0 {
+            self.dig_ahead(s);
+            if s.dash_left <= 0.0 && !s.under {
                 s.dash_left = 0.0;
                 if s.dash_x != 0.0 {
                     s.vx = s.dash_x.signum() * 11.0;
@@ -1017,11 +1073,97 @@ impl Level {
         } else {
             run_and_fall(s, x, pad.jump);
         }
-        if !s.hooked {
+        if !s.hooked && !s.under {
             self.help_corners(s, x);
         }
         s.blue &= s.dash_left > 0.0;
         queue(s);
+    }
+
+    fn in_earth(&self, x: f64, y: f64, w: f64, h: f64) -> bool {
+        self.loose.iter().any(|r| overlaps(x, y, w, h, r))
+    }
+
+    fn dig_ahead(&self, s: &mut State) {
+        let reach = DASH * DT + 0.08;
+        let sign = |v: f64| if v == 0.0 { 0.0 } else { v.signum() };
+        let (x, y) = (s.x + sign(s.dash_x) * reach, s.y + sign(s.dash_y) * reach);
+        if !s.found.burrow || !self.in_earth(x, y, HALF_W, HALF_H - 0.06) {
+            return;
+        }
+        (s.under, s.been_in, s.under_for) = (true, false, 0.0);
+        s.dash_left = 0.0;
+        (s.grounded, s.jumping) = (false, false);
+    }
+
+    /// `dig` in `hare.decay`: it swims, and there is no falling in there.
+    fn dig(&self, s: &mut State, x: f64, y: f64) {
+        (s.drop, s.lock, s.coyote) = (0.0, 0.0, 0.0);
+        (s.wall, s.wall_coyote, s.jump_buffer) = (0.0, 0.0, 0.0);
+        (s.sliding, s.flare_left, s.flaring) = (false, 0.0, None);
+        s.dash_rest = (s.dash_rest - DT).max(0.0);
+        s.blue_rest = (s.blue_rest - DT).max(0.0);
+        s.flare_rest = (s.flare_rest - DT).max(0.0);
+        s.under_for += DT;
+        if x != 0.0 {
+            s.facing = x;
+        }
+        let fast = s.vx.hypot(s.vy);
+        if self.in_earth(s.x, s.y, HALF_W, HALF_H) {
+            s.been_in = true;
+        } else if s.been_in || s.under_for > 0.1 {
+            s.under = false;
+            let way = if fast > 0.5 {
+                [s.vx / fast, s.vy / fast]
+            } else {
+                [0.0, 1.0]
+            };
+            s.vx = way[0] * OUT_X;
+            s.vy = if way[1] > 0.3 {
+                let most = if s.held.jump { OUT_HELD } else { OUT_UP };
+                most * (way[1] * 1.25).min(1.0)
+            } else if way[1] < -0.3 {
+                way[1] * OUT_X
+            } else if s.held.jump {
+                OUT_HOP * 2.0
+            } else {
+                OUT_HOP
+            };
+            (s.dash_ready, s.dash_rest, s.spark_ready) = (true, 0.0, true);
+            (s.wall_last, s.jumping) = (0.0, false);
+            queue(s);
+            return;
+        }
+        let mut to = [x, y];
+        if x != 0.0 && y != 0.0 {
+            to = to.map(|v| v * std::f64::consts::FRAC_1_SQRT_2);
+        } else if x == 0.0 && y == 0.0 && fast > 0.5 {
+            to = [s.vx / fast, s.vy / fast];
+        }
+        s.vx = toward(s.vx, to[0] * DIGS, DIG_TURNS * DT);
+        s.vy = toward(s.vy, to[1] * DIGS, DIG_TURNS * DT);
+        queue(s);
+    }
+
+    /// `Leaf` in `buried.decay`: a flare on its bud, or anywhere on it once it is open.
+    fn unroll(&self, s: &mut State) {
+        let Some([a, b]) = s.flaring else { return };
+        for (i, leaf) in self.leaves.iter().enumerate() {
+            let (x, half) = if s.leaves[i] > s.step {
+                (leaf.x + leaf.w / 2.0, leaf.w / 2.0)
+            } else {
+                (leaf.bud[0], BUD[0])
+            };
+            if (a - x).abs() < half + FLARE_HALF && (b - leaf.bud[1]).abs() < BUD[1] + FLARE_HALF {
+                s.leaves[i] = s.step + LEAF_LASTS;
+            }
+        }
+    }
+
+    /// Which leaves are open, by bits.
+    #[must_use]
+    pub fn open_leaves(&self, s: &State) -> u64 {
+        (0..self.leaves.len()).fold(0, |bits, i| bits | u64::from(s.leaves[i] > s.step) << i)
     }
 
     /// Between bars it goes on, and if there is no way on it goes back.
@@ -1238,7 +1380,11 @@ impl Level {
     #[must_use]
     pub fn worth_a_flare(&self, s: &State) -> bool {
         let clock = f64::from(s.step) * DT;
-        self.lamps.iter().enumerate().any(|(i, lamp)| {
+        self.leaves.iter().enumerate().any(|(i, leaf)| {
+            s.leaves[i] <= s.step + 30
+                && (s.x - leaf.bud[0]).abs() < 3.0
+                && (s.y - leaf.bud[1]).abs() < 3.0
+        }) || self.lamps.iter().enumerate().any(|(i, lamp)| {
             s.lamps >> i & 1 == 0 && (s.x - lamp[0]).abs() < 3.0 && (s.y - lamp[1]).abs() < 3.0
         }) || self.foes.iter().enumerate().any(|(i, foe)| {
             let [x, y] = foe.at(clock);
@@ -1248,6 +1394,9 @@ impl Level {
 
     /// What is walked into, and whether that was the end of it.
     fn met(&self, s: &mut State, clock: f64, pad: Pad) -> bool {
+        if s.under {
+            return false;
+        }
         for (i, foe) in self.foes.iter().enumerate() {
             if s.foes >> i & 1 == 1 || foe.lamp.is_some_and(|lamp| s.lamps >> lamp & 1 == 1) {
                 continue;
@@ -1289,6 +1438,7 @@ impl Level {
 
     /// `things.decay`, in the order the level lists them.
     fn meet(&self, s: &mut State, pad: Pad, clock: f64) {
+        self.unroll(s);
         for i in 0..self.thin.len() {
             let t = &mut s.thin[i];
             if t.0 != 0 && t.0 <= s.step {

@@ -30,10 +30,10 @@ fn every_visit_goes_as_planned_and_between_them_they_find_everything() {
                     let kept: Vec<String> = (0..6)
                         .map(|h| format!("heart_{area}_{h}"))
                         .chain([format!("hearth_{area}")])
-                        .chain((0..15).map(|k| format!("keep_{k}")))
+                        .chain((0..16).map(|k| format!("keep_{k}")))
                         .chain([1, 2, 3, 4, 6, 7].map(|h| format!("fire_{h}")))
                         .chain(
-                            ["dash", "claws", "spark", "coat", "great"]
+                            ["dash", "claws", "spark", "coat", "great", "burrow"]
                                 .map(|g| format!("found_{g}")),
                         )
                         .chain([format!("oil_{area}_0")])
@@ -49,11 +49,11 @@ fn every_visit_goes_as_planned_and_between_them_they_find_everything() {
             .collect();
         let count = |what: &str| kept.iter().filter(|key| key.starts_with(what)).count();
         // All but the three that come over on a line, which `the_inner_fire` sends for.
-        assert_eq!(count("heart_"), 48, "{kept:?}");
+        assert_eq!(count("heart_"), 52, "{kept:?}");
         // The seven, and the last.
         assert_eq!(count("hearth_"), 8, "{kept:?}");
-        assert_eq!(count("found_"), 5, "{kept:?}");
-        assert_eq!(count("keep_"), 15, "{kept:?}");
+        assert_eq!(count("found_"), 6, "{kept:?}");
+        assert_eq!(count("keep_"), 16, "{kept:?}");
         assert_eq!(count("oil_"), 5, "{kept:?}");
         // Hearthwick's, the stove under it, and the furnace of the works.
         assert_eq!(count("fire_"), 6, "{kept:?}");

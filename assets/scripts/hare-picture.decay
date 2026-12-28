@@ -75,6 +75,19 @@ script HarePicture {
         Effects.emit(World.find("hare-sparks"), 16.0);
     }
 
+    // Into the ground, and out of it again.
+    fn went_under() {
+        this.trail = 0.0;
+        Effects.emit(World.find("hare-sparks"), 8.0);
+    }
+
+    fn came_up() {
+        this.squash = 0.34;
+        this.squash_speed = 0.0;
+        this.flash = max(this.flash, 0.7);
+        Effects.emit(World.find("hare-sparks"), 8.0);
+    }
+
     fn burnt_out() {
         this.hidden = true;
         Effects.emit(World.find("hare-sparks"), 26.0);
@@ -119,7 +132,7 @@ script HarePicture {
         this.squash_speed += (-this.squash * 420.0 - this.squash_speed * 24.0) * dt;
         this.squash = clamp(this.squash + this.squash_speed * dt, -0.36, 0.4);
         var tall: number = 1.0 + this.squash;
-        if this.hidden || Run.blue || (Blow.since > 0.2 && Run.spared && Run.clock * 9.0 - floor(Run.clock * 9.0) < 0.4) { tall = 0.0; }
+        if this.hidden || Run.blue || Run.under || (Blow.since > 0.2 && Run.spared && Run.clock * 9.0 - floor(Run.clock * 9.0) < 0.4) { tall = 0.0; }
         this.transform.scale = Vec3(Run.facing * (1.0 - this.squash * 0.7), max(tall, 0.001), 1.0);
         this.transform.position.y = FOOT + TALL * tall + Bed.let_in * (2.0 - Bed.let_in) * ON_THE_BED;
 

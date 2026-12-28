@@ -121,6 +121,7 @@ fn tops(only: &[String]) {
         throw: false,
         great: false,
         hook: true,
+        burrow: true,
         wicks: false,
         fires: true,
         lit: true,

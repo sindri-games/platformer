@@ -17,6 +17,7 @@ const HOOKED: Found = Found {
     flare: true,
     claws: true,
     hook: true,
+    burrow: false,
     dash: false,
     spark: false,
     coat: false,

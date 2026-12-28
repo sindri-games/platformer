@@ -63,7 +63,7 @@ script StartFrom {
         Save.set_flag("dug", true);
         Save.set_flag("woken", this.woken);
         // In the order they come: these are numbers of `gift_key`.
-        let gifts = [0.0, 1.0, 7.0, 6.0, 3.0, 2.0, 4.0, 5.0];
+        let gifts = [0.0, 1.0, 7.0, 6.0, 3.0, 2.0, 4.0, 5.0, 8.0];
         for i in 0..this.gifts { Save.set_flag(gift_key(gifts[i]), true); }
         let hearths = [11.0, 2.0, 4.0, 3.0, 5.0, 6.0, 16.0];
         for i in 0..this.hearths { Save.set_flag(saved("hearth", hearths[i]), true); }
@@ -111,6 +111,7 @@ fn give(kind: number, on: bool) {
     if kind == 5.0 { Run.can_throw = on; }
     if kind == 6.0 { Run.can_great = on; }
     if kind == 7.0 { Run.can_hook = on; }
+    if kind == 8.0 { Run.can_burrow = on; }
 }
 
 script Bench {
@@ -128,7 +129,7 @@ script Bench {
             if Workshop.from_pause { Scene.go("pause.scene"); } else { Scene.restart("title.scene"); }
             return;
         }
-        for kind in 0..8 {
+        for kind in 0..9 {
             if chosen("gift-" + kind.fixed(0)) {
                 give(kind, !Save.flag(gift_key(kind), false));
                 show();
@@ -154,8 +155,8 @@ script Bench {
     }
 
     fn show() {
-        let names = ["DASH", "CLAWS", "SPARK", "COAT", "BLUE", "THROW", "GREAT", "HOOK"];
-        for kind in 0..8 {
+        let names = ["DASH", "CLAWS", "SPARK", "COAT", "BLUE", "THROW", "GREAT", "HOOK", "BURROW"];
+        for kind in 0..9 {
             var has: String = ": OFF";
             if Save.flag(gift_key(kind), false) { has = ": ON"; }
             Ui.set_text(World.find("gift-" + kind.fixed(0) + "-label"), names[kind] + has);

@@ -87,6 +87,15 @@ const SWING_BUMPS: number = -0.35;
 const LET_GO_UP: number = 4.6;
 const LET_GO_REST: number = 0.245;
 
+// Loose earth, for whoever can dig: how fast the hare swims in it and how soon
+// it turns there; and how it comes up out of it, a held jump sending it higher.
+const DIGS: number = 12.0;
+const DIG_TURNS: number = 110.0;
+const OUT_X: number = 12.0;
+const OUT_UP: number = 15.0;
+const OUT_HELD: number = 18.5;
+const OUT_HOP: number = 4.0;
+
 // Mending: how much of what is in the lantern one warmth costs, and how long
 // the lantern is held for it, standing still.
 const MEND: number = 4.0;
@@ -160,6 +169,15 @@ script Hare {
     // that will not do.
     var hooks_x: List<number> = [];
     var hooks_y: List<number> = [];
+    // Every box of loose earth there is, by its edges. Whether the hare is under
+    // it, has been all the way in yet, and for how long.
+    var earth_l: List<number> = [];
+    var earth_b: List<number> = [];
+    var earth_r: List<number> = [];
+    var earth_t: List<number> = [];
+    var under: bool = false;
+    var been_in: bool = false;
+    var under_for: number = 0.0;
     var hooked: bool = false;
     var hook_i: number = -1.0;
     // On the boards of the bridge, and not on the ground.
@@ -250,6 +268,7 @@ script Hare {
         if Save.flag("found_throw", false) { Run.can_throw = true; }
         if Save.flag("found_great", false) { Run.can_great = true; }
         if Save.flag("found_hook", false) { Run.can_hook = true; }
+        if Save.flag("found_burrow", false) { Run.can_burrow = true; }
         Hook.on = false;
         // Until it says so itself: the hare is the first to run, here and after a pause.
         Span.across = false;
@@ -302,7 +321,8 @@ script Hare {
         Run.x = this.transform.position.x;
         Run.y = this.transform.position.y;
         this.spared = max(0.0, this.spared - dt);
-        Run.spared = this.spared > 0.0;
+        // Nor is there anything to get hold of, under the ground.
+        Run.spared = this.spared > 0.0 || this.under;
         if Ashes.flame {
             Spirit.on(World.find("spirit")).fly(dt);
             return;
@@ -377,6 +397,10 @@ script Hare {
             }
             if hit.normal.y < -0.7 && this.vy > 0.0 { this.vy = 0.0; }
         }
+        if this.under {
+            if floor_entity != null && this.vy < 0.0 { this.vy = 0.0; }
+            return;
+        }
         if floor_entity != null && this.drop <= 0.0 {
             this.grounded = true;
             this.fall_speed = 0.0;
@@ -450,6 +474,10 @@ script Hare {
             this.flare_buffer = 0.0;
         }
         this.look = y;
+        if this.under {
+            dig(x, y, holding, dt);
+            return;
+        }
         if lie_down(dt, x, y, lantern) { return; }
 
         this.drop = max(0.0, this.drop - dt);
@@ -511,13 +539,120 @@ script Hare {
             this.dash_left -= dt;
             melt_ahead();
             if this.blue { pass_ahead(dt); }
-            if this.dash_left <= 0.0 { finish_dash(); }
+            dig_ahead();
+            if this.dash_left <= 0.0 && !this.under { finish_dash(); }
         } else {
             run_and_fall(x, holding, dt);
         }
-        if !this.hooked { help_corners(x); }
-        ease_out();
+        if !this.hooked && !this.under { help_corners(x); }
+        if !this.under { ease_out(); }
         queue_move();
+    }
+
+    // --- Under the ground ------------------------------------------------
+
+    // Here is loose earth, from one corner of it to the other.
+    fn may_dig(left: number, bottom: number, right: number, top: number) {
+        this.earth_l.push(left);
+        this.earth_b.push(bottom);
+        this.earth_r.push(right);
+        this.earth_t.push(top);
+    }
+
+    fn in_earth(x: number, y: number, half_w: number, half_h: number) -> bool {
+        for i in 0..this.earth_l.length {
+            if x + half_w > this.earth_l[i] && x - half_w < this.earth_r[i] && y + half_h > this.earth_b[i] && y - half_h < this.earth_t[i] { return true; }
+        }
+        return false;
+    }
+
+    // A dash goes into it, and there is no end to that dash until it is out.
+    fn dig_ahead() {
+        if !Run.can_burrow { return; }
+        let reach = DASH * this.dt + 0.08;
+        if !in_earth(Run.x + sign(this.dash_x) * reach, Run.y + sign(this.dash_y) * reach, HALF_W, HALF_H - 0.06) { return; }
+        this.under = true;
+        this.been_in = false;
+        this.under_for = 0.0;
+        this.dash_left = 0.0;
+        this.grounded = false;
+        this.jumping = false;
+        Audio.play("audio/dig.wav", 0.5);
+        HarePicture.on(World.find("hare-picture")).went_under();
+    }
+
+    // It swims, whichever way it is steered, and left alone it goes on the way
+    // it was going. There is no falling in there.
+    fn dig(x: number, y: number, holding: bool, dt: number) {
+        this.drop = 0.0;
+        this.lock = 0.0;
+        this.coyote = 0.0;
+        this.wall = 0.0;
+        this.wall_coyote = 0.0;
+        this.jump_buffer = 0.0;
+        this.sliding = false;
+        this.reaching = false;
+        this.flare_left = 0.0;
+        Run.flaring = false;
+        Run.mending = 0.0;
+        this.dash_rest = max(0.0, this.dash_rest - dt);
+        this.blue_rest = max(0.0, this.blue_rest - dt);
+        this.flare_rest = max(0.0, this.flare_rest - dt);
+        this.under_for += dt;
+        if x != 0.0 { this.facing = x; }
+        if in_earth(Run.x, Run.y, HALF_W, HALF_H) {
+            this.been_in = true;
+        } else if this.been_in || this.under_for > 0.1 {
+            come_up(holding);
+            queue_move();
+            return;
+        }
+        var to_x: number = x;
+        var to_y: number = y;
+        if x != 0.0 && y != 0.0 {
+            to_x *= DIAGONAL;
+            to_y *= DIAGONAL;
+        }
+        if x == 0.0 && y == 0.0 {
+            let fast = sqrt(this.vx * this.vx + this.vy * this.vy);
+            if fast > 0.5 {
+                to_x = this.vx / fast;
+                to_y = this.vy / fast;
+            }
+        }
+        this.vx = toward(this.vx, to_x * DIGS, DIG_TURNS * dt);
+        this.vy = toward(this.vy, to_y * DIGS, DIG_TURNS * dt);
+        queue_move();
+    }
+
+    // Out into the air, the way it was going, with everything it can do there.
+    fn come_up(holding: bool) {
+        this.under = false;
+        let fast = sqrt(this.vx * this.vx + this.vy * this.vy);
+        var way_x: number = 0.0;
+        var way_y: number = 1.0;
+        if fast > 0.5 {
+            way_x = this.vx / fast;
+            way_y = this.vy / fast;
+        }
+        this.vx = way_x * OUT_X;
+        if way_y > 0.3 {
+            var most: number = OUT_UP;
+            if holding { most = OUT_HELD; }
+            this.vy = most * min(1.0, way_y * 1.25);
+        } else if way_y < -0.3 {
+            this.vy = way_y * OUT_X;
+        } else {
+            this.vy = OUT_HOP;
+            if holding { this.vy = OUT_HOP * 2.0; }
+        }
+        this.dash_ready = true;
+        this.dash_rest = 0.0;
+        this.spark_ready = true;
+        this.wall_last = 0.0;
+        this.jumping = false;
+        Audio.play("audio/dug.wav", 0.5);
+        HarePicture.on(World.find("hare-picture")).came_up();
     }
 
     // The engine will not move a body that is inside something, not even out of
@@ -675,7 +810,7 @@ script Hare {
             this.blue_rest = BLUE_REST;
             this.blue_for = 0.0;
         }
-        if this.grounded && y < 0.0 && !on_ice() {
+        if this.grounded && y < 0.0 && !on_ice() && !(Run.can_burrow && in_earth(Run.x, Run.y - 0.2, HALF_W, HALF_H - 0.06)) {
             this.dash_y = 0.0;
             this.dash_x = this.facing;
         }
@@ -1032,6 +1167,7 @@ script Hare {
         Run.facing = this.facing;
         Run.grounded = this.grounded;
         Run.dashing = this.dash_left > 0.0;
+        Run.under = this.under;
         Run.dash_ready = this.dash_ready && Run.can_dash;
         if this.dash_left <= 0.0 { this.blue = false; }
         Run.blue = this.blue;
@@ -1152,6 +1288,7 @@ script Hare {
             return;
         }
         this.hooked = false;
+        this.under = false;
         this.out_for = 0.0;
         Run.out = true;
         this.vx = 0.0;
@@ -1195,6 +1332,7 @@ script Hare {
     // The last of it. What is left stands as it was, and the fire comes away.
     fn go_out() {
         this.hooked = false;
+        this.under = false;
         this.out_for = 0.0;
         Run.out = true;
         Run.fire = 0.0;
@@ -1247,6 +1385,7 @@ script Hare {
 
     fn get_up(x: number, y: number, facing: number) {
         this.hooked = false;
+        this.under = false;
         this.transform.position.x = x;
         this.transform.position.y = y;
         this.facing = facing;
@@ -1283,6 +1422,7 @@ script Hare {
     // Taken up, and put down somewhere else, going.
     fn put(x: number, y: number, vx: number, vy: number) {
         this.hooked = false;
+        this.under = false;
         this.transform.position.x = x;
         this.transform.position.y = y;
         Run.x = x;
