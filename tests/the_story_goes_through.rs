@@ -7,10 +7,10 @@ use platformer::sim::Found;
 use platformer::{Run, area, project, solver::Visit};
 use sindri_core::SaveValue::{Flag, Number};
 
-/// Visits 1 to 16 of `tests/routes/journey.txt`, and where each is.
-const OPENING: [&str; 16] = [
-    "keeper", "road", "bells", "wick", "still", "mill", "watch", "lay", "frost", "crossing",
-    "frost", "lay", "watch", "mill", "still", "wick",
+/// Visits 1 to 17 of `tests/routes/journey.txt`, and where each is.
+const OPENING: [&str; 17] = [
+    "keeper", "road", "bells", "school", "wick", "still", "mill", "watch", "lay", "frost",
+    "crossing", "frost", "lay", "watch", "mill", "still", "wick",
 ];
 
 fn number(run: &Run, name: &str) -> f64 {
@@ -23,14 +23,14 @@ fn the_opening_goes_from_waking_to_the_bottom_of_the_well() {
     run.wait(0.2);
     run.press("play");
     for (i, area) in OPENING.iter().enumerate() {
-        if i == 13 {
+        if i == 14 {
             // The way home is through the miller's yard. The dog there is not
             // met here, but in tests/the_dog.rs.
             run.saved_before(&[("warmed_dog", Flag(true))]);
         }
         run.until_in(&format!("{area}.scene"));
         run.play(i + 1);
-        if i == 6 {
+        if i == 7 {
             for keepsake in 0..6 {
                 assert!(run.flag(&format!("keep_{keepsake}")), "{keepsake}");
             }
@@ -56,12 +56,12 @@ fn the_floor_ends_under_the_village_and_the_world_opens() {
     let line = journey
         .lines()
         .filter(|l| !l.is_empty() && !l.starts_with("//"))
-        .nth(20)
+        .nth(21)
         .unwrap();
     let mut run = Visit::read(line, &area).open().unwrap();
-    run.play(21);
-    run.until_in("drip.scene");
     run.play(22);
+    run.until_in("drip.scene");
+    run.play(23);
     run.until_in("works.scene");
 }
 

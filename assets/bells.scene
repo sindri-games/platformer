@@ -6582,8 +6582,8 @@
       "at_y": 24.0,
       "toward": 1,
       "off_x": -204,
-      "off_y": 13,
-      "middle_y": 36.5,
+      "off_y": 1,
+      "middle_y": 32.5,
       "moon_x": -0.56,
       "moon_y": 3.69,
       "moon_r": 2.0,
@@ -17573,9 +17573,9 @@
       "line": 204,
       "low": 21,
       "high": 1000,
-      "to": 11,
+      "to": 17,
       "to_x": 0.6,
-      "to_y": 34.43,
+      "to_y": 22.43,
       "to_vx": 8,
       "to_vy": 0
      }
@@ -19250,7 +19250,7 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/small.png#grass-2",
+     "texture": "textures/small.png#grass-1",
      "size": [
       2,
       2
@@ -19697,6 +19697,240 @@
       1
      ],
      "sway": 0.05
+    }
+   }
+  },
+  {
+   "id": "hidden-0",
+   "name": "hidden-0",
+   "transform_3d": {
+    "position": [
+     104.5,
+     64.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/school.decay",
+     "script": "Hidden",
+     "properties": {
+      "key": "heart_10_0"
+     }
+    }
+   }
+  },
+  {
+   "id": "hidden-1",
+   "name": "hidden-1",
+   "transform_3d": {
+    "position": [
+     10.5,
+     11.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/school.decay",
+     "script": "Hidden",
+     "properties": {
+      "key": "heart_10_1"
+     }
+    }
+   }
+  },
+  {
+   "id": "hidden-2",
+   "name": "hidden-2",
+   "transform_3d": {
+    "position": [
+     135.0,
+     66.18,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/school.decay",
+     "script": "Hidden",
+     "properties": {
+      "key": "heart_10_2"
+     }
+    }
+   }
+  },
+  {
+   "id": "hidden-3",
+   "name": "hidden-3",
+   "transform_3d": {
+    "position": [
+     41.0,
+     37.6,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/school.decay",
+     "script": "Hidden",
+     "properties": {
+      "key": "keep_2"
+     }
+    }
+   }
+  },
+  {
+   "id": "hidden-4",
+   "name": "hidden-4",
+   "transform_3d": {
+    "position": [
+     166.8,
+     14.6,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/school.decay",
+     "script": "Hidden",
+     "properties": {
+      "key": "keep_14"
+     }
+    }
+   }
+  },
+  {
+   "id": "hidden-5",
+   "name": "hidden-5",
+   "transform_3d": {
+    "position": [
+     160.4,
+     14.7,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/school.decay",
+     "script": "Hidden",
+     "properties": {
+      "key": "wick_10_0"
+     }
+    }
+   }
+  },
+  {
+   "id": "jingle",
+   "name": "jingle",
+   "transform_3d": {
+    "position": [
+     1.0,
+     1.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/little-bell.png",
+     "size": [
+      0.75,
+      0.875
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 12,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/school.decay",
+     "script": "Jingle",
+     "properties": {}
     }
    }
   },

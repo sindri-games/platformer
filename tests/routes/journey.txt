@@ -3,8 +3,9 @@
 // From waking to the watch, with nothing but a jump. The gifts here are keepsakes.
 keeper from start: 47,16 12,27 gift 51,38 87,41 exit:road
 road from keeper: 58,12 98,11 124,12 gift 192,24 278,31 306,39 338,47 exit:bells
-bells from road: gift 70,38 110,46 155,24 exit:wick
-wick from bells: 61,20 gift:0 50,42 81,29 gift:1 120,18 128,29 gift:2 154,66 164,34 207,34 exit:still
+bells from road: gift 70,38 110,46 155,24 exit:school
+school from bells: 38,30 exit:wick
+wick from school: 61,20 gift:0 50,42 81,29 gift:1 120,18 128,29 gift:2 154,66 164,34 207,34 exit:still
 still from wick: 8,10 60,10 68,19 86,4 137,13 188,14 exit:mill
 mill from still: 8,5 9,14 9,26 86,32 exit:watch
 watch from mill: 45,20 48,29 36,36 25,41 50,49 51,56 56,63 48,68 33,74 21,79 42,89 63,96 86,96
@@ -61,7 +62,7 @@ hollow from drip with dash claws spark blue: 37,12 18,5 exit:drip
 keeper from road with dash claws spark coat blue: 68,7 exit:road
 road from keeper with dash claws spark blue: 280,27 exit:bells
 bells from road with dash claws spark blue: 10,11 exit:road
-wick from bells with dash claws spark blue: 70,22 gift:3 exit:bells
+wick from school with dash claws spark blue: 70,22 gift:3 exit:school
 watch from mill with dash claws spark blue: 36,36 50,49 48,68 21,79 63,96 101,60 86,61 exit:lay
 frost from lay with dash claws spark blue: 22,7 exit:crossing
 crossing from frost with dash claws spark blue: 49,28 exit:frost
@@ -77,11 +78,13 @@ crossing from frost with dash claws great: 52,7
 drip from hollow with dash claws spark great: 4,61
 // Oil: in the hut, down the well, and under the boat.
 road from keeper with dash claws spark blue: gift:1 exit:bells
-wick from bells with dash claws great: gift:5 164,34
+wick from school with dash claws great: gift:5 164,34
 still from wick with dash: gift:0 exit:wick
 // Where a flame has been in, and lit the lamp behind the door.
-wick from bells with dash claws wicks: gift:4 50,42 81,29
+wick from school with dash claws wicks: gift:4 50,42 81,29
 frost from lay with dash claws wicks: gift:1 50,20
 bells from road with dash claws wicks: 110,46 155,24 gift:1 155,24
 // Nor is anybody ever kept in where it lay for want of a dash: it is a walk up to the shelf from either end.
 lay from frost: 216,17 78,36
+// And the schoolhouse, once the bolt has been burnt through: the class, what she wrote, and up to the bell and down again.
+school from bells with dash claws flare wicks: 50,32 75,32 99,32 46,39 60,46 73,60 96,46 60,46 50,32 38,30 exit:wick

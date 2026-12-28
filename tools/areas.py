@@ -12,6 +12,7 @@ import foes
 import gates
 import land
 import quilt
+import school
 import snowman
 import stoker
 from land import CHUNK, met_at, way_to
@@ -201,12 +202,12 @@ def area_scene(level, areas):
     out.append(thing("ground", {"sindri.physics2d.collider": {"pieces": [box(x + a / 2, y + b / 2, a, b) for x, y, a, b in level.firm]}}))
     out += workings(level, LEDGE.get(region, "frostwood"))
     out += scenery(level) + people(level) + lights(level) + bells(level) + homes(level) + left_behind(level) + alive.about(level)
-    out += met(level) + the_dog(level) + the_snowman(level) + the_quilt(level) + the_stoker(level) + undercroft(level) + on_the_mountain(level) + meetings(level) + braziers(level) + beacons(level) + lines(level) + ways_out(level, areas) + zones(level)
+    out += met(level) + the_dog(level) + the_snowman(level) + the_quilt(level) + the_stoker(level) + the_school(level) + undercroft(level) + on_the_mountain(level) + meetings(level) + braziers(level) + beacons(level) + lines(level) + ways_out(level, areas) + zones(level)
     signs = [dict(s, when="") for s in level.signs]
     if level.hearth and level.slug != LAST:
         out.append(thing("travel", script("things", "Travel", key=f"hearth_{n}"), *level.hearth))
         signs.append(dict(x=level.hearth[0], y=level.hearth[1] + 4.1, action="travel", text="TRAVEL", when=f"hearth_{n}"))
-    out += hints(signs) + small_things(level) + hud(level)
+    out += hints(signs) + small_things(level) + put_away(level) + hud(level)
     return scene(level.name, out)
 
 
@@ -251,6 +252,13 @@ def small_one(i, f):
     if kind == "bellows":
         blast = flecks("speck-puff", max=120, speed=13, lifetime=0.6, direction=0 if more[0] > 0 else 180, spread=16, offset=[more[0] * 1.1, 0.7], gravity=[0, 0], drag=1.2, size=0.3, size_end=0.6, colors=[[0.9, 0.95, 1, 0.5], [0.8, 0.9, 1, 0]])
         return [thing(name, {**look, **blast, **script("foes", "Bellows", way=more[0], reach=more[1])}, x, y)]
+    if kind == "satchel":
+        ink = flecks("speck-puff", max=60, speed=5, lifetime=0.7, offset=[0, 0.5], gravity=[0, -8], size=0.26, size_end=0.1, colors=[[0.96, 0.92, 0.84, 1], [0.6, 0.45, 0.35, 0]])
+        return [thing(name, {**look, **ink, **script("foes", "Satchel", range=more[0])}, x, y)]
+    if kind == "paper":
+        look["sindri.sprite"].update({"offset": [0, 0], "layer": 5})
+        bits = flecks("speck-puff", max=50, speed=3, lifetime=0.9, gravity=[0, -2], drag=2, size=0.24, size_end=0.14, colors=[[0.96, 0.92, 0.84, 1], [0.96, 0.92, 0.84, 0]])
+        return [thing(name, {**look, **bits, **script("foes", "Paper", range=more[0])}, x, y)]
     if kind == "cat":
         return [thing(name, {**look, **shards, **script("foes", "Cat", left=more[0], right=more[1])}, x, y)]
     if kind == "hill":
@@ -419,6 +427,65 @@ def the_snowman(level):
         # Down, it is in the ground, and behind it.
         out.append(thing(f"rime-{i}", {**sprite("snow-wall.png", 2, 7, -1), "sindri.physics2d.collider": {"pieces": [box(0, 0, 2, 7)]}, **script("dog", "Rime", tall=7), **flecks("speck-puff", shape="box", shape_size=[2, 1], offset=[0, 3], speed=3, gravity=[0, -8], size=0.34, colors=DUST)}, at, y - 3.52))
     return out
+
+
+def the_school(level):
+    """Six coats at their desks, three more upstairs, and the bell they are all waiting for."""
+    if not level.school:
+        return []
+    (left, right), (x, y), free, tied = level.school["ends"], level.school["at"], level.school["free"], level.school["tied"]
+    n = level.number
+    still = lambda names: {k: ([k], 1) for k in names}  # noqa: E731
+    cloth = dict(color_transform={"multiply": [1, 1, 1, 1], "offset": [0, 0, 0, 0]})
+    w, h = school.WIDE * PX, school.TALL * PX
+    puff = flecks("speck-puff", max=70, speed=3, lifetime=0.8, offset=[0, 1.2], gravity=[0, -2], drag=1, size=0.28, size_end=0.1, colors=DUST)
+    out = [thing("school-board", {**sprite("school-board.png#plain", 6, 4, -6), **clips("plain", **still(school.BOARD)), **script("school", "SchoolBoard")}, 84, y + 6.6)]
+    seats = [s["x"] for s in level.scenery if s["kind"] == "desk" and s["y"] == y and abs(s["x"] - free) > 0.6]
+    for i, at in enumerate(seats):
+        out.append(thing(f"pupil-{i}", {**sprite(f"school-coat.png#{i}-sit", w, h, 3, oy=h / 2 - PX, **cloth), **clips(f"{i}-sit", **still([k for k in school.NAMES if k[0] == str(i)])), **light(WARM, 0, 3, 1.4), **puff, **script("school", "SchoolCoat", number=i)}, at - 0.5, y))
+        # Down, it is in the ground, and behind it.
+        out.append(thing(f"school-arm-{i}", {**sprite(f"school-arm.png#{i}", 1.5, 5.25, -1, oy=-5.25 / 2 + 0.25), "sindri.physics2d.collider": {"pieces": [box(0, -LEDGE_THICK / 2, 1.3, LEDGE_THICK, LEDGE_BIT)]}, **one_way(), "sindri.tags": {"tags": ["ledge"]},
+                                             **flecks("speck-puff", max=40, speed=4, lifetime=0.5, direction=90, spread=80, gravity=[0, -8], size=0.24, colors=DUST), **script("school", "SchoolArm", number=i)}, at, y))
+        out.append(thing(f"peg-{i}", {**sprite(f"school-hung.png#{i}", 20 * PX, 30 * PX, -3, oy=-13 * PX, tint=[1, 1, 1, 0]), **puff, **script("school", "SchoolPeg", number=i)}, 51.4 + (i - 2.5) * 11 * PX, y + 2.5))
+    # The bell sees where they all are, and says what is next.
+    out.append(thing("school-bell", {**sprite("school-bell.png#tied", 3.5, 4, 4, **cloth), **clips("tied", **still(["tied", "cold", "warm"])), **light(WARM, 0, 9), **flecks("speck-puff", max=60, speed=2.5, lifetime=1.0, offset=[0, -1.7], gravity=[0, -3], size=0.26, colors=[[0.75, 0.3, 0.32, 1], [0.5, 0.2, 0.3, 0]]),
+                                     **script("school", "SchoolBell", left=left, right=right, floor_y=y, free_x=free)}, x, tied))
+    out += [thing("bell-warmth", flecks(glow=True, max=120, speed=5, lifetime=0.8, shape_size=[1.2, 1.4]), parent="school-bell"),
+            thing("bell-shine", {**sprite("halo.png", 2.6, 2.6, 10, unlit=True, tint=[0.75, 0.86, 1, 0]), **flecks("speck-shard", max=30, speed=2.5, lifetime=0.4, gravity=[0, 0], size=0.2, layer=11, colors=[[0.9, 0.96, 1, 1], [0.6, 0.75, 1, 0]])}, x, tied),
+            thing("school-reach", {**sprite("school-reach.png#0", 4, 0.75, 11, ox=1.875), **clips("0", **still([str(i) for i in range(6)])), **script("school", "SchoolReach")}, x, y),
+            thing("school-dark", {**sprite("white.png", 1, 1, 10, unlit=True, shader="shaders/schooldark.wgsl", shader_params=[0, 0, 6, 0], tint=[1, 1, 1, 0]), **script("school", "SchoolDark")}, x, y),
+            thing("little-bell", {**sprite("little-bell.png", 12 * PX, 14 * PX, 6, unlit=True), **light(WARM, 0.9, 4), **flecks(glow=True, speed=5, lifetime=0.9), **script("school", "LittleBell")}, x, y),
+            thing("count", {**flecks("speck-puff", max=40, speed=0.6, lifetime=0.9, direction=270, spread=30, shape="box", shape_size=[7, 0.1], gravity=[0, -5], size=0.2, size_end=0.12, colors=DUST), **script("school", "SchoolCount", steps_x=26)}, x, y),
+            words("foe-name", "WHAT THEY WERE TOLD TO WAIT FOR", 0.09, 0, 0.46, PALE, off=True)]
+    for k in range(2):
+        out.append(thing(f"bell-rope-{k}", sprite("white.png", 2 * PX, 1, 3, tint=[0.55, 0.45, 0.34, 1]), x, tied))
+    out.append(thing("bell-pull", {**sprite("bell-pull.png", 8 * PX, 4, 3, oy=-2), **light(WARM, 0.5, 2.5, -3.6)}, x, y))
+    a, b, wide = level.boards[0]
+    out.append(thing("school-boards", {**sprite("school-planks.png", wide, 1, 1, oy=-0.32), "sindri.physics2d.collider": {"pieces": [box(0, -LEDGE_THICK / 2, wide - 0.05, LEDGE_THICK, LEDGE_BIT)]}, **one_way(), "sindri.tags": {"tags": ["ledge"]},
+                                       **flecks("speck-puff", max=90, speed=6, lifetime=0.9, shape="box", shape_size=[wide, 0.3], gravity=[0, -14], size=0.36, colors=[[0.6, 0.42, 0.3, 1], [0.3, 0.2, 0.2, 0]]), **script("school", "SchoolBoards")}, a + wide / 2, b))
+    for i, at in enumerate((left - 1.4, right + 1.4)):
+        # It comes down out of the wall over the doorway.
+        out.append(thing(f"rime-{i}", {**nine("gate-door", 1, 4, -1), "sindri.physics2d.collider": {"pieces": [box(0, 0, 1, 4)]}, **script("dog", "Rime", tall=-4, wood=True), **flecks("speck-puff", shape="box", shape_size=[1, 0.2], offset=[0, -2], speed=3, gravity=[0, -5], size=0.3, colors=DUST)}, at, y + 6))
+    # What holds the bolt.
+    door, end = level.doors[0]["box"], level.wicks[0]
+    a, b = door[0] + 1.6, end[0]
+    out += [thing("school-cord", {**sprite("white.png", 1, 2 * PX, -4, tint=[0.66, 0.54, 0.36, 1]), **script("school", "SchoolCord", key=f"wick_{n}_0", wide=round(b - a, 3), from_x=a)}, (a + b) / 2, y + 1.45),
+            thing("cord-end", {**light(WARM, 0, 4), **flecks(glow=True, max=80, speed=2, lifetime=0.5)}, b, y + 1.45)]
+    if level.older:
+        x0, y0, every = level.older
+        for i in range(3):
+            out.append(thing(f"older-{i}", {**sprite(f"school-coat.png#{i + 1}-sit", w * 1.12, h * 1.12, 3, oy=h * 0.56 - PX, tint=[0.72, 0.7, 0.8, 1]), **clips(f"{i + 1}-sit", **still([f"{i + 1}-{p}" for p in ("sit", "turn", "out")])), **script("school", "SchoolOlder", number=i, first_x=x0, every=every)}, x0, y0))
+            out.append(thing(f"peg-{6 + i}", {**sprite(f"school-hung.png#{i + 1}", 23 * PX, 34 * PX, -3, oy=-15 * PX, tint=[1, 1, 1, 0]), **puff, **script("school", "SchoolPeg", number=6 + i)}, x0 + 1 + i * 1.4, y0 + 3.4))
+    return out
+
+
+def put_away(level):
+    """Whatever there is to be found here, for a little bell to ring by, and the bell."""
+    n = level.number
+    at = [(x, y, f"heart_{n}_{i}") for i, (x, y) in enumerate(level.hearts)] + [(k["x"], k["y"] + 0.6, f"keep_{KEEPSAKES.index(k['kind'])}") for k in level.keepsakes]
+    at += [(x, y + 0.6, f"oil_{n}_{i}") for i, (x, y) in enumerate(level.oils)] + [(x, y + 0.7, f"wick_{n}_{i}") for i, (x, y) in enumerate(level.wicks)]
+    return [thing(f"hidden-{i}", script("school", "Hidden", key=key), x, y) for i, (x, y, key) in enumerate(at)] + [
+        thing("jingle", {**sprite("little-bell.png", 12 * PX, 14 * PX, 12, unlit=True, tint=[1, 1, 1, 0]), **script("school", "Jingle")}, *(level.start or (1, 1)))]
 
 
 def the_quilt(level):
@@ -828,6 +895,10 @@ def for_a_flame(level):
         out.append(thing(f"crack-{i}", {**sprite(f"crack-{c['kind']}-{a}x{b}.png", a, b, 1, shader="shaders/crack.wgsl", shader_params=[0, b, 0, 0]), **light(WARM, 0, max(a, b) + 2.0), **script("cracks", "Crack", number=i, half_w=a / 2, half_h=b / 2),
                                         **flecks(glow=True, max=40, speed=0.9, lifetime=1.3, shape="box", shape_size=[0.4, b], gravity=[0, 1.6], size=0.12)}, x + a / 2, y + b / 2))
     for i, (x, y) in enumerate(level.wicks):
+        if i in level.bolts:
+            out.append(thing(f"wick-{i}", {**sprite("bolt.png#dead", 1, 1.375, 3), **clips("dead", dead=(["dead"], 1), lit=(["lit"], 1)), **light(WARM, 0, 6), **script("cracks", "Wick", key=f"wick_{level.number}_{i}"),
+                                           **flecks(glow=True, speed=4, lifetime=0.9)}, x, y + 0.6875 - PX))
+            continue
         out.append(thing(f"wick-{i}", {**sprite("wick.png#dead", 1, 1.375, 3), **clips("dead", dead=(["dead"], 1), lit=(["lit"], 1)), **light(WARM, 0, 8.5), **script("cracks", "Wick", key=f"wick_{level.number}_{i}"),
                                        **flecks(glow=True, speed=4, lifetime=0.9)}, x, y + 0.6875 - PX))
     return out
@@ -845,6 +916,9 @@ def shut(level):
             by, key = 5, {"key": f"wick_{level.number}_{wicks}"}
             wicks += 1
         parts = 1
+        if d.get("keyhole"):
+            key["keyhole"] = True
+            out.append(thing(f"{name}-lock", {**sprite("keyhole.png", 0.5, 0.875, 4), **light(WARM, 0, 4), **flecks(glow=True, max=30, speed=1.5, lifetime=0.6, gravity=[0, 1])}, x + a * 0.72, y + b * 0.42))
         if kind == gates.HATCH:
             parts = 2
             said = gates.SAID[gates.HATCH]
@@ -856,7 +930,7 @@ def shut(level):
             for k, (at, way) in enumerate(((x, 1), (x + a, -1))):
                 out.append(thing(f"{name}-{k}", sprite("gate-grate.png", a / 2, 0.875, 2, ox=a / 4), at, y + b - 0.44, sx=way))
         elif kind == gates.DOOR:
-            said = gates.SAID["bolt"] if d["by"] == "stove" else gates.SAID["bar"] if d["by"] == "hearth" else gates.SAID["wick"] if key else ()
+            said = gates.SAID["bolt"] if d["by"] == "stove" else gates.SAID["bar"] if d["by"] == "hearth" else gates.SAID["keyhole"] if d.get("keyhole") else gates.SAID["wick"] if key else ()
             out.append(thing(f"{name}-0", nine("gate-door", a, b, 2, ox=a / 2), x, y + b / 2))
             if d["by"] == "hearth":
                 out.append(thing(f"{name}-bar", sprite("gate-bar.png", 2.75, 0.75, 3), x + a / 2, y + b * 0.45))

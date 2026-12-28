@@ -848,6 +848,169 @@ script Coat {
     }
 }
 
+// Somebody's school bag. It is shut, and while it is shut there is no warming
+// it: that is leather. It has to open its mouth to bite.
+script Satchel {
+    @export let range: number = 5.0;
+    var doing: String = "shut";
+    var since: number = 0.0;
+    var home: Vec2 = Vec2(0.0, 0.0);
+    var from: number = 0.0;
+    var to: number = 0.0;
+    var snaps: number = 0.0;
+
+    fn start() { this.home = Vec2(this.transform.position.x, this.transform.position.y); }
+
+    fn begin(doing: String) {
+        this.doing = doing;
+        this.since = 0.0;
+        Animation.play(this.entity, doing);
+    }
+
+    fn update(dt: number) {
+        if Small.asleep || this.doing == "gone" { return; }
+        this.since += dt;
+        let t = this.since;
+        var up: number = 0.0;
+        if this.doing == "shut" {
+            let near = !Run.out && abs(Run.x - this.transform.position.x) < 4.6 && abs(Run.y - this.home.y - 0.6) < 2.4;
+            if near && t > 0.7 {
+                this.snaps = 0.0;
+                Audio.play("audio/thud.wav", 0.3);
+                begin("rattle");
+            }
+        } else if this.doing == "rattle" {
+            if t >= TELLS {
+                // Low, and a long way, and as far again.
+                this.snaps += 1.0;
+                this.from = this.transform.position.x;
+                var way: number = 1.0;
+                if Run.x < this.from { way = -1.0; }
+                this.transform.scale.x = way;
+                this.to = clamp(this.from + way * 4.6, this.home.x - this.range, this.home.x + this.range);
+                Audio.play("audio/flap.wav", 0.4);
+                begin("snap");
+            }
+        } else if this.doing == "snap" {
+            let u = min(1.0, t / 0.42);
+            this.transform.position.x = lerp(this.from, this.to, u);
+            up = 0.75 * 4.0 * u * (1.0 - u);
+            if u >= 1.0 {
+                Audio.play("audio/thud.wav", 0.45);
+                begin("gape");
+            }
+        } else if t >= 1.25 {
+            // Twice, and then it has to get its breath.
+            if this.snaps < 2.0 { begin("rattle"); } else { begin("shut"); }
+        }
+        this.transform.position.y = this.home.y + up;
+        let x = this.transform.position.x;
+        let mid = this.home.y + up + 0.55;
+        if this.doing == "shut" || this.doing == "rattle" {
+            if flared(x, mid, 0.55, 0.4) { glanced(x, mid); }
+            // Only a bag.
+            if Run.vy < 0.5 && Run.y > mid + 0.2 && hare_within(x, mid, 0.5, 0.4) && !Run.dashing { Hare.on(World.find("hare")).thrown(9.0, 13.0); }
+            return;
+        }
+        let how = met_with(x, mid, 0.5, 0.42);
+        if how == WARMED { bursts("audio/melt.wav"); }
+        if how == TRODDEN { bursts("audio/stomp.wav"); }
+    }
+
+    fn bursts(sound: String) {
+        Audio.play(sound, 0.5);
+        Effects.emit(this.entity, 24.0);
+        Run.shake = max(Run.shake, 0.3);
+        Blows.on(World.find("blow")).takes(this.entity);
+        this.doing = "gone";
+    }
+
+    on Rekindled() {
+        this.transform.position.x = this.home.x;
+        this.transform.position.y = this.home.y;
+        begin("shut");
+    }
+}
+
+// A page of sums, folded and thrown, that has not come down yet. When it does
+// it is at whoever is under it, and then it is up again on the other side.
+script Paper {
+    @export let range: number = 8.0;
+    var doing: String = "hang";
+    var since: number = 0.0;
+    var home: Vec2 = Vec2(0.0, 0.0);
+    var from: Vec2 = Vec2(0.0, 0.0);
+    var at: Vec2 = Vec2(0.0, 0.0);
+    var out_to: number = 0.0;
+
+    fn start() {
+        this.home = Vec2(this.transform.position.x, this.transform.position.y);
+        this.from = Vec2(this.home.x, this.home.y);
+    }
+
+    fn begin(doing: String) {
+        this.doing = doing;
+        this.since = 0.0;
+        Animation.play(this.entity, doing);
+    }
+
+    fn update(dt: number) {
+        if Small.asleep || this.doing == "gone" { return; }
+        this.since += dt;
+        let t = this.since;
+        if this.doing == "hang" {
+            this.transform.position.x = this.from.x + sin(t * 1.3) * 0.3;
+            this.transform.position.y = this.from.y + sin(t * 2.1) * 0.15;
+            let under = Run.y < this.from.y - 0.8 && Run.y > this.from.y - 8.0 && abs(Run.x - this.from.x) < 5.5;
+            if under && t > 0.9 && !Run.out {
+                Audio.play("audio/crack.wav", 0.3);
+                begin("crackle");
+            }
+        } else if this.doing == "crackle" {
+            this.transform.rotation_z = sin(t * 50.0) * 0.12;
+            if t >= TELLS {
+                this.from = Vec2(this.transform.position.x, this.transform.position.y);
+                this.at = Vec2(clamp(Run.x + Run.vx * 0.25, this.home.x - this.range, this.home.x + this.range), Run.y);
+                this.out_to = clamp(this.at.x * 2.0 - this.from.x, this.home.x - this.range, this.home.x + this.range);
+                if this.at.x < this.from.x { this.transform.scale.x = -1.0; } else { this.transform.scale.x = 1.0; }
+                Audio.play("audio/dash.wav", 0.25);
+                begin("dive");
+            }
+        } else if this.doing == "dive" {
+            this.transform.rotation_z = 0.0;
+            let u = min(1.0, t / 0.55);
+            this.transform.position.x = lerp(this.from.x, this.at.x, u);
+            this.transform.position.y = lerp(this.from.y, this.at.y, 1.0 - (1.0 - u) * (1.0 - u));
+            if u >= 1.0 { begin("up"); }
+        } else {
+            let u = min(1.0, t / 0.8);
+            this.transform.position.x = lerp(this.at.x, this.out_to, u);
+            this.transform.position.y = lerp(this.at.y, this.home.y, u * u);
+            if u >= 1.0 {
+                this.from = Vec2(this.out_to, this.home.y);
+                begin("hang");
+            }
+        }
+        let p = this.transform.position;
+        let how = met_with(p.x, p.y, 0.4, 0.3);
+        if how == NOTHING { return; }
+        if how == TRODDEN { Audio.play("audio/stomp.wav", 0.4); } else { Audio.play("audio/melt.wav", 0.4); }
+        Effects.emit(this.entity, 16.0);
+        if how == KNOCKED { return; }
+        this.transform.rotation_z = 0.0;
+        Blows.on(World.find("blow")).takes(this.entity);
+        this.doing = "gone";
+    }
+
+    on Rekindled() {
+        this.from = Vec2(this.home.x, this.home.y);
+        this.transform.position.x = this.home.x;
+        this.transform.position.y = this.home.y;
+        this.transform.rotation_z = 0.0;
+        begin("hang");
+    }
+}
+
 // It has the mountain to itself, and means to keep it.
 script Goat {
     @export let left: number = 0.0;

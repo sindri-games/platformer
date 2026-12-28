@@ -44,7 +44,11 @@ how it is made.
   saved for that: `dog_loose`, `quilt_apart`, `belts_on`, `been_swallowed`. It is hard by what comes together, never
   by taking longer. There is something of it before, seen or heard, and after it
   the music stops and the place stays as it was left. `tests/the_dog.rs`,
-  `the_quilt.rs`, `the_stoker.rs` and `the_snowman.rs` play them by watching, as a person would.
+  `the_quilt.rs`, `the_stoker.rs`, `the_snowman.rs` and `the_schoolbell.rs` play them by watching, as a person would.
+  The school's class does what the bell strikes and nothing else: `Class` in
+  `school.decay` is the order everybody there is following, and what each does is
+  the same every time. It is read off the board, heard as strokes and seen as the
+  bell swings, so that no one of them is needed.
   The snowman is a small one, beside the way and not in it: it goes by where the
   hare is facing, `looked_at` in `snowman.decay`, and what it leaves is a kindling,
   something the flare is better for. `the_fall.rs`
@@ -53,6 +57,10 @@ how it is made.
   everything there keeps one breath, `BREATH` in `tools/levels.py`, `BREATHS` in
   `peak.decay` and again in `src/sim.rs`, and each of the three helpers has a
   way round for whoever left them frozen. `journey.txt` goes up both ways.
+- **What is hidden can be heard**, by whoever has the little bell: `Hidden` in
+  `school.decay` is put by everything in `put_away` in `tools/areas.py`, which is
+  every heart, keepsake, flask of oil and small lamp. A new kind of thing to
+  find goes in there.
 - **What is only for the blue flame has bars.** A dash that is all flame goes
   through `bars` and through blows; nothing else does, and the first dash saves
   nobody from spikes or needles. `bars` in `levels/*.txt`, `Bars` in

@@ -13904,7 +13904,7 @@
        "frames": [
         "hang-0"
        ],
-       "seconds_per_frame": 0.2,
+       "seconds_per_frame": 0.4,
        "looping": true
       },
       "aim": {
@@ -14077,7 +14077,7 @@
        "frames": [
         "hang-0"
        ],
-       "seconds_per_frame": 0.2,
+       "seconds_per_frame": 0.4,
        "looping": true
       },
       "aim": {
@@ -14250,7 +14250,7 @@
        "frames": [
         "hang-0"
        ],
-       "seconds_per_frame": 0.2,
+       "seconds_per_frame": 0.4,
        "looping": true
       },
       "aim": {
@@ -22210,6 +22210,147 @@
       1
      ],
      "sway": 0.05
+    }
+   }
+  },
+  {
+   "id": "hidden-0",
+   "name": "hidden-0",
+   "transform_3d": {
+    "position": [
+     133.5,
+     6.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/school.decay",
+     "script": "Hidden",
+     "properties": {
+      "key": "heart_9_0"
+     }
+    }
+   }
+  },
+  {
+   "id": "hidden-1",
+   "name": "hidden-1",
+   "transform_3d": {
+    "position": [
+     152.0,
+     12.6,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/school.decay",
+     "script": "Hidden",
+     "properties": {
+      "key": "keep_1"
+     }
+    }
+   }
+  },
+  {
+   "id": "hidden-2",
+   "name": "hidden-2",
+   "transform_3d": {
+    "position": [
+     278.2,
+     25.6,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/school.decay",
+     "script": "Hidden",
+     "properties": {
+      "key": "oil_9_0"
+     }
+    }
+   }
+  },
+  {
+   "id": "jingle",
+   "name": "jingle",
+   "transform_3d": {
+    "position": [
+     1.0,
+     1.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/little-bell.png",
+     "size": [
+      0.75,
+      0.875
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 12,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/school.decay",
+     "script": "Jingle",
+     "properties": {}
     }
    }
   },

@@ -27,6 +27,8 @@ script Gate {
     @export let half_w: number = 1.0;
     @export let half_h: number = 1.0;
     @export let barred: bool = false;
+    // Room for a flame, and nothing else.
+    @export let keyhole: bool = false;
     // From the left or on top; and from the right, if that is something else.
     @export let words: String = "";
     @export let more: String = "";
@@ -78,6 +80,7 @@ script Gate {
                 if this.kind < DOOR { Audio.play("audio/wheeze.wav", 0.4 * near()); }
                 return;
             }
+            if this.keyhole { lets_a_flame_by(); }
             answer(dt);
             return;
         }
@@ -97,6 +100,17 @@ script Gate {
             Run.shake = max(Run.shake, 0.3 * near());
         }
         look();
+    }
+
+    // What is seen of it stays where it is, and there is a light in the lock.
+    fn lets_a_flame_by() {
+        this.transform.position.y = this.at_y;
+        if Ashes.flame { this.transform.position.y = this.at_y - 400.0; }
+        let lock = part("lock");
+        var much: number = 0.0;
+        if Ashes.flame { much = 0.8 + sin(Run.clock * 5.0) * 0.2; }
+        lock.light2d.intensity = much * 1.4;
+        if Ashes.flame && hare_within(this.at_x, this.at_y, this.half_w, this.half_h) { Effects.emit(lock, 1.0); }
     }
 
     // Where every part of it is, for how far it has got.
