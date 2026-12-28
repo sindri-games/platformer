@@ -42,6 +42,13 @@ cargo editor ../tinderfoot
 to make it a program. CI makes both, for every pull request, and starts the
 programs with `tools/starts.py`; the zips are under *downloads* on its run.
 
+A merge is not checked twice. When main did not move after a pull request's
+last run, it becomes the very files that run found nothing wrong with, so main
+only puts them together and deploys (`tools/already_checked.py`).
+
+`cargo nextest run` runs all the tests at once and is done in half the time of
+`cargo test`; CI uses it.
+
 ## The workshop
 
 A hidden page for whoever makes the game, behind the title and the pause screen.
