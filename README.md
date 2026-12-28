@@ -96,10 +96,11 @@ program each have their own.
 | --- | --- | --- | --- |
 | Run | Arrows or A D | Left stick or D-pad | Left thumb |
 | Jump | Space | A | Larger button |
-| Dash, once found | X, J or Shift | Right trigger or bumper | The arrows button |
+| Dash, once found | X, J or Shift | Right trigger | The arrows button |
 | Flare | C or L | X | The flame button |
 | Throw an ember, once found: tap | V or I | B or left trigger | The lantern button |
 | Great flare, once found: up + tap | Up + V or I | Up + B or left trigger | Thumb up + the lantern button |
+| Lamp hook, once found: hold in the air | E or U | Right bumper | The hook button |
 | Mend: stand still and hold | V or I | B or left trigger | The lantern button |
 | Drop through a ledge | Down + jump | Down + jump | Thumb down + jump |
 | Sleep by a fire, and let the flame out: hold | Down or S | Stick or D-pad down | Thumb down |

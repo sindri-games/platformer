@@ -169,6 +169,7 @@ script Hare {
     var swing: number = 0.0;
     var bumped: bool = false;
     var reaching: bool = false;
+    var hook_held: bool = false;
     var across: number = 0.0;
     var let_go: number = 0.0;
     var dash_x: number = 1.0;
@@ -202,6 +203,7 @@ script Hare {
     var pad_dash: Entity = null;
     var pad_flare: Entity = null;
     var pad_lantern: Entity = null;
+    var pad_hook: Entity = null;
     var pad_jump_held: bool = false;
     var pad_dash_held: bool = false;
     var pad_flare_held: bool = false;
@@ -227,6 +229,7 @@ script Hare {
         this.pad_dash = World.find("pad-dash");
         this.pad_flare = World.find("pad-flare");
         this.pad_lantern = World.find("pad-lantern");
+        this.pad_hook = World.find("pad-hook");
         // Coming in from the next area, or getting up at a fire.
         if Run.arrive {
             this.transform.position.x = Run.arrive_x;
@@ -437,6 +440,7 @@ script Hare {
         // of the two hears of it first.
         let read = Run.reading || this.was_reading || Run.rapt;
         let lantern = (Action.held("lantern") || Ui.is_held(this.pad_lantern)) && !Run.home && !read;
+        let hook = (Action.held("hook") || Ui.is_held(this.pad_hook)) && !Run.home && !read;
         this.was_reading = Run.reading;
         if Run.home || read {
             x = 0.0;
@@ -480,14 +484,23 @@ script Hare {
         if this.dash_buffer > 0.0 && this.dash_ready && Run.can_dash { begin_dash(x, y); }
 
         this.let_go = max(0.0, this.let_go - dt);
-        // Pressed in the air and kept down, the hook is out for as long as that.
-        if !holding || this.grounded || this.sliding { this.reaching = false; }
-        if this.jump_buffer > 0.0 && !between_bars() { try_jump(x, y); }
-        if this.reaching && !this.hooked && !between_bars() {
+        // Pressed and kept down, the hook is out until it has something. Letting
+        // go of it lets go, and so does a jump, or a dash.
+        this.reaching = hook && Run.can_hook && (this.reaching || !this.hook_held);
+        this.hook_held = hook;
+        if this.jump_buffer > 0.0 && !between_bars() {
+            if this.hooked {
+                this.jump_buffer = 0.0;
+                unhook();
+            } else {
+                try_jump(y);
+            }
+        }
+        if this.reaching && !this.hooked && !this.grounded && !between_bars() {
             look_up();
             if Hook.there { hang(x); }
         }
-        if this.hooked && (!holding || this.dash_left > 0.0 || this.grounded) { unhook(); }
+        if this.hooked && (!hook || this.dash_left > 0.0 || this.grounded) { unhook(); }
 
         if this.hooked {
             swing_on(x, dt);
@@ -691,7 +704,7 @@ script Hare {
         if this.dash_y == 0.0 { this.vy = 0.0; }
     }
 
-    fn try_jump(x: number, y: number) {
+    fn try_jump(y: number) {
         if this.coyote > 0.0 {
             if this.on_ledge && y < 0.0 {
                 Physics.drop_through(this.entity, 0.22);
@@ -722,8 +735,6 @@ script Hare {
             this.dash_left = 0.0;
             this.wall_coyote = 0.0;
             leave_ground("audio/walljump.wav");
-        } else if held_out(x) {
-            return;
         } else if Run.can_spark && this.spark_ready {
             if this.vy < 0.0 && touches(this.solid, 0.0, -SPARK_SPARES, 0.0, 0.0) { return; }
             this.spark_ready = false;
@@ -756,7 +767,6 @@ script Hare {
     // Which of them a press would catch now, but not the one just let go of.
     fn look_up() {
         Hook.there = false;
-        Hook.soon = false;
         var best: number = 99.0;
         for i in 0..this.hooks_x.length {
             let dx = this.hooks_x[i] - Run.x;
@@ -764,10 +774,7 @@ script Hare {
             if dy < HOOK_OVER || abs(dx) > 5.0 || dy > 5.0 { continue; }
             if this.let_go > 0.0 && abs(this.hooks_x[i] - this.hook_x) < 0.01 && abs(this.hooks_y[i] - this.hook_y) < 0.01 { continue; }
             let far = sqrt(dx * dx + dy * dy);
-            if far > HOOK_REACH {
-                Hook.soon = Hook.soon || far <= HOOK_REACH + HOOK_SOON;
-                continue;
-            }
+            if far > HOOK_REACH { continue; }
             var cost: number = far;
             if dx * this.facing < 0.0 { cost += HOOK_FAVOURS; }
             if cost >= best { continue; }
@@ -779,18 +786,9 @@ script Hare {
         }
     }
 
-    // The hook, held out from here on. If something is only a moment off, that
-    // is waited for, rather than jump off nothing.
-    fn held_out(x: number) -> bool {
-        if !Run.can_hook || this.hooked { return false; }
-        this.reaching = true;
-        look_up();
-        if Hook.there { hang(x); }
-        return Hook.there || (Hook.soon && this.jump_buffer > this.dt * 1.5);
-    }
-
     fn hang(x: number) {
         this.hooked = true;
+        this.reaching = false;
         this.hook_i = Hook.which;
         this.hook_x = Hook.to_x;
         this.hook_y = Hook.to_y;

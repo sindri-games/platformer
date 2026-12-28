@@ -10,18 +10,15 @@ state Hook {
     var shown_x: number = 0.0;
     // How hard it was caught, for a moment.
     var jolt: number = 0.0;
-    // The one a press would catch, if there is one; and whether there is one
-    // only just too far off, that a press waits for.
+    // The one a press would catch, if there is one.
     var there: bool = false;
     var which: number = -1.0;
     var to_x: number = 0.0;
     var to_y: number = 0.0;
-    var soon: bool = false;
 }
 
-// How far the hook reaches, and how much further a press is not lost.
+// How far the hook reaches.
 shared const HOOK_REACH: number = 3.6;
-shared const HOOK_SOON: number = 0.9;
 // One this much further off is taken all the same, if it is the way it faces.
 shared const HOOK_FAVOURS: number = 1.6;
 // It has to be so far over its head.
@@ -68,7 +65,7 @@ script SwingLamp {
             this.flare = 1.0;
             if this.key != "" { Save.set_flag(this.key, true); }
             Animation.play(this.entity, "lit");
-            Audio.play("audio/lamp.wav", 0.4);
+            Audio.play("audio/wick.wav", 0.2);
             Effects.emit(this.entity, 9.0);
         }
         this.flare = max(0.0, this.flare - dt * 0.8);

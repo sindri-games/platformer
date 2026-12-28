@@ -236,15 +236,18 @@ script Rests {
     // It has one eye on the hare, for as long as it can keep it open.
     var watching: number = 0.0;
     var watched: number = 0.0;
+    var gone: bool = false;
 
     fn start() {
         this.home = Vec2(this.transform.position.x, this.transform.position.y);
         if great_fires() >= 7.0 { this.down = 0.0; }
         this.transform.position.y = -400.0;
+        // It is by the last fire now.
+        this.gone = Save.flag("over", false);
     }
 
     fn update(dt: number) {
-        if !Run.called { return; }
+        if !Run.called || this.gone { return; }
         let before = this.clock;
         this.clock += dt;
         if this.down > 0.0 {
@@ -301,15 +304,41 @@ script Sleeps {
 script AtLast {
     var since: number = -1.0;
     var home: Vec2 = Vec2(0.0, 0.0);
+    // Whether all of that has been seen already.
+    var over: bool = false;
+    var clock: number = 0.0;
 
     fn start() {
         this.home = Vec2(this.transform.position.x, this.transform.position.y);
         this.transform.position.y = -400.0;
+        this.over = Save.flag("over", false);
+        if this.over { gaze("looming", 0.0, 0.1); }
     }
+
+    // And it has not moved since. It has a fire.
+    fn sleeps_on(dt: number) {
+        let before = this.clock;
+        this.clock += dt;
+        let camera = World.find("Camera").transform.position;
+        this.transform.position.x = this.home.x + (camera.x - this.home.x) * beside();
+        this.transform.position.y = this.home.y - 3.4;
+        this.transform.scale.y = 1.0 + asleep(this.clock) * 0.012;
+        gaze("looming", 0.0, dt);
+        if floor(before / BREATH + 0.45) == floor(this.clock / BREATH + 0.45) { return; }
+        let far = abs(Run.x - this.home.x) + abs(Run.y - this.home.y);
+        if far < 44.0 { Audio.play("audio/sleeps.wav", 0.5 * (1.0 - far / 44.0)); }
+    }
+
+    // Both its eyes, on a screen held upright too.
+    fn beside() -> number { if Viewport.aspect < 1.0 { return 1.0; } else { return 0.3; } }
 
     fn at(when: number, dt: number) -> bool { return this.since >= when && this.since - dt < when; }
 
     fn update(dt: number) {
+        if this.over {
+            sleeps_on(dt);
+            return;
+        }
         if this.since < 0.0 { return; }
         this.since += dt;
         let t = this.since;
@@ -319,10 +348,7 @@ script AtLast {
         // And down again on its chin, when it has seen enough.
         let down = clamp((t - 16.0) / 4.0, 0.0, 1.0);
         let settle = down * down * (3.0 - 2.0 * down);
-        // Both its eyes, on a screen held upright too.
-        var beside: number = 0.3;
-        if Viewport.aspect < 1.0 { beside = 1.0; }
-        this.transform.position.x = this.home.x + (camera.x - this.home.x) * beside;
+        this.transform.position.x = this.home.x + (camera.x - this.home.x) * beside();
         this.transform.position.y = this.home.y - (1.0 - rise) * 34.0 - settle * 3.4 + sin(t * 0.9) * 0.12 * rise;
         if at(2.4, dt) { Audio.play("audio/answer.wav", 0.55); }
         if up > 0.0 && up < 1.0 {

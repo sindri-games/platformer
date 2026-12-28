@@ -133,6 +133,18 @@ fn choices(level: &Level, state: &State) -> Vec<Pad> {
             });
         }
     }
+    if state.found.hook && level.worth_a_hook(state) {
+        for x in [1, -1, 0] {
+            out.push(Pad {
+                x,
+                y: 0,
+                // What is held on the way up goes on being held.
+                jump: state.held.jump,
+                hook: true,
+                ..Pad::default()
+            });
+        }
+    }
     if state.grounded {
         out.push(Pad {
             x: 0,
@@ -191,7 +203,8 @@ fn key(level: &Level, s: &State, held: Pad) -> [i64; 6] {
             + 8192 * i64::from(s.through)
             + 16384 * i64::from(s.hooked)
             + 32768 * i64::from(s.let_go > 0.0)
-            + 65536 * i64::from(s.reaching),
+            + 65536 * i64::from(s.reaching)
+            + 131_072 * i64::from(held.hook),
         (s.ice
             ^ s.foes.rotate_left(32)
             ^ u64::from(s.lamps).rotate_left(48)
@@ -614,7 +627,8 @@ pub fn places(level: &Level, mut state: State, route: &Route) -> Vec<[f64; 2]> {
 }
 
 /// A route as text: one line for each run of the same inputs, as
-/// `steps x y jump dash`. There is always a way without a flare.
+/// `steps x y jump dash`, and a last `1` for the hook held out. There is
+/// always a way without a flare.
 #[must_use]
 pub fn write(route: &Route) -> String {
     let mut merged: Route = Vec::new();
@@ -627,7 +641,8 @@ pub fn write(route: &Route) -> String {
     let mut text = String::new();
     for (steps, p) in merged {
         let (jump, dash) = (u8::from(p.jump), u8::from(p.dash));
-        writeln!(text, "{steps} {} {} {jump} {dash}", p.x, p.y).expect("a string");
+        let hook = if p.hook { " 1" } else { "" };
+        writeln!(text, "{steps} {} {} {jump} {dash}{hook}", p.x, p.y).expect("a string");
     }
     text
 }
@@ -643,7 +658,7 @@ pub fn read(text: &str) -> Route {
             let mut words = line
                 .split(' ')
                 .map(|word| word.parse::<i32>().expect("a number"));
-            let mut next = || words.next().expect("five numbers");
+            let mut next = || words.next().unwrap_or(0);
             let steps = next().unsigned_abs();
             let small = |n: i32| i8::try_from(n).expect("-1, 0 or 1");
             let (x, y) = (small(next()), small(next()));
@@ -656,6 +671,7 @@ pub fn read(text: &str) -> Route {
                     dash: next() == 1,
                     flare: false,
                     lantern: false,
+                    hook: next() == 1,
                 },
             )
         })

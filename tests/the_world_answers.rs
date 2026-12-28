@@ -111,6 +111,26 @@ fn the_end_is_seen_out_and_can_be_left() {
     }
 }
 
+/// It rested at the last fire, so that is where it gets up when the game is gone
+/// on with. It has come home already; and does not do that all over again.
+#[test]
+fn after_the_end_it_gets_up_by_its_fire_and_goes_where_it_likes() {
+    let mut run = Run::open_area("peak", [153.5, 117.44, 0.0, 0.0], ALL).unwrap();
+    run.saved_before(&flags(&["woken", "over", "hearth_7"]));
+    run.wait(12.0);
+    assert!(run.shared("home") < 0.5);
+    assert_eq!(run.scene(), "peak.scene");
+    // The mountain has not gone anywhere either.
+    let chin = place(&run, "looming")[1] - 115.5;
+    assert!(chin.abs() < 0.5, "it is there yet: {chin}");
+    walk(&mut run, -1, 1.0);
+    assert!(run.hare()[0] < 149.5, "{:?}", run.hare());
+    // Nor is it lit again by whoever comes back to it.
+    walk(&mut run, 1, 1.2);
+    run.wait(1.0);
+    assert!(run.shared("home") < 0.5);
+}
+
 /// The keepsake each of those round the last fire left behind.
 const WHOSE: [u8; 10] = [1, 3, 0, 4, 8, 5, 2, 9, 7, 6];
 

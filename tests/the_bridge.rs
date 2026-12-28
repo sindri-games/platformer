@@ -67,7 +67,8 @@ const RIGHT: f32 = 50.0;
 #[allow(clippy::too_many_lines, clippy::cast_possible_truncation)]
 fn plays(run: &mut Run, seconds: usize, slow: usize, until: f32) -> bool {
     let mut was = std::collections::VecDeque::new();
-    let (mut jump, mut flared, mut hung, mut reaching, mut flung) = (0u32, 0, 0u32, 0, 0u32);
+    let (mut jump, mut hook, mut flared, mut hung, mut reaching, mut flung) =
+        (0u32, 0u32, 0, 0u32, 0, 0u32);
     for step in 0..seconds * 60 {
         if span(run, "part") >= until {
             return true;
@@ -88,7 +89,7 @@ fn plays(run: &mut Run, seconds: usize, slow: usize, until: f32) -> bool {
         let near = |a: f32, b: f32| if (a - x).abs() < (b - x).abs() { a } else { b };
         if hanging {
             hung += 1;
-            jump = 2;
+            hook = 2;
             let (hx, way) = (run.board("Hook.x"), run.shared("vx"));
             // Along with it, whichever way it is going.
             pad.x = if way.abs() < 0.6 {
@@ -110,7 +111,7 @@ fn plays(run: &mut Run, seconds: usize, slow: usize, until: f32) -> bool {
                     && (x - hx) * (knot[0] - hx) > 0.0
                     && way.abs() > 5.0
                 {
-                    jump = 0;
+                    hook = 0;
                     flung = 40;
                 }
             } else if seen.part < 3.0 || !seen.across && (hx - seen.hand[0]).abs() > 1.0 {
@@ -124,7 +125,7 @@ fn plays(run: &mut Run, seconds: usize, slow: usize, until: f32) -> bool {
                     && (x - hx) * (goal - hx) > 0.0
                     && way.abs() > 5.0
                 {
-                    jump = 0;
+                    hook = 0;
                     flung = 24;
                 }
             }
@@ -212,12 +213,14 @@ fn plays(run: &mut Run, seconds: usize, slow: usize, until: f32) -> bool {
             && (seen.knot.is_some() || seen.part > 2.5 || x > LEFT + 2.0 && x < RIGHT - 2.0);
         if wants && !hanging && !grounded && (flung < 12 || y < 32.0) && run.shared("vy") < 5.0 {
             reaching += 1;
-            jump = if reaching < 3 { 0 } else { 2 };
+            hook = if reaching < 3 { 0 } else { 2 };
         } else {
             reaching = 0;
         }
         pad.jump = jump > 0;
+        pad.hook = hook > 0;
         jump = jump.saturating_sub(1);
+        hook = hook.saturating_sub(1);
         if pad.flare && !(step >= flared + 24 && run.shared("fire") >= 1.0) {
             pad.flare = false;
         }
@@ -272,15 +275,27 @@ fn somebody_who_has_seen_it_gets_it_across() {
     run.hold(Pad::default());
     run.wait(3.5);
     assert!((run.shared("warmth") - run.shared("warmth_most")).abs() < 0.1);
-    // It is only a bridge now, and it carries whoever is on it up to the road.
+    // It is only a bridge now. It can be stood on, and it stays where it is.
     walk(&mut run, 33.0);
-    run.until_in("road.scene");
-    run.wait(3.0);
+    run.wait(6.0);
     let [x, y] = run.hare();
-    assert!(
-        (x - 105.0).abs() < 0.5 && (y - 12.43).abs() < 0.1,
-        "{x} {y}"
-    );
+    assert!((x - 33.0).abs() < 0.6 && y > 25.0 && y < 29.0, "{x} {y}");
+    walk(&mut run, 47.0);
+    walk(&mut run, 19.0);
+}
+
+#[test]
+fn it_is_found_on_the_road_again() {
+    let found = Found {
+        flare: true,
+        dash: true,
+        claws: true,
+        hook: true,
+        ..Found::default()
+    };
+    let mut run = Run::open_area("road", [105.0, 12.43, 0.0, 0.0], found).unwrap();
+    run.saved_before(&[("warmed_bridge", SaveValue::Flag(true))]);
+    run.wait(3.0);
     // From one end to the other, on foot.
     walk(&mut run, 122.0);
     walk(&mut run, 77.0);

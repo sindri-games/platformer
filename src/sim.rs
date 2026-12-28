@@ -32,7 +32,6 @@ const BLUE_REST: f64 = 1.495;
 const BLUE_LOST: f64 = 0.795;
 /// The lamplighter's hook, as in `hook.decay` and `hare.decay`.
 const HOOK_REACH: f64 = 3.6;
-const HOOK_SOON: f64 = 0.9;
 const HOOK_FAVOURS: f64 = 1.6;
 const HOOK_OVER: f64 = 0.35;
 const POLE: f64 = 2.5;
@@ -282,6 +281,7 @@ pub struct Pad {
     pub dash: bool,
     pub flare: bool,
     pub lantern: bool,
+    pub hook: bool,
 }
 
 /// Where a run is. Small and flat, because a search keeps a great many.
@@ -350,7 +350,7 @@ pub struct State {
     dash_y: f64,
     drop: f64,
     lift: [f64; 2],
-    held: Pad,
+    pub(crate) held: Pad,
     travel: [f64; 2],
     snap: bool,
     riding: Option<u8>,
@@ -902,6 +902,7 @@ impl Level {
         } else {
             (s.flare_buffer - DT).max(0.0)
         };
+        s.reaching = pad.hook && s.found.hook && (s.reaching || !s.held.hook);
         s.held = pad;
         s.drop = (s.drop - DT).max(0.0);
         s.lock = (s.lock - DT).max(0.0);
@@ -969,20 +970,24 @@ impl Level {
             }
         }
         s.let_go = (s.let_go - DT).max(0.0);
-        if !pad.jump || s.grounded || s.sliding {
-            s.reaching = false;
-        }
         if s.jump_buffer > 0.0 && !(s.blue && s.through) {
-            self.try_jump(s, x, y);
+            if s.hooked {
+                s.jump_buffer = 0.0;
+                unhook(s);
+            } else {
+                self.try_jump(s, y);
+            }
         }
+        let hidden = s.blue && s.through;
         if s.reaching
             && !s.hooked
-            && !(s.blue && s.through)
-            && let (Some(hook), _) = self.look_up(s)
+            && !s.grounded
+            && !hidden
+            && let Some(hook) = self.look_up(s)
         {
             hang(s, hook, x);
         }
-        if s.hooked && (!pad.jump || s.dash_left > 0.0 || s.grounded) {
+        if s.hooked && (!pad.hook || s.dash_left > 0.0 || s.grounded) {
             unhook(s);
         }
         if s.hooked {
@@ -1065,7 +1070,7 @@ impl Level {
         s.flare_left -= DT;
     }
 
-    fn try_jump(&self, s: &mut State, x: f64, y: f64) {
+    fn try_jump(&self, s: &mut State, y: f64) {
         if s.coyote > 0.0 {
             if s.on_ledge && y < 0.0 {
                 s.drop = 0.22;
@@ -1097,8 +1102,6 @@ impl Level {
             s.lock = 0.14;
             s.dash_left = 0.0;
             s.wall_coyote = 0.0;
-        } else if self.held_out(s, x) {
-            return;
         } else if s.found.spark && s.spark_ready {
             if s.vy < 0.0 && self.touches(s, 0.0, -0.7, 0.0, 0.0) {
                 return;
@@ -1116,9 +1119,9 @@ impl Level {
         s.jump_buffer = 0.0;
     }
 
-    /// What there is to hang from, and whether there will be in a moment.
-    fn look_up(&self, s: &State) -> (Option<[f64; 2]>, bool) {
-        let (mut best, mut soon) = (None, false);
+    /// What there is to hang from.
+    fn look_up(&self, s: &State) -> Option<[f64; 2]> {
+        let mut best = None;
         for h in &self.hooks {
             let (dx, dy) = (h[0] - s.x, h[1] - s.y);
             let again = s.let_go > 0.0
@@ -1126,7 +1129,6 @@ impl Level {
                 && (h[1] - s.hook[1]).abs() < 0.01;
             let far = dx.hypot(dy);
             if dy < HOOK_OVER || again || far > HOOK_REACH {
-                soon |= dy >= HOOK_OVER && !again && far <= HOOK_REACH + HOOK_SOON;
                 continue;
             }
             let behind = dx * s.facing < 0.0;
@@ -1135,20 +1137,18 @@ impl Level {
                 best = Some((cost, *h));
             }
         }
-        (best.map(|(_, h)| h), soon)
+        best.map(|(_, h)| h)
     }
 
-    /// The hook, held out from here on, or waiting a moment for something.
-    fn held_out(&self, s: &mut State, x: f64) -> bool {
-        if !s.found.hook || s.hooked {
-            return false;
-        }
-        s.reaching = true;
-        let (there, soon) = self.look_up(s);
-        if let Some(hook) = there {
-            hang(s, hook, x);
-        }
-        there.is_some() || (soon && s.jump_buffer > DT * 1.5)
+    /// Whether to hold the hook out might get hold of something before long.
+    #[must_use]
+    pub fn worth_a_hook(&self, s: &State) -> bool {
+        s.hooked
+            || !s.grounded
+                && self.hooks.iter().any(|h| {
+                    let (dx, dy) = (h[0] - s.x, h[1] - s.y);
+                    dy > -1.0 && dx.hypot(dy) < HOOK_REACH + 1.5
+                })
     }
 
     fn on_ice(&self, s: &State) -> bool {
@@ -1434,7 +1434,7 @@ pub fn breathes_out(step: u32) -> bool {
 }
 
 fn hang(s: &mut State, hook: [f64; 2], x: f64) {
-    (s.hooked, s.hook, s.bumped) = (true, hook, false);
+    (s.hooked, s.hook, s.bumped, s.reaching) = (true, hook, false, false);
     (s.jump_buffer, s.dash_left, s.lock) = (0.0, 0.0, 0.0);
     (s.jumping, s.sliding) = (false, false);
     let (dx, dy) = (s.x - hook[0], s.y - hook[1]);

@@ -72,6 +72,8 @@ const HUSH_UNTIL: number = 2.9;
 // How the bell hangs: from the edge of the hole in the ceiling, on so much rope.
 const EDGE_UP: number = 12.2;
 const ROPE: number = 9.9;
+// And how far it is from the middle of it to the top.
+const CROWN: number = 1.9;
 const WIDE_SWING: number = 1.08;
 const BELL_W: number = 1.4;
 const BELL_H: number = 1.8;
@@ -470,7 +472,7 @@ script SchoolBell {
         if t < 1.1 {
             this.x = lerp(this.x, this.hung_x + sin(a) * ROPE, min(1.0, dt * 5.0));
             this.y = lerp(this.y, this.floor_y + EDGE_UP - cos(a) * ROPE, min(1.0, dt * 5.0));
-            this.tilt = a * 0.8;
+            in_line();
             return;
         }
         if far > 0.0 && t >= 1.35 {
@@ -479,6 +481,9 @@ script SchoolBell {
         }
     }
 
+    // It hangs the way its rope does.
+    fn in_line() { this.tilt = atan2(this.x - this.hung_x, max(1.0, this.floor_y + EDGE_UP - this.y)); }
+
     fn sweeps(before: number, t: number, dt: number) {
         // There, and back, and there; and then it has run down.
         let a = this.from_side * WIDE_SWING * cos(t * PI / 1.25);
@@ -486,7 +491,7 @@ script SchoolBell {
         let wants_y = this.floor_y + EDGE_UP - cos(a) * ROPE;
         this.x = lerp(this.x, wants_x, min(1.0, dt * 14.0));
         this.y = lerp(this.y, wants_y, min(1.0, dt * 14.0));
-        this.tilt = a * 0.8;
+        in_line();
         for turn in [0.62, 1.87, 3.12] { if before < turn && t >= turn { rings(0.8); } }
         if hare_within(this.x, this.y, BELL_W - 0.2, BELL_H - 0.15) { taken_by(this.x); }
         if t >= 3.12 { begin("low"); }
@@ -609,14 +614,17 @@ script SchoolBell {
         if Class.part >= 4.0 { bright = 1.5 + sin(Run.clock * 3.0) * 0.08; }
         this.light2d.intensity = bright + this.glow * 1.6;
         // The rope: down the tower, and from the edge of the hole to the bell.
-        let top = this.y + 1.95;
+        // It is made fast to the top of it, wherever that has got to.
+        let turned = this.tilt + ring;
+        let top = this.y + cos(turned) * CROWN;
+        let top_x = this.transform.position.x - sin(turned) * CROWN;
         let edge = this.floor_y + EDGE_UP;
         let high = this.tied_y + 6.0;
         var foot: number = max(top, edge);
         var foot_x: number = this.hung_x;
-        if top > edge { foot_x = this.x; }
+        if top > edge { foot_x = top_x; }
         strung("bell-rope-0", this.hung_x, high, foot_x, foot);
-        if top > edge { World.find("bell-rope-1").transform.position.y = -400.0; } else { strung("bell-rope-1", this.hung_x, edge, this.x - sin(this.tilt + ring) * -1.95, this.y + cos(this.tilt + ring) * 1.95); }
+        if top > edge { World.find("bell-rope-1").transform.position.y = -400.0; } else { strung("bell-rope-1", this.hung_x, edge, top_x, top); }
         let pull = World.find("bell-pull");
         pull.transform.position.x = this.hung_x + sin(Run.clock * 1.4) * 0.08;
         if Class.part >= 4.0 { pull.transform.position.y = this.y - 1.9 - pulled() * 0.35; } else { pull.transform.position.y = -400.0; }

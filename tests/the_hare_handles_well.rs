@@ -13,6 +13,7 @@ const REST: Pad = Pad {
     dash: false,
     flare: false,
     lantern: false,
+    hook: false,
 };
 const RIGHT: Pad = Pad { x: 1, ..REST };
 const LEFT: Pad = Pad { x: -1, ..REST };
@@ -498,6 +499,7 @@ const DOWN: Pad = Pad {
     dash: true,
     flare: false,
     lantern: false,
+    hook: false,
 };
 
 #[test]

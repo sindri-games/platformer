@@ -344,14 +344,14 @@ script Hud {
         if kind == 4.0 { how = "DASH, WHENEVER YOUR FEET BURN BLUE"; }
         if kind == 5.0 { how = "V OR I: A BAR OF THE LANTERN"; }
         if kind == 6.0 { how = "UP, AND V OR I: TWO BARS OF IT"; }
-        if kind == 7.0 { how = "IN THE AIR, HOLD SPACE"; }
+        if kind == 7.0 { how = "IN THE AIR, HOLD E OR U"; }
         if Run.pad {
             if kind == 0.0 { how = "RIGHT TRIGGER"; }
             if kind == 1.0 { how = "HOLD TO THE WALL, A"; }
             if kind == 2.0 { how = "A, TWICE"; }
             if kind == 5.0 { how = "B: A BAR OF THE LANTERN"; }
             if kind == 6.0 { how = "UP, AND B: TWO BARS OF IT"; }
-            if kind == 7.0 { how = "IN THE AIR, HOLD A"; }
+            if kind == 7.0 { how = "IN THE AIR, HOLD THE RIGHT BUMPER"; }
         }
         if Run.touch {
             if kind == 0.0 { how = "THE DASH BUTTON"; }
@@ -359,7 +359,7 @@ script Hud {
             if kind == 2.0 { how = "JUMP, TWICE"; }
             if kind == 5.0 { how = "TAP THE LANTERN: A BAR OF IT"; }
             if kind == 6.0 { how = "UP, AND TAP THE LANTERN: TWO BARS"; }
-            if kind == 7.0 { how = "IN THE AIR, HOLD JUMP"; }
+            if kind == 7.0 { how = "IN THE AIR, HOLD THE HOOK BUTTON"; }
         }
         Ui.set_text(World.find("gift-name"), names[kind]);
         Ui.set_text(World.find("gift-what"), what[kind]);
@@ -414,12 +414,12 @@ script Thumbs {
             Run.touch = true;
             Run.pad = false;
         }
-        if Action.pressed("jump") || Action.pressed("dash") || Action.pressed("flare") || Action.pressed("lantern") || abs(Action.axis("run")) > 0.35 {
+        if Action.pressed("jump") || Action.pressed("dash") || Action.pressed("flare") || Action.pressed("lantern") || Action.pressed("hook") || abs(Action.axis("run")) > 0.35 {
             Run.touch = false;
             Run.pad = on_a_pad();
         }
         let shown = Run.touch && !Run.home && !Run.reading;
-        for name in ["stick-ring", "stick-knob", "pad-jump", "pad-dash", "pad-flare", "pad-jump-icon", "pad-dash-icon", "pad-flare-icon", "pad-lantern", "pad-lantern-icon"] {
+        for name in ["stick-ring", "stick-knob", "pad-jump", "pad-dash", "pad-flare", "pad-jump-icon", "pad-dash-icon", "pad-flare-icon", "pad-lantern", "pad-lantern-icon", "pad-hook", "pad-hook-icon"] {
             World.set_active(World.find(name), shown);
         }
         if !shown { return; }
@@ -431,6 +431,9 @@ script Thumbs {
         World.set_active(World.find("pad-flare-icon"), flare);
         World.set_active(World.find("pad-lantern"), flare);
         World.set_active(World.find("pad-lantern-icon"), flare);
+        let hook = Run.can_hook && !Ashes.flame;
+        World.set_active(World.find("pad-hook"), hook);
+        World.set_active(World.find("pad-hook-icon"), hook);
         // On a screen held upright they are smaller, to leave some of it free.
         let fits = clamp(Viewport.aspect * 1.15, 0.5, 1.0);
         var x: number = -Viewport.aspect + 0.46 * fits;
@@ -451,6 +454,10 @@ script Thumbs {
         var burns: number = 0.45;
         if Run.fire >= A_BAR { burns = 1.0; }
         press("pad-lantern", -0.7 * fits, 0.74 * fits, 0.26 * fits, burns);
+        // It says when there is something to catch.
+        var near: number = 0.45;
+        if Hook.there || Hook.on { near = 1.0; }
+        press("pad-hook", -1.02 * fits, 0.22 * fits, 0.28 * fits, near);
     }
 
     fn put(name: String, x: number, y: number, size: number) {

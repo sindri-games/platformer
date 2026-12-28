@@ -19,6 +19,7 @@ const PAD: Pad = Pad {
     dash: false,
     flare: false,
     lantern: false,
+    hook: false,
 };
 
 fn in_the_mill(x: f64, y: f64) -> Run {
