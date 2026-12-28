@@ -11203,6 +11203,1394 @@
    "parent": "swing-3"
   },
   {
+   "id": "giant",
+   "name": "giant",
+   "transform_3d": {
+    "position": [
+     51.0,
+     87.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/giant.png",
+     "size": [
+      40,
+      38
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -9,
+     "tint": [
+      0.42,
+      0.42,
+      0.42,
+      1
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/giant.decay",
+     "script": "GiantBody",
+     "properties": {}
+    }
+   }
+  },
+  {
+   "id": "giant-heart",
+   "name": "giant-heart",
+   "transform_3d": {
+    "position": [
+     51.0,
+     98.6,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/giant-heart.png",
+     "size": [
+      3,
+      3
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.68,
+      0.36,
+      1
+     ],
+     "intensity": 0,
+     "radius": 13,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      0.5
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    }
+   }
+  },
+  {
+   "id": "giant-head",
+   "name": "giant-head",
+   "transform_3d": {
+    "position": [
+     51.0,
+     89.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/giant-head.png#shut",
+     "size": [
+      14,
+      13
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -7,
+     "tint": [
+      0.42,
+      0.42,
+      0.42,
+      1
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "shut": {
+       "frames": [
+        "shut"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "looks-0": {
+       "frames": [
+        "looks-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "looks-1": {
+       "frames": [
+        "looks-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "looks-2": {
+       "frames": [
+        "looks-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "winces": {
+       "frames": [
+        "winces"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "sleeps": {
+       "frames": [
+        "sleeps"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "shut",
+     "speed": 1
+    }
+   }
+  },
+  {
+   "id": "giant-dust",
+   "name": "giant-dust",
+   "transform_3d": {
+    "position": [
+     52.0,
+     103.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 220,
+     "lifetime": 2.4,
+     "lifetime_spread": 0.4,
+     "speed": 3,
+     "speed_spread": 0.6,
+     "direction": -90,
+     "spread": 30,
+     "shape": "box",
+     "shape_size": [
+      40,
+      1
+     ],
+     "gravity": [
+      0,
+      -9
+     ],
+     "drag": 0.4,
+     "size": 0.4,
+     "size_end": 0.15,
+     "space": "world",
+     "layer": 6,
+     "colors": [
+      [
+       0.75,
+       0.85,
+       1,
+       0.9
+      ],
+      [
+       0.4,
+       0.55,
+       0.8,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "giant-drip",
+   "name": "giant-drip",
+   "transform_3d": {
+    "position": [
+     52.0,
+     103.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-shard.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.9,
+     "lifetime_spread": 0.4,
+     "speed": 7,
+     "speed_spread": 0.6,
+     "direction": -90,
+     "spread": 20,
+     "shape": "circle",
+     "shape_size": [
+      0.4,
+      0.2
+     ],
+     "gravity": [
+      0,
+      -16
+     ],
+     "drag": 0,
+     "size": 0.3,
+     "size_end": 0.2,
+     "space": "world",
+     "layer": 7,
+     "colors": [
+      [
+       0.85,
+       0.96,
+       1,
+       1
+      ],
+      [
+       0.5,
+       0.75,
+       0.95,
+       0.9
+      ],
+      [
+       0.3,
+       0.5,
+       0.8,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "foe-name",
+   "name": "foe-name",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.46,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "anchor": "center",
+     "font": "fonts/PixelifySans.ttf",
+     "font_size": 0.1,
+     "line_height": 0.125,
+     "layer": 100,
+     "text": "WHAT HOLDS UP THE LAKE",
+     "color": [
+      0.72,
+      0.77,
+      0.95,
+      1
+     ],
+     "bold": false,
+     "line_align": "center",
+     "outline": {
+      "color": [
+       0.08,
+       0.075,
+       0.16,
+       1
+      ],
+      "width": 0.009
+     }
+    }
+   },
+   "disabled": true
+  },
+  {
+   "id": "giant-knee-0",
+   "name": "giant-knee-0",
+   "transform_3d": {
+    "position": [
+     39.5,
+     76.9,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/giant-knee.png",
+     "size": [
+      8.4,
+      3
+     ],
+     "offset": [
+      0.0,
+      -0.6
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.68,
+      0.36,
+      1
+     ],
+     "intensity": 0,
+     "radius": 7,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      0.6
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    }
+   }
+  },
+  {
+   "id": "giant-knee-1",
+   "name": "giant-knee-1",
+   "transform_3d": {
+    "position": [
+     62.8,
+     69.9,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/giant-knee.png",
+     "size": [
+      8.4,
+      3
+     ],
+     "offset": [
+      0.0,
+      -0.6
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.68,
+      0.36,
+      1
+     ],
+     "intensity": 0,
+     "radius": 7,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      0.6
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    }
+   }
+  },
+  {
+   "id": "giant-hand-0",
+   "name": "giant-hand-0",
+   "transform_3d": {
+    "position": [
+     51.0,
+     110.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/giant-hand.png#fist",
+     "size": [
+      8,
+      6
+     ],
+     "offset": [
+      0.0,
+      1.2
+     ],
+     "layer": 6,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "feels": {
+       "frames": [
+        "feels"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "fist": {
+       "frames": [
+        "fist"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "flat": {
+       "frames": [
+        "flat"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "open": {
+       "frames": [
+        "open"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "fist",
+     "speed": 1
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.68,
+      0.36,
+      1
+     ],
+     "intensity": 0,
+     "radius": 7,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      0.0
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    },
+    "sindri.script": {
+     "source": "scripts/giant.decay",
+     "script": "GiantHand",
+     "properties": {
+      "side": 0
+     }
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-shard.png",
+     "rate": 0,
+     "max": 90,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 9,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 150,
+     "shape": "box",
+     "shape_size": [
+      6,
+      0.6
+     ],
+     "gravity": [
+      0,
+      -18
+     ],
+     "drag": 0.5,
+     "size": 0.4,
+     "size_end": 0.12,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.85,
+       0.96,
+       1,
+       1
+      ],
+      [
+       0.5,
+       0.75,
+       0.95,
+       0.9
+      ],
+      [
+       0.3,
+       0.5,
+       0.8,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      -1.2
+     ]
+    }
+   }
+  },
+  {
+   "id": "giant-palm-0",
+   "name": "giant-palm-0",
+   "transform_3d": {
+    "position": [
+     51.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/giant-palm.png",
+     "size": [
+      8,
+      4
+     ],
+     "offset": [
+      0.0,
+      -1.55
+     ],
+     "layer": 2,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    "sindri.tags": {
+     "tags": [
+      "ledge"
+     ]
+    },
+    "sindri.physics2d.collider": {
+     "pieces": [
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
+         3.5,
+         0.15
+        ]
+       },
+       "offset": [
+        0,
+        0
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 16,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      }
+     ]
+    },
+    "sindri.physics2d.one_way": {
+     "normal": [
+      0,
+      1
+     ],
+     "angle": 0.7853982
+    },
+    "sindri.physics2d.rigid_body": {
+     "kind": "kinematic_velocity",
+     "pose": {
+      "position": [
+       0,
+       0
+      ],
+      "rotation": 0
+     },
+     "linear_velocity": [
+      0,
+      0
+     ],
+     "angular_velocity": 0,
+     "gravity_scale": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "lock_rotation": true,
+     "continuous_collision": false
+    },
+    "sindri.script": {
+     "source": "scripts/giant.decay",
+     "script": "GiantPalm",
+     "properties": {
+      "side": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "giant-hand-1",
+   "name": "giant-hand-1",
+   "transform_3d": {
+    "position": [
+     51.0,
+     110.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/giant-hand.png#fist",
+     "size": [
+      8,
+      6
+     ],
+     "offset": [
+      0.0,
+      1.2
+     ],
+     "layer": 6,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "feels": {
+       "frames": [
+        "feels"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "fist": {
+       "frames": [
+        "fist"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "flat": {
+       "frames": [
+        "flat"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "open": {
+       "frames": [
+        "open"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "fist",
+     "speed": 1
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.68,
+      0.36,
+      1
+     ],
+     "intensity": 0,
+     "radius": 7,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      0.0
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    },
+    "sindri.script": {
+     "source": "scripts/giant.decay",
+     "script": "GiantHand",
+     "properties": {
+      "side": 1
+     }
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-shard.png",
+     "rate": 0,
+     "max": 90,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 9,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 150,
+     "shape": "box",
+     "shape_size": [
+      6,
+      0.6
+     ],
+     "gravity": [
+      0,
+      -18
+     ],
+     "drag": 0.5,
+     "size": 0.4,
+     "size_end": 0.12,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.85,
+       0.96,
+       1,
+       1
+      ],
+      [
+       0.5,
+       0.75,
+       0.95,
+       0.9
+      ],
+      [
+       0.3,
+       0.5,
+       0.8,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      -1.2
+     ]
+    }
+   }
+  },
+  {
+   "id": "giant-palm-1",
+   "name": "giant-palm-1",
+   "transform_3d": {
+    "position": [
+     51.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/giant-palm.png",
+     "size": [
+      8,
+      4
+     ],
+     "offset": [
+      0.0,
+      -1.55
+     ],
+     "layer": 2,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    "sindri.tags": {
+     "tags": [
+      "ledge"
+     ]
+    },
+    "sindri.physics2d.collider": {
+     "pieces": [
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
+         3.5,
+         0.15
+        ]
+       },
+       "offset": [
+        0,
+        0
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 16,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      }
+     ]
+    },
+    "sindri.physics2d.one_way": {
+     "normal": [
+      0,
+      1
+     ],
+     "angle": 0.7853982
+    },
+    "sindri.physics2d.rigid_body": {
+     "kind": "kinematic_velocity",
+     "pose": {
+      "position": [
+       0,
+       0
+      ],
+      "rotation": 0
+     },
+     "linear_velocity": [
+      0,
+      0
+     ],
+     "angular_velocity": 0,
+     "gravity_scale": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "lock_rotation": true,
+     "continuous_collision": false
+    },
+    "sindri.script": {
+     "source": "scripts/giant.decay",
+     "script": "GiantPalm",
+     "properties": {
+      "side": 1
+     }
+    }
+   }
+  },
+  {
+   "id": "giant-ice-0",
+   "name": "giant-ice-0",
+   "transform_3d": {
+    "position": [
+     51.0,
+     104.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/giant-ice.png",
+     "size": [
+      1.5,
+      2.5
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/giant.decay",
+     "script": "GiantIce",
+     "properties": {}
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-shard.png",
+     "rate": 0,
+     "max": 40,
+     "lifetime": 0.6,
+     "lifetime_spread": 0.4,
+     "speed": 6,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -14
+     ],
+     "drag": 1.5,
+     "size": 0.35,
+     "size_end": 0.1,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.85,
+       0.96,
+       1,
+       1
+      ],
+      [
+       0.5,
+       0.75,
+       0.95,
+       0.9
+      ],
+      [
+       0.3,
+       0.5,
+       0.8,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "giant-ice-1",
+   "name": "giant-ice-1",
+   "transform_3d": {
+    "position": [
+     51.0,
+     104.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/giant-ice.png",
+     "size": [
+      1.5,
+      2.5
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/giant.decay",
+     "script": "GiantIce",
+     "properties": {}
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-shard.png",
+     "rate": 0,
+     "max": 40,
+     "lifetime": 0.6,
+     "lifetime_spread": 0.4,
+     "speed": 6,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -14
+     ],
+     "drag": 1.5,
+     "size": 0.35,
+     "size_end": 0.1,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.85,
+       0.96,
+       1,
+       1
+      ],
+      [
+       0.5,
+       0.75,
+       0.95,
+       0.9
+      ],
+      [
+       0.3,
+       0.5,
+       0.8,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "giant-ice-2",
+   "name": "giant-ice-2",
+   "transform_3d": {
+    "position": [
+     51.0,
+     104.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/giant-ice.png",
+     "size": [
+      1.5,
+      2.5
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/giant.decay",
+     "script": "GiantIce",
+     "properties": {}
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-shard.png",
+     "rate": 0,
+     "max": 40,
+     "lifetime": 0.6,
+     "lifetime_spread": 0.4,
+     "speed": 6,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -14
+     ],
+     "drag": 1.5,
+     "size": 0.35,
+     "size_end": 0.1,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.85,
+       0.96,
+       1,
+       1
+      ],
+      [
+       0.5,
+       0.75,
+       0.95,
+       0.9
+      ],
+      [
+       0.3,
+       0.5,
+       0.8,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "giant-ice-3",
+   "name": "giant-ice-3",
+   "transform_3d": {
+    "position": [
+     51.0,
+     104.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/giant-ice.png",
+     "size": [
+      1.5,
+      2.5
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/giant.decay",
+     "script": "GiantIce",
+     "properties": {}
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-shard.png",
+     "rate": 0,
+     "max": 40,
+     "lifetime": 0.6,
+     "lifetime_spread": 0.4,
+     "speed": 6,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -14
+     ],
+     "drag": 1.5,
+     "size": 0.35,
+     "size_end": 0.1,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.85,
+       0.96,
+       1,
+       1
+      ],
+      [
+       0.5,
+       0.75,
+       0.95,
+       0.9
+      ],
+      [
+       0.3,
+       0.5,
+       0.8,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  {
    "id": "hearth",
    "name": "hearth",
    "transform_3d": {

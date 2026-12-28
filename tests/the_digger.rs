@@ -110,8 +110,8 @@ fn answer(run: &Run, jumped: &mut u32) -> Pad {
 }
 
 /// Until it is warm, or for so many seconds, and how often it had the better of it.
-fn fight(run: &mut Run, seconds: u32) -> (u32, f32) {
-    let (mut hurts, mut was, mut jumped, mut held) = (0, false, 0, 0u32);
+fn fight(run: &mut Run, seconds: u32) -> (f32, f32) {
+    let (mut jumped, mut held) = (0, 0u32);
     for step in 0..seconds * 60 {
         let mut pad = answer(run, &mut jumped);
         // A button is let go of between.
@@ -119,17 +119,18 @@ fn fight(run: &mut Run, seconds: u32) -> (u32, f32) {
         pad.flare = held % 24 == 1;
         run.hold(pad);
         run.advance();
-        let hurt = run.shared("hurts") > 0.5;
-        hurts += u32::from(hurt && !was);
-        was = hurt;
         if run.flag("warmed_digger") {
             run.hold(Pad::default());
-            return (hurts, f32::from(u16::try_from(step).unwrap()) / 60.0);
+            return (
+                run.shared("hurts"),
+                f32::from(u16::try_from(step).unwrap()) / 60.0,
+            );
         }
     }
     panic!(
-        "warmed {} after {seconds} s, hurt {hurts}",
-        digger(run, "warm")
+        "warmed {} after {seconds} s, hurt {}",
+        digger(run, "warm"),
+        run.shared("hurts")
     );
 }
 
@@ -143,7 +144,7 @@ fn it_takes_the_spade_and_gives_it_back_once_it_is_warm() {
     let (hurts, seconds) = fight(&mut run, 150);
     println!("{seconds} s, hurt {hurts}");
     assert!(seconds > 25.0, "that was over in {seconds}");
-    assert!(hurts <= 4, "{hurts}");
+    assert!(hurts <= 4.0, "{hurts}");
     run.wait(5.0);
     assert!((run.position(spade)[1] - was).abs() < 0.3);
     // And there is nothing between the hare and it.

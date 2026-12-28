@@ -18,6 +18,7 @@
 //   warmed_quilt, quilt_apart     the quilt under Hearthwick; and it has come apart
 //   belts_on, been_swallowed,     the stoker of the works: the lever is down, it has had the hare
 //   stoker_lit, warmed_stoker     for its dinner, all of it is alight, and it knows
+//   warmed_giant                  what holds up the lake; and its hand is a way up from the bottom
 //   warmed_digger                 what listens under the Buried Wood
 //   warmed_snowman                what the children made; and the coal it had, which is in the flare now
 //   kindled_flare
@@ -175,6 +176,7 @@ shared fn play_song(song: number) {
     if song == 27.0 { Audio.loop("audio/story-strung.ogg", 0.6); }
     if song == 28.0 { Audio.loop("audio/story-across.ogg", 0.65); }
     if song == 29.0 { Audio.loop("audio/story-buried.ogg", 0.6); }
+    if song == 30.0 { Audio.loop("audio/story-holds.ogg", 0.7); }
     if song == 18.0 { Audio.loop("audio/story-ashes.ogg", 0.6); }
 }
 
