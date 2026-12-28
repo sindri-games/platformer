@@ -77,9 +77,10 @@ def bindings():
         {"name": "run", "kind": "axis", "bindings": [axis("key.ArrowLeft", "key.ArrowRight"), axis("key.A", "key.D"), "gamepad.axis.left_x", axis("gamepad.dpad_left", "gamepad.dpad_right")]},
         {"name": "look", "kind": "axis", "bindings": [axis("key.ArrowDown", "key.ArrowUp"), axis("key.S", "key.W"), axis("gamepad.dpad_down", "gamepad.dpad_up"), axis("gamepad.axis.left_y", "gamepad.dpad_up")]},
         {"name": "jump", "kind": "button", "bindings": ["key.Space", "key.Z", "key.K", "gamepad.south"]},
-        {"name": "dash", "kind": "button", "bindings": ["key.X", "key.J", "key.ShiftLeft", "key.ShiftRight", "gamepad.right_trigger", "gamepad.right_bumper"]},
+        {"name": "dash", "kind": "button", "bindings": ["key.X", "key.J", "key.ShiftLeft", "key.ShiftRight", "gamepad.right_trigger"]},
         {"name": "flare", "kind": "button", "bindings": ["key.C", "key.L", "gamepad.west"]},
         {"name": "lantern", "kind": "button", "bindings": ["key.V", "key.I", "gamepad.east", "gamepad.left_trigger"]},
+        {"name": "hook", "kind": "button", "bindings": ["key.E", "key.U", "gamepad.right_bumper"]},
         {"name": "back", "kind": "button", "bindings": ["key.Escape", "key.P", "gamepad.start"]},
         {"name": "map", "kind": "button", "bindings": ["key.M", "key.Tab", "gamepad.select"]},
     ]}}
@@ -283,7 +284,7 @@ def thumb_pads():
         picture("stick-ring", "disc", 0.42, 0.42, -1.3, -0.56, layer=96, off=True, tint=[0.8, 0.85, 1, 0.45]),
         picture("stick-knob", "knob", 0.18, 0.18, -1.3, -0.56, layer=97, off=True, tint=[1, 0.95, 0.85, 0.8]),
     ]
-    for name, icon, x, y, size in (("pad-jump", "jump", -0.27, 0.27, 0.38), ("pad-dash", "dash", -0.67, 0.38, 0.32), ("pad-flare", "flare", -0.33, 0.67, 0.3), ("pad-lantern", "lantern", -0.7, 0.74, 0.26)):
+    for name, icon, x, y, size in (("pad-jump", "jump", -0.27, 0.27, 0.38), ("pad-dash", "dash", -0.67, 0.38, 0.32), ("pad-flare", "flare", -0.33, 0.67, 0.3), ("pad-lantern", "lantern", -0.7, 0.74, 0.26), ("pad-hook", "hook", -1.02, 0.22, 0.28)):
         out.append(thing(name, {"sindri.ui.image": {"texture": "textures/disc.png", "anchor": "bottom_right", "layer": 96, "tint": [1, 0.55, 0.3, 0.55]},
                                 "sindri.ui.button": {"label": icon.title(), "autofocus": False, "disabled": False}}, x, y, size, size, off=True))
         out.append(picture(f"{name}-icon", f"icon-{icon}", size * 0.5, size * 0.5, x, y, "bottom_right", 97, off=True))

@@ -62,7 +62,8 @@ script Lamp {
         this.flare = 1.0;
         Save.set_flag(this.key, true);
         Animation.play(this.entity, "lit");
-        Audio.play("audio/lamp.wav", 0.4);
+        // There are a good many of them: it is only a wick, taking.
+        Audio.play("audio/wick.wav", 0.16);
         Effects.emit(this.entity, 9.0);
     }
 }

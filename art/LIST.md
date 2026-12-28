@@ -296,6 +296,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | hud-lantern | 12×16 | 1 | shape | every area | **by hand**  |
 | icon-dash | 24×24 | 1 | shape | every area | white: it is tinted |
 | icon-flare | 24×24 | 1 | shape | every area | white: it is tinted |
+| icon-hook | 24×24 | 1 | shape | every area | white: it is tinted |
 | icon-jump | 24×24 | 1 | shape | every area | white: it is tinted |
 | icon-lantern | 24×24 | 1 | shape | every area | white: it is tinted |
 | icon-map | 24×24 | 1 | shape | every area | white: it is tinted |
@@ -478,20 +479,10 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | speck-spark | 8×8 | 1 | shape | every area | tinted by what lets it go |
 | stitch | 20×20 | 1 | frames | The Undercroft | **by hand**  |
 | strung-18-0 | 236×109 | 1 | frames | The Gorge |  |
-| strung-18-1 | 220×101 | 1 | frames | The Gorge |  |
-| strung-18-10 | 92×162 | 1 | frames | The Gorge |  |
-| strung-18-11 | 252×109 | 1 | frames | The Gorge |  |
-| strung-18-12 | 252×153 | 1 | frames | The Gorge |  |
-| strung-18-13 | 92×144 | 1 | frames | The Gorge |  |
-| strung-18-14 | 284×69 | 1 | frames | The Gorge |  |
-| strung-18-2 | 140×156 | 1 | frames | The Gorge |  |
-| strung-18-3 | 284×105 | 1 | frames | The Gorge |  |
-| strung-18-4 | 92×226 | 1 | frames | The Gorge |  |
-| strung-18-5 | 108×128 | 1 | frames | The Gorge |  |
-| strung-18-6 | 108×64 | 1 | frames | The Gorge |  |
-| strung-18-7 | 476×110 | 1 | frames | The Gorge |  |
-| strung-18-8 | 31×144 | 1 | frames | The Gorge |  |
-| strung-18-9 | 204×65 | 1 | frames | The Gorge |  |
+| strung-18-1 | 284×105 | 1 | frames | The Gorge |  |
+| strung-18-2 | 108×64 | 1 | frames | The Gorge |  |
+| strung-18-3 | 92×162 | 1 | frames | The Gorge |  |
+| strung-18-4 | 252×109 | 1 | frames | The Gorge |  |
 | thin-ice | 48×12 | 1 | size | First Frost, Glass Hollow, The Long Drip, The Last Hearth, 4 more | **by hand**  |
 | tip | 48×36 | 1 | frames | Cold Works | **by hand**  |
 | toadstool | 24×16 | 1 | frames | The Icebound Mill, Where It Lay | **by hand**  |

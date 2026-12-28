@@ -1029,6 +1029,9 @@ def icon(kind):
     elif kind == "lantern":
         rows = ["....##....", "...#..#...", "..######..", ".########.", ".#......#.", ".#..#...#.", ".#..##..#.", ".#.####.#.", ".#.####.#.", ".#..##..#.", ".########.", "..######.."]
         paste(image, picture(rows, {"#": w}), 7, 6)
+    elif kind == "hook":
+        rows = ["..#####..", ".#######.", "###...###", "##.....##", "##.....##"] + [".......##"] * 9
+        paste(image, picture(rows, {"#": w}), 7, 5)
     elif kind == "pause":
         rect(image, 7, 5, 3, 14, w)
         rect(image, 14, 5, 3, 14, w)
@@ -1223,7 +1226,7 @@ def everything(levels, fonts):
     grey = ember[..., :3].mean(axis=-1, keepdims=True) * 0.3
     ember[..., :3] = np.round(grey + np.array([22, 24, 52])).astype(np.uint8)
     out["ember-out"] = ember
-    for kind in ("jump", "dash", "flare", "lantern", "pause", "map"):
+    for kind in ("jump", "dash", "flare", "lantern", "hook", "pause", "map"):
         out[f"icon-{kind}"] = icon(kind)
     return out, sheets
 

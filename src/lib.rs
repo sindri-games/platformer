@@ -213,6 +213,7 @@ impl Run {
         self.key(Key::X, pad.dash);
         self.key(Key::C, pad.flare);
         self.key(Key::V, pad.lantern);
+        self.key(Key::E, pad.hook);
     }
 
     /// Pushes the left stick of a pad, right and up being one, as hands would.

@@ -300,6 +300,16 @@ script Gathered {
         this.sprite.shader_params.z = 0.0;
         this.home = this.transform.position.y;
         this.transform.position.y = -400.0;
+        // They have not gone anywhere since; and whoever has been found since has come too.
+        if !Save.flag("over", false) { return; }
+        comes();
+        this.since = 60.0;
+    }
+
+    fn comes() {
+        if this.keepsake >= 0.0 && !Save.flag(saved("keep", this.keepsake), false) { return; }
+        this.transform.position.y = this.home;
+        this.since = 0.0;
     }
 
     fn update(dt: number) {
@@ -311,9 +321,6 @@ script Gathered {
     }
 
     on HearthLit(last) {
-        if !last { return; }
-        if this.keepsake >= 0.0 && !Save.flag(saved("keep", this.keepsake), false) { return; }
-        this.transform.position.y = this.home;
-        this.since = 0.0;
+        if last { comes(); }
     }
 }

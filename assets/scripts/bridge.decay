@@ -107,9 +107,6 @@ script Bridge {
     @export let left: number = 0.0;
     @export let right: number = 0.0;
     @export let floor_y: number = 0.0;
-    @export let road: number = 0.0;
-    @export let road_x: number = 0.0;
-    @export let road_y: number = 0.0;
     var xs: List<number> = [];
     var ys: List<number> = [];
     var old_x: List<number> = [];
@@ -127,7 +124,6 @@ script Bridge {
     var next_wave: number = 0.0;
     var next_grab: number = 0.0;
     var high: number = 0.0;
-    var stood: number = 0.0;
     var up: number = 0.0;
     var hit: bool = false;
     // What number its hand is, among all there is to swing from.
@@ -260,7 +256,7 @@ script Bridge {
             carry(lerp(this.from_x, other_side(), k), lerp(this.from_y, this.floor_y, k * k));
             if k >= 1.0 { reaches_it(); }
         } else {
-            mended(before, dt);
+            mended(before);
         }
     }
 
@@ -537,28 +533,13 @@ script Bridge {
         begin("mended");
     }
 
-    // Everything it ever lost comes back up to it; and it knows the way.
-    fn mended(before: number, dt: number) {
+    // Everything it ever lost comes back up to it. It lies there and is a bridge
+    // for as long as anybody is about. After that it knows the way home.
+    fn mended(before: number) {
         let t = this.since;
-        carry(other_side(), this.floor_y + this.up);
-        if this.doing == "mended" {
-            this.up = 0.0;
-            for i in 0..6 { if before < 0.8 + i * 0.3 && t >= 0.8 + i * 0.3 { Audio.play("audio/step-wood-" + (i % 2.0).fixed(0) + ".wav", 0.5); } }
-            if before < 2.6 && t >= 2.6 { Hud.on(World.find("hud")).own_song(); }
-            if t > 3.0 && Hare.on(World.find("hare")).decked && abs(Run.x - middle()) < 11.0 && !Run.out { this.stood += dt; } else { this.stood = 0.0; }
-            if this.stood > 0.5 {
-                Audio.play("audio/creak.wav", 0.8);
-                begin("carries");
-            }
-        } else {
-            Run.shake = max(Run.shake, 0.06);
-            this.up = 9.0 * eases(t / 3.2) * min(1.0, t / 1.4);
-            for at in [0.8, 1.6, 2.3] { if before < at && t >= at { Audio.play("audio/creak.wav", 0.5); } }
-            if t >= 2.7 && !Run.leaving {
-                Save.set_flag("carried_up", true);
-                leave_for(this.road, this.road_x, this.road_y, 0.0, 0.0);
-            }
-        }
+        carry(other_side(), this.floor_y);
+        for i in 0..6 { if before < 0.8 + i * 0.3 && t >= 0.8 + i * 0.3 { Audio.play("audio/step-wood-" + (i % 2.0).fixed(0) + ".wav", 0.5); } }
+        if before < 2.6 && t >= 2.6 { Hud.on(World.find("hud")).own_song(); }
     }
 
     // --- How it hangs -----------------------------------------------------------
@@ -582,7 +563,7 @@ script Bridge {
         let free = !this.held && this.doing != "aims" && this.doing != "flies" && this.doing != "tries" && this.doing != "reaches";
         for turn in 0..7 {
             this.xs[0.0] = this_side();
-            this.ys[0.0] = this.floor_y + this.up * lifted();
+            this.ys[0.0] = this.floor_y;
             if !free {
                 this.xs[last] = Span.hand_x;
                 this.ys[last] = Span.hand_y;
@@ -602,7 +583,6 @@ script Bridge {
         if free { carry(this.xs[last], this.ys[last]); }
     }
 
-    fn lifted() -> number { if this.doing == "carries" { return 1.0; } else { return 0.0; } }
 }
 
 // One of its boards, and the rope along it. It is where the bridge has it.
@@ -738,6 +718,23 @@ script LaidBridge {
         Audio.play("audio/boards.wav", 0.4);
         Effects.emit(this.entity, 18.0);
         Save.set_flag("laid_bridge", true);
+    }
+}
+
+// A piece of itself, hung somewhere to see if it would hold. It takes them all
+// back once it is whole.
+script Practised {
+    var shown: number = 1.0;
+
+    fn start() {
+        if Save.flag("warmed_bridge", false) { this.shown = 0.0; }
+        this.sprite.tint.a = this.shown;
+    }
+
+    fn update(dt: number) {
+        if this.shown <= 0.0 || Span.part < 4.0 { return; }
+        this.shown = max(0.0, this.shown - dt * 0.8);
+        this.sprite.tint.a = this.shown;
     }
 }
 

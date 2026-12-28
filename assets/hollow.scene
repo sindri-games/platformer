@@ -4110,8 +4110,7 @@
         "key.J",
         "key.ShiftLeft",
         "key.ShiftRight",
-        "gamepad.right_trigger",
-        "gamepad.right_bumper"
+        "gamepad.right_trigger"
        ]
       },
       {
@@ -4131,6 +4130,15 @@
         "key.I",
         "gamepad.east",
         "gamepad.left_trigger"
+       ]
+      },
+      {
+       "name": "hook",
+       "kind": "button",
+       "bindings": [
+        "key.E",
+        "key.U",
+        "gamepad.right_bumper"
        ]
       },
       {
@@ -22164,6 +22172,83 @@
    "components": {
     "sindri.ui.image": {
      "texture": "textures/icon-lantern.png",
+     "anchor": "bottom_right",
+     "layer": 97,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "disabled": true
+  },
+  {
+   "id": "pad-hook",
+   "name": "pad-hook",
+   "transform_3d": {
+    "position": [
+     -1.02,
+     0.22,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     0.28,
+     0.28,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.image": {
+     "texture": "textures/disc.png",
+     "anchor": "bottom_right",
+     "layer": 96,
+     "tint": [
+      1,
+      0.55,
+      0.3,
+      0.55
+     ]
+    },
+    "sindri.ui.button": {
+     "label": "Hook",
+     "autofocus": false,
+     "disabled": false
+    }
+   },
+   "disabled": true
+  },
+  {
+   "id": "pad-hook-icon",
+   "name": "pad-hook-icon",
+   "transform_3d": {
+    "position": [
+     -1.02,
+     0.22,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     0.14,
+     0.14,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.image": {
+     "texture": "textures/icon-hook.png",
      "anchor": "bottom_right",
      "layer": 97,
      "tint": [

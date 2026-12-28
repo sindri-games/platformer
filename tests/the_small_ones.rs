@@ -27,6 +27,7 @@ const STILL: Pad = Pad {
     dash: false,
     flare: false,
     lantern: false,
+    hook: false,
 };
 
 fn there(area: &str, x: f64, floor: f64) -> Run {

@@ -300,8 +300,8 @@ def pictures(levels):
                  "swing-lamp": (np.concatenate([swing_lamp(False), swing_lamp(True)], axis=1), ["dead", "lit"])}
 
 
-def bridge(level, road):
-    """All that is left of it, across the widest part; and where the road is, for when it goes home."""
+def bridge(level):
+    """All that is left of it, across the widest part; and on the road again, once it has gone home."""
     out = []
     for i, (x, y, wide) in enumerate(level.mended):
         out.append(thing(f"laid-{i}", {**sprite(f"laid-{wide}.png", wide, 40 * PX, 1), "sindri.physics2d.collider": {"pieces": [box(0, -LEDGE_THICK / 2, wide - 0.02, LEDGE_THICK, LEDGE_BIT)]}, **one_way(), "sindri.tags": {"tags": ["ledge"]},
@@ -312,8 +312,7 @@ def bridge(level, road):
     cold, middle = (0.5, 0.78, 1.0), (left + right) / 2
     cloth = dict(color_transform={"multiply": [1, 1, 1, 1], "offset": [0, 0, 0, 0]})
     splinters = flecks("speck-puff", max=60, speed=6, lifetime=0.8, shape_size=[0.6, 0.6], gravity=[0, -16], size=0.26, size_end=0.14, colors=[[0.62, 0.45, 0.42, 1], [0.35, 0.25, 0.3, 0]])
-    home = next(piece for piece in road.mended if piece[2] == max(p[2] for p in road.mended))
-    out.append(thing("bridge", script("bridge", "Bridge", left=left, right=right, floor_y=y, road=road.number, road_x=home[0] + home[2] / 2, road_y=home[1] + 0.43), middle, y))
+    out.append(thing("bridge", script("bridge", "Bridge", left=left, right=right, floor_y=y), middle, y))
     for i in range(23):
         out.append(thing(f"board-{i}", {**sprite("bridge-board.png#board", 28 * PX, 32 * PX, 2, **cloth), **clips("board", board=(["board"], 1), rope=(["rope"], 1)), **splinters, **script("bridge", "BridgeBoard", number=i)}, middle, y))
     out += [thing("bridge-hand", {**sprite("bridge-hand.png#fist", 3.5, 3.5, 7, ox=0.4), **clips("fist", fist=(["fist"], 1), open=(["open"], 1)), **light(cold, 0.3, 6), **splinters, **script("bridge", "BridgeHand")}, right, y),
@@ -332,7 +331,7 @@ def pieces(level):
         out.append(thing(f"line-{i}", sprite(f"line-{level.number}-{i}.png", image.shape[1] * PX, image.shape[0] * PX, -5), *at))
     for i, piece in enumerate(level.strung):
         image, at = strung(*piece)
-        out.append(thing(f"strung-{i}", sprite(f"strung-{level.number}-{i}.png", image.shape[1] * PX, image.shape[0] * PX, -5), *at))
+        out.append(thing(f"strung-{i}", sprite(f"strung-{level.number}-{i}.png", image.shape[1] * PX, image.shape[0] * PX, -5, tint=[1, 1, 1, 1]) | script("bridge", "Practised"), *at))
     for i, (x, y, tall) in enumerate(level.reaches):
         out.append(thing(f"reaches-{i}", {**sprite(f"loose-end-{tall}.png", 20 * PX, tall, -2, oy=-tall / 2), **script("bridge", "Reaches", long=tall, phase=i * 0.37)}, x, y))
     return out

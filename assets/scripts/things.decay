@@ -614,10 +614,13 @@ script Hearth {
     var lit: bool = false;
     var near: bool = false;
     var flare: number = 0.0;
+    // Come home to already: it is a fire like any other then.
+    var over: bool = false;
 
     fn start() {
         if !Save.flag(this.key, false) { return; }
         this.lit = true;
+        this.over = Save.flag("over", false);
         Animation.play(this.entity, "lit");
     }
 
@@ -638,7 +641,7 @@ script Hearth {
         if !this.lit && !this.last && they_would_come() {
             blaze();
             Keeping.on(World.find("vigil")).begin();
-        } else if !this.lit || this.last {
+        } else if !this.lit || this.last && !this.over {
             light_up();
         }
         rest_at(p.x, p.y - 0.06);

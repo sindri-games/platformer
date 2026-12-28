@@ -11,6 +11,7 @@ const STILL: Pad = Pad {
     dash: false,
     flare: false,
     lantern: false,
+    hook: false,
 };
 const LANTERN: Pad = Pad {
     lantern: true,
