@@ -21,11 +21,6 @@
 //   CORNER        a head that clips a corner slides round it
 //   LEDGE         feet that just miss a ledge are lifted onto it
 const RUN: number = 8.0;
-// Along an open road it finds its stride: so much faster, after so long at it, and
-// how long that takes to come. It is only for getting somewhere: a jump has none of it.
-const STRIDE: number = 1.42;
-const STRIDE_AFTER: number = 0.9;
-const STRIDE_COMES: number = 0.7;
 const GROUND_ACCEL: number = 95.0;
 const GROUND_TURN: number = 150.0;
 const GROUND_STOP: number = 80.0;
@@ -149,8 +144,6 @@ script Hare {
     var facing: number = 1.0;
     var grounded: bool = false;
     var on_ledge: bool = false;
-    // How long it has been running one way, with nothing in it.
-    var ran_for: number = 0.0;
     var coyote: number = 0.0;
     var was_reading: bool = false;
     var held: bool = false;
@@ -1005,12 +998,7 @@ script Hare {
     }
 
     fn run_and_fall(x: number, holding: bool, dt: number) {
-        // Whatever was recorded was recorded without it.
-        if this.grounded && x != 0.0 && x * this.vx > RUN - 0.6 && !Small.asleep && !Run.fought { this.ran_for = min(this.ran_for + dt, STRIDE_AFTER + STRIDE_COMES); }
-        else if !this.grounded && x != 0.0 { this.ran_for = max(0.0, this.ran_for - dt * 0.6); }
-        else { this.ran_for = 0.0; }
-        var target: number = x * RUN;
-        if this.grounded { target *= 1.0 + (STRIDE - 1.0) * clamp((this.ran_for - STRIDE_AFTER) / STRIDE_COMES, 0.0, 1.0); }
+        let target = x * RUN;
         var rate: number = AIR_ACCEL;
         if abs(this.vx) > RUN && x * this.vx >= 0.0 {
             rate = AIR_OVER;
