@@ -90,7 +90,7 @@ fn a_jump_is_enough_and_the_post_comes_up_short() {
         x: -1,
         ..Pad::default()
     });
-    run.wait(5.0);
+    run.wait(6.0);
     assert!(run.hare()[0] < 100.0 && run.shared("hurts") < 0.5);
 }
 
