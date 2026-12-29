@@ -26,6 +26,10 @@ script Hud {
     // The keeper's house is not named. Coming out of it is, and is the title.
     @export let named: bool = true;
 
+    // How far the cold has come in, and where its heart is between two beats.
+    var cold: number = 0.0;
+    var beats: number = 0.0;
+
     var chime: number = 0.0;
     var chime_left: number = 0.0;
     var shown_warmth: number = -1.0;
@@ -90,8 +94,31 @@ script Hud {
         }
     }
 
+    // With one left it is nearly out: the frost comes in from the edges, and what is
+    // heard is its heart. With two, out of a good many, there is only a little of it.
+    fn grows_cold(dt: number) {
+        var to: number = 0.0;
+        if Run.warmth <= 2.0 && Run.warmth_most >= 5.0 { to = 0.35; }
+        if Run.warmth <= 1.0 { to = 1.0; }
+        if Run.warmth >= Run.warmth_most || Ashes.flame || Run.home || Run.leaving { to = 0.0; }
+        this.cold += clamp(to - this.cold, -dt * 1.6, dt * 1.1);
+        let was = this.beats;
+        this.beats = (this.beats + dt / 1.05) % 1.0;
+        if this.cold > 0.6 && !Run.out && !Run.reading {
+            if this.beats < was { Audio.play("audio/thud.wav", 0.5); }
+            if was < 0.24 && this.beats >= 0.24 { Audio.play("audio/thud.wav", 0.3); }
+        }
+        let beat = exp(-this.beats * 5.0) + 0.6 * exp(-abs(this.beats - 0.26) * 14.0);
+        let edge = World.find("frost-edge");
+        // In from outside the screen, and a little further with each beat.
+        let near = 1.42 - this.cold * 0.34 - beat * this.cold * 0.04;
+        edge.transform.scale = Vec3((Viewport.aspect * 2.0 + 0.02) * near, 2.02 * near, 1.0);
+        edge.ui_image.tint = Color(1.0, 1.0, 1.0, this.cold * (0.6 + beat * 0.22));
+    }
+
     fn update(dt: number) {
         frame_page();
+        grows_cold(dt);
         if Run.leaving {
             darken(min(1.0, this.dark + dt * 4.0));
             if this.dark >= 1.0 {

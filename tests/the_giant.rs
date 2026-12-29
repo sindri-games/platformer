@@ -280,6 +280,63 @@ fn slab(run: &Run, i: usize) -> f32 {
 }
 
 #[test]
+fn a_hand_that_is_warm_does_not_come_again() {
+    let mut run = in_the_drip(39.5, 77.43, &FIRES);
+    let mut plays = Plays {
+        jumping: 0,
+        rest: 0,
+        second: false,
+        was: 0.0,
+    };
+    let (mut warm, mut lifted, mut other) = ([None::<u32>; 2], false, false);
+    for step in 0..60 * 200u32 {
+        let now = part(&run);
+        let pad = if giant(&run, "catching") > 0.5 || step < 60 * 5 {
+            Pad::default()
+        } else if now == 1 {
+            knees(&run, &mut plays, step)
+        } else if warm.iter().all(Option::is_none) {
+            hands(&run, &mut plays, step)
+        } else {
+            // One is enough: only out of the way of the other from here.
+            let mut pad = Pad {
+                x: out_of_it(&run, 39.5).unwrap_or(0),
+                ..Pad::default()
+            };
+            if (run.hare()[0] - 39.5).abs() > 3.4 {
+                pad = plays.to(&run, 39.5, 77.43);
+            }
+            pad
+        };
+        run.hold(pad);
+        run.advance();
+        for (side, warm) in warm.iter_mut().enumerate() {
+            let doing = giant(&run, &format!("doing_{side}"));
+            if let Some(since) = *warm {
+                // It lies there, and goes; and after that it is only ever away.
+                assert!(
+                    !(0.5..=7.5).contains(&doing) || step - since < 20,
+                    "{side} does {doing}, {} s after",
+                    (step - since) / 60
+                );
+                lifted |= doing < 0.5;
+                other |= lifted && giant(&run, &format!("doing_{}", 1 - side)) > 0.5;
+                if other && step - since > 60 * 20 {
+                    assert!(now == 2, "it went on with one hand cold");
+                    return;
+                }
+            } else if giant(&run, &format!("warm_{side}")) > 2.9 {
+                *warm = Some(step);
+            }
+        }
+    }
+    panic!(
+        "part {}: {warm:?}, lifted {lifted}, other {other}",
+        part(&run)
+    );
+}
+
+#[test]
 fn what_it_held_can_be_stood_on_and_got_through_both_ways() {
     let mut before = FIRES.to_vec();
     before.push("warmed_giant");
@@ -348,6 +405,46 @@ fn whoever_falls_is_caught_and_put_back() {
     assert!(lowest < 63.0, "it never fell: {lowest}");
     assert!(lowest > 45.0, "nobody caught it: {lowest}");
     assert!(run.hare()[1] > 69.0, "it is at {:?}", run.hare());
+}
+
+/// Down the side of a pillar, holding on to it all the way: that is falling too. (On
+/// the left of the right one the hand is there before the rock is.)
+#[test]
+fn whoever_slides_down_a_wall_is_caught_as_well() {
+    let mut slid = Vec::new();
+    for (knee, floor, out, far) in [
+        (39.5, 77.43, 1i8, 0.62),
+        (39.5, 77.43, -1, 0.62),
+        (62.8, 70.43, 1, 0.7),
+    ] {
+        let mut run = in_the_drip(knee, floor, &FIRES);
+        run.wait(4.5);
+        let push = |x| Pad {
+            x,
+            ..Pad::default()
+        };
+        run.hold(push(out));
+        run.wait(far);
+        let (mut lowest, mut clung, mut caught) = (100.0f32, 0, false);
+        for _ in 0..60 * 9 {
+            // Back against the rock, and still at it all the way up.
+            caught |= giant(&run, "catching") > 0.5;
+            let up = caught && f64::from(run.hare()[1]) > floor - 0.5;
+            run.hold(push(if up { 0 } else { -out }));
+            run.advance();
+            lowest = lowest.min(run.hare()[1]);
+            clung += u32::from((run.shared("vy") + 3.0).abs() < 0.2);
+        }
+        slid.push((knee, out, lowest, clung, run.hare()));
+    }
+    println!("{slid:?}");
+    for (knee, out, lowest, clung, hare) in &slid {
+        assert!(
+            *lowest < 63.0 && *clung > 10,
+            "{knee} {out} did not slide: {slid:?}"
+        );
+        assert!(hare[1] > 69.0, "{knee} {out} was left there: {slid:?}");
+    }
 }
 
 #[test]

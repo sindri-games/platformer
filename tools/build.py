@@ -64,7 +64,7 @@ def one_area(level):
 
 def area_pictures(hands, all_levels, only=None):
     """Every area's ground and houses, cut up small enough for any phone, and the skies."""
-    out = {"mountain": land.colossus(), "eye": land.eye(), "vignette": land.vignette(), "looming": land.looming(), "cloud": land.cloud()}
+    out = {"mountain": land.colossus(), "eye": land.eye(), "vignette": land.vignette(), "frost-edge": land.frost_edge(), "looming": land.looming(), "cloud": land.cloud()}
     out.update({"heave": land.heave(level) for level in all_levels if any(s.get("heaves") for s in level.slabs)})
     side = land.CHUNK * land.TILE
     all_levels = [level for level in all_levels if only in (None, level.slug)]
@@ -131,7 +131,8 @@ def make(only=None):
         paths[f"site/home/art/{name}.png"] = paths[f"loading/{name}.png"]
     # And the page about it, `site/home/`: the lamp road, and who stood there.
     for name in ("logo", "lamp", *(f"snowfield-{layer}" for layer in ("sky", "far", "mid", "near")), *(f"shade-{who}" for who in ("lamplighter", "walk-hand", "child-wave", "couple", "watcher"))):
-        paths[f"site/home/art/{name}.png"] = pictures[name]
+        if name in pictures:  # not all of them are, with only one area
+            paths[f"site/home/art/{name}.png"] = pictures[name]
     return paths, words
 
 

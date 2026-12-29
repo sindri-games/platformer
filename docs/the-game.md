@@ -19,6 +19,9 @@ for the dash, which goes straight through, and does nothing at all to what is al
 Touching ice spikes, cold water or a foe costs warmth. Every three hearts is one
 more warmth.
 
+With one warmth left the frost comes in from the edges of what can be seen, and its
+heart is heard. With two, out of five or more, there is a little of it.
+
 The hare carries its fire in a lantern, and it is what mends it: stand still and
 hold the lantern, and a bar of it goes for one warmth. An ember thrown from it, once
 that is found, costs a bar as well, and goes a long way: far enough to light what no
@@ -125,9 +128,12 @@ ice of the lake began to give it got in under it and held it up, so that nobody
 would fall through, and nobody has told it since that they have gone. It wakes for
 a hare on one of its knees, once five of the seven are lit. It is not cross: it
 feels for what is hot with a hand as big as a house, and shivers, and pieces of the
-lake come down. Its knees are warmed first, then its hands while they lie there,
+lake come down. Its knees are warmed first, and when one is, the rock that grew over
+that leg breaks off it all the way down to the water, and there is only the leg, with
+the warmth running in it. Then its hands, while they lie there: one that is warm right
+through lies open for a moment, goes, and does not come again,
 and then it holds them out, one up as the other goes down, and they are the way to
-its heart. Whoever falls is caught, because that is all it has ever done. In the end
+its heart. Whoever falls is caught, down a wall as well, because that is all it has ever done. In the end
 it puts the lake down, and sits, and there is daylight where it stood. The floor of the lake
 comes down in pieces: some lodge between the pillars, some float at the bottom, and one
 it keeps on its shoulders. All of them are ledges, and shut nothing off. And its hand goes up and down between the bottom
