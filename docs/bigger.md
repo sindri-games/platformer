@@ -11,6 +11,13 @@ as small as one screen. The labyrinth is in how the rooms join: several doors to
 ways that come round to a room from another side, doors that open from one side only, and
 two rooms that turn out to be next to each other. The map draws each once it has been in.
 
+**The way on is often down.** Up on top there are hills, too steep or too icy to get up yet,
+and the way past them is through what is under them. The hill is seen from the first day,
+with something on it worth getting to, and it is plain what is wrong with it: a face of
+ice, a cornice that hangs out over the way up. Later there is a power for it, and then
+the top is the quick way, and has its own things to find. So the walk along the top is
+broken up without anything being moved on the map.
+
 Not everything is to be small. Big open places are wanted as well, and are bigger for
 coming out into from small ones. What a place is decides it: a village is houses, a
 factory is halls and shafts, a lake is wide open.
