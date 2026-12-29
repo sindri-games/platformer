@@ -218,20 +218,21 @@ fn the_first_time_it_only_comes_along() {
     let [stood, _] = place(&run, "snowman");
     run.wait(3.0);
     assert!((place(&run, "snowman")[0] - stood).abs() < 0.01, "it moved");
-    // Off along the road; and it goes no further than that.
-    look(&mut run, 1);
-    while run.hare()[0] < RIGHT + 4.0 {
+    // Off past it, the way there is no crag; and it goes no further than that.
+    for _ in 0..600 {
         run.hold(Pad {
-            x: 1,
-            jump: run.hare()[0] > RIGHT - 2.0,
+            x: -1,
             ..Pad::default()
         });
         run.advance();
+        if run.hare()[0] < LEFT - 4.0 {
+            break;
+        }
     }
     run.hold(Pad::default());
-    assert!(run.hare()[0] > RIGHT + 2.0, "{:?}", run.hare());
+    assert!(run.hare()[0] < LEFT - 2.0, "{:?}", run.hare());
     run.wait(3.0);
-    assert!(place(&run, "snowman")[0] < RIGHT);
+    assert!(place(&run, "snowman")[0] >= LEFT);
     assert!(run.shared("hurts") < 0.5 && company(&run, "part") < 0.5);
 }
 

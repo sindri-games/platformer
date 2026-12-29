@@ -49,7 +49,7 @@ UNDER = ("caves", "works", "undercroft", "lake", "gorge", "buried")  # no sky, a
 # It is to be seen from the south until it gets up, and from the north after.
 MOUNTAIN = {
     "keeper": dict(at_x=330, wide=15, low=-1.6),
-    "road": dict(at_x=440, wide=30, low=0.2, nears=(127, 198, 296)),
+    "road": dict(at_x=440, wide=30, low=0.2, nears=(127, 236, 296)),
     "bells": dict(at_x=1000, wide=44, low=1.5, walks=-96, tint=[0.20, 0.42, 0.40, 1]),
     "wick": dict(at_x=400, wide=38, low=1.0, nears=(58, 118, 176), tint=[0.86, 0.78, 1, 1]),
     "watch": dict(at_x=236, wide=46, low=1.6, head=(451 - 368) / 16, tint=[0.92, 0.88, 1, 1]),

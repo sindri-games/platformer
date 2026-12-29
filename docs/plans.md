@@ -15,6 +15,8 @@ be made deeper is in [bigger.md](bigger.md). Take a thing out of here once it is
 - Climbing up is half the fun: do not carry the hare up for nothing.
 - The hare runs at one speed. It only goes faster or slower by something the player does,
   so that a jump that has been learnt stays learnt.
+- Few names of places begin with "The": only the Gorge, the Crossing, the Long Watch and
+  the Last Hearth.
 - Nothing is a straight line, and no walk is long and empty.
 - A boss is an experience: unlike the others, fair, hard, told by how it stands. It
   must be plain when a part of it is done, and when all of it is. It is warmed, never
@@ -47,11 +49,11 @@ be made deeper is in [bigger.md](bigger.md). Take a thing out of here once it is
    at. Snow comes off the roofs of Hearthwick when the mountain takes a step.
 3. Hearthwick as a labyrinth of rooms: houses, attics, cellars and lanes that join up in ways
    nobody expects.
-4. Hills on the Lamp Road, as in `bigger.md`: the first between the shaft that is hopped up
-   and the ladder well, so that the first way along is through the cellars. The
-   snowman, the brazier and the cart are up there now: what the opening needs has to be
-   moved to where it is come by, and the rest is for later. This is instead of
-   cutting the road down. The recorded ways along it have to be found again.
+4. More on the hilltop of the Lamp Road, which is shut until there are claws: the
+   snowman and the cart are up there, and it could do with something nobody expects.
+   Whoever gets up there has the dash by now, so the snowman no longer only follows at
+   first, unseen, as it did for whoever came without. It should have that again: once
+   along the hilltop with it behind, before there is a fight.
 5. The Cold Works, and then the Bell Wood, as in `bigger.md`.
 
 ## New places
