@@ -26,7 +26,7 @@ fn from_outside_they_are_shut_and_inside_there_is_only_the_one() {
     run.wait(0.6);
     assert!((run.board("Cell.now")).abs() < 0.01, "in the store");
     let wall = run.position(run.find("wall-0").unwrap());
-    assert!(wall[0] + 60.0 < run.hare()[0] as f32 && wall[0] + 60.0 > 188.0);
+    assert!(wall[0] + 60.0 < run.hare()[0] && wall[0] + 60.0 > 188.0);
 }
 
 #[test]
