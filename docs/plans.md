@@ -1,0 +1,100 @@
+# Plans
+
+What has been decided and is not built yet, and the rules it is held to. **It gives
+the whole game away.** What is built is in [the-game.md](the-game.md); how areas are to
+be made deeper is in [bigger.md](bigger.md). Take a thing out of here once it is built.
+
+## What it is held to
+
+- Big, beautiful and haunting. The story is told by what can be looked at: no
+  subtitles. Only gates, ice and bars may say why they will not open, and there are
+  short hints for the controls.
+- There is always a reason to be seen for why a way is shut. No dreams.
+- Creepy means that a thing knows the hare is there, and something about it is wrong.
+  It is not to be explained.
+- Climbing up is half the fun: do not carry the hare up for nothing.
+- Nothing is a straight line, and no walk is long and empty.
+- A boss is an experience: unlike the others, fair, hard, told by how it stands. It
+  must be plain when a part of it is done, and when all of it is. It is warmed, never
+  killed. Simple drawings until it plays right; the good ones after that.
+- Attacks must be seen to hit.
+- No money and no shop. Old saves need not be kept working.
+- The mountain's eyes stay as they are.
+- The spoiler map is brought up to date with every change to the world.
+
+## What is true in it
+
+- The mountain loved the fires, and slept beside them. People thought the fires drew
+  it, and put them out. It was only cold. It has kept what the winter took.
+- The keeper held a little hare up to her fire, and it climbed in.
+- What is frozen froze doing something it loved.
+- There are people still alive, by the sea.
+- The White is what is left when nobody remembers.
+- The giant got in under the ice so that nobody would fall through. The two pillars
+  in the Long Drip are its shins.
+- The digger is a mole that dug up to the children with the tin spade, and has been
+  listening ever since.
+- Three children made the snowman. Everybody went on, and nobody told it. It only
+  moves when it is not looked at.
+- The lamplighter and the ringer are each "he".
+
+## Next
+
+1. Hear how the cellars and the chase play before more is built like them.
+2. The Lamp Road: a lamp goes dark behind the hare, once, and not while it is looked
+   at. Snow comes off the roofs of Hearthwick when the mountain takes a step.
+3. Hearthwick as a labyrinth: houses, attics, cellars and lanes that join up in ways
+   nobody expects.
+4. The flat of the Lamp Road cut down, and the Schoolhouse off the way through, so that
+   it is found later. Everything east of the cut moves with it: `at` in the levels,
+   and the recorded routes. Keep it a change of its own.
+5. The Cold Works, and then the Bell Wood, as in `bigger.md`.
+
+## New places
+
+- **The Core.** Under Where It Lay, to the right of the Cold Works. It is played the
+  other way round: there is too much fire, and it has to be spent, and the cold
+  pockets are where to rest. The way in is a bed of deep blue old ice in Where It Lay,
+  which opens after the seven fires and with the great flare. There is a hearth at the
+  bottom, the way back up is on the hot wind, and what is found is the mountain's own
+  ember.
+- **The Harbour**, and the people by the sea.
+- **Under the Mountain**, where The White is.
+- The Glasshouse, the Low Seam and the Salt Road become sections of what there is.
+
+## Powers and bosses
+
+- Powers to come: the Kite, and Held Breath.
+- Small bosses: the Weathercock, the Scarecrow, the Soup Kettle, the Counting Clock,
+  the Ice Saw, the Pit Pony. Big: the Great Bell, the Gardener, the Ferry. The
+  greatest: the Last Cart, the Harbour Light, The White. They need not all be made.
+
+## To find
+
+- 24 patches, 40 household fires to light, about 70 hidden places, and a magpie.
+- Hearthwick fills up and changes as its fires are lit.
+- A shelf for the keepsakes. A book of the thawed: who was warmed, and what they loved.
+- More that can be kindled further.
+- More for the flame: places to go as nothing but fire, and perhaps secrets high up
+  that only it can reach, such as a star that is a lit window, or an old lamp hung far
+  too high. Perhaps, later, going out as the flame on purpose, from a fire. Neither
+  of these two is decided.
+
+## How it ends
+
+- Three endings.
+- Near the end, the fire scene in Hearthwick once more, with every fire lit, and
+  nobody blows it out.
+
+## Things that are not right yet
+
+- Hints are cut off on a phone held upright, and the workshop menu is too wide there.
+- The title shows its buttons for a frame under the loading picture.
+- Something carried upwards is stopped if it grazes a wall. That one is the engine's.
+
+## Drawing still wanted
+
+- The hearth on the loading screen, the giant's bare leg (`giant-shin`), the frost at
+  the edge of the screen, and the skid, rail and millstones of the chase.
+- A better trailer when the game is nearer done, with longer shots of the bosses and
+  music made for it.
