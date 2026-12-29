@@ -1,6 +1,8 @@
 """That one area turns into the next, and does not just stop."""
 
+import json
 import unittest
+from pathlib import Path
 
 import numpy as np
 
@@ -29,6 +31,12 @@ class WaysOut(unittest.TestCase):
         for slug, level in LEVELS.items():
             with self.subTest(area=slug):
                 self.assertEqual(level.bare_sides(), [])
+
+    def test_nobody_sees_the_ground_stop_at_the_top(self):
+        for level in levels.every():
+            scene = json.loads((Path(__file__).resolve().parent.parent / "assets" / f"{level.slug}.scene").read_text())
+            camera = next(e for e in scene["entities"] if e["id"] == "camera")
+            self.assertLessEqual(camera["components"]["sindri.camera.behavior"]["confine"]["max"][1], level.height, level.name)
 
     def test_open_sky_is_open_from_both_sides(self):
         for slug, level in LEVELS.items():
