@@ -310,12 +310,12 @@ fn a_hand_that_is_warm_does_not_come_again() {
         };
         run.hold(pad);
         run.advance();
-        for side in 0..2 {
+        for (side, warm) in warm.iter_mut().enumerate() {
             let doing = giant(&run, &format!("doing_{side}"));
-            if let Some(since) = warm[side] {
+            if let Some(since) = *warm {
                 // It lies there, and goes; and after that it is only ever away.
                 assert!(
-                    doing > 7.5 || doing < 0.5 || step - since < 20,
+                    !(0.5..=7.5).contains(&doing) || step - since < 20,
                     "{side} does {doing}, {} s after",
                     (step - since) / 60
                 );
@@ -326,7 +326,7 @@ fn a_hand_that_is_warm_does_not_come_again() {
                     return;
                 }
             } else if giant(&run, &format!("warm_{side}")) > 2.9 {
-                warm[side] = Some(step);
+                *warm = Some(step);
             }
         }
     }
@@ -429,7 +429,7 @@ fn whoever_slides_down_a_wall_is_caught_as_well() {
         for _ in 0..60 * 9 {
             // Back against the rock, and still at it all the way up.
             caught |= giant(&run, "catching") > 0.5;
-            let up = caught && run.hare()[1] > floor as f32 - 0.5;
+            let up = caught && f64::from(run.hare()[1]) > floor - 0.5;
             run.hold(push(if up { 0 } else { -out }));
             run.advance();
             lowest = lowest.min(run.hare()[1]);
