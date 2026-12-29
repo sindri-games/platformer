@@ -128,7 +128,9 @@ feels for what is hot with a hand as big as a house, and shivers, and pieces of 
 lake come down. Its knees are warmed first, then its hands while they lie there,
 and then it holds them out, one up as the other goes down, and they are the way to
 its heart. Whoever falls is caught, because that is all it has ever done. In the end
-it puts the lake down, and sits; and its hand goes up and down between the bottom
+it puts the lake down, and sits, and there is daylight where it stood. The floor of the lake
+comes down in pieces: some lodge between the pillars, some float at the bottom, and one
+it keeps on its shoulders. All of them are ledges, and shut nothing off. And its hand goes up and down between the bottom
 of the drip and the top of it for whoever wants to.
 
 The last of it is the mountain itself, which is climbed while it sleeps. It

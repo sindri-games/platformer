@@ -8,6 +8,10 @@ use tinderfoot::sim::{Found, Pad};
 const FIRES: [&str; 5] = ["hearth_2", "hearth_3", "hearth_4", "hearth_5", "hearth_6"];
 
 fn in_the_drip(x: f64, y: f64, before: &[&str]) -> Run {
+    on_the_way_up(x, y, 0.0, before)
+}
+
+fn on_the_way_up(x: f64, y: f64, vy: f64, before: &[&str]) -> Run {
     let found = Found {
         flare: true,
         dash: true,
@@ -17,7 +21,7 @@ fn in_the_drip(x: f64, y: f64, before: &[&str]) -> Run {
         coat: true,
         ..Found::default()
     };
-    let mut run = Run::open_area("drip", [x, y, 0.0, 0.0], found).unwrap();
+    let mut run = Run::open_area("drip", [x, y, 0.0, vy], found).unwrap();
     run.saved_before(&[("hearts", SaveValue::Number(24.0))]);
     for flag in before {
         run.saved_before(&[(flag, SaveValue::Flag(true))]);
@@ -247,6 +251,12 @@ fn it_is_warmed_from_the_knees_up_and_puts_the_lake_down() {
             );
             assert!(step > 60 * 45, "over in {}", step / 60);
             assert!(hurts <= 5.0, "{hurts}");
+            // And what it held is down, with the hare still on its feet.
+            run.wait(8.0);
+            for (i, rest) in RESTS.iter().enumerate() {
+                assert!((slab(&run, i) - rest).abs() < 0.4, "{i}: {}", slab(&run, i));
+            }
+            assert!(run.shared("out") < 0.5 && run.hare()[1] > 14.0);
             return;
         }
     }
@@ -260,6 +270,64 @@ fn it_is_warmed_from_the_knees_up_and_puts_the_lake_down() {
         giant(&run, "warm_1"),
         giant(&run, "warm")
     );
+}
+
+/// Where each piece of the floor of the lake comes to lie.
+const RESTS: [f32; 10] = [64.0, 55.0, 52.0, 92.5, 91.5, 41.0, 14.4, 14.4, 14.4, 97.6];
+
+fn slab(run: &Run, i: usize) -> f32 {
+    run.position(run.find(&format!("giant-slab-{i}")).unwrap())[1]
+}
+
+#[test]
+fn what_it_held_can_be_stood_on_and_got_through_both_ways() {
+    let mut before = FIRES.to_vec();
+    before.push("warmed_giant");
+    for (x, top) in [
+        (51.6f32, 64.0f32),
+        (71.0, 55.0),
+        (32.6, 52.0),
+        (68.0, 92.5),
+        (34.5, 91.5),
+        (51.6, 41.0),
+        (45.0, 97.6),
+    ] {
+        let mut run = in_the_drip(f64::from(x), f64::from(top) + 1.5, &before);
+        run.wait(1.5);
+        let stands = run.hare()[1];
+        assert!((stands - top - 0.43).abs() < 0.3, "{x} {top}: {stands}");
+        // Down through it,
+        run.hold(Pad {
+            y: -1,
+            ..Pad::default()
+        });
+        run.wait(0.1);
+        run.hold(Pad {
+            y: -1,
+            jump: true,
+            ..Pad::default()
+        });
+        run.wait(0.3);
+        assert!(run.hare()[1] < top - 0.5, "{x} {top}: {}", run.hare()[1]);
+        // and up through it.
+        let mut run = on_the_way_up(f64::from(x), f64::from(top) - 1.2, 16.0, &before);
+        run.wait(1.5);
+        assert!(
+            (run.hare()[1] - stands).abs() < 0.3,
+            "{x} {top}: only {}",
+            run.hare()[1]
+        );
+    }
+    // And there is something to stand on where there was only water.
+    for x in [21.6, 30.0, 51.6] {
+        let mut run = in_the_drip(x, 16.0, &before);
+        run.wait(4.0);
+        assert!(
+            run.hare()[1] > 14.0 && run.shared("hurts") < 0.5,
+            "{x}: {:?}",
+            run.hare()
+        );
+    }
 }
 
 #[test]

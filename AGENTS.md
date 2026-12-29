@@ -82,6 +82,8 @@ spoilers and nothing technical in it, but keep its counts, controls and pictures
   `levels/drip.txt`, the hands and what falls are told by the script, and only
   `GiantPalm` can be stood on. A picture of any of it may be anything that keeps to
   those places. Whoever drops is caught, never lost, and it has no other way to end it.
+  `SLABS` in `tools/giant.py` is what comes down after it: ledges and never ground, so
+  that nothing in the area can be shut off by them, and out of the way of the hand.
 - **Loose earth is ground, but for a hare with the spade.** `:` in `levels/*.txt`.
   A dash into it does not end until the hare is out: `dig` in `hare.decay` and in
   `src/sim.rs`, and `Loose` in `buried.decay` lets go of it for as long as the hare
