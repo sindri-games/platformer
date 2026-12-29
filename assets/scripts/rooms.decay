@@ -1,0 +1,92 @@
+// Rooms. What is dug out under a place, or built in it, is not looked into from
+// outside, and from inside there is nothing to be seen but the room. Going from one to
+// the next it is dark for a moment. The ground does not know about any of this.
+state Cell {
+    // Which the hare is in, or none of them, and how long since it came in.
+    var now: number = -1.0;
+    var since: number = 9.0;
+    var left: number = 0.0;
+    var right: number = 0.0;
+    var bottom: number = 0.0;
+    var top: number = 0.0;
+}
+
+// So much of the walls, of the roof and of the floor belongs to the room.
+const WALL: number = 1.0;
+const ROOF: number = 0.6;
+const FLOOR: number = 0.8;
+const HALF: number = 60.0;
+
+// Where the camera may be, to see nothing past the room; in the middle of a small one.
+shared fn kept_in(at: number, low: number, high: number, half: number) -> number {
+    if high - low < half * 2.0 { return (low + high) * 0.5; }
+    return clamp(at, low + half, high - half);
+}
+
+// One of them, by its middle. It is its own cover, for whoever is not in it.
+script Room {
+    @export let index: number = 0.0;
+    @export let half_w: number = 1.0;
+    @export let half_h: number = 1.0;
+    @export let size: number = 13.0;
+
+    fn within(more: number) -> bool {
+        let p = this.transform.position;
+        return abs(Run.x - p.x) < this.half_w + more && abs(Run.y + 0.4 - p.y) < this.half_h + more;
+    }
+
+    fn update(dt: number) {
+        if Cell.now == this.index && !within(0.4) { Cell.now = -1.0; }
+        if Cell.now < 0.0 && within(0.0) {
+            Cell.now = this.index;
+            let p = this.transform.position;
+            Cell.left = p.x - this.half_w - WALL;
+            Cell.right = p.x + this.half_w + WALL;
+            Cell.bottom = p.y - this.half_h - FLOOR;
+            Cell.top = p.y + this.half_h + ROOF;
+        }
+        if Cell.now == this.index {
+            Run.view = this.size;
+            Run.view_up_to = 0.0;
+            Run.view_until = Run.clock + 0.1;
+            this.entity.sprite.tint.a = 0.0;
+        } else { this.entity.sprite.tint.a = 1.0; }
+    }
+}
+
+// The dark round the one the hare is in. It comes after all of them.
+script Walls {
+    var was: number = -1.0;
+
+    fn start() {
+        Cell.now = -1.0;
+        Cell.since = 9.0;
+        this.was = -2.0;
+    }
+
+    fn update(dt: number) {
+        Cell.since += dt;
+        if Cell.now == this.was { return; }
+        // Whoever comes to the place in one of them has had the dark already.
+        if this.was > -2.0 { Hud.on(World.find("hud")).darken(1.0); }
+        this.was = Cell.now;
+        Cell.since = 0.0;
+        Run.cut = true;
+        if Cell.now < 0.0 {
+            for side in 0..4 { put(side, 0.0, -900.0); }
+            return;
+        }
+        let x = (Cell.left + Cell.right) * 0.5;
+        let y = (Cell.bottom + Cell.top) * 0.5;
+        put(0.0, Cell.left - HALF, y);
+        put(1.0, Cell.right + HALF, y);
+        put(2.0, x, Cell.bottom - HALF);
+        put(3.0, x, Cell.top + HALF);
+    }
+
+    fn put(side: number, x: number, y: number) {
+        let wall = World.find("wall-" + side.fixed(0));
+        wall.transform.position.x = x;
+        wall.transform.position.y = y;
+    }
+}

@@ -15,9 +15,10 @@ Not everything is to be small. Big open places are wanted as well, and are bigge
 coming out into from small ones. What a place is decides it: a village is houses, a
 factory is halls and shafts, a lake is wide open.
 
-The cellars under the Lamp Road were built before this was said, and are still one space
-with tunnels in it. They are to be the first that is made over into rooms: the store, the
-low way, the ladder well and the oil cellar, with a door between each.
+The cellars under the Lamp Road are the first of it: eight rooms, two of them only to be
+found through a hatch. A room is a `chamber` in the area's file, laid over ground that is
+dug as ever, so the recorded ways through are not touched by it. A secret one is a chamber
+behind something that breaks: from outside it is only more rock.
 
 What a section is held to:
 
@@ -33,7 +34,7 @@ What a section is held to:
 In this order:
 
 1. **The Lamp Road.** The lamplighter's cellars, under it: the store, the ladder well
-   and the oil cellar behind the ice, which comes up by the Bell Wood. *Built.* Then
+   and the oil cellar behind the ice, which comes up by the Bell Wood. *Built, in rooms.* Then
    the crowns of the trees; and the flat of the road cut down, which moves all there
    is to the east of it.
 2. **Hearthwick.** Houses, attics and the lanes behind them.
