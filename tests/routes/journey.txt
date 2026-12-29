@@ -2,7 +2,7 @@
 // See `Visit` in src/solver.rs; the numbers are tiles.
 // From waking to the watch, with nothing but a jump. The gifts here are keepsakes.
 keeper from start: 47,16 12,27 gift 51,38 87,41 exit:road
-road from keeper: 58,12 98,11 124,12 gift 192,24 278,31 306,39 338,47 exit:bells
+road from keeper: 58,12 98,11 124,12 gift 194,8 235,8 238,25 278,31 306,39 338,47 exit:bells
 bells from road: gift 70,38 110,46 155,24 exit:school
 school from bells: 38,30 exit:wick
 wick from school: 61,20 gift:0 50,42 81,29 gift:1 120,18 128,29 gift:2 154,66 164,34 207,34 exit:still
@@ -119,3 +119,5 @@ undercroft from buried with dash claws spark hook: 5,36 24,8
 keeper from road with dash claws spark hook burrow: 42,3 28,1 25,1 42,3 71,34
 // The lamplighter's cellars, through the ice and out by the wood.
 road from keeper with dash: 198,2 226,2 235,8 317,13 308,2 339,9 339,21 339,30
+// And up on the hill at last, with something to hold on by.
+road from keeper with dash claws: 124,12 168,24 177,40 205,24

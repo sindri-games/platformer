@@ -47,11 +47,8 @@ be made deeper is in [bigger.md](bigger.md). Take a thing out of here once it is
    at. Snow comes off the roofs of Hearthwick when the mountain takes a step.
 3. Hearthwick as a labyrinth of rooms: houses, attics, cellars and lanes that join up in ways
    nobody expects.
-4. Hills on the Lamp Road, as in `bigger.md`: the first between the shaft that is hopped up
-   and the ladder well, so that the first way along is through the cellars. The
-   snowman, the brazier and the cart are up there now: what the opening needs has to be
-   moved to where it is come by, and the rest is for later. This is instead of
-   cutting the road down. The recorded ways along it have to be found again.
+4. More on the hilltop of the Lamp Road, which is shut until there are claws: the
+   snowman and the cart are up there, and it could do with something nobody expects.
 5. The Cold Works, and then the Bell Wood, as in `bigger.md`.
 
 ## New places
