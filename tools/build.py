@@ -23,6 +23,7 @@ import areas
 import art
 import buried
 import digger
+import dog
 import giant
 import eyes
 import forgotten
@@ -106,6 +107,7 @@ def make(only=None):
     documents = {**pages.all_pages(all_levels), **{level.slug: areas.area_scene(level, all_levels) for level in all_levels}}
     grids = {name: grid(name, names) for name, names in sheets.items()}
     pictures["hud-cinder"] = pictures["cinder"][:, :12]
+    pictures.update(dog.timber())
     taken = hand.take(pictures, sheets, grids, documents, BORDERS, partly=only is not None)
     if "cinder" in taken and "hud-cinder" not in taken:
         pictures["hud-cinder"] = pictures["cinder"][:, : pictures["cinder"].shape[1] // grids["cinder"][0]]

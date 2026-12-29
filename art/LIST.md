@@ -457,7 +457,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | lamp-chain-15.0 | 8×240 | 1 | frames | The Bell Wood |  |
 | lamp-chain-16.0 | 8×256 | 1 | frames | The Long Drip, The Bell Wood |  |
 | lamp-chain-18.0 | 8×288 | 1 | frames | The Gorge |  |
-| lamp-chain-4.0 | 8×64 | 1 | frames | The Long Drip |  |
+| lamp-chain-4.0 | 8×64 | 1 | frames | The Long Drip, The Icebound Mill |  |
 | lamp-chain-6.0 | 8×96 | 1 | frames | The Gorge |  |
 | ledge-buried | 48×12 | 1 | size | The Buried Wood | **by hand**  |
 | ledge-caves | 48×12 | 1 | size | Glass Hollow, The Long Drip, The Undercroft, Still Water, 1 more | **by hand**  |
@@ -486,6 +486,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | mill-alight | 176×216 | 1 | frames | The Icebound Mill | **by hand** comes with mill-house |
 | mill-house | 176×216 | 1 | frames | The Icebound Mill | **by hand** comes with mill-alight |
 | mill-wheel | 152×152 | 1 | frames | The Icebound Mill | **by hand** comes with wheel-ice |
+| millstone | 32×32 | 1 | frames | The Icebound Mill |  |
 | mountain | 736×432 | 1 | size | First Frost, The Crossing, The Icebound Mill, The Keeper's House, 4 more, the map page, the pause page, the settings page | **by hand** its eyes open at 438,200 and 464,200 |
 | needle | 10×24 | 1 | frames | The Undercroft | **by hand**  |
 | needle-big | 14×100 | 1 | frames | The Undercroft | **by hand**  |
@@ -563,6 +564,9 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | vine-3 | 24×48 | 1 | frames | The Buried Wood | **by hand**  |
 | vine-5 | 24×80 | 1 | frames | The Buried Wood | **by hand**  |
 | wheel-ice | 152×152 | 1 | frames | The Icebound Mill | **by hand** comes with mill-wheel |
+| yard-rail | 128×16 | 1 | frames | The Icebound Mill |  |
+| yard-skid | 80×16 | 1 | frames | The Icebound Mill |  |
+| yard-stop | 32×64 | 1 | frames | The Icebound Mill |  |
 
 ## The ground
 
