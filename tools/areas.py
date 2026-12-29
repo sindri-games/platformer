@@ -999,6 +999,13 @@ def zones(level):
     for i, v in enumerate(level.views):
         x, y, a, b = v["box"]
         out.append(thing(f"view-{i}", script("sights", "View", half_w=a / 2, half_h=b / 2, size=v["size"], up=v["up"]), x + a / 2, y + b / 2))
+    dark = [0.0021, 0.0033, 0.0232, 1]
+    for i, c in enumerate(level.chambers):
+        x, y, a, b = c["box"]
+        out.append(thing(f"chamber-{i}", {**sprite("white.png", a, b, 44, unlit=True, tint=dark), **script("rooms", "Room", index=i, half_w=a / 2, half_h=b / 2, size=c["size"])}, x + a / 2, y + b / 2))
+    if level.chambers:
+        out.append(thing("walls", script("rooms", "Walls")))
+        out += [thing(f"wall-{i}", sprite("white.png", 120, 120, 45 + i, unlit=True, tint=[0, 0, 0.002, 1]), 0, -900) for i in range(4)]
     if level.finale:
         # The valley, by night, once there is somewhere to see it from.
         out.append(thing("valley", script("sights", "Mountain", at_x=level.finale[0], low=0)))
