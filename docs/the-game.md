@@ -16,6 +16,10 @@ frost, lights lamps and braziers from a way off, and, aimed below at something,
 throws the hare back up. Ice only steams at it: that is
 for the dash, which goes straight through, and does nothing at all to what is alive.
 
+Running one way on the level for a second, the hare finds its stride and goes faster
+by two fifths, until it stops or turns. Not while something with a name is up: those
+are as hard as they were.
+
 Touching ice spikes, cold water or a foe costs warmth. Every three hearts is one
 more warmth.
 
@@ -122,6 +126,11 @@ one of them says hush, and they blow it out, all of them, as they did once befor
 What stands behind them when they have gone is somebody nobody remembers. A flare
 is enough to know one of them again, once it has reached and has nothing left. The
 tall one wants the last of the coals, and bends down to them to get it.
+
+Before it gets up the mountain comes nearer. On the Lamp Road and in Hearthwick, three
+times each, there is one step that is felt and shakes down what is loose, and then
+there is more of it than there was. It is not to be seen from Still Water, where
+something looks up through the ice, once, at who is crossing it.
 
 Anybody who looks can see that the two pillars in the Long Drip are shins. When the
 ice of the lake began to give it got in under it and held it up, so that nobody

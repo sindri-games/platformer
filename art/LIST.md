@@ -102,7 +102,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | dog | 64×48 | 24 × 3: 72 of them, named in assets/textures | frames | The Icebound Mill, The Last Hearth, Hearthwick | **by hand**  |
 | drop | 12×40 | 3 × 1: swell-0, fall-0, stand-0 | frames | The Long Drip | **by hand**  |
 | embers | 56×24 | 7 × 1: cold, lit-0 to 2, blue-0 to 2 | frames | Cold Works | **by hand**  |
-| eye-lids | 96×64 | 6 × 1: lid-0 to 5 | size | The Crossing, The Last Hearth, The Long Watch, the ending page | six frames, from shut to open, of the left one: the other is it turned round |
+| eye-lids | 96×64 | 6 × 1: lid-0 to 5 | size | The Crossing, The Last Hearth, The Long Watch, Still Water, the ending page | six frames, from shut to open, of the left one: the other is it turned round |
 | finch | 26×22 | 7 × 1: sit, peck, doze, fly-0 to 3 | frames | The Crossing, Glass Hollow, The Long Drip, The Icebound Mill, 4 more | **by hand**  |
 | flare | 40×40 | 4 × 1: burn-0 to 3 | frames | every area | **by hand**  |
 | forgotten | 96×96 | 10 × 1: stand-0 to 2, draw-0 to 1, reach-0 to 1, spent-0 to 1, fall-0 | frames | The Crossing, Glass Hollow, The Long Drip, Cold Works, 2 more |  |
@@ -383,8 +383,8 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | earth-19-9 | 128×96 | 1 | frames | The Buried Wood |  |
 | earth-8-0 | 128×64 | 1 | frames | The Keeper's House |  |
 | eye | 48×24 | 1 | size | The Long Watch |  |
-| eye-ball | 96×64 | 1 | size | The Crossing, The Last Hearth, The Long Watch, the ending page | behind the lids |
-| eye-iris | 44×44 | 1 | size | The Crossing, The Last Hearth, The Long Watch, the ending page | it goes about behind the lids, and the hare is put in the middle of it |
+| eye-ball | 96×64 | 1 | size | The Crossing, The Last Hearth, The Long Watch, Still Water, the ending page | behind the lids |
+| eye-iris | 44×44 | 1 | size | The Crossing, The Last Hearth, The Long Watch, Still Water, the ending page | it goes about behind the lids, and the hare is put in the middle of it |
 | frost-run | 28×20 | 1 | frames | Cold Works, The Icebound Mill |  |
 | gate-bar | 44×12 | 1 | frames | Hearthwick | **by hand**  |
 | gate-door | 32×48 | 1 | size | First Frost, Cold Works, The Bell Wood, Hearthwick, 2 more | **by hand**  |
