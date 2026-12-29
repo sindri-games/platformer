@@ -195,9 +195,10 @@ def hanging(x, y, texture, w, h, layer, oy, who, **more):
 def area_scene(level, areas):
     region, w, h, n = level.region, level.width, level.height, level.number
     dug = bool(level.rooms) or region in UNDER or level.slug in ("crossing", "mill")
-    outdoors = h + (0 if region in ("bellwood", *UNDER) or any(e["side"] == "top" for e in level.exits) else 12 if region in ("frostwood", "peak") else 24)
     # The hare is first, so that everything else sees where it is this step.
-    out = [*hare(level), camera([w, outdoors])]
+    # Nothing is seen of what is over the top: the ground stops there, in a line,
+    # and a flame can get that high.
+    out = [*hare(level), camera([w, h])]
     out[-1]["components"]["sindri.camera"]["vertical_size"] = 13
     out += [*world(region), *sky(region, falling=8 if region in UNDER else -12 if dug else 12, behind=SKY.get(level.sky, level.sky), **({"shader": "shaders/beyond.wgsl", "shader_params": [0, 0, 0, 0]} if any(open_ways(level)) else buried.SEASON if region == "buried" else {})), *beyond(level, areas)]  # it does not snow indoors
     out.append(thing("depths", script("sights", "Depths", middle_y=middle_of(level))))

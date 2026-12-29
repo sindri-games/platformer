@@ -1,0 +1,162 @@
+<!-- What a browser shows while the game arrives. The hare is asleep in a cold
+     hearth. The heat comes back into it as the game does, one coal after
+     another lights along the hearthstone, and when everything is here the fire
+     catches and it wakes.
+
+     The pictures beside this are put here by tools/build.py. -->
+<style>
+  #sindri-loading { background: #07070f; }
+  #sindri-loading canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+</style>
+<canvas id="cold-hearth" aria-hidden="true"></canvas>
+<script>
+(() => {
+  const canvas = document.querySelector("#cold-hearth");
+  const g = canvas.getContext("2d");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const COALS = 7;
+  const CATCHES = 1700; // how long the fire has, before the game is shown
+  const DOZE = [20, 21], WAKES = [15, 0, 18]; // frames of the hare
+
+  const pictures = {};
+  const wanted = ["hearth", "fire", "hare", "cold-hare"].map((name) => {
+    const image = new Image();
+    image.src = `{{files}}/${name}.png`;
+    pictures[name] = image;
+    return image.decode();
+  });
+
+  let heat = 0;      // how much of the game is here
+  let shown = 0;     // the same, but never in a jump
+  let caught = null; // when the fire caught
+  sindriLoading.hold();
+  addEventListener("sindri:loading", ({ detail }) => { heat = detail.progress; });
+  addEventListener("sindri:ready", () => {
+    heat = 1;
+    // A picture that never came must not keep anybody from the game.
+    setTimeout(() => sindriLoading.done(), still ? 400 : CATCHES);
+  });
+
+  const flakes = Array.from({ length: 34 }, (_, i) => ({ x: (i * 0.6180339) % 1, y: (i * 0.7548776) % 1, speed: 5 + (i % 5) * 2, sway: i }));
+  const ease = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
+
+  const light = (x, y, reach, strength, colour) => {
+    const glow = g.createRadialGradient(x, y, 0, x, y, reach);
+    glow.addColorStop(0, `rgba(${colour}, ${strength})`);
+    glow.addColorStop(0.45, `rgba(${colour}, ${strength * 0.4})`);
+    glow.addColorStop(1, `rgba(${colour}, 0)`);
+    g.fillStyle = glow;
+    g.fillRect(x - reach, y - reach, reach * 2, reach * 2);
+  };
+
+  let before = performance.now();
+  const draw = (now) => {
+    if (!canvas.isConnected) return;
+    requestAnimationFrame(draw);
+    const t = still ? 0 : now / 1000;
+    const since = Math.min(0.1, (now - before) / 1000);
+    before = now;
+    shown += (heat - shown) * (still ? 1 : 1 - Math.exp(-since * 5));
+    if (caught === null && heat === 1 && shown > 0.985) caught = now;
+    const fire = caught === null ? 0 : still ? 1 : ease((now - caught) / 700);
+
+    // Whole pixels, as many of the screen's to each as leaves room around it.
+    const ratio = devicePixelRatio || 1;
+    const wide = innerWidth * ratio, tall = innerHeight * ratio;
+    const scale = Math.max(1, Math.floor(Math.min(wide / 150, tall / 168)));
+    const w = Math.ceil(wide / scale), h = Math.ceil(tall / scale);
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    canvas.style.width = `${(w * scale) / ratio}px`;
+    canvas.style.height = `${(h * scale) / ratio}px`;
+    g.imageSmoothingEnabled = false;
+
+    const { hearth, fire: flames, hare, "cold-hare": cold } = pictures;
+    const x = Math.round(w / 2), floor = Math.round(h / 2 + 58), left = x - 42;
+    g.globalCompositeOperation = "source-over";
+    g.fillStyle = "#0b0b16";
+    g.fillRect(0, 0, w, h);
+    // The chimney goes on up into the dark: its top two rows of brick again.
+    for (let y = floor - 104 - 20; y > -20; y -= 20) g.drawImage(hearth, 0, 0, 84, 20, left, y, 84, 20);
+    g.drawImage(hearth, left, floor - 104);
+    g.fillStyle = "#15131f";
+    g.fillRect(0, floor, w, h - floor);
+    g.fillStyle = "#231f2e";
+    g.fillRect(0, floor, w, 1);
+    g.fillStyle = "#3a3444";
+    g.fillRect(left - 6, floor, 96, 5);
+    g.fillStyle = "#262231";
+    g.fillRect(left - 6, floor + 4, 96, 1);
+
+    if (fire > 0) {
+      const frame = Math.floor(t * 9) % 4, up = Math.round(40 * fire);
+      g.globalAlpha = Math.min(1, fire * 2);
+      g.drawImage(flames, frame * 48, 0, 48, 40, x - 24, floor - up, 48, up);
+      g.globalAlpha = 1;
+    }
+
+    // Night over all of it, but for what the heat reaches.
+    const beat = still ? 0 : Math.sin(t * 2.1) * 0.5 + Math.sin(t * 5.3) * 0.2;
+    const reach = 34 + 46 * shown + 90 * fire + beat * (2 + 3 * shown);
+    const night = g.createRadialGradient(x, floor - 12, 0, x, floor - 12, Math.max(1, reach));
+    night.addColorStop(0, `rgba(7, 7, 15, ${0.3 * (1 - shown)})`);
+    night.addColorStop(0.55, `rgba(7, 7, 15, ${0.58 - 0.32 * shown - 0.2 * fire})`);
+    night.addColorStop(1, `rgba(7, 7, 15, ${0.86 - 0.22 * fire})`);
+    g.fillStyle = night;
+    g.fillRect(0, 0, w, h);
+
+    // The hare over the night, because it is the light: cold, and warm coming
+    // through it from the feet up.
+    let pose = DOZE[Math.floor(t / 1.1) % 2];
+    if (caught !== null && !still) {
+      const woken = now - caught;
+      pose = woken < 260 ? DOZE[1] : woken < 430 ? WAKES[0] : woken < 1000 ? WAKES[1] : WAKES[2];
+    }
+    g.globalAlpha = 0.55 + 0.45 * shown;
+    g.drawImage(cold, pose * 32, 0, 32, 32, x - 16, floor - 32, 32, 32);
+    g.globalAlpha = ease(shown * 1.05);
+    g.drawImage(hare, pose * 32, 0, 32, 32, x - 16, floor - 32, 32, 32);
+    g.globalAlpha = 1;
+
+    g.globalCompositeOperation = "lighter";
+    light(x, floor - 8, reach * 0.9, 0.05 + 0.2 * shown + 0.16 * fire + beat * 0.02, "255, 122, 40");
+
+    // Seven coals along the stone: how far it has come.
+    for (let i = 0; i < COALS; i += 1) {
+      const lit = ease(shown * COALS - i), cx = x - 30 + i * 10, cy = floor + 12;
+      g.globalCompositeOperation = "source-over";
+      g.fillStyle = "#1d1a28";
+      g.fillRect(cx - 1, cy, 3, 2);
+      if (lit <= 0) continue;
+      const alive = still ? 1 : 0.85 + 0.15 * Math.sin(t * 3 + i * 1.9);
+      g.fillStyle = `rgba(255, 122, 40, ${lit * alive})`;
+      g.fillRect(cx - 1, cy, 3, 2);
+      g.fillStyle = `rgba(255, 214, 122, ${lit * alive})`;
+      g.fillRect(cx, cy, 1, 1);
+      g.globalCompositeOperation = "lighter";
+      light(cx + 0.5, cy + 1, 7, 0.28 * lit * alive, "255, 110, 30");
+    }
+
+    if (!still) {
+      // Snow finds its way in, and does not last near the hearth.
+      g.globalCompositeOperation = "source-over";
+      for (const flake of flakes) {
+        const y = (flake.y * h + t * flake.speed) % h;
+        const fx = (flake.x * w + Math.sin(t * 0.5 + flake.sway) * 7 + w) % w;
+        const near = Math.hypot(fx - x, y - floor + 12) / (reach * 0.8);
+        g.fillStyle = `rgba(196, 208, 240, ${0.34 * Math.min(1, near * near) * (y > floor ? 0.4 : 1)})`;
+        g.fillRect(Math.round(fx), Math.round(y), 1, 1);
+      }
+      // Sparks, more of them the warmer it is.
+      g.globalCompositeOperation = "lighter";
+      const sparks = Math.round(3 * shown + 13 * fire);
+      for (let i = 0; i < sparks; i += 1) {
+        const age = (t * (0.32 + (i % 4) * 0.07) + i * 0.618) % 1;
+        const sx = x + Math.sin(i * 12.9 + age * 4) * (8 + 12 * age);
+        g.fillStyle = `rgba(255, ${190 - 90 * age}, 80, ${(1 - age) * 0.9})`;
+        g.fillRect(Math.round(sx), Math.round(floor - 8 - age * (24 + 34 * fire)), 1, 1);
+      }
+    }
+  };
+  Promise.all(wanted).then(() => requestAnimationFrame(draw), () => {});
+})();
+</script>

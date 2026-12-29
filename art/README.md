@@ -101,3 +101,10 @@ stay blank: that is what is lonely about them. These are for the one night they
 come to the fire and see who is there: `FRONT` and `BEHIND` in `tools/areas.py`
 say who comes, and `shaders/woken.wgsl` lights them from the side the fire is on.
 Greys, as ever, 56 by 66, feet on the bottom edge.
+
+## The loading screen
+
+What a browser shows while the game arrives is `loading/screen.html`: the hare
+asleep in a cold hearth, seven coals lighting one by one, and the fire catching.
+It draws with `prop-hearth-old-bare`, `house-fire`, `hare` and `cold-hare`, which
+`tools/build.py` copies beside it, so a new drawing of any of them is on it too.

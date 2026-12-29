@@ -541,8 +541,8 @@ script Spirit {
         let come = 1.0 - exp(-7.5 * dt);
         Ashes.vx = lerp(Ashes.vx, aim.x * FLIES, come);
         Ashes.vy = lerp(Ashes.vy, aim.y * FLIES, come);
-        // As high as there is anything.
-        if Run.y > this.tall + 0.4 { Ashes.vy = min(Ashes.vy, -2.0); }
+        // As high as there is anything, and never out of the picture.
+        if Run.y > this.tall - 0.8 { Ashes.vy = min(Ashes.vy, -2.0); }
         if abs(aim.x) > 0.2 { this.facing = sign(aim.x); }
         if aim.length < 0.15 { this.still += dt; } else { this.still = 0.0; }
         // A flame is let through whatever is only a ledge.
