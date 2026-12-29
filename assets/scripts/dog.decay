@@ -80,6 +80,7 @@ script Dog {
         Yard.storm = 0.0;
         Yard.swing = HANGS;
         Yard.broken = false;
+        Yard.riding = false;
         Yard.dropped = false;
         if Save.flag("warmed_dog", false) {
             begin("gone");
@@ -129,6 +130,10 @@ script Dog {
 
     fn update(dt: number) {
         if this.doing == "gone" || Run.leaving { return; }
+        if this.doing == "lie" {
+            Haul.on(World.find("skid")).pursue(dt);
+            if Yard.riding { return; }
+        }
         if Blow.hold > 0.0 {
             show();
             return;

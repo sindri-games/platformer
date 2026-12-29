@@ -418,6 +418,12 @@ def the_dog(level):
         # Down, it is in the ground, and behind it.
         out.append(thing(f"rime-{i}", {**nine("ice", wide, tall, -1), "sindri.physics2d.collider": {"pieces": [box(0, 0, wide, tall)]}, **script("dog", "Rime", tall=tall),
                                        **flecks("speck-shard", shape="box", shape_size=[wide, 1], offset=[0, tall / 2 - 0.5], speed=3, gravity=[0, -12], size=0.3, colors=FROST)}, at, y - tall / 2 - 0.02))
+    # The yard post rides the skid. The rail and its stop stay after the run.
+    out += [thing(f"yard-rail-{i}", sprite("yard-rail.png", 8, 1, 2), 16 + i * 8, 31.5) for i in range(16)]
+    out += [thing("yard-stop", sprite("yard-stop.png", 2, 4, 3), 138, 34),
+            thing("skid", {**sprite("yard-skid.png", 5, 1, 4, oy=-0.44), **script("chase", "Haul", yard=post, floor_y=y), **dust}, post, y),
+            thing("millstone", {**sprite("millstone.png", 2, 2, 5, unlit=True), **light((0.55, 0.8, 1), 0.7, 3), **splinters}, 0, -400),
+            thing("stone-chain", sprite("lamp-chain-4.0.png", 0.25, 4, 4), 0, -400)]
     return out
 
 

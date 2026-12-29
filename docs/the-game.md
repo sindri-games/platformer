@@ -56,7 +56,19 @@ stays out in the cold with the hare that was left, and flares get it back.
 Some of what is out there froze while it was still doing what it loved. Nothing
 of that kind is killed: it is warmed through, and afterwards it is somewhere in
 the world, changed. The first is the miller's dog, in the yard of the Icebound
-Mill, still tied to the post he tied it to. The second is the quilt, under Hearthwick, where they all slept in one
+Mill, still tied to the post he tied it to.
+
+The first time, coming up from Still Water, the post comes too. It rides the
+mill skid up beside the ladder and along the high yard. There is no standing
+to fight it here. The grinding stones shake on their hooks, fall and roll
+back. Jump them. By the fire the dog goes clean over the hare and comes the
+other way. Jump it too. A flare makes it draw back for a breath. Caught, the
+hare loses warmth and a few steps, but keeps the last coal. At the striped
+stop the skid can go no further. The dog sits and watches the hare go on to
+the Long Watch. It never runs that way again. Only later, down in the yard,
+can the chain break.
+
+The second is the quilt, under Hearthwick, where they all slept in one
 room the last winter: it never did go round, and it is still trying to. Being
 under it does no harm at once: it is dark, it gets cold, and there is a stitch
 that was never pulled tight. After that it comes apart, and then it sews itself

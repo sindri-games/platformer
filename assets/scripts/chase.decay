@@ -1,0 +1,321 @@
+// The post rides the mill skid. The dog never leaves it, even when the
+// skid runs out of rail. Dog calls this instead of lying in the yard.
+const DECK: number = 32.0;
+const BUFFER: number = 135.0;
+const REACH: number = 142.5;
+const CLEAR: number = 144.0;
+
+script Haul {
+    @export let yard: number = 0.0;
+    @export let floor_y: number = 0.0;
+    var doing: String = "below";
+    var since: number = 0.0;
+    var x: number = 0.0;
+    var up: number = 0.0;
+    var face: number = 1.0;
+    var pose: String = "sit";
+    var spring: number = 0.0;
+    var crossed: bool = false;
+    var next: number = 0.0;
+    var falling: number = -1.0;
+    var heard: number = 0.0;
+    var glow: number = 0.0;
+    var resting: number = 0.0;
+    var clatter: number = 0.0;
+
+    fn begin(doing: String) {
+        this.doing = doing;
+        this.since = 0.0;
+    }
+
+    fn pursue(dt: number) {
+        if this.doing == "below" {
+            // Only the climb from Still Water, or a restart at the top fire.
+            if Small.asleep || Run.can_dash || Run.out || Run.y < 8.0 || (Run.x > 12.0 && Run.y < DECK) || Run.x > 90.0 { return; }
+            if Save.flag("escaped_dog", false) || Save.flag("found_dash", false) || Save.flag("warmed_dog", false) || Save.flag("dog_loose", false) { return; }
+            begin("lift");
+            Yard.riding = true;
+            Yard.deck = this.floor_y;
+            Run.fought = true;
+            play_song(19.0);
+            Audio.play("audio/howl.wav", 0.45);
+        }
+        if Run.out || Run.reading || Run.home || Blow.hold > 0.0 { return; }
+        this.since += dt;
+        this.glow = max(0.0, this.glow - dt * 3.0);
+        if this.doing == "home" || this.doing == "return" {
+            if homeward(dt) { below(); return; }
+        } else if Run.y < 7.0 {
+            Hud.on(World.find("hud")).own_song();
+            below(); return;
+        } else if Run.x < 11.8 || Run.y < DECK {
+            if this.doing != "lift" {
+                begin("lift");
+                hide_stone();
+                play_song(19.0);
+            }
+            // In its own shaft, on the other side of the wall.
+            this.x = 15.4;
+            this.face = -1.0;
+            this.pose = "stand";
+            this.up = 0.0;
+            Yard.deck += clamp(min(DECK, Run.y - 0.6) - Yard.deck, -dt * 11.0, dt * 6.0);
+            Yard.post_x = 13.3;
+            rattle(dt, 0.72);
+        } else {
+            if this.doing == "lift" || this.doing == "caught" { ready(Run.x); }
+            if !Run.fought { score(); }
+            run(dt);
+        }
+        show();
+    }
+
+    fn below() {
+        begin("below");
+        Yard.riding = false;
+        Yard.post_x = this.yard;
+        Yard.deck = this.floor_y;
+        move_post();
+    }
+
+    fn score() {
+        Run.fought = true;
+        if this.crossed { play_song(20.0); } else { play_song(14.0); }
+    }
+
+    fn ready(at: number) {
+        begin("ready");
+        Yard.deck = DECK;
+        this.x = max(14.5, at - 6.0);
+        this.up = 0.0;
+        this.face = 1.0;
+        this.pose = "crouch";
+        this.crossed = at > 78.0;
+        this.resting = 0.0;
+        this.next = 0.0;
+        for place in stones() {
+            if place < at + 5.0 { this.next += 1.0; }
+        }
+        hide_stone();
+        score();
+        Audio.play("audio/growl.wav", 0.6);
+    }
+
+    fn run(dt: number) {
+        if Run.x >= CLEAR {
+            Save.set_flag("escaped_dog", true);
+            begin("home");
+            Run.fought = false;
+            play_song(17.0);
+            Audio.play("audio/clang.wav", 0.75);
+            Effects.emit(this.entity, 22.0);
+            Run.shake = max(Run.shake, 0.48);
+            return;
+        }
+        if this.doing == "ready" {
+            // A full warning even for somebody who walked onto the lift.
+            if this.since >= 1.35 || Run.x - this.x > 8.0 {
+                begin("run");
+                Audio.play("audio/bark.wav", 0.6);
+            }
+        } else if this.doing == "over" {
+            let u = min(1.0, this.since);
+            this.x = lerp(this.spring, 92.5, u);
+            this.up = 5.7 * 4.0 * u * (1.0 - u);
+            if u >= 1.0 {
+                this.face = -1.0;
+                this.pose = "crouch";
+                begin("wait");
+                Audio.play("audio/growl.wav", 0.7);
+                Effects.emit(World.find("dog"), 20.0);
+            }
+        } else if this.doing == "wait" {
+            if this.since > 0.56 && (Run.x >= 83.0 || this.since > 1.6) {
+                begin("back");
+                Audio.play("audio/bark.wav", 0.7);
+            }
+        } else {
+            chase(dt);
+        }
+        // On the way over, the skid passes beneath the dog.
+        var trail: number = -4.0;
+        if this.doing == "over" { trail *= cos(PI * min(1.0, this.since)); }
+        if this.face < 0.0 { trail = 4.0; }
+        let target = clamp(this.x + trail, 13.3, BUFFER);
+        Yard.post_x += clamp(target - Yard.post_x, -dt * 30.0, dt * 30.0);
+        if this.doing == "ready" { Yard.post_x = target; }
+        if stone(dt) { caught(); }
+    }
+
+    fn chase(dt: number) {
+        if this.resting > 0.0 {
+            this.resting -= dt;
+            this.pose = "crouch";
+            return;
+        }
+        if !this.crossed && Run.x >= 74.0 {
+            this.crossed = true;
+            score();
+            begin("over");
+            this.pose = "leap";
+            this.spring = this.x;
+            Audio.play("audio/howl.wav", 0.7);
+            return;
+        }
+        let gap = Run.x - this.x;
+        if this.doing == "back" && gap > 5.0 {
+            this.face = 1.0;
+            begin("run");
+        }
+        if this.doing == "run" {
+            if gap < -1.8 { this.face = -1.0; }
+            if gap > 1.8 { this.face = 1.0; }
+        }
+        if this.doing == "back" && this.x < 72.0 { begin("run"); }
+        this.pose = "run";
+        var speed: number = 8.0;
+        if abs(gap) > 5.0 { speed = 11.0; }
+        if this.x > 126.0 { speed = 9.2; }
+        this.x = clamp(this.x + this.face * speed * dt, 12.0, REACH);
+        rattle(dt, 0.4);
+        if this.x >= REACH {
+            if this.doing != "taut" {
+                begin("taut");
+                Audio.play("audio/chain.wav", 0.5);
+            }
+            this.pose = "rear";
+            if gap < -1.8 { this.face = -1.0; begin("run"); }
+        }
+        // A flare buys a little time. It cannot warm the dog through here.
+        if Run.flares != this.heard && flared(this.x, DECK + 1.0, 1.25, 0.85) {
+            this.heard = Run.flares;
+            this.resting = 0.65;
+            this.glow = 1.0;
+            gives_back(this.x, DECK + 1.0, OF_A_BLOW);
+            Effects.emit(World.find("dog-warmth"), 8.0);
+        } else if abs(Run.x - this.x) < 1.45 && Run.y < DECK + 2.15 && !Run.spared {
+            caught();
+        }
+    }
+
+    fn rattle(dt: number, interval: number) {
+        this.clatter -= dt;
+        if this.clatter <= 0.0 {
+            this.clatter = interval;
+            Audio.play("audio/chain.wav", 0.26);
+        }
+    }
+
+    fn stones() -> List<number> { return [31.0, 48.0, 63.0, 102.0, 117.0, 131.0]; }
+
+    fn hide_stone() {
+        this.falling = -1.0;
+        World.find("millstone").transform.position.y = -400.0;
+        World.find("stone-chain").transform.position.y = -400.0;
+    }
+
+    // Rattle, drop, roll back. Only a rolling stone can catch the hare.
+    fn stone(dt: number) -> bool {
+        let places = stones();
+        if this.next >= places.length { return false; }
+        let at = places[this.next];
+        if this.falling < 0.0 {
+            if Run.x < at - 11.0 { return false; }
+            this.falling = 0.0;
+            Audio.play("audio/creak.wav", 0.68);
+        }
+        let wheel = World.find("millstone");
+        let hook = World.find("stone-chain");
+        let t = this.falling;
+        this.falling += dt;
+        let x = at - max(0.0, t - 0.68) * 4.0;
+        let drop = clamp((t - 0.32) / 0.36, 0.0, 1.0);
+        wheel.transform.position.x = x;
+        wheel.transform.position.y = DECK + 5.0 - 4.0 * drop * drop;
+        wheel.transform.rotation_z = at - x;
+        if t < 0.32 {
+            wheel.transform.position.x += 0.12 * sin(60.0 * t);
+            hook.transform.position.x = at;
+            hook.transform.position.y = DECK + 7.6;
+        } else { hook.transform.position.y = -400.0; }
+        if t < 0.68 {
+            if this.falling >= 0.68 {
+                Audio.play("audio/thud.wav", 0.6);
+                Effects.emit(wheel, 18.0);
+                Run.shake = max(Run.shake, 0.25);
+            }
+            return false;
+        }
+        if abs(Run.x - x) < 1.1 && Run.y < DECK + 2.06 && !Run.spared { return true; }
+        if x < this.x + 1.0 || x < Run.x - 6.0 {
+            Audio.play("audio/crack.wav", 0.4);
+            Effects.emit(wheel, 24.0);
+            this.next += 1.0;
+            hide_stone();
+        }
+        return false;
+    }
+
+    fn caught() {
+        // Always a run-up before the next wheel. The dog's mouth leaves
+        // the very last coal alight rather than sending it back to Still.
+        var back: number = 12.5;
+        for at in [20.0, 37.0, 54.0, 68.0, 95.0, 108.0, 122.0, 136.0] {
+            if at <= Run.x + 0.02 { back = at; }
+        }
+        if !Workshop.safe && !is_let_out() { Run.warmth = max(2.0, Run.warmth); }
+        Run.safe_x = back;
+        Run.safe_y = DECK + 0.43;
+        Hare.on(World.find("hare")).singe();
+        begin("caught");
+    }
+
+    fn homeward(dt: number) -> bool {
+        if this.doing == "return" {
+            this.x -= 9.0 * dt;
+            Yard.post_x = min(BUFFER, this.x + 4.0);
+            return this.x < 15.0;
+        }
+        // One last pull, dragged back by the collar, then it watches you go.
+        Yard.post_x = BUFFER;
+        if this.since < 0.24 {
+            this.x = min(REACH, this.x + dt * 15.0);
+            this.pose = "rear";
+        } else if this.since < 0.56 {
+            let u = (this.since - 0.24) / 0.32;
+            this.x = REACH - 2.2 * u;
+            this.up = 3.0 * u * (1.0 - u);
+        } else {
+            this.up = 0.0;
+            if this.pose != "sit" { Audio.play("audio/whine.wav", 0.55); }
+            this.pose = "sit";
+            if this.since > 1.25 {
+                Hud.on(World.find("hud")).own_song();
+                this.face = -1.0;
+                this.pose = "run";
+                begin("return");
+            }
+        }
+        return false;
+    }
+
+    fn move_post() {
+        let post = World.find("dog-post");
+        post.transform.position.x = Yard.post_x;
+        post.transform.position.y = Yard.deck;
+        this.transform.position.x = Yard.post_x;
+        this.transform.position.y = Yard.deck;
+    }
+
+    fn show() {
+        move_post();
+        let dog = World.find("dog");
+        dog.transform.position.x = this.x + gives_way(this.glow);
+        dog.transform.position.y = Yard.deck + this.up;
+        dog.transform.scale.x = this.face;
+        dog.sprite.color_offset = struck_white(this.glow);
+        Animation.play(dog, "cold-" + this.pose);
+        Yard.hold_x = this.x + this.face * 0.65;
+        Yard.hold_y = Yard.deck + this.up + 1.35;
+    }
+}
