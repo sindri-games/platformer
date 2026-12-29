@@ -27,3 +27,5 @@ In this order:
 
 New areas only where they are like nothing there is: the Harbour, the Core, and
 Under the Mountain. The Glasshouse, the Low Seam and the Salt Road become sections.
+
+What else is to come is in [plans.md](plans.md).
