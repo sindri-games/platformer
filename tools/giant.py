@@ -17,6 +17,13 @@ HAIR = [rgb(c) for c in ("0f2036", "183149", "24485f", "3a6b7c")]
 FROST = [rgb(c) for c in ("4f86b8", "8fc4e4", "d8f2ff")]
 INK = rgb("070c1c")
 FACES = ["shut", "looks-0", "looks-1", "looks-2", "winces", "sleeps"]
+# The pieces of the floor of the lake: where the top of each comes to lie, how
+# wide it is and how thick, and whether that is on water. None is ground, only a
+# ledge, so nothing that could be got to before is shut off by one; and the hand
+# goes up and down between them.
+SLABS = [(51.6, 64.0, 16.6, 4, False), (71.0, 55.0, 9.6, 3, False), (32.6, 52.0, 6.6, 3, False), (68.0, 92.5, 9.0, 3, False),
+         (34.5, 91.5, 8.0, 3, False), (51.0, 41.0, 11.0, 3, False), (21.6, 14.4, 7.4, 2, True), (30.0, 14.4, 6.6, 2, True), (51.6, 14.4, 9.6, 2, True),
+         (51.2, 97.6, 26.0, 4, False)]  # and the last of them, which it never quite put down: it is over its shoulders
 HANDS = ["feels", "fist", "flat", "open"]
 
 
@@ -260,6 +267,38 @@ def shard():
     return outline(image, rgb("23456f"))
 
 
+def slab(w, h, seed):
+    """What was the floor of the lake: ice over it, and in the ice whatever had stopped there."""
+    rng = np.random.default_rng(seed)
+    image = blank(w, h)
+    under = smooth_noise(rng, w, 23) * 0.6 + smooth_noise(rng, w, 7) * 0.4
+    ice = 13 + (smooth_noise(rng, w, 17) * 7).astype(int)
+    ys, xs = np.mgrid[0:h, 0:w]
+    ends = np.minimum(xs, w - 1 - xs)
+    deep = (h - 3) * (0.42 + 0.58 * under) * np.clip(ends / (h * 0.55) + 0.32, 0, 1)
+    mask = ys < np.maximum(deep, 9)
+    stone(image, mask, seed + 1)
+    cold = mask & (ys < ice)
+    for k, (upto, c) in enumerate(((3, FROST[2]), (6, FROST[1]), (99, rgb("3f77a8")))):
+        image[cold & (ys < upto) & (ys >= (0, 3, 6)[k]), :3] = c
+    for _ in range(w // 26):  # cracks
+        x = int(rng.integers(6, w - 6))
+        for y in range(3, 14):
+            x += int(rng.integers(-1, 2))
+            put(image, min(max(x, 1), w - 2), y, FROST[1])
+    for _ in range(w // 70):  # and a fish
+        x, y = int(rng.integers(14, w - 14)), 10
+        ellipse(image, x, y, 5, 2.2, rgb("c9b27a"))
+        for j in range(-2, 3):
+            put(image, x + 6 + abs(j) // 2, y + j, rgb("a88b52"))
+        put(image, x - 3, y - 1, INK)
+    for _ in range(w // 9):  # weed, that hung on
+        x, long_ = int(rng.integers(8, w - 8)), int(rng.integers(5, 15))
+        for j in range(long_):
+            put(image, x + round(math.sin(j * 0.5)), int(max(deep[0, x], 9)) + j - 3, HAIR[1 + (j < 4)])
+    return outline(image, INK)
+
+
 def ray():
     """What comes down through the lake, once there is nobody in the way of it: 12 tiles by 52."""
     w, h = 192, 832
@@ -276,7 +315,7 @@ def ray():
 
 
 def pictures():
-    return ({"giant": body(), "giant-knee": knee(), "giant-heart": heart(), "giant-palm": palm(), "giant-ice": shard(), "giant-ray": ray()},
+    return ({"giant": body(), "giant-knee": knee(), "giant-heart": heart(), "giant-palm": palm(), "giant-ice": shard(), "giant-ray": ray(), **{f"giant-slab-{i}": slab(int(w * 16), int(h * 16), 60 + i) for i, (_, _, w, h, _) in enumerate(SLABS)}},
             {"giant-head": (strip([head(n) for n in FACES]), FACES), "giant-hand": (strip([hand(n) for n in HANDS]), HANDS)})
 
 
@@ -302,8 +341,13 @@ def the_giant(level, name):
         out.append(thing(f"giant-hand-{i}", {**sprite("giant-hand.png#fist", 8, 6, 6, oy=1.2, tint=[1, 1, 1, 0]), **clips("fist", **still(HANDS)), **light(WARM, 0, 7), **script("giant", "GiantHand", side=i),
                                              **flecks("speck-shard", max=90, direction=90, spread=150, speed=9, lifetime=0.8, shape="box", shape_size=[6, 0.6], offset=[0, -1.2], gravity=[0, -18], drag=0.5, size=0.4, size_end=0.12, **ice)}, 51, 110, sx=1 if i == 0 else -1))
         out.append(thing(f"giant-palm-{i}", {**sprite("giant-palm.png", 8, 4, 2, oy=-1.55, tint=[1, 1, 1, 0]), "sindri.tags": {"tags": ["ledge"]}, **rides, **script("giant", "GiantPalm", side=i)}, 51, -400))
-    for i, (x, y, wide) in enumerate(((46.5, 78, 1), (55.5, 80, 0.8), (72, 82, 0.9))):
+    for i, (x, y, wide) in enumerate(((46.5, 90, 1), (55.5, 92, 0.8), (72, 93, 0.9))):
         out.append(thing(f"giant-ray-{i}", {**sprite("giant-ray.png", 12 * wide, 52 * wide, -6, unlit=True, tint=[1, 1, 1, 0]), **light((0.62, 0.86, 1.0), 0, 30, 14)}, x, y))
     out.append(thing("giant-motes", flecks("speck-spark", max=80, direction=-90, spread=60, speed=0.7, lifetime=7, shape="box", shape_size=[34, 26], gravity=[0, -0.1], drag=0.1, size=0.16, size_end=0.1, layer=5, colors=[[0.8, 0.95, 1, 0], [0.85, 0.97, 1, 0.8], [0.7, 0.9, 1, 0]]), 54, 86))
+    for i, (x, y, wide, thick, wet) in enumerate(SLABS):
+        still_ = {**rides, "sindri.physics2d.collider": {"pieces": [box(0, 0, wide, LEDGE_THICK, LEDGE_BIT)]}}
+        out.append(thing(f"giant-slab-{i}", {**sprite(f"giant-slab-{i}.png", wide, thick, 1 if i < 9 else -5, oy=LEDGE_THICK / 2 - thick / 2, tint=[1, 1, 1, 0]), "sindri.tags": {"tags": ["ledge"]}, **still_,
+                                             **script("giant", "GiantSlab", rest_y=round(y - LEDGE_THICK / 2, 4), after=round(0.6 + i * 0.42, 2), floats=wet, borne=i == 9),
+                                             **flecks("speck-shard", max=90, direction=90, spread=160, speed=8, lifetime=0.9, shape="box", shape_size=[wide, 0.6], gravity=[0, -18], drag=0.5, size=0.42, size_end=0.14, **ice)}, x, -400 - i * 8))
     return out + [thing(f"giant-ice-{i}", {**sprite("giant-ice.png", 1.5, 2.5, 5, tint=[1, 1, 1, 0]), **script("giant", "GiantIce"),
                                            **flecks("speck-shard", max=40, speed=6, lifetime=0.6, gravity=[0, -14], size=0.35, size_end=0.1, **ice)}, 51, 104) for i in range(4)]

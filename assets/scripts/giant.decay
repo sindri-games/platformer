@@ -34,6 +34,9 @@ state Giant {
 }
 
 const LIES: number = 4.0;
+// How far down it is, sitting.
+const SITS: number = 11.0;
+const SLABS: number = 10.0;
 
 const AWAY: number = 400.0;
 const MID: number = 51.0;
@@ -86,7 +89,7 @@ script GiantBody {
             Giant.part = 4.0;
             Giant.left_knee = KNEE;
             Giant.right_knee = KNEE;
-            Giant.down = 5.0;
+            Giant.down = SITS;
             Giant.woken = 1.0;
             begin("sits");
         }
@@ -331,6 +334,7 @@ script GiantBody {
             Audio.play("audio/creak.wav", 0.9);
             GiantPalm.on(World.find("giant-palm-1")).goes();
             GiantPalm.on(World.find("giant-palm-0")).goes();
+            for i in 0..SLABS { GiantSlab.on(World.find("giant-slab-" + i.fixed(0))).lets_go(); }
         }
         if t < 4.5 { Run.shake = max(Run.shake, 0.3); }
         if before < 4.5 && t >= 4.5 {
@@ -350,9 +354,11 @@ script GiantBody {
         var to: number = Giant.down;
         if Giant.part == 2.0 { to = 1.2; }
         if Giant.part == 3.0 { to = 2.4; }
-        if Giant.part == 4.0 && !is_breaking() { to = 5.0; }
+        if Giant.part == 4.0 && !is_breaking() { to = SITS; }
         if Giant.part == 0.0 { to = 0.0; }
-        Giant.down += clamp(to - Giant.down, -1.0 * dt, 1.0 * dt);
+        var fast: number = 1.0;
+        if Giant.part == 4.0 { fast = 2.4; }
+        Giant.down += clamp(to - Giant.down, -fast * dt, fast * dt);
         // It breathes, and always has.
         let breath = sin(Run.clock * 0.55) * (0.1 + Giant.woken * 0.12);
         var shiver: number = 0.0;
@@ -792,5 +798,78 @@ script GiantIce {
         this.doing = "gone";
         this.since = 0.0;
         this.sprite.tint = Color(1.0, 1.0, 1.0, 0.0);
+    }
+}
+
+// A piece of the floor of the lake. It was over all of this, for as long as there
+// was somebody to hold it there; then it comes down, and stays where it lodges.
+script GiantSlab {
+    @export let rest_y: number = 0.0;
+    @export let after: number = 0.0;
+    @export let floats: bool = false;
+    // Over its shoulders, and as low as they are.
+    @export let borne: bool = false;
+    var doing: String = "over";
+    var since: number = 0.0;
+    var x: number = 0.0;
+    var fast: number = 0.0;
+
+    fn start() {
+        this.x = this.transform.position.x;
+        if !Save.flag("warmed_giant", false) || Small.asleep { return; }
+        is_put(this.rest_y);
+        this.sprite.tint = Color(1.0, 1.0, 1.0, 1.0);
+        this.doing = "lies";
+    }
+
+    fn is_put(y: number) {
+        this.transform.position.x = this.x;
+        this.transform.position.y = y;
+        Physics.set_velocity(this.entity, 0.0, 0.0);
+    }
+
+    // It is told by nobody: it goes when what was under it does.
+    fn lets_go() {
+        this.doing = "gives";
+        this.since = 0.0;
+    }
+
+    fn update(dt: number) {
+        if this.doing == "over" || Run.leaving { return; }
+        this.since += dt;
+        let t = this.since - this.after;
+        let y = this.transform.position.y;
+        if this.borne {
+            let at = this.rest_y + SITS - Giant.down;
+            if this.doing == "gives" {
+                is_put(at);
+                this.sprite.tint = Color(1.0, 1.0, 1.0, 1.0);
+                this.doing = "lies";
+            }
+            Physics.set_velocity(this.entity, 0.0, (at - y) / dt);
+        } else if this.doing == "gives" {
+            if t < 0.0 { return; }
+            is_put(ROOF + 4.0);
+            this.fast = 3.0;
+            this.doing = "falls";
+            Audio.play("audio/crack.wav", 0.7);
+        } else if this.doing == "falls" {
+            this.sprite.tint = Color(1.0, 1.0, 1.0, min(1.0, t * 3.0));
+            this.fast = min(30.0, this.fast + dt * 34.0);
+            if y - this.fast * dt > this.rest_y {
+                Physics.set_velocity(this.entity, 0.0, -this.fast);
+                return;
+            }
+            is_put(this.rest_y);
+            this.since = 0.0;
+            this.doing = "lies";
+            Run.shake = max(Run.shake, 0.7);
+            Audio.play("audio/whump.wav", 0.8);
+            Audio.play("audio/shatter.wav", 0.4);
+            Effects.emit(this.entity, 50.0);
+        } else if this.floats {
+            // Up and down with what there is of the lake.
+            Physics.set_velocity(this.entity, 0.0, (this.rest_y + sin(Run.clock * 0.9 + this.x) * 0.16 - y) * 4.0);
+        }
     }
 }

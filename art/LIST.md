@@ -397,6 +397,16 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | giant-knee | 128×48 | 1 | frames | The Long Drip | **by hand**  |
 | giant-palm | 128×64 | 1 | frames | The Long Drip | **by hand**  |
 | giant-ray | 192×832 | 1 | frames | The Long Drip |  |
+| giant-slab-0 | 265×64 | 1 | frames | The Long Drip |  |
+| giant-slab-1 | 153×48 | 1 | frames | The Long Drip |  |
+| giant-slab-2 | 105×48 | 1 | frames | The Long Drip |  |
+| giant-slab-3 | 144×48 | 1 | frames | The Long Drip |  |
+| giant-slab-4 | 128×48 | 1 | frames | The Long Drip |  |
+| giant-slab-5 | 176×48 | 1 | frames | The Long Drip |  |
+| giant-slab-6 | 118×32 | 1 | frames | The Long Drip |  |
+| giant-slab-7 | 105×32 | 1 | frames | The Long Drip |  |
+| giant-slab-8 | 153×32 | 1 | frames | The Long Drip |  |
+| giant-slab-9 | 416×64 | 1 | frames | The Long Drip |  |
 | gift-blue | 24×24 | 1 | shape | First Frost, Glass Hollow, The Long Drip, Cold Works, 4 more, the map page | **by hand**  |
 | gift-burrow | 24×24 | 1 | shape | First Frost, Glass Hollow, The Long Drip, Cold Works, 4 more, the map page |  |
 | gift-great | 24×24 | 1 | shape | First Frost, Glass Hollow, The Long Drip, Cold Works, 4 more, the map page | **by hand**  |
