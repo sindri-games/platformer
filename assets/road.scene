@@ -5833,7 +5833,11 @@
       "low": 0.2,
       "walks": 0,
       "after": false,
-      "strides": false
+      "strides": false,
+      "nears_0": 127,
+      "nears_1": 198,
+      "nears_2": 296,
+      "area": 9
      }
     }
    }
@@ -14671,38 +14675,6 @@
    }
   },
   {
-   "id": "later-1",
-   "name": "later-1",
-   "transform_3d": {
-    "position": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.script": {
-     "source": "scripts/foes.decay",
-     "script": "Later",
-     "properties": {
-      "of": "snuffer-1",
-      "after": "found_dash"
-     }
-    }
-   }
-  },
-  {
    "id": "snuffer-2",
    "name": "snuffer-2",
    "transform_3d": {
@@ -14839,38 +14811,6 @@
      "script": "Snuffer",
      "properties": {
       "range": 12.0
-     }
-    }
-   }
-  },
-  {
-   "id": "later-2",
-   "name": "later-2",
-   "transform_3d": {
-    "position": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.script": {
-     "source": "scripts/foes.decay",
-     "script": "Later",
-     "properties": {
-      "of": "snuffer-2",
-      "after": "found_dash"
      }
     }
    }

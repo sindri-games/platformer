@@ -6397,6 +6397,487 @@
    }
   },
   {
+   "id": "under",
+   "name": "under",
+   "transform_3d": {
+    "position": [
+     90.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/sights.decay",
+     "script": "UnderIce",
+     "properties": {
+      "from": 86,
+      "to": 128,
+      "ice": 4
+     }
+    }
+   }
+  },
+  {
+   "id": "under-ball-0",
+   "name": "under-ball-0",
+   "transform_3d": {
+    "position": [
+     -3.5,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/eye-ball.png",
+     "size": [
+      6.0,
+      4.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    }
+   },
+   "parent": "under"
+  },
+  {
+   "id": "under-iris-0",
+   "name": "under-iris-0",
+   "transform_3d": {
+    "position": [
+     -3.5,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/eye-iris.png",
+     "size": [
+      2.75,
+      2.75
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    }
+   },
+   "parent": "under"
+  },
+  {
+   "id": "under-spark-0",
+   "name": "under-spark-0",
+   "transform_3d": {
+    "position": [
+     -3.5,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/white.png",
+     "size": [
+      0.1875,
+      0.25
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 6,
+     "tint": [
+      1,
+      0.62,
+      0.2,
+      0
+     ],
+     "unlit": true
+    }
+   },
+   "parent": "under"
+  },
+  {
+   "id": "under-eye-0",
+   "name": "under-eye-0",
+   "transform_3d": {
+    "position": [
+     -3.5,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/eye-lids.png#lid-0",
+     "size": [
+      6.0,
+      4.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 7,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "lid-0": {
+       "frames": [
+        "lid-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "lid-1": {
+       "frames": [
+        "lid-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "lid-2": {
+       "frames": [
+        "lid-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "lid-3": {
+       "frames": [
+        "lid-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "lid-4": {
+       "frames": [
+        "lid-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "lid-5": {
+       "frames": [
+        "lid-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "lid-0",
+     "speed": 1
+    }
+   },
+   "parent": "under"
+  },
+  {
+   "id": "under-ball-1",
+   "name": "under-ball-1",
+   "transform_3d": {
+    "position": [
+     3.5,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/eye-ball.png",
+     "size": [
+      6.0,
+      4.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    }
+   },
+   "parent": "under"
+  },
+  {
+   "id": "under-iris-1",
+   "name": "under-iris-1",
+   "transform_3d": {
+    "position": [
+     3.5,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/eye-iris.png",
+     "size": [
+      2.75,
+      2.75
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    }
+   },
+   "parent": "under"
+  },
+  {
+   "id": "under-spark-1",
+   "name": "under-spark-1",
+   "transform_3d": {
+    "position": [
+     3.5,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/white.png",
+     "size": [
+      0.1875,
+      0.25
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 6,
+     "tint": [
+      1,
+      0.62,
+      0.2,
+      0
+     ],
+     "unlit": true
+    }
+   },
+   "parent": "under"
+  },
+  {
+   "id": "under-eye-1",
+   "name": "under-eye-1",
+   "transform_3d": {
+    "position": [
+     3.5,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1,
+     1,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/eye-lids.png#lid-0",
+     "size": [
+      6.0,
+      4.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 7,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "lid-0": {
+       "frames": [
+        "lid-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "lid-1": {
+       "frames": [
+        "lid-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "lid-2": {
+       "frames": [
+        "lid-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "lid-3": {
+       "frames": [
+        "lid-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "lid-4": {
+       "frames": [
+        "lid-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "lid-5": {
+       "frames": [
+        "lid-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "lid-0",
+     "speed": 1
+    }
+   },
+   "parent": "under"
+  },
+  {
    "id": "eye",
    "name": "eye",
    "transform_3d": {

@@ -71,6 +71,7 @@ script Hud {
 
     // What is heard here; and what a flame hears, anywhere.
     fn own_song() {
+        Run.fought = false;
         var song: number = this.song;
         if this.area == WICK && fire_lit(4.0) { song = 9.0; }
         if Ashes.flame { song = 18.0; }
@@ -199,6 +200,7 @@ script Hud {
 
     // Whoever it is that has just stood up.
     fn name_it() {
+        Run.fought = true;
         this.title_in = -1.0;
         this.title_left = 0.0;
         this.foe_left = 3.4;

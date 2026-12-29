@@ -9,6 +9,8 @@ state Run {
     var facing: number = 1.0;
     var grounded: bool = false;
     var dashing: bool = false;
+    // Something with a name is up, and the hare has to mind its feet.
+    var fought: bool = false;
     var dash_ready: bool = false;
     // The dash is only flame now, and goes through whatever fire goes through;
     // the next one would be; and when it was last between two bars.

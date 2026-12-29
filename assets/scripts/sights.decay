@@ -246,12 +246,22 @@ script Mountain {
     var gone_for: number = 0.0;
     var going: bool = false;
     var risen: number = 0.0;
+    // Before it is known to be anything but a mountain: where the hare is when it is
+    // felt to have come nearer, as far as three times, and what that is kept as.
+    @export let nears_0: number = 0.0;
+    @export let nears_1: number = 0.0;
+    @export let nears_2: number = 0.0;
+    @export let area: number = 0.0;
+    var times: number = 0.0;
+    var nearer: number = 0.0;
     // How long since it came over the watch.
     var off_for: number = 20.0;
 
     fn start() {
         let up = Save.flag("woken", false);
         this.here = !up;
+        this.times = Save.number("nearer_" + this.area.fixed(0), 0.0);
+        this.nearer = this.times;
         if this.after {
             this.here = up && !Run.called;
             this.near = 1.0 + 0.16 * great_fires();
@@ -273,6 +283,8 @@ script Mountain {
         let camera = World.find("Camera").transform.position;
         var size: number = max(1.0, Run.seen / 23.0) * this.near;
         if this.after && this.gone_on >= 1.0 { look(); }
+        if !this.after { comes_nearer(dt); }
+        size *= 1.0 + 0.17 * this.nearer;
         // The first time it is seen from here it is still on its way.
         var off: number = 0.0;
         if this.off_for < 12.0 {
@@ -297,6 +309,24 @@ script Mountain {
         this.transform.position.x = camera.x + along;
         this.transform.position.y = camera.y + (this.low + this.risen + trudge) * size;
         this.transform.scale = Vec3(size, size, 1.0);
+    }
+
+    // It is never seen to. There is one step, that comes up through the ground, and
+    // whatever was loose comes down; and it is where it was, only more of it.
+    fn comes_nearer(dt: number) {
+        var at: number = this.nears_0;
+        if this.times == 1.0 { at = this.nears_1; }
+        if this.times == 2.0 { at = this.nears_2; }
+        if this.times < 3.0 && at > 0.0 && Run.x > at && Run.x < at + 40.0 && Run.grounded && !Small.asleep {
+            this.times += 1.0;
+            Save.set_number("nearer_" + this.area.fixed(0), this.times);
+            Run.shake = max(Run.shake, 0.4 + this.times * 0.12);
+            Audio.play("audio/tread.wav", 0.4 + this.times * 0.14);
+            Trod.emit(0.5 + this.times * 0.15);
+        }
+        let left = this.times - this.nearer;
+        this.nearer += min(left, dt / 0.5);
+        this.risen = sin(clamp(left, 0.0, 1.0) * PI) * 0.8;
     }
 
     // By, behind the wood, as something that size would go: a foot comes up, and
@@ -361,4 +391,45 @@ script Mountain {
     }
 
     on Answered() { if this.walks != 0.0 { this.going = true; } }
+}
+
+// On the ice, the first time across, and before anything has got up: the mountain
+// is not to be seen from here. What is under the hare is looking at it all the same.
+script UnderIce {
+    @export let from: number = 0.0;
+    @export let to: number = 0.0;
+    @export let ice: number = 0.0;
+    var since: number = -1.0;
+    var x: number = 0.0;
+    var done: bool = false;
+
+    fn start() { this.done = Save.flag("woken", false) || Save.flag("seen_under", false) || Small.asleep; }
+
+    fn update(dt: number) {
+        if this.done { return; }
+        if this.since < 0.0 {
+            if Run.x < this.from || Run.x > this.to || Run.y > this.ice + 1.2 || !Run.grounded { return; }
+            this.since = 0.0;
+            this.x = Run.x + sign(this.to - this.from) * 3.0;
+            Save.set_flag("seen_under", true);
+            Audio.play("audio/hollow.wav", 0.6);
+        }
+        let before = this.since;
+        this.since += dt;
+        let t = this.since;
+        if before < 1.0 && t >= 1.0 { Audio.play("audio/eyes.wav", 0.7); }
+        // Up out of the dark, and slowly open, and along with the hare; and once it has
+        // seen enough, down again.
+        this.x = lerp(this.x, Run.x, 1.0 - exp(-2.4 * dt));
+        var open: number = clamp((t - 1.0) / 1.2, 0.0, 1.0) * clamp((6.4 - t) / 0.5, 0.0, 1.0);
+        if t > 4.2 && t < 4.34 { open = 0.1; }
+        let comes = clamp(t / 1.3, 0.0, 1.0) * clamp((7.8 - t) / 1.4, 0.0, 1.0);
+        this.transform.position.x = this.x;
+        this.transform.position.y = this.ice - 2.3 - (1.0 - comes) * (1.0 - comes) * 5.0;
+        gaze("under", open, dt);
+        if t > 7.8 {
+            this.done = true;
+            this.transform.position.y = -400.0;
+        }
+    }
 }
