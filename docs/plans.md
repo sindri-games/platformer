@@ -13,6 +13,8 @@ be made deeper is in [bigger.md](bigger.md). Take a thing out of here once it is
 - Creepy means that a thing knows the hare is there, and something about it is wrong.
   It is not to be explained.
 - Climbing up is half the fun: do not carry the hare up for nothing.
+- The hare runs at one speed. It only goes faster or slower by something the player does,
+  so that a jump that has been learnt stays learnt.
 - Nothing is a straight line, and no walk is long and empty.
 - A boss is an experience: unlike the others, fair, hard, told by how it stands. It
   must be plain when a part of it is done, and when all of it is. It is warmed, never
@@ -40,10 +42,10 @@ be made deeper is in [bigger.md](bigger.md). Take a thing out of here once it is
 
 ## Next
 
-1. Hear how the cellars and the chase play before more is built like them.
+1. Rooms with doors between them, as `bigger.md` has it, tried on the cellars first.
 2. The Lamp Road: a lamp goes dark behind the hare, once, and not while it is looked
    at. Snow comes off the roofs of Hearthwick when the mountain takes a step.
-3. Hearthwick as a labyrinth: houses, attics, cellars and lanes that join up in ways
+3. Hearthwick as a labyrinth of rooms: houses, attics, cellars and lanes that join up in ways
    nobody expects.
 4. The flat of the Lamp Road cut down, and the Schoolhouse off the way through, so that
    it is found later. Everything east of the cut moves with it: `at` in the levels,

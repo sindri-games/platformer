@@ -16,10 +16,6 @@ frost, lights lamps and braziers from a way off, and, aimed below at something,
 throws the hare back up. Ice only steams at it: that is
 for the dash, which goes straight through, and does nothing at all to what is alive.
 
-Running one way on the level for a second, the hare finds its stride and goes faster
-by two fifths, until it stops or turns. Not while something with a name is up: those
-are as hard as they were.
-
 Touching ice spikes, cold water or a foe costs warmth. Every three hearts is one
 more warmth.
 
