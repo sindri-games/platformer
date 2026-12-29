@@ -1,0 +1,102 @@
+/* The page about the game. It is night all the way down; only fire is warm. */
+@font-face { font-family: "Pixelify Sans"; src: url("fonts/PixelifySans.ttf"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Jersey 10"; src: url("fonts/Jersey10.ttf"); font-display: swap; }
+:root {
+  --night: #07070f; --deep: #0d0d1e; --snow: #dfe6ff; --frost: #98a4d4;
+  --ember: #ff9a45; --coal: #c9562a; --side: clamp(1.25rem, 6vw, 6rem);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--night); }
+body { margin: 0; color: var(--snow); font: 400 clamp(1.45rem, 1.15rem + 1vw, 1.9rem)/1.25 "Jersey 10", system-ui, sans-serif; overflow-x: hidden; }
+body.playing { overflow: hidden; }
+h1, h2, p, figure { margin: 0; }
+h2 { font: 600 clamp(1.9rem, 1.1rem + 3.2vw, 4rem)/1.08 "Pixelify Sans", system-ui, sans-serif; letter-spacing: -.01em; text-wrap: balance; }
+a { color: inherit; }
+img, canvas { image-rendering: pixelated; }
+:focus-visible { outline: 3px solid var(--ember); outline-offset: 4px; }
+
+.road { position: relative; height: 100svh; min-height: 30rem; overflow: hidden; touch-action: pan-y; }
+.road canvas { position: absolute; top: 0; left: 0; }
+.title { position: absolute; inset: clamp(3rem, 14svh, 9rem) var(--side) auto; display: grid; justify-items: center; gap: 1.1rem; text-align: center; pointer-events: none; }
+.title > .ways { pointer-events: auto; }
+.title img { display: block; width: min(86vw, 921px, 150svh); height: auto; }
+.title p { text-shadow: 0 2px 0 #04041c; }
+
+.ways { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .9rem 1.8rem; }
+.play {
+  border: 0; padding: .3em 1.5em .42em; cursor: pointer; color: #fff4dc; background: var(--coal);
+  font: 600 1.35em/1.1 "Pixelify Sans", system-ui, sans-serif;
+  box-shadow: 0 5px 0 #6e2415, 0 0 3rem rgba(255, 122, 40, .35);
+  transition: background .15s, box-shadow .15s, transform .15s;
+}
+.play:hover { background: #e06c33; box-shadow: 0 5px 0 #6e2415, 0 0 4.5rem rgba(255, 122, 40, .6); }
+.play:active { transform: translateY(4px); box-shadow: 0 1px 0 #6e2415, 0 0 3rem rgba(255, 122, 40, .4); }
+.quiet { padding: .35em 0; text-decoration-thickness: 2px; text-underline-offset: .25em; text-decoration-color: rgba(223, 230, 255, .45); }
+.quiet:hover { color: var(--ember); text-decoration-color: currentColor; }
+
+.words { padding: clamp(5rem, 15vh, 10rem) var(--side); display: grid; gap: 1.4rem; }
+.words h2 { max-width: 17em; }
+.words p { max-width: 34em; color: var(--frost); }
+.words:nth-of-type(even) { justify-items: end; text-align: right; }
+
+/* A lamp is held up to each as it comes by. */
+.scene { position: relative; overflow: hidden; background: #000; }
+.scene video { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 100svh; object-fit: cover; filter: brightness(.3) saturate(.5); transition: filter 1.6s ease; }
+.scene.lit video { filter: none; }
+.scene figcaption { position: absolute; left: var(--side); bottom: 1.1rem; font: 600 1.2em/1 "Pixelify Sans", system-ui, sans-serif; text-shadow: 0 2px 0 var(--night), 0 0 1.2rem var(--night); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; }
+.pair figcaption { left: clamp(1.25rem, 3vw, 3rem); }
+
+.trailer { padding: clamp(5rem, 15vh, 10rem) var(--side); display: grid; justify-items: center; }
+.trailer video { width: 100%; max-width: 1280px; aspect-ratio: 16 / 9; background: #000; display: block; }
+
+.hearth { overflow: clip; padding: 0 var(--side) 5rem; display: grid; justify-items: center; gap: 1.4rem; text-align: center; background: linear-gradient(var(--night), var(--deep)); }
+.hearth > p { max-width: 32em; color: var(--frost); }
+.place { --px: 4px; position: relative; width: calc(84 * var(--px)); height: calc(104 * var(--px)); background: url("art/hearth.png") 0 0 / 100% 100%; image-rendering: pixelated; filter: brightness(.45); transition: filter 1.4s ease; margin-bottom: 1rem; }
+.place.lit { filter: none; }
+.place::after { content: ""; position: absolute; inset: -30% -60% -20%; background: radial-gradient(closest-side at 50% 72%, rgba(255, 122, 40, .34), transparent); opacity: 0; transition: opacity 1.4s ease; pointer-events: none; }
+.place.lit::after { opacity: 1; }
+.place i { position: absolute; bottom: 0; image-rendering: pixelated; }
+.fire { left: calc(18 * var(--px)); width: calc(48 * var(--px)); height: calc(40 * var(--px)); background: url("art/fire.png") 0 0 / 400% 100%; animation: fire .45s steps(4) infinite; transform: scaleY(0); transform-origin: bottom; transition: transform .7s ease .3s; }
+.lit .fire { transform: none; }
+.hare { left: calc(26 * var(--px)); width: calc(32 * var(--px)); height: calc(32 * var(--px)); background: url("art/cold-hare.png") calc(-640 * var(--px)) 0 / calc(736 * var(--px)) 100%; }
+.lit .hare { background-image: url("art/hare.png"); background-position-x: 0; transition: background-position-x 0s .9s; }
+@keyframes fire { to { background-position-x: 133.334%; } }
+
+details { width: 100%; max-width: 54rem; margin-top: 1.5rem; }
+summary { cursor: pointer; padding: .4rem; color: var(--frost); }
+summary:hover { color: var(--ember); }
+.table { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: .85em; }
+th, td { padding: .5rem 1rem .5rem 0; font-weight: 400; border-top: 2px solid #1d1d38; }
+thead th, thead td { border: 0; color: var(--frost); }
+tbody td { color: var(--frost); }
+details p { padding-top: 1rem; color: var(--frost); font-size: .85em; }
+
+footer { padding: 2rem var(--side) 3rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 3rem; font-size: .85em; color: var(--frost); background: var(--deep); }
+footer a + a { margin-left: 1.6rem; }
+footer a:hover { color: var(--ember); }
+
+.game { position: fixed; inset: 0; z-index: 10; background: var(--night); }
+.game iframe { width: 100%; height: 100%; border: 0; display: block; }
+/* In the way of nothing in the game: a sliver on the top edge until wanted. */
+.leave { position: absolute; z-index: 1; top: 0; left: 50%; transform: translateX(-50%); border: 0; padding: 0 1rem .9rem; min-width: 6rem; min-height: 1.6rem; background: none; color: var(--snow); font: inherit; font-size: 1.25rem; cursor: pointer; }
+.leave::before { content: ""; display: block; height: 5px; width: 4rem; margin: 0 auto; background: rgba(223, 230, 255, .4); }
+.leave span { display: none; padding: .3rem .9rem .45rem; background: var(--coal); }
+.leave:hover span, .leave:focus-visible span, .leave.open span { display: block; }
+.leave:hover::before, .leave:focus-visible::before, .leave.open::before { display: none; }
+
+@media (max-width: 46rem) {
+  .pair { grid-template-columns: 1fr; }
+  .words:nth-of-type(even) { justify-items: start; text-align: left; }
+  .place { --px: 3px; }
+  footer a + a { margin-left: 0; }
+  footer p + p { display: grid; gap: .5rem; }
+  .scene video { aspect-ratio: 4 / 3; }
+}
+@media (max-height: 30rem) { .road { min-height: 100svh; } .title { top: 1.6rem; gap: .5rem; } .title img { width: min(60vw, 100svh); } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

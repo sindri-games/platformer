@@ -108,3 +108,9 @@ What a browser shows while the game arrives is `loading/screen.html`: the hare
 asleep in a cold hearth, seven coals lighting one by one, and the fire catching.
 It draws with `prop-hearth-old-bare`, `house-fire`, `hare` and `cold-hare`, which
 `tools/build.py` copies beside it, so a new drawing of any of them is on it too.
+
+The page about the game is `site/home/`: the Sindri site shows it at its own
+address for the game, and the game opens over it. Its drawings in `site/home/art/`
+are copied from the game's by `tools/build.py`, so they are changed by changing
+those. The short films, their stills and the trailer beside it were taken from the
+game being played, and are not made by the build: new ones are filmed again.
