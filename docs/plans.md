@@ -15,6 +15,8 @@ be made deeper is in [bigger.md](bigger.md). Take a thing out of here once it is
 - Climbing up is half the fun: do not carry the hare up for nothing.
 - The hare runs at one speed. It only goes faster or slower by something the player does,
   so that a jump that has been learnt stays learnt.
+- Few names of places begin with "The": only the Gorge, the Crossing, the Long Watch and
+  the Last Hearth.
 - Nothing is a straight line, and no walk is long and empty.
 - A boss is an experience: unlike the others, fair, hard, told by how it stands. It
   must be plain when a part of it is done, and when all of it is. It is warmed, never
