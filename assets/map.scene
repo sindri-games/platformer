@@ -28009,6 +28009,57 @@
    "name": "map-heart-9-0",
    "transform_3d": {
     "position": [
+     41.15,
+     63.95,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/heart.png",
+     "size": [
+      0.42,
+      0.42
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_9_17_0",
+      "gone": "heart_9_0"
+     }
+    }
+   }
+  },
+  {
+   "id": "map-heart-9-1",
+   "name": "map-heart-9-1",
+   "transform_3d": {
+    "position": [
      26.15,
      63.45,
      0.0
@@ -28050,7 +28101,7 @@
      "script": "Mark",
      "properties": {
       "seen": "seen_9_8_0",
-      "gone": "heart_9_0"
+      "gone": "heart_9_1"
      }
     }
    }
@@ -28157,7 +28208,59 @@
      "properties": {
       "seen": "named_9",
       "found": "heart_9_0",
-      "along": 0.0
+      "along": -0.5
+     }
+    }
+   }
+  },
+  {
+   "id": "pip-9-1",
+   "name": "pip-9-1",
+   "transform_3d": {
+    "position": [
+     30.0,
+     69.35,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/heart.png",
+     "size": [
+      0.27,
+      0.27
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Pip",
+     "properties": {
+      "seen": "named_9",
+      "found": "heart_9_1",
+      "along": 0.5
      }
     }
    }
@@ -63992,7 +64095,7 @@
      "script": "Map",
      "properties": {
       "tile": 0.1,
-      "hearts_in_all": 55,
+      "hearts_in_all": 56,
       "areas": 19
      }
     }
