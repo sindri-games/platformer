@@ -4,6 +4,21 @@ Not more areas: deeper ones. Most areas are one room that is walked through from
 to end, and seen in one go. Each is to be a few sections that share its art, its
 music and its weather, the way a crossroads is many small rooms and one place.
 
+**A section is a room of its own**, not a tunnel dug into the area. The hare goes through a
+door, a hatch or a gap, it goes dark for a moment, and it is somewhere else. The camera
+keeps to that room, so that nothing of the next one is seen from it, and the room can be
+as small as one screen. The labyrinth is in how the rooms join: several doors to a room,
+ways that come round to a room from another side, doors that open from one side only, and
+two rooms that turn out to be next to each other. The map draws each once it has been in.
+
+Not everything is to be small. Big open places are wanted as well, and are bigger for
+coming out into from small ones. What a place is decides it: a village is houses, a
+factory is halls and shafts, a lake is wide open.
+
+The cellars under the Lamp Road were built before this was said, and are still one space
+with tunnels in it. They are to be the first that is made over into rooms: the store, the
+low way, the ladder well and the oil cellar, with a door between each.
+
 What a section is held to:
 
 - Nothing is a straight line. There are two ways to go before there is one, they come
