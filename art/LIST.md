@@ -91,7 +91,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | cat | 30×22 | 6 × 1: wash-0 to 1, creep-0 to 1, crouch-0, pounce-0 | frames | Hearthwick | **by hand**  |
 | cinder | 12×14 | 6 × 1: burn-0 to 5 | frames | First Frost, The Crossing, Glass Hollow, The Long Drip, 13 more | **by hand**  |
 | clinker | 30×20 | 9 × 1: walk-0 to 3, ring-0, rush-0 to 1, over-0 to 1 | frames | Cold Works | **by hand**  |
-| coal | 20×20 | 4 × 1: burn-0 to 3 | frames | Glass Hollow, The Long Drip, The Last Hearth | **by hand**  |
+| coal | 20×20 | 4 × 1: burn-0 to 3 | frames | Glass Hollow, The Long Drip, The Last Hearth, The Lamp Road | **by hand**  |
 | coal-pile | 60×32 | 3 × 1: dead, lit-0 to 1 | frames | Cold Works | **by hand**  |
 | coat | 44×44 | 5 × 1: hang-0, stir-0 to 1, hug-0, warm-0 | frames | The Undercroft | **by hand**  |
 | cold-hare | 32×32 | 23 × 1: idle-0 to 3, run-0 to 7, jump, hang, fall, land, dash, cling, proud, puff, doze-0 to 1, flare | size | every area | **by hand** the hare, when it has gone out: pose for pose the same |
@@ -100,7 +100,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | dead-coal | 20×20 | 2 × 1: dead, lit | frames | Cold Works | **by hand**  |
 | digger | 96×80 | 6 × 1: out-0 to 1, burst, daze, sits-0 to 1 | frames | The Buried Wood | **by hand**  |
 | dog | 64×48 | 24 × 3: 72 of them, named in assets/textures | frames | The Icebound Mill, The Last Hearth, Hearthwick | **by hand**  |
-| drop | 12×40 | 3 × 1: swell-0, fall-0, stand-0 | frames | The Long Drip | **by hand**  |
+| drop | 12×40 | 3 × 1: swell-0, fall-0, stand-0 | frames | The Long Drip, The Lamp Road | **by hand**  |
 | embers | 56×24 | 7 × 1: cold, lit-0 to 2, blue-0 to 2 | frames | Cold Works | **by hand**  |
 | eye-lids | 96×64 | 6 × 1: lid-0 to 5 | size | The Crossing, The Last Hearth, The Long Watch, Still Water, the ending page | six frames, from shut to open, of the left one: the other is it turned round |
 | finch | 26×22 | 7 × 1: sit, peck, doze, fly-0 to 3 | frames | The Crossing, Glass Hollow, The Long Drip, The Icebound Mill, 4 more | **by hand**  |
