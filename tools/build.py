@@ -123,10 +123,15 @@ def make(only=None):
     paths = {f"assets/textures/{name}.png": image for name, image in pictures.items()}
     # What it is on a desktop, for `[desktop]` in sindri.toml.
     paths["icon.png"] = art.desktop_icon(pictures["hare"][:32, :32])
+    paths["site/home/icon.png"] = paths["icon.png"]
     # What the browser's loading screen shows, `loading/screen.html`: asleep in a
     # cold hearth, as the game begins.
     for name, of in (("hearth", "prop-hearth-old-bare"), ("fire", "house-fire"), ("hare", "hare"), ("cold-hare", "cold-hare")):
         paths[f"loading/{name}.png"] = pictures[of][:32] if of == "hare" else pictures[of]
+        paths[f"site/home/art/{name}.png"] = paths[f"loading/{name}.png"]
+    # And the page about it, `site/home/`: the lamp road, and who stood there.
+    for name in ("logo", "lamp", *(f"snowfield-{layer}" for layer in ("sky", "far", "mid", "near")), *(f"shade-{who}" for who in ("lamplighter", "walk-hand", "child-wave", "couple", "watcher"))):
+        paths[f"site/home/art/{name}.png"] = pictures[name]
     return paths, words
 
 

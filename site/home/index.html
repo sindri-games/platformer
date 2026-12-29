@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#040528">
+<title>Tinderfoot</title>
+<meta name="description" content="One warm hare. A winter that got up. A free metroidvania about carrying a light through a very long winter.">
+<meta property="og:title" content="Tinderfoot">
+<meta property="og:description" content="One warm hare. A winter that got up.">
+<meta property="og:image" content="https://sindri-games.github.io/tinderfoot/home/bell-wood.webp">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="home.css">
+<script defer src="home.js"></script>
+</head>
+<body>
+
+<header class="road" id="road">
+  <canvas aria-hidden="true"></canvas>
+  <div class="title">
+    <h1><img src="art/logo.png" width="307" height="50" alt="Tinderfoot"></h1>
+    <p>One warm hare. A winter that got up.</p>
+    <div class="ways">
+      <button type="button" class="play" data-play>Play</button>
+      <a class="quiet" href="#trailer">Watch the trailer</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="words">
+    <h2>The fires of the valley have gone out, and everybody has left.</h2>
+    <p>One hare wakes on a cold hearth with embers still in its feet. Light the lamps, and see who used to stand under them. Nobody will tell you what happened here. You have to go and look.</p>
+  </section>
+
+  <section class="world" aria-label="The world">
+    <figure class="scene">
+      <video muted loop playsinline preload="none" poster="bell-wood.webp" src="bell-wood.mp4" aria-label="The hare leaps between bells hung in a misty wood, and a brazier lights"></video>
+      <figcaption>The Bell Wood</figcaption>
+    </figure>
+    <figure class="scene">
+      <video muted loop playsinline preload="none" poster="buried-wood.webp" src="buried-wood.mp4" aria-label="A green wood under the snow, where the plants turn towards the hare"></video>
+      <figcaption>What is under it</figcaption>
+    </figure>
+  </section>
+
+  <section class="words">
+    <h2>One world, and all of it joined up.</h2>
+    <p>From the roofs of a buried village to the halls far below it. You will see places long before you can reach them. Remember where they were.</p>
+  </section>
+
+  <figure class="scene">
+    <video muted loop playsinline preload="none" poster="gorge.webp" src="gorge.mp4" aria-label="The hare runs over a rope bridge under a small moon"></video>
+    <figcaption>The Gorge</figcaption>
+  </figure>
+
+  <section class="words">
+    <h2>Nothing you meet is ever killed. It is warmed.</h2>
+    <p>Every one of them froze while it was doing something it loved. They are big, and they are hard, and each of them only wants something.</p>
+  </section>
+
+  <section class="pair" aria-label="Some of them">
+    <figure class="scene">
+      <video muted loop playsinline preload="none" poster="dog.webp" src="dog.mp4" aria-label="A great dog of ice on a chain leaps at the hare"></video>
+      <figcaption>Somebody’s dog</figcaption>
+    </figure>
+    <figure class="scene">
+      <video muted loop playsinline preload="none" poster="snowman.webp" src="snowman.mp4" aria-label="A snowman stands behind the hare on a moonlit road"></video>
+      <figcaption>Do not turn your back</figcaption>
+    </figure>
+  </section>
+
+  <section class="words">
+    <h2>When the hare goes out, you are the fire.</h2>
+    <p>Fly back and light it again. Or see where else a flame can get to first.</p>
+  </section>
+
+  <figure class="scene">
+    <video muted loop playsinline preload="none" poster="flame.webp" src="flame.mp4" aria-label="A small flame with a face flies through a dark house"></video>
+  </figure>
+
+  <section class="trailer" id="trailer">
+    <video controls playsinline preload="none" poster="the-night.webp" src="trailer.mp4" aria-label="The Tinderfoot trailer, 46 seconds, with music and no speech"></video>
+  </section>
+
+  <section class="hearth" id="hearth">
+    <div class="place" aria-hidden="true"><i class="fire"></i><i class="hare"></i></div>
+    <h2>Come in and light it.</h2>
+    <div class="ways">
+      <button type="button" class="play" data-play>Play</button>
+      <a class="quiet" href="https://github.com/sindri-games/tinderfoot/releases/download/latest/Tinderfoot-windows.zip" target="_top">Windows</a>
+      <a class="quiet" href="https://github.com/sindri-games/tinderfoot/releases/download/latest/Tinderfoot-linux.zip" target="_top">Linux</a>
+    </div>
+    <p>Free, and still being made. In the browser it plays with a keyboard, a controller or your thumbs: hold a phone sideways.</p>
+
+    <details>
+      <summary>Controls</summary>
+      <div class="table"><table>
+        <thead><tr><td></td><th scope="col">Keyboard</th><th scope="col">Controller</th><th scope="col">Touch</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Run</th><td>Arrows or A D</td><td>Left stick</td><td>Left thumb</td></tr>
+          <tr><th scope="row">Jump</th><td>Space</td><td>A</td><td>Larger button</td></tr>
+          <tr><th scope="row">Flare</th><td>C or L</td><td>X</td><td>Flame button</td></tr>
+          <tr><th scope="row">Mend, standing still</th><td>Hold V or I</td><td>Hold B</td><td>Hold the lantern</td></tr>
+          <tr><th scope="row">Drop through a ledge</th><td>Down + jump</td><td>Down + A</td><td>Thumb down + jump</td></tr>
+          <tr><th scope="row">Look at what glints</th><td>Up or W</td><td>Up</td><td>Thumb up</td></tr>
+          <tr><th scope="row">Map</th><td>M</td><td>Select</td><td>Map button</td></tr>
+          <tr><th scope="row">Pause</th><td>Escape</td><td>Start</td><td>Pause button</td></tr>
+        </tbody>
+      </table></div>
+      <p>What you find on the way brings its own. The game shows you.</p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <p>By Christoffer Madsen. Made with the <a href="https://sindri.vardir.no/" target="_top">Sindri engine</a>.</p>
+  <p><a href="https://github.com/sindri-games/tinderfoot" target="_top">How it is made</a> <a href="../map/" target="_top">Lost? The map, which spoils everything</a></p>
+</footer>
+
+<div class="game" id="game" hidden>
+  <button type="button" class="leave" aria-label="Leave the game"><span>Leave the game</span></button>
+</div>
+</body>
+</html>
