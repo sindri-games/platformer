@@ -1121,6 +1121,7 @@ def hud(level):
         thing("hud", script("hud", "Hud", area=level.number, area_x=x, area_y=y, song=LOOK[level.region]["song"], tread=TREAD.get(level.region, 0), air=AIR.get(level.region, 0), rows=-(-level.height // CELL[1]), named=level.slug != "keeper")),
         thing("thumbs", script("hud", "Thumbs")),
         edges_dark(),
+        picture("frost-edge", "frost-edge", 5, 2.02, layer=61, tint=[1, 1, 1, 0]),
         picture("hud-dark", "white", 6, 2.4, layer=120, tint=[0.008, 0.008, 0.028, 1]),
         picture("lantern", "hud-lantern", 0.075, 0.1, 0.09, -0.2, off=True, **left),
         *(picture(f"lantern-back-{i}", "white", 0.1, 0.034, 0.19 + i * 0.108, -0.205, off=True, **left, tint=[0.03, 0.03, 0.1, 0.9]) for i in range(6)),

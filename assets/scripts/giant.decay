@@ -37,6 +37,8 @@ const LIES: number = 4.0;
 // How far down it is, sitting.
 const SITS: number = 11.0;
 const SLABS: number = 10.0;
+// How many pieces a leg is drawn in, each ten tiles of it.
+const SHINS: number = 6.0;
 
 const AWAY: number = 400.0;
 const MID: number = 51.0;
@@ -49,6 +51,13 @@ const ROOF: number = 104.0;
 // Lower than this, and it has been dropped.
 const DROPPED: number = 62.5;
 const FIRES: number = 5.0;
+
+// Whether that hand is warm right through. It has let go of being cold, and has
+// nothing more to feel for.
+fn is_done(side: number) -> bool {
+    if side == 0.0 { return Giant.warm_0 >= EACH_HAND; }
+    return Giant.warm_1 >= EACH_HAND;
+}
 
 shared fn giant_hurts(x: number, y: number, half_w: number, half_h: number) -> bool {
     if Giant.catching || Run.spared || Run.blue || Run.home || Giant.part >= 4.0 || !hare_within(x, y, half_w, half_h) { return false; }
@@ -71,6 +80,17 @@ script GiantBody {
     var beats: number = 0.0;
     var motes: number = 0.0;
     var beat_now: bool = false;
+    // Seconds until it moves on, once the last of what it is about is warm; and
+    // how long it has its eyes shut for, each time one of them is.
+    var moves_on: number = 0.0;
+    var eased: number = 0.0;
+    var lit: number = 0.0;
+    var lit_now: bool = false;
+    // How much of the rock is off each leg, and how long the hare has been on its
+    // way down a wall.
+    var bare_0: number = 0.0;
+    var bare_1: number = 0.0;
+    var slips: number = 0.0;
 
     fn start() {
         this.home_y = this.transform.position.y;
@@ -112,6 +132,7 @@ script GiantBody {
         this.since += dt;
         this.rest = max(0.0, this.rest - dt);
         this.glow = max(0.0, this.glow - dt * 1.6);
+        this.eased = max(0.0, this.eased - dt);
         Giant.shakes = max(0.0, Giant.shakes - dt);
         if Run.grounded && !Giant.catching { Giant.ground = Run.y - 0.43; }
         if this.doing == "waits" { waits(); }
@@ -170,12 +191,21 @@ script GiantBody {
         // Sooner from the heart, which is a long way to fall from.
         var low: number = DROPPED;
         if Giant.part == 3.0 { low = 74.0; }
-        if Run.y < low && !Run.grounded && Run.vy < -7.0 {
-            // It has never let go of anybody; but whoever has hold of the rock is left to climb.
+        // Down a wall is still down. Whoever is climbing it goes up between times.
+        if Run.grounded || Run.y >= low || Run.vy > 5.0 { this.slips = 0.0; }
+        else if Run.vy < 0.0 { this.slips += dt; }
+        if Run.y < low && !Run.grounded && (Run.vy < -7.0 || this.slips > 0.7) {
+            this.slips = 0.0;
+            // It has never let go of anybody.
             for side in 0..2 { hand(side).lets_be(); }
             var by: number = 0.0;
             if Giant.part == 3.0 && Run.x > MID { by = 1.0; }
             GiantPalm.on(World.find("giant-palm-" + by.fixed(0))).catches();
+            return;
+        }
+        if this.moves_on > 0.0 {
+            this.moves_on -= dt;
+            if this.moves_on <= 0.0 { next_part(); }
             return;
         }
         this.next -= dt;
@@ -186,12 +216,16 @@ script GiantBody {
             if k == 0.0 { ice(3.0); this.next = 1.9; }
             else { hand(nearest()).feels(); this.next = 3.3 - quick(); }
         } else if Giant.part == 2.0 {
+            // With one of them warm there is only the other, and it has to be quicker.
             if k == 0.0 {
-                hand(0.0).claps();
-                hand(1.0).claps();
+                for side in 0..2 { if !is_done(side) { hand(side).claps(); } }
                 this.next = 3.6;
             } else if k == 2.0 { ice(3.0); this.next = 2.2; }
-            else { hand(nearest()).feels(); this.next = 3.1; }
+            else {
+                hand(nearest()).feels();
+                this.next = 3.1;
+                if is_done(0.0) || is_done(1.0) { this.next = 2.7; }
+            }
         } else {
             ice(2.0 + min(2.0, Giant.warm / 2.0));
             this.next = 2.3 - Giant.warm * 0.12;
@@ -200,10 +234,12 @@ script GiantBody {
 
     fn quick() -> number { return (Giant.left_knee + Giant.right_knee) * 0.09; }
 
-    // The hand on that side, unless it is busy.
+    // The hand on that side, unless it is busy, or has no more to feel for.
     fn nearest() -> number {
         var side: number = 0.0;
         if Run.x > MID { side = 1.0; }
+        if is_done(side) { return 1.0 - side; }
+        if is_done(1.0 - side) { return side; }
         if side == 0.0 && Giant.doing_0 > 0.0 || side == 1.0 && Giant.doing_1 > 0.0 { return 1.0 - side; }
         return side;
     }
@@ -241,6 +277,7 @@ script GiantBody {
         Giant.woken = 0.0;
         Giant.down = 0.0;
         Giant.catching = false;
+        this.moves_on = 0.0;
         for side in 0..2 {
             hand(side).lets_be();
             GiantPalm.on(World.find("giant-palm-" + side.fixed(0))).goes();
@@ -257,33 +294,19 @@ script GiantBody {
         if Giant.part == 1.0 {
             if Giant.left_knee < KNEE && flared(39.5, 77.2, 3.0, 1.2) {
                 Giant.left_knee = min(KNEE, Giant.left_knee + how_warm());
-                warmer(39.5, 77.4);
-                Effects.emit(World.find("giant-shards-0"), 40.0);
+                a_knee(0.0, 39.5, 77.4, Giant.left_knee >= KNEE);
             } else if Giant.right_knee < KNEE && flared(62.8, 70.2, 2.8, 1.2) {
                 Giant.right_knee = min(KNEE, Giant.right_knee + how_warm());
-                warmer(62.8, 70.4);
-                Effects.emit(World.find("giant-shards-1"), 40.0);
-            } else { return; }
-            this.next = min(this.next, 0.35);
-            if Giant.left_knee < KNEE || Giant.right_knee < KNEE { return; }
-            Giant.part = 2.0;
-            this.turn = 0.0;
-            comes_down();
+                a_knee(1.0, 62.8, 70.4, Giant.right_knee >= KNEE);
+            }
         } else if Giant.part == 2.0 {
             if Giant.doing_0 == LIES && Giant.warm_0 < EACH_HAND && flared(Giant.x_0, Giant.y_0, 3.0, 1.8) {
-                Giant.warm_0 += how_warm();
-                warmer(Giant.x_0, Giant.y_0);
-                hand(0.0).lets_go();
+                Giant.warm_0 = min(EACH_HAND, Giant.warm_0 + how_warm());
+                a_hand(0.0, Giant.x_0, Giant.y_0);
             } else if Giant.doing_1 == LIES && Giant.warm_1 < EACH_HAND && flared(Giant.x_1, Giant.y_1, 3.0, 1.8) {
-                Giant.warm_1 += how_warm();
-                warmer(Giant.x_1, Giant.y_1);
-                hand(1.0).lets_go();
+                Giant.warm_1 = min(EACH_HAND, Giant.warm_1 + how_warm());
+                a_hand(1.0, Giant.x_1, Giant.y_1);
             }
-            if Giant.warm_0 < EACH_HAND || Giant.warm_1 < EACH_HAND { return; }
-            Giant.part = 3.0;
-            this.turn = 0.0;
-            for side in 0..2 { GiantPalm.on(World.find("giant-palm-" + side.fixed(0))).holds_out(); }
-            comes_down();
         } else if Giant.part == 3.0 {
             if !flared(MID, HEART_Y - Giant.down, 2.0, 2.0) { return; }
             Giant.warm += how_warm();
@@ -299,6 +322,54 @@ script GiantBody {
             ice(3.0);
             this.next = 2.4;
         }
+    }
+
+    fn a_knee(which: number, x: number, y: number, done: bool) {
+        let shards = World.find("giant-shards-" + which.fixed(0));
+        this.next = min(this.next, 0.35);
+        if !done {
+            warmer(x, y);
+            Effects.emit(shards, 40.0);
+            return;
+        }
+        // All that was left of the frost, at once.
+        warm_now(x, y);
+        Effects.emit(shards, 90.0);
+        if Giant.left_knee >= KNEE && Giant.right_knee >= KNEE { this.moves_on = 2.4; }
+    }
+
+    fn a_hand(side: number, x: number, y: number) {
+        if !is_done(side) {
+            warmer(x, y);
+            hand(side).lets_go();
+            return;
+        }
+        warm_now(x, y);
+        hand(side).is_warm();
+        if is_done(1.0 - side) { this.moves_on = 2.4; }
+    }
+
+    // One of them is as warm as it will be, and it is done with that one: it is
+    // not to be taken for one more flare.
+    fn warm_now(x: number, y: number) {
+        warmer(x, y);
+        struck_last(x, y);
+        this.eased = 1.8;
+        this.glow = 0.0;
+        Giant.shakes = 0.0;
+        Audio.play("audio/shatter.wav", 0.7);
+        Audio.play("audio/thaw.wav", 0.9);
+        Audio.play("audio/hearth.wav", 0.8);
+    }
+
+    fn next_part() {
+        Giant.part += 1.0;
+        this.moves_on = 0.0;
+        this.turn = 0.0;
+        if Giant.part == 3.0 {
+            for side in 0..2 { GiantPalm.on(World.find("giant-palm-" + side.fixed(0))).holds_out(); }
+        }
+        comes_down();
     }
 
     fn warmer(x: number, y: number) {
@@ -386,7 +457,7 @@ script GiantBody {
             if this.looks < -0.45 { clip = "looks-0"; }
             if this.looks > 0.45 { clip = "looks-2"; }
             if this.glow > 0.4 || Giant.shakes > 0.4 { clip = "winces"; }
-            if Run.clock % 5.3 < 0.13 || this.doing == "wakes" && this.since < 2.4 { clip = "shut"; }
+            if this.eased > 0.0 || Run.clock % 5.3 < 0.13 || this.doing == "wakes" && this.since < 2.4 { clip = "shut"; }
         }
         if this.doing == "sits" || this.doing == "lowers" && this.since > 1.5 { clip = "sleeps"; }
         if clip != this.clip {
@@ -415,8 +486,13 @@ script GiantBody {
         this.beats += dt * 0.85;
         this.beat_now = floor(this.beats) != last;
         if this.beat_now && Giant.part == 1.0 && Giant.woken > 0.5 { Audio.play("audio/thud.wav", 0.28); }
+        let lit = floor(this.lit);
+        this.lit += dt * 14.0;
+        this.lit_now = floor(this.lit) != lit;
         knee("0", Giant.left_knee);
         knee("1", Giant.right_knee);
+        this.bare_0 = bares("0", Giant.left_knee, this.bare_0, 77.0, dt);
+        this.bare_1 = bares("1", Giant.right_knee, this.bare_1, 70.0, dt);
         let heart = World.find("giant-heart");
         heart.transform.position.y = HEART_Y - Giant.down + breath;
         var open: number = 0.0;
@@ -429,12 +505,52 @@ script GiantBody {
         if this.doing == "sits" { heart.light2d.intensity = 1.5 + breath * 2.0; }
     }
 
+    // The rock that grew over the leg while it stood here comes off it from the top
+    // down, all the way to the water, and there is only the leg: what is stood on is
+    // where it was, and it is warm.
+    fn bares(which: String, warm: number, was: number, top: number, dt: number) -> number {
+        var bare: number = 0.0;
+        if warm >= KNEE { bare = min(1.0, was + dt / 1.7); }
+        // As it was left, for whoever comes back to it.
+        if warm >= KNEE && this.doing == "sits" { bare = 1.0; }
+        for i in 0..SHINS {
+            let shin = World.find("giant-shin-" + which + "-" + i.fixed(0));
+            let shown = bare * SHINS > i + 0.01;
+            var much: number = 0.0;
+            if shown { much = 1.0; }
+            let glows = 0.92 + 0.08 * sin(Run.clock * 1.7 - i * 0.8);
+            shin.sprite.tint = Color(glows, glows, glows, much);
+            if shown && was * SHINS <= i + 0.01 && this.doing != "sits" {
+                let crust = World.find("giant-crust-" + which);
+                crust.transform.position.y = top - 5.0 - i * 10.0;
+                Effects.emit(crust, 46.0);
+                Run.shake = max(Run.shake, 0.6 - i * 0.07);
+                Audio.play("audio/shatter.wav", 0.6 - i * 0.07);
+                Audio.play("audio/whump.wav", 0.5 - i * 0.05);
+            }
+        }
+        return bare;
+    }
+
     // There is something under the frost that wants out, and it beats until it is
     // let: what beats with light is what a flare is for, here and in its hands
     // and in its chest.
     fn knee(which: String, warm: number) {
         let it = World.find("giant-knee-" + which);
         let k = warm / KNEE;
+        if warm >= KNEE {
+            // A fire in it, that stays, and burns the same all the while.
+            let burns = 0.94 + 0.06 * sin(Run.clock * 7.0 + it.transform.position.x);
+            it.sprite.tint = Color(1.0, 1.0, 1.0, 0.0);
+            it.light2d.intensity = 3.2 * burns;
+            let fire = World.find("giant-ember-" + which);
+            fire.transform.scale.x = 1.35 * burns;
+            fire.transform.scale.y = 1.35 * burns;
+            fire.sprite.tint = Color(1.0, 1.0, 1.0, 1.0);
+            fire.light2d.intensity = 2.6 * burns;
+            if this.lit_now { Effects.emit(World.find("giant-lit-" + which), 1.0); }
+            return;
+        }
         let cold = Giant.part == 1.0 && warm < KNEE;
         var beat: number = 0.0;
         if cold {
@@ -450,7 +566,7 @@ script GiantBody {
         let size = 0.8 + beat * 0.4 + k * 0.15;
         ember.transform.scale.x = size;
         ember.transform.scale.y = size;
-        ember.sprite.tint = Color(1.0, 1.0, 1.0, Giant.woken * min(1.0, 0.45 + beat * 0.55 + k * 0.5));
+        ember.sprite.tint = Color(1.0, 1.0, 1.0, Giant.woken * min(1.0, 0.25 + beat * 0.6 + k * 0.4));
         ember.light2d.intensity = Giant.woken * (0.4 + k) + shows * 2.5;
         if cold && this.beat_now { Effects.emit(it, 16.0 + warm * 4.0); }
     }
@@ -495,17 +611,18 @@ script GiantHand {
         if this.doing == "lies" { return 4.0; }
         if this.doing == "wide" { return 5.0; }
         if this.doing == "claps" { return 6.0; }
+        if this.doing == "rests" || this.doing == "leaves" { return 8.0; }
         return 0.0;
     }
 
     fn feels() {
-        if !free() { return; }
+        if !free() || is_done(this.side) { return; }
         this.hit = false;
         begin("feels");
     }
 
     fn claps() {
-        if !free() { return; }
+        if !free() || is_done(this.side) { return; }
         this.hit = false;
         this.x = MID - 24.0 + this.side * 48.0;
         this.y = Giant.ground + 1.4;
@@ -514,8 +631,14 @@ script GiantHand {
 
     fn lets_go() { begin("lifts"); }
 
+    // It lies there, open, until it has felt it; and goes, and does not come again.
+    fn is_warm() {
+        Effects.emit(this.entity, 60.0);
+        begin("rests");
+    }
+
     fn lets_be() {
-        if this.doing != "away" { begin("lifts"); }
+        if this.doing != "away" && this.doing != "rests" && this.doing != "leaves" { begin("lifts"); }
     }
 
     fn update(dt: number) {
@@ -561,6 +684,8 @@ script GiantHand {
             this.y = lerp(this.y, Giant.ground + 1.4, 1.0 - exp(-8.0 * dt));
             if t > 1.25 {
                 this.to_x = Run.x - 2.0 + this.side * 4.0;
+                // With no other to meet, it goes on by.
+                if is_done(1.0 - this.side) { this.to_x = Run.x + 2.5 - this.side * 5.0; }
                 this.fast = 8.0;
                 Audio.play("audio/swoop.wav", 0.6);
                 begin("claps");
@@ -572,12 +697,24 @@ script GiantHand {
             if !this.hit { this.hit = giant_hurts(this.x, this.y, 1.8, 0.9); }
             if (this.to_x - this.x) * way <= 0.0 {
                 this.x = this.to_x;
-                if this.side == 0.0 {
+                if this.side == 0.0 || is_done(0.0) {
                     Run.shake = max(Run.shake, 0.7);
                     Audio.play("audio/whump.wav", 0.9);
                     Effects.emit(this.entity, 30.0);
                 }
                 begin("lies");
+            }
+        } else if this.doing == "rests" {
+            if t > 1.5 {
+                Audio.play("audio/breath.wav", 0.7);
+                begin("leaves");
+            }
+        } else if this.doing == "leaves" {
+            // No faster than anybody would who has been warmed.
+            this.y += min(9.0, t * 5.0) * dt;
+            if this.y > ROOF + 6.0 {
+                rest_x();
+                begin("away");
             }
         } else if this.doing == "lifts" {
             this.fast = min(30.0, 6.0 + t * 40.0);
@@ -604,15 +741,25 @@ script GiantHand {
         this.transform.position.x = this.x;
         this.transform.position.y = this.y;
         if this.doing == "stops" || this.doing == "wide" && t > 0.85 { this.transform.position.x = this.x + sin(t * 70.0) * 0.08; }
-        this.sprite.tint = Color(1.0, 1.0, 1.0, this.seen);
+        // The warmth of it comes through, a third of it with each flare.
+        let through = warm / EACH_HAND;
+        this.sprite.tint = Color(1.0, 1.0 - through * 0.24, 1.0 - through * 0.5, this.seen);
         // Lying open, there is something to be seen in the middle of it.
         var lit: number = 0.0;
         if this.doing == "lies" && Giant.part == 2.0 && warm < EACH_HAND { lit = 1.0; }
         this.light2d.intensity = lit * (0.9 + sin(Run.clock * 9.0) * 0.3) + warm * 0.12 * this.seen;
+        let done = this.doing == "rests" || this.doing == "leaves";
+        if done {
+            this.light2d.intensity = 3.4 + sin(Run.clock * 7.0) * 0.2;
+            let lit = World.find("giant-lit-hand");
+            lit.transform.position.x = this.x;
+            lit.transform.position.y = this.y;
+            if floor(t * 20.0) != floor((t - dt) * 20.0) { Effects.emit(lit, 2.0); }
+        }
         var clip: String = "fist";
         if this.doing == "feels" { clip = "feels"; }
         if this.doing == "wide" || this.doing == "claps" { clip = "flat"; }
-        if this.doing == "lies" && Giant.part >= 2.0 { clip = "open"; }
+        if done || this.doing == "lies" && Giant.part >= 2.0 { clip = "open"; }
         if clip != this.clip {
             this.clip = clip;
             Animation.play(this.entity, clip);
@@ -664,7 +811,10 @@ script GiantPalm {
 
     fn catches() {
         Giant.catching = true;
-        is_put(clamp(Run.x, 30.0, 84.0), Run.y - 2.6);
+        // Near under whoever has hold of a wall, who comes down on to it slowly.
+        var under: number = 2.6;
+        if Run.vy > -7.0 { under = 1.5; }
+        is_put(clamp(Run.x, 21.0, 84.0), Run.y - under);
         Audio.play("audio/whump.wav", 0.5);
         begin("catches");
     }
@@ -690,7 +840,13 @@ script GiantPalm {
             var over: number = 77.6;
             if p.x > MID { knee = 62.8; over = 70.6; }
             if Giant.part == 3.0 { over += 1.0; }
-            most = 26.0;
+            // Any faster than this and what is stood on goes up without whoever stands on it.
+            most = 19.0;
+            if t > 0.3 && !Run.grounded && !Run.out && Run.y < p.y - 2.0 {
+                // Gone over the side of it: then again.
+                catches();
+                return;
+            }
             if t < 1.0 && !stood_on() && this.held == 0.0 && this.vy < 0.5 {
                 // Under it, until it is on it. If it has got away, that is that.
                 most = 0.0;
@@ -699,7 +855,11 @@ script GiantPalm {
                     return;
                 }
             }
-            else if p.y < over + 2.4 && this.held == 0.0 { to_y = over + 3.0; }
+            else if p.y < over + 2.4 && this.held == 0.0 {
+                to_y = over + 3.0;
+                // Out from under the shelf on the left of it all.
+                if p.x < 27.0 { to_x = 29.0; }
+            }
             else {
                 this.held += dt;
                 if this.held > 0.5 {
@@ -710,7 +870,7 @@ script GiantPalm {
             }
             let put_down = this.held > 0.5 && abs(p.x - knee) < 0.6 && p.y < over - 0.5;
             let got_off = this.held > 0.0 && !stood_on() && Run.grounded;
-            if put_down || got_off || t > 6.5 || Run.out {
+            if put_down || got_off || t > 8.0 || Run.out {
                 Giant.catching = false;
                 if Giant.part == 3.0 { holds_out(); } else { goes(); }
                 return;

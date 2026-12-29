@@ -305,6 +305,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 |---|---|---|---|---|---|
 | disc | 48×48 | 1 | shape | every area |  |
 | ember-out | 12×14 | 1 | shape | every area | **by hand**  |
+| frost-edge | 320×180 | 1 | shape | every area |  |
 | gift-claws | 24×24 | 1 | shape | First Frost, Glass Hollow, The Long Drip, Cold Works, 4 more, the map page | **by hand**  |
 | gift-coat | 24×24 | 1 | shape | First Frost, Glass Hollow, The Long Drip, Cold Works, 4 more, the map page | **by hand**  |
 | gift-dash | 24×24 | 1 | shape | First Frost, Glass Hollow, The Long Drip, Cold Works, 4 more, the map page | **by hand**  |
@@ -397,6 +398,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | giant-knee | 128×48 | 1 | frames | The Long Drip | **by hand**  |
 | giant-palm | 128×64 | 1 | frames | The Long Drip | **by hand**  |
 | giant-ray | 192×832 | 1 | frames | The Long Drip |  |
+| giant-shin | 112×160 | 1 | frames | The Long Drip |  |
 | giant-slab-0 | 265×64 | 1 | frames | The Long Drip |  |
 | giant-slab-1 | 153×48 | 1 | frames | The Long Drip |  |
 | giant-slab-2 | 105×48 | 1 | frames | The Long Drip |  |

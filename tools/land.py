@@ -1216,4 +1216,33 @@ def vignette():
     return image
 
 
+def frost_edge():
+    """The cold coming in from the edges, when there is next to nothing left to keep it out."""
+    w, h = 320, 180
+    rng = np.random.default_rng(12)
+    image = blank(w, h)
+    ys, xs = np.mgrid[0:h, 0:w]
+    far = np.hypot((xs - 159.5) / 188, (ys - 89.5) / 112)
+    haze = np.clip((far - 0.72) / 0.6, 0, 1) ** 1.4 * 0.8
+    image[..., :3] = rgb("a9d2ff")
+    image[..., 3] = (np.floor(haze * 16 + BAYER[ys % 4, xs % 4]) / 16 * 255).clip(0, 255).astype(np.uint8)
+
+    def fern(x, y, way, long_, deep):
+        for k in range(int(long_)):
+            x, y, way = x + math.cos(way), y + math.sin(way), way + (rng.random() - 0.5) * 0.16
+            if not (0 <= x < w and 0 <= y < h):
+                return
+            image[int(y), int(x)] = (*rgb("f2f9ff" if deep == 0 else "cfe6ff"), int(235 - 150 * k / long_))
+            if deep < 2 and k % 5 == 3:
+                for side in (-1, 1):
+                    fern(x, y, way + side * 1.0, (long_ - k) * 0.42, deep + 1)
+
+    for k in range(64):
+        turn = 2 * math.pi * (k + rng.random()) / 64
+        x, y = np.clip(159.5 + 260 * math.cos(turn), 0, w - 1), np.clip(89.5 + 150 * math.sin(turn), 0, h - 1)
+        corner = min(1.0, math.hypot((x - 159.5) / 160, (y - 89.5) / 90) - 0.55)
+        fern(x, y, math.atan2(89.5 - y, 159.5 - x) + (rng.random() - 0.5) * 0.9, 14 + 46 * corner * rng.random() + 14 * corner, 0)
+    return image
+
+
 __all__ = ["EMBER", "ICE", "ellipse", "outline"]

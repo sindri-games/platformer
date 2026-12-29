@@ -232,6 +232,32 @@ def palm():
     return outline(image, INK)
 
 
+def shin():
+    """Ten tiles of a leg, that go on into the next ten: long bone and sinew, with
+    the warmth in it showing, and what is left of the rock dark at either side."""
+    w, h = 112, 160
+    ys, xs = np.mgrid[0:h, 0:w]
+    turn = 2 * math.pi * ys / h
+    bend = 3 * np.sin(turn) + 1.5 * np.sin(2 * turn + 1)
+    u = (xs - w / 2 - bend) / (40 + 2 * np.sin(turn + 2))
+    image = blank(w, h)
+    image[..., :3], image[..., 3] = INK, 255
+    round_ = np.sqrt(np.clip(1 - u ** 2, 0, 1))
+    strand = np.sin(u * 15 + 0.8 * np.sin(turn + u * 3)) + 0.5 * np.sin(u * 31 + np.sin(2 * turn))
+    grain = np.random.default_rng(41).random((h, w)) * 0.5
+    tone = np.clip(np.floor(0.2 + round_ * 2.5 + strand * 0.7 - u * 0.8 + grain), 0, 4).astype(int)
+    leg = np.abs(u) < 1
+    image[leg, :3] = np.array(ROCK)[tone[leg]]
+    # What was let out runs in the hollows of it, brightest in the middle.
+    glow = [rgb(c) for c in ("6b2a2a", "c9562a", "ff9a45", "ffe08a")]
+    for at, much in ((-0.42, 0.7), (0.02, 1.0), (0.4, 0.6)):
+        off = np.abs(u - at - 0.07 * np.sin(2 * turn + at * 9) - 0.03 * np.sin(5 * turn)) * 40
+        wide = (1.6 + 1.4 * np.sin(turn * 2 + at * 20)) * much + 0.6
+        for k, over in enumerate((3.0, 1.6, 0.6, -0.6)):
+            image[leg & (off < wide + over), :3] = glow[k]
+    return image
+
+
 def knee():
     """Ice, over a joint that has not been bent since: 8 tiles by 3."""
     w, h = 128, 48
@@ -315,7 +341,7 @@ def ray():
 
 
 def pictures():
-    return ({"giant": body(), "giant-knee": knee(), "giant-heart": heart(), "giant-palm": palm(), "giant-ice": shard(), "giant-ray": ray(), **{f"giant-slab-{i}": slab(int(w * 16), int(h * 16), 60 + i) for i, (_, _, w, h, _) in enumerate(SLABS)}},
+    return ({"giant": body(), "giant-knee": knee(), "giant-heart": heart(), "giant-shin": shin(), "giant-palm": palm(), "giant-ice": shard(), "giant-ray": ray(), **{f"giant-slab-{i}": slab(int(w * 16), int(h * 16), 60 + i) for i, (_, _, w, h, _) in enumerate(SLABS)}},
             {"giant-head": (strip([head(n) for n in FACES]), FACES), "giant-hand": (strip([hand(n) for n in HANDS]), HANDS)})
 
 
@@ -336,7 +362,18 @@ def the_giant(level, name):
                                              **flecks("speck-spark", max=120, direction=90, spread=50, speed=3.2, speed_spread=0.6, lifetime=1.3, shape="box", shape_size=[6, 0.2], offset=[0, -0.2], gravity=[0, 1.5], drag=0.6, size=0.4, size_end=0.12, layer=7,
                                                       colors=[[1, 0.9, 0.55, 1], [1, 0.55, 0.2, 0.9], [0.7, 0.2, 0.1, 0]])}, x, y))
         out.append(thing(f"giant-ember-{i}", {**sprite("giant-heart.png", 2.6, 2.6, 4, unlit=True, tint=[1, 1, 1, 0]), **light(WARM, 0, 7)}, x, y - 2.3))
+        # The leg in the pillar, seen once the rock that grew over it is off.
+        middle, wide = ((39.5, 7), (63, 6))[i]
+        out.append(thing(f"giant-crust-{i}", flecks("speck-shard", max=260, direction=90, spread=200, speed=6, speed_spread=0.7, lifetime=1.9, shape="box", shape_size=[wide + 0.6, 9], gravity=[0, -26], drag=0.2, size=1.15, size_end=0.6, layer=7,
+                                                    colors=[[0.62, 0.78, 0.98, 1], [0.3, 0.42, 0.66, 1], [0.14, 0.2, 0.36, 0]]), middle, y))
+        for k in range(6):
+            top = (77, 70)[i] - 0.3 - k * 10
+            out.append(thing(f"giant-shin-{i}-{k}", sprite("giant-shin.png", wide, 10, 3, unlit=True, tint=[1, 1, 1, 0]), middle, top - 5))
         out.append(thing(f"giant-shards-{i}", flecks("speck-shard", max=90, direction=90, spread=120, speed=8, lifetime=0.9, shape="box", shape_size=[6, 0.4], gravity=[0, -18], drag=0.5, size=0.42, size_end=0.14, layer=7, **ice), x, y))
+    # What goes up from each of them once it is warm: the two knees, and a hand.
+    for which, x, y in (("0", 39.5, 77), ("1", 62.8, 70), ("hand", 51, 110)):
+        out.append(thing(f"giant-lit-{which}", flecks("speck-spark", max=90, direction=90, spread=40, speed=2.6, speed_spread=0.7, glow=True, lifetime=2.2, shape="box", shape_size=[6, 0.4], gravity=[0, 1.2], drag=0.4, size=0.36, size_end=0.1, layer=7,
+                                                      colors=[[1, 0.92, 0.6, 1], [1, 0.62, 0.24, 0.9], [0.8, 0.25, 0.1, 0]]), x, y))
     for i in range(2):
         out.append(thing(f"giant-hand-{i}", {**sprite("giant-hand.png#fist", 8, 6, 6, oy=1.2, tint=[1, 1, 1, 0]), **clips("fist", **still(HANDS)), **light(WARM, 0, 7), **script("giant", "GiantHand", side=i),
                                              **flecks("speck-shard", max=90, direction=90, spread=150, speed=9, lifetime=0.8, shape="box", shape_size=[6, 0.6], offset=[0, -1.2], gravity=[0, -18], drag=0.5, size=0.4, size_end=0.12, **ice)}, 51, 110, sx=1 if i == 0 else -1))

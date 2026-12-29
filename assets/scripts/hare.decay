@@ -1015,6 +1015,10 @@ script Hare {
         }
         if this.lock > 0.0 { rate *= 0.2; }
         this.vx = toward(this.vx, target, rate * dt);
+        if Giant.catching {
+            // In a hand that goes up along the rock, and not to be scraped off on it.
+            for side in [1.0, -1.0] { if touches(this.solid, side * 0.12, 0.0, 0.0, 0.0) { this.vx = -side * 2.0; } }
+        }
 
         if this.jumping && !holding && this.vy > 0.0 {
             this.vy *= JUMP_CUT;
@@ -1025,7 +1029,8 @@ script Hare {
             if this.vy <= 0.0 { this.vy = 0.0; }
             return;
         }
-        if this.wall != 0.0 && x == this.wall && this.vy <= 0.0 {
+        // Whoever is being caught lets go: the hand would go up without it.
+        if this.wall != 0.0 && x == this.wall && this.vy <= 0.0 && !Giant.catching {
             this.sliding = true;
             if this.vy < -SLIDE {
                 this.vy = toward(this.vy, -SLIDE, 70.0 * dt);
