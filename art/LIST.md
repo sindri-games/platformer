@@ -396,6 +396,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | giant-ice | 24×40 | 1 | frames | The Long Drip | **by hand**  |
 | giant-knee | 128×48 | 1 | frames | The Long Drip | **by hand**  |
 | giant-palm | 128×64 | 1 | frames | The Long Drip | **by hand**  |
+| giant-ray | 192×832 | 1 | frames | The Long Drip |  |
 | gift-blue | 24×24 | 1 | shape | First Frost, Glass Hollow, The Long Drip, Cold Works, 4 more, the map page | **by hand**  |
 | gift-burrow | 24×24 | 1 | shape | First Frost, Glass Hollow, The Long Drip, Cold Works, 4 more, the map page |  |
 | gift-great | 24×24 | 1 | shape | First Frost, Glass Hollow, The Long Drip, Cold Works, 4 more, the map page | **by hand**  |

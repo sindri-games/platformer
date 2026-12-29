@@ -260,8 +260,23 @@ def shard():
     return outline(image, rgb("23456f"))
 
 
+def ray():
+    """What comes down through the lake, once there is nobody in the way of it: 12 tiles by 52."""
+    w, h = 192, 832
+    ys, xs = np.mgrid[0:h, 0:w]
+    down = ys / h
+    wide = 22 + 62 * down
+    off = np.abs(xs - (w * 0.62 - 44 * down)) / wide
+    much = np.clip(1 - off, 0, 1) ** 0.8 * (1 - down) ** 0.7 * (0.8 + 0.2 * np.sin(xs * 0.21 + down * 4))
+    image = blank(w, h)
+    image[..., :3] = rgb("8fd2f4")[:3]
+    # In steps, as everything here is.
+    image[..., 3] = (np.floor(much * 7 + ((xs + ys) % 2) * 0.5) / 7 * 120).clip(0, 120)
+    return image
+
+
 def pictures():
-    return ({"giant": body(), "giant-knee": knee(), "giant-heart": heart(), "giant-palm": palm(), "giant-ice": shard()},
+    return ({"giant": body(), "giant-knee": knee(), "giant-heart": heart(), "giant-palm": palm(), "giant-ice": shard(), "giant-ray": ray()},
             {"giant-head": (strip([head(n) for n in FACES]), FACES), "giant-hand": (strip([hand(n) for n in HANDS]), HANDS)})
 
 
@@ -278,10 +293,17 @@ def the_giant(level, name):
            thing("giant-dust", flecks("speck-puff", max=220, direction=-90, spread=30, speed=3, lifetime=2.4, shape="box", shape_size=[40, 1], gravity=[0, -9], drag=0.4, size=0.4, size_end=0.15, layer=6, colors=[[0.75, 0.85, 1, 0.9], [0.4, 0.55, 0.8, 0]]), 52, 103),
            thing("giant-drip", flecks("speck-shard", max=60, direction=-90, spread=20, speed=7, lifetime=0.9, shape_size=[0.4, 0.2], gravity=[0, -16], drag=0, size=0.3, size_end=0.2, layer=7, **ice), 52, 103), name]
     for i, (x, y) in enumerate(((39.5, 76.9), (62.8, 69.9))):
-        out.append(thing(f"giant-knee-{i}", {**sprite("giant-knee.png", 8.4, 3, 3, oy=-0.6, tint=[1, 1, 1, 0]), **light(WARM, 0, 7, 0.6)}, x, y))
+        out.append(thing(f"giant-knee-{i}", {**sprite("giant-knee.png", 8.4, 3, 3, oy=-0.6, tint=[1, 1, 1, 0]), **light(WARM, 0, 8, 0.6),
+                                             **flecks("speck-spark", max=120, direction=90, spread=50, speed=3.2, speed_spread=0.6, lifetime=1.3, shape="box", shape_size=[6, 0.2], offset=[0, -0.2], gravity=[0, 1.5], drag=0.6, size=0.4, size_end=0.12, layer=7,
+                                                      colors=[[1, 0.9, 0.55, 1], [1, 0.55, 0.2, 0.9], [0.7, 0.2, 0.1, 0]])}, x, y))
+        out.append(thing(f"giant-ember-{i}", {**sprite("giant-heart.png", 2.6, 2.6, 4, unlit=True, tint=[1, 1, 1, 0]), **light(WARM, 0, 7)}, x, y - 2.3))
+        out.append(thing(f"giant-shards-{i}", flecks("speck-shard", max=90, direction=90, spread=120, speed=8, lifetime=0.9, shape="box", shape_size=[6, 0.4], gravity=[0, -18], drag=0.5, size=0.42, size_end=0.14, layer=7, **ice), x, y))
     for i in range(2):
         out.append(thing(f"giant-hand-{i}", {**sprite("giant-hand.png#fist", 8, 6, 6, oy=1.2, tint=[1, 1, 1, 0]), **clips("fist", **still(HANDS)), **light(WARM, 0, 7), **script("giant", "GiantHand", side=i),
                                              **flecks("speck-shard", max=90, direction=90, spread=150, speed=9, lifetime=0.8, shape="box", shape_size=[6, 0.6], offset=[0, -1.2], gravity=[0, -18], drag=0.5, size=0.4, size_end=0.12, **ice)}, 51, 110, sx=1 if i == 0 else -1))
         out.append(thing(f"giant-palm-{i}", {**sprite("giant-palm.png", 8, 4, 2, oy=-1.55, tint=[1, 1, 1, 0]), "sindri.tags": {"tags": ["ledge"]}, **rides, **script("giant", "GiantPalm", side=i)}, 51, -400))
+    for i, (x, y, wide) in enumerate(((46.5, 78, 1), (55.5, 80, 0.8), (72, 82, 0.9))):
+        out.append(thing(f"giant-ray-{i}", {**sprite("giant-ray.png", 12 * wide, 52 * wide, -6, unlit=True, tint=[1, 1, 1, 0]), **light((0.62, 0.86, 1.0), 0, 30, 14)}, x, y))
+    out.append(thing("giant-motes", flecks("speck-spark", max=80, direction=-90, spread=60, speed=0.7, lifetime=7, shape="box", shape_size=[34, 26], gravity=[0, -0.1], drag=0.1, size=0.16, size_end=0.1, layer=5, colors=[[0.8, 0.95, 1, 0], [0.85, 0.97, 1, 0.8], [0.7, 0.9, 1, 0]]), 54, 86))
     return out + [thing(f"giant-ice-{i}", {**sprite("giant-ice.png", 1.5, 2.5, 5, tint=[1, 1, 1, 0]), **script("giant", "GiantIce"),
                                            **flecks("speck-shard", max=40, speed=6, lifetime=0.6, gravity=[0, -14], size=0.35, size_end=0.1, **ice)}, 51, 104) for i in range(4)]

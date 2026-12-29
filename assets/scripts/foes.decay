@@ -1288,8 +1288,8 @@ script Drop {
         let t = this.since;
         let x = this.transform.position.x;
         if this.doing == "swell" {
-            // Not while what it drips from is awake.
-            if Giant.on { this.since = min(t, 0.0); }
+            // Not while what it drips from is awake, nor once that has let go of the lake.
+            if Giant.on || Giant.part >= 4.0 { this.since = min(t, 0.0); }
             // It is seen to get heavy.
             this.transform.scale.y = clamp(t / 1.1, 0.01, 1.0);
             if t >= 1.3 {

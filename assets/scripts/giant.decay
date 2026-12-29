@@ -65,7 +65,9 @@ script GiantBody {
     var glow: number = 0.0;
     var looks: number = 0.0;
     var clip: String = "";
-    var hid: bool = false;
+    var beats: number = 0.0;
+    var motes: number = 0.0;
+    var beat_now: bool = false;
 
     fn start() {
         this.home_y = this.transform.position.y;
@@ -82,6 +84,8 @@ script GiantBody {
         Giant.catching = false;
         if Save.flag("warmed_giant", false) {
             Giant.part = 4.0;
+            Giant.left_knee = KNEE;
+            Giant.right_knee = KNEE;
             Giant.down = 5.0;
             Giant.woken = 1.0;
             begin("sits");
@@ -251,9 +255,11 @@ script GiantBody {
             if Giant.left_knee < KNEE && flared(39.5, 77.2, 3.0, 1.2) {
                 Giant.left_knee = min(KNEE, Giant.left_knee + how_warm());
                 warmer(39.5, 77.4);
+                Effects.emit(World.find("giant-shards-0"), 40.0);
             } else if Giant.right_knee < KNEE && flared(62.8, 70.2, 2.8, 1.2) {
                 Giant.right_knee = min(KNEE, Giant.right_knee + how_warm());
                 warmer(62.8, 70.4);
+                Effects.emit(World.find("giant-shards-1"), 40.0);
             } else { return; }
             this.next = min(this.next, 0.35);
             if Giant.left_knee < KNEE || Giant.right_knee < KNEE { return; }
@@ -381,9 +387,30 @@ script GiantBody {
             this.clip = clip;
             Animation.play(head, clip);
         }
+        // Where it held the lake up there is a way in for the light, from then on.
+        var over: number = 0.0;
+        if this.doing == "lowers" && !is_breaking() { over = clamp((this.since - 2.0) / 4.0, 0.0, 1.0); }
+        if this.doing == "sits" { over = 1.0; }
+        for i in 0..3 {
+            let ray = World.find("giant-ray-" + i.fixed(0));
+            let soft = 0.8 + 0.2 * sin(Run.clock * (0.31 + i * 0.09) + i * 2.0);
+            ray.sprite.tint = Color(1.0, 1.0, 1.0, over * soft * 0.8);
+            ray.light2d.intensity = over * soft * 1.1;
+        }
+        if over > 0.0 {
+            this.motes += dt * over * 9.0;
+            if this.motes >= 1.0 {
+                this.motes -= 1.0;
+                Effects.emit(World.find("giant-motes"), 1.0);
+            }
+        }
         // Frost on the knees for as long as they are cold, and what is under it.
-        knee("giant-knee-0", Giant.left_knee);
-        knee("giant-knee-1", Giant.right_knee);
+        let last = floor(this.beats);
+        this.beats += dt * 0.85;
+        this.beat_now = floor(this.beats) != last;
+        if this.beat_now && Giant.part == 1.0 && Giant.woken > 0.5 { Audio.play("audio/thud.wav", 0.28); }
+        knee("0", Giant.left_knee);
+        knee("1", Giant.right_knee);
         let heart = World.find("giant-heart");
         heart.transform.position.y = HEART_Y - Giant.down + breath;
         var open: number = 0.0;
@@ -396,12 +423,30 @@ script GiantBody {
         if this.doing == "sits" { heart.light2d.intensity = 1.5 + breath * 2.0; }
     }
 
-    fn knee(name: String, warm: number) {
-        let it = World.find(name);
+    // There is something under the frost that wants out, and it beats until it is
+    // let: what beats with light is what a flare is for, here and in its hands
+    // and in its chest.
+    fn knee(which: String, warm: number) {
+        let it = World.find("giant-knee-" + which);
         let k = warm / KNEE;
-        it.sprite.tint = Color(1.0, 1.0, 1.0, Giant.woken * (1.0 - k * 0.85));
-        it.light2d.intensity = Giant.woken * (0.25 + k * 1.3);
-        if Giant.part == 1.0 && warm < KNEE { it.light2d.intensity += sin(Run.clock * 4.0) * 0.2 + 0.2; }
+        let cold = Giant.part == 1.0 && warm < KNEE;
+        var beat: number = 0.0;
+        if cold {
+            let at = this.beats % 1.0;
+            beat = exp(-at * 5.0) + 0.6 * exp(-abs(at - 0.28) * 14.0);
+        }
+        // Warm through the cold of it, more with each flare.
+        let shows = Giant.woken * beat;
+        it.sprite.tint = Color(1.0, 1.0 - shows * 0.5, 1.0 - shows * 0.82, Giant.woken * (1.0 - k * 0.85));
+        it.light2d.intensity = Giant.woken * (0.5 + k * 1.1) + shows * 4.5;
+        // The same as is in its chest, seen in the rock of it.
+        let ember = World.find("giant-ember-" + which);
+        let size = 0.8 + beat * 0.4 + k * 0.15;
+        ember.transform.scale.x = size;
+        ember.transform.scale.y = size;
+        ember.sprite.tint = Color(1.0, 1.0, 1.0, Giant.woken * min(1.0, 0.45 + beat * 0.55 + k * 0.5));
+        ember.light2d.intensity = Giant.woken * (0.4 + k) + shows * 2.5;
+        if cold && this.beat_now { Effects.emit(it, 16.0 + warm * 4.0); }
     }
 
     on Rekindled() { if Giant.part > 0.0 && Giant.part < 4.0 { again(); } }
