@@ -84,6 +84,8 @@ STARTS = (
     ("THE DIGGER", "buried", (152.0, 4, "buried", 5), 8, 21, 6, 8),
     ("THE GIANT", "drip", (24.0, 84, "drip", 0), 8, 24, 6, 8),
     ("THE CORE", "core", (93.5, 84, "core", 0), 9, 30, 7, 8),
+    ("THE HARBOUR", "harbour", (291.5, 171, "harbour", 0), 9, 30, 7, 8),
+    ("THE LIGHT AT THE HARBOUR", "harbour", (29.5, 96, "harbour", 0), 9, 30, 7, 8),
     ("THE LAST CLIMB", "peak", 0, 9, 30, 7, 8),
     ("NEAR THE LAST HEARTH", "peak", 3, 9, 30, 7, 8),
 )

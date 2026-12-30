@@ -482,6 +482,10 @@ impl Visit {
                 "warmed_bridge",
                 SaveValue::Flag(self.area == "gorge" || self.found.friends),
             ),
+            (
+                "fed_the_light",
+                SaveValue::Flag(self.area == "gorge" && self.found.wicks),
+            ),
             ("laid_bridge", SaveValue::Flag(self.found.friends)),
             ("fire_6", SaveValue::Flag(self.found.lit)),
             ("fire_7", SaveValue::Flag(self.found.lit)),
