@@ -483,6 +483,186 @@ def attic(rng, w, h):
     return image
 
 
+def pay(rng, w, h):
+    """A window with bars, and a hole in the wall for each of them, all empty."""
+    image = boards(rng, w, h, ("26332f", "314239", "3f5447", "506858"), 13)
+    for row in range(5):
+        for i in range(8):
+            x, y = 62 + i * 13, 58 + row * 11
+            rect(image, x, y, 12, 10, rgb("1c2524"))
+            rect(image, x, y + 9, 12, 1, rgb("5d745f"))
+    x = 176
+    rect(image, x - 5, 54, 54, 62, rgb("6b5541"))
+    rect(image, x, 60, 44, 50, rgb("171f21"))
+    for k in range(4, 44, 8):
+        rect(image, x + k, 60, 2, 50, rgb("a08c5a"))
+    rect(image, x - 9, 110, 62, 5, rgb("7d654d"))
+    return image
+
+
+def sleepers(rng, w, h):
+    """One stove, as high as the house, and all of the beds round it."""
+    image = boards(rng, w, h, ("23263f", "2c3150", "383f62", "474f75"), 18)
+    for y in range(90, h - 60, 64):
+        rect(image, 0, y, w, 4, rgb("5a4a52"))
+        rect(image, 0, y + 4, w, 1, rgb("1c1e33"))
+        for x in range(60, w - 60, 21):  # their names
+            for k in range(int(rng.integers(5, 13))):
+                if rng.random() < 0.7:
+                    put(image, x + k, y - 7 - int(rng.integers(0, 3)), rgb("8b93b4"))
+    cx = w // 2 - 6
+    for y in range(0, h - 180, 1):
+        rect(image, cx - 13, y, 26, 1, rgb("4e4249"))
+        rect(image, cx - 13, y, 4, 1, rgb("7e6765"))
+        rect(image, cx + 10, y, 3, 1, rgb("322c38"))
+    for y in range(20, h - 180, 46):
+        rect(image, cx - 16, y, 32, 5, rgb("8a6f64"))
+    foot = h - 48
+    ellipse(image, cx, foot - 118, 44, 26, rgb("65535a"))
+    rect(image, cx - 48, foot - 118, 96, 104, rgb("54454d"))
+    rect(image, cx - 48, foot - 118, 5, 104, rgb("8a6f64"))
+    for y in (foot - 120, foot - 70, foot - 18):
+        rect(image, cx - 52, y, 104, 5, rgb("7e6765"))
+    rect(image, cx - 26, foot - 58, 52, 34, rgb("241e2b"))
+    for k in range(-22, 26, 9):
+        rect(image, cx + k, foot - 56, 3, 30, rgb("6d5a5c"))
+    ellipse(image, cx, foot - 93, 13, 13, rgb("8a6f64"))
+    ellipse(image, cx, foot - 93, 10, 10, rgb("241e2b"))
+    for side in (-44, 34):
+        rect(image, cx + side, foot - 14, 10, 14, rgb("65535a"))
+    return image
+
+
+def wash(rng, w, h):
+    """Three coppers, as large as rooms, and pipes from the one to the next."""
+    image = bricks(rng, w, h, ("254446", "2f5655", "3d6a66", "4f817a"), 11, 11, 0.6)
+    foot = h - 48
+    for cx, r in ((104, 34), (206, 46), (322, 36)):
+        top = foot - 40 - r * 2
+        rect(image, cx - 4, 0, 8, top + 10, rgb("8c5c46"))
+        rect(image, cx - 4, 0, 2, top + 10, rgb("bd8463"))
+        ellipse(image, cx, top + r, r + 2, r + 2, rgb("55383a"))
+        ellipse(image, cx, top + r, r, r, rgb("925c45"))
+        ellipse(image, cx - r // 4, top + r - r // 4, int(r * 0.62), int(r * 0.62), rgb("a86d50"))
+        ellipse(image, cx - r // 3, top + r - r // 3, r // 4, r // 4, rgb("c98d69"))
+        rect(image, cx - r - 4, top + r - 3, r * 2 + 8, 6, rgb("6f4840"))
+        for x in range(cx - r, cx + r, 9):
+            rect(image, x, top + r - 1, 2, 2, rgb("c98d69"))
+        rect(image, cx - r + 6, foot - 36, r * 2 - 12, 36, rgb("34484c"))
+        rect(image, cx - 10, foot - 26, 20, 16, rgb("172429"))
+    for x, long, y in ((138, 24, 188), (250, 38, 196)):
+        rect(image, x, foot - 76, long, 7, rgb("8c5c46"))
+        rect(image, x, foot - 76, long, 2, rgb("bd8463"))
+    return image
+
+
+def boots(rng, w, h):
+    """The hot pipe, over and over across the wall, and a boot on every hook but one."""
+    image = plaster(rng, w, h, ("4a3127", "5c3d2e", "704c37", "855d43"))
+    left, right, last = 118, w - 62, None
+    for k, y in enumerate(range(58, h - 62, 26)):
+        rect(image, left, y, right - left, 9, rgb("93593f"))
+        rect(image, left, y, right - left, 2, rgb("c98a5f"))
+        rect(image, left, y + 8, right - left, 1, rgb("4a2f2a"))
+        if last is not None:
+            x = right - 5 if k % 2 else left - 4
+            rect(image, x, last, 9, y - last + 9, rgb("93593f"))
+            rect(image, x, last, 2, y - last + 9, rgb("c98a5f"))
+        last = y
+        for i, x in enumerate(range(left + 12, right - 14, 21)):
+            if (k, i) == (1, 6):
+                continue
+            c = rgb(("38292c", "453230", "2f2a33")[(i + k) % 3])
+            rect(image, x, y + 9, 1, 3, rgb("c98a5f"))
+            rect(image, x - 2, y + 11, 5, 9, c)
+            rect(image, x - 2, y + 17, 9, 4, c)
+    return image
+
+
+def pipes(rng, w, h):
+    """All that the works breathe through goes by here, and it is lagged with old blankets."""
+    image = bricks(rng, w, h, ("2a2231", "352a3c", "433548", "534256"), 24, 12)
+    for y, r, c in ((72, 17, ("5f3b40", "87534b", "b47a5f")), (112, 9, ("43404f", "5f5b6c", "8a8496")), (140, 23, ("553840", "774b4a", "a56e5b")), (182, 7, ("43404f", "5f5b6c", "8a8496"))):
+        for k in range(-r, r):
+            t = (k + r) / (2 * r)
+            rect(image, 0, y + k, w, 1, rgb(c[2] if 0.12 < t < 0.26 else c[1] if t < 0.62 else c[0]))
+        for x in range(30 + y % 50, w, 150 if r > 12 else 98):
+            rect(image, x, y - r - 3, 9, r * 2 + 6, rgb(c[0]))
+            rect(image, x, y - r - 3, 2, r * 2 + 6, rgb(c[2]))
+        if r > 12:
+            for x in range(90 + y % 70, w, 310):
+                for i in range(0, 64, 8):
+                    rect(image, x + i, y - r - 1, 8, r * 2 + 2, rgb(("6b6273", "7a5d5f", "5c6677")[(i // 8 + y) % 3]))
+                    rect(image, x + i, y - r - 1, 1, r * 2 + 2, rgb("3b3444"))
+    for x in range(180, w, 230):
+        rect(image, x, 40, 6, h - 88, rgb("43404f"))
+        rect(image, x, 40, 1, h - 88, rgb("8a8496"))
+    return image
+
+
+def damper(rng, w, h):
+    """An iron lid on a chimney, and it is shut."""
+    image = boards(rng, w, h, ("26303c", "303c49", "3d4b59", "4c5c6b"), 26)
+    cx, cy, r = w // 2 - 2, h // 2 - 12, 88
+    ellipse(image, cx, cy, r + 8, r + 8, rgb("1d2530"))
+    ellipse(image, cx, cy, r + 5, r + 5, rgb("66788a"))
+    ellipse(image, cx, cy, r, r, rgb("303b48"))
+    for k in range(-r, r, 29):
+        half = int(math.sqrt(max(0, r * r - k * k)))
+        rect(image, cx - half, cy + k, half * 2, 24, rgb("48586a" if (k + r) // 29 % 2 else "42515f"))
+        rect(image, cx - half, cy + k, half * 2, 3, rgb("7b8fa1"))
+        rect(image, cx - half, cy + k + 24, half * 2, 4, rgb("171d27"))
+    for k in range(16):
+        t = k * math.tau / 16
+        ellipse(image, cx + math.cos(t) * (r + 2), cy + math.sin(t) * (r + 2), 3, 3, rgb("9db0be"))
+    rect(image, cx - 5, cy - r, 10, r * 2, rgb("5a6c7e"))
+    rect(image, cx - 5, cy - r, 2, r * 2, rgb("9db0be"))
+    wheel(image, cx, cy, 25, 8, "a4524a", "2b3441")
+    return image
+
+
+def mess(rng, w, h):
+    """Forty hooks, and forty mugs."""
+    image = bricks(rng, w, h, ("4c4433", "5e543d", "73684a", "887c5a"), 9, 9, 0.6)
+    rect(image, 0, h - 88, w, 40, rgb("55483a"))
+    rect(image, 0, h - 90, w, 3, rgb("93805a"))
+    for row in range(2):
+        y = 82 + row * 26
+        rect(image, 88, y, w - 176, 3, rgb("6d5844"))
+        for i in range(20):
+            x, c = 94 + i * (w - 190) // 20, rgb(("b7b3a3", "8fa3a6", "a98d78", "b7b3a3")[(i * 3 + row) % 4])
+            rect(image, x + 2, y + 3, 1, 3, rgb("2f2a28"))
+            rect(image, x, y + 6, 8, 9, c)
+            rect(image, x + 8, y + 8, 3, 5, c)
+            rect(image, x + 8, y + 9, 2, 3, rgb("5e543d"))
+            rect(image, x, y + 13, 8, 2, rgb("77705f"))
+    return image
+
+
+def kept(rng, w, h):
+    """What they drew for it on the wall, all forty of them, and it in the middle."""
+    image = bricks(rng, w, h, ("241f2c", "2d2735", "393242", "463d4f"), 16, 8)
+    chalk, warm = rgb("b9b3bd"), rgb("cf8f63")
+    foot, cx = h - 54, w // 2 + 4
+    for i in range(20):
+        x = cx + (i - 10) * 11 + (30 if i >= 10 else -30)
+        if not 44 < x < w - 46:
+            continue
+        tall = 12 + (i * 7) % 6
+        ellipse(image, x, foot - tall - 3, 2, 2, chalk)
+        line(image, x, foot - tall, x, foot - 5, chalk, 1)
+        line(image, x, foot - 5, x - 2, foot, chalk, 1)
+        line(image, x, foot - 5, x + 2, foot, chalk, 1)
+        line(image, x - 4, foot - tall + 5, x + 4, foot - tall + 3, chalk, 1)
+    for x0, y0, x1, y1 in ((-18, 0, -18, 38), (18, 0, 18, 38), (-18, 38, 18, 38), (-18, 0, 18, 0), (-7, 38, -7, 50), (7, 38, 7, 50), (-7, 50, 7, 50), (-18, 26, -28, 16), (18, 26, 28, 16)):
+        line(image, cx + x0, foot - y0, cx + x1, foot - y1, chalk, 2)
+    for side in (-7, 7):
+        ellipse(image, cx + side, foot - 29, 2, 2, chalk)
+    ellipse(image, cx, foot - 12, 10, 8, warm)
+    ellipse(image, cx, foot - 11, 6, 5, rgb("f0c27a"))
+    return image
+
+
 ROOMS = {  # how it is painted, and its rim: shade, stone, light; and what the floor is laid with
     "store": (store, ("4a4862", "8e8ca8", "d3d2e2"), 26),
     "low": (low, ("4a3b3d", "8a6f62", "c4a48c"), 17),
@@ -502,6 +682,14 @@ ROOMS = {  # how it is painted, and its rim: shade, stone, light; and what the f
     "clocks": (clocks, ("2f454b", "6f9594", "c6e4da"), 26),
     "toys": (toys, ("5a3a3c", "b17a5e", "f3cb96"), 20),
     "attic": (attic, ("43384a", "8d768a", "d8c0cd"), 32),
+    "pay": (pay, ("2b3a34", "6f8a74", "c5dcb4"), 20),
+    "sleepers": (sleepers, ("2b2f4e", "6c759f", "c0c9ea"), 27),
+    "wash": (wash, ("27474a", "6ba09a", "c6ece2"), 18),
+    "boots": (boots, ("4b3028", "a06f4f", "efc090"), 23),
+    "pipes": (pipes, ("3a2b3b", "8b6473", "dcb0b0"), 31),
+    "damper": (damper, ("2b3846", "73899c", "d2e2ee"), 26),
+    "mess": (mess, ("463c2d", "a08f63", "f0dfa6"), 22),
+    "kept": (kept, ("2a2433", "71647c", "c4b6c8"), 17),
 }
 
 
