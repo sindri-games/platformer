@@ -28,6 +28,7 @@ SAID = {
     GRATE: ("THE NEEDLE IS AT NOTHING.", "THE STOVE MUST BE OUT."),
     "damper": ("SHUT, FOR THE NIGHT.", "THE LAMP BY IT HAS GONE OUT."),
     "light": ("ICE, FROM THE SEA SIDE.", "", "", ""),
+    "places": ("FOUR HAVE TO COME HOME FIRST.", "", "", ""),
     "bowls": ("THREE BOWLS, AND ALL OF THEM HUNGRY.", "", "", ""),
     "bolt": ("BOLTED, ON THE OTHER SIDE.", "", "THE BOLT IS TOO HIGH FOR A HARE.", "SOMEBODY HAS TO BE HOME."),
     "wick": ("SHUT, FROM THE INSIDE.", "NO WAY IN FOR A HARE.", "SHUT, FROM THE INSIDE.", "NO WAY IN FOR A HARE."),

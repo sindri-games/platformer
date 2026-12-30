@@ -1,0 +1,120 @@
+// What is left when nobody remembers: all of them, with nothing to tell one from the next.
+// It does not come after anybody. It only stands there. But it is never seen to have been
+// standing where it was a moment ago: each time the hare turns to look, it is nearer.
+//
+// A flare sends it away for a while. When it gets here it hurts nobody: it takes the
+// light, and with that whatever was only there by it.
+const FAR: number = 17.0;
+const STEP: number = 4.0;
+const HERE: number = 3.4;
+// So near nobody gets to it by walking.
+const SHY: number = 3.9;
+const AWAY_FOR: number = 13.0;
+const TAKES: number = 2.6;
+
+state White {
+    // How near it stands, or nought when it does not.
+    var near: number = 0.0;
+    // How long since the last time it was not looked at closely enough.
+    var blink: number = 9.0;
+    var looks: number = 0.0;
+}
+
+script TheWhite {
+    @export let from_0: number = 0.0;
+    @export let to_0: number = 0.0;
+    @export let floor_0: number = 0.0;
+    @export let from_1: number = 0.0;
+    @export let to_1: number = 0.0;
+    @export let floor_1: number = 0.0;
+    var here: bool = false;
+    var side: number = 1.0;
+    var off: number = 17.0;
+    var unseen: number = 0.0;
+    var rest: number = 5.0;
+
+    fn start() {
+        White.near = 0.0;
+        White.blink = 9.0;
+        White.looks = 0.0;
+    }
+
+    fn update(dt: number) {
+        White.blink += dt;
+        this.rest = max(0.0, this.rest - dt);
+        let stretch = (Run.x > this.from_0 && Run.x < this.to_0 && abs(Run.y - this.floor_0) < 12.0) || (Run.x > this.from_1 && Run.x < this.to_1 && abs(Run.y - this.floor_1) < 12.0);
+        if Run.out || !stretch {
+            if this.here { goes(3.0); }
+            return;
+        }
+        if !this.here {
+            if this.rest > 0.0 || !Run.grounded { return; }
+            this.here = true;
+            this.side = Run.facing;
+            this.off = FAR;
+            this.unseen = 0.0;
+            stands();
+            return;
+        }
+        let x = this.transform.position.x;
+        let far = abs(Run.x - x);
+        White.near = far;
+        if Run.flaring && abs(Run.flare_x - x) < 10.0 {
+            Effects.emit(this.entity, 120.0);
+            Audio.play("audio/gives.wav", 0.4);
+            goes(AWAY_FOR);
+            return;
+        }
+        let looked_at = sign(x - Run.x) == Run.facing && !Ink.covered;
+        if !looked_at {
+            this.unseen += dt;
+            return;
+        }
+        if this.unseen > 0.35 {
+            this.off = min(this.off, far) - STEP;
+            White.looks += 1.0;
+            this.side = sign(x - Run.x);
+            if this.off <= HERE { takes(); } else { stands(); }
+        } else if far < SHY {
+            // Not reached by anybody who walks up to it. It is behind them.
+            this.side = -this.side;
+            this.off = 13.0;
+            stands();
+        }
+        this.unseen = 0.0;
+    }
+
+    fn stands() {
+        White.blink = 0.0;
+        this.transform.position.x = Run.x + this.side * this.off;
+        this.transform.position.y = Run.y - 0.5;
+        this.transform.scale.x = this.side;
+        Audio.play("audio/hollow.wav", 0.18 + 0.4 * (1.0 - this.off / FAR));
+    }
+
+    fn takes() {
+        White.blink = 0.0;
+        Ink.taken = TAKES;
+        Run.shake = max(Run.shake, 0.25);
+        Audio.play("audio/out.wav", 0.8);
+        Audio.play("audio/hollow.wav", 0.7);
+        goes(AWAY_FOR);
+    }
+
+    fn goes(so_long: number) {
+        this.here = false;
+        this.rest = so_long;
+        White.near = 0.0;
+        this.transform.position.y = -900.0;
+    }
+}
+
+// The moment in which nothing was seen.
+script NotLooking {
+    fn update(dt: number) {
+        let camera = World.find("Camera").transform.position;
+        this.transform.position.x = camera.x;
+        this.transform.position.y = camera.y;
+        this.sprite.tint.a = 0.75 * clamp(1.0 - White.blink / 0.16, 0.0, 1.0);
+    }
+}

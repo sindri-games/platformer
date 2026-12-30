@@ -69,6 +69,7 @@ def pause():
 # in the order `workshop.decay` has them.
 STARTS = (
     ("THE LAMP ROAD", "road", 0, 0, 1, 0, 0),
+    ("THE GREAT BELL", "bells", (106.0, 46, "road", 0), 0, 1, 0, 0),
     ("THE LOOKOUT", "watch", 1, 0, 6, 1, 0),
     ("THE MILLER'S DOG", "mill", 0, 1, 6, 1, 0),
     ("THE QUILT", "undercroft", 2, 1, 6, 1, 1),

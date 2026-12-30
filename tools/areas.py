@@ -11,6 +11,7 @@ import eyes
 import foes
 import gates
 import buried
+import colossus
 import digger
 import giant
 import gorge
@@ -56,12 +57,11 @@ UNDER = ("caves", "works", "undercroft", "lake", "gorge", "buried", "core", "whi
 MOUNTAIN = {
     "keeper": dict(at_x=330, wide=15, low=-1.6),
     "road": dict(at_x=440, wide=30, low=0.2, nears=(127, 236, 296)),
-    "bells": dict(at_x=1000, wide=44, low=1.5, walks=-96, tint=[0.20, 0.42, 0.40, 1]),
     "wick": dict(at_x=400, wide=38, low=1.0, nears=(58, 118, 176), tint=[0.86, 0.78, 1, 1]),
     "watch": dict(at_x=236, wide=46, low=1.6, head=(451 - 368) / 16, tint=[0.92, 0.88, 1, 1]),
-    "frost": dict(at_x=112, wide=22, low=1.6, tint=[0.62, 0.82, 0.92, 1], after=True, strides=True),
-    "crossing": dict(at_x=130, wide=26, low=0.4, tint=[0.62, 0.82, 0.92, 1], after=True),
-    "mill": dict(at_x=-40, wide=26, low=0.6, tint=[0.62, 0.82, 0.92, 1], after=True),
+    "frost": dict(at_x=112, up=0.34, turned=True, low=-4.6, tint=[0.62, 0.82, 0.92, 1], after=True, strides=True),
+    "crossing": dict(at_x=130, up=0.27, low=-4.8, behind=True, tint=[0.62, 0.82, 0.92, 1], after=True),
+    "mill": dict(at_x=-40, up=0.27, turned=True, low=-4.8, behind=True, tint=[0.62, 0.82, 0.92, 1], after=True),
 }
 FALLING = [[1, 1, 1, 0], [1, 1, 1, 0.8], [1, 1, 1, 0.8], [1, 1, 1, 0]]
 WEATHER = {
@@ -181,17 +181,20 @@ def level_number(slug):
 
 def mountain(slug, x=0.0, y=0.0, still=False):
     how = MOUNTAIN[slug]
+    if "up" in how:  # it has got up, and is out there somewhere
+        return colossus.standing("mountain", LAYER["far"] - 1 if how.get("behind") else LAYER["mountain"], how["tint"], how["up"], how.get("turned", False), y=-400,
+                                 here=script("sights", "Mountain", at_x=how["at_x"], low=how["low"], after=True, up=True, strides=how.get("strides", False)))
     wide = how["wide"]
     k = wide / 736
     parts = sprite("mountain.png", wide, 432 * k, LAYER["mountain"], unlit=True, tint=how.get("tint", [1, 1, 1, 1]))
     if slug == "watch":
         parts.update(flecks("speck-puff", rate=0, max=400, lifetime=3.2, speed=2.2, direction=270, spread=70, shape="box", shape_size=[24, 9], gravity=[0, -2.4], drag=0.4, size=0.26, size_end=0.42, layer=-27, colors=[[0.85, 0.9, 1, 0.9], [0.7, 0.76, 0.95, 0]]))
     if not still:
-        parts.update(script("sights", "Mountain", at_x=how["at_x"], low=how["low"], walks=how.get("walks", 0), after=how.get("after", False), strides=how.get("strides", False), **({f"nears_{i}": x for i, x in enumerate(how["nears"])} | {"area": level_number(slug)} if "nears" in how else {}), **({"head": how["head"]} if "head" in how else {})))
+        parts.update(script("sights", "Mountain", at_x=how["at_x"], low=how["low"], **({f"nears_{i}": x for i, x in enumerate(how["nears"])} | {"area": level_number(slug)} if "nears" in how else {}), **({"head": how["head"]} if "head" in how else {})))
     tint = how.get("tint", [1, 1, 1, 1])
     mist = [a * b for a, b in zip((0.2747, 0.3325, 0.5520, 1), tint)]  # the colour of its foot, which goes on down
     out = [thing("mountain", parts, x, y), thing("mountain-foot", sprite("white.png", wide * 0.96, 16, LAYER["mountain"], unlit=True, tint=mist), 0, -216 * k - 8 + 0.1, parent="mountain")]
-    if slug in ("watch", "frost", "crossing", "mill"):
+    if slug == "watch":
         for i, along in enumerate((438, 464)):
             out.append(thing(f"eye-{i}", sprite("eye-far.png", 22 * k, 12 * k, LAYER["mountain"] + 1, unlit=True, tint=[1, 1, 1, 0]), (along - 368) * k, (232 - 216) * k, parent="mountain"))
             out[-1]["transform_3d"]["scale"] = [1 - 2 * i, 1, 1]
@@ -850,6 +853,8 @@ def bells(level):
         out.append(thing(f"toll-cord-{i}", sprite("white.png", 0.4, 24, -3, oy=12, tint=[0.13, 0.12, 0.2, 1]), x, y + 11.5))
         out.append(thing(f"toll-{i}", {**sprite("bell-great.png", 6, 6.5, -2, oy=-3.2), **light(WARM, 0.55, 7, -3), **script("story", "Toll"),
                                        **flecks("speck-puff", shape="circle", shape_size=[3, 3], offset=[0, -2.6], direction=270, spread=70, speed=1.5, lifetime=1.6, gravity=[0, -2], size=0.2, colors=DUST, max=90)}, x, y + 11.5))
+    for x, y in level.goes_by:
+        out += colossus.going_by(x, y)
     return out
 
 
@@ -985,6 +990,8 @@ def shut(level):
             by, key = 5, {"key": f"bowls_{level.number}"}
         if d["by"] == "light":
             by, key = 5, {"key": "fed_the_light"}
+        if d["by"] == "places":
+            by, key = 5, {"key": "places_whole"}
         parts = 1
         if d.get("keyhole"):
             key["keyhole"] = True
@@ -1000,7 +1007,7 @@ def shut(level):
             for k, (at, way) in enumerate(((x, 1), (x + a, -1))):
                 out.append(thing(f"{name}-{k}", sprite("gate-grate.png", a / 2, 0.875, 2, ox=a / 4), at, y + b - 0.44, sx=way))
         elif kind == gates.DOOR:
-            said = gates.SAID["frozen"] if by > 10 else gates.SAID["bolt"] if d["by"] == "stove" else gates.SAID["bar"] if d["by"] == "hearth" else gates.SAID["keyhole"] if d.get("keyhole") else gates.SAID[d["by"]] if d["by"] in ("bowls", "light") else gates.SAID["wick"] if key else ()
+            said = gates.SAID["frozen"] if by > 10 else gates.SAID["bolt"] if d["by"] == "stove" else gates.SAID["bar"] if d["by"] == "hearth" else gates.SAID["keyhole"] if d.get("keyhole") else gates.SAID[d["by"]] if d["by"] in ("bowls", "light", "places") else gates.SAID["wick"] if key else ()
             out.append(thing(f"{name}-0", nine("gate-door", a, b, 2, ox=a / 2), x, y + b / 2))
             if d["by"] == "hearth":
                 out.append(thing(f"{name}-bar", sprite("gate-bar.png", 2.75, 0.75, 3), x + a / 2, y + b * 0.45))
@@ -1065,6 +1072,7 @@ def zones(level):
             along, up = 5.5 + 16 * t + np.sin(t * 9) * 1.6, -11.0 + 6.4 * t**0.8 + rng.random() * 0.5
             out.append(thing(f"glint-{i}", {**sprite("eye.png", size * 7, size * 7, -24, unlit=True, tint=[1, 0.42, 0.1, 0.8])}, along, up, parent="valley"))
             out.append(thing(f"glint-heart-{i}", sprite("white.png", size * 0.8, size, -23, unlit=True, tint=[1, 0.78, 0.36, 1]), parent=f"glint-{i}"))
+        out += colossus.standing("got-up", LAYER["mountain"] - 1, MOUNTAIN["watch"]["tint"], eye="up-eye", y=-900)
         out += looming(0, -400)
         out += goes_under()
         out.append(thing("finale", script("story", "Finale"), *level.finale))

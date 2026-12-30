@@ -7040,104 +7040,6 @@
    }
   },
   {
-   "id": "mountain",
-   "name": "mountain",
-   "transform_3d": {
-    "position": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/mountain.png",
-     "size": [
-      44,
-      25.82609
-     ],
-     "offset": [
-      0.0,
-      0.0
-     ],
-     "layer": -31,
-     "tint": [
-      0.2,
-      0.42,
-      0.4,
-      1
-     ],
-     "unlit": true
-    },
-    "sindri.script": {
-     "source": "scripts/sights.decay",
-     "script": "Mountain",
-     "properties": {
-      "at_x": 1000,
-      "low": 1.5,
-      "walks": -96,
-      "after": false,
-      "strides": false
-     }
-    }
-   }
-  },
-  {
-   "id": "mountain-foot",
-   "name": "mountain-foot",
-   "transform_3d": {
-    "position": [
-     0.0,
-     -20.81304,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/white.png",
-     "size": [
-      42.24,
-      16
-     ],
-     "offset": [
-      0.0,
-      0.0
-     ],
-     "layer": -31,
-     "tint": [
-      0.05494,
-      0.13965,
-      0.22080000000000002,
-      1
-     ],
-     "unlit": true
-    }
-   },
-   "parent": "mountain"
-  },
-  {
    "id": "eye",
    "name": "eye",
    "transform_3d": {
@@ -17152,6 +17054,414 @@
      "offset": [
       0,
       -2.6
+     ]
+    }
+   }
+  },
+  {
+   "id": "goes-by",
+   "name": "goes-by",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/colossus.decay",
+     "script": "GoesBy",
+     "properties": {
+      "at_x": 169.0,
+      "ground": 22.0
+     }
+    }
+   }
+  },
+  {
+   "id": "goes-by-0",
+   "name": "goes-by-0",
+   "transform_3d": {
+    "position": [
+     0.0,
+     -900.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/mountain-leg.png",
+     "size": [
+      22.0,
+      44.0
+     ],
+     "offset": [
+      0.0,
+      22.0
+     ],
+     "layer": -13,
+     "tint": [
+      0.62,
+      0.8,
+      0.86,
+      1
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/colossus.decay",
+     "script": "OneLeg",
+     "properties": {
+      "which": 0
+     }
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 220,
+     "lifetime": 1.8,
+     "lifetime_spread": 0.4,
+     "speed": 3.4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 150,
+     "shape": "box",
+     "shape_size": [
+      10,
+      0.6
+     ],
+     "gravity": [
+      0,
+      -2.4
+     ],
+     "drag": 1.2,
+     "size": 0.3,
+     "size_end": 0.6,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.86,
+       0.95,
+       1,
+       0.9
+      ],
+      [
+       0.8,
+       0.9,
+       1,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "id": "goes-by-1",
+   "name": "goes-by-1",
+   "transform_3d": {
+    "position": [
+     0.0,
+     -900.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/mountain-leg.png",
+     "size": [
+      22.0,
+      44.0
+     ],
+     "offset": [
+      0.0,
+      22.0
+     ],
+     "layer": -13,
+     "tint": [
+      0.62,
+      0.8,
+      0.86,
+      1
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/colossus.decay",
+     "script": "OneLeg",
+     "properties": {
+      "which": 1
+     }
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 220,
+     "lifetime": 1.8,
+     "lifetime_spread": 0.4,
+     "speed": 3.4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 150,
+     "shape": "box",
+     "shape_size": [
+      10,
+      0.6
+     ],
+     "gravity": [
+      0,
+      -2.4
+     ],
+     "drag": 1.2,
+     "size": 0.3,
+     "size_end": 0.6,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.86,
+       0.95,
+       1,
+       0.9
+      ],
+      [
+       0.8,
+       0.9,
+       1,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "id": "goes-by-2",
+   "name": "goes-by-2",
+   "transform_3d": {
+    "position": [
+     0.0,
+     -900.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/mountain-leg.png",
+     "size": [
+      22.0,
+      44.0
+     ],
+     "offset": [
+      0.0,
+      22.0
+     ],
+     "layer": -14,
+     "tint": [
+      0.36,
+      0.5,
+      0.56,
+      1
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/colossus.decay",
+     "script": "OneLeg",
+     "properties": {
+      "which": 2
+     }
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 220,
+     "lifetime": 1.8,
+     "lifetime_spread": 0.4,
+     "speed": 3.4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 150,
+     "shape": "box",
+     "shape_size": [
+      10,
+      0.6
+     ],
+     "gravity": [
+      0,
+      -2.4
+     ],
+     "drag": 1.2,
+     "size": 0.3,
+     "size_end": 0.6,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.86,
+       0.95,
+       1,
+       0.9
+      ],
+      [
+       0.8,
+       0.9,
+       1,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "id": "goes-by-3",
+   "name": "goes-by-3",
+   "transform_3d": {
+    "position": [
+     0.0,
+     -900.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/mountain-leg.png",
+     "size": [
+      22.0,
+      44.0
+     ],
+     "offset": [
+      0.0,
+      22.0
+     ],
+     "layer": -14,
+     "tint": [
+      0.36,
+      0.5,
+      0.56,
+      1
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/colossus.decay",
+     "script": "OneLeg",
+     "properties": {
+      "which": 3
+     }
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 220,
+     "lifetime": 1.8,
+     "lifetime_spread": 0.4,
+     "speed": 3.4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 150,
+     "shape": "box",
+     "shape_size": [
+      10,
+      0.6
+     ],
+     "gravity": [
+      0,
+      -2.4
+     ],
+     "drag": 1.2,
+     "size": 0.3,
+     "size_end": 0.6,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.86,
+       0.95,
+       1,
+       0.9
+      ],
+      [
+       0.8,
+       0.9,
+       1,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      0.5
      ]
     }
    }

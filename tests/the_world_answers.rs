@@ -230,32 +230,66 @@ fn the_ground_there_rises_as_it_breathes_out() {
 }
 
 #[test]
-fn what_the_great_bell_wakes_goes_by_a_step_at_a_time() {
+fn what_the_great_bell_wakes_goes_over_the_wood_and_only_its_legs_are_seen() {
     let mut run = Run::open_area("bells", [106.0, 46.6, 0.0, 0.0], ALL).unwrap();
     run.wait(1.0);
+    assert!(!run.flag("answered"));
     walk(&mut run, 1, 0.5);
-    // The bell, and then the answer, and then a while before it is there at all.
     run.wait(6.0);
-    let (mut stood, mut most, mut last) = (0, 0.0_f32, place(&run, "mountain")[0]);
-    let first = last;
-    for _ in 0..240 {
-        run.wait(0.25);
-        let at = place(&run, "mountain")[0];
-        most = most.max((at - last).abs());
-        stood += i32::from((at - last).abs() < 0.02);
-        last = at;
+    assert!(run.flag("answered"), "the bell is answered");
+
+    // And by the way out of the wood, once that has been heard, it comes.
+    let by_the_way_out = |flags: &[(&'static str, SaveValue)]| {
+        let mut run = Run::open_area("bells", [169.0, 22.6, 0.0, 0.0], ALL).unwrap();
+        run.saved_before(flags);
+        run.wait(1.0);
+        run
+    };
+    let leg = |run: &Run, i: usize| place(run, &format!("goes-by-{i}"));
+    let mut run = by_the_way_out(&[("answered", Flag(true))]);
+    let (mut over_it, mut landed) = (0.0, [false; 4]);
+    for _ in 0..42 * 10 {
+        run.wait(0.1);
+        for (i, landed) in landed.iter_mut().enumerate() {
+            let [x, y] = leg(&run, i);
+            *landed |= (y - 21.8).abs() < 0.1;
+            // It is held up over the hare a while, and put down somewhere else.
+            if (x - run.hare()[0]).abs() < 1.5 && (25.0..28.0).contains(&y) {
+                over_it += 0.1;
+            }
+        }
     }
-    assert!(
-        run.shared("hurts") < 0.5,
-        "it is to be watched from the ledge"
-    );
-    let gone = first - last;
-    assert!((50.0..85.0).contains(&gone), "in a minute: {gone}");
-    assert!(most < 0.9, "{most} in a quarter of a second");
-    assert!(
-        stood > 60,
-        "it stands between one step and the next: {stood}"
-    );
+    assert_eq!(landed, [true; 4], "each of them is put down");
+    assert!(over_it > 1.5, "{over_it}");
+    assert!((0..4).all(|i| leg(&run, i)[1] < -800.0), "it has gone over");
+    assert!(run.shared("hurts") < 0.5, "it knows where the hare is");
+    assert!(run.flag("gone_by"));
+
+    // Not before it was rung for, and not a second time.
+    for flags in [
+        &[][..],
+        &[("answered", Flag(true)), ("gone_by", Flag(true))],
+        &[("answered", Flag(true)), ("woken", Flag(true))],
+    ] {
+        let mut run = by_the_way_out(flags);
+        run.wait(9.0);
+        assert!(leg(&run, 0)[1] < -800.0);
+    }
+}
+
+#[test]
+fn the_mountain_gets_up_out_of_what_lay_on_it() {
+    let mut run = Run::open_area("watch", [92.0, 96.44, 0.0, 0.0], ALL).unwrap();
+    run.wait(14.0);
+    let before = place(&run, "mountain")[1];
+    assert!(place(&run, "got-up")[1] < -800.0);
+    run.wait(7.0);
+    let (snow, it) = (place(&run, "mountain")[1], place(&run, "got-up")[1]);
+    assert!(snow < before - 25.0, "what lay on it has slid off: {snow}");
+    assert!(it > before - 25.0, "and it stands there: {it}");
+    run.wait(3.0);
+    let gone = place(&run, "got-up")[1];
+    assert!(gone < it - 30.0, "and then it goes under: {gone}");
 }
 
 #[test]

@@ -148,6 +148,12 @@ times each, there is one step that is felt and shakes down what is loose, and th
 there is more of it than there was. It is not to be seen from Still Water, where
 something looks up through the ice, once, at who is crossing it.
 
+Whoever has rung the great bell has been answered. On the way out of the Bell Wood it
+goes over, once, to see who that was: four legs, as thick as houses, coming down behind the
+trees out of somewhere too high to look. One foot stops in the air right over the hare, for
+longer than it should, and is put down somewhere else, very quietly. At the Long Watch the
+snow slides off it, and it stands up, and that is the first anybody sees of the rest.
+
 Anybody who looks can see that the two pillars in the Long Drip are shins. When the
 ice of the lake began to give it got in under it and held it up, so that nobody
 would fall through, and nobody has told it since that they have gone. It wakes for
@@ -163,6 +169,20 @@ it puts the lake down, and sits, and there is daylight where it stood. The floor
 comes down in pieces: some lodge between the pillars, some float at the bottom, and one
 it keeps on its shoulders. All of them are ledges, and shut nothing off. And its hand goes up and down between the bottom
 of the drip and the top of it for whoever wants to.
+
+Down through the floor of the last inn, under the old ice, it is light, and nothing gives that
+light. What nobody remembers has stopped being there. Floors and walls are where there is light
+on them, and for a little after; a lamp keeps what is round it, and a lantern with a paw over it
+takes things away again. There are four places, and each has been seen before: the lamp by the road,
+somebody's kitchen, the schoolroom, the well. They are drawings of themselves, and whoever is in them has no
+face. Something small that belongs there has got lost a long way off. Hung up again where it
+was, it brings the place back for good, with its fire, and whoever that was looks round. When
+all four are whole they are waiting at a fire down there, which wants a flare.
+
+The White is what is left when nobody remembers: all of them, and nothing to tell one from the next.
+It does not chase. It stands there, and each time the hare turns to look it is nearer. A
+flare sends it off for a while. When it gets there it hurts nobody, and takes the light. Nobody has
+to go down there at all.
 
 The last of it is the mountain itself, which is climbed while it sleeps. It
 breathes, all of it at once: out, and its clefts lift a hare and the ground

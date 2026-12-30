@@ -406,20 +406,20 @@ fn the_owl_goes_for_where_it_heard_somebody() {
 #[test]
 fn the_skates_leap_in_the_middle_and_can_be_let_by_underneath() {
     // Waiting where they leap: they go over.
-    let mut run = there("crossing", 39.9, 6.0);
+    let mut run = there("crossing", 35.9, 6.0);
     let (skates, home) = nearest(&run, "skates");
     let mut high: f32 = 0.0;
     for _ in 0..60 * 3 {
         run.advance();
         let [x, y] = at(&run, &skates);
         high = high.max(y - home[1]);
-        if x > 42.0 {
+        if x > 38.0 {
             break;
         }
     }
     assert!(high > 1.5 && !hurt(&run), "{high}");
     // Anywhere else they do not.
-    let mut run = there("crossing", 34.0, 6.0);
+    let mut run = there("crossing", 30.4, 6.0);
     run.wait(4.0);
     assert!(hurt(&run));
 }

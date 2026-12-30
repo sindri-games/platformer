@@ -5871,9 +5871,6 @@
      "properties": {
       "at_x": 236,
       "low": 1.6,
-      "walks": 0,
-      "after": false,
-      "strides": false,
       "head": 5.1875
      }
     }
@@ -17964,6 +17961,587 @@
     }
    },
    "parent": "glint-22"
+  },
+  {
+   "id": "got-up",
+   "name": "got-up",
+   "transform_3d": {
+    "position": [
+     0.0,
+     -900.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {}
+  },
+  {
+   "id": "colossus",
+   "name": "colossus",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/colossus.decay",
+     "script": "Colossus",
+     "properties": {}
+    }
+   },
+   "parent": "got-up"
+  },
+  {
+   "id": "colossus-body",
+   "name": "colossus-body",
+   "transform_3d": {
+    "position": [
+     0.0,
+     30.75,
+     0.04
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/mountain-body.png",
+     "size": [
+      26.25,
+      18.5
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -32,
+     "tint": [
+      0.92,
+      0.88,
+      1,
+      1
+     ],
+     "unlit": true
+    }
+   },
+   "parent": "colossus"
+  },
+  {
+   "id": "colossus-thigh-3",
+   "name": "colossus-thigh-3",
+   "transform_3d": {
+    "position": [
+     9.9375,
+     -4.0625,
+     -0.03
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/mountain-thigh.png",
+     "size": [
+      6.0,
+      15.5
+     ],
+     "offset": [
+      0.5,
+      -5.375
+     ],
+     "layer": -32,
+     "tint": [
+      0.5704,
+      0.5456,
+      0.62,
+      1
+     ],
+     "unlit": true
+    }
+   },
+   "parent": "colossus-body"
+  },
+  {
+   "id": "colossus-shin-3",
+   "name": "colossus-shin-3",
+   "transform_3d": {
+    "position": [
+     1.0,
+     -11.4375,
+     -0.005
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/mountain-shin.png",
+     "size": [
+      6.75,
+      15.625
+     ],
+     "offset": [
+      -0.75,
+      -6.3125
+     ],
+     "layer": -32,
+     "tint": [
+      0.5704,
+      0.5456,
+      0.62,
+      1
+     ],
+     "unlit": true
+    }
+   },
+   "parent": "colossus-thigh-3"
+  },
+  {
+   "id": "colossus-thigh-2",
+   "name": "colossus-thigh-2",
+   "transform_3d": {
+    "position": [
+     -4.0625,
+     -4.0625,
+     -0.03
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/mountain-thigh.png",
+     "size": [
+      6.0,
+      15.5
+     ],
+     "offset": [
+      0.5,
+      -5.375
+     ],
+     "layer": -32,
+     "tint": [
+      0.5704,
+      0.5456,
+      0.62,
+      1
+     ],
+     "unlit": true
+    }
+   },
+   "parent": "colossus-body"
+  },
+  {
+   "id": "colossus-shin-2",
+   "name": "colossus-shin-2",
+   "transform_3d": {
+    "position": [
+     1.0,
+     -11.4375,
+     -0.005
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/mountain-shin.png",
+     "size": [
+      6.75,
+      15.625
+     ],
+     "offset": [
+      -0.75,
+      -6.3125
+     ],
+     "layer": -32,
+     "tint": [
+      0.5704,
+      0.5456,
+      0.62,
+      1
+     ],
+     "unlit": true
+    }
+   },
+   "parent": "colossus-thigh-2"
+  },
+  {
+   "id": "colossus-thigh-1",
+   "name": "colossus-thigh-1",
+   "transform_3d": {
+    "position": [
+     5.1875,
+     -5.1875,
+     -0.01
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/mountain-thigh.png",
+     "size": [
+      6.0,
+      15.5
+     ],
+     "offset": [
+      0.5,
+      -5.375
+     ],
+     "layer": -32,
+     "tint": [
+      0.92,
+      0.88,
+      1,
+      1
+     ],
+     "unlit": true
+    }
+   },
+   "parent": "colossus-body"
+  },
+  {
+   "id": "colossus-shin-1",
+   "name": "colossus-shin-1",
+   "transform_3d": {
+    "position": [
+     1.0,
+     -11.4375,
+     -0.005
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/mountain-shin.png",
+     "size": [
+      6.75,
+      15.625
+     ],
+     "offset": [
+      -0.75,
+      -6.3125
+     ],
+     "layer": -32,
+     "tint": [
+      0.92,
+      0.88,
+      1,
+      1
+     ],
+     "unlit": true
+    }
+   },
+   "parent": "colossus-thigh-1"
+  },
+  {
+   "id": "colossus-thigh-0",
+   "name": "colossus-thigh-0",
+   "transform_3d": {
+    "position": [
+     -9.125,
+     -5.1875,
+     -0.01
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/mountain-thigh.png",
+     "size": [
+      6.0,
+      15.5
+     ],
+     "offset": [
+      0.5,
+      -5.375
+     ],
+     "layer": -32,
+     "tint": [
+      0.92,
+      0.88,
+      1,
+      1
+     ],
+     "unlit": true
+    }
+   },
+   "parent": "colossus-body"
+  },
+  {
+   "id": "colossus-shin-0",
+   "name": "colossus-shin-0",
+   "transform_3d": {
+    "position": [
+     1.0,
+     -11.4375,
+     -0.005
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/mountain-shin.png",
+     "size": [
+      6.75,
+      15.625
+     ],
+     "offset": [
+      -0.75,
+      -6.3125
+     ],
+     "layer": -32,
+     "tint": [
+      0.92,
+      0.88,
+      1,
+      1
+     ],
+     "unlit": true
+    }
+   },
+   "parent": "colossus-thigh-0"
+  },
+  {
+   "id": "colossus-head",
+   "name": "colossus-head",
+   "transform_3d": {
+    "position": [
+     -10.0625,
+     -2.0,
+     0.01
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/mountain-head.png",
+     "size": [
+      12.5,
+      13.0
+     ],
+     "offset": [
+      -3.4375,
+      0.375
+     ],
+     "layer": -32,
+     "tint": [
+      0.92,
+      0.88,
+      1,
+      1
+     ],
+     "unlit": true
+    }
+   },
+   "parent": "colossus-body"
+  },
+  {
+   "id": "up-eye-0",
+   "name": "up-eye-0",
+   "transform_3d": {
+    "position": [
+     -6.375,
+     -1.0,
+     0.01
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/eye-far.png",
+     "size": [
+      3.0,
+      1.625
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -32,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    }
+   },
+   "parent": "colossus-head"
+  },
+  {
+   "id": "up-eye-1",
+   "name": "up-eye-1",
+   "transform_3d": {
+    "position": [
+     -2.125,
+     -1.0,
+     0.01
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/eye-far.png",
+     "size": [
+      3.0,
+      1.625
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -32,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    }
+   },
+   "parent": "colossus-head"
   },
   {
    "id": "looming",

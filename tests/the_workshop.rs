@@ -60,8 +60,9 @@ fn five_quick_taps_on_the_name_and_no_fewer() {
 }
 
 /// Where each leaves the hare, how many gifts it has there and how many hearts.
-const STARTS: [(&str, usize, usize); 21] = [
+const STARTS: [(&str, usize, usize); 22] = [
     ("road", 0, 1),
+    ("bells", 0, 1),
     ("watch", 0, 6),
     ("mill", 1, 6),
     ("undercroft", 1, 6),
@@ -151,7 +152,7 @@ fn it_starts_at_each_of_the_last_ones() {
 #[test]
 fn the_bridge_wakes_for_whoever_starts_there() {
     let mut run = workshop(&[]);
-    run.press("start-6");
+    run.press("start-7");
     run.until_in("gorge.scene");
     for _ in 0..10 * 60 {
         run.hold(tinderfoot::sim::Pad {
@@ -173,18 +174,18 @@ fn a_game_that_was_played_is_asked_about_first() {
         ("rest_area", SaveValue::Number(8.0)),
         ("heart_8_0", SaveValue::Flag(true)),
     ]);
-    run.press("start-2");
+    run.press("start-3");
     run.wait(0.3);
     assert_eq!(run.scene(), "workshop.scene");
     assert!(run.flag("heart_8_0"));
-    run.press("start-2");
+    run.press("start-3");
     run.until_in("mill.scene");
 }
 
 #[test]
 fn from_the_pause_screen_it_gives_and_takes_and_nothing_hurts() {
     let mut run = workshop(&[]);
-    run.press("start-6");
+    run.press("start-7");
     run.until_in("gorge.scene");
     run.wait(0.5);
     let pause = |run: &mut Run| {

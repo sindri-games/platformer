@@ -102,33 +102,26 @@ be made deeper is in [bigger.md](bigger.md). Take a thing out of here once it is
   - *Built*, all but the gulls. What it comes to is in `light.decay`: the lamp stops and
     looks, its panes throw the only shadow there is, and no fire gets past a pane.
 - **Under the Mountain**, where The White is. What nobody remembers has stopped being there.
-  - *A first room of it* is in the workshop, to be tried: no way leads to it yet. Things in it
-    are only there while there is light on them, floors and walls both; a flare draws what is
-    further on, a lamp keeps what is round it, and a lantern that is covered takes away what is
-    in the way, or underfoot. `under.decay` does it, and `drawn` in `levels/*.txt` is where.
-    If that is no fun, the rest of this will not be either.
-  - *The way in*, if it is built: old ice at the foot of the mountain, by the Crossing, once
-    it has come down to lie there.
-  - *What it is*: places that have been seen before, with something missing, and the people
-    without faces. A keepsake put back where it belongs keeps its place for good.
-  - *The White* does not chase. It stands nearer each time it is looked at. It takes the
-    place, then what the hare can do, a thing at a time and each soon given back, then the
-    hare, so that only the flame is left, and finds whoever was warmed on the way. It is
-    many people, and they are known again.
-  - Nobody has to go there to finish the game. None of this is decided but the room.
+  - *Built*: the way in, through old ice in the floor of the Crossing; four places with something missing,
+    the people without faces, and the thing put back that keeps a place for good; The White, that stands
+    nearer each time it is looked at; and the fire where they all are. `docs/the-game.md` says how it goes.
+  - *To come*: the fight. The White takes the place, then what the hare can do, a thing at a
+    time and each soon given back, then the hare, so that only the flame is left, and finds
+    whoever was warmed on the way. It is many people, and they are known again.
+    `docs/sketches/white/` has three ways it might look, and none of them is chosen; what stands there now is for the time being.
+  - Nobody has to go there to finish the game.
 - The Glasshouse, the Low Seam and the Salt Road become sections of what there is.
 
 ## The mountain itself
 
-- It is to be a creature, and not a hill with eyes: asleep, it passes for a mountain; up, it
-  has shoulders, long arms that it leans on, and a dark chest where a fire ought to be. The
-  two dead trees are what it has for antlers. Its eyes stay as they are. Chosen from
-  three sketches (`codex/mountain-sketches`): the body and the long legs of B, whose peak is
-  still on its back when it stands, and the broad, low, sad face of C. The ribs are round a
-  real hollow, and the icicles hang like a beard and are no teeth.
-- It is not to be seen whole before it gets up at the Long Watch. In the Bell Wood it is only
-  legs, coming down behind the trees, and the same far off in the snow of First Frost.
-- By the last inn it lies with its arms round the house.
+- It is a creature, and not a hill with eyes: asleep, it passes for a mountain; up, it has a
+  hollow chest where a fire ought to be, long legs, and its peak still on its back. The two
+  dead trees are what it has for antlers. The ribs are round a real hollow, and the icicles
+  hang like a beard and are no teeth. `docs/sketches/mountain/` has what it was chosen from.
+- It is not seen whole before it gets up at the Long Watch, out of the snow that lay on it. In
+  the Bell Wood, on the way out and once the great bell has been answered, it goes over and is
+  only legs. In First Frost it is seen walking off.
+- To come: at the last inn it might lie with its arms round the house.
 
 ## Powers and bosses
 

@@ -60,6 +60,8 @@ What is decided and not built yet, and the rules for it, is in `docs/plans.md`.
   hare is facing, `looked_at` in `snowman.decay`, and what it leaves is a kindling,
   something the flare is better for. `the_fall.rs`
   watches the mountain go over the lookout, and falls with it.
+  When the mountain is up it is in pieces: `tools/colossus.py` has where each hangs, by
+  the pixel, and `colossus.decay` bends the legs so that the feet are where they should be.
   The mountain is never a fight. The Last Hearth is climbed while it sleeps:
   everything there keeps one breath, `BREATH` in `tools/levels.py`, `BREATHS` in
   `peak.decay` and again in `src/sim.rs`, and each of the three helpers has a
@@ -95,9 +97,9 @@ What is decided and not built yet, and the rules for it, is in `docs/plans.md`.
   `Run.pad`, or else a keyboard. A new hint needs all three.
 - **Under the mountain, things are only there while there is light on them.** `drawn` in
   `levels/under.txt`, `Drawn` in `under.decay`. The solver knows nothing of it, so
-  `tests/under_the_mountain.rs` plays the room through. Whoever covers the lantern (down, on
-  the ground) must never be shut inside what comes back. It is a trial: no way leads there
-  but the workshop.
+  `tests/under_the_mountain.rs` plays all four places through, and has to when one is moved. Whoever covers the
+  lantern (down, on the ground) must never be shut inside what comes back, and `White` takes
+  everything but what the hare stands on. A place is saved as `whole_` and its name, and all four as `places_whole`.
 - **What is hidden can be heard**, by whoever has the little bell: `Hidden` in
   `school.decay` is put by everything in `put_away` in `tools/areas.py`, which is
   every heart, keepsake, flask of oil and small lamp. A new kind of thing to
