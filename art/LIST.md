@@ -542,7 +542,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | map-room-10-1 | 19×20 | 1 | frames | the map page |  |
 | map-room-11-0 | 27×8 | 1 | frames | the map page |  |
 | map-room-11-1 | 26×16 | 1 | frames | the map page |  |
-| map-room-11-2 | 30×7 | 1 | frames | the map page |  |
+| map-room-11-2 | 30×8 | 1 | frames | the map page |  |
 | map-room-11-3 | 24×16 | 1 | frames | the map page |  |
 | map-room-11-4 | 26×8 | 1 | frames | the map page |  |
 | map-room-11-5 | 22×10 | 1 | frames | the map page |  |
@@ -613,6 +613,24 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | room-road-well-front | 432×400 | 1 | frames | Lamp Road |  |
 | room-road-wicks-back | 400×240 | 1 | frames | Lamp Road |  |
 | room-road-wicks-front | 400×240 | 1 | frames | Lamp Road |  |
+| room-wick-apples-back | 480×320 | 1 | frames | Hearthwick |  |
+| room-wick-apples-front | 480×320 | 1 | frames | Hearthwick |  |
+| room-wick-attic-back | 320×144 | 1 | frames | Hearthwick |  |
+| room-wick-attic-front | 320×144 | 1 | frames | Hearthwick |  |
+| room-wick-clocks-back | 384×480 | 1 | frames | Hearthwick |  |
+| room-wick-clocks-front | 384×480 | 1 | frames | Hearthwick |  |
+| room-wick-cobbler-back | 480×192 | 1 | frames | Hearthwick |  |
+| room-wick-cobbler-front | 480×192 | 1 | frames | Hearthwick |  |
+| room-wick-flour-back | 496×192 | 1 | frames | Hearthwick |  |
+| room-wick-flour-front | 496×192 | 1 | frames | Hearthwick |  |
+| room-wick-lane-back | 464×320 | 1 | frames | Hearthwick |  |
+| room-wick-lane-front | 464×320 | 1 | frames | Hearthwick |  |
+| room-wick-passage-back | 544×192 | 1 | frames | Hearthwick |  |
+| room-wick-passage-front | 544×192 | 1 | frames | Hearthwick |  |
+| room-wick-toys-back | 432×208 | 1 | frames | Hearthwick |  |
+| room-wick-toys-front | 432×208 | 1 | frames | Hearthwick |  |
+| room-wick-weaver-back | 416×224 | 1 | frames | Hearthwick |  |
+| room-wick-weaver-front | 416×224 | 1 | frames | Hearthwick |  |
 | school-planks | 112×16 | 1 | frames | Schoolhouse |  |
 | seam | 16×8 | 1 | frames | Undercroft | **by hand**  |
 | seep | 512×512 | 1 | frames | First Frost, The Crossing, Long Drip, Cold Works, 16 more |  |
