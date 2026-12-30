@@ -20,6 +20,7 @@ on:
 permissions:
   actions: read
   contents: read
+  pull-requests: read
   pages: write
   id-token: write
 
@@ -44,6 +45,7 @@ jobs:
     outputs:
       engine: ${{ steps.engine.outputs.sha }}
       checked: ${{ steps.checked.outputs.run }}
+      words: ${{ steps.words.outputs.only }}
     steps:
       - uses: actions/checkout@v4
       - id: engine
@@ -65,12 +67,26 @@ jobs:
           echo "run=$run" >>"$GITHUB_OUTPUT"
           echo "Already checked by: ${run:-nobody}" >>"$GITHUB_STEP_SUMMARY"
 
+      # A pull request that is nothing but documents has no game in it to play.
+      # What it is merged into was checked when that was.
+      - id: words
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          changed=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/${{ github.event.number }}/files?per_page=100" --jq '.[] | .filename, (.previous_filename // empty)')
+          echo "$changed"
+          if [[ -n "$changed" ]] && ! grep -qvE '^(docs/.*|[A-Z-]+\.md|art/README\.md)$' <<<"$changed"; then
+            echo "only=yes" >>"$GITHUB_OUTPUT"
+            echo "Only documents: nothing is played" >>"$GITHUB_STEP_SUMMARY"
+          fi
+
   # Every picture and scene is made by a script, the scenes from the drawn
   # areas in levels/. Making them again must change nothing, or what is
   # checked in has drifted from its source.
   pictures:
     needs: pin
-    if: needs.pin.outputs.checked == ''
+    if: needs.pin.outputs.checked == '' && needs.pin.outputs.words != 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -85,7 +101,7 @@ jobs:
   test:
     name: test (${{ matrix.part }})
     needs: pin
-    if: needs.pin.outputs.checked == ''
+    if: needs.pin.outputs.checked == '' && needs.pin.outputs.words != 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
