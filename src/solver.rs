@@ -544,6 +544,14 @@ pub fn solve(level: &Level, visit: &Visit, most: usize) -> Result<Route, String>
         loop {
             let (plan, _) = reach(level, &state, goal, most)?;
             if follow(level, &mut run, &mut state, &plan, &mut route)? {
+                // Something else to read, and it presses the rest of the way into nothing.
+                let [x, y] = run.hare().map(f64::from);
+                let meant = matches!(goal, Goal::Gift(at) if (x - at[0]).hypot(y - at[1]) < 1.5);
+                if run.shared("reading") > 0.5 && !meant {
+                    return Err(format!(
+                        "there is a gift in the way at {x:.1}, {y:.1}: take it first"
+                    ));
+                }
                 break;
             }
             tries += 1;

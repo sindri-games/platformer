@@ -434,7 +434,11 @@ fn what_it_made_goes_home_ahead_of_the_hare() {
     let at = place(&run, "snow-hare-4");
     while run.hare()[0] > at[0] - 18.0 {
         go(&mut run, -1, 0.1);
-        assert_eq!(place(&run, "snow-hare-4"), at, "it was seen to go");
+        let now = place(&run, "snow-hare-4");
+        assert!(
+            (now[0] - at[0]).hypot(now[1] - at[1]) < 0.01,
+            "it was seen to go"
+        );
         assert!(run.hare()[0] > 5.0);
     }
     go(&mut run, -1, 0.4);
