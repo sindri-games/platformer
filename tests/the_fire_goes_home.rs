@@ -505,7 +505,8 @@ fn it_sleeps_nowhere_else() {
 fn what_shuts_the_flue_opens_for_its_lamp() {
     let mut run = asleep("works", [110.4, 118.43]);
     assert!(!run.flag("wick_5_0"));
-    fly(&mut run, &[[121.0, 119.0]]);
+    // over the step that the gauges stand on
+    fly(&mut run, &[[111.0, 121.0], [120.5, 121.0], [121.0, 119.0]]);
     run.wait(0.1);
     assert!(run.flag("wick_5_0"), "never lit");
     for lit in [false, true] {

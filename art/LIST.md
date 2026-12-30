@@ -181,7 +181,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 
 | Picture | One frame | Frames | Keeps | Seen in | |
 |---|---|---|---|---|---|
-| prop-apples | 60×44 | 1 | frames | Hearthwick |  |
+| prop-apples | 60×44 | 1 | shape |  |  |
 | prop-ash | 60×20 | 1 | shape |  |  |
 | prop-ash-bare | 60×20 | 1 | frames | Undercroft, Where It Lay | **by hand**  |
 | prop-banners | 96×76 | 1 | frames | Hearthwick | **by hand**  |
@@ -264,7 +264,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-long-table-bare | 132×26 | 1 | frames | Undercroft | **by hand**  |
 | prop-lookout-down | 121×86 | 1 | shape |  | **by hand**  |
 | prop-lookout-down-bare | 121×86 | 1 | frames | Where It Lay |  |
-| prop-loom | 56×56 | 1 | frames | Hearthwick |  |
+| prop-loom | 56×56 | 1 | shape |  |  |
 | prop-milestone | 20×24 | 1 | frames | First Frost, Lamp Road | **by hand**  |
 | prop-milestone-bare | 20×24 | 1 | frames | Where It Lay | **by hand**  |
 | prop-old-nets | 48×20 | 1 | frames | Icebound Mill, Lake Bed, The Harbour | **by hand**  |
@@ -278,8 +278,8 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-pine-snapped | 46×82 | 1 | frames | First Frost, The Last Hearth | **by hand**  |
 | prop-pine-snapped-tall | 46×120 | 1 | frames | First Frost | **by hand**  |
 | prop-pine-whole | 61×112 | 1 | frames | First Frost | **by hand**  |
-| prop-pipes-0 | 240×72 | 1 | frames | Cold Works |  |
-| prop-pipes-1 | 240×72 | 1 | frames | Cold Works |  |
+| prop-pipes-0 | 240×72 | 1 | shape |  |  |
+| prop-pipes-1 | 240×72 | 1 | shape |  |  |
 | prop-plank-posts | 48×120 | 1 | frames | Icebound Mill, Still Water | **by hand**  |
 | prop-pots | 56×38 | 1 | frames | The Crossing, Cold Works, Keeper's House | **by hand**  |
 | prop-preserves | 40×32 | 1 | frames | The Crossing, Keeper's House, The Long Watch, Undercroft | **by hand**  |
@@ -549,12 +549,14 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | map-room-11-6 | 19×26 | 1 | frames | the map page |  |
 | map-room-11-7 | 23×9 | 1 | frames | the map page |  |
 | map-room-11-8 | 16×5 | 1 | frames | the map page |  |
-| map-room-5-0 | 27×12 | 1 | frames | the map page |  |
-| map-room-5-1 | 26×18 | 1 | frames | the map page |  |
-| map-room-5-2 | 37×24 | 1 | frames | the map page |  |
-| map-room-5-3 | 17×9 | 1 | frames | the map page |  |
-| map-room-5-4 | 63×14 | 1 | frames | the map page |  |
-| map-room-5-5 | 24×15 | 1 | frames | the map page |  |
+| map-room-5-0 | 21×8 | 1 | frames | the map page |  |
+| map-room-5-1 | 25×11 | 1 | frames | the map page |  |
+| map-room-5-2 | 27×12 | 1 | frames | the map page |  |
+| map-room-5-3 | 26×18 | 1 | frames | the map page |  |
+| map-room-5-4 | 37×24 | 1 | frames | the map page |  |
+| map-room-5-5 | 17×9 | 1 | frames | the map page |  |
+| map-room-5-6 | 63×14 | 1 | frames | the map page |  |
+| map-room-5-7 | 24×15 | 1 | frames | the map page |  |
 | map-room-9-0 | 42×15 | 1 | frames | the map page |  |
 | map-room-9-1 | 35×6 | 1 | frames | the map page |  |
 | map-room-9-2 | 23×21 | 1 | frames | the map page |  |
@@ -617,12 +619,24 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | room-wick-apples-front | 480×320 | 1 | frames | Hearthwick |  |
 | room-wick-attic-back | 320×144 | 1 | frames | Hearthwick |  |
 | room-wick-attic-front | 320×144 | 1 | frames | Hearthwick |  |
+| room-wick-bakery-back | 480×208 | 1 | frames | Hearthwick |  |
+| room-wick-bakery-front | 544×272 | 1 | frames | Hearthwick |  |
+| room-wick-belltower-back | 160×480 | 1 | frames | Hearthwick |  |
+| room-wick-belltower-front | 224×544 | 1 | frames | Hearthwick |  |
+| room-wick-classroom-back | 576×144 | 1 | frames | Hearthwick |  |
+| room-wick-classroom-front | 640×208 | 1 | frames | Hearthwick |  |
+| room-wick-cloakroom-back | 576×192 | 1 | frames | Hearthwick |  |
+| room-wick-cloakroom-front | 640×256 | 1 | frames | Hearthwick |  |
 | room-wick-clocks-back | 384×480 | 1 | frames | Hearthwick |  |
 | room-wick-clocks-front | 384×480 | 1 | frames | Hearthwick |  |
 | room-wick-cobbler-back | 480×192 | 1 | frames | Hearthwick |  |
 | room-wick-cobbler-front | 480×192 | 1 | frames | Hearthwick |  |
 | room-wick-flour-back | 496×192 | 1 | frames | Hearthwick |  |
 | room-wick-flour-front | 496×192 | 1 | frames | Hearthwick |  |
+| room-wick-hall-back | 704×288 | 1 | frames | Hearthwick |  |
+| room-wick-hall-front | 768×352 | 1 | frames | Hearthwick |  |
+| room-wick-home-back | 256×112 | 1 | frames | Hearthwick |  |
+| room-wick-home-front | 320×176 | 1 | frames | Hearthwick |  |
 | room-wick-lane-back | 464×320 | 1 | frames | Hearthwick |  |
 | room-wick-lane-front | 464×320 | 1 | frames | Hearthwick |  |
 | room-wick-passage-back | 544×192 | 1 | frames | Hearthwick |  |
@@ -631,6 +645,22 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | room-wick-toys-front | 432×208 | 1 | frames | Hearthwick |  |
 | room-wick-weaver-back | 416×224 | 1 | frames | Hearthwick |  |
 | room-wick-weaver-front | 416×224 | 1 | frames | Hearthwick |  |
+| room-works-boots-back | 512×256 | 1 | frames | Cold Works |  |
+| room-works-boots-front | 512×256 | 1 | frames | Cold Works |  |
+| room-works-damper-back | 464×304 | 1 | frames | Cold Works |  |
+| room-works-damper-front | 464×304 | 1 | frames | Cold Works |  |
+| room-works-kept-back | 400×192 | 1 | frames | Cold Works |  |
+| room-works-kept-front | 400×192 | 1 | frames | Cold Works |  |
+| room-works-mess-back | 480×240 | 1 | frames | Cold Works |  |
+| room-works-mess-front | 480×240 | 1 | frames | Cold Works |  |
+| room-works-pay-back | 336×208 | 1 | frames | Cold Works |  |
+| room-works-pay-front | 336×208 | 1 | frames | Cold Works |  |
+| room-works-pipes-back | 1072×304 | 1 | frames | Cold Works |  |
+| room-works-pipes-front | 1072×304 | 1 | frames | Cold Works |  |
+| room-works-sleepers-back | 672×448 | 1 | frames | Cold Works |  |
+| room-works-sleepers-front | 672×448 | 1 | frames | Cold Works |  |
+| room-works-wash-back | 480×352 | 1 | frames | Cold Works |  |
+| room-works-wash-front | 480×352 | 1 | frames | Cold Works |  |
 | school-planks | 112×16 | 1 | frames | Schoolhouse |  |
 | seam | 16×8 | 1 | frames | Undercroft | **by hand**  |
 | seep | 512×512 | 1 | frames | First Frost, The Crossing, Long Drip, Cold Works, 16 more |  |

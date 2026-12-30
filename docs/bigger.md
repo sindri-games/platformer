@@ -50,8 +50,11 @@ ended or where to go. A room is held to this:
 The cellars of the Lamp Road were the sample, and those under Hearthwick came after: the
 flour, the apples, what was dug from house to house, the lane with the snow for a roof, the
 cobbler, the weaver, the clocks, where the toys were put, and up under the roof of the school.
+Then those of the Cold Works: where they were paid, slept, washed, ate and hung their boots,
+the pipes over their heads and what shuts the flue, and the bed that was made up for the
+stoker, with all forty of them drawn on the wall round it.
 Rooms that are not of a KIND are still laid from the ground's pieces, and are to be made over
-in the order they are come to: the Cold Works, the great tree in the Bell Wood.
+in the order they are come to: the great tree in the Bell Wood is next.
 
 A house that is seen from the street as if cut open is not a chamber, and keeps its shape. It
 is an `inside` as well as a `room`, and is painted as a whole in the same way; until it is, it
