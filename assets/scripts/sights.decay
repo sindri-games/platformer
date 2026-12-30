@@ -7,11 +7,6 @@ const WIDE: number = 80.0;
 // How long the mountain is to be seen going, and how long it is over a step.
 const GOING: number = 95.0;
 const STRIDE: number = 3.4;
-// And past the wood: how long one step takes it, how much of that it is moving,
-// and how far the step is.
-const PACE: number = 3.2;
-const LANDS: number = 0.6;
-const REACH: number = 3.6;
 
 // It has put a foot down, this near.
 event Trod(much: number);
@@ -231,21 +226,19 @@ script Mountain {
     @export let at_x: number = 0.0;
     @export let low: number = 0.0;
     @export let keeps: number = 0.95;
-    // How far it goes, when it goes.
-    @export let walks: number = 0.0;
     // It is in the south until it gets up, and then in the north, until it has
     // come all the way.
     @export let after: bool = false;
     // Seen from right behind it: it is a good while going, the first time.
     @export let strides: bool = false;
+    // Whether it is on its feet: then it is all in pieces, and `colossus.decay` has them.
+    @export let up: bool = false;
     // How far its head is from the middle of it, where that must be seen: there
     // a narrow screen has it lie further in.
     @export let head: number = 0.0;
     var gone_on: number = 1.0;
     var here: bool = true;
     var near: number = 1.0;
-    var gone_for: number = 0.0;
-    var going: bool = false;
     var risen: number = 0.0;
     // Before it is known to be anything but a mountain: where the hare is when it is
     // felt to have come nearer, as far as three times, and what that is kept as.
@@ -284,7 +277,7 @@ script Mountain {
         let camera = World.find("Camera").transform.position;
         var size: number = max(1.0, Run.seen / 23.0) * this.near;
         if this.after && this.gone_on >= 1.0 { look(); }
-        if !this.after { comes_nearer(dt); }
+        if this.nears_0 > 0.0 { comes_nearer(dt); }
         size *= 1.0 + 0.17 * this.nearer;
         // The first time it is seen from here it is still on its way.
         var off: number = 0.0;
@@ -302,11 +295,11 @@ script Mountain {
             stride(camera, size, dt);
             return;
         }
+        if this.up { Colossus.on(World.find("colossus")).pose(0.0, 0.0, 0.0); }
         size = size * (1.0 + off * 1.9);
         let trudge = abs(sin(this.off_for / 1.7 * PI)) * off * 2.0 - off * 1.0;
         var along: number = (this.at_x - camera.x) * (1.0 - this.keeps) * size;
         if this.head > 0.0 { along = min(along, Run.seen * Viewport.aspect * 0.5 - (this.head + 3.4) * size); }
-        if this.going { along += past(along, dt); }
         this.transform.position.x = camera.x + along;
         this.transform.position.y = camera.y + (this.low + this.risen + trudge) * size;
         this.transform.scale = Vec3(size, size, 1.0);
@@ -330,30 +323,6 @@ script Mountain {
         this.risen = sin(clamp(left, 0.0, 1.0) * PI) * 0.8;
     }
 
-    // By, behind the wood, as something that size would go: a foot comes up, and
-    // over, and down, and then for a while it only stands there.
-    fn past(along: number, dt: number) -> number {
-        let before = this.gone_for / PACE;
-        this.gone_for += dt;
-        let t = this.gone_for / PACE;
-        if t * REACH > abs(this.walks) + REACH {
-            this.risen = 0.0;
-            return this.walks;
-        }
-        let part = min(1.0, (t - floor(t)) / LANDS);
-        let gone = (floor(t) + part * part * (3.0 - 2.0 * part)) * REACH * sign(this.walks);
-        this.risen = sin(part * PI) * 1.1;
-        this.transform.rotation_z = sin(part * PI) * 0.02 * cos(floor(t) * PI);
-        if floor(before + 1.0 - LANDS) != floor(t + 1.0 - LANDS) {
-            // It is felt most when it is right behind the trees.
-            let much = 1.0 - 0.75 * min(1.0, abs(along + gone) / 60.0);
-            Run.shake = max(Run.shake, 0.2 + much * 0.35);
-            Audio.play("audio/tread.wav", 0.1 + much * 0.5);
-            Trod.emit(much * 0.6);
-        }
-        return gone;
-    }
-
     // Off through the wood, and the ridge, a step at a time. What it treads on
     // feels it, and so does everything that was standing on that.
     fn stride(camera: Vec3, size: number, dt: number) {
@@ -371,7 +340,8 @@ script Mountain {
         let near = left * left * left;
         let grown = size * (1.0 + near * 2.4);
         // It leans on one side and then on the other.
-        let sway = sin(t * PI);
+        if this.up { Colossus.on(World.find("colossus")).pose(t, 0.0, min(1.0, left * 24.0)); }
+        let sway = sin(t * PI) * 0.4;
         let heave = abs(sway) * (0.3 + near * 1.4) - near * 2.0;
         this.transform.position.x = camera.x + (this.at_x - camera.x) * (1.0 - this.keeps) * size + (sway * 0.5 - left * 3.0) * grown;
         this.transform.position.y = camera.y + (this.low + heave) * size;
@@ -391,7 +361,6 @@ script Mountain {
         }
     }
 
-    on Answered() { if this.walks != 0.0 { this.going = true; } }
 }
 
 // On the ice, the first time across, and before anything has got up: the mountain

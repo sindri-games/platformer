@@ -1,0 +1,181 @@
+// The mountain when it is up. Four legs, each of two pieces, that are bent so that
+// the feet are where they are told to be. Whoever has it in hand moves the root of it
+// and says how far it has walked, and how low it is; `tools/colossus.py` has where
+// everything hangs. It faces left as it was drawn, and right with its scale turned round.
+const THIGH: number = 11.48;
+const SHIN: number = 14.15;
+// Which way each piece hangs in its picture, from straight down.
+const THIGH_HANGS: number = 0.087;
+const SHIN_HANGS: number = -0.03;
+// The middle of its body over the ground, standing, and how far down it can get.
+const HIGH: number = 30.4;
+const DOWN: number = 15.0;
+// How far a foot goes before and behind where it stands, and how high over the ground.
+const REACH: number = 3.1;
+const LIFTS: number = 3.4;
+
+script Colossus {
+    var body: Entity = null;
+    var head: Entity = null;
+
+    fn start() {
+        this.body = World.find("colossus-body");
+        this.head = World.find("colossus-head");
+        pose(0.0, 0.0, 0.0);
+    }
+
+    // `beats` is how many steps it has taken, one foot to each; `low` how far down it is,
+    // from nothing to one; and `walks` whether it is walking, or only stands there.
+    fn pose(beats: number, low: number, walks: number) {
+        if this.body == null { return; }
+        let part = beats - floor(beats);
+        // It comes down on to each foot, and up off it.
+        let bob = sin(part * PI) * 0.4 * walks + sin(Run.clock * 0.7) * 0.16;
+        let high = HIGH - low * DOWN + bob;
+        let lean = sin(beats * PI * 0.5) * 0.02 * walks;
+        this.body.transform.position.y = high;
+        this.body.transform.rotation_z = lean;
+        this.head.transform.rotation_z = sin(Run.clock * 0.43) * 0.025 - lean * 1.5 + low * 0.1;
+        for i in 0..4 { leg(i, beats, high, lean, walks); }
+    }
+
+    fn leg(i: number, beats: number, high: number, lean: number, walks: number) {
+        let thigh = World.find("colossus-thigh-" + i.fixed(0));
+        let shin = World.find("colossus-shin-" + i.fixed(0));
+        let hip_x = thigh.transform.position.x;
+        let hip_y = high + thigh.transform.position.y;
+        // Rear, front, the other rear, the other front.
+        let turns = [0.75, 0.0, 0.25, 0.5];
+        let round = beats * 0.25 + turns[i];
+        let part = round - floor(round);
+        var along: number = 0.0;
+        var up: number = 0.0;
+        if part < 0.25 {
+            let s = part * 4.0;
+            // Quick off the ground, and very careful on to it.
+            let eased = 1.0 - (1.0 - s) * (1.0 - s);
+            along = REACH - 2.0 * REACH * eased;
+            up = sin(eased * PI) * LIFTS;
+        } else {
+            along = 2.0 * REACH * (part - 0.25) / 0.75 - REACH;
+        }
+        // Standing, each has its foot a little before the hip, and no two alike.
+        let stands = [-0.3, 0.5, -0.2, 0.4];
+        let foot_x = hip_x - 1.4 + lerp(stands[i], along, walks);
+        let foot_y = up * walks;
+        let dx = foot_x - hip_x;
+        let dy = hip_y - foot_y;
+        let far = min(THIGH + SHIN - 0.02, sqrt(dx * dx + dy * dy));
+        let c = clamp((THIGH * THIGH + far * far - SHIN * SHIN) / (2.0 * THIGH * far), -1.0, 1.0);
+        let upper = atan2(dx, dy) + atan2(sqrt(1.0 - c * c), c);
+        let knee_x = hip_x + sin(upper) * THIGH;
+        let knee_y = hip_y - cos(upper) * THIGH;
+        let lower = atan2(foot_x - knee_x, knee_y - foot_y);
+        thigh.transform.rotation_z = upper - THIGH_HANGS - lean;
+        shin.transform.rotation_z = (lower - SHIN_HANGS) - (upper - THIGH_HANGS);
+    }
+}
+
+// In the wood by the school, once the great bell has been answered. It has got up to see
+// who rang, and goes over; and there are only its legs. It does not look down. It knows,
+// though, that there is something small there, and where not to put its foot.
+state Going {
+    // How long since the first of it was heard, and where the hare was then.
+    var since: number = -1.0;
+    var x: number = 0.0;
+}
+
+const OVER_WITH: number = 39.0;
+
+script GoesBy {
+    @export let at_x: number = 0.0;
+    @export let ground: number = 0.0;
+
+    fn start() { Going.since = -1.0; }
+
+    fn at(when: number, dt: number) -> bool { return Going.since >= when && Going.since - dt < when; }
+
+    fn update(dt: number) {
+        if Going.since < 0.0 {
+            if !Save.flag("answered", false) || Save.flag("gone_by", false) || Save.flag("woken", false) || Run.out || !Run.grounded { return; }
+            if abs(Run.x - this.at_x) > 5.0 || abs(Run.y - this.ground) > 2.0 { return; }
+            Going.since = 0.0;
+            Save.set_flag("gone_by", true);
+            hush();
+            return;
+        }
+        if Going.since > OVER_WITH { return; }
+        Going.since += dt;
+        // Where the hare is when it is over it, and that is where it stays out of the way of.
+        if Going.since < 10.2 { Going.x = Run.x; }
+        Run.view = 21.0;
+        Run.view_up_to = 5.0;
+        Run.view_until = Run.clock + 0.2;
+        if at(1.4, dt) { far_off(0.16); }
+        if at(4.4, dt) { far_off(0.3); }
+        if at(35.0, dt) { far_off(0.16); }
+        if at(38.2, dt) { far_off(0.08); }
+        if at(OVER_WITH, dt) { play_song(7.0); }
+    }
+
+    fn far_off(much: number) {
+        Run.shake = max(Run.shake, much);
+        Audio.play("audio/tread.wav", 0.1 + much);
+        Trod.emit(much);
+    }
+}
+
+// One of them: when it is where, from the hare, and how high over the ground.
+script OneLeg {
+    @export let which: number = 0.0;
+    var up: number = 99.0;
+
+    fn plan() -> List<number> {
+        // The first comes down in front of it, all at once.
+        if this.which == 0.0 { return [6.0, 8.0, 50.0, 7.4, 8.0, 0.0, 16.6, 8.0, 0.0, 18.4, 4.0, 20.0, 20.0, -14.0, 26.0, 22.0, -26.0, 0.0, 38.0, -26.0, 0.0]; }
+        // The second is over it, and stops; and then it is put down somewhere else.
+        if this.which == 1.0 { return [8.6, 3.0, 50.0, 10.4, 0.6, 4.6, 13.0, 0.4, 4.1, 14.2, -4.0, 5.2, 15.8, -9.5, 0.0, 24.6, -9.5, 0.0, 26.4, -14.0, 20.0, 28.0, -30.0, 50.0]; }
+        // And two behind them, on the other side.
+        if this.which == 2.0 { return [17.6, 15.0, 50.0, 19.6, 12.0, 0.0, 27.0, 12.0, 0.0, 28.8, 6.0, 22.0, 31.0, -16.0, 50.0]; }
+        return [20.6, 4.0, 50.0, 22.8, 1.0, 0.0, 30.0, 1.0, 0.0, 31.8, -6.0, 24.0, 33.4, -20.0, 50.0];
+    }
+
+    fn update(dt: number) {
+        let t = Going.since;
+        let keys = plan();
+        let last = keys.length / 3.0 - 1.0;
+        if t < keys[0] || t > keys[last * 3.0] {
+            this.transform.position.y = -900.0;
+            this.up = 99.0;
+            return;
+        }
+        var i: number = 0.0;
+        while i < last - 1.0 && t >= keys[(i + 1.0) * 3.0] { i += 1.0; }
+        let a = i * 3.0;
+        let s = clamp((t - keys[a]) / (keys[a + 3.0] - keys[a]), 0.0, 1.0);
+        let eased = s * s * (3.0 - 2.0 * s);
+        let before = this.up;
+        this.up = lerp(keys[a + 2.0], keys[a + 5.0], eased);
+        let ground = GoesBy.on(World.find("goes-by")).ground;
+        this.transform.position.x = Going.x + lerp(keys[a + 1.0], keys[a + 4.0], eased);
+        this.transform.position.y = ground - 0.2 + this.up;
+        // It hangs from a long way up, and swings a little.
+        this.transform.rotation_z = clamp(this.up, 0.0, 6.0) * 0.004 * sin(t * 1.1);
+        // Over somebody, and thinking about it: what was on it comes down.
+        if this.which == 1.0 && t > 10.0 && t < 13.4 && Random.range(0.0, 1.0) < 0.3 { Effects.emit(this.entity, 1.0); }
+        if this.which == 1.0 && t >= 10.4 && t - dt < 10.4 { Audio.play("audio/creak.wav", 0.5); }
+        if before > 0.05 && this.up <= 0.05 { lands(); }
+    }
+
+    fn lands() {
+        // The second is put down so that nobody would hear it.
+        var much: number = 0.9;
+        if this.which == 1.0 { much = 0.22; }
+        if this.which > 1.0 { much = 0.45; }
+        Run.shake = max(Run.shake, much);
+        Audio.play("audio/tread.wav", 0.2 + much * 0.8);
+        if much > 0.8 { Audio.play("audio/whump.wav", 0.6); }
+        Effects.emit(this.entity, 40.0 + much * 130.0);
+        Trod.emit(much);
+    }
+}

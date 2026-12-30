@@ -27,7 +27,7 @@ TOGETHER = [
 ]
 # What other things are placed on by the pixel, or are put where they are by their size.
 EXACT = {
-    "hare": "the hare: everything about how it moves is timed to it", "cold-hare": "the hare, when it has gone out: pose for pose the same", "mountain": "its eyes open at 438,200 and 464,200", "looming": "its eyes open at 138,402 and 294,402",
+    "hare": "the hare: everything about how it moves is timed to it", "cold-hare": "the hare, when it has gone out: pose for pose the same", "mountain": "its eyes open at 438,200 and 464,200", "mountain-body": "its neck is at 49,180 and its hips at 64,231, 293,231, 145,213 and 369,213", "mountain-head": "its neck is at 155,110, and its eyes open at 53,126 and 121,126", "mountain-thigh": "its hip is at 40,38 and its knee at 56,221", "mountain-shin": "its knee is at 66,24", "mountain-leg": "it stands on the lowest pixel of it", "looming": "its eyes open at 138,402 and 294,402",
     "resting": "its eyes open at 218,288 and 366,288", "eye": "", "eye-lids": "six frames, from shut to open, of the left one: the other is it turned round", "eye-ball": "behind the lids", "eye-iris": "it goes about behind the lids, and the hare is put in the middle of it", "eye-far": "the left one: the other is it turned round", "vignette": "", "cloud": "", "map": "one cell of each area to a frame",
     "prop-spyglass": "it falls, and lands", "prop-spyglass-down": "it falls, and lands", "lip": "cut out of the ground of The Watch", "white": "used for plain colour: not to be replaced",
 }

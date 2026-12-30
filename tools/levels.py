@@ -81,6 +81,7 @@ mountain has stood, each FROM TO Y, trodden down to ice.
     bell X Y NOTE                           a hanging bell that throws whatever lands on it
     chime X Y NOTE                          a small one, that rings in passing
     toll X Y                                the great bell, and what answers it
+    goesby X Y                              where the hare is, and the ground there, when what answered it goes over
     fire X Y HOUSE                          a household's hearth, to be lit
     door X Y WIDTH HEIGHT BY                a gate that opens when the `fires` of the village are lit, or its
                                             `hearth`, or all `seven` great ones, or the area's `stove`, or a `wick`, or for `house1` that
@@ -248,6 +249,7 @@ class Level:
     bells: list = field(default_factory=list)
     chimes: list = field(default_factory=list)
     tolls: list = field(default_factory=list)
+    goes_by: list = field(default_factory=list)
     fires: list = field(default_factory=list)
     doors: list = field(default_factory=list)
     bars: list = field(default_factory=list)
@@ -620,6 +622,8 @@ def standing(level, words):
         level.chimes.append(dict(x=float(rest[0]), y=float(rest[1]), note=int(rest[2])))
     elif kind == "toll":
         level.tolls.append(num(0, 1))
+    elif kind == "goesby":
+        level.goes_by.append(num(0, 1))
     elif kind == "fire":
         level.fires.append(dict(x=float(rest[0]), y=float(rest[1]), house=int(rest[2])))
     elif kind == "door":
