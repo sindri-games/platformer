@@ -120,15 +120,14 @@ be made deeper is in [bigger.md](bigger.md). Take a thing out of here once it is
 
 ## The mountain itself
 
-- It is to be a creature, and not a hill with eyes: asleep, it passes for a mountain; up, it
-  has shoulders, long arms that it leans on, and a dark chest where a fire ought to be. The
-  two dead trees are what it has for antlers. Its eyes stay as they are. Chosen from
-  three sketches (`codex/mountain-sketches`): the body and the long legs of B, whose peak is
-  still on its back when it stands, and the broad, low, sad face of C. The ribs are round a
-  real hollow, and the icicles hang like a beard and are no teeth.
-- It is not to be seen whole before it gets up at the Long Watch. In the Bell Wood it is only
-  legs, coming down behind the trees, and the same far off in the snow of First Frost.
-- By the last inn it lies with its arms round the house.
+- It is a creature, and not a hill with eyes: asleep, it passes for a mountain; up, it has a
+  hollow chest where a fire ought to be, long legs, and its peak still on its back. The two
+  dead trees are what it has for antlers. The ribs are round a real hollow, and the icicles
+  hang like a beard and are no teeth. `docs/sketches/mountain/` has what it was chosen from.
+- It is not seen whole before it gets up at the Long Watch, out of the snow that lay on it. In
+  the Bell Wood, on the way out and once the great bell has been answered, it goes over and is
+  only legs. In First Frost it is seen walking off.
+- To come: at the last inn it might lie with its arms round the house.
 
 ## Powers and bosses
 

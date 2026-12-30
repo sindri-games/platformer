@@ -60,6 +60,8 @@ What is decided and not built yet, and the rules for it, is in `docs/plans.md`.
   hare is facing, `looked_at` in `snowman.decay`, and what it leaves is a kindling,
   something the flare is better for. `the_fall.rs`
   watches the mountain go over the lookout, and falls with it.
+  When the mountain is up it is in pieces: `tools/colossus.py` has where each hangs, by
+  the pixel, and `colossus.decay` bends the legs so that the feet are where they should be.
   The mountain is never a fight. The Last Hearth is climbed while it sleeps:
   everything there keeps one breath, `BREATH` in `tools/levels.py`, `BREATHS` in
   `peak.decay` and again in `src/sim.rs`, and each of the three helpers has a

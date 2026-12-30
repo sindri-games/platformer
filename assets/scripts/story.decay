@@ -162,6 +162,7 @@ script Toll {
         if before < 5.2 && this.since >= 5.2 {
             Audio.play("audio/answer.wav", 0.9);
             Answered.emit();
+            Save.set_flag("answered", true);
         }
         if before < 5.9 && this.since >= 5.9 { Run.shake = 0.75; }
         if before < 9.5 && this.since >= 9.5 {
@@ -399,12 +400,13 @@ script Finale {
             Audio.play("audio/answer.wav", 1.0);
             Effects.emit(World.find("mountain"), 90.0);
         }
-        // Up it gets, and has a look, and goes down head first.
+        // Up it gets, out of the snow that lay on it, which is all there was of the
+        // mountain; and has a look, and goes down.
         let up = clamp((t - 16.0) / 4.8, 0.0, 1.0);
         let mountain = World.find("mountain");
-        let under = max(0.0, t - DIVES);
-        let gone = clamp((under - 0.45) / (gone_under() - 0.45), 0.0, 1.0);
-        Mountain.on(mountain).risen = up * up * (3.0 - 2.0 * up) * 4.6 + sin(min(1.0, under / 0.7) * PI) * 0.7 - gone * gone * 27.0;
+        let slid = clamp((t - 16.9) / 3.0, 0.0, 1.0);
+        Mountain.on(mountain).risen = min(up * 6.0, 1.0) * sin(t * 31.0) * 0.07 * (1.0 - slid) - slid * slid * 30.0;
+        gets_up(t, mountain);
         if up > 0.0 && t < 21.2 {
             Run.shake = max(Run.shake, 0.22);
             if Random.range(0.0, 1.0) < 0.5 { Effects.emit(mountain, 3.0); }
@@ -420,6 +422,29 @@ script Finale {
             eye.transform.scale.y = max(0.05, open * blink);
         }
         beside(t, dt);
+    }
+
+    fn gets_up(t: number, mountain: Entity) {
+        if t < 16.0 { return; }
+        let it = World.find("got-up");
+        let size = mountain.transform.scale.x;
+        let comes = clamp((t - 16.2) / 3.6, 0.0, 1.0);
+        let rises = comes * comes * (3.0 - 2.0 * comes);
+        let under = max(0.0, t - DIVES);
+        let gone = clamp((under - 0.45) / (gone_under() - 0.45), 0.0, 1.0);
+        let stands = mountain.transform.position.y - Mountain.on(mountain).risen * size;
+        it.transform.position.x = mountain.transform.position.x + 2.0 * size;
+        it.transform.position.y = stands + ((rises - 1.0) * 15.0 - 11.4 - gone * gone * 42.0) * size;
+        it.transform.scale = Vec3(size * 0.58, size * 0.58, 1.0);
+        let low = 1.0 - clamp((t - 17.2) / 3.0, 0.0, 1.0);
+        Colossus.on(World.find("colossus")).pose(0.0, low * low * (3.0 - 2.0 * low) + min(1.0, under / 0.45) * 0.6, 0.0);
+        var open: number = clamp((t - 18.0) / 0.5, 0.0, 1.0);
+        if t > 20.6 && t < 20.78 { open = 0.1; }
+        for name in ["up-eye-0", "up-eye-1"] {
+            let eye = World.find(name);
+            eye.sprite.tint = Color(1.0, 1.0, 1.0, min(1.0, open * 4.0));
+            eye.transform.scale.y = max(0.05, open);
+        }
     }
 
     fn goes_under(t: number, dt: number) {

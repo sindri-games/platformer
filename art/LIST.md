@@ -556,7 +556,12 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | mill-house | 176×216 | 1 | frames | Icebound Mill | **by hand** comes with mill-alight |
 | mill-wheel | 152×152 | 1 | frames | Icebound Mill | **by hand** comes with wheel-ice |
 | millstone | 32×32 | 1 | frames | Icebound Mill |  |
-| mountain | 736×432 | 1 | size | First Frost, The Crossing, Icebound Mill, Keeper's House, 4 more, the map page, the pause page, the settings page | **by hand** its eyes open at 438,200 and 464,200 |
+| mountain | 736×432 | 1 | size | Keeper's House, Lamp Road, Hearthwick, The Long Watch, the map page, the pause page, the settings page | **by hand** its eyes open at 438,200 and 464,200 |
+| mountain-body | 420×296 | 1 | size | First Frost, The Crossing, Icebound Mill, The Long Watch | **by hand** its neck is at 49,180 and its hips at 64,231, 293,231, 145,213 and 369,213 |
+| mountain-head | 200×208 | 1 | size | First Frost, The Crossing, Icebound Mill, The Long Watch | **by hand** its neck is at 155,110, and its eyes open at 53,126 and 121,126 |
+| mountain-leg | 352×704 | 1 | size | Bell Wood | **by hand** it stands on the lowest pixel of it |
+| mountain-shin | 108×250 | 1 | size | First Frost, The Crossing, Icebound Mill, The Long Watch | **by hand** its knee is at 66,24 |
+| mountain-thigh | 96×248 | 1 | size | First Frost, The Crossing, Icebound Mill, The Long Watch | **by hand** its hip is at 40,38 and its knee at 56,221 |
 | needle | 10×24 | 1 | frames | Undercroft | **by hand**  |
 | needle-big | 14×100 | 1 | frames | Undercroft | **by hand**  |
 | needle-dent | 28×10 | 1 | frames | Undercroft | **by hand**  |

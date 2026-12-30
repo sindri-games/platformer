@@ -148,6 +148,12 @@ times each, there is one step that is felt and shakes down what is loose, and th
 there is more of it than there was. It is not to be seen from Still Water, where
 something looks up through the ice, once, at who is crossing it.
 
+Whoever has rung the great bell has been answered. On the way out of the Bell Wood it
+goes over, once, to see who that was: four legs, as thick as houses, coming down behind the
+trees out of somewhere too high to look. One foot stops in the air right over the hare, for
+longer than it should, and is put down somewhere else, very quietly. At the Long Watch the
+snow slides off it, and it stands up, and that is the first anybody sees of the rest.
+
 Anybody who looks can see that the two pillars in the Long Drip are shins. When the
 ice of the lake began to give it got in under it and held it up, so that nobody
 would fall through, and nobody has told it since that they have gone. It wakes for
