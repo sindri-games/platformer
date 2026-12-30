@@ -6,11 +6,23 @@ state Light {
     var on_hare: bool = false;
     // Whether somebody has fed it.
     var warm: bool = false;
+    // It has stopped, and looks for whoever is up there: `HarbourLight`.
+    var looks: bool = false;
+    // Where it looks, from straight down, and where its panes are; how many are left,
+    // and how much it has been given.
+    var aim: number = 0.0;
+    var turned: number = 0.0;
+    var panes: number = 3.0;
+    var fed: number = 0.0;
+    // How long until all of it is lit at once, while it draws breath for that.
+    var breath: number = -1.0;
 }
 
 // So much out of the lantern in a second, and so long in it with nothing left there.
 const TAKES: number = 8.0;
 const BARE: number = 0.16;
+// Further out than this it is too thin to feel.
+const ENDS: number = 270.0;
 // Where a piece of the sea is while it is water.
 const AWAY: number = 400.0;
 const GROUND_MASK: number = 1.0;
@@ -27,13 +39,25 @@ script Beam {
     fn start() {
         Light.clock = 0.0;
         Light.on_hare = false;
+        Light.looks = false;
         Light.warm = Save.flag("fed_the_light", false);
     }
 
     fn update(dt: number) {
         Light.clock += dt;
         this.sprite.shader_params.x = Light.clock * this.speed;
-        Light.on_hare = !Light.warm && falls_on(Run.x, Run.y);
+        if Light.warm { this.sprite.shader_params.x += this.speed * this.period * 1000.0; }
+        if Light.looks {
+            this.sprite.shader_params.x = -1.0;
+            Light.on_hare = false;
+            return;
+        }
+        Light.on_hare = falls_on(Run.x, Run.y);
+        if Light.warm {
+            // And now it gives.
+            if Light.on_hare && Run.can_flare && !Run.out && !Ashes.flame { Run.fire = min(Run.fire_most, Run.fire + TAKES * dt); }
+            return;
+        }
         if !Light.on_hare || Run.out || Run.home || Run.leaving || Ashes.flame || !Run.can_flare {
             this.bare = 0.0;
             return;
@@ -52,6 +76,7 @@ script Beam {
     fn falls_on(x: number, y: number) -> bool {
         if y >= this.lamp_y - 0.5 { return false; }
         let foot = abs(x - this.lamp_x) * (this.lamp_y - this.sea) / (this.lamp_y - y);
+        if foot > ENDS { return false; }
         let apart = this.speed * this.period;
         let gone = (Light.clock * this.speed - foot) / apart;
         let since = (gone - floor(gone)) * apart;
@@ -69,6 +94,10 @@ script HarbourLamp {
     fn update(dt: number) {
         let beat = 0.5 + 0.5 * sin(Light.clock * TAU / 9.0 * 3.0);
         this.light2d.intensity = 1.8 + beat;
+        if Light.warm {
+            this.light2d.color = Color(1.0, 0.72, 0.4, 1.0);
+            this.sprite.tint = Color(1.0, 0.72, 0.36, 0.9);
+        }
         let size = 0.9 + beat * 0.2;
         this.transform.scale.x = size;
         this.transform.scale.y = size;
@@ -83,9 +112,11 @@ script Floe {
     var clock: number = 0.0;
     var there: bool = true;
 
-    fn start() { set(is_ice(0.0)); }
+    fn start() { set(Save.flag("fed_the_light", false) || is_ice(0.0)); }
 
     fn is_ice(t: number) -> bool {
+        // The sea has let go of it, and it lies there and rocks.
+        if Light.warm { return true; }
         let gone = (t - this.after) / this.period;
         return (gone - floor(gone)) * this.period < this.holds;
     }
@@ -109,5 +140,6 @@ script Floe {
         let left = this.holds - (gone - floor(gone)) * this.period;
         let thin = clamp(left / 1.2, 0.0, 1.0);
         this.sprite.tint.a = 0.45 + 0.55 * thin;
+        if Light.warm { this.sprite.tint.a = 1.0; }
     }
 }

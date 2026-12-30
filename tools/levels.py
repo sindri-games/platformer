@@ -63,6 +63,7 @@ mountain has stood, each FROM TO Y, trodden down to ice.
     bowl X Y                                a bowl that has to be fed three times; the doors by the `bowls` open once all of them are
     ember X Y                               what the mountain slept round
     ship WHICH X Y                          one of three, by the bottom left of its hull; the hull is drawn in the map as well
+    harbour-light                           what goes round up there, when somebody comes to look at it
     beacon X Y SEA                          a light that goes round, by its lamp, over a sea with its top at SEA. What it falls on it takes
                                             the warmth from; and the water, every `w` with its top there, is ice for a while after
     bole X Y WIDTH HEIGHT                   a tree so big that there is room in it: the ground in there is bark, and what is hollow is wood
@@ -220,6 +221,7 @@ class Level:
     bowls: list = field(default_factory=list)
     ember: tuple | None = None
     beacon: tuple | None = None
+    harbour_light: bool = False
     ships: list = field(default_factory=list)
     scenery: list = field(default_factory=list)
     lamps: list = field(default_factory=list)
@@ -548,6 +550,8 @@ def standing(level, words):
         level.bowls.append(num(0, 1))
     elif kind == "ship":
         level.ships.append(num(0, 1, 2))
+    elif kind == "harbour-light":
+        level.harbour_light = True
     elif kind == "beacon":
         level.beacon = num(0, 1, 2)
     elif kind == "ember":

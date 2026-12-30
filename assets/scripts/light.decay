@@ -1,0 +1,383 @@
+// What is left of the light at the harbour. It went round for a hundred years for people
+// who did not come back, and somebody is up there now. It is not cross either: it
+// was made to look for whoever is out there, and it has nothing left to look with
+// but the cold.
+//
+// The iron panes go round it, and what one of them is in front of is in the dark, and
+// can stand there. But a pane is in the way of fire as well. So whoever feeds it has
+// to do that where it can see them.
+const LAMP_X: number = 31.0;
+const LAMP_Y: number = 122.0;
+const FLOOR: number = 108.0;
+// The panes: how far out, and how much of the way round one of them is, to either side.
+const OUT: number = 5.5;
+const HALF_PANE: number = 0.34;
+const CONE: number = 0.17;
+// Three times this much, and one pane goes with each.
+const EACH: number = 4.0;
+const TAKES_NOW: number = 6.0;
+const DRAWS: number = 1.15;
+const ALL_LIT: number = 0.4;
+const AWAY: number = 400.0;
+const WALLS: number = 28.0;
+
+// From straight down, and the right is more.
+fn way_to(x: number, y: number) -> number { return atan2(x - LAMP_X, LAMP_Y - y); }
+
+fn far_from(x: number, y: number) -> number {
+    let dx = x - LAMP_X;
+    let dy = y - LAMP_Y;
+    return sqrt(dx * dx + dy * dy);
+}
+
+// The short way round from one to the other.
+fn between(a: number, b: number) -> number {
+    let turn = (b - a) / TAU + 0.5;
+    return (turn - floor(turn) - 0.5) * TAU;
+}
+
+fn pane_at(i: number) -> number { return Light.turned + i * TAU / max(1.0, Light.panes); }
+
+shared fn behind_a_pane(x: number, y: number) -> bool {
+    if far_from(x, y) < OUT { return false; }
+    let way = way_to(x, y);
+    for i in 0..Light.panes {
+        if abs(between(way, pane_at(i))) < HALF_PANE { return true; }
+    }
+    return false;
+}
+
+script HarbourLight {
+    var doing: String = "goes round";
+    var since: number = 0.0;
+    var clock: number = 0.0;
+    var gone_for: number = 0.0;
+    var flare_seen: number = 0.0;
+    var rest: number = 0.0;
+    var glow: number = 0.0;
+    var next: number = 6.0;
+    var lit: number = 0.0;
+    var seen: number = 0.0;
+    var bare: number = 0.0;
+    var up: number = 0.0;
+    var home_y: number = 0.0;
+
+    fn start() {
+        this.home_y = World.find("harbour-wall-0").transform.position.y;
+        Light.aim = 0.0;
+        Light.turned = 0.6;
+        Light.panes = 3.0;
+        Light.fed = 0.0;
+        Light.breath = -1.0;
+        if Save.flag("fed_the_light", false) {
+            Light.panes = 0.0;
+            Animation.play(World.find("harbour-lamp"), "warm");
+            begin("burns");
+        }
+        show(0.0);
+    }
+
+    fn begin(doing: String) {
+        this.doing = doing;
+        this.since = 0.0;
+    }
+
+    fn update(dt: number) {
+        if Run.leaving { return; }
+        if Blow.hold > 0.0 {
+            show(dt);
+            return;
+        }
+        let before = this.since;
+        this.since += dt;
+        this.rest = max(0.0, this.rest - dt);
+        this.glow = max(0.0, this.glow - dt * 1.6);
+        this.lit = max(0.0, this.lit - dt);
+        if this.doing == "goes round" { goes_round(dt); }
+        else if this.doing == "stops" { stops(before, dt); }
+        else if this.doing == "looks" { looks(dt); }
+        else if this.doing == "takes" { takes(before); }
+        show(dt);
+    }
+
+    fn goes_round(dt: number) {
+        Light.turned += dt * 0.3;
+        if Small.asleep || !Run.can_flare || Ashes.flame || Run.out || !Run.grounded { return; }
+        if Run.y < FLOOR || Run.y > FLOOR + 1.0 || abs(Run.x - LAMP_X) > 9.0 { return; }
+        hush();
+        Light.looks = true;
+        this.gone_for = 0.0;
+        Audio.play("audio/creak.wav", 0.8);
+        begin("stops");
+    }
+
+    // It has not stopped before.
+    fn stops(before: number, dt: number) {
+        let t = this.since;
+        Light.turned += dt * 0.3 * clamp(1.0 - t, 0.0, 1.0);
+        Light.aim = lerp(Light.aim, way_to(Run.x, Run.y), 1.0 - exp(-2.0 * dt));
+        if before < 0.9 && t >= 0.9 {
+            Audio.play("audio/indrawn.wav", 0.9);
+            Run.shake = max(Run.shake, 0.3);
+            for i in 0..2 { Effects.emit(World.find("harbour-wall-" + i.fixed(0)), 60.0); }
+        }
+        if before < 2.0 && t >= 2.0 {
+            Audio.play("audio/hollow.wav", 0.8);
+            Hud.on(World.find("hud")).name_it();
+            play_song(24.0);
+        }
+        if t < 3.2 { return; }
+        this.flare_seen = Run.flares;
+        this.clock = 0.0;
+        this.next = 6.0;
+        begin("looks");
+    }
+
+    fn turns(dt: number) {
+        this.clock += dt;
+        if Light.panes >= 3.0 { Light.turned += dt * 0.3; }
+        else if Light.panes >= 2.0 { Light.turned -= dt * 0.4; }
+        else {
+            // There is only the one, and it goes to and fro under it.
+            let to = sin(this.clock * 0.5) * 0.62;
+            Light.turned += clamp(between(Light.turned, to), -0.9 * dt, 0.9 * dt);
+        }
+    }
+
+    fn looks(dt: number) {
+        turns(dt);
+        if is_gone(dt) { return; }
+        if Run.out { return; }
+        let hidden = behind_a_pane(Run.x, Run.y);
+        // Where it last saw somebody, and to either side of that.
+        if !hidden { this.seen = way_to(Run.x, Run.y); }
+        var to: number = this.seen;
+        if hidden { to += sin(this.clock * 1.7) * 0.3; }
+        let fast = (1.5 - Light.panes * 0.2) * dt;
+        Light.aim += clamp(between(Light.aim, to), -fast, fast);
+        all_at_once(dt, hidden);
+        let on = !hidden && this.lit <= 0.0 && abs(between(Light.aim, way_to(Run.x, Run.y))) < CONE;
+        Light.on_hare = on;
+        if on { takes_from(dt); } else { this.bare = 0.0; }
+        felt();
+    }
+
+    fn takes_from(dt: number) {
+        if Run.home || Ashes.flame || Run.spared { return; }
+        if Run.fire > 0.0 {
+            Run.fire = max(0.0, Run.fire - TAKES_NOW * dt);
+            return;
+        }
+        this.bare += dt;
+        if this.bare < 0.3 { return; }
+        this.bare = 0.0;
+        Hare.on(World.find("hare")).knocked(LAMP_X);
+    }
+
+    // It draws its breath, and then all of it is lit at once. Only when there will be
+    // somewhere to stand.
+    fn all_at_once(dt: number, hidden: bool) {
+        if Light.panes >= 3.0 { return; }
+        if Light.breath < 0.0 {
+            this.next -= dt;
+            if this.next > 0.0 || !will_be_dark() { return; }
+            Light.breath = DRAWS;
+            Audio.play("audio/draw.wav", 0.9);
+            return;
+        }
+        Light.breath -= dt;
+        if Light.breath >= 0.0 { return; }
+        Light.breath = -1.0;
+        this.lit = ALL_LIT;
+        this.next = 3.6 + Light.panes * 1.3;
+        Run.shake = max(Run.shake, 0.4);
+        Audio.play("audio/great.wav", 0.6);
+        if !hidden && !Ashes.flame && !Run.blue { Hare.on(World.find("hare")).knocked(LAMP_X); }
+    }
+
+    fn will_be_dark() -> bool {
+        if Light.panes < 2.0 { return true; }
+        for i in 0..Light.panes {
+            if abs(between(0.0, pane_at(i) - DRAWS * 0.4)) < 0.5 { return true; }
+        }
+        return false;
+    }
+
+    // Whoever is down the stairs again has gone, and it goes on round.
+    fn is_gone(dt: number) -> bool {
+        if Run.y > FLOOR - 6.0 && !Run.out {
+            this.gone_for = 0.0;
+            return false;
+        }
+        this.gone_for += dt;
+        if this.gone_for < 2.0 { return false; }
+        Light.looks = false;
+        Light.on_hare = false;
+        Light.panes = 3.0;
+        Light.fed = 0.0;
+        Light.breath = -1.0;
+        Hud.on(World.find("hud")).own_song();
+        begin("goes round");
+        return true;
+    }
+
+    // --- What it is given --------------------------------------------------------------
+
+    fn felt() {
+        if this.rest > 0.0 { return; }
+        if Run.flares == this.flare_seen && !Throw.going && !great_burns() { return; }
+        // On a pane, and no further.
+        var from_x: number = Run.x;
+        var from_y: number = Run.y;
+        if Throw.going {
+            from_x = Throw.x;
+            from_y = Throw.y;
+        }
+        if behind_a_pane(from_x, from_y) {
+            if Run.flaring && far_from(Run.flare_x, Run.flare_y) < OUT + 1.2 { glanced(Run.flare_x, Run.flare_y); }
+            return;
+        }
+        if !flared(LAMP_X, LAMP_Y, 2.8, 2.8) { return; }
+        this.flare_seen = Run.flares;
+        this.rest = 0.6;
+        this.glow = 1.0;
+        let was = floor(Light.fed / EACH);
+        // One pane at a time, whatever it is given.
+        Light.fed = min(Light.fed + how_warm(), (was + 1.0) * EACH);
+        var away: number = 5.0;
+        if Run.x < LAMP_X { away = -5.0; }
+        if Light.fed >= EACH * 3.0 {
+            breaks_open(LAMP_X, LAMP_Y, 3.0, 3.0, 3.0, true);
+            Hare.on(World.find("hare")).off_the_flare(0.0);
+            Light.breath = -1.0;
+            this.lit = 0.0;
+            Light.on_hare = false;
+            falls_off();
+            Light.panes = 0.0;
+            begin("takes");
+            return;
+        }
+        Hare.on(World.find("hare")).off_the_flare(away);
+        Audio.play("audio/warmed.wav", 0.55);
+        struck(LAMP_X, LAMP_Y);
+        gives_back(LAMP_X, LAMP_Y, OF_A_BLOW);
+        if floor(Light.fed / EACH) == was { return; }
+        falls_off();
+        Light.panes -= 1.0;
+        Light.breath = -1.0;
+        this.next = 3.0;
+        this.clock = 0.0;
+        this.rest = 1.2;
+        FireBack.emit(LAMP_X, LAMP_Y, 4.0);
+    }
+
+    fn falls_off() {
+        let pane = World.find("harbour-pane-" + (Light.panes - 1.0).fixed(0));
+        Effects.emit(pane, 70.0);
+        Run.shake = max(Run.shake, 0.6);
+        Audio.play("audio/shatter.wav", 0.8);
+        Audio.play("audio/clang.wav", 0.6);
+    }
+
+    // --- And after ------------------------------------------------------------------------
+
+    fn takes(before: number) {
+        if is_breaking() { return; }
+        let t = this.since;
+        if before < 0.5 && t >= 0.5 {
+            Light.warm = true;
+            Save.set_flag("fed_the_light", true);
+            warm_through();
+            Animation.play(World.find("harbour-lamp"), "warm");
+            Audio.play("audio/whump.wav", 0.9);
+            Audio.play("audio/hearth.wav", 0.9);
+            for i in 0..2 { Effects.emit(World.find("harbour-wall-" + i.fixed(0)), 120.0); }
+        }
+        if before < 2.2 && t >= 2.2 {
+            Light.looks = false;
+            Audio.play("audio/thaw.wav", 0.8);
+        }
+        if t < 9.0 { return; }
+        Hud.on(World.find("hud")).own_song();
+        begin("burns");
+    }
+
+    // --- What is seen of it -----------------------------------------------------------------
+
+    fn show(dt: number) {
+        let on = this.doing == "stops" || this.doing == "looks";
+        // The cold comes up round the gallery, and nobody goes out that way.
+        var to: number = 0.0;
+        if on && this.since > 0.9 || this.doing == "looks" || this.doing == "takes" && this.since < 0.5 { to = 1.0; }
+        this.up += clamp(to - this.up, -1.4 * dt, 1.4 * dt);
+        for i in 0..2 {
+            let wall = World.find("harbour-wall-" + i.fixed(0));
+            var y: number = this.home_y - (1.0 - this.up) * WALLS;
+            if this.up <= 0.0 { y = this.home_y - AWAY; }
+            wall.transform.position.y = y;
+        }
+        // While it draws its breath there is less of it to see by.
+        var much: number = 0.0;
+        if this.doing == "stops" { much = clamp((this.since - 0.6) / 1.4, 0.0, 1.0); }
+        if this.doing == "looks" { much = 1.0; }
+        if Light.breath >= 0.0 { much = 0.25 + 0.3 * Light.breath / DRAWS; }
+        if this.lit > 0.0 { much = 2.0 + this.lit / ALL_LIT; }
+        this.sprite.shader_params.x = Light.aim;
+        this.sprite.shader_params.y = much;
+        this.sprite.shader_params.z = Light.turned;
+        this.sprite.shader_params.w = Light.panes;
+        for i in 0..3 {
+            let pane = World.find("harbour-pane-" + i.fixed(0));
+            let way = pane_at(i);
+            var tint: number = 1.0;
+            if i >= Light.panes { tint = 0.0; }
+            pane.transform.position.x = LAMP_X + sin(way) * OUT;
+            pane.transform.position.y = LAMP_Y - cos(way) * OUT;
+            pane.transform.rotation_z = way;
+            pane.sprite.tint.a = tint;
+        }
+        // The dark in the middle of it, which is what it looks with.
+        let eye = World.find("harbour-eye");
+        var open: number = 0.0;
+        if on { open = clamp((this.since - 0.4) / 0.8, 0.0, 1.0); }
+        if this.doing == "looks" { open = 1.0; }
+        if this.doing == "takes" { open = clamp(1.0 - this.since / 0.5, 0.0, 1.0); }
+        var size: number = 1.0 - Light.fed * 0.045;
+        if Light.breath >= 0.0 { size = 0.45; }
+        if this.lit > 0.0 { size = 1.5; }
+        eye.transform.position.x = LAMP_X + sin(Light.aim) * 0.75;
+        eye.transform.position.y = LAMP_Y - cos(Light.aim) * 0.75;
+        eye.transform.scale.x = size;
+        eye.transform.scale.y = size * open;
+        eye.sprite.tint.a = open;
+        World.find("harbour-lamp").sprite.color_offset = struck_white(this.glow);
+    }
+}
+
+// A long way out, somebody has seen it.
+script Answer {
+    var clock: number = 0.0;
+    var was: bool = false;
+
+    fn start() {
+        this.sprite.tint.a = 0.0;
+        // Whoever comes back to it need not wait.
+        if Save.flag("fed_the_light", false) { this.clock = 6.0; }
+    }
+
+    fn update(dt: number) {
+        if !Light.warm || Light.looks { return; }
+        this.clock += dt;
+        if this.clock < 2.6 { return; }
+        // Three, and then a while.
+        let t = (this.clock - 2.6) % 9.0;
+        let on = t < 3.6 && t % 1.2 < 0.7;
+        if on && !this.was && this.clock < 7.0 { Audio.play("audio/answer.wav", 0.5); }
+        this.was = on;
+        var to: number = 0.16;
+        if on { to = 1.0; }
+        this.sprite.tint.a = lerp(this.sprite.tint.a, to, 1.0 - exp(-9.0 * dt));
+        this.transform.scale.x = 0.6 + this.sprite.tint.a * 0.6;
+        this.transform.scale.y = this.transform.scale.x;
+    }
+}

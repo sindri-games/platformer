@@ -222,7 +222,7 @@ def area_scene(level, areas):
     out += cut(level, "ground", 0, lambda c, r: solid_in(level, c, r), normal_map="textures/{}_n.png")
     out.append(thing("ground", {"sindri.physics2d.collider": {"pieces": [box(x + a / 2, y + b / 2, a, b) for x, y, a, b in level.firm]}}))
     out += workings(level, LEDGE.get(region, "frostwood"))
-    out += scenery(level) + people(level) + lights(level) + gorge.swings(level) + gorge.pieces(level) + gorge.bridge(level) + buried.loose(level) + buried.grows(level) + buried.leaves(level) + buried.the_bell(level) + digger.the_digger(level, words("foe-name", "SOMEBODY LISTENING", 0.1, 0, 0.46, PALE, off=True)) + giant.the_giant(level, words("foe-name", "WHAT HOLDS UP THE LAKE", 0.1, 0, 0.46, PALE, off=True)) + bells(level) + homes(level) + left_behind(level) + alive.about(level)
+    out += scenery(level) + people(level) + lights(level) + gorge.swings(level) + gorge.pieces(level) + gorge.bridge(level) + buried.loose(level) + buried.grows(level) + buried.leaves(level) + buried.the_bell(level) + digger.the_digger(level, words("foe-name", "SOMEBODY LISTENING", 0.1, 0, 0.46, PALE, off=True)) + giant.the_giant(level, words("foe-name", "WHAT HOLDS UP THE LAKE", 0.1, 0, 0.46, PALE, off=True)) + harbour.the_light(level, words("foe-name", "WHAT IS LEFT OF THE LIGHT", 0.1, 0, 0.46, PALE, off=True)) + bells(level) + homes(level) + left_behind(level) + alive.about(level)
     out += met(level) + the_dog(level) + the_snowman(level) + the_quilt(level) + the_stoker(level) + the_school(level) + undercroft(level) + on_the_mountain(level) + meetings(level) + braziers(level) + beacons(level) + lines(level) + ways_out(level, areas) + zones(level)
     signs = [dict(s, when="") for s in level.signs]
     if level.hearth and level.slug != LAST:
@@ -347,11 +347,12 @@ def met(level):
         out.append(thing("beam", {**sprite("harbour-lit.png", level.width, level.height, 7, unlit=True, shader="shaders/beam.wgsl", shader_params=[0, x, y, sea]), **script("harbour", "Beam", lamp_x=x, lamp_y=y, sea=sea, **beam)}, level.width / 2, level.height / 2))
         w, h = harbour.TOWER["size"]
         out.append(thing("lighthouse", sprite("lighthouse.png", w, h, 3), x + w / 2 - harbour.TOWER["lamp"][0], y + h / 2 - harbour.TOWER["lamp"][1]))
-        out.append(thing("harbour-lamp", {**sprite("harbour-lamp.png#cold", 4, 4, 4, unlit=True), **clips("cold", cold=(["cold"], 1), warm=([f"warm-{k}" for k in range(4)], 0.11))}, x, y))
+        out.append(thing("harbour-lamp", {**sprite("harbour-lamp.png#cold", 4, 4, 4, unlit=True, color_transform={"multiply": [1, 1, 1, 1], "offset": [0, 0, 0, 0]}), **clips("cold", cold=(["cold"], 1), warm=([f"warm-{k}" for k in range(4)], 0.11))}, x, y))
         w, h = harbour.SHIP["size"]
         for which, a, b in level.ships:
             out.append(thing(f"ship-{int(a)}", sprite(f"ship-{int(which)}.png", w, h, 3), a - harbour.SHIP["hull"][0] + w / 2, b + h / 2))
         out.append(thing("beacon", {**sprite("halo.png", 9, 9, 6, unlit=True, tint=[0.75, 0.93, 1, 0.9]), **light((0.7, 0.9, 1.0), 2.2, 22), **script("harbour", "HarbourLamp")}, x, y))
+        out.append(harbour.answer())
     if level.heat:
         out.append(thing("swelter", {**sprite("halo.png", 3.4, 3.4, 7, unlit=True, tint=[1, 0.7, 0.3, 0]), **light(WARM, 0, 6), **script("core", "Swelter")}, 0, -900))
     for i, (x, y, a, b) in enumerate(level.pockets):

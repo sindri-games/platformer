@@ -2,6 +2,7 @@
 import numpy as np
 
 from art import ICE, blank, rgb
+from scenes import box, flecks, script, sprite, thing
 
 FINE = 4  # to a tile
 
@@ -110,5 +111,63 @@ def lamp():
     return out
 
 
+def pane():
+    """One of the iron panes that go round it, bent as its way is; it goes by below the lamp."""
+    out = blank(72, 28)
+    ys, xs = np.mgrid[0:28, 0:72]
+    far = np.hypot(xs - 35.5, ys + 5.5 * 16 - 14)
+    way = np.arctan2(xs - 35.5, ys + 5.5 * 16 - 14)
+    on = (abs(way) < 0.36) & (abs(far - 88) < 6)
+    out[on] = (*rgb("2b2a3c"), 255)
+    out[on & (far < 84)] = (*rgb("a9cfe2"), 255)
+    out[on & (far > 91)] = (*rgb("171624"), 255)
+    out[on & ((abs(way) > 0.33) | (abs(abs(way) - 0.12) < 0.012))] = (*rgb("5d5a72"), 255)
+    return out
+
+
+def eye():
+    out = blank(24, 24)
+    ys, xs = np.mgrid[0:24, 0:24]
+    far = np.hypot(xs - 11.5, ys - 11.5)
+    out[far < 10] = (*rgb("2c5674"), 190)
+    out[far < 8] = (*rgb("06070f"), 255)
+    return out
+
+
+def wall():
+    """The cold, as it comes up round the gallery."""
+    out, rng = blank(48, 448), np.random.default_rng(5)
+    for x in range(48):
+        near = 1 - abs(x - 23.5) / 24
+        top = int(rng.integers(0, 26) + (1 - near) * 90)
+        tone = "e8f7ff" if x % 9 == 0 else "a9d3ea" if x % 9 < 5 else "6f9dc4"
+        out[top:, x] = (*rgb(tone), int(150 + 90 * near))
+    return out
+
+
+# Where somebody answers from: over the edge of the sea, as it is seen from the lamp.
+FROM = (9.5, 113.5)
+
+
+def answer():
+    return thing("harbour-answer", {**sprite("halo.png", 2.2, 2.2, -24, unlit=True, tint=[1, 0.76, 0.4, 0]), **script("light", "Answer")}, *FROM)
+
+
+def the_light(level, name):
+    if not level.harbour_light:
+        return []
+    x, y, _ = level.beacon
+    out = [thing("harbour-light", {**sprite("white.png", 40, 40, 7, unlit=True, shader="shaders/looks.wgsl", shader_params=[0, 0, 0, 0]), **script("light", "HarbourLight")}, x, y),
+           thing("harbour-eye", sprite("harbour-eye.png", 1.8, 1.8, 9, unlit=True, tint=[1, 1, 1, 0]), x, y), name]
+    for i in range(3):
+        out.append(thing(f"harbour-pane-{i}", {**sprite("harbour-pane.png", 4.5, 1.75, 8),
+                                               **flecks("speck-shard", max=90, speed=9, lifetime=1, shape="box", shape_size=[3.5, 0.6], gravity=[0, -20], size=0.45, size_end=0.15, colors=[[0.85, 0.96, 1, 1], [0.4, 0.45, 0.6, 1], [0.2, 0.2, 0.35, 0]])}, x, y - 5.5))
+    for i, at in enumerate((18.2, 43.8)):
+        out.append(thing(f"harbour-wall-{i}", {**sprite("harbour-wall.png", 3, 28, 6, unlit=False), "sindri.physics2d.collider": {"pieces": [box(0, 0, 1, 28)]},
+                                               "sindri.physics2d.rigid_body": {"kind": "kinematic_velocity", "pose": {"position": [0, 0], "rotation": 0}, "linear_velocity": [0, 0], "angular_velocity": 0, "gravity_scale": 0, "linear_damping": 0, "angular_damping": 0, "lock_rotation": True, "continuous_collision": False},
+                                               **flecks("speck-shard", max=200, speed=7, lifetime=1.2, shape="box", shape_size=[1, 26], gravity=[0, -16], size=0.4, size_end=0.12, colors=[[0.9, 0.98, 1, 1], [0.5, 0.75, 0.95, 0.9], [0.3, 0.5, 0.8, 0]])}, at, 120.0))
+    return out
+
+
 def pictures(all_levels):
-    return {"floe": floe(), "lighthouse": lighthouse(), **{f"ship-{i}": ship(i) for i in range(3)}, **{f"{level.slug}-lit": lit(level) for level in all_levels if level.beacon}}, {"harbour-lamp": (lamp(), ["cold", *(f"warm-{k}" for k in range(4))])}
+    return {"harbour-pane": pane(), "harbour-eye": eye(), "harbour-wall": wall(), "floe": floe(), "lighthouse": lighthouse(), **{f"ship-{i}": ship(i) for i in range(3)}, **{f"{level.slug}-lit": lit(level) for level in all_levels if level.beacon}}, {"harbour-lamp": (lamp(), ["cold", *(f"warm-{k}" for k in range(4))])}
