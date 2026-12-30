@@ -101,8 +101,34 @@ be made deeper is in [bigger.md](bigger.md). Take a thing out of here once it is
     nobody climbs the Salt Road twice.
   - *Built*, all but the gulls. What it comes to is in `light.decay`: the lamp stops and
     looks, its panes throw the only shadow there is, and no fire gets past a pane.
-- **Under the Mountain**, where The White is.
+- **Under the Mountain**, where The White is. What nobody remembers has stopped being there.
+  - *A first room of it* is in the workshop, to be tried: no way leads to it yet. Things in it
+    are only there while there is light on them, floors and walls both; a flare draws what is
+    further on, a lamp keeps what is round it, and a lantern that is covered takes away what is
+    in the way, or underfoot. `under.decay` does it, and `drawn` in `levels/*.txt` is where.
+    If that is no fun, the rest of this will not be either.
+  - *The way in*, if it is built: old ice at the foot of the mountain, by the Crossing, once
+    it has come down to lie there.
+  - *What it is*: places that have been seen before, with something missing, and the people
+    without faces. A keepsake put back where it belongs keeps its place for good.
+  - *The White* does not chase. It stands nearer each time it is looked at. It takes the
+    place, then what the hare can do, a thing at a time and each soon given back, then the
+    hare, so that only the flame is left, and finds whoever was warmed on the way. It is
+    many people, and they are known again.
+  - Nobody has to go there to finish the game. None of this is decided but the room.
 - The Glasshouse, the Low Seam and the Salt Road become sections of what there is.
+
+## The mountain itself
+
+- It is to be a creature, and not a hill with eyes: asleep, it passes for a mountain; up, it
+  has shoulders, long arms that it leans on, and a dark chest where a fire ought to be. The
+  two dead trees are what it has for antlers. Its eyes stay as they are. Chosen from
+  three sketches (`codex/mountain-sketches`): the body and the long legs of B, whose peak is
+  still on its back when it stands, and the broad, low, sad face of C. The ribs are round a
+  real hollow, and the icicles hang like a beard and are no teeth.
+- It is not to be seen whole before it gets up at the Long Watch. In the Bell Wood it is only
+  legs, coming down behind the trees, and the same far off in the snow of First Frost.
+- By the last inn it lies with its arms round the house.
 
 ## Powers and bosses
 
@@ -124,7 +150,9 @@ be made deeper is in [bigger.md](bigger.md). Take a thing out of here once it is
 
 ## How it ends
 
-- Three endings.
+- Three endings. What they might be: the last fire is lit, and it goes on snowing; or the
+  hare has been under the mountain, and those it could name come home; or it went with every
+  keepsake, and they all do.
 - Near the end, the fire scene in Hearthwick once more, with every fire lit, and
   nobody blows it out.
 

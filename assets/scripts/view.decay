@@ -89,6 +89,7 @@ script Hint {
             if action == "dash" { return "DASH BUTTON"; }
             if action == "travel" || action == "look" { return "THUMB UP"; }
             if action == "drop" { return "THUMB DOWN + JUMP"; }
+            if action == "cover" { return "HOLD THUMB DOWN"; }
             return "";
         }
         if Run.pad {
@@ -97,6 +98,7 @@ script Hint {
             if action == "dash" { return "RIGHT TRIGGER"; }
             if action == "travel" || action == "look" { return "UP"; }
             if action == "drop" { return "DOWN + A"; }
+            if action == "cover" { return "HOLD DOWN"; }
             return "";
         }
         if action == "run" { return "ARROWS OR A D"; }
@@ -104,6 +106,7 @@ script Hint {
         if action == "dash" { return "X, J OR SHIFT"; }
         if action == "travel" || action == "look" { return "UP"; }
         if action == "drop" { return "DOWN + SPACE"; }
+        if action == "cover" { return "HOLD DOWN"; }
         return "";
     }
 }

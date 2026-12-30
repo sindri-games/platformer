@@ -170,7 +170,7 @@ def nine(texture, w, h, layer, **more):
 
 
 OLD = [[0.8, 0.92, 1, 1], [0.2, 0.42, 0.85, 0]]
-LEDGE = {"caves": "caves", "undercroft": "caves", "lake": "caves", "works": "works", "peak": "peak", "meadow": "meadow", "buried": "buried", "core": "core", "harbour": "harbour"}
+LEDGE = {"caves": "caves", "undercroft": "caves", "lake": "caves", "works": "works", "peak": "peak", "meadow": "meadow", "buried": "buried", "core": "core", "harbour": "harbour", "white": "white"}
 
 
 def ledge_of(level, x, y, usual):

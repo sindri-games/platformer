@@ -64,6 +64,12 @@ mountain has stood, each FROM TO Y, trodden down to ice.
     ember X Y                               what the mountain slept round
     ship WHICH X Y                          one of three, by the bottom left of its hull; the hull is drawn in the map as well
     harbour-light                           what goes round up there, when somebody comes to look at it
+    drawn X Y WIDTH HEIGHT                  ground, or a wall, that is only there while there is light on it, and for a little after
+    faded KIND X Y                          scenery of the same kind: nothing to bump into, but only to be seen by light
+    mark X Y REACH                          a lamp there, by its foot; lit, it keeps whatever is within REACH
+    mislaid X Y KIND                        a keepsake that has got lost down there, and comes along
+    belongs X Y REACH                       where that belongs: put back, it keeps all of the place, as far as REACH to either side
+    nothing X Y WIDTH HEIGHT                where whoever falls has fallen far enough
     beacon X Y SEA                          a light that goes round, by its lamp, over a sea with its top at SEA. What it falls on it takes
                                             the warmth from; and the water, every `w` with its top there, is ice for a while after
     bole X Y WIDTH HEIGHT                   a tree so big that there is room in it: the ground in there is bark, and what is hollow is wood
@@ -159,7 +165,7 @@ LEVELS = ROOT / "levels"
 
 # By number, from one, which is how a save knows them. A new game starts in the
 # keeper's house, the eighth.
-AREAS = ["frost", "crossing", "hollow", "drip", "works", "mill", "peak", "keeper", "road", "bells", "wick", "watch", "undercroft", "lay", "still", "lakebed", "school", "gorge", "buried", "core", "harbour"]
+AREAS = ["frost", "crossing", "hollow", "drip", "works", "mill", "peak", "keeper", "road", "bells", "wick", "watch", "undercroft", "lay", "still", "lakebed", "school", "gorge", "buried", "core", "harbour", "under"]
 LAST = "peak"
 CELL = (16, 12)  # a square of the map, in tiles; `hud.decay` marks the same ones
 KEEPSAKES = ["mittens", "pole", "tongue", "recipe", "drawing", "rope", "lantern", "candle", "boot", "glass", "loaf", "names", "matches", "knitting", "toy", "list"]
@@ -222,6 +228,11 @@ class Level:
     ember: tuple | None = None
     beacon: tuple | None = None
     harbour_light: bool = False
+    drawn: list = field(default_factory=list)
+    faded: list = field(default_factory=list)
+    marks: list = field(default_factory=list)
+    mislaid: tuple | None = None
+    belongs: tuple | None = None
     ships: list = field(default_factory=list)
     scenery: list = field(default_factory=list)
     lamps: list = field(default_factory=list)
@@ -550,6 +561,18 @@ def standing(level, words):
         level.bowls.append(num(0, 1))
     elif kind == "ship":
         level.ships.append(num(0, 1, 2))
+    elif kind == "drawn":
+        level.drawn.append(tuple(map(int, rest)))
+    elif kind == "faded":
+        level.faded.append((rest[0], *num(1, 2)))
+    elif kind == "mark":
+        level.marks.append(num(0, 1, 2))
+    elif kind == "mislaid":
+        level.mislaid = (rest[2], *num(0, 1))
+    elif kind == "belongs":
+        level.belongs = num(0, 1, 2)
+    elif kind == "nothing":
+        level.hazards.append(num(0, 1, 2, 3))
     elif kind == "harbour-light":
         level.harbour_light = True
     elif kind == "beacon":
