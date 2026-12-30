@@ -401,11 +401,11 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | dog-eyes | 16×9 | 1 | frames | Icebound Mill | **by hand**  |
 | dog-post | 16×18 | 1 | frames | Icebound Mill | **by hand**  |
 | dog-post-top | 16×26 | 1 | frames | Icebound Mill | **by hand**  |
-| door-head | 16×7 | 1 | frames | Cold Works, Lamp Road, Bell Wood, Hearthwick |  |
-| door-lamp | 13×17 | 1 | frames | Cold Works, Lamp Road, Bell Wood, Hearthwick |  |
+| door-head | 16×7 | 1 | frames | Cold Works, Lamp Road, Bell Wood, Hearthwick | **by hand**  |
+| door-lamp | 13×17 | 1 | frames | Cold Works, Lamp Road, Bell Wood, Hearthwick | **by hand**  |
 | door-light | 48×48 | 1 | frames | Cold Works, Lamp Road, Bell Wood, Hearthwick |  |
 | door-light-up | 48×48 | 1 | frames | Cold Works, Lamp Road, Bell Wood, Hearthwick |  |
-| door-post | 7×16 | 1 | frames | Cold Works, Lamp Road, Bell Wood, Hearthwick |  |
+| door-post | 7×16 | 1 | frames | Cold Works, Lamp Road, Bell Wood, Hearthwick | **by hand**  |
 | earth-10-0 | 112×176 | 1 | frames | Bell Wood |  |
 | earth-19-0 | 96×144 | 1 | frames | Buried Wood |  |
 | earth-19-1 | 112×128 | 1 | frames | Buried Wood |  |
