@@ -20,10 +20,10 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | caves-mid | 1280×448 | 1 | size | Glass Hollow | **by hand**  |
 | caves-near | 1280×448 | 1 | size | Glass Hollow | **by hand**  |
 | caves-sky | 640×400 | 1 | size | Glass Hollow | **by hand**  |
-| core-far | 1280×448 | 1 | size | The Core |  |
-| core-mid | 1280×448 | 1 | size | The Core |  |
-| core-near | 1280×448 | 1 | size | The Core |  |
-| core-sky | 640×400 | 1 | size | The Core |  |
+| core-far | 1280×448 | 1 | size | The Core | **by hand**  |
+| core-mid | 1280×448 | 1 | size | The Core | **by hand**  |
+| core-near | 1280×448 | 1 | size | The Core | **by hand**  |
+| core-sky | 640×400 | 1 | size | The Core | **by hand**  |
 | drip-far | 1280×448 | 1 | size | Long Drip | **by hand**  |
 | drip-mid | 1280×448 | 1 | size | Long Drip | **by hand**  |
 | drip-near | 1280×448 | 1 | size | Long Drip | **by hand**  |
@@ -249,6 +249,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-lamps-hung-bare | 92×34 | 1 | frames | Undercroft | **by hand**  |
 | prop-lantern | 16×24 | 1 | frames | Long Drip, Lamp Road, Hearthwick, The Long Watch | **by hand**  |
 | prop-lantern-bare | 16×24 | 1 | frames | Lake Bed | **by hand**  |
+| prop-last-drift | 172×31 | 1 | frames | The Core | **by hand**  |
 | prop-logs | 70×40 | 1 | frames | First Frost, Icebound Mill, Hearthwick, The Long Watch, 1 more | **by hand**  |
 | prop-long-table | 132×26 | 1 | frames | Cold Works, Hearthwick | **by hand**  |
 | prop-long-table-bare | 132×26 | 1 | frames | Undercroft | **by hand**  |
@@ -259,7 +260,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-milestone-bare | 20×24 | 1 | frames | Where It Lay | **by hand**  |
 | prop-old-nets | 48×20 | 1 | frames | Icebound Mill, Lake Bed | **by hand**  |
 | prop-oven | 76×76 | 1 | frames | Hearthwick | **by hand** the fire is put in its mouth |
-| prop-own-ember | 44×44 | 1 | frames | The Core |  |
+| prop-own-ember | 44×44 | 1 | frames | The Core | **by hand**  |
 | prop-pegs | 72×14 | 1 | frames | Cold Works, Schoolhouse |  |
 | prop-pine-dead | 144×126 | 1 | frames | The Last Hearth, Keeper's House, Lamp Road, Hearthwick, 2 more | **by hand**  |
 | prop-pine-felled | 146×36 | 1 | frames | First Frost | **by hand**  |
@@ -284,6 +285,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-scratches | 20×60 | 1 | shape |  |  |
 | prop-scratches-bare | 20×60 | 1 | frames | Undercroft | **by hand**  |
 | prop-shared-pot | 34×18 | 1 | frames | Undercroft | **by hand**  |
+| prop-shed-lock | 128×63 | 1 | frames | The Core | **by hand**  |
 | prop-shelves | 58×60 | 1 | frames | Glass Hollow, Cold Works, Icebound Mill, Lamp Road, 3 more | **by hand**  |
 | prop-signpost | 48×52 | 1 | frames | First Frost, The Crossing, Icebound Mill, The Last Hearth, 4 more | **by hand**  |
 | prop-signpost-bare | 48×52 | 1 | frames | Where It Lay | **by hand**  |
@@ -293,6 +295,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-snapped-ladder | 28×66 | 1 | frames | Bell Wood | **by hand**  |
 | prop-spyglass | 34×34 | 1 | size | The Long Watch | **by hand** it falls, and lands |
 | prop-spyglass-down | 38×24 | 1 | size | Where It Lay | **by hand** it falls, and lands |
+| prop-stone-hollow | 198×113 | 1 | frames | The Core | **by hand**  |
 | prop-stool | 16×14 | 1 | frames | First Frost, Long Drip, Cold Works, Keeper's House, 5 more | **by hand**  |
 | prop-stool-bare | 16×14 | 1 | frames | Undercroft, Where It Lay | **by hand**  |
 | prop-stove | 38×86 | 1 | frames | Bell Wood, Hearthwick, Schoolhouse | **by hand** the fire is put in its mouth |
@@ -483,7 +486,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | lamp-chain-6.0 | 8×96 | 1 | frames | The Gorge |  |
 | ledge-buried | 48×12 | 1 | size | Buried Wood | **by hand**  |
 | ledge-caves | 48×12 | 1 | size | Glass Hollow, Long Drip, Undercroft, Still Water, 1 more | **by hand**  |
-| ledge-core | 48×12 | 1 | size | The Core |  |
+| ledge-core | 48×12 | 1 | size | The Core | **by hand**  |
 | ledge-frostwood | 48×12 | 1 | size | First Frost, The Crossing, Icebound Mill, Keeper's House, 7 more | **by hand**  |
 | ledge-meadow | 48×12 | 1 | size | Where It Lay | **by hand**  |
 | ledge-peak | 48×12 | 1 | size | The Last Hearth | **by hand**  |
@@ -643,4 +646,4 @@ Laid by `tools/land.py` for each area, from the pieces in `art/ground` if it has
 | Schoolhouse | village | end, indoor-0, indoor-1, indoor-2, rock, timber, top-0, top-1, top-2, under | 128×80 |
 | The Gorge | frostwood | back, end, indoor-0, indoor-1, indoor-2, rock, timber, top-0, top-1, top-2, under, wall | 66×130 |
 | Buried Wood | meadow | back, deep, end, rock, top-0, top-1, top-2, top-3, top-4, top-5, top-6, top-7, under, wall | 200×102 |
-| The Core | core | none: all drawn | 180×104 |
+| The Core | core | back, deep, end, rock, rock_n, top-0, top-1, top-2, top-3, under, wall | 180×104 |
