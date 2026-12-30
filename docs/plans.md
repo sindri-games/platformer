@@ -38,22 +38,22 @@ be made deeper is in [bigger.md](bigger.md). Take a thing out of here once it is
   in the Long Drip are its shins.
 - The digger is a mole that dug up to the children with the tin spade, and has been
   listening ever since.
+- Somebody is behind the bricked-up door under Hearthwick. They knock when the hare has gone
+  by, and once more, after a while, when it has answered with a flare. That is all there is
+  to know.
 - Three children made the snowman. Everybody went on, and nobody told it. It only
   moves when it is not looked at.
+- The snowman is making a small one, with ears, because the hare went on. When the big one is
+  warm, the small one goes to the house by itself, ahead of whoever is going that way, and
+  in the end stands by the cradle. It is never seen to go, and it is never said why.
 - The lamplighter and the ringer are each "he".
 
 ## Next
 
-1. Hear how the cellars play as rooms.
+1. Hear how the cellars play as rooms, and how Hearthwick does.
 2. More that happens behind the hare on the Lamp Road, or because of it: there is one lamp
    that goes dark, once, when it is not looked at.
-3. Hearthwick as a labyrinth of rooms: houses, attics, cellars and lanes that join up in ways
-   nobody expects.
-4. More on the hilltop of the Lamp Road, which is shut until there are claws. The snowman
-   and the cart are up there, and the den the children dug under it: the snowman goes
-   along over the roof while the hare is in there, is at the door before it, and only
-   then is there a fight. What else is up there could be something nobody expects.
-5. The Cold Works, and then the Bell Wood, as in `bigger.md`.
+3. The Cold Works, and then the Bell Wood, as in `bigger.md`.
 
 ## New places
 

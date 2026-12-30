@@ -49,6 +49,8 @@ script Gate {
         if this.by == 3.0 { return fire_lit(6.0); }
         if this.by == 4.0 { return fire_lit(7.0); }
         if this.by == 5.0 { return Save.flag(this.key, false); }
+        // The house it is the door of.
+        if this.by > 10.0 { return fire_lit(this.by - 10.0); }
         for i in 1..4 { if !fire_lit(i) { return false; } }
         return true;
     }

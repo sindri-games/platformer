@@ -409,3 +409,38 @@ fn it_goes_looking_for_whoever_went_by() {
         assert!(place(&run, "strayed-0")[1] < 0.0, "still looking in");
     }
 }
+
+/// The small one it made. It is only somewhere else once nobody can have seen it go.
+#[test]
+fn what_it_made_goes_home_ahead_of_the_hare() {
+    let warm = ["snow_came_along", "warmed_snowman"];
+    let step = |run: &Run| run.number("snow_hare");
+    let stands = |run: &Run, step: i32| place(run, &format!("snow-hare-{step}"))[1] > 0.0;
+
+    // Nobody has been, and it is not finished.
+    let mut run = on_the_road(199.0, true, &[]);
+    assert!(stands(&run, 1) && !stands(&run, 2));
+    go(&mut run, 1, 2.6);
+    assert!(run.hare()[0] > 215.0 && stands(&run, 1));
+
+    // By the signpost, on the way back to the house.
+    let mut run = on_the_road(199.0, true, &warm);
+    go(&mut run, 1, 2.6);
+    run.wait(0.1);
+    assert!((step(&run) - 2.0).abs() < 0.01, "{}", step(&run));
+    let mut run = Run::open_area("road", [46.0, 13.43, 0.0, 0.0], Found::default()).unwrap();
+    run.saved_before(&[("snow_hare", SaveValue::Number(4.0))]);
+    run.wait(0.1);
+    let at = place(&run, "snow-hare-4");
+    while run.hare()[0] > at[0] - 18.0 {
+        go(&mut run, -1, 0.1);
+        let now = place(&run, "snow-hare-4");
+        assert!(
+            (now[0] - at[0]).hypot(now[1] - at[1]) < 0.01,
+            "it was seen to go"
+        );
+        assert!(run.hare()[0] > 5.0);
+    }
+    go(&mut run, -1, 0.4);
+    assert!(!stands(&run, 4) && (step(&run) - 5.0).abs() < 0.01);
+}

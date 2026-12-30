@@ -212,6 +212,8 @@ pub enum By {
     Hearth,
     /// All seven of the world's.
     Seven,
+    /// The hearth of one household, by its place in the list of them.
+    House(u8),
 }
 
 impl From<u8> for By {
@@ -219,7 +221,8 @@ impl From<u8> for By {
         match index {
             0 => Self::Fires,
             1 => Self::Hearth,
-            _ => Self::Seven,
+            2 => Self::Seven,
+            house => Self::House(house - 3),
         }
     }
 }
@@ -649,6 +652,7 @@ impl Level {
                             By::Fires => !self.warm(s),
                             By::Hearth => !s.hearth,
                             By::Seven => !s.found.fires,
+                            By::House(i) => s.fires >> i & 1 == 0,
                         })
                         .map(|(r, _)| r),
                 )

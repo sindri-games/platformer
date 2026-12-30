@@ -1150,3 +1150,45 @@ script Strayed {
         this.transform.position.y -= 400.0;
     }
 }
+
+// It has begun to make somebody else, about as big as a hare. Once that is done, and
+// the one that made it is warm, there is nobody to stand there for: and then the small
+// one is not where it was, but nearer the house. It is never seen to go. Whoever goes
+// by it on the way home finds it there before them.
+const OUT_OF_SIGHT: number = 19.0;
+
+script SnowHare {
+    @export let step: number = 1.0;
+    @export let waits: String = "";
+    var at_y: number = 0.0;
+    var here: bool = false;
+    var seen: bool = false;
+
+    fn start() {
+        this.at_y = this.transform.position.y;
+        this.here = its_turn();
+        if !this.here { this.transform.position.y -= 400.0; }
+    }
+
+    fn its_turn() -> bool { return Save.number("snow_hare", 1.0) == this.step; }
+
+    fn update(dt: number) {
+        let x = this.transform.position.x;
+        let away = abs(Run.x - x) > OUT_OF_SIGHT || abs(Run.y - this.at_y) > OUT_OF_SIGHT;
+        if !this.here {
+            if !away || !its_turn() { return; }
+            this.here = true;
+            this.transform.position.y = this.at_y;
+        }
+        if away {
+            if !this.seen || (this.waits != "" && !Save.flag(this.waits, false)) { return; }
+            Save.set_number("snow_hare", this.step + 1.0);
+            this.here = false;
+            this.transform.position.y -= 400.0;
+            return;
+        }
+        if abs(Run.x - x) < 9.0 && abs(Run.y - this.at_y) < 5.0 { this.seen = true; }
+        // It has always been looking at whoever turns round.
+        if !looked_at(x) { this.transform.scale.x = sign(Run.x - x); }
+    }
+}

@@ -46,7 +46,10 @@ In this order:
    and the oil cellar behind the ice, which comes up by the Bell Wood. *Built, in rooms.* Then
    the crowns of the trees; and the flat of the road cut down, which moves all there
    is to the east of it.
-2. **Hearthwick.** Houses, attics and the lanes behind them.
+2. **Hearthwick.** Houses, attics, cellars and a lane that went under the snow. Each house is
+   frozen shut until there is a fire in it, so the way through the village is not along the
+   street but in by the chimneys and up out of the cellars, and the doors are the quick way
+   once the fires burn. *Built, in rooms.*
 3. **The Cold Works.** Halls, shafts and pipes.
 4. **The Bell Wood.** The floor, the crowns, and the tower as a climb of its own.
 

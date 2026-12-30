@@ -430,6 +430,9 @@ def the_dog(level):
 def the_snowman(level):
     """What three children made by the lamp road; whom it made; and what is left when it is warm."""
     out = [thing(f"strayed-{i}", {**sprite("snowman.png#whole-stand-0", 6, 6, 4, oy=3 - PX), **script("snowman", "Strayed", to=to)}, x, y) for i, (x, y, to) in enumerate(level.strayed)]
+    for step, x, y, waits in level.snow_hares:
+        frame = "made-0" if step > 1 else "begun-0"
+        out.append(thing(f"snow-hare-{step:.0f}", {**sprite(f"snow-hare.png#{frame}", 6, 6, 4, oy=3 - PX), **script("snowman", "SnowHare", step=step, waits=waits)}, x, y))
     if not level.snowman:
         return out
     (x, y), (left, right) = level.snowman["at"], level.snowman["ends"]
@@ -935,7 +938,7 @@ def shut(level):
     wicks = 0
     for i, d in enumerate(level.doors):
         x, y, a, b = d["box"]
-        by = 4 if d["by"] == "stove" and level.stove == 7 else gates.BY.index(d["by"]) if d["by"] in gates.BY else 0
+        by = 10 + int(d["by"][5:]) if d["by"].startswith("house") else 4 if d["by"] == "stove" and level.stove == 7 else gates.BY.index(d["by"]) if d["by"] in gates.BY else 0
         kind = gates.STONE if d["by"] == "seven" else gates.DOOR if b > a else gates.GRATE if a > 5 else gates.HATCH
         name, said, key = f"door-{i}", (), {}
         if d["by"] == "wick":
@@ -956,7 +959,7 @@ def shut(level):
             for k, (at, way) in enumerate(((x, 1), (x + a, -1))):
                 out.append(thing(f"{name}-{k}", sprite("gate-grate.png", a / 2, 0.875, 2, ox=a / 4), at, y + b - 0.44, sx=way))
         elif kind == gates.DOOR:
-            said = gates.SAID["bolt"] if d["by"] == "stove" else gates.SAID["bar"] if d["by"] == "hearth" else gates.SAID["keyhole"] if d.get("keyhole") else gates.SAID["wick"] if key else ()
+            said = gates.SAID["frozen"] if by > 10 else gates.SAID["bolt"] if d["by"] == "stove" else gates.SAID["bar"] if d["by"] == "hearth" else gates.SAID["keyhole"] if d.get("keyhole") else gates.SAID["wick"] if key else ()
             out.append(thing(f"{name}-0", nine("gate-door", a, b, 2, ox=a / 2), x, y + b / 2))
             if d["by"] == "hearth":
                 out.append(thing(f"{name}-bar", sprite("gate-bar.png", 2.75, 0.75, 3), x + a / 2, y + b * 0.45))

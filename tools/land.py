@@ -427,6 +427,8 @@ def hollows(level):
     W, H = level.width * TILE, level.height * TILE
     image = blank(W, H)
     inside = {(a, b) for x, y, w, h in level.hollows for a in range(x, x + w) for b in range(y, y + h)}
+    # Behind the next room there is a wall as well, if it is of the kind that is not looked into.
+    inside |= {(a, b) for c in level.chambers for x, y, w, h in [c["box"]] for a in range(math.floor(x), math.ceil(x + w)) for b in range(math.floor(y), math.ceil(y + h))}
     barred = {(a, b) for bars in level.bars for x, y, w, h in [bars["box"]] for a in range(x, x + w) for b in range(y, y + h)}
     for x, y, w, h in level.hollows:
         pw, ph = w * TILE, h * TILE

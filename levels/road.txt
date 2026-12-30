@@ -146,6 +146,11 @@ foe snuffer 60 15 12 found_dash
 foe snuffer 170 27 11
 // three children made it, and nobody told it that they were going
 snowman 204 24 192 227
+// what it does while nobody comes
+snow_hare 1 195.6 24 waits=snow_came_along
+snow_hare 2 195.6 24 waits=warmed_snowman
+snow_hare 3 124.4 12
+snow_hare 4 35 13
 look 204 24 until=warmed_snowman THEY MADE IT WHILE THE GROWN ONES/TALKED ABOUT THE CART.|SO THAT THERE WOULD BE SOMEBODY/TO WAIT WITH.
 foe snuffer 306 42.4 12
 // for whoever stops to look
