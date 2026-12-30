@@ -19802,8 +19802,8 @@
    "name": "heart-0",
    "transform_3d": {
     "position": [
-     280.5,
-     133.5,
+     279.5,
+     143.5,
      0.0
     ],
     "rotation": [
@@ -19917,6 +19917,121 @@
    "name": "heart-1",
    "transform_3d": {
     "position": [
+     280.5,
+     133.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/heart.png",
+     "size": [
+      1,
+      1
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    },
+    "sindri.light2d": {
+     "color": [
+      1,
+      0.5,
+      0.3,
+      1
+     ],
+     "intensity": 0.9,
+     "radius": 3,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      0.0
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    },
+    "sindri.script": {
+     "source": "scripts/things.decay",
+     "script": "Heart",
+     "properties": {
+      "key": "heart_21_1"
+     }
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-spark.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 5,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.25,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       0.93,
+       0.6,
+       1
+      ],
+      [
+       1,
+       0.5,
+       0.2,
+       1
+      ],
+      [
+       0.7,
+       0.2,
+       0.2,
+       0
+      ]
+     ],
+     "glow": true
+    }
+   }
+  },
+  {
+   "id": "heart-2",
+   "name": "heart-2",
+   "transform_3d": {
+    "position": [
      222.5,
      53.5,
      0.0
@@ -19975,7 +20090,7 @@
      "source": "scripts/things.decay",
      "script": "Heart",
      "properties": {
-      "key": "heart_21_1"
+      "key": "heart_21_2"
      }
     },
     "sindri.particles": {
@@ -20408,8 +20523,8 @@
    "name": "harbour-answer",
    "transform_3d": {
     "position": [
-     9.5,
-     113.5,
+     13.5,
+     103.4,
      0.0
     ],
     "rotation": [
@@ -21973,8 +22088,8 @@
    "name": "look-11",
    "transform_3d": {
     "position": [
-     48.0,
-     34.0,
+     39.5,
+     108.0,
      0.0
     ],
     "rotation": [
@@ -22735,8 +22850,8 @@
    "name": "small-7",
    "transform_3d": {
     "position": [
-     280.5,
-     143.0,
+     251.5,
+     133.0,
      0.0
     ],
     "rotation": [
@@ -22778,7 +22893,7 @@
    "name": "small-8",
    "transform_3d": {
     "position": [
-     254.5,
+     255.5,
      133.0,
      0.0
     ],
@@ -22821,7 +22936,7 @@
    "name": "small-9",
    "transform_3d": {
     "position": [
-     257.5,
+     258.5,
      133.0,
      0.0
     ],
@@ -22864,7 +22979,7 @@
    "name": "small-10",
    "transform_3d": {
     "position": [
-     261.5,
+     262.5,
      133.0,
      0.0
     ],
@@ -22907,7 +23022,7 @@
    "name": "small-11",
    "transform_3d": {
     "position": [
-     283.5,
+     284.5,
      133.0,
      0.0
     ],
@@ -22950,8 +23065,8 @@
    "name": "small-12",
    "transform_3d": {
     "position": [
-     247.5,
-     97.0,
+     283.5,
+     100.0,
      0.0
     ],
     "rotation": [
@@ -22993,7 +23108,7 @@
    "name": "small-13",
    "transform_3d": {
     "position": [
-     250.5,
+     247.5,
      97.0,
      0.0
     ],
@@ -23036,7 +23151,7 @@
    "name": "small-14",
    "transform_3d": {
     "position": [
-     256.5,
+     250.5,
      97.0,
      0.0
     ],
@@ -23079,7 +23194,7 @@
    "name": "small-15",
    "transform_3d": {
     "position": [
-     259.5,
+     256.5,
      97.0,
      0.0
     ],
@@ -23122,7 +23237,7 @@
    "name": "small-16",
    "transform_3d": {
     "position": [
-     274.5,
+     259.5,
      97.0,
      0.0
     ],
@@ -23165,7 +23280,7 @@
    "name": "small-17",
    "transform_3d": {
     "position": [
-     276.5,
+     274.5,
      97.0,
      0.0
     ],
@@ -23208,7 +23323,7 @@
    "name": "small-18",
    "transform_3d": {
     "position": [
-     279.5,
+     276.5,
      97.0,
      0.0
     ],
@@ -23251,7 +23366,7 @@
    "name": "small-19",
    "transform_3d": {
     "position": [
-     281.5,
+     279.5,
      97.0,
      0.0
     ],
@@ -23294,8 +23409,8 @@
    "name": "small-20",
    "transform_3d": {
     "position": [
-     243.5,
-     85.0,
+     281.5,
+     97.0,
      0.0
     ],
     "rotation": [
@@ -23337,8 +23452,8 @@
    "name": "small-21",
    "transform_3d": {
     "position": [
-     7.5,
-     34.0,
+     243.5,
+     85.0,
      0.0
     ],
     "rotation": [
@@ -23380,7 +23495,7 @@
    "name": "small-22",
    "transform_3d": {
     "position": [
-     10.5,
+     7.5,
      34.0,
      0.0
     ],
@@ -23423,7 +23538,7 @@
    "name": "small-23",
    "transform_3d": {
     "position": [
-     12.5,
+     10.5,
      34.0,
      0.0
     ],
@@ -23466,7 +23581,7 @@
    "name": "small-24",
    "transform_3d": {
     "position": [
-     14.5,
+     12.5,
      34.0,
      0.0
     ],
@@ -23509,7 +23624,7 @@
    "name": "small-25",
    "transform_3d": {
     "position": [
-     17.5,
+     14.5,
      34.0,
      0.0
     ],
@@ -23552,7 +23667,7 @@
    "name": "small-26",
    "transform_3d": {
     "position": [
-     43.5,
+     17.5,
      34.0,
      0.0
     ],
@@ -23595,8 +23710,8 @@
    "name": "small-27",
    "transform_3d": {
     "position": [
-     282.5,
-     33.0,
+     43.5,
+     34.0,
      0.0
     ],
     "rotation": [
@@ -23638,7 +23753,7 @@
    "name": "small-28",
    "transform_3d": {
     "position": [
-     284.5,
+     282.5,
      33.0,
      0.0
     ],
@@ -23681,7 +23796,7 @@
    "name": "small-29",
    "transform_3d": {
     "position": [
-     290.5,
+     284.5,
      33.0,
      0.0
     ],
@@ -23724,7 +23839,7 @@
    "name": "small-30",
    "transform_3d": {
     "position": [
-     294.5,
+     290.5,
      33.0,
      0.0
     ],
@@ -23767,8 +23882,8 @@
    "name": "small-31",
    "transform_3d": {
     "position": [
-     200.5,
-     32.0,
+     294.5,
+     33.0,
      0.0
     ],
     "rotation": [
@@ -23810,7 +23925,7 @@
    "name": "small-32",
    "transform_3d": {
     "position": [
-     226.5,
+     200.5,
      32.0,
      0.0
     ],
@@ -23853,7 +23968,7 @@
    "name": "small-33",
    "transform_3d": {
     "position": [
-     238.5,
+     226.5,
      32.0,
      0.0
     ],
@@ -23896,7 +24011,7 @@
    "name": "small-34",
    "transform_3d": {
     "position": [
-     241.5,
+     238.5,
      32.0,
      0.0
     ],
@@ -23939,7 +24054,7 @@
    "name": "small-35",
    "transform_3d": {
     "position": [
-     244.5,
+     241.5,
      32.0,
      0.0
     ],
@@ -23982,7 +24097,7 @@
    "name": "small-36",
    "transform_3d": {
     "position": [
-     247.5,
+     244.5,
      32.0,
      0.0
     ],
@@ -24025,7 +24140,7 @@
    "name": "small-37",
    "transform_3d": {
     "position": [
-     249.5,
+     247.5,
      32.0,
      0.0
     ],
@@ -24068,7 +24183,7 @@
    "name": "small-38",
    "transform_3d": {
     "position": [
-     251.5,
+     249.5,
      32.0,
      0.0
     ],
@@ -24111,7 +24226,7 @@
    "name": "small-39",
    "transform_3d": {
     "position": [
-     254.5,
+     251.5,
      32.0,
      0.0
     ],
@@ -24154,7 +24269,7 @@
    "name": "small-40",
    "transform_3d": {
     "position": [
-     256.5,
+     254.5,
      32.0,
      0.0
     ],
@@ -24197,7 +24312,7 @@
    "name": "small-41",
    "transform_3d": {
     "position": [
-     265.5,
+     256.5,
      32.0,
      0.0
     ],
@@ -24240,7 +24355,7 @@
    "name": "small-42",
    "transform_3d": {
     "position": [
-     270.5,
+     265.5,
      32.0,
      0.0
     ],
@@ -24283,7 +24398,7 @@
    "name": "small-43",
    "transform_3d": {
     "position": [
-     272.5,
+     270.5,
      32.0,
      0.0
     ],
@@ -24324,6 +24439,49 @@
   {
    "id": "small-44",
    "name": "small-44",
+   "transform_3d": {
+    "position": [
+     272.5,
+     32.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/small.png#boulder",
+     "size": [
+      2,
+      2
+     ],
+     "offset": [
+      0.0,
+      0.97
+     ],
+     "layer": -1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "sway": 0
+    }
+   }
+  },
+  {
+   "id": "small-45",
+   "name": "small-45",
    "transform_3d": {
     "position": [
      275.5,
@@ -24369,8 +24527,8 @@
    "name": "hidden-0",
    "transform_3d": {
     "position": [
-     280.5,
-     133.5,
+     279.5,
+     143.5,
      0.0
     ],
     "rotation": [
@@ -24400,6 +24558,37 @@
    "name": "hidden-1",
    "transform_3d": {
     "position": [
+     280.5,
+     133.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/school.decay",
+     "script": "Hidden",
+     "properties": {
+      "key": "heart_21_1"
+     }
+    }
+   }
+  },
+  {
+   "id": "hidden-2",
+   "name": "hidden-2",
+   "transform_3d": {
+    "position": [
      222.5,
      53.5,
      0.0
@@ -24421,7 +24610,7 @@
      "source": "scripts/school.decay",
      "script": "Hidden",
      "properties": {
-      "key": "heart_21_1"
+      "key": "heart_21_2"
      }
     }
    }

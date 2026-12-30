@@ -80379,8 +80379,8 @@
    "name": "map-heart-21-0",
    "transform_3d": {
     "position": [
-     -1.95,
-     60.35,
+     -2.05,
+     61.35,
      0.0
     ],
     "rotation": [
@@ -80430,6 +80430,57 @@
    "name": "map-heart-21-1",
    "transform_3d": {
     "position": [
+     -1.95,
+     60.35,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/heart.png",
+     "size": [
+      0.42,
+      0.42
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "seen_21_17_11",
+      "gone": "heart_21_1"
+     }
+    }
+   }
+  },
+  {
+   "id": "map-heart-21-2",
+   "name": "map-heart-21-2",
+   "transform_3d": {
+    "position": [
      -7.75,
      52.35,
      0.0
@@ -80471,7 +80522,7 @@
      "script": "Mark",
      "properties": {
       "seen": "seen_21_13_4",
-      "gone": "heart_21_1"
+      "gone": "heart_21_2"
      }
     }
    }
@@ -80578,7 +80629,7 @@
      "properties": {
       "seen": "named_21",
       "found": "heart_21_0",
-      "along": -0.5
+      "along": -1.0
      }
     }
    }
@@ -80630,7 +80681,59 @@
      "properties": {
       "seen": "named_21",
       "found": "heart_21_1",
-      "along": 0.5
+      "along": 0.0
+     }
+    }
+   }
+  },
+  {
+   "id": "pip-21-2",
+   "name": "pip-21-2",
+   "transform_3d": {
+    "position": [
+     -15.0,
+     66.35,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/heart.png",
+     "size": [
+      0.27,
+      0.27
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Pip",
+     "properties": {
+      "seen": "named_21",
+      "found": "heart_21_2",
+      "along": 1.0
      }
     }
    }
@@ -80791,7 +80894,7 @@
      "script": "Map",
      "properties": {
       "tile": 0.1,
-      "hearts_in_all": 68,
+      "hearts_in_all": 69,
       "areas": 21
      }
     }

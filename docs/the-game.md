@@ -208,6 +208,15 @@ itself, and whatever it cannot hold has to be thrown away, or left where the col
 What is at the bottom of it wants three bowls fed first, and then the lantern is never
 quite empty again. A hot wind goes from there straight up into the nest, and always did.
 
+Behind the Keeper's House, through the gate that is frozen shut in the first minute of the
+game, the road goes down the cliffs to the Harbour. Everybody left that way. The light at
+the end of the mole still goes round, but nobody has fed it for a hundred years, and there
+is only cold in it: where it falls the sea freezes, for as long as it takes to run over,
+and where it falls on the hare the lantern empties. What stands in the way of it throws a
+shadow, and that is where to wait. Up by the lamp it stops, and looks. Its iron panes go
+round it: behind one of them it cannot see the hare, but no fire gets past one either.
+Once it has been fed it burns warm, the sea is open, and far out somebody answers.
+
 The way in is one path. It falls twice, off the Watch and out of the Undercroft,
 and neither can be climbed again until something is found that does it; there is
 always a fire near where a way has shut.

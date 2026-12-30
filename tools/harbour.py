@@ -146,7 +146,7 @@ def wall():
 
 
 # Where somebody answers from: over the edge of the sea, as it is seen from the lamp.
-FROM = (9.5, 113.5)
+FROM = (13.5, 103.4)
 
 
 def answer():

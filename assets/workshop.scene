@@ -989,7 +989,7 @@
      "source": "scripts/workshop.decay",
      "script": "Bench",
      "properties": {
-      "starts": 18
+      "starts": 20
      }
     }
    }
@@ -2928,7 +2928,7 @@
      ]
     },
     "sindri.ui.button": {
-     "label": "THE LAST CLIMB",
+     "label": "THE HARBOUR",
      "autofocus": false,
      "disabled": false
     },
@@ -2936,12 +2936,12 @@
      "source": "scripts/workshop.decay",
      "script": "StartFrom",
      "properties": {
-      "area": 7,
-      "x": 92.5,
-      "y": 25.43,
-      "rest_area": 7,
-      "rest_x": 92.5,
-      "rest_y": 25.43,
+      "area": 21,
+      "x": 291.5,
+      "y": 171.43,
+      "rest_area": 21,
+      "rest_x": 25.5,
+      "rest_y": 75.43,
       "gifts": 9,
       "hearts": 30,
       "hearths": 7,
@@ -2979,7 +2979,7 @@
      "font_size": 0.0537,
      "line_height": 0.055,
      "layer": 97,
-     "text": "THE LAST CLIMB",
+     "text": "THE HARBOUR",
      "color": [
       1.0,
       0.95,
@@ -3036,6 +3036,222 @@
      ]
     },
     "sindri.ui.button": {
+     "label": "THE LIGHT AT THE HARBOUR",
+     "autofocus": false,
+     "disabled": false
+    },
+    "sindri.script": {
+     "source": "scripts/workshop.decay",
+     "script": "StartFrom",
+     "properties": {
+      "area": 21,
+      "x": 29.5,
+      "y": 96.43,
+      "rest_area": 21,
+      "rest_x": 25.5,
+      "rest_y": 75.43,
+      "gifts": 9,
+      "hearts": 30,
+      "hearths": 7,
+      "warmed": 8,
+      "woken": true
+     }
+    }
+   }
+  },
+  {
+   "id": "start-17-label",
+   "name": "start-17-label",
+   "transform_3d": {
+    "position": [
+     -0.02,
+     -0.53,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "anchor": "center",
+     "font": "fonts/Jersey10.ttf",
+     "font_size": 0.0537,
+     "line_height": 0.055,
+     "layer": 97,
+     "text": "THE LIGHT AT THE HARBOUR",
+     "color": [
+      1.0,
+      0.95,
+      0.84,
+      1
+     ],
+     "bold": false,
+     "line_align": "center",
+     "outline": {
+      "color": [
+       0.08,
+       0.075,
+       0.16,
+       1
+      ],
+      "width": 0.004
+     }
+    }
+   }
+  },
+  {
+   "id": "start-18",
+   "name": "start-18",
+   "transform_3d": {
+    "position": [
+     0.78,
+     0.51,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     0.76,
+     0.108,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.image": {
+     "texture": "textures/plate.png",
+     "anchor": "center",
+     "layer": 95,
+     "draw": "sliced",
+     "border_scale": 0.006,
+     "tint": [
+      0.045,
+      0.045,
+      0.16,
+      0.96
+     ]
+    },
+    "sindri.ui.button": {
+     "label": "THE LAST CLIMB",
+     "autofocus": false,
+     "disabled": false
+    },
+    "sindri.script": {
+     "source": "scripts/workshop.decay",
+     "script": "StartFrom",
+     "properties": {
+      "area": 7,
+      "x": 92.5,
+      "y": 25.43,
+      "rest_area": 7,
+      "rest_x": 92.5,
+      "rest_y": 25.43,
+      "gifts": 9,
+      "hearts": 30,
+      "hearths": 7,
+      "warmed": 8,
+      "woken": true
+     }
+    }
+   }
+  },
+  {
+   "id": "start-18-label",
+   "name": "start-18-label",
+   "transform_3d": {
+    "position": [
+     0.78,
+     0.51,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "anchor": "center",
+     "font": "fonts/Jersey10.ttf",
+     "font_size": 0.0537,
+     "line_height": 0.055,
+     "layer": 97,
+     "text": "THE LAST CLIMB",
+     "color": [
+      1.0,
+      0.95,
+      0.84,
+      1
+     ],
+     "bold": false,
+     "line_align": "center",
+     "outline": {
+      "color": [
+       0.08,
+       0.075,
+       0.16,
+       1
+      ],
+      "width": 0.004
+     }
+    }
+   }
+  },
+  {
+   "id": "start-19",
+   "name": "start-19",
+   "transform_3d": {
+    "position": [
+     0.78,
+     0.38,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     0.76,
+     0.108,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.image": {
+     "texture": "textures/plate.png",
+     "anchor": "center",
+     "layer": 95,
+     "draw": "sliced",
+     "border_scale": 0.006,
+     "tint": [
+      0.045,
+      0.045,
+      0.16,
+      0.96
+     ]
+    },
+    "sindri.ui.button": {
      "label": "NEAR THE LAST HEARTH",
      "autofocus": false,
      "disabled": false
@@ -3060,12 +3276,12 @@
    }
   },
   {
-   "id": "start-17-label",
-   "name": "start-17-label",
+   "id": "start-19-label",
+   "name": "start-19-label",
    "transform_3d": {
     "position": [
-     -0.02,
-     -0.53,
+     0.78,
+     0.38,
      0.0
     ],
     "rotation": [

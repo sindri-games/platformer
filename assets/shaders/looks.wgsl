@@ -19,13 +19,13 @@ fn sprite_shader(input: SpriteShaderInput) -> vec4<f32> {
     at = (floor(at * 16.0) + 0.5) / 16.0;
     let far = length(at);
     let way = atan2(at.x, at.y);
+    let ends = clamp((size * 0.5 - far) / 6.0, 0.0, 1.0);
     if far > LOOKS_OUT {
         for (var i = 0; i < i32(input.params.w); i++) {
             let pane = input.params.z + f32(i) * LOOKS_TURN / max(1.0, input.params.w);
-            if abs(looks_between(way, pane)) < LOOKS_PANE { return vec4<f32>(0.01, 0.03, 0.09, 0.46 * min(1.0, much)); }
+            if abs(looks_between(way, pane)) < LOOKS_PANE { return vec4<f32>(0.01, 0.03, 0.09, 0.46 * min(1.0, much) * ends); }
         }
     }
-    let ends = clamp((size * 0.5 - far) / 6.0, 0.0, 1.0);
     if much >= 2.0 { return vec4<f32>(0.86, 0.97, 1.0, ends * (0.35 + 0.6 * (much - 2.0))); }
     let off = abs(looks_between(way, input.params.x));
     let rim = floor(clamp((LOOKS_CONE - off) / 0.05, 0.0, 1.0) * 4.0 + 0.5) / 4.0;

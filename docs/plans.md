@@ -99,6 +99,8 @@ be made deeper is in [bigger.md](bigger.md). Take a thing out of here once it is
     a light of their own. They are alive.
   - *Out again.* Up the stream into the Gorge, which the warm light has opened, so that
     nobody climbs the Salt Road twice.
+  - *Built*, all but the gulls. What it comes to is in `light.decay`: the lamp stops and
+    looks, its panes throw the only shadow there is, and no fire gets past a pane.
 - **Under the Mountain**, where The White is.
 - The Glasshouse, the Low Seam and the Salt Road become sections of what there is.
 
@@ -107,7 +109,7 @@ be made deeper is in [bigger.md](bigger.md). Take a thing out of here once it is
 - Powers to come: the Kite, and Held Breath.
 - Small bosses: the Weathercock, the Scarecrow, the Soup Kettle, the Counting Clock,
   the Ice Saw, the Pit Pony. Big: the Great Bell, the Gardener, the Ferry. The
-  greatest: the Last Cart, the Harbour Light, The White. They need not all be made.
+  greatest: the Last Cart, The White. They need not all be made.
 
 ## To find
 

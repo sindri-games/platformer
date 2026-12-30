@@ -59,7 +59,7 @@ In this order:
    the foot of it, with a bell that fell, and the way out to that is behind ice, so it is the
    quick way later. In the crowns is where the owls were fed. *Built, in rooms.*
 
-New areas only where they are like nothing there is: the Core, which is built, the Harbour, and
+New areas only where they are like nothing there is: the Core and the Harbour, which are built, and
 Under the Mountain. The Glasshouse, the Low Seam and the Salt Road become sections.
 
 What else is to come is in [plans.md](plans.md).

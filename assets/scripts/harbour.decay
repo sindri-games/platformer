@@ -58,7 +58,7 @@ script Beam {
             if Light.on_hare && Run.can_flare && !Run.out && !Ashes.flame { Run.fire = min(Run.fire_most, Run.fire + TAKES * dt); }
             return;
         }
-        if !Light.on_hare || Run.out || Run.home || Run.leaving || Ashes.flame || !Run.can_flare {
+        if !Light.on_hare || Small.asleep || Run.out || Run.home || Run.leaving || Ashes.flame || !Run.can_flare {
             this.bare = 0.0;
             return;
         }
@@ -112,7 +112,9 @@ script Floe {
     var clock: number = 0.0;
     var there: bool = true;
 
-    fn start() { set(Save.flag("fed_the_light", false) || is_ice(0.0)); }
+    fn start() {
+        set(Save.flag("fed_the_light", false) || is_ice(0.0));
+    }
 
     fn is_ice(t: number) -> bool {
         // The sea has let go of it, and it lies there and rocks.
@@ -140,6 +142,10 @@ script Floe {
         let left = this.holds - (gone - floor(gone)) * this.period;
         let thin = clamp(left / 1.2, 0.0, 1.0);
         this.sprite.tint.a = 0.45 + 0.55 * thin;
-        if Light.warm { this.sprite.tint.a = 1.0; }
+        if Light.warm {
+            // In pieces, with the sea between them.
+            this.sprite.tint.a = 0.9;
+            this.transform.scale.x = lerp(this.transform.scale.x, 0.74, 1.0 - exp(-1.5 * dt));
+        }
     }
 }
