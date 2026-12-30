@@ -3,7 +3,7 @@ them, and `pages.py` the title, the map and the rest."""
 
 from art import BLOWS, HARE
 from land import met_at
-from levels import AREAS, LEDGE_THICK, arrival, groups
+from levels import AREAS, BEACON, LEDGE_THICK, arrival, floes, groups
 
 PX = 1 / 16
 GROUND, HARE_BIT, ICE_BIT, LEDGE_BIT, SHEER_BIT = 1, 2, 8, 16, 32
@@ -170,7 +170,7 @@ def nine(texture, w, h, layer, **more):
 
 
 OLD = [[0.8, 0.92, 1, 1], [0.2, 0.42, 0.85, 0]]
-LEDGE = {"caves": "caves", "undercroft": "caves", "lake": "caves", "works": "works", "peak": "peak", "meadow": "meadow", "buried": "buried", "core": "core"}
+LEDGE = {"caves": "caves", "undercroft": "caves", "lake": "caves", "works": "works", "peak": "peak", "meadow": "meadow", "buried": "buried", "core": "core", "harbour": "harbour"}
 
 
 def ledge_of(level, x, y, usual):
@@ -194,6 +194,9 @@ def workings(level, region):
     for i, (x, y, a) in enumerate(level.ledges):
         out.append(thing(f"ledge-{i}", {**nine(f"ledge-{ledge_of(level, x + a / 2, y, region)}", a, 0.75, 1, oy=LEDGE_THICK / 2 + 1.5 * PX - 0.375), "sindri.tags": {"tags": ["ledge"]},
                                         "sindri.physics2d.collider": {"pieces": [box(0, 0, a, LEDGE_THICK, LEDGE_BIT)]}, **one_way()}, x + a / 2, y - LEDGE_THICK / 2))
+    for i, (x, y, w, after) in enumerate(floes(level)):
+        out.append(thing(f"floe-{i}", {**sprite("floe.png", w, 1, 8, oy=LEDGE_THICK / 2 - 0.5), "sindri.physics2d.collider": {"pieces": [box(0, 0, w, LEDGE_THICK, LEDGE_BIT)]}, **one_way(), **script("harbour", "Floe", after=after, period=BEACON["period"], holds=BEACON["holds"]),
+                                       **flecks("speck-shard", max=16, lifetime=0.7, speed=1.6, gravity=[0, -7], shape="box", shape_size=[w, 0.3], size=0.2, size_end=0.06)}, x + w / 2, y - LEDGE_THICK / 2))
     for i, (x, y, a) in enumerate(level.thin):
         out.append(thing(f"thin-{i}", {**nine("thin-ice", a, 0.75, 1, oy=LEDGE_THICK / 2 - 0.375), "sindri.tags": {"tags": ["ledge"]},
                                        "sindri.physics2d.collider": {"pieces": [box(0, 0, a, LEDGE_THICK, LEDGE_BIT)]}, **one_way(), **script("things", "ThinIce"),

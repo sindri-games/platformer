@@ -1,0 +1,113 @@
+// The light at the end of the mole. Nobody has fed it for a hundred years, and it goes
+// round all the same; but it has no warmth to give any more, and takes what it falls on.
+state Light {
+    // How long since the last of it left the lamp, and whether it is on the hare.
+    var clock: number = 0.0;
+    var on_hare: bool = false;
+    // Whether somebody has fed it.
+    var warm: bool = false;
+}
+
+// So much out of the lantern in a second, and so long in it with nothing left there.
+const TAKES: number = 8.0;
+const BARE: number = 0.16;
+// Where a piece of the sea is while it is water.
+const AWAY: number = 400.0;
+const GROUND_MASK: number = 1.0;
+
+script Beam {
+    @export let lamp_x: number = 0.0;
+    @export let lamp_y: number = 0.0;
+    @export let sea: number = 0.0;
+    @export let speed: number = 14.0;
+    @export let period: number = 11.0;
+    @export let wide: number = 11.0;
+    var bare: number = 0.0;
+
+    fn start() {
+        Light.clock = 0.0;
+        Light.on_hare = false;
+        Light.warm = Save.flag("fed_the_light", false);
+    }
+
+    fn update(dt: number) {
+        Light.clock += dt;
+        this.sprite.shader_params.x = Light.clock * this.speed;
+        Light.on_hare = !Light.warm && falls_on(Run.x, Run.y);
+        if !Light.on_hare || Run.out || Run.home || Run.leaving || Ashes.flame || !Run.can_flare {
+            this.bare = 0.0;
+            return;
+        }
+        if Run.fire > 0.0 {
+            Run.fire = max(0.0, Run.fire - TAKES * dt);
+            return;
+        }
+        this.bare += dt;
+        if this.bare < BARE { return; }
+        this.bare = -0.6;
+        Hare.on(World.find("hare")).knocked(this.lamp_x);
+    }
+
+    // Whether it is over this place now, and nothing in between.
+    fn falls_on(x: number, y: number) -> bool {
+        if y >= this.lamp_y - 0.5 { return false; }
+        let foot = abs(x - this.lamp_x) * (this.lamp_y - this.sea) / (this.lamp_y - y);
+        let apart = this.speed * this.period;
+        let gone = (Light.clock * this.speed - foot) / apart;
+        let since = (gone - floor(gone)) * apart;
+        if since < 0.6 || since > this.wide - 0.6 { return false; }
+        let dx = x - this.lamp_x;
+        let dy = y - this.lamp_y;
+        let far = sqrt(dx * dx + dy * dy);
+        // From the hare and up: whatever the lamp stands in is not in its own way.
+        let hit = Physics.raycast(Vec2(x, y), Vec2(-dx / far, -dy / far), max(0.1, far - 9.0), GROUND_MASK, false, null);
+        return hit == null;
+    }
+}
+
+script HarbourLamp {
+    fn update(dt: number) {
+        let beat = 0.5 + 0.5 * sin(Light.clock * TAU / 9.0 * 3.0);
+        this.light2d.intensity = 1.8 + beat;
+        let size = 0.9 + beat * 0.2;
+        this.transform.scale.x = size;
+        this.transform.scale.y = size;
+    }
+}
+
+// A piece of the sea. `Floe` in src/sim.rs is the same.
+script Floe {
+    @export let after: number = 0.0;
+    @export let period: number = 11.0;
+    @export let holds: number = 6.8;
+    var clock: number = 0.0;
+    var there: bool = true;
+
+    fn start() { set(is_ice(0.0)); }
+
+    fn is_ice(t: number) -> bool {
+        let gone = (t - this.after) / this.period;
+        return (gone - floor(gone)) * this.period < this.holds;
+    }
+
+    fn set(on: bool) {
+        if on == this.there { return; }
+        this.there = on;
+        if on { this.transform.position.y += AWAY; } else { this.transform.position.y -= AWAY; }
+    }
+
+    fn update(dt: number) {
+        this.clock += dt;
+        let on = is_ice(this.clock + dt);
+        if on != this.there {
+            set(on);
+            if abs(this.transform.position.x - Run.x) < 24.0 { Effects.emit(this.entity, 5.0); }
+        }
+        if !this.there { return; }
+        // It says so before it goes.
+        let gone = (this.clock - this.after) / this.period;
+        let left = this.holds - (gone - floor(gone)) * this.period;
+        let thin = clamp(left / 1.2, 0.0, 1.0);
+        this.sprite.tint.a = 0.45 + 0.55 * thin;
+    }
+}

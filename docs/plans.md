@@ -80,7 +80,25 @@ be made deeper is in [bigger.md](bigger.md). Take a thing out of here once it is
     itself, slowly, anywhere. What the mountain does about that is for the ending.
   - *Built*, all of the above. Not yet: crusts that only a throw melts, and small ones that
     come for the light and are glad of it. Until then it is clinkers who live there.
-- **The Harbour**, and the people by the sea.
+- **The Harbour**, and the people by the sea. Down the cliffs behind the Keeper's House,
+  through the frozen gate that is seen in the first minute of the game: for the great flare.
+  - *One light, and it is cold.* The lamp at the end of the mole still goes round, though
+    nobody has fed it for a hundred years. It gives no warmth any more, it takes it. Where
+    the beam falls the sea freezes and can be walked on, until it has gone by and the ice lets
+    go again. Where it falls on the hare, what is in the lantern goes, and then a flame.
+  - *So it is waited for, and hidden from.* Behind a hull, a stack of crates, a wall, is
+    shadow, and the beam is the only bridge there is. The next shadow is always to be seen
+    from the last, and the beam can always be seen coming.
+  - *The way.* The Salt Road down the cliff, past what they put down to go faster; the quay
+    and the net lofts, rooms where the beam comes in at the windows; the ships in the ice,
+    from hull to hull; the mole, and the inside of the lighthouse up to the lamp.
+  - *Who is there.* Gulls that fly with the beam. Nobody else: the boats are gone, but one.
+  - *What it comes to.* The Harbour Light, a big one: the lamp turns to look for the hare.
+    Its room goes round, there is less and less shadow, and what ends it is feeding it.
+    Then it burns warm, the sea in the harbour lies open, and far out somebody answers with
+    a light of their own. They are alive.
+  - *Out again.* Up the stream into the Gorge, which the warm light has opened, so that
+    nobody climbs the Salt Road twice.
 - **Under the Mountain**, where The White is.
 - The Glasshouse, the Low Seam and the Salt Road become sections of what there is.
 

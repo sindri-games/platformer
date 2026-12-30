@@ -100,6 +100,24 @@ pub struct Slab {
     pub thaw: bool,
 }
 
+/// A piece of the sea, that is ice for a while after the light has gone over it.
+#[derive(Clone, Copy, Debug, Deserialize)]
+pub struct Floe {
+    pub x: f64,
+    pub y: f64,
+    pub w: f64,
+    /// How long after it left the lamp the light is here.
+    pub after: f64,
+    pub period: f64,
+    pub holds: f64,
+}
+
+impl Floe {
+    fn is_ice(&self, clock: f64) -> bool {
+        (clock - self.after).rem_euclid(self.period) < self.holds
+    }
+}
+
 /// A vent in the floor. It breathes out cold, on and off, until every
 /// household hearth in the area is lit, and then warm, and all the time.
 #[derive(Clone, Debug, Deserialize)]
@@ -257,6 +275,8 @@ pub struct Level {
     #[serde(default)]
     pub deep: Vec<Rect>,
     pub slabs: Vec<Slab>,
+    #[serde(default)]
+    pub floes: Vec<Floe>,
     pub springs: Vec<[f64; 2]>,
     pub coals: Vec<[f64; 2]>,
     /// What there is to swing from.
@@ -694,6 +714,12 @@ impl Level {
                     .enumerate()
                     .filter(|(i, _)| Self::thin_there(s, *i))
                     .map(move |(i, l)| (ledge(l), Under::Thin(i as u8))),
+            )
+            .chain(
+                self.floes
+                    .iter()
+                    .filter(move |f| f.is_ice(clock))
+                    .map(move |f| (ledge(&[f.x, f.y, f.w]), Under::Ledge)),
             )
             .chain(
                 self.leaves
