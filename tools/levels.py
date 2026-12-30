@@ -57,6 +57,7 @@ mountain has stood, each FROM TO Y, trodden down to ice.
                                             the block of ice that is in it. Whatever is in the air there goes with it
     sign X Y ACTION TEXT                    a hint; ACTION picks its key names
     room X Y WIDTH HEIGHT                   the inside of a house, seen as if cut open
+    inside X Y WIDTH HEIGHT KIND            that house painted as a whole, once there is a picture of it: see `cellars.py`
     hollow X Y WIDTH HEIGHT                 the same, but only rock behind it
     heat                                    all of it is too hot: the lantern fills by itself, and runs over
     pocket X Y WIDTH HEIGHT                 but not in here, where the cold got in
@@ -226,6 +227,7 @@ class Level:
     bitter: list = field(default_factory=list)
     deep: list = field(default_factory=list)
     rooms: list = field(default_factory=list)
+    insides: list = field(default_factory=list)
     hollows: list = field(default_factory=list)
     boles: list = field(default_factory=list)
     heat: bool = False
@@ -561,6 +563,8 @@ def standing(level, words):
     num = lambda *at: tuple(float(rest[i]) for i in at)  # noqa: E731
     if kind == "room":
         level.rooms.append(tuple(map(int, rest)))
+    elif kind == "inside":
+        level.insides.append(dict(box=num(0, 1, 2, 3), kind=rest[4]))
     elif kind == "hollow":
         level.hollows.append(tuple(map(int, rest)))
     elif kind == "heat":

@@ -5,11 +5,13 @@ import math
 ROUND = 3  # tiles of the ground round a room that its front has in it
 
 
-def extent(chamber):
-    """The tiles a room is painted on: x, y, w, h."""
+def extent(chamber, part="back"):
+    """The tiles a room is painted on: x, y, w, h. One that is seen from the street as well has nothing round its back, and
+    only its own walls round its front."""
     x, y, w, h = chamber["box"]
     x0, y0, x1, y1 = math.floor(x), math.floor(y), math.ceil(x + w), math.ceil(y + h)
-    return x0 - ROUND, y0 - ROUND, x1 - x0 + 2 * ROUND, y1 - y0 + 2 * ROUND
+    round_it = ROUND if "size" in chamber else 2 if part == "front" else 0
+    return x0 - round_it, y0 - round_it, x1 - x0 + 2 * round_it, y1 - y0 + 2 * round_it
 
 
 def solid(level, x, y):

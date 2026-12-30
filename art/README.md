@@ -89,6 +89,11 @@ is stood on is always the edge of the tile, so nothing should look solid above i
 three tiles of the ground round it on every side. After a build the drawn ones are
 in `assets/textures/` as `room-AREA-KIND-back.png` and `-front.png`: start from those.
 
+A house in the street that is an `inside` in its level can be painted too. Its back is just as
+large as the inside of it, its front has two tiles of wall round that, and there is none drawn
+to start from. `python3 tools/cellars.py AREA FOLDER` writes what there is of every room of an
+area into a folder, houses as well, with the outline each front has to keep.
+
 - **The back** is all of the wall behind, and has no holes. It has what the room was in
   it, large. It is paler and quieter than whatever can be stood on, and nothing in it
   looks like a ledge.
