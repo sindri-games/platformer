@@ -663,6 +663,115 @@ def kept(rng, w, h):
     return image
 
 
+def grain(rng, w, h, colours, wide=9):
+    """The inside of a tree: it runs upwards, and goes round what was a branch."""
+    image = blank(w, h)
+    ys, xs = np.mgrid[0:h, 0:w].astype(float)
+    for _ in range(w * h // 16000):
+        kx, ky, r = rng.random() * w, rng.random() * h, 10 + rng.random() * 14
+        near = np.exp(-(((xs - kx) / r) ** 2 + ((ys - ky) / (r * 1.8)) ** 2))
+        xs = xs + near * (xs - kx) * 0.9
+    sway = xs + np.sin(ys * 0.021 + xs * 0.01) * 7 + np.sin(ys * 0.07) * 1.6
+    line_ = np.abs(((sway / wide) % 1) - 0.5) * 2
+    tones(image, 0.7 + line_ * 1.5 + smooth_noise(rng, w, 34)[None, :] * 0.9, colours)
+    return image
+
+
+def small_bell(image, cx, top, r, colour, dark, bright):
+    """One, by the top of it."""
+    for k in range(int(r * 1.7)):
+        t = k / (r * 1.7)
+        half = int(r * (0.42 + 0.32 * min(1, t * 2.2) + 0.34 * t**5))
+        rect(image, cx - half, top + k, half * 2 + 1, 1, rgb(colour))
+        rect(image, cx - half, top + k, max(1, half // 3), 1, rgb(bright))
+        rect(image, cx + half // 2, top + k, half - half // 2 + 1, 1, rgb(dark))
+    ellipse(image, cx, top + int(r * 1.7) + 1, max(1, r // 5), max(1, r // 5), rgb(dark))
+
+
+def ropes(rng, w, h):
+    """One wheel, and a rope to it from every bough there is."""
+    image = grain(rng, w, h, ("3b2625", "4c312b", "614034", "78523f"))
+    cx, cy = w // 2 + 4, 176
+    for k in range(26):
+        t = math.pi * (1.04 + k * 0.92 / 25)
+        x, y = cx + math.cos(t) * 330, cy + math.sin(t) * 330
+        line(image, cx + math.cos(t) * 40, cy + math.sin(t) * 40, x, y, rgb("a58c62" if k % 3 else "8a7352"), 1)
+        far = 74 + (k * 37) % 46
+        a, b = int(cx + math.cos(t) * far), int(cy + math.sin(t) * far)
+        rect(image, a - 2, b, 5, 9, rgb(("8f4b45", "55708a", "8d8a57", "b08d6d")[k % 4]))
+    wheel(image, cx, cy, 43, 30, "8b6a48", "4a302b")
+    ellipse(image, cx, cy, 11, 11, rgb("b18a5c"))
+    ellipse(image, cx, cy, 5, 5, rgb("3b2625"))
+    for x in (-9, 0, 9):
+        rect(image, cx + x, cy + 40, 2, h - cy - 104, rgb("a58c62"))
+        rect(image, cx + x - 1, h - 74 - abs(x), 4, 13, rgb("8f4b45"))
+    return image
+
+
+def ringer(rng, w, h):
+    """There was a branch here. He put glass in where it had been."""
+    image = grain(rng, w, h, ("42262c", "553137", "6d4043", "875450"))
+    cx, cy = w // 2 + 14, 122
+    ellipse(image, cx, cy, 64, 58, rgb("3a2229"))
+    ellipse(image, cx, cy, 60, 54, rgb("8a5a4e"))
+    ellipse(image, cx, cy, 54, 48, rgb("3a2229"))
+    glass = blank(w, h)
+    ellipse(glass, cx, cy, 51, 45, rgb("8fc0b4"))
+    pane = glass[..., 3] > 0
+    ys, xs = np.mgrid[0:h, 0:w]
+    image[pane, :3] = ramp("5f9390", "76aaa1", "93c2b5")[np.clip(((cy + 40 - ys) / 32).astype(int), 0, 2)][pane]
+    moon = pane & (np.hypot(xs - cx - 20, ys - cy + 16) < 12)
+    image[moon, :3] = rgb("dcebdb")[:3]
+    for x, wide in ((-38, 9), (-12, 6), (8, 11), (34, 5)):
+        trunk = pane & (np.abs(xs - cx - x - np.sin(ys * 0.05) * 2) < wide)
+        image[trunk, :3] = rgb("3f6e6f" if wide > 7 else "538583")[:3]
+    for x, y, a, b in ((cx - 1, cy - 45, 3, 90), (cx - 51, cy - 1, 102, 3)):
+        rect(image, x, y, a, b, rgb("5b3a3a"))
+    y = h - 118  # his hooks, and his book
+    rect(image, 196, y, 76, 3, rgb("9a6c58"))
+    for i, c in enumerate(("6f3f42", "4b6272", "8c7a4e", "6f3f42", "8d8f86", "4b6272", "8c7a4e")):
+        rect(image, 200 + i * 9, y - 15 - i % 3 * 2, 7, 15 + i % 3 * 2, rgb(c))
+    return image
+
+
+def cracked(rng, w, h):
+    """The ones that cracked. Each has a blanket."""
+    image = plaster(rng, w, h, ("22302f", "2a3c39", "344b45", "415c53"))
+    for row, (y, r, n) in enumerate(((66, 13, 9), (112, 17, 7))):
+        rect(image, 54, y + int(r * 1.7) + 4, w - 108, 4, rgb("6a5440"))
+        rect(image, 54, y + int(r * 1.7) + 8, w - 108, 2, rgb("1c2527"))
+        for i in range(n):
+            x = 74 + i * (w - 148) // (n - 1)
+            small_bell(image, x, y, r, "8d6f3f", "5c4730", "b9965a")
+            for k in range(r):  # where it went
+                put(image, x + (k * 7 % 5) - 2, y + int(r * 1.6) - k, rgb("22261f"))
+            blanket = ("7c4744", "4d6478", "7a7450", "6a5470")[(i + row * 2) % 4]
+            for k in range(int(r * 0.9)):
+                half = int(r * (0.46 + 0.36 * min(1, k / r * 1.6)))
+                rect(image, x - half - 1, y + k - 1, half * 2 + 3, 1, rgb(blanket))
+            for k in range(-r + 3, r - 2, 5):
+                rect(image, x + k, y + int(r * 0.9) - 1, 2, 3, rgb(blanket))
+    return image
+
+
+def den(rng, w, h):
+    """Who is allowed in."""
+    image = plaster(rng, w, h, ("3a2a26", "4a362f", "5f463a", "765a48"))
+    for x in range(24, w, 46):
+        for k in range(h):
+            rect(image, int(x + math.sin(k * 0.06 + x) * 7), k, 5 if x % 3 else 3, 1, rgb("33241f"))
+    chalk = rgb("d6cbb4")
+    cx, cy = w // 2 - 24, h - 74
+    for x0, y0, x1, y1 in ((-16, 8, -10, -6), (-10, -6, 4, -8), (4, -8, 10, -16), (10, -16, 8, -34), (8, -34, 13, -34), (13, -34, 15, -17), (15, -17, 19, -34), (19, -34, 23, -31), (23, -31, 20, -14), (20, -14, 26, -8), (26, -8, 18, -2), (18, -2, 14, 14), (14, 14, 4, 14), (4, 14, 2, 8), (2, 8, -6, 15), (-6, 15, -16, 8)):
+        line(image, cx + x0, cy + y0, cx + x1, cy + y1, chalk, 1)
+    rect(image, cx + 17, cy - 11, 2, 2, chalk)
+    for i, x in enumerate(range(62, w - 60, 19)):
+        y = 54 + int(math.sin(i * 1.1) * 5) + i % 2 * 5
+        rect(image, x, 40, 1, y - 40, rgb("8a7560"))
+        ellipse(image, x, y + 3, 3, 3, rgb(("8fa7b8", "c0a45c", "b06a55", "a9b0a0")[i % 4]))
+    return image
+
+
 ROOMS = {  # how it is painted, and its rim: shade, stone, light; and what the floor is laid with
     "store": (store, ("4a4862", "8e8ca8", "d3d2e2"), 26),
     "low": (low, ("4a3b3d", "8a6f62", "c4a48c"), 17),
@@ -690,6 +799,10 @@ ROOMS = {  # how it is painted, and its rim: shade, stone, light; and what the f
     "damper": (damper, ("2b3846", "73899c", "d2e2ee"), 26),
     "mess": (mess, ("463c2d", "a08f63", "f0dfa6"), 22),
     "kept": (kept, ("2a2433", "71647c", "c4b6c8"), 17),
+    "ropes": (ropes, ("4a2f2a", "a57752", "eec48d"), 19),
+    "ringer": (ringer, ("4e2d32", "a86c62", "f0bfa8"), 21),
+    "cracked": (cracked, ("2b3a38", "6f8c7d", "cbe3cc"), 25),
+    "den": (den, ("45312a", "9c7657", "edc894"), 14),
 }
 
 
@@ -821,6 +934,19 @@ def fits(name, mine, level, room, part):
     return carried_on(mine, hard)
 
 
+def in_the_tree(level, chamber, image):
+    """A tree with room in it is seen from the wood as well: nothing of the room is to show outside of its bark."""
+    x, y, w, h = chamber["box"]
+    if not any(a <= x and x + w <= a + c and b <= y < b + d for a, b, c, d in level.boles):
+        return image
+    left, low, _, high = extent(chamber)
+    x0, x1 = round((x - 1 - left) * TILE), round((x + w + 1 - left) * TILE)
+    y0, y1 = round((low + high - y - h) * TILE), round((low + high - y + 1) * TILE)
+    out = np.zeros_like(image)
+    out[y0:y1, x0:x1] = image[y0:y1, x0:x1]
+    return out
+
+
 def pictures(all_levels):
     out = {}
     by_hand = hand.rooms()
@@ -833,7 +959,7 @@ def pictures(all_levels):
                     mine = by_hand.pop(f"{name}-{part}", None)
                     if mine is not None:
                         image = fits(f"{name}-{part}", mine, level, chamber, part)
-                    out[f"room-{name}-{part}"] = image
+                    out[f"room-{name}-{part}"] = in_the_tree(level, chamber, image)
         for room in level.insides:
             for part in ("back", "front"):
                 name = f"{level.slug}-{room['kind']}-{part}"

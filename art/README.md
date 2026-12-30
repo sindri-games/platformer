@@ -94,6 +94,9 @@ large as the inside of it, its front has two tiles of wall round that, and there
 to start from. `python3 tools/cellars.py AREA FOLDER` writes what there is of every room of an
 area into a folder, houses as well, with the outline each front has to keep.
 
+Of a room in a tree only one tile of the ground round it is shown, or it would be seen from
+the wood.
+
 - **The back** is all of the wall behind, and has no holes. It has what the room was in
   it, large. It is paler and quieter than whatever can be stood on, and nothing in it
   looks like a ledge.

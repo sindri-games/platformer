@@ -31879,8 +31879,8 @@
    "name": "map-room-10-0",
    "transform_3d": {
     "position": [
-     58.25,
-     65.55,
+     48.85,
+     65.1,
      0.0
     ],
     "rotation": [
@@ -31900,7 +31900,7 @@
      "texture": "textures/map-room-10-0.png",
      "size": [
       1.9,
-      2.1
+      1.0
      ],
      "offset": [
       0.0,
@@ -31929,6 +31929,106 @@
    "name": "map-room-10-1",
    "transform_3d": {
     "position": [
+     63.2,
+     65.45,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map-room-10-1.png",
+     "size": [
+      1.8,
+      0.7
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 2,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "room_10_1"
+     }
+    }
+   }
+  },
+  {
+   "id": "map-room-10-2",
+   "name": "map-room-10-2",
+   "transform_3d": {
+    "position": [
+     58.25,
+     65.55,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/map-room-10-2.png",
+     "size": [
+      1.9,
+      2.1
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 2,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/map.decay",
+     "script": "Mark",
+     "properties": {
+      "seen": "room_10_2"
+     }
+    }
+   }
+  },
+  {
+   "id": "map-room-10-3",
+   "name": "map-room-10-3",
+   "transform_3d": {
+    "position": [
      58.25,
      67.4,
      0.0
@@ -31947,7 +32047,7 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/map-room-10-1.png",
+     "texture": "textures/map-room-10-3.png",
      "size": [
       1.9,
       2.0
@@ -31969,7 +32069,7 @@
      "source": "scripts/map.decay",
      "script": "Mark",
      "properties": {
-      "seen": "room_10_1"
+      "seen": "room_10_3"
      }
     }
    }
@@ -32172,7 +32272,7 @@
      "source": "scripts/map.decay",
      "script": "Mark",
      "properties": {
-      "seen": "seen_10_0_0",
+      "seen": "room_10_0",
       "gone": "heart_10_3"
      }
     }
@@ -32274,7 +32374,7 @@
      "source": "scripts/map.decay",
      "script": "Mark",
      "properties": {
-      "seen": "room_10_0",
+      "seen": "room_10_2",
       "gone": "heart_10_5"
      }
     }
