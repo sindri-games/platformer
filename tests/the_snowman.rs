@@ -234,11 +234,56 @@ fn the_first_time_it_only_comes_along() {
     run.wait(3.0);
     assert!(place(&run, "snowman")[0] >= LEFT);
     assert!(run.shared("hurts") < 0.5 && company(&run, "part") < 0.5);
+    assert!(run.flag("snow_came_along"));
+}
+
+/// With the dash as well: it is not known what it wants until it has come along once.
+#[test]
+fn over_the_den_it_goes_where_they_go_and_is_at_the_door_first() {
+    let mut run = on_the_road(213.0, true, &[]);
+    // Past it, and it is only behind.
+    look(&mut run, 1);
+    run.wait(2.0);
+    assert!(company(&run, "part") < 0.5 && !run.flag("snow_came_along"));
+    let mut run = {
+        let found = Found {
+            flare: true,
+            dash: true,
+            claws: true,
+            ..Found::default()
+        };
+        Run::open_area("road", [224.0, 20.43, 0.0, 0.0], found).unwrap()
+    };
+    run.wait(3.0);
+    assert!(run.flag("snow_came_along"));
+    go(&mut run, -1, 1.0);
+    run.wait(1.5);
+    let (x, over) = (run.hare()[0], place(&run, "snowman"));
+    assert!(x < 219.0 && (over[0] - x).abs() < 1.0, "{x} and {over:?}");
+    assert!((over[1] - FLOOR).abs() < 0.5);
+    // And out: it is there, and stands still for being seen.
+    for _ in 0..180 {
+        run.hold(Pad {
+            x: i8::from(run.hare()[0] < 228.0),
+            ..Pad::default()
+        });
+        run.advance();
+        if run.board("Cell.now") < 0.0 {
+            break;
+        }
+    }
+    assert!(run.board("Cell.now") < 0.0);
+    let [there, _] = place(&run, "snowman");
+    assert!((221.0..225.0).contains(&there), "at {there}");
+    look(&mut run, -1);
+    run.wait(2.0);
+    assert!((place(&run, "snowman")[0] - there).abs() < 0.6);
+    assert!(company(&run, "part") < 0.5 && run.shared("hurts") < 0.5);
 }
 
 /// Back, with the dash; and it has turned round.
 fn come_back() -> Run {
-    let mut run = on_the_road(214.0, true, &[]);
+    let mut run = on_the_road(214.0, true, &["snow_came_along"]);
     look(&mut run, -1);
     assert!(company(&run, "part") < 0.5);
     look(&mut run, 1);

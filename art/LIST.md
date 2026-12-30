@@ -204,6 +204,8 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-counter | 76×26 | 1 | frames | Hearthwick | **by hand**  |
 | prop-cradle | 34×24 | 1 | frames | The Last Hearth, Keeper's House | **by hand**  |
 | prop-cradle-bare | 34×24 | 1 | frames | Where It Lay | **by hand**  |
+| prop-den-cups | 40×12 | 1 | frames | Lamp Road |  |
+| prop-den-drawing | 52×30 | 1 | frames | Lamp Road |  |
 | prop-desk | 34×24 | 1 | frames | Hearthwick, The Long Watch, Schoolhouse | **by hand**  |
 | prop-dog-bowl | 22×11 | 1 | frames | Icebound Mill | **by hand**  |
 | prop-dog-claws | 30×30 | 1 | frames | Icebound Mill | **by hand**  |
@@ -477,6 +479,15 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | loose-end-4 | 20×64 | 1 | frames | The Gorge | **by hand**  |
 | loose-end-5 | 20×80 | 1 | frames | The Gorge | **by hand**  |
 | map-hearth | 16×16 | 1 | frames | Hearthwick, the map page | **by hand**  |
+| map-room-9-0 | 41×15 | 1 | frames | the map page |  |
+| map-room-9-1 | 36×6 | 1 | frames | the map page |  |
+| map-room-9-2 | 22×21 | 1 | frames | the map page |  |
+| map-room-9-3 | 29×15 | 1 | frames | the map page |  |
+| map-room-9-4 | 27×11 | 1 | frames | the map page |  |
+| map-room-9-5 | 42×10 | 1 | frames | the map page |  |
+| map-room-9-6 | 21×11 | 1 | frames | the map page |  |
+| map-room-9-7 | 22×26 | 1 | frames | the map page |  |
+| map-room-9-8 | 18×5 | 1 | frames | the map page |  |
 | memory-bread | 66×18 | 1 | frames | Hearthwick | **by hand** greys only: a shader makes it light |
 | memory-bread-shelf | 58×60 | 1 | frames | Hearthwick | **by hand** greys only: a shader makes it light |
 | memory-lamps-lit | 92×34 | 1 | frames | Keeper's House | **by hand** greys only: a shader makes it light |

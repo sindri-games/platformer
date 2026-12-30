@@ -1081,20 +1081,38 @@ def map_hearth():
     return outline(image, NIGHT)
 
 
+def tiles_of(chamber):
+    """The tiles a room has, as left, bottom, right and top, the last two not in it."""
+    x, y, w, h = chamber["box"]
+    return math.floor(x + 0.5), math.floor(y + 0.5), math.floor(x + w + 0.5), math.floor(y + h + 0.5)
+
+
+def on_the_map(area, rows):
+    """A pixel a tile."""
+    rock, edge, air = (rgb(c) for c in TONES[area.region])
+    whole = blank(area.width, area.height)
+    solid_at = lambda c, r: rows[min(max(r, 0), area.height - 1)][min(max(c, 0), area.width - 1)] in "#%|:"  # noqa: E731
+    for r, line in enumerate(rows):
+        for c, ch in enumerate(line):
+            near = any(not solid_at(c + dx, r + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1))
+            colour = (edge if near else rock) if ch in "#%|:" else ICE["m"] if ch == "=" else edge if ch in "-~" else rgb("3a6fc0") if ch == "w" else air
+            put(whole, c, r, colour)
+    return whole
+
+
 def map_of(areas, cell):
-    """The whole world at a pixel a tile, cut into squares, sixteen to a row. A square with nothing in it is left out."""
+    """The whole world at a pixel a tile, cut into squares, sixteen to a row. A square with nothing in it is left out,
+    and a room is only more rock: `map_rooms` has what goes over that."""
     squares, names = [], []
     wide, tall = cell
     for area in areas:
-        rock, edge, air = (rgb(c) for c in TONES[area.region])
+        rows = [list(row) for row in area.rows]
+        for chamber in area.chambers:
+            x0, y0, x1, y1 = tiles_of(chamber)
+            for y in range(y0, y1):
+                rows[area.height - 1 - y][x0:x1] = "#" * (x1 - x0)
         whole = blank(-(-area.width // wide) * wide, -(-area.height // tall) * tall)
-        down = whole.shape[0] - area.height
-        for r, line in enumerate(area.rows):
-            for c, ch in enumerate(line):
-                solid = ch in "#%|:"
-                near = any(area.at(c + dx, r + dy) not in "#%|:" for dx in (-1, 0, 1) for dy in (-1, 0, 1))
-                colour = (edge if near else rock) if solid else ICE["m"] if ch == "=" else edge if ch in "-~" else rgb("3a6fc0") if ch == "w" else air
-                put(whole, c, r + down, colour)
+        whole[whole.shape[0] - area.height :, : area.width] = on_the_map(area, rows)
         for c, r in map_cells(area, cell):
             top = whole.shape[0] - (r + 1) * tall
             squares.append(whole[top : top + tall, c * wide : (c + 1) * wide])
@@ -1103,6 +1121,18 @@ def map_of(areas, cell):
         squares.append(blank(wide, tall))
         names.append(f"none-{len(names)}")
     return np.concatenate([np.concatenate(squares[i : i + 16], axis=1) for i in range(0, len(squares), 16)]), names
+
+
+def map_rooms(areas):
+    """Each room by itself, with a tile of the wall round it."""
+    out = {}
+    for area in areas:
+        if area.chambers:
+            whole = on_the_map(area, area.rows)
+            for i, chamber in enumerate(area.chambers):
+                x0, y0, x1, y1 = tiles_of(chamber)
+                out[f"map-room-{area.number}-{i}"] = whole[area.height - y1 - 1 : area.height - y0 + 1, x0 - 1 : x1 + 1]
+    return out
 
 
 def map_cells(area, cell):
@@ -1223,6 +1253,7 @@ def everything(levels, fonts):
         out[f"gift-{kind}"] = gift(kind)
     out["cup"], out["map-hearth"] = cup(), map_hearth()
     out["map"], sheets["map"] = map_of(levels, (16, 12))
+    out.update(map_rooms(levels))
     ember = out["cinder"][:, :12].copy()
     grey = ember[..., :3].mean(axis=-1, keepdims=True) * 0.3
     ember[..., :3] = np.round(grey + np.array([22, 24, 52])).astype(np.uint8)

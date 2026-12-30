@@ -44,6 +44,7 @@ script Room {
             Cell.right = p.x + this.half_w + WALL;
             Cell.bottom = p.y - this.half_h - FLOOR;
             Cell.top = p.y + this.half_h + ROOF;
+            Hud.on(World.find("hud")).see(saved(saved("room", Run.area), this.index));
         }
         if Cell.now == this.index {
             Run.view = this.size;

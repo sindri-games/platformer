@@ -6496,12 +6496,12 @@
         "shape": "box",
         "half_extents": [
          2.0,
-         9.5
+         6.5
         ]
        },
        "offset": [
         229.0,
-        30.5
+        33.5
        ],
        "rotation": 0,
        "sensor": false,
@@ -6726,13 +6726,13 @@
        "shape": {
         "shape": "box",
         "half_extents": [
-         0.5,
-         7.0
+         1.0,
+         3.0
         ]
        },
        "offset": [
-        226.5,
-        18.0
+        230.0,
+        24.0
        ],
        "rotation": 0,
        "sensor": false,
@@ -6831,13 +6831,13 @@
        "shape": {
         "shape": "box",
         "half_extents": [
-         19.5,
-         2.5
+         20.0,
+         0.5
         ]
        },
        "offset": [
-        206.5,
-        21.5
+        207.0,
+        23.5
        ],
        "rotation": 0,
        "sensor": false,
@@ -6873,12 +6873,33 @@
        "shape": {
         "shape": "box",
         "half_extents": [
-         1.5,
+         12.0,
+         2.0
+        ]
+       },
+       "offset": [
+        199.0,
+        21.0
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 1,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      },
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
+         0.5,
          5.0
         ]
        },
        "offset": [
-        228.5,
+        229.5,
         16.0
        ],
        "rotation": 0,
@@ -6936,6 +6957,27 @@
        "shape": {
         "shape": "box",
         "half_extents": [
+         9.0,
+         0.5
+        ]
+       },
+       "offset": [
+        220.0,
+        19.5
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 1,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      },
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
          8.0,
          2.5
         ]
@@ -6978,12 +7020,12 @@
        "shape": {
         "shape": "box",
         "half_extents": [
-         1.5,
+         3.0,
          4.0
         ]
        },
        "offset": [
-        224.5,
+        226.0,
         15.0
        ],
        "rotation": 0,
@@ -9064,8 +9106,8 @@
    "name": "ledge-11",
    "transform_3d": {
     "position": [
-     340.0,
-     20.85,
+     228.0,
+     21.85,
      0.0
     ],
     "rotation": [
@@ -9145,6 +9187,87 @@
    "name": "ledge-12",
    "transform_3d": {
     "position": [
+     340.0,
+     20.85,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/ledge-frostwood.png",
+     "size": [
+      2,
+      0.75
+     ],
+     "offset": [
+      0.0,
+      -0.13125
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "draw": "sliced",
+     "border_scale": 0.0625
+    },
+    "sindri.tags": {
+     "tags": [
+      "ledge"
+     ]
+    },
+    "sindri.physics2d.collider": {
+     "pieces": [
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
+         1.0,
+         0.15
+        ]
+       },
+       "offset": [
+        0,
+        0
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 16,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      }
+     ]
+    },
+    "sindri.physics2d.one_way": {
+     "normal": [
+      0,
+      1
+     ],
+     "angle": 0.7853982
+    }
+   }
+  },
+  {
+   "id": "ledge-13",
+   "name": "ledge-13",
+   "transform_3d": {
+    "position": [
      233.0,
      19.85,
      0.0
@@ -9222,8 +9345,8 @@
    }
   },
   {
-   "id": "ledge-13",
-   "name": "ledge-13",
+   "id": "ledge-14",
+   "name": "ledge-14",
    "transform_3d": {
     "position": [
      338.0,
@@ -9303,8 +9426,8 @@
    }
   },
   {
-   "id": "ledge-14",
-   "name": "ledge-14",
+   "id": "ledge-15",
+   "name": "ledge-15",
    "transform_3d": {
     "position": [
      238.0,
@@ -9384,8 +9507,8 @@
    }
   },
   {
-   "id": "ledge-15",
-   "name": "ledge-15",
+   "id": "ledge-16",
+   "name": "ledge-16",
    "transform_3d": {
     "position": [
      304.5,
@@ -9465,8 +9588,8 @@
    }
   },
   {
-   "id": "ledge-16",
-   "name": "ledge-16",
+   "id": "ledge-17",
+   "name": "ledge-17",
    "transform_3d": {
     "position": [
      340.0,
@@ -9546,8 +9669,8 @@
    }
   },
   {
-   "id": "ledge-17",
-   "name": "ledge-17",
+   "id": "ledge-18",
+   "name": "ledge-18",
    "transform_3d": {
     "position": [
      207.5,
@@ -9627,8 +9750,8 @@
    }
   },
   {
-   "id": "ledge-18",
-   "name": "ledge-18",
+   "id": "ledge-19",
+   "name": "ledge-19",
    "transform_3d": {
     "position": [
      244.0,
@@ -9708,92 +9831,11 @@
    }
   },
   {
-   "id": "ledge-19",
-   "name": "ledge-19",
-   "transform_3d": {
-    "position": [
-     199.0,
-     11.85,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/ledge-frostwood.png",
-     "size": [
-      4,
-      0.75
-     ],
-     "offset": [
-      0.0,
-      -0.13125
-     ],
-     "layer": 1,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.0625
-    },
-    "sindri.tags": {
-     "tags": [
-      "ledge"
-     ]
-    },
-    "sindri.physics2d.collider": {
-     "pieces": [
-      {
-       "shape": {
-        "shape": "box",
-        "half_extents": [
-         2.0,
-         0.15
-        ]
-       },
-       "offset": [
-        0,
-        0
-       ],
-       "rotation": 0,
-       "sensor": false,
-       "layers": {
-        "memberships": 16,
-        "filter": 2
-       },
-       "friction": 0,
-       "restitution": 0
-      }
-     ]
-    },
-    "sindri.physics2d.one_way": {
-     "normal": [
-      0,
-      1
-     ],
-     "angle": 0.7853982
-    }
-   }
-  },
-  {
    "id": "ledge-20",
    "name": "ledge-20",
    "transform_3d": {
     "position": [
-     216.0,
+     199.0,
      11.85,
      0.0
     ],
@@ -9874,7 +9916,7 @@
    "name": "ledge-21",
    "transform_3d": {
     "position": [
-     284.0,
+     216.0,
      11.85,
      0.0
     ],
@@ -9955,6 +9997,87 @@
    "name": "ledge-22",
    "transform_3d": {
     "position": [
+     284.0,
+     11.85,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/ledge-frostwood.png",
+     "size": [
+      4,
+      0.75
+     ],
+     "offset": [
+      0.0,
+      -0.13125
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "draw": "sliced",
+     "border_scale": 0.0625
+    },
+    "sindri.tags": {
+     "tags": [
+      "ledge"
+     ]
+    },
+    "sindri.physics2d.collider": {
+     "pieces": [
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
+         2.0,
+         0.15
+        ]
+       },
+       "offset": [
+        0,
+        0
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 16,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      }
+     ]
+    },
+    "sindri.physics2d.one_way": {
+     "normal": [
+      0,
+      1
+     ],
+     "angle": 0.7853982
+    }
+   }
+  },
+  {
+   "id": "ledge-23",
+   "name": "ledge-23",
+   "transform_3d": {
+    "position": [
      310.5,
      11.85,
      0.0
@@ -10032,8 +10155,8 @@
    }
   },
   {
-   "id": "ledge-23",
-   "name": "ledge-23",
+   "id": "ledge-24",
+   "name": "ledge-24",
    "transform_3d": {
     "position": [
      338.0,
@@ -10113,8 +10236,8 @@
    }
   },
   {
-   "id": "ledge-24",
-   "name": "ledge-24",
+   "id": "ledge-25",
+   "name": "ledge-25",
    "transform_3d": {
     "position": [
      238.0,
@@ -10194,8 +10317,8 @@
    }
   },
   {
-   "id": "ledge-25",
-   "name": "ledge-25",
+   "id": "ledge-26",
+   "name": "ledge-26",
    "transform_3d": {
     "position": [
      193.5,
@@ -10275,8 +10398,8 @@
    }
   },
   {
-   "id": "ledge-26",
-   "name": "ledge-26",
+   "id": "ledge-27",
+   "name": "ledge-27",
    "transform_3d": {
     "position": [
      283.0,
@@ -10356,8 +10479,8 @@
    }
   },
   {
-   "id": "ledge-27",
-   "name": "ledge-27",
+   "id": "ledge-28",
+   "name": "ledge-28",
    "transform_3d": {
     "position": [
      340.0,
@@ -10437,8 +10560,8 @@
    }
   },
   {
-   "id": "ledge-28",
-   "name": "ledge-28",
+   "id": "ledge-29",
+   "name": "ledge-29",
    "transform_3d": {
     "position": [
      211.5,
@@ -10518,8 +10641,8 @@
    }
   },
   {
-   "id": "ledge-29",
-   "name": "ledge-29",
+   "id": "ledge-30",
+   "name": "ledge-30",
    "transform_3d": {
     "position": [
      244.0,
@@ -10599,8 +10722,8 @@
    }
   },
   {
-   "id": "ledge-30",
-   "name": "ledge-30",
+   "id": "ledge-31",
+   "name": "ledge-31",
    "transform_3d": {
     "position": [
      284.5,
@@ -10680,92 +10803,11 @@
    }
   },
   {
-   "id": "ledge-31",
-   "name": "ledge-31",
-   "transform_3d": {
-    "position": [
-     265.5,
-     5.85,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/ledge-frostwood.png",
-     "size": [
-      3,
-      0.75
-     ],
-     "offset": [
-      0.0,
-      -0.13125
-     ],
-     "layer": 1,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.0625
-    },
-    "sindri.tags": {
-     "tags": [
-      "ledge"
-     ]
-    },
-    "sindri.physics2d.collider": {
-     "pieces": [
-      {
-       "shape": {
-        "shape": "box",
-        "half_extents": [
-         1.5,
-         0.15
-        ]
-       },
-       "offset": [
-        0,
-        0
-       ],
-       "rotation": 0,
-       "sensor": false,
-       "layers": {
-        "memberships": 16,
-        "filter": 2
-       },
-       "friction": 0,
-       "restitution": 0
-      }
-     ]
-    },
-    "sindri.physics2d.one_way": {
-     "normal": [
-      0,
-      1
-     ],
-     "angle": 0.7853982
-    }
-   }
-  },
-  {
    "id": "ledge-32",
    "name": "ledge-32",
    "transform_3d": {
     "position": [
-     289.5,
+     265.5,
      5.85,
      0.0
     ],
@@ -10846,7 +10888,7 @@
    "name": "ledge-33",
    "transform_3d": {
     "position": [
-     296.5,
+     289.5,
      5.85,
      0.0
     ],
@@ -10927,6 +10969,87 @@
    "name": "ledge-34",
    "transform_3d": {
     "position": [
+     296.5,
+     5.85,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/ledge-frostwood.png",
+     "size": [
+      3,
+      0.75
+     ],
+     "offset": [
+      0.0,
+      -0.13125
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "draw": "sliced",
+     "border_scale": 0.0625
+    },
+    "sindri.tags": {
+     "tags": [
+      "ledge"
+     ]
+    },
+    "sindri.physics2d.collider": {
+     "pieces": [
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
+         1.5,
+         0.15
+        ]
+       },
+       "offset": [
+        0,
+        0
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 16,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      }
+     ]
+    },
+    "sindri.physics2d.one_way": {
+     "normal": [
+      0,
+      1
+     ],
+     "angle": 0.7853982
+    }
+   }
+  },
+  {
+   "id": "ledge-35",
+   "name": "ledge-35",
+   "transform_3d": {
+    "position": [
      338.0,
      5.85,
      0.0
@@ -11004,8 +11127,8 @@
    }
   },
   {
-   "id": "ledge-35",
-   "name": "ledge-35",
+   "id": "ledge-36",
+   "name": "ledge-36",
    "transform_3d": {
     "position": [
      238.0,
@@ -11085,8 +11208,8 @@
    }
   },
   {
-   "id": "ledge-36",
-   "name": "ledge-36",
+   "id": "ledge-37",
+   "name": "ledge-37",
    "transform_3d": {
     "position": [
      272.5,
@@ -11166,8 +11289,8 @@
    }
   },
   {
-   "id": "ledge-37",
-   "name": "ledge-37",
+   "id": "ledge-38",
+   "name": "ledge-38",
    "transform_3d": {
     "position": [
      280.5,
@@ -14978,6 +15101,236 @@
    }
   },
   {
+   "id": "scenery-52",
+   "name": "scenery-52",
+   "transform_3d": {
+    "position": [
+     220.0,
+     20.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/prop-den-drawing.png",
+     "size": [
+      3.25,
+      1.875
+     ],
+     "offset": [
+      0.0,
+      0.875
+     ],
+     "layer": -5,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "scenery-53",
+   "name": "scenery-53",
+   "transform_3d": {
+    "position": [
+     215.4,
+     20.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/prop-den-cups.png",
+     "size": [
+      2.5,
+      0.75
+     ],
+     "offset": [
+      0.0,
+      0.3125
+     ],
+     "layer": -3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "scenery-54",
+   "name": "scenery-54",
+   "transform_3d": {
+    "position": [
+     224.4,
+     20.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/prop-cot.png",
+     "size": [
+      2.125,
+      2.125
+     ],
+     "offset": [
+      0.0,
+      1.0
+     ],
+     "layer": -3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "glow-55",
+   "name": "glow-55",
+   "transform_3d": {
+    "position": [
+     212.2,
+     20.6,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/halo.png",
+     "size": [
+      7,
+      7
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -2,
+     "tint": [
+      1,
+      0.72,
+      0.36,
+      0.5
+     ],
+     "unlit": true
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.68,
+      0.36,
+      1
+     ],
+     "intensity": 1.2,
+     "radius": 5.5,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      0.0
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    }
+   }
+  },
+  {
+   "id": "scenery-55",
+   "name": "scenery-55",
+   "transform_3d": {
+    "position": [
+     212.2,
+     20.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/prop-lantern.png",
+     "size": [
+      1.0,
+      1.5
+     ],
+     "offset": [
+      0.0,
+      0.6875
+     ],
+     "layer": -1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    }
+   }
+  },
+  {
    "id": "shade-0",
    "name": "shade-0",
    "transform_3d": {
@@ -15826,7 +16179,8 @@
      "source": "scripts/story.decay",
      "script": "Lamp",
      "properties": {
-      "key": "lamp_9_0"
+      "key": "lamp_9_0",
+      "fails": false
      }
     },
     "sindri.particles": {
@@ -15964,7 +16318,8 @@
      "source": "scripts/story.decay",
      "script": "Lamp",
      "properties": {
-      "key": "lamp_9_1"
+      "key": "lamp_9_1",
+      "fails": false
      }
     },
     "sindri.particles": {
@@ -16102,7 +16457,8 @@
      "source": "scripts/story.decay",
      "script": "Lamp",
      "properties": {
-      "key": "lamp_9_2"
+      "key": "lamp_9_2",
+      "fails": false
      }
     },
     "sindri.particles": {
@@ -16240,7 +16596,8 @@
      "source": "scripts/story.decay",
      "script": "Lamp",
      "properties": {
-      "key": "lamp_9_3"
+      "key": "lamp_9_3",
+      "fails": true
      }
     },
     "sindri.particles": {
@@ -16378,7 +16735,8 @@
      "source": "scripts/story.decay",
      "script": "Lamp",
      "properties": {
-      "key": "lamp_9_4"
+      "key": "lamp_9_4",
+      "fails": false
      }
     },
     "sindri.particles": {
@@ -16516,7 +16874,8 @@
      "source": "scripts/story.decay",
      "script": "Lamp",
      "properties": {
-      "key": "lamp_9_5"
+      "key": "lamp_9_5",
+      "fails": false
      }
     },
     "sindri.particles": {
@@ -16654,7 +17013,8 @@
      "source": "scripts/story.decay",
      "script": "Lamp",
      "properties": {
-      "key": "lamp_9_6"
+      "key": "lamp_9_6",
+      "fails": false
      }
     },
     "sindri.particles": {
@@ -16792,7 +17152,8 @@
      "source": "scripts/story.decay",
      "script": "Lamp",
      "properties": {
-      "key": "lamp_9_7"
+      "key": "lamp_9_7",
+      "fails": false
      }
     },
     "sindri.particles": {
@@ -16930,7 +17291,8 @@
      "source": "scripts/story.decay",
      "script": "Lamp",
      "properties": {
-      "key": "lamp_9_8"
+      "key": "lamp_9_8",
+      "fails": false
      }
     },
     "sindri.particles": {
@@ -17068,7 +17430,8 @@
      "source": "scripts/story.decay",
      "script": "Lamp",
      "properties": {
-      "key": "lamp_9_9"
+      "key": "lamp_9_9",
+      "fails": false
      }
     },
     "sindri.particles": {
@@ -17206,7 +17569,8 @@
      "source": "scripts/story.decay",
      "script": "Lamp",
      "properties": {
-      "key": "lamp_9_10"
+      "key": "lamp_9_10",
+      "fails": false
      }
     },
     "sindri.particles": {
@@ -17344,7 +17708,8 @@
      "source": "scripts/story.decay",
      "script": "Lamp",
      "properties": {
-      "key": "lamp_9_11"
+      "key": "lamp_9_11",
+      "fails": false
      }
     },
     "sindri.particles": {
@@ -17482,7 +17847,8 @@
      "source": "scripts/story.decay",
      "script": "Lamp",
      "properties": {
-      "key": "lamp_9_12"
+      "key": "lamp_9_12",
+      "fails": false
      }
     },
     "sindri.particles": {
@@ -17620,7 +17986,8 @@
      "source": "scripts/story.decay",
      "script": "Lamp",
      "properties": {
-      "key": "lamp_9_13"
+      "key": "lamp_9_13",
+      "fails": false
      }
     },
     "sindri.particles": {
@@ -17758,7 +18125,8 @@
      "source": "scripts/story.decay",
      "script": "Lamp",
      "properties": {
-      "key": "lamp_9_14"
+      "key": "lamp_9_14",
+      "fails": false
      }
     },
     "sindri.particles": {
@@ -22441,6 +22809,120 @@
    }
   },
   {
+   "id": "oil-1",
+   "name": "oil-1",
+   "transform_3d": {
+    "position": [
+     213.6,
+     20.6,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/oil.png",
+     "size": [
+      1,
+      1.25
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.68,
+      0.36,
+      1
+     ],
+     "intensity": 0.75,
+     "radius": 3.2,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      0.0
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    },
+    "sindri.script": {
+     "source": "scripts/things.decay",
+     "script": "Oil",
+     "properties": {
+      "key": "oil_9_1"
+     }
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-spark.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.9,
+     "lifetime_spread": 0.4,
+     "speed": 5,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.25,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       0.93,
+       0.6,
+       1
+      ],
+      [
+       1,
+       0.5,
+       0.2,
+       1
+      ],
+      [
+       0.7,
+       0.2,
+       0.2,
+       0
+      ]
+     ],
+     "glow": true
+    }
+   }
+  },
+  {
    "id": "deep-0",
    "name": "deep-0",
    "transform_3d": {
@@ -23653,6 +24135,70 @@
       ]
      ],
      "glow": true
+    }
+   }
+  },
+  {
+   "id": "overhead",
+   "name": "overhead",
+   "transform_3d": {
+    "position": [
+     204.0,
+     22.9,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 80,
+     "lifetime": 1.2,
+     "lifetime_spread": 0.4,
+     "speed": 0.5,
+     "speed_spread": 0.6,
+     "direction": 270,
+     "spread": 40,
+     "shape": "box",
+     "shape_size": [
+      0.9,
+      0.1
+     ],
+     "gravity": [
+      0,
+      -7
+     ],
+     "drag": 0.3,
+     "size": 0.2,
+     "size_end": 0.1,
+     "space": "world",
+     "layer": 6,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ]
     }
    }
   },
@@ -27572,6 +28118,85 @@
    }
   },
   {
+   "id": "look-13",
+   "name": "look-13",
+   "transform_3d": {
+    "position": [
+     217.4,
+     20.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
+    "sindri.script": {
+     "source": "scripts/look.decay",
+     "script": "Look",
+     "properties": {
+      "pages": 2,
+      "key": "look_9_13",
+      "after": "",
+      "until": "",
+      "a0": "THREE SMALL ONES AND A ROUND ONE.",
+      "a1": "ALL FOUR ARE HOLDING HANDS.",
+      "b0": "FOUR CUPS. THREE ARE EMPTY.",
+      "b1": "THE FOURTH IS FULL, AND FROZEN."
+     }
+    }
+   }
+  },
+  {
    "id": "view-0",
    "name": "view-0",
    "transform_3d": {
@@ -28127,6 +28752,59 @@
       "half_w": 10.25,
       "half_h": 12.0,
       "size": 14.0
+     }
+    }
+   }
+  },
+  {
+   "id": "chamber-8",
+   "name": "chamber-8",
+   "transform_3d": {
+    "position": [
+     219.0,
+     21.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/lid-9-8.png",
+     "size": [
+      18.0,
+      5.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 44,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "normal_map": "textures/lid-9-8_n.png"
+    },
+    "sindri.script": {
+     "source": "scripts/rooms.decay",
+     "script": "Room",
+     "properties": {
+      "index": 8,
+      "half_w": 8.0,
+      "half_h": 1.5,
+      "size": 13.0
      }
     }
    }
@@ -29961,7 +30639,7 @@
    "name": "small-29",
    "transform_3d": {
     "position": [
-     143.5,
+     138.5,
      18.0,
      0.0
     ],
@@ -30004,8 +30682,8 @@
    "name": "small-30",
    "transform_3d": {
     "position": [
-     292.5,
-     14.0,
+     141.5,
+     18.0,
      0.0
     ],
     "rotation": [
@@ -30047,51 +30725,8 @@
    "name": "small-31",
    "transform_3d": {
     "position": [
-     35.5,
-     13.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/small.png#grass-2",
-     "size": [
-      2,
-      2
-     ],
-     "offset": [
-      0.0,
-      0.97
-     ],
-     "layer": 5,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "sway": 0.05
-    }
-   }
-  },
-  {
-   "id": "small-32",
-   "name": "small-32",
-   "transform_3d": {
-    "position": [
-     37.5,
-     13.0,
+     131.5,
+     15.0,
      0.0
     ],
     "rotation": [
@@ -30129,12 +30764,55 @@
    }
   },
   {
+   "id": "small-32",
+   "name": "small-32",
+   "transform_3d": {
+    "position": [
+     136.5,
+     15.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/small.png#grass-2",
+     "size": [
+      2,
+      2
+     ],
+     "offset": [
+      0.0,
+      0.97
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "sway": 0.05
+    }
+   }
+  },
+  {
    "id": "small-33",
    "name": "small-33",
    "transform_3d": {
     "position": [
-     171.5,
-     13.0,
+     292.5,
+     14.0,
      0.0
     ],
     "rotation": [
@@ -30176,8 +30854,8 @@
    "name": "small-34",
    "transform_3d": {
     "position": [
-     14.5,
-     12.0,
+     171.5,
+     13.0,
      0.0
     ],
     "rotation": [
@@ -30219,7 +30897,7 @@
    "name": "small-35",
    "transform_3d": {
     "position": [
-     53.5,
+     9.5,
      12.0,
      0.0
     ],
@@ -30262,7 +30940,7 @@
    "name": "small-36",
    "transform_3d": {
     "position": [
-     153.5,
+     72.5,
      12.0,
      0.0
     ],
@@ -30305,7 +30983,7 @@
    "name": "small-37",
    "transform_3d": {
     "position": [
-     159.5,
+     154.5,
      12.0,
      0.0
     ],
@@ -30348,7 +31026,7 @@
    "name": "small-38",
    "transform_3d": {
     "position": [
-     161.5,
+     156.5,
      12.0,
      0.0
     ],
@@ -30391,7 +31069,7 @@
    "name": "small-39",
    "transform_3d": {
     "position": [
-     169.5,
+     161.5,
      12.0,
      0.0
     ],
@@ -30434,7 +31112,7 @@
    "name": "small-40",
    "transform_3d": {
     "position": [
-     176.5,
+     163.5,
      12.0,
      0.0
     ],
@@ -30477,7 +31155,7 @@
    "name": "small-41",
    "transform_3d": {
     "position": [
-     178.5,
+     165.5,
      12.0,
      0.0
     ],
@@ -30520,7 +31198,7 @@
    "name": "small-42",
    "transform_3d": {
     "position": [
-     180.5,
+     169.5,
      12.0,
      0.0
     ],
@@ -30538,7 +31216,7 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/small.png#bush",
+     "texture": "textures/small.png#grass-0",
      "size": [
       2,
       2
@@ -30547,14 +31225,14 @@
       0.0,
       0.97
      ],
-     "layer": -1,
+     "layer": 5,
      "tint": [
       1,
       1,
       1,
       1
      ],
-     "sway": 0
+     "sway": 0.05
     }
    }
   },
@@ -30563,7 +31241,7 @@
    "name": "small-43",
    "transform_3d": {
     "position": [
-     182.5,
+     176.5,
      12.0,
      0.0
     ],
@@ -30581,7 +31259,7 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/small.png#bush",
+     "texture": "textures/small.png#grass-0",
      "size": [
       2,
       2
@@ -30590,14 +31268,14 @@
       0.0,
       0.97
      ],
-     "layer": -1,
+     "layer": 5,
      "tint": [
       1,
       1,
       1,
       1
      ],
-     "sway": 0
+     "sway": 0.05
     }
    }
   },
@@ -30606,7 +31284,7 @@
    "name": "small-44",
    "transform_3d": {
     "position": [
-     184.5,
+     179.5,
      12.0,
      0.0
     ],
@@ -30649,7 +31327,7 @@
    "name": "small-45",
    "transform_3d": {
     "position": [
-     279.5,
+     182.5,
      12.0,
      0.0
     ],
@@ -30692,7 +31370,7 @@
    "name": "small-46",
    "transform_3d": {
     "position": [
-     303.5,
+     186.5,
      12.0,
      0.0
     ],
@@ -30735,7 +31413,7 @@
    "name": "small-47",
    "transform_3d": {
     "position": [
-     306.5,
+     301.5,
      12.0,
      0.0
     ],
@@ -30778,7 +31456,7 @@
    "name": "small-48",
    "transform_3d": {
     "position": [
-     317.5,
+     303.5,
      12.0,
      0.0
     ],
@@ -30821,8 +31499,8 @@
    "name": "small-49",
    "transform_3d": {
     "position": [
-     200.5,
-     8.0,
+     318.5,
+     12.0,
      0.0
     ],
     "rotation": [
@@ -30864,7 +31542,7 @@
    "name": "small-50",
    "transform_3d": {
     "position": [
-     204.5,
+     191.5,
      8.0,
      0.0
     ],
@@ -30907,7 +31585,7 @@
    "name": "small-51",
    "transform_3d": {
     "position": [
-     214.5,
+     204.5,
      8.0,
      0.0
     ],
@@ -30950,7 +31628,7 @@
    "name": "small-52",
    "transform_3d": {
     "position": [
-     216.5,
+     206.5,
      8.0,
      0.0
     ],
@@ -30993,7 +31671,7 @@
    "name": "small-53",
    "transform_3d": {
     "position": [
-     222.5,
+     208.5,
      8.0,
      0.0
     ],
@@ -31036,7 +31714,7 @@
    "name": "small-54",
    "transform_3d": {
     "position": [
-     224.5,
+     215.5,
      8.0,
      0.0
     ],
@@ -31079,8 +31757,8 @@
    "name": "small-55",
    "transform_3d": {
     "position": [
-     126.5,
-     6.0,
+     224.5,
+     8.0,
      0.0
     ],
     "rotation": [
@@ -31122,8 +31800,8 @@
    "name": "small-56",
    "transform_3d": {
     "position": [
-     129.5,
-     6.0,
+     227.5,
+     8.0,
      0.0
     ],
     "rotation": [
@@ -31165,8 +31843,8 @@
    "name": "small-57",
    "transform_3d": {
     "position": [
-     203.5,
-     2.0,
+     130.5,
+     6.0,
      0.0
     ],
     "rotation": [
@@ -31208,7 +31886,7 @@
    "name": "small-58",
    "transform_3d": {
     "position": [
-     208.5,
+     203.5,
      2.0,
      0.0
     ],
@@ -31251,7 +31929,7 @@
    "name": "small-59",
    "transform_3d": {
     "position": [
-     212.5,
+     207.5,
      2.0,
      0.0
     ],
@@ -31294,7 +31972,7 @@
    "name": "small-60",
    "transform_3d": {
     "position": [
-     225.5,
+     217.5,
      2.0,
      0.0
     ],
@@ -31337,7 +32015,7 @@
    "name": "small-61",
    "transform_3d": {
     "position": [
-     227.5,
+     222.5,
      2.0,
      0.0
     ],
@@ -31380,7 +32058,7 @@
    "name": "small-62",
    "transform_3d": {
     "position": [
-     235.5,
+     226.5,
      2.0,
      0.0
     ],
@@ -31423,7 +32101,7 @@
    "name": "small-63",
    "transform_3d": {
     "position": [
-     242.5,
+     237.5,
      2.0,
      0.0
     ],
@@ -31466,7 +32144,7 @@
    "name": "small-64",
    "transform_3d": {
     "position": [
-     254.5,
+     239.5,
      2.0,
      0.0
     ],
@@ -31509,50 +32187,7 @@
    "name": "small-65",
    "transform_3d": {
     "position": [
-     259.5,
-     2.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/small.png#grass-2",
-     "size": [
-      2,
-      2
-     ],
-     "offset": [
-      0.0,
-      0.97
-     ],
-     "layer": 5,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "sway": 0.05
-    }
-   }
-  },
-  {
-   "id": "small-66",
-   "name": "small-66",
-   "transform_3d": {
-    "position": [
-     269.5,
+     254.5,
      2.0,
      0.0
     ],
@@ -31591,11 +32226,11 @@
    }
   },
   {
-   "id": "small-67",
-   "name": "small-67",
+   "id": "small-66",
+   "name": "small-66",
    "transform_3d": {
     "position": [
-     275.5,
+     271.5,
      2.0,
      0.0
     ],
@@ -31634,11 +32269,11 @@
    }
   },
   {
-   "id": "small-68",
-   "name": "small-68",
+   "id": "small-67",
+   "name": "small-67",
    "transform_3d": {
     "position": [
-     284.5,
+     277.5,
      2.0,
      0.0
     ],
@@ -31673,6 +32308,49 @@
       1
      ],
      "sway": 0.05
+    }
+   }
+  },
+  {
+   "id": "small-68",
+   "name": "small-68",
+   "transform_3d": {
+    "position": [
+     282.5,
+     2.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/small.png#bush",
+     "size": [
+      2,
+      2
+     ],
+     "offset": [
+      0.0,
+      0.97
+     ],
+     "layer": -1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "sway": 0
     }
    }
   },
@@ -31724,50 +32402,7 @@
    "name": "small-70",
    "transform_3d": {
     "position": [
-     308.5,
-     2.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/small.png#bush",
-     "size": [
-      2,
-      2
-     ],
-     "offset": [
-      0.0,
-      0.97
-     ],
-     "layer": -1,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "sway": 0
-    }
-   }
-  },
-  {
-   "id": "small-71",
-   "name": "small-71",
-   "transform_3d": {
-    "position": [
-     322.5,
+     312.5,
      2.0,
      0.0
     ],
@@ -31806,11 +32441,11 @@
    }
   },
   {
-   "id": "small-72",
-   "name": "small-72",
+   "id": "small-71",
+   "name": "small-71",
    "transform_3d": {
     "position": [
-     325.5,
+     319.5,
      2.0,
      0.0
     ],
@@ -31849,11 +32484,54 @@
    }
   },
   {
+   "id": "small-72",
+   "name": "small-72",
+   "transform_3d": {
+    "position": [
+     322.5,
+     2.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/small.png#grass-2",
+     "size": [
+      2,
+      2
+     ],
+     "offset": [
+      0.0,
+      0.97
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "sway": 0.05
+    }
+   }
+  },
+  {
    "id": "small-73",
    "name": "small-73",
    "transform_3d": {
     "position": [
-     333.5,
+     324.5,
      2.0,
      0.0
     ],
@@ -31896,7 +32574,7 @@
    "name": "small-74",
    "transform_3d": {
     "position": [
-     335.5,
+     326.5,
      2.0,
      0.0
     ],
@@ -31939,7 +32617,7 @@
    "name": "small-75",
    "transform_3d": {
     "position": [
-     339.5,
+     334.5,
      2.0,
      0.0
     ],
@@ -31958,6 +32636,49 @@
    "components": {
     "sindri.sprite": {
      "texture": "textures/small.png#grass-2",
+     "size": [
+      2,
+      2
+     ],
+     "offset": [
+      0.0,
+      0.97
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "sway": 0.05
+    }
+   }
+  },
+  {
+   "id": "small-76",
+   "name": "small-76",
+   "transform_3d": {
+    "position": [
+     338.5,
+     2.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/small.png#grass-1",
      "size": [
       2,
       2
@@ -32097,6 +32818,37 @@
      "script": "Hidden",
      "properties": {
       "key": "oil_9_0"
+     }
+    }
+   }
+  },
+  {
+   "id": "hidden-4",
+   "name": "hidden-4",
+   "transform_3d": {
+    "position": [
+     213.6,
+     20.6,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/school.decay",
+     "script": "Hidden",
+     "properties": {
+      "key": "oil_9_1"
      }
     }
    }

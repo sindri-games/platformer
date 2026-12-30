@@ -69,7 +69,7 @@ def area_pictures(hands, all_levels, only=None):
     out.update({"heave": land.heave(level) for level in all_levels if any(s.get("heaves") for s in level.slabs)})
     side = land.CHUNK * land.TILE
     all_levels = [level for level in all_levels if only in (None, level.slug)]
-    lips = [hands.submit(land.lip, level) for level in all_levels if level.lip]
+    lips = [hands.submit(land.lip, level) for level in all_levels if level.lip] + [hands.submit(land.lids, level) for level in all_levels if land.shallow(level)]
     drawn = list(hands.map(one_area, all_levels))
     for made in lips:
         out.update(made.result())

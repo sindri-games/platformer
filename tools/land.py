@@ -1192,6 +1192,37 @@ def lip(level):
     return out
 
 
+def shallow(level):
+    """The rooms so near the top of the ground that it is seen what they are dug in, by number."""
+    in_one = lambda x, y: any(a <= x < a + w and b <= y < b + h for a, b, w, h in (c["box"] for c in level.chambers))  # noqa: E731
+    out = []
+    for i, c in enumerate(level.chambers):
+        x, y, w, h = c["box"]
+        top = level.height - 1 - round(y + h)
+        thin = [any(level.rows[top - up][at] not in "#%|" and not in_one(at, y + h + up) for up in range(3)) for at in range(math.floor(x), math.ceil(x + w))]
+        if sum(thin) * 2 > len(thin):
+            out.append(i)
+    return out
+
+
+def lids(level):
+    """The ground as it would be if they were not there, with a tile of it round each."""
+    out = {}
+    for i in shallow(level):
+        x, y, w, h = (round(v) for v in level.chambers[i]["box"])
+        rows = [list(row) for row in level.rows]
+        for up in range(y, y + h):
+            rows[level.height - 1 - up][x : x + w] = "#" * w
+        image, bumps = ground(replace(level, rows=["".join(row) for row in rows]))
+        for r, row in enumerate(rows):  # whoever is by the way in is not behind it
+            for at in (x - 1, x + w):
+                if row[at] not in "#%|":
+                    image[r * TILE : (r + 1) * TILE, at * TILE : (at + 1) * TILE] = 0
+        cut = np.s_[(level.height - y - h - 1) * TILE : (level.height - y + 1) * TILE, (x - 1) * TILE : (x + w + 1) * TILE]
+        out[f"lid-{level.number}-{i}"], out[f"lid-{level.number}-{i}_n"] = image[cut], bumps[cut]
+    return out
+
+
 def eye():
     """One of its eyes: a long pale slit, with a glow round it."""
     image = blank(48, 24)

@@ -337,6 +337,8 @@ fn what_keeps_it_lets_it_go() {
             ("rest_area", Number(number)),
             ("rest_x", Number(rest)),
             ("rest_y", Number(up + 0.01)),
+            // The snowman has met it before.
+            ("snow_came_along", Flag(true)),
         ]);
         let mut steps = 0;
         while run.shared("falls") < 0.5 {

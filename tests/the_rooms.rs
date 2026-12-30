@@ -45,3 +45,42 @@ fn there_is_no_moment_between_two_of_them_that_is_outside() {
     }
     assert!((run.board("Cell.now") - 1.0).abs() < 0.01, "in the low way");
 }
+
+#[test]
+fn a_room_is_known_of_once_it_has_been_in() {
+    let mut run = road(200.0, 8.43);
+    run.wait(0.4);
+    let saves = run.session.saves();
+    assert!(saves.has("room_9_0") && !saves.has("room_9_1"));
+}
+
+/// Up on the road, there is one lamp that waits until it is not looked at.
+#[test]
+fn one_lamp_goes_out_behind_it_and_only_once() {
+    let mut run = road(54.0, 12.43);
+    run.wait(0.2);
+    let lamp = "lamp_9_3";
+    let go = |run: &mut Run, x: i8, to: f32| {
+        while f32::from(x) * (to - run.hare()[0]) > 0.0 {
+            run.hold(Pad {
+                x,
+                ..Pad::default()
+            });
+            run.advance();
+        }
+        run.hold(Pad::default());
+        run.wait(0.3);
+    };
+    go(&mut run, 1, 61.0);
+    assert!(run.flag(lamp));
+    // Looked at from as far off, it burns.
+    go(&mut run, 1, 62.4);
+    go(&mut run, -1, 62.3);
+    assert!(run.flag(lamp));
+    go(&mut run, 1, 66.0);
+    assert!(!run.flag(lamp) && run.flag("lamp_failed"));
+    go(&mut run, -1, 55.0);
+    assert!(run.flag(lamp));
+    go(&mut run, 1, 67.0);
+    assert!(run.flag(lamp), "twice");
+}

@@ -9,7 +9,8 @@ door, a hatch or a gap, it goes dark for a moment, and it is somewhere else. The
 keeps to that room, so that nothing of the next one is seen from it, and the room can be
 as small as one screen. The labyrinth is in how the rooms join: several doors to a room,
 ways that come round to a room from another side, doors that open from one side only, and
-two rooms that turn out to be next to each other. The map draws each once it has been in.
+two rooms that turn out to be next to each other. On the map a room is only rock until it
+has been in.
 
 **The way on is often down.** Up on top there are hills, too steep or too icy to get up yet,
 and the way past them is through what is under them. The hill is seen from the first day,

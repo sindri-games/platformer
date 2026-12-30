@@ -140,12 +140,19 @@ def map_page(areas):
         out.append(thing(id_, {**sprite(texture, w, h, layer, unlit=True, tint=[1, 1, 1, 0]), **mark(seen=seen, **more)}, (area.corner[0] + x) * T, (area.corner[1] + y) * T))
 
     def square(area, x, y):
+        for i, chamber in enumerate(area.chambers):
+            x0, y0, x1, y1 = art.tiles_of(chamber)
+            if x0 <= x < x1 and y0 <= y < y1:
+                return f"room_{area.number}_{i}"
         cell = int(x // CELL[0]), int(min(y // CELL[1], -(-area.height // CELL[1]) - 1))
         return f"seen_{area.number}_{cell[0]}_{cell[1]}"
 
     for area in areas:
         for c, r in art.map_cells(area, CELL):
             on_map(f"cell-{area.number}-{c}-{r}", f"map.png#{area.slug}-{c}-{r}", area, (c + 0.5) * CELL[0], (r + 0.5) * CELL[1], CELL[0] * T, CELL[1] * T, 1, f"seen_{area.number}_{c}_{r}")
+        for i, chamber in enumerate(area.chambers):
+            x0, y0, x1, y1 = art.tiles_of(chamber)
+            on_map(f"map-room-{area.number}-{i}", f"map-room-{area.number}-{i}.png", area, (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0 + 2) * T, (y1 - y0 + 2) * T, 2, f"room_{area.number}_{i}")
         for i, (x, y) in enumerate(area.hearts):
             on_map(f"map-heart-{area.number}-{i}", "heart.png", area, x, y, 0.42, 0.42, 5, square(area, x, y), gone=f"heart_{area.number}_{i}")
         if area.hearth:
