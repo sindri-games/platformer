@@ -56,7 +56,9 @@ be made deeper is in [bigger.md](bigger.md). Take a thing out of here once it is
 
 ## Next
 
-1. Hear how the cellars play as rooms, and how Hearthwick does.
+1. Hear how the cellars play, now that they are made the way `bigger.md` says a room is made.
+   If it is right, the other rooms are made over like that, in the order they are come to, and
+   the areas after them. Nothing new is begun until then.
 2. More that happens behind the hare on the Lamp Road, or because of it: there is one lamp
    that goes dark, once, when it is not looked at.
 3. What `bigger.md` has after those four.

@@ -1,0 +1,512 @@
+"""Rooms that are one picture each: a `back`, which is the wall furthest off, and a `front`, which is the edge of everything
+that is solid in it. What is far off is the lighter and has the least in it, and what is solid is dark, with a bright rim:
+that is how it is seen from a glance where one can stand and where one cannot.
+
+`art/rooms/AREA-NAME-back.png` and `-front.png` are used instead, where there are any, at the same size; `sizes` says what that is.
+"""
+
+import math
+
+import numpy as np
+
+import hand
+from art import BAYER
+from pixels import TILE, blank, ellipse, line, put, ramp, rect, rgb, smooth_noise
+from doors import extent, solid, ways
+from scenes import PX, WARM, clips, light, script, sprite, thing
+
+DEEP = 44  # pixels from the edge that a wall is seen at all
+
+
+def mask(level, area):
+    x, y, w, h = area
+    cells = np.array([[solid(level, x + i, y + h - 1 - j) for i in range(w)] for j in range(h)])
+    return cells.repeat(TILE, axis=0).repeat(TILE, axis=1)
+
+
+# --- What each of them was -------------------------------------------------
+
+
+def tones(image, value, colours):
+    """Paints by a number for each pixel, dithered between the colours."""
+    ys, xs = np.mgrid[0 : image.shape[0], 0 : image.shape[1]]
+    image[..., :3] = ramp(*colours)[np.clip(np.floor(value + BAYER[ys % 4, xs % 4] - 0.5), 0, len(colours) - 1).astype(int)]
+    image[..., 3] = 255
+
+
+def courses(rng, w, h, long, high):
+    """Bricks: a tone for each, and where the joints are."""
+    ys, xs = np.mgrid[0:h, 0:w]
+    row = ys // high
+    along = xs + (row % 2) * (long // 2)
+    tone = rng.random((h // high + 2, w // long + 3))[row, along // long]
+    return tone, (ys % high == 0) | (along % long == 0)
+
+
+def bricks(rng, w, h, colours, long=14, high=7, worn=1.0):
+    image = blank(w, h)
+    tone, joint = courses(rng, w, h, long, high)
+    damp = smooth_noise(rng, w, 60)[None, :] + smooth_noise(rng, h, 40)[:, None]
+    tones(image, 1.7 + (tone - 0.5) * 1.1 * worn + (damp - 1) * 1.1 - joint * 0.8, colours)
+    return image
+
+
+def arch(image, x, w, top, foot, colours, keep=6):
+    """A blind arch: what is in it lies further back, and stones go round it."""
+    ys, xs = np.mgrid[0 : image.shape[0], 0 : image.shape[1]]
+    r = w / 2
+    cx, cy = x + r, top + r
+    far = np.where(ys < cy, np.hypot(xs - cx, ys - cy), np.abs(xs - cx))
+    there = (ys >= top - keep) & (ys < foot)
+    inside = there & (far < r)
+    image[inside, :3] = (image[inside, :3] * np.array([0.66, 0.68, 0.74])).astype(np.uint8)
+    ring = there & (far >= r) & (far < r + keep)
+    turn = np.where(ys < cy, np.arctan2(ys - cy, xs - cx) * r / 9, ys / 9)
+    image[ring, :3] = ramp(*colours)[np.where((turn % 1) < 0.14, 0, np.where(far < r + 1.6, 2, 1))][ring]
+    return inside
+
+
+def small_lamp(image, x, y, lit=False):
+    dark, edge = rgb("232338"), rgb("8b8aa6")
+    rect(image, x + 2, y, 3, 1, edge)
+    rect(image, x + 1, y + 2, 5, 1, edge)
+    rect(image, x + 1, y + 3, 5, 6, rgb("ffcf6b") if lit else rgb("3b4263"))
+    rect(image, x + 1, y + 3, 1, 6, dark)
+    rect(image, x + 5, y + 3, 1, 6, dark)
+    if not lit:
+        put(image, x + 2, y + 4, rgb("7f8bb5"))
+    rect(image, x, y + 9, 7, 1, edge)
+
+
+def store(rng, w, h):
+    """Every lamp there was, on racks, under a vault."""
+    image = bricks(rng, w, h, ("40405c", "504f6d", "615f7d", "72708c"))
+    for i, x in enumerate(range(36, w - 90, 116)):
+        inside = arch(image, x, 88, 44, h - 32, ("55536f", "8583a0", "a5a3ba"))
+        for y in range(84, h - 44, 21):
+            row = [a for a in range(x + 6, x + 78, 11) if inside[y, a]]
+            rect(image, x + 1, y + 11, 86, 2, rgb("6a4f4c"))
+            rect(image, x + 1, y + 13, 86, 1, rgb("2c2434"))
+            for a in row:
+                if rng.random() < 0.86:
+                    small_lamp(image, a, y + 1, rng.random() < 0.025)
+    return image
+
+
+def low(rng, w, h):
+    """Under the boards of it: earth, and what holds up the floor."""
+    image = blank(w, h)
+    ys, xs = np.mgrid[0:h, 0:w]
+    lumps = smooth_noise(rng, w, 22)[None, :] + smooth_noise(rng, h, 9)[:, None] + smooth_noise(rng, w, 6)[None, :] * 0.5
+    layer = np.sin(ys * 0.33 + np.sin(xs * 0.025) * 3)
+    tones(image, lumps * 1.1 + layer * 0.45, ("453b45", "554850", "66575a", "776664"))
+    for x in range(26, w, 72):
+        rect(image, x, 0, 9, h, rgb("7d6257"))
+        rect(image, x, 0, 2, h, rgb("a18272"))
+        rect(image, x + 8, 0, 1, h, rgb("38303c"))
+        for k in range(16):
+            rect(image, x - 14 + k, 34 + 16 - k, 3, 2, rgb("7d6257"))
+            rect(image, x + 6 + k, 34 + k + 1, 3, 2, rgb("7d6257"))
+    for x in range(0, w, 23):  # the ends of the boards
+        rect(image, x, 28, 21, 7, rgb("8e7163"))
+        rect(image, x, 28, 21, 1, rgb("b39380"))
+    return image
+
+
+def well(rng, w, h):
+    """Round, and light from the top; and what brought the barrels down."""
+    image = blank(w, h)
+    ys, xs = np.mgrid[0:h, 0:w]
+    tone, joint = courses(rng, w, h, 20, 10)
+    side = np.abs(xs - w / 2) / (w / 2)
+    tones(image, 3.0 + (tone - 0.5) * 0.9 - side**2 * 2.3 - joint * 0.8, ("343c5c", "424c70", "535f85", "66749b", "7b8bb0"))
+    for y in range(58, h, 96):
+        rect(image, 0, y, w, 4, rgb("8492b4"))
+        rect(image, 0, y + 4, w, 2, rgb("2e3552"))
+    # The wheel, and its chains.
+    cx, cy, r = w // 2 + 26, 104, 38
+    for a, colour, thick in ((r, "2b2a3c", 5), (r - 1, "8a7a86", 3)):
+        for t in np.linspace(0, math.tau, 520):
+            rect(image, int(cx + math.cos(t) * a), int(cy + math.sin(t) * a), thick, thick, rgb(colour))
+    for k in range(6):
+        line(image, cx, cy, cx + math.cos(k * math.pi / 3 + 0.3) * r, cy + math.sin(k * math.pi / 3 + 0.3) * r, rgb("6d606f"), 3)
+    ellipse(image, cx + 1, cy + 1, 7, 7, rgb("a3929a"))
+    for x, foot in ((cx - r + 2, h - 78), (cx + r + 1, h - 128)):
+        for y in range(cy, foot, 6):
+            rect(image, x, y, 2, 4, rgb("a9b0c8"))
+            rect(image, x + 2, y + 1, 1, 4, rgb("3b415e"))
+    x = cx - r - 12
+    rect(image, x, h - 78, 30, 26, rgb("6b5350"))
+    rect(image, x, h - 78, 30, 2, rgb("a98a7c"))
+    rect(image, x, h - 66, 30, 2, rgb("3a303c"))
+    # Moonlight, down from the hatch.
+    for y in range(h):
+        a, b = 48 + y * 0.10, 112 + y * 0.42
+        for x in range(int(a), min(w, int(b))):
+            t = min(x - a, b - x) / 14
+            if min(1, t) * (1 - y / h * 0.6) * 0.8 > BAYER[y % 4, x % 4]:
+                image[y, x, :3] = np.minimum(255, image[y, x, :3].astype(int) + (34, 38, 40))
+    return image
+
+
+def cask(image, cx, cy, r, tap=True):
+    ellipse(image, cx, cy, r + 2, r + 2, rgb("2b2028"))
+    ellipse(image, cx, cy, r, r, rgb("b08a5c"))
+    ellipse(image, cx, cy, r - 3, r - 3, rgb("7c5640"))
+    for x in range(int(cx - r + 4), int(cx + r - 3), 9):
+        high = math.sqrt(max(0, (r - 4) ** 2 - (x - cx) ** 2))
+        rect(image, x, int(cy - high), 1, int(high * 2), rgb("553a33"))
+    rect(image, int(cx - r * 0.72), int(cy - r * 0.55), int(r * 1.44), 4, rgb("9a714e"))
+    if tap:
+        rect(image, int(cx) - 2, int(cy + r * 0.55), 5, 6, rgb("d8b05e"))
+
+
+def oil(rng, w, h):
+    """As big as houses, and one of them still with something in it."""
+    image = bricks(rng, w, h, ("4b3b3d", "5d4a47", "705a51", "846c5d"), 16, 8)
+    arch(image, 30, w - 60, 34, h - 32, ("5b4a49", "9c8169", "c0a385"), 9)
+    for cx, r in ((94, 44), (196, 52), (306, 46), (392, 34)):
+        cask(image, cx, h - 40 - r, r)
+        for dx in (-r * 0.6, r * 0.6):
+            rect(image, int(cx + dx) - 6, h - 46, 12, 14, rgb("4d3a3a"))
+    ys, xs = np.mgrid[0:h, 0:w]
+    glow = np.clip(1 - np.hypot(xs - 196, (ys - h + 60) * 1.4) / 70, 0, 1)
+    warm = glow > BAYER[ys % 4, xs % 4] * 1.3
+    image[warm, :3] = np.minimum(255, image[warm, :3].astype(int) + (46, 26, 2))
+    return image
+
+
+def filling(rng, w, h):
+    """Tiles, that could be washed down, and copper."""
+    image = bricks(rng, w, h, ("3a5459", "47656a", "56777a", "688c8c"), 12, 12, 0.7)
+    copper, shine, dark = rgb("a5694a"), rgb("e0a071"), rgb("4a2f33")
+    for y in (58, 76):
+        rect(image, 0, y, w, 7, copper)
+        rect(image, 0, y + 1, w, 1, shine)
+        rect(image, 0, y + 6, w, 1, dark)
+    for i, x in enumerate(range(58, w - 30, 54)):
+        rect(image, x, 58, 6, 46, copper)
+        rect(image, x + 1, 58, 1, 46, shine)
+        rect(image, x - 4, 74, 14, 11, dark)
+        rect(image, x - 3, 75, 12, 9, copper)
+        for k in range(9):
+            rect(image, x - 6 + k // 2, 104 + k, 18 - k, 1, shine if k == 0 else copper)
+        if i % 3 != 1:
+            small_lamp(image, x, 122, i % 3 == 2)
+            rect(image, x - 6, 132, 20, 3, rgb("6e8d8d"))
+    return image
+
+
+def wicks(rng, w, h):
+    """Hung up to dry, by the hundred."""
+    image = blank(w, h)
+    ys, xs = np.mgrid[0:h, 0:w]
+    tones(image, 1.0 + (smooth_noise(rng, w, 50)[None, :] + smooth_noise(rng, h, 30)[:, None]) * 1.2, ("544c5c", "655c69", "776d76", "8a8084"))
+    for deep, (y, colour, shade) in enumerate(((44, "8c8791", "6d6877"), (54, "c9c2bb", "948d92"))):
+        rect(image, 0, y, w, 4, rgb("5a4346"))
+        rect(image, 0, y, w, 1, rgb("93706a"))
+        for x in range(6 + deep * 3, w - 4, 7):
+            if rng.random() < 0.12:
+                continue
+            long = int(46 + 26 * math.sin(x * 0.045 + deep * 2) + rng.integers(-7, 8))
+            for k in range(long):
+                sway = int(round(math.sin(k * 0.05 + x) * 1.2))
+                put(image, x + sway, y + 4 + k, rgb(colour))
+                put(image, x + 1 + sway, y + 4 + k, rgb(shade))
+            rect(image, x - 1 + sway, y + 3 + long, 4, 4, rgb(shade))
+    return image
+
+
+def bunks(rng, w, h):
+    """Boards, and beds one over the other, and a night outside."""
+    image = blank(w, h)
+    ys, xs = np.mgrid[0:h, 0:w]
+    board = xs // 13
+    tone = rng.random(w // 13 + 1)[board]
+    grain = np.sin(ys * 0.13 + tone * 40) * 0.3
+    tones(image, 1.6 + (tone - 0.5) * 1.1 + grain - (xs % 13 == 0) * 1.3, ("543b40", "694a4a", "805d56", "967164"))
+    for x in range(60, w - 110, 148):
+        rect(image, x, 60, 52, 34, rgb("3a2a35"))
+        rect(image, x + 3, 63, 46, 28, rgb("41588f"))
+        for i in range(46):
+            rect(image, x + 3 + i, 91 - 7 - int(4 * math.sin(i * 0.13 + x)), 1, 7 + int(4 * math.sin(i * 0.13 + x)), rgb("dbe6fa"))
+        rect(image, x + 25, 63, 2, 28, rgb("3a2a35"))
+        a = x + 70  # a bed, and one over it
+        for y in (74, h - 56):
+            rect(image, a, y, 60, 5, rgb("59403f"))
+            rect(image, a, y, 60, 1, rgb("b58a74"))
+            rect(image, a + 2, y - 7, 56, 7, rgb("7f86a5"))
+            rect(image, a + 2, y - 7, 56, 2, rgb("b4bad0"))
+            rect(image, a + 3, y - 11, 14, 5, rgb("d8d6dc"))
+        rect(image, a - 3, 54, 4, h - 86, rgb("6b4c49"))
+        rect(image, a + 59, 54, 4, h - 86, rgb("6b4c49"))
+    rect(image, 0, h - 52, w, 2, rgb("b08672"))
+    return image
+
+
+def stairs(rng, w, h):
+    """Slits, and the moon in at them, all the way up."""
+    image = blank(w, h)
+    ys, xs = np.mgrid[0:h, 0:w]
+    tone, joint = courses(rng, w, h, 24, 12)
+    tones(image, 1.9 + (tone - 0.5) * 1.0 - joint * 0.8, ("38415f", "475273", "576488", "69789c"))
+    for n, y in enumerate(range(70, h - 90, 78)):
+        x = w // 2 + (34 if n % 2 else -30)
+        rect(image, x, y, 10, 30, rgb("28304c"))
+        rect(image, x + 2, y + 2, 6, 26, rgb("dfe9fb"))
+        for k in range(64):  # what falls in
+            for a in range(10 + k // 3):
+                if (1 - k / 64) * 0.7 > BAYER[(y + 8 + k) % 4, (x - k + a) % 4]:
+                    b, c = min(h - 1, y + 14 + k), x - k + a
+                    if c >= 0:
+                        image[b, c, :3] = np.minimum(255, image[b, c, :3].astype(int) + (40, 44, 46))
+    return image
+
+
+def foot(rng, w, h):
+    """Where the stairs start: what they took off, and did not put on again."""
+    image = blank(w, h)
+    tone, joint = courses(rng, w, h, 24, 12)
+    tones(image, 1.7 + (tone - 0.5) * 1.0 - joint * 0.8, ("38415f", "475273", "576488", "69789c"))
+    arch(image, w - 13 * TILE, 118, 52, h - 48, ("4a5678", "8292b5", "a9b7d4"), 8)
+    y = h - 48 - 62
+    rect(image, 120, y, 78, 4, rgb("6b4c49"))
+    rect(image, 120, y, 78, 1, rgb("b58a74"))
+    for k, x in enumerate(range(126, 194, 14)):  # a coat for each of them
+        tone_ = ("6a4a52", "4f5f7c", "5d5a4a", "70564a", "46506a")[k % 5]
+        for r in range(34):
+            wide = 6 + r // 5
+            rect(image, x + 4 - wide // 2, y + 5 + r, wide, 1, rgb(tone_))
+        rect(image, x + 1, y + 6, 1, 30, rgb("a9a0ac"))
+    return image
+
+
+ROOMS = {  # how it is painted, and its rim: shade, stone, light; and what the floor is laid with
+    "store": (store, ("4a4862", "8e8ca8", "d3d2e2"), 26),
+    "low": (low, ("4a3b3d", "8a6f62", "c4a48c"), 17),
+    "well": (well, ("3e4866", "7f8db0", "cfdaf0"), 22),
+    "oil": (oil, ("55403c", "9c7d62", "e2c39a"), 28),
+    "filling": (filling, ("3b5557", "7ba0a0", "d3e8e2"), 12),
+    "wicks": (wicks, ("50464f", "96888a", "e0d3c8"), 24),
+    "bunks": (bunks, ("4f3639", "a07663", "e4bd9c"), 34),
+    "foot": (foot, ("424d6c", "8292b5", "d6e1f5"), 24),
+    "stairs": (stairs, ("424d6c", "8292b5", "d6e1f5"), 24),
+}
+
+
+def back(level, chamber):
+    paint = ROOMS[chamber["kind"]][0]
+    x, y, w, h = extent(chamber)
+    image = paint(np.random.default_rng(x * 7 + y), w * TILE, h * TILE)
+    ys, xs = np.mgrid[0 : h * TILE, 0 : w * TILE]
+    # A little darker right by what is solid, so that it stands clear of it.
+    near = reach(mask(level, (x, y, w, h)), 9)
+    dim = (near < 9) & ((9 - near) / 9 * 0.75 > BAYER[ys % 4, xs % 4])
+    image[dim, :3] = (image[dim, :3] * 0.72).astype(np.uint8)
+    return image
+
+
+def blocks(hard):
+    """What stands about in the room and is no more than four tiles wide, and not the wall of it."""
+    out = np.zeros_like(hard)
+    H, W = hard.shape
+    for r in range(0, H, TILE):
+        cells = hard[r, ::TILE]
+        c = 0
+        while c < len(cells):
+            n = c
+            while n < len(cells) and cells[n]:
+                n += 1
+            if 0 < n - c <= 4 and c > 0 and n < len(cells):
+                out[r : r + TILE, c * TILE : n * TILE] = True
+            c = max(n, c + 1)
+    return out
+
+
+def reach(there, far):
+    """How many pixels it is to the nearest of what is `there`, as far as that."""
+    out = np.full(there.shape, far, dtype=np.int32)
+    now = there.copy()
+    for k in range(far):
+        out[now & (out == far)] = k
+        wide = np.pad(now, 1)
+        now = wide[1:-1, 1:-1] | wide[:-2, 1:-1] | wide[2:, 1:-1] | wide[1:-1, :-2] | wide[1:-1, 2:]
+    return out
+
+
+def front(level, chamber):
+    """The edge of the ground: its rim where it can be stood on, stones up its sides, and then nothing but dark."""
+    x, y, w, h = extent(chamber)
+    hard = mask(level, (x, y, w, h))
+    shade, stone, bright = (np.array(rgb(c)) for c in ROOMS[chamber["kind"]][1])
+    long = ROOMS[chamber["kind"]][2]
+    H, W = hard.shape
+    ys, xs = np.mgrid[0:H, 0:W]
+    rng = np.random.default_rng(x * 3 + y)
+    deep = reach(~hard, DEEP)
+    image = blank(W, H)
+    dark = np.array((9, 10, 20))
+    image[hard] = (*dark, 255)
+    tone, joint = courses(rng, W, H, long, 9)
+    fades = np.clip(1 - (deep - 5) / (DEEP - 5), 0, 1) ** 1.6
+    seen = hard & (deep < DEEP) & (fades * 0.9 > BAYER[ys % 4, xs % 4])
+    image[seen, :3] = (shade * (0.62 + tone[..., None] * 0.3) * np.where(joint, 0.6, 1)[..., None]).astype(np.uint8)[seen]
+    whole = blocks(hard)
+    image[whole, :3] = (stone * (0.5 + tone[..., None] * 0.12) * np.where(joint, 0.72, 1)[..., None]).astype(np.uint8)[whole]
+    # How far it is under an open top, and beside or over one that is open.
+    under = np.full((H, W), 99)
+    over = np.full((H, W), 99)
+    for r in range(1, H):
+        under[r] = np.where(hard[r], np.where(hard[r - 1], np.minimum(under[r - 1] + 1, 99), 0), 99)
+    for r in range(H - 2, -1, -1):
+        over[r] = np.where(hard[r], np.where(hard[r + 1], np.minimum(over[r + 1] + 1, 99), 0), 99)
+    side = hard & (deep < 6) & (under > 6) & (over > 5)
+    block = ys // 11 % 2
+    image[side, :3] = np.where((ys % 11 == 0)[..., None], shade, stone * np.where(block, 0.86, 1)[..., None])[side]
+    image[side & (deep == 0), :3] = (bright * 0.86).astype(np.uint8)
+    lintel = hard & (over < 5)
+    image[lintel, :3] = np.where((xs % long == 0)[..., None], shade, stone * 0.72)[lintel]
+    image[lintel & (over == 0), :3] = shade
+    slab = hard & (under < 8)
+    image[slab, :3] = np.where((xs % long == 0)[..., None], shade, stone)[slab]
+    image[slab & (under < 2), :3] = bright
+    image[slab & (under == 7), :3] = shade
+    return image
+
+
+def pictures(all_levels):
+    out = {}
+    by_hand = hand.rooms()
+    for level in all_levels:
+        for chamber in level.chambers:
+            if chamber["kind"]:
+                name = f"{level.slug}-{chamber['kind']}"
+                for part, paint in (("back", back), ("front", front)):
+                    image = paint(level, chamber)
+                    mine = by_hand.pop(f"{name}-{part}", None)
+                    if mine is not None:
+                        assert mine.shape == image.shape, f"art/rooms/{name}-{part}.png is to be {image.shape[1]} by {image.shape[0]}"
+                        if part == "front":
+                            hard = mask(level, extent(chamber))
+                            assert not (mine[..., 3] > 0)[~hard].mean() > 0.01, f"art/rooms/{name}-front.png has something where one can be"
+                            assert (mine[..., 3] > 0)[hard & (reach(~hard, 8) < 8)].mean() > 0.97, f"art/rooms/{name}-front.png has holes along its edges"
+                        image = mine
+                    out[f"room-{name}-{part}"] = image
+    assert not by_hand, f"no such room: {sorted(by_hand)}"
+    out["door-light"] = spill(48, 48)
+    out["door-lamp"] = bracket()
+    out["door-post"] = post()
+    out["door-light-up"] = shaft(48, 48)
+    out["door-head"] = np.rot90(post(), -1).copy()
+    return out, {}
+
+
+# --- Ways from one to the next ---------------------------------------------
+
+
+def spill(w, h):
+    """Light that comes in at a door from the right, where it is lost again in the thick of the wall."""
+    ys, xs = np.mgrid[0:h, 0:w]
+    at = xs / w
+    much = np.where(at < 0.55, (at / 0.55) ** 1.7, np.clip((1 - at) / 0.45, 0, 1) ** 1.4)
+    much = much * np.clip((np.minimum(ys, h - 1 - ys) + 5) / 9, 0, 1)
+    much = np.floor(much * 8 + BAYER[ys % 4, xs % 4]) / 8
+    image = np.full((h, w, 4), 255, dtype=np.uint8)
+    image[..., 3] = (much * 235).astype(np.uint8)
+    return image
+
+
+def shaft(w, h):
+    """The same from over a hatch, and spread a little as it comes down."""
+    ys, xs = np.mgrid[0:h, 0:w]
+    down = ys / h
+    side = (np.abs(xs - (w - 1) / 2) / (w / 2)) / (0.72 + down * 0.28)
+    much = np.where(down > 0.3, np.clip((1 - down) / 0.7, 0, 1) ** 1.3, np.sin(down / 0.3 * math.pi / 2)) * np.clip((1 - side) * 3.2, 0, 1)
+    image = np.full((h, w, 4), 255, dtype=np.uint8)
+    image[..., 3] = (np.floor(much * 8 + BAYER[ys % 4, xs % 4]) / 8 * 235).clip(0, 255).astype(np.uint8)
+    return image
+
+
+def post():
+    """What a door is set in: a post, stretched to the height of it."""
+    image = blank(7, 16)
+    image[:] = (*rgb("6f5552"), 255)
+    image[:, :2, :3] = rgb("c39a80")
+    image[:, 6, :3] = rgb("2b202b")
+    image[:, 5, :3] = rgb("4b383d")
+    return image
+
+
+def bracket():
+    """A small lamp on an arm, over a door."""
+    image = blank(13, 17)
+    rect(image, 0, 0, 13, 2, rgb("2b202b"))
+    rect(image, 0, 0, 13, 1, rgb("8f7f8d"))
+    rect(image, 7, 2, 1, 3, rgb("8f7f8d"))
+    rect(image, 4, 5, 7, 2, rgb("8f7f8d"))
+    rect(image, 4, 7, 7, 7, rgb("ffd77a"))
+    rect(image, 6, 8, 3, 5, rgb("fff6cf"))
+    rect(image, 4, 7, 1, 7, rgb("41344a"))
+    rect(image, 10, 7, 1, 7, rgb("41344a"))
+    rect(image, 3, 14, 9, 2, rgb("8f7f8d"))
+    return image
+
+
+def mouth(level, x, y, way, high):
+    """Where a way along widens out into a room, from the line at X: as far off as that, or 0 if it does not."""
+    for k in range(1, 7):
+        at = x + (k if way > 0 else -k - 1)
+        if solid(level, at, y):
+            return 0
+        if not solid(level, at, y + high):
+            return k
+    return 0
+
+
+def doors(level):
+    out = []
+    ice = lambda x, y: any(level.rows[level.height - 1 - y][a] == "=" for a in (x - 1, x) if 0 <= a < level.width)  # noqa: E731
+    for n, (i, j, along, x, y, long) in enumerate(ways(level)):
+        cold = bool(along) and ice(x, y)
+        tint = [0.62, 0.86, 1, 1] if cold else [1, 0.64, 0.27, 1]
+        shone = lambda room: script("rooms", "DoorLight", room=room, much=0.5 if cold else 0.55)  # noqa: E731
+        dim = dict(unlit=True, tint=tint[:3] + [0])
+        if along:
+            out.append(thing(f"door-{n}-a", {**sprite("door-light.png", 3, long, 45, **dim), **shone(i)}, x - (0.9 if i < 0 else 0.3), y + long / 2))
+            out.append(thing(f"door-{n}-b", {**sprite("door-light.png", 3, long, 45, **dim), **shone(j)}, x + (0.9 if j < 0 else 0.3), y + long / 2, sx=-1))
+            if long > 6:
+                continue
+            for way, room in ((-1, i), (1, j)):
+                if room < 0 and level.region != "snowfield":
+                    continue
+                far = mouth(level, x, y, way, long)
+                if not far:
+                    continue
+                at = x + way * far
+                if room < 0 and any(solid(level, math.floor(at + way * k), y) for k in (0.5, 1.5, 2.5)):
+                    continue  # it is the foot of a shaft
+                out.append(thing(f"door-{n}-post{way}", sprite("door-post.png", 7 * PX, long, -1, unlit=False), at + way * 0.2, y + long / 2, sx=way))
+                out.append(thing(f"door-{n}-head{way}", sprite("door-head.png", 1.5, 7 * PX, 2), at + way * 0.45, y + long + 0.1))
+                out.append(thing(f"door-{n}-lamp{way}", {**sprite("door-lamp.png", 13 * PX, 17 * PX, 1, unlit=True, tint=[0.7, 0.85, 1, 1] if cold else [1, 1, 1, 1]), **light((0.6, 0.8, 1) if cold else WARM, 0.8, 4)}, at + way * 0.7, y + long - 0.5, sx=way))
+        else:
+            out.append(thing(f"door-{n}-a", {**sprite("door-light-up.png", long, 2.6, 45, **dim), **shone(i)}, x + long / 2, y - 0.2))
+            out.append(thing(f"door-{n}-b", {**sprite("door-light-up.png", long, 2.6, 45, **dim), **shone(j)}, x + long / 2, y + 0.2, sy=-1))
+    return out
+
+
+def painted(level):
+    """The pictures of those rooms that are painted, where they go."""
+    out = []
+    for i, c in enumerate(level.chambers):
+        if c["kind"]:
+            x, y, w, h = extent(c)
+            for part, layer in (("back", -9), ("front", 1)):
+                out.append(thing(f"room-{i}-{part}", {**sprite(f"room-{level.slug}-{c['kind']}-{part}.png", w, h, layer, tint=[1, 1, 1, 0]), **script("rooms", "Painted", room=i)}, x + w / 2, y + h / 2))
+    return out
+
+
+def sizes(level):
+    for c in level.chambers:
+        if c["kind"]:
+            _, _, w, h = extent(c)
+            print(f"art/rooms/{level.slug}-{c['kind']}-back.png and -front.png: {w * TILE} by {h * TILE}")

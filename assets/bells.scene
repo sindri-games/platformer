@@ -13063,6 +13063,706 @@
    }
   },
   {
+   "id": "door-0-a",
+   "name": "door-0-a",
+   "transform_3d": {
+    "position": [
+     101.1,
+     15.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/door-light.png",
+     "size": [
+      3,
+      3
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 45,
+     "tint": [
+      1,
+      0.64,
+      0.27,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/rooms.decay",
+     "script": "DoorLight",
+     "properties": {
+      "room": -1,
+      "much": 0.55
+     }
+    }
+   }
+  },
+  {
+   "id": "door-0-b",
+   "name": "door-0-b",
+   "transform_3d": {
+    "position": [
+     102.3,
+     15.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/door-light.png",
+     "size": [
+      3,
+      3
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 45,
+     "tint": [
+      1,
+      0.64,
+      0.27,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/rooms.decay",
+     "script": "DoorLight",
+     "properties": {
+      "room": 0,
+      "much": 0.55
+     }
+    }
+   }
+  },
+  {
+   "id": "door-0-post1",
+   "name": "door-0-post1",
+   "transform_3d": {
+    "position": [
+     103.2,
+     15.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/door-post.png",
+     "size": [
+      0.4375,
+      3
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": false
+    }
+   }
+  },
+  {
+   "id": "door-0-head1",
+   "name": "door-0-head1",
+   "transform_3d": {
+    "position": [
+     103.45,
+     17.1,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/door-head.png",
+     "size": [
+      1.5,
+      0.4375
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 2,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "door-0-lamp1",
+   "name": "door-0-lamp1",
+   "transform_3d": {
+    "position": [
+     103.7,
+     16.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/door-lamp.png",
+     "size": [
+      0.8125,
+      1.0625
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.68,
+      0.36,
+      1
+     ],
+     "intensity": 0.8,
+     "radius": 4,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      0.0
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    }
+   }
+  },
+  {
+   "id": "door-1-a",
+   "name": "door-1-a",
+   "transform_3d": {
+    "position": [
+     118.7,
+     9.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/door-light.png",
+     "size": [
+      3,
+      3
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 45,
+     "tint": [
+      0.62,
+      0.86,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/rooms.decay",
+     "script": "DoorLight",
+     "properties": {
+      "room": 0,
+      "much": 0.5
+     }
+    }
+   }
+  },
+  {
+   "id": "door-1-b",
+   "name": "door-1-b",
+   "transform_3d": {
+    "position": [
+     119.9,
+     9.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/door-light.png",
+     "size": [
+      3,
+      3
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 45,
+     "tint": [
+      0.62,
+      0.86,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/rooms.decay",
+     "script": "DoorLight",
+     "properties": {
+      "room": -1,
+      "much": 0.5
+     }
+    }
+   }
+  },
+  {
+   "id": "door-1-post-1",
+   "name": "door-1-post-1",
+   "transform_3d": {
+    "position": [
+     117.8,
+     9.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/door-post.png",
+     "size": [
+      0.4375,
+      3
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": false
+    }
+   }
+  },
+  {
+   "id": "door-1-head-1",
+   "name": "door-1-head-1",
+   "transform_3d": {
+    "position": [
+     117.55,
+     11.1,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/door-head.png",
+     "size": [
+      1.5,
+      0.4375
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 2,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "door-1-lamp-1",
+   "name": "door-1-lamp-1",
+   "transform_3d": {
+    "position": [
+     117.3,
+     10.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/door-lamp.png",
+     "size": [
+      0.8125,
+      1.0625
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      0.7,
+      0.85,
+      1,
+      1
+     ],
+     "unlit": true
+    },
+    "sindri.light2d": {
+     "color": [
+      0.6,
+      0.8,
+      1,
+      1
+     ],
+     "intensity": 0.8,
+     "radius": 4,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      0.0
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    }
+   }
+  },
+  {
+   "id": "door-2-a",
+   "name": "door-2-a",
+   "transform_3d": {
+    "position": [
+     111.0,
+     26.8,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/door-light-up.png",
+     "size": [
+      4,
+      2.6
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 45,
+     "tint": [
+      1,
+      0.64,
+      0.27,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/rooms.decay",
+     "script": "DoorLight",
+     "properties": {
+      "room": 0,
+      "much": 0.55
+     }
+    }
+   }
+  },
+  {
+   "id": "door-2-b",
+   "name": "door-2-b",
+   "transform_3d": {
+    "position": [
+     111.0,
+     27.2,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     -1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/door-light-up.png",
+     "size": [
+      4,
+      2.6
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 45,
+     "tint": [
+      1,
+      0.64,
+      0.27,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/rooms.decay",
+     "script": "DoorLight",
+     "properties": {
+      "room": 1,
+      "much": 0.55
+     }
+    }
+   }
+  },
+  {
+   "id": "door-3-a",
+   "name": "door-3-a",
+   "transform_3d": {
+    "position": [
+     105.0,
+     44.8,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/door-light-up.png",
+     "size": [
+      6,
+      2.6
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 45,
+     "tint": [
+      1,
+      0.64,
+      0.27,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/rooms.decay",
+     "script": "DoorLight",
+     "properties": {
+      "room": 1,
+      "much": 0.55
+     }
+    }
+   }
+  },
+  {
+   "id": "door-3-b",
+   "name": "door-3-b",
+   "transform_3d": {
+    "position": [
+     105.0,
+     45.2,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     -1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/door-light-up.png",
+     "size": [
+      6,
+      2.6
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 45,
+     "tint": [
+      1,
+      0.64,
+      0.27,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/rooms.decay",
+     "script": "DoorLight",
+     "properties": {
+      "room": -1,
+      "much": 0.55
+     }
+    }
+   }
+  },
+  {
    "id": "swing-0",
    "name": "swing-0",
    "transform_3d": {
@@ -23766,7 +24466,7 @@
       "half_w": 8.5,
       "half_h": 9.5,
       "size": 15.0,
-      "lid": true
+      "painted": false
      }
     }
    }
@@ -23820,7 +24520,7 @@
       "half_w": 8.5,
       "half_h": 9.0,
       "size": 15.0,
-      "lid": true
+      "painted": false
      }
     }
    }

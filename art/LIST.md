@@ -401,6 +401,11 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | dog-eyes | 16×9 | 1 | frames | Icebound Mill | **by hand**  |
 | dog-post | 16×18 | 1 | frames | Icebound Mill | **by hand**  |
 | dog-post-top | 16×26 | 1 | frames | Icebound Mill | **by hand**  |
+| door-head | 16×7 | 1 | frames | Cold Works, Lamp Road, Bell Wood, Hearthwick |  |
+| door-lamp | 13×17 | 1 | frames | Cold Works, Lamp Road, Bell Wood, Hearthwick |  |
+| door-light | 48×48 | 1 | frames | Cold Works, Lamp Road, Bell Wood, Hearthwick |  |
+| door-light-up | 48×48 | 1 | frames | Cold Works, Lamp Road, Bell Wood, Hearthwick |  |
+| door-post | 7×16 | 1 | frames | Cold Works, Lamp Road, Bell Wood, Hearthwick |  |
 | earth-10-0 | 112×176 | 1 | frames | Bell Wood |  |
 | earth-19-0 | 96×144 | 1 | frames | Buried Wood |  |
 | earth-19-1 | 112×128 | 1 | frames | Buried Wood |  |
@@ -550,15 +555,16 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | map-room-5-3 | 17×9 | 1 | frames | the map page |  |
 | map-room-5-4 | 63×14 | 1 | frames | the map page |  |
 | map-room-5-5 | 24×15 | 1 | frames | the map page |  |
-| map-room-9-0 | 41×15 | 1 | frames | the map page |  |
-| map-room-9-1 | 36×6 | 1 | frames | the map page |  |
-| map-room-9-2 | 22×21 | 1 | frames | the map page |  |
-| map-room-9-3 | 29×15 | 1 | frames | the map page |  |
-| map-room-9-4 | 27×11 | 1 | frames | the map page |  |
-| map-room-9-5 | 42×10 | 1 | frames | the map page |  |
-| map-room-9-6 | 21×11 | 1 | frames | the map page |  |
-| map-room-9-7 | 22×26 | 1 | frames | the map page |  |
-| map-room-9-8 | 18×5 | 1 | frames | the map page |  |
+| map-room-9-0 | 42×15 | 1 | frames | the map page |  |
+| map-room-9-1 | 35×6 | 1 | frames | the map page |  |
+| map-room-9-2 | 23×21 | 1 | frames | the map page |  |
+| map-room-9-3 | 30×15 | 1 | frames | the map page |  |
+| map-room-9-4 | 28×11 | 1 | frames | the map page |  |
+| map-room-9-5 | 43×10 | 1 | frames | the map page |  |
+| map-room-9-6 | 20×11 | 1 | frames | the map page |  |
+| map-room-9-7 | 22×10 | 1 | frames | the map page |  |
+| map-room-9-8 | 15×18 | 1 | frames | the map page |  |
+| map-room-9-9 | 17×5 | 1 | frames | the map page |  |
 | memory-bread | 66×18 | 1 | frames | Hearthwick | **by hand** greys only: a shader makes it light |
 | memory-bread-shelf | 58×60 | 1 | frames | Hearthwick | **by hand** greys only: a shader makes it light |
 | memory-lamps-lit | 92×34 | 1 | frames | Keeper's House | **by hand** greys only: a shader makes it light |
@@ -589,6 +595,24 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | quilt-lump | 34×18 | 1 | frames | Undercroft | **by hand**  |
 | quilt-shadow | 112×12 | 1 | frames | Undercroft | **by hand**  |
 | resting | 896×400 | 1 | size | The Crossing, the ending page | **by hand** its eyes open at 218,288 and 366,288 |
+| room-road-bunks-back | 768×240 | 1 | frames | Lamp Road |  |
+| room-road-bunks-front | 768×240 | 1 | frames | Lamp Road |  |
+| room-road-filling-back | 512×240 | 1 | frames | Lamp Road |  |
+| room-road-filling-front | 512×240 | 1 | frames | Lamp Road |  |
+| room-road-foot-back | 416×224 | 1 | frames | Lamp Road |  |
+| room-road-foot-front | 416×224 | 1 | frames | Lamp Road |  |
+| room-road-low-back | 624×160 | 1 | frames | Lamp Road |  |
+| room-road-low-front | 624×160 | 1 | frames | Lamp Road |  |
+| room-road-oil-back | 544×304 | 1 | frames | Lamp Road |  |
+| room-road-oil-front | 544×304 | 1 | frames | Lamp Road |  |
+| room-road-stairs-back | 304×352 | 1 | frames | Lamp Road |  |
+| room-road-stairs-front | 304×352 | 1 | frames | Lamp Road |  |
+| room-road-store-back | 736×304 | 1 | frames | Lamp Road |  |
+| room-road-store-front | 736×304 | 1 | frames | Lamp Road |  |
+| room-road-well-back | 432×400 | 1 | frames | Lamp Road |  |
+| room-road-well-front | 432×400 | 1 | frames | Lamp Road |  |
+| room-road-wicks-back | 400×240 | 1 | frames | Lamp Road |  |
+| room-road-wicks-front | 400×240 | 1 | frames | Lamp Road |  |
 | school-planks | 112×16 | 1 | frames | Schoolhouse |  |
 | seam | 16×8 | 1 | frames | Undercroft | **by hand**  |
 | seep | 512×512 | 1 | frames | First Frost, The Crossing, Long Drip, Cold Works, 16 more |  |

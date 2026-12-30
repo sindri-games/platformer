@@ -1,10 +1,11 @@
 // Rooms. What is dug out under a place, or built in it, is not looked into from
-// outside, and from inside there is nothing to be seen but the room. Going from one to
-// the next it is dark for a moment. The ground does not know about any of this.
+// outside, and from inside there is nothing to be seen but the room. From one to the
+// next what is seen slides over. The ground does not know about any of this.
 state Cell {
     // Which the hare is in, or none of them, and how long since it came in.
     var now: number = -1.0;
     var since: number = 9.0;
+    // As much as is seen of it, which is on its way there while it slides.
     var left: number = 0.0;
     var right: number = 0.0;
     var bottom: number = 0.0;
@@ -15,7 +16,11 @@ state Cell {
 const WALL: number = 1.0;
 const ROOF: number = 0.6;
 const FLOOR: number = 0.8;
+// And of one that is painted, that has a thick of its own.
+const THICK: number = 1.5;
 const HALF: number = 60.0;
+// How long it takes from one to another.
+const SLIDES: number = 0.5;
 
 // Where the camera may be, to see nothing past the room; in the middle of a small one.
 shared fn kept_in(at: number, low: number, high: number, half: number) -> number {
@@ -29,8 +34,19 @@ script Room {
     @export let half_w: number = 1.0;
     @export let half_h: number = 1.0;
     @export let size: number = 13.0;
-    // Whether it can be seen what it is under, and so how dark it is there.
-    @export let lid: bool = false;
+    @export let painted: bool = false;
+    var ground: number = 0.0;
+    var tint_r: number = 1.0;
+    var tint_g: number = 1.0;
+    var tint_b: number = 1.0;
+
+    fn start() {
+        let tint = this.entity.sprite.tint;
+        this.tint_r = tint.r;
+        this.tint_g = tint.g;
+        this.tint_b = tint.b;
+        this.ground = 1.0;
+    }
 
     fn within(more: number) -> bool {
         let p = this.transform.position;
@@ -42,52 +58,122 @@ script Room {
         if Cell.now < 0.0 && within(0.0) {
             Cell.now = this.index;
             let p = this.transform.position;
-            Cell.left = p.x - this.half_w - WALL;
-            Cell.right = p.x + this.half_w + WALL;
-            Cell.bottom = p.y - this.half_h - FLOOR;
-            Cell.top = p.y + this.half_h + ROOF;
+            let walls = Walls.on(World.find("walls"));
+            var wall: number = WALL;
+            var roof: number = ROOF;
+            var floor: number = FLOOR;
+            if this.painted {
+                wall = THICK;
+                roof = THICK;
+                floor = THICK;
+            }
+            walls.to_left = p.x - this.half_w - wall;
+            walls.to_right = p.x + this.half_w + wall;
+            walls.to_bottom = p.y - this.half_h - floor;
+            walls.to_top = p.y + this.half_h + roof;
             Hud.on(World.find("hud")).see(saved(saved("room", Run.area), this.index));
         }
+        var to: number = 1.0;
         if Cell.now == this.index {
             Run.view = this.size;
             Run.view_up_to = 0.0;
             Run.view_until = Run.clock + 0.1;
-            this.entity.sprite.tint.a = 0.0;
-        } else {
-            this.entity.sprite.tint.a = 1.0;
-            if this.lid {
-                let lit = 1.0 - Company.veil;
-                this.entity.sprite.tint.r = lit;
-                this.entity.sprite.tint.g = lit;
-                this.entity.sprite.tint.b = lit;
-            }
+            to = 0.0;
         }
+        // It is opened at once, and shut when it is out of sight.
+        let step = dt / SLIDES;
+        let tint = this.entity.sprite.tint;
+        if to < tint.a { this.entity.sprite.tint.a = max(0.0, tint.a - step * 3.0); } else { this.entity.sprite.tint.a = min(1.0, tint.a + step); }
+        // From outside it is the ground, and from another room only dark.
+        var shown: number = 1.0;
+        if Cell.now >= 0.0 && Cell.now != this.index { shown = 0.0; }
+        this.ground = lerp(this.ground, shown, 1.0 - exp(-9.0 * dt));
+        let lit = this.ground * (1.0 - Company.veil);
+        this.entity.sprite.tint.r = this.tint_r * lit;
+        this.entity.sprite.tint.g = this.tint_g * lit;
+        this.entity.sprite.tint.b = this.tint_b * lit;
     }
 }
 
 // The dark round the one the hare is in. It comes after all of them.
 script Walls {
-    var was: number = -1.0;
+    var was: number = -2.0;
+    var calm: bool = false;
+    var to_left: number = 0.0;
+    var to_right: number = 0.0;
+    var to_bottom: number = 0.0;
+    var to_top: number = 0.0;
+    var from_left: number = 0.0;
+    var from_right: number = 0.0;
+    var from_bottom: number = 0.0;
+    var from_top: number = 0.0;
 
     fn start() {
         Cell.now = -1.0;
         Cell.since = 9.0;
         Company.veil = 0.0;
         this.was = -2.0;
+        this.calm = Save.flag("reduced_motion", false);
+    }
+
+    // As much as is on the screen, and so much more.
+    fn screen(more: number) {
+        let p = World.find("Camera").transform.position;
+        let up = Run.seen * 0.5 + more;
+        let along = Run.seen * Viewport.aspect * 0.5 + more;
+        this.to_left = p.x - along;
+        this.to_right = p.x + along;
+        this.to_bottom = p.y - up;
+        this.to_top = p.y + up;
     }
 
     fn update(dt: number) {
         Cell.since += dt;
-        if Cell.now == this.was { return; }
-        // Whoever comes to the place in one of them has had the dark already.
-        if this.was > -2.0 { Hud.on(World.find("hud")).darken(1.0); }
-        this.was = Cell.now;
-        Cell.since = 0.0;
-        Run.cut = true;
-        if Cell.now < 0.0 {
-            for side in 0..4 { put(side, 0.0, -900.0); }
-            return;
+        if Cell.now != this.was {
+            let first = this.was == -2.0;
+            let outside = this.was < 0.0;
+            this.was = Cell.now;
+            Cell.since = 0.0;
+            if first || this.calm {
+                // Whoever comes to the place in one of them has had the dark already.
+                if !first { Hud.on(World.find("hud")).darken(1.0); }
+                Cell.since = SLIDES;
+                Run.cut = true;
+            }
+            if outside && Cell.now >= 0.0 {
+                let l = this.to_left;
+                let r = this.to_right;
+                let b = this.to_bottom;
+                let t = this.to_top;
+                screen(0.0);
+                this.from_left = this.to_left;
+                this.from_right = this.to_right;
+                this.from_bottom = this.to_bottom;
+                this.from_top = this.to_top;
+                this.to_left = l;
+                this.to_right = r;
+                this.to_bottom = b;
+                this.to_top = t;
+            } else {
+                this.from_left = Cell.left;
+                this.from_right = Cell.right;
+                this.from_bottom = Cell.bottom;
+                this.from_top = Cell.top;
+            }
         }
+        let t = clamp(Cell.since / SLIDES, 0.0, 1.0);
+        if Cell.now < 0.0 {
+            if t >= 1.0 {
+                for side in 0..4 { put(side, 0.0, -900.0); }
+                return;
+            }
+            screen(1.0);
+        }
+        let k = t * t * (3.0 - 2.0 * t);
+        Cell.left = lerp(this.from_left, this.to_left, k);
+        Cell.right = lerp(this.from_right, this.to_right, k);
+        Cell.bottom = lerp(this.from_bottom, this.to_bottom, k);
+        Cell.top = lerp(this.from_top, this.to_top, k);
         let x = (Cell.left + Cell.right) * 0.5;
         let y = (Cell.bottom + Cell.top) * 0.5;
         put(0.0, Cell.left - HALF, y);
@@ -100,6 +186,25 @@ script Walls {
         let wall = World.find("wall-" + side.fixed(0));
         wall.transform.position.x = x;
         wall.transform.position.y = y;
+    }
+}
+
+// What a room is painted on, back and front: there for whoever is in it, as its cover is not.
+script Painted {
+    @export let room: number = 0.0;
+
+    fn update(dt: number) { this.sprite.tint.a = 1.0 - World.find("chamber-" + this.room.fixed(0)).sprite.tint.a; }
+}
+
+// What comes in at a door from the other side of it, for whoever is in that room.
+script DoorLight {
+    @export let room: number = 0.0;
+    @export let much: number = 0.6;
+
+    fn update(dt: number) {
+        var to: number = 0.0;
+        if Cell.now == this.room { to = this.much * (1.0 + sin(Run.clock * 1.3 + this.transform.position.x) * 0.08); }
+        this.sprite.tint.a = lerp(this.sprite.tint.a, to, 1.0 - exp(-7.0 * dt));
     }
 }
 

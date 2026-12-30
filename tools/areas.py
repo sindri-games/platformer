@@ -11,6 +11,7 @@ import eyes
 import foes
 import gates
 import buried
+import cellars
 import colossus
 import digger
 import giant
@@ -228,7 +229,7 @@ def area_scene(level, areas):
     out += cut(level, "ground", 0, lambda c, r: solid_in(level, c, r), normal_map="textures/{}_n.png")
     out.append(thing("ground", {"sindri.physics2d.collider": {"pieces": [box(x + a / 2, y + b / 2, a, b) for x, y, a, b in level.firm]}}))
     out += workings(level, LEDGE.get(region, "frostwood"))
-    out += scenery(level) + people(level) + lights(level) + under.pieces(level) + gorge.swings(level) + gorge.pieces(level) + gorge.bridge(level) + buried.loose(level) + buried.grows(level) + buried.leaves(level) + buried.the_bell(level) + digger.the_digger(level, words("foe-name", "SOMEBODY LISTENING", 0.1, 0, 0.46, PALE, off=True)) + giant.the_giant(level, words("foe-name", "WHAT HOLDS UP THE LAKE", 0.1, 0, 0.46, PALE, off=True)) + harbour.the_light(level, words("foe-name", "WHAT IS LEFT OF THE LIGHT", 0.1, 0, 0.46, PALE, off=True)) + bells(level) + homes(level) + left_behind(level) + alive.about(level)
+    out += scenery(level) + people(level) + lights(level) + under.pieces(level) + cellars.painted(level) + cellars.doors(level) + gorge.swings(level) + gorge.pieces(level) + gorge.bridge(level) + buried.loose(level) + buried.grows(level) + buried.leaves(level) + buried.the_bell(level) + digger.the_digger(level, words("foe-name", "SOMEBODY LISTENING", 0.1, 0, 0.46, PALE, off=True)) + giant.the_giant(level, words("foe-name", "WHAT HOLDS UP THE LAKE", 0.1, 0, 0.46, PALE, off=True)) + harbour.the_light(level, words("foe-name", "WHAT IS LEFT OF THE LIGHT", 0.1, 0, 0.46, PALE, off=True)) + bells(level) + homes(level) + left_behind(level) + alive.about(level)
     out += met(level) + the_dog(level) + the_snowman(level) + the_quilt(level) + the_stoker(level) + the_school(level) + undercroft(level) + on_the_mountain(level) + meetings(level) + braziers(level) + beacons(level) + lines(level) + ways_out(level, areas) + zones(level)
     signs = [dict(s, when="") for s in level.signs]
     if level.hearth and level.slug != LAST:
@@ -1058,7 +1059,7 @@ def zones(level):
         cover = sprite("white.png", a, b, 44, unlit=True, tint=dark)
         if i in lids:  # it is seen what it is under
             cover = sprite(f"lid-{level.number}-{i}.png", a + 2, b + 2, 44, normal_map=f"textures/lid-{level.number}-{i}_n.png")
-        out.append(thing(f"chamber-{i}", {**cover, **script("rooms", "Room", index=i, half_w=a / 2, half_h=b / 2, size=c["size"], lid=i in lids)}, x + a / 2, y + b / 2))
+        out.append(thing(f"chamber-{i}", {**cover, **script("rooms", "Room", index=i, half_w=a / 2, half_h=b / 2, size=c["size"], painted=bool(c["kind"]))}, x + a / 2, y + b / 2))
     if level.chambers:
         out.append(thing("walls", script("rooms", "Walls")))
         out += [thing(f"wall-{i}", sprite("white.png", 120, 120, 50 + i, unlit=True, tint=[0, 0, 0.002, 1]), 0, -900) for i in range(4)]

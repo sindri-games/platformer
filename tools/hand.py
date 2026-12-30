@@ -62,6 +62,11 @@ def pictures():
     return load(ART / "pictures")
 
 
+def rooms():
+    """Whole rooms, a back and a front of each: see `cellars.py`."""
+    return {name: np.array(picture.image) for name, picture in load(ART / "rooms").items()}
+
+
 def awake(kinds):
     """The people as they are when they look back, which is only once: see `vigil.decay`."""
     there = load(ART / "awake")
