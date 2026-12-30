@@ -23127,6 +23127,206 @@
    }
   },
   {
+   "id": "snow-hare-1",
+   "name": "snow-hare-1",
+   "transform_3d": {
+    "position": [
+     195.6,
+     24.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/snow-hare.png#begun-0",
+     "size": [
+      6,
+      6
+     ],
+     "offset": [
+      0.0,
+      2.9375
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/snowman.decay",
+     "script": "SnowHare",
+     "properties": {
+      "step": 1.0,
+      "waits": "snow_came_along"
+     }
+    }
+   }
+  },
+  {
+   "id": "snow-hare-2",
+   "name": "snow-hare-2",
+   "transform_3d": {
+    "position": [
+     195.6,
+     24.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/snow-hare.png#made-0",
+     "size": [
+      6,
+      6
+     ],
+     "offset": [
+      0.0,
+      2.9375
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/snowman.decay",
+     "script": "SnowHare",
+     "properties": {
+      "step": 2.0,
+      "waits": "warmed_snowman"
+     }
+    }
+   }
+  },
+  {
+   "id": "snow-hare-3",
+   "name": "snow-hare-3",
+   "transform_3d": {
+    "position": [
+     124.4,
+     12.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/snow-hare.png#made-0",
+     "size": [
+      6,
+      6
+     ],
+     "offset": [
+      0.0,
+      2.9375
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/snowman.decay",
+     "script": "SnowHare",
+     "properties": {
+      "step": 3.0,
+      "waits": ""
+     }
+    }
+   }
+  },
+  {
+   "id": "snow-hare-4",
+   "name": "snow-hare-4",
+   "transform_3d": {
+    "position": [
+     35.0,
+     13.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/snow-hare.png#made-0",
+     "size": [
+      6,
+      6
+     ],
+     "offset": [
+      0.0,
+      2.9375
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/snowman.decay",
+     "script": "SnowHare",
+     "properties": {
+      "step": 4.0,
+      "waits": ""
+     }
+    }
+   }
+  },
+  {
    "id": "snowman",
    "name": "snowman",
    "transform_3d": {

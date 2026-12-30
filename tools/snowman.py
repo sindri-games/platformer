@@ -259,8 +259,31 @@ def of_size(k):
     return strip([snowman(k, **pose) for pose in POSES.values()] + [fallen(k), fallen(k, gape=0.5)] + [rolling(k, i) for i in range(4)] + [lone_head(k, 0), mound(k)])
 
 
+def small_hare(made):
+    """What it is making: somebody with ears, as big as the hare is. `made` is whether it has got that far."""
+    image = blank(WIDE, TALL)
+    x, ground = WIDE / 2, TALL
+    if made:
+        ball(image, x - 8, ground - 6, 2.6, 2.4, 4)
+    ball(image, x - 1, ground - 5.4, 7.6, 6.2, 1, 0.1)
+    ball(image, x + 1.5, ground - 14.5, 5.6, 5.2, 2)
+    if made:
+        # Two sticks with snow pressed round them, not quite of a length.
+        for foot, top, tall in ((-1.0, -3.4, 11), (3.2, 3.0, 9)):
+            for i in range(tall * 2):
+                t = i / (tall * 2 - 1)
+                ball(image, x + foot + (top - foot) * t, ground - 18.5 - t * tall, 1.3 + 0.7 * math.sin(t * 3.0), 1.2, 1)
+            line(image, x + top, ground - 19 - tall, x + top - 0.6, ground - 21.5 - tall, STICK)
+    outline(image, LINE)
+    if made:
+        for side in (0.2, 4.4):
+            for dy in range(2):
+                put(image, x + side, ground - 15.6 + dy, COAL)
+    return image
+
+
 def pictures():
     others = [snowman(0.7, **{**POSES[name], "own": False}) for name in OTHERS[:-2]] + [fallen(0.7, own=False), mound(0.7, False)]
     k = 0.4
     small = [snowman(k, near=(11, -6), far=(-11, -6)), snowman(k, near=(11, -8), far=(-11, -4), bob=1), snowman(k, near=(11, -17), far=(-11, -2), tilt=0.1), snowman(k, near=(15, -14), far=(-11, -2), tilt=0.1), snowman(k, near=(15, 0), far=(9, 0), turn=0.8, lean=0.9)]
-    return {"snow-wall": wall(), "kindling": kindling()}, {"snowman": (np.concatenate([of_size(k) for k in SIZES.values()]), NAMES), "snow-folk": (strip(others), OTHERS), "snow-small": (strip(small), SMALL)}
+    return {"snow-wall": wall(), "kindling": kindling()}, {"snowman": (np.concatenate([of_size(k) for k in SIZES.values()]), NAMES), "snow-folk": (strip(others), OTHERS), "snow-small": (strip(small), SMALL), "snow-hare": (strip([small_hare(False), small_hare(True)]), ["begun-0", "made-0"])}

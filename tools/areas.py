@@ -430,6 +430,9 @@ def the_dog(level):
 def the_snowman(level):
     """What three children made by the lamp road; whom it made; and what is left when it is warm."""
     out = [thing(f"strayed-{i}", {**sprite("snowman.png#whole-stand-0", 6, 6, 4, oy=3 - PX), **script("snowman", "Strayed", to=to)}, x, y) for i, (x, y, to) in enumerate(level.strayed)]
+    for step, x, y, waits in level.snow_hares:
+        frame = "made-0" if step > 1 else "begun-0"
+        out.append(thing(f"snow-hare-{step:.0f}", {**sprite(f"snow-hare.png#{frame}", 6, 6, 4, oy=3 - PX), **script("snowman", "SnowHare", step=step, waits=waits)}, x, y))
     if not level.snowman:
         return out
     (x, y), (left, right) = level.snowman["at"], level.snowman["ends"]

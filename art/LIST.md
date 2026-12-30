@@ -151,6 +151,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | small | 32×32 | 11 × 1: grass-0 to 2, bush, crystal-0 to 1, valve, boulder, flower-0 to 1, turf | frames | every area | **by hand** each stands on the ground by itself |
 | snapper | 36×32 | 5 × 1: shut, gape, wide, snap, bloom | frames | Buried Wood | **by hand**  |
 | snow-folk | 96×96 | 9 × 1: stand-0 to 2, reach-0 to 1, sink-0 to 1, heap-0, mound-0 | frames | Lamp Road | **by hand**  |
+| snow-hare | 96×96 | 2 × 1: begun-0, made-0 | frames | Keeper's House, Lamp Road |  |
 | snow-small | 96×96 | 5 × 1: stand-0 to 1, wave-0 to 1, lean-0 | frames | The Last Hearth, Lamp Road | **by hand**  |
 | snowman | 96×96 | 20 × 3: 60 of them, named in assets/textures | frames | Lamp Road, Bell Wood, Hearthwick | **by hand**  |
 | snuffer | 26×44 | 4 × 1: hang-0, aim-0, clap-0, down-0 | frames | Lamp Road | **by hand**  |
