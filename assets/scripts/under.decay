@@ -1,0 +1,205 @@
+// Under the mountain, where nobody has remembered anything for a long while. What
+// is down there is only there while there is light on it, and for a little after:
+// floors, and whatever is in the way as well. The hare's own lantern does for what
+// is close, a flare for what is further on, and an ember for whatever it flies by.
+// So a lantern with a paw over it takes things away again.
+const AWAY: number = 400.0;
+// As far as each of them gets, in tiles, from the edge of a thing.
+const LANTERN: number = 2.6;
+const BY_FLARE: number = 7.0;
+const BY_EMBER: number = 3.4;
+const BY_GREAT: number = 13.0;
+// So long it stays, after the last of the light, and from when it can be seen to go.
+const STAYS: number = 4.5;
+const GOES: number = 1.5;
+// How much sooner it goes when the hare covers its lantern.
+const COVERED: number = 4.5;
+
+state Ink {
+    // The hare has its lantern covered.
+    var covered: bool = false;
+    // What was lying about is being carried, or has been put back.
+    var carried: bool = false;
+    var put_back: bool = false;
+}
+
+// How far it is from a point to the edge of something.
+fn off_by(px: number, py: number, x: number, y: number, half_w: number, half_h: number) -> number {
+    let far_x = max(0.0, abs(px - x) - half_w);
+    let far_y = max(0.0, abs(py - y) - half_h);
+    return sqrt(far_x * far_x + far_y * far_y);
+}
+
+// How the lantern is held; and how far its light goes is to be seen.
+script Lantern {
+    var open: number = 1.0;
+
+    fn start() {
+        Ink.covered = false;
+        Ink.carried = false;
+        Ink.put_back = false;
+    }
+
+    fn update(dt: number) {
+        let was = Ink.covered;
+        Ink.covered = !Run.out && !Run.home && Run.grounded && Hare.on(World.find("hare")).look < 0.0;
+        if Ink.covered && !was { Audio.play("audio/out.wav", 0.22); }
+        if was && !Ink.covered { Audio.play("audio/kindle.wav", 0.18); }
+        var to: number = 1.0;
+        if Ink.covered { to = 0.0; }
+        this.open = lerp(this.open, to, 1.0 - exp(-9.0 * dt));
+        this.transform.position.x = Run.x;
+        this.transform.position.y = Run.y + 0.2;
+        let size = 0.55 + 0.45 * this.open + sin(Run.clock * 5.0) * 0.012;
+        this.transform.scale.x = size;
+        this.transform.scale.y = size;
+        this.sprite.tint.a = 0.34 * this.open;
+        this.light2d.intensity = 0.9 * this.open;
+    }
+}
+
+// One of the things that are there. `solid` is for what can be stood on or be in the
+// way, and the rest is only to be seen.
+script Drawn {
+    @export let half_w: number = 1.0;
+    @export let half_h: number = 1.0;
+    @export let solid: bool = true;
+    // A lamp that keeps it, once it is lit; and whether what belongs here keeps it.
+    @export let kept_by: String = "";
+    @export let kept: bool = false;
+    var home_y: number = 0.0;
+    var left: number = 0.0;
+    var there: bool = true;
+    var seen: number = 0.0;
+
+    fn start() {
+        this.home_y = this.transform.position.y;
+        set(false);
+        show();
+    }
+
+    fn set(on: bool) {
+        this.there = on;
+        this.transform.position.y = this.home_y;
+        if this.solid && !on { this.transform.position.y = this.home_y - AWAY; }
+    }
+
+    fn off(x: number, y: number) -> number {
+        return off_by(x, y, this.transform.position.x, this.home_y, this.half_w, this.half_h);
+    }
+
+    // Some light other than the hare's own lantern.
+    fn lit_from_elsewhere() -> bool {
+        if this.kept && Ink.put_back { return true; }
+        if this.kept_by != "" && KeptLamp.on(World.find(this.kept_by)).lit { return true; }
+        if Run.flaring && off(Run.flare_x, Run.flare_y) < BY_FLARE { return true; }
+        if Throw.going && off(Throw.x, Throw.y) < BY_EMBER { return true; }
+        return great_burns() && off(Great.x, Great.y) < BY_GREAT;
+    }
+
+    fn update(dt: number) {
+        let near = !Run.out && off(Run.x, Run.y) < LANTERN;
+        if lit_from_elsewhere() || (near && !Ink.covered) {
+            this.left = STAYS;
+        } else if near && Ink.covered {
+            this.left = max(0.0, this.left - dt * COVERED);
+        } else {
+            this.left = max(0.0, this.left - dt);
+        }
+        // It does not come back round a hare that is in the middle of it.
+        let clear = !this.solid || Run.out || off(Run.x, Run.y) > 0.46;
+        if this.there && this.left <= 0.0 { set(false); }
+        if !this.there && this.left > 0.0 && clear { set(true); }
+        var to: number = 0.0;
+        if this.there { to = clamp(this.left / GOES, 0.0, 1.0); }
+        // It comes all at once, very nearly, and goes a bit at a time.
+        if to > this.seen { this.seen = min(to, this.seen + dt * 5.0); } else { this.seen = to; }
+        show();
+    }
+
+    fn show() {
+        if this.solid { this.sprite.shader_params.z = this.seen; } else { this.sprite.tint.a = this.seen; }
+    }
+}
+
+// A lamp somebody left. Lit, it keeps what is round it.
+script KeptLamp {
+    var lit: bool = false;
+    var glow: number = 0.0;
+
+    fn update(dt: number) {
+        let p = this.transform.position;
+        if !this.lit && flared(p.x, p.y + 0.7, 0.6, 0.8) {
+            this.lit = true;
+            this.glow = 2.4;
+            Animation.play(this.entity, "lit");
+            Audio.play("audio/lamp.wav", 0.5);
+            Effects.emit(this.entity, 20.0);
+        }
+        if !this.lit { return; }
+        this.glow = max(1.3, this.glow - dt * 1.6);
+        this.light2d.intensity = this.glow + sin(Run.clock * 7.0) * 0.08;
+    }
+}
+
+// Something small that was left lying about, a long way from where it belongs.
+script Mislaid {
+    // Where that is, and where it hangs there.
+    @export let to_x: number = 0.0;
+    @export let to_y: number = 0.0;
+    @export let hangs_x: number = 0.0;
+    @export let hangs_y: number = 0.0;
+    var since: number = 0.0;
+
+    fn update(dt: number) {
+        let p = this.transform.position;
+        if Ink.put_back {
+            this.since += dt;
+            let k = 1.0 - exp(-4.0 * dt);
+            this.transform.position.x = lerp(p.x, this.hangs_x, k);
+            this.transform.position.y = lerp(p.y, this.hangs_y, k);
+            this.light2d.intensity = 0.8 + max(0.0, 2.6 - this.since * 1.3);
+            return;
+        }
+        if !Ink.carried {
+            if hare_within(p.x, p.y, 0.5, 0.6) {
+                Ink.carried = true;
+                Audio.play("audio/keepsake.wav", 0.5);
+                Effects.emit(this.entity, 14.0);
+            }
+            return;
+        }
+        // It comes along, a little behind.
+        let k = 1.0 - exp(-6.0 * dt);
+        this.transform.position.x = lerp(p.x, Run.x - Run.facing * 0.9, k);
+        this.transform.position.y = lerp(p.y, Run.y + 1.0 + sin(Run.clock * 2.2) * 0.1, k);
+        if Run.grounded && abs(Run.x - this.to_x) < 1.6 && abs(Run.y - this.to_y) < 2.0 {
+            Ink.put_back = true;
+            Audio.play("audio/known.wav", 0.6);
+            Effects.emit(this.entity, 40.0);
+            Run.shake = max(Run.shake, 0.1);
+        }
+    }
+}
+
+// The fire in the grate there. Nobody lights it: it was only ever out because nobody knew
+// that there had been one.
+script Remembered {
+    var since: number = -0.9;
+
+    fn start() { this.sprite.tint.a = 0.0; }
+
+    fn update(dt: number) {
+        if !Ink.put_back { return; }
+        let before = this.since;
+        this.since += dt;
+        if this.since < 0.0 { return; }
+        if before < 0.0 {
+            Audio.play("audio/hearth.wav", 0.6);
+            Effects.emit(this.entity, 40.0);
+        }
+        let up = min(1.0, this.since / 1.2);
+        this.sprite.tint.a = up;
+        this.light2d.intensity = up * 1.9 + sin(Run.clock * 6.0) * 0.1 * up + max(0.0, 1.0 - this.since) * 1.6;
+    }
+}

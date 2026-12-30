@@ -183,7 +183,9 @@ class ThingsStandOnSomething(unittest.TestCase):
         at = lambda up: level.rows[level.height - 1 - up][int(x)]  # noqa: E731
         with self.subTest(area=level.slug, what=what, at=(x, y)):
             foot = round(y)
-            self.assertIn(at(foot - 1), set(levels.SOLID) | set("-=%~w"), "nothing under it")
+            # Under the mountain it may be drawn, and only be there by light.
+            drawn = any(a <= x <= a + w and b + h == foot for a, b, w, h in level.drawn)
+            self.assertTrue(drawn or at(foot - 1) in set(levels.SOLID) | set("-=%~w"), "nothing under it")
             self.assertNotIn(at(foot), levels.SOLID, "in the ground")
 
     def test_what_is_left_standing_about(self):
@@ -194,6 +196,8 @@ class ThingsStandOnSomething(unittest.TestCase):
 
     def test_who_is_there(self):
         for level in LEVELS.values():
+            for kind, x, y in level.faded:
+                self.stands(level, x, y, kind)
             for s in level.shades:
                 if not s["kind"].endswith(("sleep", "sit")):  # those are on beds and benches
                     self.stands(level, s["x"], s["y"], s["kind"])

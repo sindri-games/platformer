@@ -38,6 +38,7 @@ LOOKS = {
     "buried": dict(rock=ramp("0b1c1c", "12302a", "1b4438", "275c48", "38785a", "549a6c"), stone=16, seed=54, lies=ramp("1f4a30", "2f6b3a", "4c9145", "7fbf55", "c2ea83"), deep=0.75, runs=ramp("16231f", "273a2c", "44573a", "6b7a4a", "9aa365", "d3d69a")),
     "lake": dict(rock=ramp("07142a", "0d2140", "14335a", "1f4b76", "2f6a92", "4b8fb0"), stone=17, seed=52, glass=True, deep=0.7),
     "core": dict(rock=ramp("120a12", "1f1118", "33191d", "4e2620", "6e3826", "93512e"), stone=18, seed=55, lies=ramp("33191d", "54281f", "7d3d25", "b0602e", "e79a4a"), deep=0.3),
+    "white": dict(rock=ramp("2c3753", "3a4664", "4a5777", "5d6b8c", "7381a2", "8d9ab8"), stone=22, seed=62, lies=ramp("8b9ab8", "a9b6cf", "c8d3e6", "e6edf8", "ffffff"), deep=0.5),
     "harbour": dict(rock=ramp("141a2c", "20293f", "303c56", "465470", "62728c", "8b9bb0"), stone=20, seed=61, lies=ramp("5d6f96", "8aa0c4", "b8cce4", "dfeaf6", "ffffff"), deep=0.4),
     "undercroft": dict(rock=ramp("0f0e1e", "1a182f", "282442", "3a3459", "514870", "6d6289"), stone=13, seed=50, lies=ramp("2c2647", "3d3560", "544a78", "6f6394", "9186b4"), deep=0.3),
 }
@@ -949,6 +950,20 @@ def backdrop(region):
             tops = heights(rng, base, amp, step)
             layers.append(fall(tops, top, foot, 60))
             rim(layers[-1], tops, light)
+        far, mid, near = layers
+    elif region == "white":
+        # Paper, very nearly. Somebody has been over it with a wet sleeve.
+        sky = wash(640, 400, ["3f4b69", "4a5776", "576585", "667494", "7583a3", "8391b0", "909ebb", "9caac5"])
+        layers = []
+        for base, amp, step, tone in ((190, 60, 160, "93a1be"), (130, 40, 128, "8795b4"), (60, 26, 160, "a3b0ca")):
+            tops = heights(rng, base, amp, step)
+            strip = blank(W, H)
+            there = smooth_noise(rng, W, 70, True)
+            for x in range(W):
+                if there[x] > 0.5:  # only the line of it, and not all of that
+                    y = H - int(tops[x])
+                    strip[y : y + 2, x] = (*rgb(tone), 255)
+            layers.append(strip)
         far, mid, near = layers
     elif region == "core":
         # What is left of it: a red dark, and columns that ran like wax and stopped.

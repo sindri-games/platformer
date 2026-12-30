@@ -77,6 +77,10 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | watch-mid | 1280×448 | 1 | size | Icebound Mill, The Long Watch | **by hand**  |
 | watch-near | 1280×448 | 1 | size | Icebound Mill, The Long Watch | **by hand**  |
 | watch-sky | 640×400 | 1 | size | Icebound Mill, The Long Watch | **by hand**  |
+| white-far | 1280×448 | 1 | size | Under the Mountain |  |
+| white-mid | 1280×448 | 1 | size | Under the Mountain |  |
+| white-near | 1280×448 | 1 | size | Under the Mountain |  |
+| white-sky | 640×400 | 1 | size | Under the Mountain |  |
 | works-far | 1280×448 | 1 | size | Cold Works | **by hand**  |
 | works-mid | 1280×448 | 1 | size | Cold Works | **by hand**  |
 | works-near | 1280×448 | 1 | size | Cold Works | **by hand**  |
@@ -93,7 +97,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | blow | 80×80 | 25 × 1: small-0 to 4, big-0 to 4, last-0 to 4, cold-0 to 4, dull-0 to 4 | frames | every area |  |
 | blue-flame | 48×28 | 3 × 1: burn-0 to 2 | frames | every area | **by hand**  |
 | bolt | 16×22 | 2 × 1: dead, lit | frames | Schoolhouse |  |
-| brazier | 24×40 | 5 × 1: cold, lit-0 to 3 | frames | First Frost, The Crossing, Glass Hollow, Long Drip, 16 more | **by hand**  |
+| brazier | 24×40 | 5 × 1: cold, lit-0 to 3 | frames | First Frost, The Crossing, Glass Hollow, Long Drip, 17 more | **by hand**  |
 | bridge-board | 28×32 | 2 × 1: board, rope | frames | The Gorge | **by hand**  |
 | bridge-hand | 56×56 | 2 × 1: fist, open | frames | The Gorge | **by hand**  |
 | cat | 30×22 | 6 × 1: wash-0 to 1, creep-0 to 1, crouch-0, pounce-0 | frames | Hearthwick | **by hand**  |
@@ -132,13 +136,13 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | heap | 30×26 | 6 × 1: heap-0, wake-0 to 1, leap-0, pant-0 to 1 | frames | First Frost, The Crossing, The Last Hearth, Bell Wood | **by hand**  |
 | hearth | 64×64 | 5 × 1: cold, lit-0 to 3 | frames | The Crossing, Glass Hollow, Long Drip, Cold Works, 4 more, the ending page | **by hand**  |
 | hill | 48×34 | 9 × 1: lie-0, wake-0 to 1, walk-0 to 3, curl-0 to 1 | frames | Where It Lay | **by hand**  |
-| house-fire | 48×40 | 4 × 1: lit-0 to 3 | frames | Cold Works, Keeper's House, Hearthwick, Undercroft | **by hand**  |
+| house-fire | 48×40 | 4 × 1: lit-0 to 3 | frames | Cold Works, Keeper's House, Hearthwick, Undercroft, 1 more | **by hand**  |
 | kite | 24×44 | 2 × 1: fly-0 to 1 | frames | The Long Watch | **by hand**  |
 | lamp | 112×110 | 2 × 1: dead, lit | frames | Keeper's House, Lamp Road, Hearthwick, The Harbour, the ending page, the title page | **by hand**  |
 | leaf | 80×48 | 4 × 1: shut, stir, half, open | frames | Buried Wood | **by hand**  |
 | line-basket | 24×28 | 2 × 1: shut, open | frames | Bell Wood, The Long Watch | **by hand**  |
 | look | 11×11 | 5 × 1: glint-0 to 1, up-0 to 1, more | frames | every area |  |
-| map | 16×12 | 16 × 84: 1344 of them, named in assets/textures | size | the map page | one cell of each area to a frame |
+| map | 16×12 | 16 × 86: 1376 of them, named in assets/textures | size | the map page | one cell of each area to a frame |
 | mole | 28×20 | 2 × 1: dig-0 to 1 | frames | every area |  |
 | moth | 12×12 | 6 × 1: cold-0 to 2, warm-0 to 2 | frames | Undercroft | **by hand**  |
 | moth-lamp | 16×40 | 2 × 1: dead, lit | frames | Undercroft | **by hand**  |
@@ -205,7 +209,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-cart-bare | 74×46 | 1 | frames | Where It Lay, Lake Bed | **by hand**  |
 | prop-chalk-home | 48×30 | 1 | frames | Undercroft, The Harbour | **by hand**  |
 | prop-chimney | 34×44 | 1 | frames | Keeper's House, Hearthwick | **by hand**  |
-| prop-clock | 22×78 | 1 | frames | Cold Works, The Last Hearth, Keeper's House, Hearthwick, 1 more | **by hand**  |
+| prop-clock | 22×78 | 1 | frames | Cold Works, The Last Hearth, Keeper's House, Hearthwick, 2 more | **by hand**  |
 | prop-clock-bare | 22×78 | 1 | frames | Where It Lay | **by hand**  |
 | prop-clocks | 66×40 | 1 | frames | Hearthwick |  |
 | prop-coal-heap | 76×30 | 1 | frames | First Frost, Long Drip, Cold Works, The Harbour | **by hand**  |
@@ -236,7 +240,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-grave | 60×30 | 1 | frames | First Frost, The Last Hearth, Keeper's House, The Long Watch | **by hand**  |
 | prop-great-bell | 96×104 | 1 | frames | Hearthwick | **by hand**  |
 | prop-hare-box | 34×20 | 1 | frames | Keeper's House | **by hand**  |
-| prop-hearth-old | 84×104 | 1 | frames | Keeper's House, Hearthwick | **by hand** the fire is put in its mouth |
+| prop-hearth-old | 84×104 | 1 | frames | Keeper's House, Hearthwick, Under the Mountain | **by hand** the fire is put in its mouth |
 | prop-hearth-old-bare | 84×104 | 1 | frames | Undercroft | **by hand**  |
 | prop-heave-0 | 76×52 | 1 | frames | First Frost | **by hand**  |
 | prop-heave-1 | 112×78 | 1 | frames | First Frost | **by hand**  |
@@ -301,13 +305,13 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-spyglass | 34×34 | 1 | size | The Long Watch | **by hand** it falls, and lands |
 | prop-spyglass-down | 38×24 | 1 | size | Where It Lay | **by hand** it falls, and lands |
 | prop-stone-hollow | 198×113 | 1 | frames | The Core | **by hand**  |
-| prop-stool | 16×14 | 1 | frames | First Frost, Long Drip, Cold Works, Keeper's House, 6 more | **by hand**  |
+| prop-stool | 16×14 | 1 | frames | First Frost, Long Drip, Cold Works, Keeper's House, 7 more | **by hand**  |
 | prop-stool-bare | 16×14 | 1 | frames | Undercroft, Where It Lay | **by hand**  |
 | prop-stove | 38×86 | 1 | frames | Bell Wood, Hearthwick, Schoolhouse | **by hand** the fire is put in its mouth |
 | prop-string-wall | 112×14 | 1 | frames | Hearthwick |  |
 | prop-stump | 26×16 | 1 | frames | First Frost, The Crossing, Keeper's House, Lamp Road, 5 more | **by hand**  |
 | prop-stump-bare | 26×16 | 1 | frames | Where It Lay | **by hand**  |
-| prop-table | 56×26 | 1 | frames | First Frost, The Last Hearth, Keeper's House, Hearthwick, 3 more | **by hand**  |
+| prop-table | 56×26 | 1 | frames | First Frost, The Last Hearth, Keeper's House, Hearthwick, 4 more | **by hand**  |
 | prop-tally | 58×34 | 1 | frames | Long Drip | **by hand**  |
 | prop-tally-bare | 58×34 | 1 | frames | Undercroft | **by hand**  |
 | prop-tied-oars | 29×58 | 1 | frames | Lake Bed | **by hand**  |
@@ -471,7 +475,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | keepsake-list | 24×24 | 1 | shape | Buried Wood |  |
 | keepsake-loaf | 24×24 | 1 | shape | Hearthwick | **by hand**  |
 | keepsake-matches | 24×24 | 1 | shape | Hearthwick | **by hand**  |
-| keepsake-mittens | 24×24 | 1 | shape | Keeper's House | **by hand**  |
+| keepsake-mittens | 24×24 | 1 | shape | Keeper's House, Under the Mountain | **by hand**  |
 | keepsake-names | 24×24 | 1 | shape | Undercroft | **by hand**  |
 | keepsake-pole | 24×24 | 1 | shape | Lamp Road | **by hand**  |
 | keepsake-recipe | 24×24 | 1 | shape | Hearthwick | **by hand**  |
@@ -501,6 +505,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | ledge-harbour | 48×12 | 1 | size | The Harbour |  |
 | ledge-meadow | 48×12 | 1 | size | Where It Lay | **by hand**  |
 | ledge-peak | 48×12 | 1 | size | The Last Hearth | **by hand**  |
+| ledge-white | 48×12 | 1 | size |  |  |
 | ledge-works | 48×12 | 1 | size | Cold Works, Icebound Mill | **by hand**  |
 | lever | 14×48 | 1 | frames | Cold Works | **by hand**  |
 | lever-foot | 28×12 | 1 | frames | Cold Works | **by hand**  |
@@ -663,3 +668,4 @@ Laid by `tools/land.py` for each area, from the pieces in `art/ground` if it has
 | Buried Wood | meadow | back, deep, end, rock, top-0, top-1, top-2, top-3, top-4, top-5, top-6, top-7, under, wall | 200×102 |
 | The Core | core | back, deep, end, rock, rock_n, top-0, top-1, top-2, top-3, under, wall | 180×104 |
 | The Harbour | harbour | back, deep, end, rock, rock_n, timber, top-0, top-1, top-2, under, wall | 300×190 |
+| Under the Mountain | white | none: all drawn | 146×56 |
