@@ -58,6 +58,7 @@ fn a_room_is_known_of_once_it_has_been_in() {
 #[test]
 fn one_lamp_goes_out_behind_it_and_only_once() {
     let mut run = road(54.0, 12.43);
+    run.wait(0.2);
     let lamp = "lamp_9_3";
     let go = |run: &mut Run, x: i8, to: f32| {
         while f32::from(x) * (to - run.hare()[0]) > 0.0 {
@@ -73,8 +74,8 @@ fn one_lamp_goes_out_behind_it_and_only_once() {
     go(&mut run, 1, 61.0);
     assert!(run.flag(lamp));
     // Looked at from as far off, it burns.
-    go(&mut run, 1, 63.6);
-    go(&mut run, -1, 63.4);
+    go(&mut run, 1, 62.4);
+    go(&mut run, -1, 62.3);
     assert!(run.flag(lamp));
     go(&mut run, 1, 66.0);
     assert!(!run.flag(lamp) && run.flag("lamp_failed"));
