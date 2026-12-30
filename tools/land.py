@@ -503,7 +503,8 @@ def rooms(level):
             room[:, bx + 6 : bx + 7, :3] = rgb("1a141d")
         room[:8, :, :3] = rgb("3a2a2f")
         room[7, :, :3] = rgb("1a141d")
-        windows(room, rng, w, h)
+        if level.region != "works":  # those are in the rock
+            windows(room, rng, w, h)
         # Darker to the corners, dithered.
         away = np.minimum(np.minimum(xs, pw - 1 - xs) / 26, np.minimum(ys, ph - 1 - ys) / 20)
         gloom = np.clip(1 - away, 0, 1) > BAYER[ys % 4, xs % 4] * 1.1 + 0.15

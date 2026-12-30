@@ -233,6 +233,46 @@ def gauges():
     return p.done()
 
 
+def pipes(which):
+    """Fifteen tiles of them, along a wall under a roof. One such run goes on into the next."""
+    p = Pen(240, 72)
+    frost, rust = rgb("b9d3ea"), rgb("5c3a3c")
+    for y, w in ((6, 13), (25, 7), (38, 10)):
+        p.rect(0, y, 240, w, IRON["m"])
+        p.rect(0, y + 1, 240, max(2, w // 4), IRON["l"])
+        p.rect(0, y + w - 2, 240, 2, IRON["d"])
+    # Where one length is let into the next, and what holds it up.
+    for x, y, w in ((30, 6, 13), (150, 6, 13), (84, 25, 7), (204, 25, 7), (58, 38, 10), (178, 38, 10)):
+        x = (x + which * 47) % 226
+        p.rect(x, y - 2, 7, w + 4, IRON["m"])
+        p.rect(x, y - 2, 2, w + 4, IRON["l"])
+        p.rect(x + 6, y - 2, 1, w + 4, IRON["d"])
+        p.rect(x + 2, 0, 2, y - 2, IRON["d"])
+    if which:  # one of them goes down, by way of a wheel
+        p.rect(118, 38, 10, 34, IRON["m"])
+        p.rect(119, 40, 2, 32, IRON["l"])
+        p.rect(127, 40, 1, 32, IRON["d"])
+        p.oval(123, 57, 8, 8, rust)
+        p.oval(123, 57, 5, 5, IRON["d"])
+        p.line(116, 57, 130, 57, rust, 2)
+        p.line(123, 50, 123, 64, rust, 2)
+    else:  # and one has let go of its joint
+        p.rect(100, 24, 3, 9, IRON["d"])
+        p.line(103, 33, 107, 40, rust)
+    # They sweated, and then it was winter.
+    for i in range(34):
+        x = (i * 37 + which * 13) % 238
+        y, w = ((6, 13), (25, 7), (38, 10))[i % 3]
+        long_ = 2 + (i * 7) % 5
+        p.rect(x, y + w, 1, long_, frost)
+        if i % 4 == 0:
+            p.rect(x - 1, y + w, 3, 2, frost)
+    for i in range(16):
+        x = (i * 53 + which * 29) % 230
+        p.rect(x, (6, 25, 38)[i % 3], 6 + i % 5, 1, frost)
+    return p.done()[::-1]  # drawn from the top
+
+
 def boiler():
     """The end of one, let into the wall, with everything on it shut."""
     p = Pen(180, 190)
@@ -1649,7 +1689,7 @@ SCENERY = {  # what it is drawn by, and the layer it stands on unless told other
     "great-bell": (lambda: bell(True), -3), "beacon": (beacon, -3), "well": (well, -2), "long-table": (long_table, -3),
     "banners": (banners, -4), "tower-hut": (tower_hut, -5), "spyglass": (spyglass, -2), "spyglass-down": (spyglass_down, -2), "wreck": (wreck, -1), "tally": (tally, -5), "scratches": (scratches, -4), "den-drawing": (den_drawing, -5), "den-cups": (den_cups, -3),
     "apples": (apples, -4), "bricked": (bricked, -5), "ladder-short": (lambda: ladder(78), -3), "string-wall": (string_wall, -5), "loom": (loom, -4), "clocks": (clocks, -5), "toys": (toys, -3),
-    "coal-heap": (coal_heap, -2), "ash": (ash, -2), "buckets": (buckets, -3), "hare-box": (hare_box, -2), "gauges": (gauges, -4), "ladle": (ladle, -4), "boiler": (boiler, -6), "cards": (cards, -4),
+    "coal-heap": (coal_heap, -2), "ash": (ash, -2), "buckets": (buckets, -3), "hare-box": (hare_box, -2), "gauges": (gauges, -4), "pipes-0": (lambda: pipes(0), -5), "pipes-1": (lambda: pipes(1), -5), "ladle": (ladle, -4), "boiler": (boiler, -6), "cards": (cards, -4),
     "pine-snapped": (pine_snapped, -2), "pine-snapped-tall": (lambda: pine_snapped(96, 32), -3), "pine-felled": (pine_felled, -1), "pine-lean": (lambda: turned(pine_whole(), -21, 0.94), -3), "pine-whole": (pine_whole, -4),
     "heave-0": (lambda: heave(76, 52, 41), -1), "heave-1": (lambda: heave(112, 78, 42), -1), "lookout-down": (lambda: turned(hut(), 31, 0.8), -2), "beacon-down": (lambda: turned(beacon(), -104), -1),
     "window-lamp": (window_lamp, -5), "logs": (logs, -3), "roots-0": (roots, -5), "roots-1": (lambda: roots(82, 43), -5),

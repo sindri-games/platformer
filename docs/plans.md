@@ -36,6 +36,10 @@ be made deeper is in [bigger.md](bigger.md). Take a thing out of here once it is
 - The White is what is left when nobody remembers.
 - The giant got in under the ice so that nobody would fall through. The two pillars
   in the Long Drip are its shins.
+- One of them shut the flue of the Cold Works for the night, to keep the warm in for those
+  who were asleep, and was to open it in the morning. The lamp by it is out. In the pay
+  office there are forty cards and a new one, with a hare on it; it is never said who
+  stamped it in.
 - The digger is a mole that dug up to the children with the tin spade, and has been
   listening ever since.
 - Somebody is behind the bricked-up door under Hearthwick. They knock when the hare has gone
@@ -55,7 +59,7 @@ be made deeper is in [bigger.md](bigger.md). Take a thing out of here once it is
 1. Hear how the cellars play as rooms, and how Hearthwick does.
 2. More that happens behind the hare on the Lamp Road, or because of it: there is one lamp
    that goes dark, once, when it is not looked at.
-3. The Cold Works, and then the Bell Wood, as in `bigger.md`.
+3. The Bell Wood, as in `bigger.md`.
 
 ## New places
 

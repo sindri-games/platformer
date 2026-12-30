@@ -62,7 +62,7 @@ music and its own reason. You have to work out what it wants before you can give
 - **Movement that does what you meant**, from the first jump to the last climb
 - **Nine things to find** that change how you move, and where you can go
 - **Nine boss fights**, and a good many smaller creatures with habits of their own
-- **Fifty-seven hearts, sixteen keepsakes** and more hidden rooms than anyone will tell you about
+- **Sixty hearts, sixteen keepsakes** and more hidden rooms than anyone will tell you about
 - **Dying is not the end of it.** When the hare goes out, you are the fire
 - **A story with no cutscenes to sit through**, told by what was left behind
 - **Its own music**: one lullaby, and what each place still remembers of it

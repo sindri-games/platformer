@@ -27,7 +27,7 @@ fn every_visit_goes_as_planned_and_between_them_they_find_everything() {
                     let mut run = visit.open().unwrap();
                     run.play(i + 1);
                     let area = AREAS.iter().position(|a| *a == visit.area).unwrap() + 1;
-                    let kept: Vec<String> = (0..6)
+                    let kept: Vec<String> = (0..9)
                         .map(|h| format!("heart_{area}_{h}"))
                         .chain([format!("hearth_{area}")])
                         .chain((0..16).map(|k| format!("keep_{k}")))
@@ -49,7 +49,7 @@ fn every_visit_goes_as_planned_and_between_them_they_find_everything() {
             .collect();
         let count = |what: &str| kept.iter().filter(|key| key.starts_with(what)).count();
         // All but the three that come over on a line, which `the_inner_fire` sends for.
-        assert_eq!(count("heart_"), 54, "{kept:?}");
+        assert_eq!(count("heart_"), 57, "{kept:?}");
         // The seven, and the last.
         assert_eq!(count("hearth_"), 8, "{kept:?}");
         assert_eq!(count("found_"), 6, "{kept:?}");
