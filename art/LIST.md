@@ -166,6 +166,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 
 | Picture | One frame | Frames | Keeps | Seen in | |
 |---|---|---|---|---|---|
+| prop-apples | 60×44 | 1 | frames | Hearthwick |  |
 | prop-ash | 60×20 | 1 | shape |  |  |
 | prop-ash-bare | 60×20 | 1 | frames | Undercroft, Where It Lay | **by hand**  |
 | prop-banners | 96×76 | 1 | frames | Hearthwick | **by hand**  |
@@ -182,7 +183,8 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-boat | 66×30 | 1 | frames | Glass Hollow, Long Drip, Still Water, The Gorge | **by hand**  |
 | prop-boat-bare | 66×30 | 1 | frames | Undercroft, Where It Lay, Lake Bed | **by hand**  |
 | prop-boiler | 180×190 | 1 | frames | Cold Works | **by hand** comes with boiler-alight |
-| prop-boots | 76×14 | 1 | frames | Schoolhouse |  |
+| prop-boots | 76×14 | 1 | frames | Hearthwick, Schoolhouse |  |
+| prop-bricked | 46×60 | 1 | frames | Hearthwick |  |
 | prop-bridge-end | 56×46 | 1 | frames | Lamp Road | **by hand**  |
 | prop-broken-jetty | 52×41 | 1 | frames | Lake Bed | **by hand**  |
 | prop-buckets | 64×26 | 1 | shape |  |  |
@@ -192,17 +194,18 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-cart-bare | 74×46 | 1 | frames | Where It Lay, Lake Bed | **by hand**  |
 | prop-chalk-home | 48×30 | 1 | frames | Undercroft | **by hand**  |
 | prop-chimney | 34×44 | 1 | frames | Keeper's House, Hearthwick | **by hand**  |
-| prop-clock | 22×78 | 1 | frames | Cold Works, The Last Hearth, Keeper's House | **by hand**  |
+| prop-clock | 22×78 | 1 | frames | Cold Works, The Last Hearth, Keeper's House, Hearthwick | **by hand**  |
 | prop-clock-bare | 22×78 | 1 | frames | Where It Lay | **by hand**  |
+| prop-clocks | 66×40 | 1 | frames | Hearthwick |  |
 | prop-coal-heap | 76×30 | 1 | frames | First Frost, Long Drip, Cold Works | **by hand**  |
 | prop-coal-wagon | 96×45 | 1 | frames | Cold Works | **by hand**  |
 | prop-coats | 66×34 | 1 | frames | First Frost, Cold Works, Hearthwick, The Long Watch | **by hand**  |
 | prop-coats-bare | 66×34 | 1 | frames | Undercroft | **by hand**  |
 | prop-cold-lantern | 16×32 | 1 | frames | The Last Hearth, Bell Wood, The Long Watch | **by hand**  |
-| prop-cot | 34×34 | 1 | frames | First Frost, Cold Works, Keeper's House, Lamp Road, 1 more | **by hand**  |
+| prop-cot | 34×34 | 1 | frames | First Frost, Cold Works, Keeper's House, Lamp Road, 2 more | **by hand**  |
 | prop-cot-bare | 34×34 | 1 | frames | Undercroft, Where It Lay | **by hand**  |
 | prop-counter | 76×26 | 1 | frames | Hearthwick | **by hand**  |
-| prop-cradle | 34×24 | 1 | frames | The Last Hearth, Keeper's House | **by hand**  |
+| prop-cradle | 34×24 | 1 | frames | The Last Hearth, Keeper's House, Hearthwick | **by hand**  |
 | prop-cradle-bare | 34×24 | 1 | frames | Where It Lay | **by hand**  |
 | prop-den-cups | 40×12 | 1 | frames | Lamp Road |  |
 | prop-den-drawing | 52×30 | 1 | frames | Lamp Road |  |
@@ -228,21 +231,23 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-hut | 108×84 | 1 | frames | Bell Wood | **by hand**  |
 | prop-ice-lamp | 24×28 | 1 | frames | Still Water |  |
 | prop-ice-saw | 30×38 | 1 | frames | Glass Hollow, Long Drip | **by hand**  |
-| prop-ice-sledge | 72×23 | 1 | frames | Glass Hollow, Long Drip | **by hand**  |
+| prop-ice-sledge | 72×23 | 1 | frames | Glass Hollow, Long Drip, Hearthwick | **by hand**  |
 | prop-ice-tongs | 36×42 | 1 | frames | Glass Hollow, Long Drip | **by hand**  |
 | prop-ladder | 16×176 | 1 | frames | First Frost, Glass Hollow, Long Drip, Icebound Mill, 3 more | **by hand**  |
 | prop-ladder-bare | 16×176 | 1 | frames | Undercroft | **by hand**  |
+| prop-ladder-short | 16×78 | 1 | frames | Hearthwick |  |
 | prop-ladle | 72×120 | 1 | frames | Cold Works | **by hand**  |
 | prop-lamp-glasses | 64×34 | 1 | frames | Glass Hollow | **by hand**  |
 | prop-lamps-hung | 92×34 | 1 | frames | First Frost, Long Drip, Cold Works, Keeper's House, 2 more | **by hand**  |
 | prop-lamps-hung-bare | 92×34 | 1 | frames | Undercroft | **by hand**  |
-| prop-lantern | 16×24 | 1 | frames | Long Drip, Lamp Road, The Long Watch | **by hand**  |
+| prop-lantern | 16×24 | 1 | frames | Long Drip, Lamp Road, Hearthwick, The Long Watch | **by hand**  |
 | prop-lantern-bare | 16×24 | 1 | frames | Lake Bed | **by hand**  |
 | prop-logs | 70×40 | 1 | frames | First Frost, Icebound Mill, Hearthwick, The Long Watch, 1 more | **by hand**  |
 | prop-long-table | 132×26 | 1 | frames | Cold Works, Hearthwick | **by hand**  |
 | prop-long-table-bare | 132×26 | 1 | frames | Undercroft | **by hand**  |
 | prop-lookout-down | 121×86 | 1 | shape |  | **by hand**  |
 | prop-lookout-down-bare | 121×86 | 1 | frames | Where It Lay |  |
+| prop-loom | 56×56 | 1 | frames | Hearthwick |  |
 | prop-milestone | 20×24 | 1 | frames | First Frost, Lamp Road | **by hand**  |
 | prop-milestone-bare | 20×24 | 1 | frames | Where It Lay | **by hand**  |
 | prop-old-nets | 48×20 | 1 | frames | Icebound Mill, Lake Bed | **by hand**  |
@@ -276,9 +281,10 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-snapped-ladder | 28×66 | 1 | frames | Bell Wood | **by hand**  |
 | prop-spyglass | 34×34 | 1 | size | The Long Watch | **by hand** it falls, and lands |
 | prop-spyglass-down | 38×24 | 1 | size | Where It Lay | **by hand** it falls, and lands |
-| prop-stool | 16×14 | 1 | frames | First Frost, Long Drip, Cold Works, Keeper's House, 4 more | **by hand**  |
+| prop-stool | 16×14 | 1 | frames | First Frost, Long Drip, Cold Works, Keeper's House, 5 more | **by hand**  |
 | prop-stool-bare | 16×14 | 1 | frames | Undercroft, Where It Lay | **by hand**  |
 | prop-stove | 38×86 | 1 | frames | Hearthwick, Schoolhouse | **by hand** the fire is put in its mouth |
+| prop-string-wall | 112×14 | 1 | frames | Hearthwick |  |
 | prop-stump | 26×16 | 1 | frames | First Frost, The Crossing, Keeper's House, Lamp Road, 5 more | **by hand**  |
 | prop-stump-bare | 26×16 | 1 | frames | Where It Lay | **by hand**  |
 | prop-table | 56×26 | 1 | frames | First Frost, The Last Hearth, Keeper's House, Hearthwick, 2 more | **by hand**  |
@@ -286,6 +292,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-tally-bare | 58×34 | 1 | frames | Undercroft | **by hand**  |
 | prop-tied-oars | 29×58 | 1 | frames | Lake Bed | **by hand**  |
 | prop-tower-hut | 150×156 | 1 | frames | The Long Watch | **by hand**  |
+| prop-toys | 64×34 | 1 | frames | Hearthwick |  |
 | prop-tree-green | 236×106 | 1 | shape |  |  |
 | prop-tree-green-bare | 236×106 | 1 | frames | Where It Lay | **by hand**  |
 | prop-trunk | 36×22 | 1 | frames | First Frost, Icebound Mill, Keeper's House, Lamp Road, 5 more | **by hand**  |
@@ -479,6 +486,15 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | loose-end-4 | 20×64 | 1 | frames | The Gorge | **by hand**  |
 | loose-end-5 | 20×80 | 1 | frames | The Gorge | **by hand**  |
 | map-hearth | 16×16 | 1 | frames | Hearthwick, the map page | **by hand**  |
+| map-room-11-0 | 27×8 | 1 | frames | the map page |  |
+| map-room-11-1 | 26×16 | 1 | frames | the map page |  |
+| map-room-11-2 | 30×7 | 1 | frames | the map page |  |
+| map-room-11-3 | 24×16 | 1 | frames | the map page |  |
+| map-room-11-4 | 26×8 | 1 | frames | the map page |  |
+| map-room-11-5 | 22×10 | 1 | frames | the map page |  |
+| map-room-11-6 | 19×26 | 1 | frames | the map page |  |
+| map-room-11-7 | 23×9 | 1 | frames | the map page |  |
+| map-room-11-8 | 16×5 | 1 | frames | the map page |  |
 | map-room-9-0 | 41×15 | 1 | frames | the map page |  |
 | map-room-9-1 | 36×6 | 1 | frames | the map page |  |
 | map-room-9-2 | 22×21 | 1 | frames | the map page |  |

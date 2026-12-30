@@ -91,3 +91,45 @@ script Walls {
         wall.transform.position.y = y;
     }
 }
+
+// Somebody is on the other side of the wall. They heard the hare go by, and knock, and
+// wait to be answered; a flare is an answer. When that has been done, they do not again.
+script Knock {
+    var times: number = 0.0;
+    var due: number = -1.0;
+    var left: number = 0.0;
+    var flares: number = 0.0;
+
+    fn start() { this.flares = Run.flares; }
+
+    fn knocks(loud: number) {
+        Audio.play("audio/thud.wav", loud);
+        Effects.emit(this.entity, 5.0);
+    }
+
+    fn update(dt: number) {
+        let p = this.transform.position;
+        let near = !Run.out && abs(Run.x - p.x) < 4.0 && abs(Run.y - p.y) < 3.0;
+        let flared = Run.flares != this.flares;
+        this.flares = Run.flares;
+        if this.due >= 0.0 {
+            this.due -= dt;
+            if this.due >= 0.0 { return; }
+            knocks(0.3 + 0.08 * this.times);
+            this.left -= 1.0;
+            if this.left > 0.0 { this.due = 0.42; }
+            return;
+        }
+        if !near || this.times >= 3.0 { return; }
+        // Once it has gone by, and they are behind it; or it has said something.
+        if this.times > 0.0 && flared {
+            this.times = 3.0;
+            this.left = 1.0;
+            this.due = 1.6;
+        } else if this.times < 2.0 && abs(Run.x - p.x) > 1.6 && (p.x - Run.x) * Run.facing < 0.0 {
+            this.times += 1.0;
+            this.left = 3.0;
+            this.due = 0.5;
+        }
+    }
+}

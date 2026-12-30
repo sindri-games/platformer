@@ -5,7 +5,7 @@ keeper from start: 47,16 12,27 gift 51,38 87,41 exit:road
 road from keeper: 58,12 98,11 124,12 gift 194,8 235,8 238,25 278,31 306,39 338,47 exit:bells
 bells from road: gift 70,38 110,46 155,24 exit:school
 school from bells: 38,30 exit:wick
-wick from school: 61,20 gift:0 50,42 81,29 gift:1 120,18 128,29 gift:2 154,66 164,34 207,34 exit:still
+wick from school: 61,20 gift:0 48,11 66,11 72,3 100,3 90,18 gift:1 120,18 98,29 126,29 131,18 137,21 148,24 gift:2 154,66 164,34 207,34 exit:still
 still from wick: 8,10 60,10 68,19 86,4 137,13 188,14 exit:mill
 mill from still: 8,5 9,14 9,26 86,32 exit:watch
 watch from mill: 45,20 48,29 36,36 25,41 50,49 51,56 56,63 48,68 33,74 21,79 42,89 63,96 86,96
@@ -44,7 +44,7 @@ lakebed from still with dash: 88,15 hearth exit:still
 lakebed from still with dash claws spark coat: 88,15 hearth exit:drip
 still from lakebed with dash claws spark coat: 86,4 exit:mill
 // Up everything that was looked at from below.
-wick from undercroft with dash claws: 164,34
+wick from undercroft with dash claws: gift:6 164,34
 bells from road with dash claws spark coat: 104,64
 lay from frost with dash claws spark: 186,28
 watch from mill with dash claws: 20,40 63,96
@@ -78,7 +78,7 @@ crossing from frost with dash claws great: 52,7
 drip from hollow with dash claws spark great: 4,61
 // Oil: in the hut, down the well, and under the boat.
 road from keeper with dash claws spark blue: 280,27 gift:1 280,27 exit:bells
-wick from school with dash claws great: gift:5 164,34
+wick from school with dash claws great lit: 104,29 gift:5 164,34
 still from wick with dash: gift:0 exit:wick
 // Where a flame has been in, and lit the lamp behind the door.
 wick from school with dash claws wicks: gift:4 50,42 81,29
@@ -121,3 +121,5 @@ keeper from road with dash claws spark hook burrow: 42,3 28,1 25,1 42,3 71,34
 road from keeper with dash: 198,2 226,2 235,8 317,13 308,2 339,9 339,21 339,30
 // And up on the hill at last, with something to hold on by.
 road from keeper with dash claws: 124,12 168,24 177,40 205,24 214,20 224,24
+// The cellars of Hearthwick, for whatever is not on the way; and up under the roof of the school.
+wick from school with dash claws: 37,11 13,14 22,3 46,3 72,3 84,29 101,43 107,39

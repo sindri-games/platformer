@@ -262,6 +262,8 @@ def about(level):
                                                    size=0.4, size_end=1.5, layer=-2, colors=[[0.62, 0.66, 0.8, 0], [0.62, 0.68, 0.82, 0.3], [0.6, 0.68, 0.85, 0]]), x + 12, y + 14))
     for i, (x, y, wide) in enumerate(level.sifts):
         out.append(thing(f"sift-{i}", {**script("alive", "Sheds", up=0), **flecks("speck-puff", max=60, lifetime=1.6, speed=0.4, direction=270, spread=30, shape="box", shape_size=[wide, 0.2], gravity=[0, -6], drag=0.3, size=0.2, size_end=0.1, colors=DUST)}, x, y))
+    for i, (x, y) in enumerate(level.knocks):
+        out.append(thing(f"knock-{i}", {**script("rooms", "Knock"), **flecks("speck-puff", max=30, lifetime=0.9, speed=0.6, direction=270, spread=60, shape="box", shape_size=[1.4, 1.2], gravity=[0, -6], size=0.14, size_end=0.06, colors=DUST)}, x, y + 1.6))
     if level.rests:
         out += at_rest(*level.rests)
     if level.region == "village":

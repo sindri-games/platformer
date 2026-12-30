@@ -542,11 +542,11 @@ def bell(big=False):
     return p.done()
 
 
-def ladder():
-    p = Pen(16, 176)
-    p.rect(1, 0, 3, 176, WOOD_["m"])
-    p.rect(12, 0, 3, 176, WOOD_["m"])
-    for y in range(6, 174, 9):
+def ladder(tall=176):
+    p = Pen(16, tall)
+    p.rect(1, 0, 3, tall, WOOD_["m"])
+    p.rect(12, 0, 3, tall, WOOD_["m"])
+    for y in range(6, tall - 2, 9):
         if y % 45 != 6 or y < 20:
             p.rect(3, y, 10, 2, WOOD_["l"])
     return p.done()
@@ -1254,6 +1254,115 @@ def tally():
     return p.done(None)
 
 
+def apples():
+    """Trays of them, each in its paper."""
+    p = Pen(60, 44)
+    for x in (0, 56):
+        p.rect(x, 0, 4, 44, WOOD_["m"])
+        p.rect(x, 0, 1, 44, WOOD_["l"])
+    paper = (rgb("b9b3a6"), rgb("938d8a"), rgb("d8d1bd"))
+    for i, y in enumerate((4, 17, 30)):
+        p.beam(0, y, 60, 3)
+        for k, x in enumerate(range(7, 54, 7)):
+            if (k * 5 + i * 3) % 11 == 4:
+                continue
+            p.oval(x, y + 5, 3, 2, paper[(k + i) % 2])
+            p.rect(x - 1, y + 7, 2, 1, paper[2])
+            p.rect(x - 2, y + 5, 1, 1, paper[2])
+    p.oval(28, 22, 3, 2, rgb("a8433c"))  # and the one that was opened
+    p.rect(29, 23, 2, 2, rgb("e8dcb4"))
+    return p.done()
+
+
+def string_wall():
+    """A cord along the wall, through a nail here and there, with a knot where a door is."""
+    p = Pen(112, 14)
+    cord = rgb("8f7f6a")
+    for x in range(112):
+        up = 9 - round(5 * (1 - ((x % 28 - 14) / 14) ** 2))
+        p.rect(x, up, 1, 1, cord)
+    for x in range(0, 112, 28):
+        p.rect(x, 8, 2, 3, IRON["l"])
+    p.rect(69, 3, 3, 3, rgb("b5a282"))
+    p.rect(70, 0, 1, 3, cord)
+    return p.done(None)
+
+
+def bricked():
+    """A doorway, once: bricked up, and the mortar has run out on the wrong side."""
+    p = Pen(46, 60)
+    p.beam(0, 0, 5, 58)
+    p.beam(41, 0, 5, 58)
+    p.beam(0, 54, 46, 6)
+    brick(p, 5, 41, 0, 54)
+    for x, y, w in ((9, 47, 5), (21, 41, 7), (30, 29, 5), (11, 23, 6), (24, 17, 4), (33, 47, 4)):
+        p.rect(x, y, w, 1, rgb("a89a94"))
+        p.rect(x + 1, y - 2, 2, 2, rgb("a89a94"))
+    return p.done()
+
+
+def loom():
+    """With a cloth in it, all but the last row."""
+    p = Pen(56, 56)
+    for x in (2, 48):
+        p.rect(x, 0, 5, 54, WOOD_["m"])
+        p.rect(x, 0, 1, 54, WOOD_["l"])
+    for y in (48, 34, 8):
+        p.beam(0, y, 56, 4)
+    for x in range(9, 47, 2):
+        p.rect(x, 12, 1, 36, rgb("8d93b3"))
+    for y in range(12, 28):
+        for x in range(9, 47):
+            p.rect(x, y, 1, 1, rgb("a8433c") if (y // 3 + x // 6) % 3 == 0 else rgb("d8d1bd") if y % 5 == 0 else rgb("56618f"))
+    p.rect(9, 28, 23, 1, rgb("d8d1bd"))
+    p.rect(30, 27, 7, 2, WOOD_["h"])
+    p.beam(14, 0, 28, 3)
+    p.rect(18, 3, 3, 5, WOOD_["d"])
+    p.rect(36, 3, 3, 5, WOOD_["d"])
+    return p.done()
+
+
+def clocks():
+    """Four on a wall, none of them alike, and all of them right about one thing."""
+    p = Pen(66, 40)
+    for x, y, r, case in ((10, 26, 8, 0), (30, 14, 6, 1), (44, 30, 7, 2), (58, 12, 7, 0)):
+        k = (WOOD_["m"], WOOD_["d"], BRASS["m"])[case]
+        if case == 0:
+            p.rect(x - 7, y - 14, 14, 10, k)
+            p.rect(x - 4, y - 12, 8, 7, rgb("0c0a16"))
+            p.rect(x, y - 11, 1, 5, BRASS["l"])
+        p.oval(x, y, r, r, k)
+        p.oval(x, y, r - 2, r - 2, rgb("cfc8b4"))
+        a = 5.35 / 12 * 6.283  # twenty past five
+        p.line(x, y, round(x + math.sin(a) * (r - 4)), round(y + math.cos(a) * (r - 4)), rgb("2a2438"))
+        b = 20 / 60 * 6.283
+        p.line(x, y, round(x + math.sin(b) * (r - 3)), round(y + math.cos(b) * (r - 3)), rgb("2a2438"))
+    return p.done()
+
+
+def toys():
+    """A box of them, and those that would not go in it."""
+    p = Pen(64, 34)
+    p.beam(4, 0, 30, 14)
+    p.rect(4, 13, 30, 2, WOOD_["h"])
+    p.oval(12, 18, 4, 4, rgb("8a5a48"))  # a bear, by its head
+    p.rect(8, 21, 2, 2, rgb("8a5a48"))
+    p.rect(14, 21, 2, 2, rgb("8a5a48"))
+    p.rect(11, 18, 1, 1, rgb("141022"))
+    p.rect(14, 18, 1, 1, rgb("141022"))
+    p.line(24, 14, 30, 26, WOOD_["l"], 2)  # a sword
+    p.line(23, 18, 28, 16, WOOD_["l"], 1)
+    p.rect(40, 5, 14, 4, rgb("7f86a6"))  # and a hare on wheels
+    p.rect(51, 8, 4, 5, rgb("7f86a6"))
+    p.rect(52, 13, 1, 5, rgb("a5abc8"))
+    p.rect(54, 13, 1, 5, rgb("a5abc8"))
+    p.rect(53, 11, 1, 1, rgb("141022"))
+    for x in (42, 52):
+        p.oval(x, 2, 2, 2, rgb("a8433c"))
+    p.line(56, 7, 63, 1, rgb("8f7f6a"))
+    return p.done()
+
+
 def den_drawing():
     """Three children and what they made, hand in hand, as high as a child gets on a wall."""
     p = Pen(52, 30)
@@ -1539,6 +1648,7 @@ SCENERY = {  # what it is drawn by, and the layer it stands on unless told other
     "shelves": (shelves, -4), "desk": (desk, -3), "blackboard": (blackboard, -4), "stove": (stove, -4), "coats": (coats, -4),
     "great-bell": (lambda: bell(True), -3), "beacon": (beacon, -3), "well": (well, -2), "long-table": (long_table, -3),
     "banners": (banners, -4), "tower-hut": (tower_hut, -5), "spyglass": (spyglass, -2), "spyglass-down": (spyglass_down, -2), "wreck": (wreck, -1), "tally": (tally, -5), "scratches": (scratches, -4), "den-drawing": (den_drawing, -5), "den-cups": (den_cups, -3),
+    "apples": (apples, -4), "bricked": (bricked, -5), "ladder-short": (lambda: ladder(78), -3), "string-wall": (string_wall, -5), "loom": (loom, -4), "clocks": (clocks, -5), "toys": (toys, -3),
     "coal-heap": (coal_heap, -2), "ash": (ash, -2), "buckets": (buckets, -3), "hare-box": (hare_box, -2), "gauges": (gauges, -4), "ladle": (ladle, -4), "boiler": (boiler, -6), "cards": (cards, -4),
     "pine-snapped": (pine_snapped, -2), "pine-snapped-tall": (lambda: pine_snapped(96, 32), -3), "pine-felled": (pine_felled, -1), "pine-lean": (lambda: turned(pine_whole(), -21, 0.94), -3), "pine-whole": (pine_whole, -4),
     "heave-0": (lambda: heave(76, 52, 41), -1), "heave-1": (lambda: heave(112, 78, 42), -1), "lookout-down": (lambda: turned(hut(), 31, 0.8), -2), "beacon-down": (lambda: turned(beacon(), -104), -1),

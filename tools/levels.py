@@ -68,7 +68,8 @@ mountain has stood, each FROM TO Y, trodden down to ice.
     toll X Y                                the great bell, and what answers it
     fire X Y HOUSE                          a household's hearth, to be lit
     door X Y WIDTH HEIGHT BY                a gate that opens when the `fires` of the village are lit, or its
-                                            `hearth`, or all `seven` great ones, or the area's `stove`, or a `wick`; what
+                                            `hearth`, or all `seven` great ones, or the area's `stove`, or a `wick`, or for `house1` that
+                                            household's fire, which its door was frozen for the want of; what
                                             it is made of, and why it opens, is in tools/gates.py. One with a `keyhole` lets a flame by
     bars X Y WIDTH HEIGHT KIND              iron that never opens, and that a dash goes through once it is only flame: a `grate`, across a way or
                                             let into a floor, the bars of a `window`, or a `stove` with its door shut
@@ -120,6 +121,7 @@ mountain has stood, each FROM TO Y, trodden down to ice.
     smoke X Y FLAG                          from a chimney's top, once FLAG has been saved
     wheel X Y FLAG HX HY                    the mill's wheel, by its middle, and its house; it goes round again after FLAG
     kiln X Y                                a charcoal burners' stack, still going under its earth
+    knock X Y                               a wall with somebody behind it, by the foot of it; as near as that, and three times
     sift X Y WIDTH                          where something comes down off the roof whenever the mountain takes a step
     rests X Y                               the mountain, by the middle of its head, once all seven fires are lit
 
@@ -233,6 +235,7 @@ class Level:
     rests: tuple = None
     kilns: list = field(default_factory=list)
     sifts: list = field(default_factory=list)
+    knocks: list = field(default_factory=list)
     dog: dict = None
     snowman: dict = None
     digger: dict = None
@@ -639,6 +642,8 @@ def standing(level, words):
         level.wheels.append(dict(at=num(0, 1), when=rest[2], house=num(3, 4)))
     elif kind == "kiln":
         level.kilns.append(num(0, 1))
+    elif kind == "knock":
+        level.knocks.append(num(0, 1))
     elif kind == "sift":
         level.sifts.append(num(0, 1, 2))
     elif kind == "rests":
@@ -743,6 +748,6 @@ def for_the_solver(level):
         slabs=level.slabs, springs=level.springs, coals=level.coals, hooks=[(x, y) for x, y, _ in level.swings], mended=level.mended, foes=level.foes, lamps=level.moth_lamps, draughts=level.draughts, breaths=level.breaths,
         exits=[dict(side=e["side"], low=e["low"], high=e["high"], to=e["to"], arrive=arrival(level, e)) for e in level.exits],
         gifts=[(g["x"], g["y"]) for g in level.gifts] + [(k["x"], k["y"] + 0.5) for k in level.keepsakes] + [(x, y + 0.5) for x, y in level.oils],
-        fires=[(f["x"], f["y"]) for f in level.fires], doors=[(d["box"], ["fires", "hearth", "seven"].index("fires" if d["by"] == "stove" else d["by"])) for d in level.doors if d["by"] != "wick"],
+        fires=[(f["x"], f["y"]) for f in level.fires], doors=[(d["box"], 2 + int(d["by"][5:]) if d["by"].startswith("house") else ["fires", "hearth", "seven"].index("fires" if d["by"] == "stove" else d["by"])) for d in level.doors if d["by"] != "wick"],
         within=[d["box"] for d in level.doors if d["by"] == "wick"], bars=[b["box"] for b in level.bars], old=[o["box"] for o in level.old], sighs=level.sighs, streams=level.streams, dreams=[dict(zip(("from", "to", "speed"), d)) for d in level.dreams], quilted=level.quilted, stoked=[(x - w / 2, y, w, h) for x, y, w, h in level.stoked],
     )

@@ -172,6 +172,7 @@ class Looks(unittest.TestCase):
 OFF_THE_FLOOR = {
     "banners", "beacon-down", "blackboard", "cards", "chalk-home", "coats", "cold-lantern", "dog-claws", "great-bell", "heave-0", "heave-1", "ladder", "ladle", "lamps-hung", "lookout-down", "pegs", "pots",
     "roots-0", "roots-1", "scratches", "shared-pot", "snapped-ladder", "tally", "trunk-great", "walkway-remains", "washing", "window-lamp",
+    "clocks", "ladder-short", "string-wall",
 }  # fmt: skip
 UNDER_THE_ICE = {"ice-lamp", "plank-posts"}
 
