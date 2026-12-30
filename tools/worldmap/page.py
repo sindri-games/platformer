@@ -20,7 +20,7 @@ TEXT={
 "keeper":("Where it starts. She held a little hare up to her last fire, and it climbed in.","Under it is a burrow, shut with loose earth. The attic is still to come."),
 "road":("The road the lamplighter walked every night. The bridge in the middle is broken.","Look over the edge of the bridge and you see the Gorge, long before you can go down."),
 "gorge":("Under the broken bridge. The only underground place with a crack of sky over it.","Its stream was made by Where It Lay's melt, and runs all the way to the sea."),
-"bells":("A wood where nobody has rung for years. The trees hang full of small bells.","Its roots are the roof of the Buried Wood. Ring a bell up here and one answers from below."),
+"bells":("A wood where nobody has rung for years. The trees hang full of small bells, and one tree is big enough to live in.","Its roots are the roof of the Buried Wood. Ring a bell up here and one answers from below."),
 "school":("On the hill between the wood and the village. The children went to the sea. Their coats are still at their desks, playing the game she taught them, because nobody told them it was over.","Somebody in there is counting, until you set a foot on the steps."),
 "wick":("The village. Forty homes, three hearths, and everybody asleep in one room underneath.","Every house is frozen shut until there is a fire in it. In by the chimney, down through the cellars, and up in somebody else's."),
 "still":("The lake the village skated on. Lower than the mill, so the stream ends here.","There is one thin place in the middle."),

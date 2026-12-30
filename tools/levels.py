@@ -58,6 +58,7 @@ mountain has stood, each FROM TO Y, trodden down to ice.
     sign X Y ACTION TEXT                    a hint; ACTION picks its key names
     room X Y WIDTH HEIGHT                   the inside of a house, seen as if cut open
     hollow X Y WIDTH HEIGHT                 the same, but only rock behind it
+    bole X Y WIDTH HEIGHT                   a tree so big that there is room in it: the ground in there is bark, and what is hollow is wood
     scenery KIND X Y [LAYER]                a picture standing at X, Y
     lamp X Y [fails]                        a dead street lamp, lit in passing; one that `fails` goes out again once, behind the hare
     shade KIND X Y FACING [HOUSE] [then:KIND]
@@ -206,6 +207,7 @@ class Level:
     deep: list = field(default_factory=list)
     rooms: list = field(default_factory=list)
     hollows: list = field(default_factory=list)
+    boles: list = field(default_factory=list)
     scenery: list = field(default_factory=list)
     lamps: list = field(default_factory=list)
     fails: list = field(default_factory=list)
@@ -525,6 +527,8 @@ def standing(level, words):
         level.rooms.append(tuple(map(int, rest)))
     elif kind == "hollow":
         level.hollows.append(tuple(map(int, rest)))
+    elif kind == "bole":
+        level.boles.append(tuple(map(int, rest)))
     elif kind == "scenery":
         level.scenery.append(dict(kind=rest[0], x=float(rest[1]), y=float(rest[2]), layer=int(rest[3]) if len(rest) > 3 else None))
     elif kind == "lamp":

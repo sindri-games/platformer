@@ -59,7 +59,7 @@ be made deeper is in [bigger.md](bigger.md). Take a thing out of here once it is
 1. Hear how the cellars play as rooms, and how Hearthwick does.
 2. More that happens behind the hare on the Lamp Road, or because of it: there is one lamp
    that goes dark, once, when it is not looked at.
-3. The Bell Wood, as in `bigger.md`.
+3. What `bigger.md` has after those four.
 
 ## New places
 

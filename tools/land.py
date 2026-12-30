@@ -88,7 +88,7 @@ def ground(level):
         run = np.where(any_solid[y], np.where(open_above, 0, np.minimum(run + 1, 999)), 999)
         below[y] = run
     indoors = np.zeros((H, W), dtype=bool)
-    for x, y, w, h in level.rooms:
+    for x, y, w, h in level.rooms + [r for r in level.hollows if in_a_bole(level, *r[:2])]:
         indoors[(level.height - y - h) * TILE : (level.height - y) * TILE + 2, x * TILE : (x + w) * TILE] = True
     lies = look.get("lies", SNOW)
     thick = 11 + smooth_noise(rng, W, 26) * 13 + smooth_noise(rng, W, 7) * 5
@@ -166,6 +166,7 @@ def ground(level):
         thorns(image, normal, level)
     elif not hand.icicles(image, kit, level.rows):
         spikes(image, normal, level)
+    bark(image, normal, level, any_solid & ~snowy & ~capped, depth, dither)
     frozen_fall(image, normal, big(np.array([[ch == "|" for ch in row] for row in level.rows])) & earth, any_solid, look.get("runs"))
     normal[..., 2] = np.sqrt(np.clip(1 - normal[..., 0] ** 2 - normal[..., 1] ** 2, 0.1, 1))
     bumps = blank(W, H)
@@ -360,7 +361,7 @@ def turn(images, draw, level, meets):
         return [(x0 - left, y0 - foot, x1 - x0, y1 - y0) for x0, y0, x1, y1 in cut if x1 > x0 and y1 > y0]
 
     rows = [row[left:right] for row in level.rows[top:bottom]]
-    others = draw(replace(level, region=meets["region"], keys={"name": level.name, "region": meets["region"], "ground": meets["ground"]}, rows=rows, rooms=moved(level.rooms), hollows=moved(level.hollows), exits=[], meets=[], hazards=[]))
+    others = draw(replace(level, region=meets["region"], keys={"name": level.name, "region": meets["region"], "ground": meets["ground"]}, rows=rows, rooms=moved(level.rooms), hollows=moved(level.hollows), boles=[], exits=[], meets=[], hazards=[]))
     over = between(level, meets)
     up = level.height - b - h  # the box's top row
     for image, other in zip(images, others):
@@ -418,6 +419,59 @@ def overhang(image, solid, indoors, thick, rng, lies):
 
 # --- Inside ---------------------------------------------------------------
 
+BARK = ramp("0c1119", "141d2b", "1e2c3c", "2b3f50", "3d5767", "587784")
+HEARTWOOD = ramp("120d18", "1b1420", "261b28", "332430", "43303a")
+
+
+def in_a_bole(level, x, y):
+    return any(a <= x < a + c and b <= y < b + d for a, b, c, d in level.boles)
+
+
+def bark(image, normal, level, there, depth, dither):
+    """The ground of a tree that is big enough to go into: ridges, going up."""
+    H, W = there.shape
+    for i, (x, y, w, h) in enumerate(level.boles):
+        rng = np.random.default_rng(LOOKS[level.region]["seed"] + 300 + i)
+        ys, xs = np.mgrid[(level.height - y - h) * TILE : (level.height - y) * TILE, x * TILE : (x + w) * TILE]
+        cut = np.s_[ys[0, 0] : ys[-1, 0] + 1, xs[0, 0] : xs[0, -1] + 1]
+        ridges, plates = smooth_noise(rng, 2048, 5), smooth_noise(rng, 2048, 13)
+        # They lean this way and that, and part round where a bough was.
+        at = xs + np.sin(ys * 0.021 + xs * 0.012) * 9 + np.sin(ys * 0.0071 + 2) * 14
+        rough = (at * 2.1 + np.sin(ys * 0.11) * 1.5).astype(int) % 2048
+        tone = 0.5 + ridges[rough] * 2.5 + plates[at.astype(int) % 2048] * 1.7
+        lit = np.abs((xs - xs[0, 0]) / (w * TILE) - 0.3)
+        tone += 0.3 - lit * 1.7 + dither[cut] * 0.35
+        for k in range(h // 9):
+            cx, cy = rng.integers(20, w * TILE - 20) + x * TILE, ys[0, 0] + (k + 0.5) * 9 * TILE + rng.integers(-30, 30)
+            far = np.hypot((at - cx) / 9, (ys - cy) / 14)
+            tone = np.where(far < 1, 0.6 + (far > 0.55) * 1.6, np.where(far < 1.35, 3.6 + dither[cut], tone))
+        tone = np.where(depth[cut] <= 1, 0.4, np.where(depth[cut] <= 3, tone + 0.9, tone))
+        mask = there[cut]
+        image[cut][mask, :3] = BARK[np.clip(np.floor(tone), 0, 5).astype(int)][mask]
+        image[cut][mask, 3] = 255
+        slope = np.gradient(plates)[at.astype(int) % 2048]
+        normal[cut][mask] = np.stack([np.clip(-slope * 4, -0.5, 0.5), np.zeros_like(slope), np.zeros_like(slope)], -1)[mask]
+
+
+def heartwood(level, x, y, w, h):
+    """What is behind whoever is inside one."""
+    rng = np.random.default_rng(LOOKS[level.region]["seed"] + 400)
+    ys, xs = np.mgrid[(level.height - y - h) * TILE : (level.height - y) * TILE, x * TILE : (x + w) * TILE]
+    grain, wide = smooth_noise(rng, 2048, 4), smooth_noise(rng, 2048, 19)
+    at = xs + np.sin(ys * 0.017 + xs * 0.03) * 6
+    # Round, being the inside of something round.
+    x0, x1 = next((a * TILE, (a + b) * TILE) for a, _, b, _ in level.boles if a <= x < a + b)
+    round_ = 1 - np.abs((xs - (x0 + x1) / 2) / (x1 - x0) * 2) ** 2
+    tone = 0.1 + grain[(at * 1.7).astype(int) % 2048] * 1.6 + wide[at.astype(int) % 2048] * 1.5 + round_ * 1.3 + (BAYER[ys % 4, xs % 4] - 0.5) * 0.4
+    # Hollowed out by hand: short cuts, one under the other.
+    cuts = np.random.default_rng(x * 7 + y)
+    for _ in range(w * h // 5):
+        cx, cy, long_ = cuts.integers(0, w * TILE), cuts.integers(0, h * TILE), cuts.integers(4, 11)
+        tone[cy : cy + 1, cx : cx + long_] -= 1.3
+        tone[cy + 1 : cy + 2, cx : cx + long_] += 0.7
+    return HEARTWOOD[np.clip(np.floor(tone), 0, 4).astype(int)]
+
+
 PAPERS = [("4b3a4a", "5c4757", "392c3b"), ("3d4560", "4a5474", "2f364d"), ("51433b", "635248", "3e332f"), ("3c4a4c", "495b5c", "2e393c"), ("463d5c", "54496e", "363049")]
 
 
@@ -443,6 +497,8 @@ def hollows(level):
             # Laid by the world, and not by the hole: two that meet are one wall.
             down, along = ys + (level.height - y - h) * TILE, xs + x * TILE
             there[...] = back.image[down % back.image.shape[0], along % back.image.shape[1]]
+        if in_a_bole(level, x, y):
+            there[..., :3], there[..., 3] = heartwood(level, x, y, w, h), 255
         # Where it opens on the night it has been broken off, not cut.
         for side, step in ((-1, x - 1), (1, x + w)):
             if not 0 <= step < level.width:
@@ -1060,7 +1116,7 @@ def heave(level):
     """A piece of the mountain's back that comes up as it breathes, of the same stuff as the ground there."""
     wide, tall = HEAVE
     rows = [" " * (wide + 8)] * 4 + ["    " + "#" * wide + "    "] * (tall + 4)
-    ground_, _ = ground(replace(level, slug="heave", rows=rows, keys={"name": level.name, "region": level.region}, hazards=[], exits=[], meets=[], rooms=[], hollows=[]))
+    ground_, _ = ground(replace(level, slug="heave", rows=rows, keys={"name": level.name, "region": level.region}, hazards=[], exits=[], meets=[], rooms=[], hollows=[], boles=[]))
     return ground_[3 * TILE : (4 + tall) * TILE, 4 * TILE : (4 + wide) * TILE]
 
 
@@ -1203,7 +1259,7 @@ def shallow(level):
         x, y, w, h = c["box"]
         top = level.height - 1 - round(y + h)
         thin = [any(level.rows[top - up][at] not in "#%|" and not in_one(at, y + h + up) for up in range(3)) for at in range(math.floor(x), math.ceil(x + w))]
-        if sum(thin) * 2 > len(thin):
+        if sum(thin) * 2 > len(thin) or in_a_bole(level, x, y):
             out.append(i)
     return out
 
@@ -1215,7 +1271,7 @@ def lids(level):
         x, y, w, h = (round(v) for v in level.chambers[i]["box"])
         rows = [list(row) for row in level.rows]
         for up in range(y, y + h):
-            rows[level.height - 1 - up][x : x + w] = "#" * w
+            rows[level.height - 1 - up][x : x + w] = "%#"[not in_a_bole(level, x, y)] * w
         image, bumps = ground(replace(level, rows=["".join(row) for row in rows]))
         for r, row in enumerate(rows):  # whoever is by the way in is not behind it
             for at in (x - 1, x + w):
