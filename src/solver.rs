@@ -510,6 +510,8 @@ impl Visit {
                 let key = format!("wick_{}_{i}", level.number);
                 run.saved_before(&[(key.as_str(), SaveValue::Flag(true))]);
             }
+            let key = format!("bowls_{}", level.number);
+            run.saved_before(&[(key.as_str(), SaveValue::Flag(true))]);
         }
         Ok(run)
     }

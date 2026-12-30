@@ -35,7 +35,7 @@ remembers.
 
 ## A world that opens
 
-Nineteen places join up into one, from the rooftops of a buried village to the
+Twenty places join up into one, from the rooftops of a buried village to the
 drowned halls far below it. Paths you could not take become ways through: a dash of
 heat that goes through ice, claws for bare walls, a hook for whatever once held a
 lamp, a child's tin spade. Behind every one of them is somewhere you had already seen, and wondered about.
@@ -58,11 +58,11 @@ music and its own reason. You have to work out what it wants before you can give
 
 ## What is in it
 
-- **One connected world** of nineteen places, and no level select
+- **One connected world** of twenty places, and no level select
 - **Movement that does what you meant**, from the first jump to the last climb
 - **Nine things to find** that change how you move, and where you can go
 - **Nine boss fights**, and a good many smaller creatures with habits of their own
-- **Sixty-three hearts, sixteen keepsakes** and more hidden rooms than anyone will tell you about
+- **Sixty-six hearts, sixteen keepsakes** and more hidden rooms than anyone will tell you about
 - **Dying is not the end of it.** When the hare goes out, you are the fire
 - **A story with no cutscenes to sit through**, told by what was left behind
 - **Its own music**: one lullaby, and what each place still remembers of it

@@ -15,7 +15,7 @@ document.getElementById('yes').onclick=async e=>{const b=e.target;b.disabled=tru
 """
 sys.path.insert(0,sys.path[0]); from areas import A
 P=sys.path[0]; sys.path.insert(1,P+"/.."); import levels; C={a.slug:dict(hearts=len(a.hearts)) for a in levels.every()}; COL=json.load(open(P+"/col.json"))
-SLUG=dict(keeper="keeper",road="road",gorge="gorge",bells="bells",wick="wick",still="still",mill="mill",watch="watch",lay="lay",frost="frost",crossing="crossing",peak="peak",undercroft="undercroft",drip="drip",hollow="hollow",works="works",lakebed="lakebed",school="school",buried="buried")
+SLUG=dict(keeper="keeper",road="road",gorge="gorge",bells="bells",wick="wick",still="still",mill="mill",watch="watch",lay="lay",frost="frost",crossing="crossing",peak="peak",undercroft="undercroft",drip="drip",hollow="hollow",works="works",lakebed="lakebed",school="school",buried="buried",core="core")
 TEXT={
 "keeper":("Where it starts. She held a little hare up to her last fire, and it climbed in.","Under it is a burrow, shut with loose earth. The attic is still to come."),
 "road":("The road the lamplighter walked every night. The bridge in the middle is broken.","Look over the edge of the bridge and you see the Gorge, long before you can go down."),
@@ -28,7 +28,7 @@ TEXT={
 "glass":("Built on top of the Works' pipes, for the warmth. The only green place left, and it is going.","Warm air through a grating, and leaves blown down into the Works."),
 "watch":("Built to watch the mountain. You can see every place you have been from here.","The telescope will show hidden places you have not found."),
 "lay":("The hollow where the mountain slept for a hundred years: its ribs, and the nest it lay curled up in, with everything it kept. The ground still breathes.","The last of its breath is shut in behind ice, up by the way to First Frost. Let it out with the dash, and it carries you home over all of it."),
-"core":("Still to come. Where the fire the mountain once had went out of, and is not out. Everything is the other way round: too much fire is what puts you out.","A long fall from the nest where it slept: snow, then dripping rock, then glowing cracks."),
+"core":("What the mountain slept curled up round. Everything is the other way round: your lantern fills by itself, and too much fire is what hurts you. Throw it away, or rest where it is cold.","Under the old ice in the nest. Three hungry bowls open the last door, and the hot wind takes you up again."),
 "frost":("Its first step, when it got up. The forest is inside the footprint.","The first step out of the hollow where it slept. Your way back west is through the ice, with the dash you find here."),
 "crossing":("The last inn, straight up and down, under the mountain. The table is laid for you.","It fills up with the people you have followed."),
 "peak":("On its back, while it sleeps. Everything here keeps one breath.","The last door wants all seven hearths."),
@@ -56,6 +56,7 @@ POWERS=[ # id, name, colour, x, y, state, does, note
 ("breath","Held breath","#63e0d0",2430,565,2,"Under water without going out","The Glasshouse"),
 ("throw","Ember","#ffb36b",2560,440,0,"A live coal out of the lantern: lights what you cannot reach","The Long Watch"),
 ("great","Great flare","#ff5f4a",1700,1095,0,"Burns all round, and opens ice so old it has gone blue","Glass Hollow"),
+("ember","The mountain's ember","#ffce5c",2580,760,0,"The lantern fills by itself, slowly, anywhere","The Core"),
 ("flame","Wandering flame","#fff0b8",905,560,0,"Hold down by a fire to sleep, and it goes where no hare fits","The Lamp Road, from the first fire on"),
 ("kite","Kite","#fff3ea",330,770,2,"Down from high up, and up on warm air","The Salt Road"),
 ]
@@ -71,7 +72,7 @@ LOCKS=[ # needs, x, y, what is behind, state
 ("breath",1990,1320,"The flooded floor of the Long Drip",2),("breath",1620,770,"The flooded half of the Undercroft",2),
 ("dash",2808,525,"The mountain's last breath, that carries you home over Where It Lay",0),
 ("throw",1335,425,"A basket tied up over the Bell Wood",0),("throw",2541,430,"A basket over the Watch, on its own rope",0),("throw",2517,395,"A basket on a tie that goes through a ring",0),
-("great",2900,585,"Old ice under First Frost, with a heart in it",0),("great",2988,590,"Old ice in the Crossing, with a heart in it",0),("great",1908,1010,"Old ice in the Long Drip, with a heart in it",0),("great",1728,1105,"Out of the furnace room again",0),("great",1762,640,"The cellar under the well, and a flask of oil",0),("great",2703,640,"Down to the Core, once the mountain has got up",2),
+("great",2900,585,"Old ice under First Frost, with a heart in it",0),("great",2988,590,"Old ice in the Crossing, with a heart in it",0),("great",1908,1010,"Old ice in the Long Drip, with a heart in it",0),("great",1728,1105,"Out of the furnace room again",0),("great",1762,640,"The cellar under the well, and a flask of oil",0),("great",2703,640,"Down to the Core, through old ice in the nest",0),("great",2585,745,"The last door: three bowls, three embers each",0),
 ("flame",1432,565,"In at the keyhole of the schoolhouse, and through the bolt",0),("flame",1540,610,"Down the chimney of a house under the snow",0),("flame",2865,565,"Through the ice, to those from the last cart",0),("flame",1372,590,"Between the roots, into the children's den",0),
 ("great",475,615,"The Salt Road's frozen gate",2),("great",2780,1465,"Under the Mountain",2),
 ("kite",240,1235,"Down the last cliff to the Harbour",2),("kite",2540,280,"The top of the Watch",2),("kite",3075,130,"The mountain's other shoulder",2),

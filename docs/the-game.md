@@ -202,6 +202,12 @@ breath is shut in behind ice, by the way to First Frost, and whoever lets it out
 is carried home over all of that. The small hills down there get up and come along
 to whatever is warm. Their backs are good to land on.
 
+Under the nest, through ice so old it has gone blue, is the Core: what the mountain slept
+curled round. Down there too much fire is what costs the hare a flame. The lantern fills by
+itself, and whatever it cannot hold has to be thrown away, or left where the cold got in.
+What is at the bottom of it wants three bowls fed first, and then the lantern is never
+quite empty again. A hot wind goes from there straight up into the nest, and always did.
+
 The way in is one path. It falls twice, off the Watch and out of the Undercroft,
 and neither can be climbed again until something is found that does it; there is
 always a fire near where a way has shut.

@@ -20,7 +20,7 @@ use sindri_runtime::ProjectRun;
 use sim::{Found, Level, Pad};
 
 /// The areas of the world, in the order they are numbered, from one.
-pub const AREAS: [&str; 19] = [
+pub const AREAS: [&str; 20] = [
     "frost",
     "crossing",
     "hollow",
@@ -40,6 +40,7 @@ pub const AREAS: [&str; 19] = [
     "school",
     "gorge",
     "buried",
+    "core",
 ];
 
 /// One fixed step, as every host takes it.
