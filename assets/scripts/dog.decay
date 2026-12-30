@@ -972,7 +972,7 @@ script Rime {
 
     fn start() {
         this.foot = this.transform.position.y;
-        this.transform.position.y -= AWAY;
+        if !this.wood { this.transform.position.y -= AWAY; }
     }
 
     fn update(dt: number) {
@@ -991,7 +991,7 @@ script Rime {
         let eased = 1.0 - (1.0 - this.risen) * (1.0 - this.risen);
         this.transform.position.y = this.foot + eased * this.tall;
         // There may be a way through under it.
-        if this.risen == 0.0 { this.transform.position.y -= AWAY; }
+        if this.risen == 0.0 && !this.wood { this.transform.position.y -= AWAY; }
     }
 }
 

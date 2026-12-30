@@ -59,7 +59,7 @@ mountain has stood, each FROM TO Y, trodden down to ice.
     room X Y WIDTH HEIGHT                   the inside of a house, seen as if cut open
     hollow X Y WIDTH HEIGHT                 the same, but only rock behind it
     scenery KIND X Y [LAYER]                a picture standing at X, Y
-    lamp X Y                                a dead street lamp, lit in passing
+    lamp X Y [fails]                        a dead street lamp, lit in passing; one that `fails` goes out again once, behind the hare
     shade KIND X Y FACING [HOUSE] [then:KIND]
                                             one of those who were here, seen only by firelight; and what it does once it has seen a flame
     memory KIND X Y [HOUSE]                 a thing as it was, seen the same way
@@ -204,6 +204,7 @@ class Level:
     hollows: list = field(default_factory=list)
     scenery: list = field(default_factory=list)
     lamps: list = field(default_factory=list)
+    fails: list = field(default_factory=list)
     swings: list = field(default_factory=list)
     strung: list = field(default_factory=list)
     lines: list = field(default_factory=list)
@@ -522,6 +523,8 @@ def standing(level, words):
         level.scenery.append(dict(kind=rest[0], x=float(rest[1]), y=float(rest[2]), layer=int(rest[3]) if len(rest) > 3 else None))
     elif kind == "lamp":
         level.lamps.append(num(0, 1))
+        if "fails" in rest:
+            level.fails.append(len(level.lamps) - 1)
     elif kind == "bridge":
         level.bridge = num(0, 1, 2)
     elif kind == "mended":

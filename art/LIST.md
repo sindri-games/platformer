@@ -479,6 +479,15 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | loose-end-4 | 20×64 | 1 | frames | The Gorge | **by hand**  |
 | loose-end-5 | 20×80 | 1 | frames | The Gorge | **by hand**  |
 | map-hearth | 16×16 | 1 | frames | Hearthwick, the map page | **by hand**  |
+| map-room-9-0 | 41×15 | 1 | frames | the map page |  |
+| map-room-9-1 | 36×6 | 1 | frames | the map page |  |
+| map-room-9-2 | 22×21 | 1 | frames | the map page |  |
+| map-room-9-3 | 29×15 | 1 | frames | the map page |  |
+| map-room-9-4 | 27×11 | 1 | frames | the map page |  |
+| map-room-9-5 | 42×10 | 1 | frames | the map page |  |
+| map-room-9-6 | 21×11 | 1 | frames | the map page |  |
+| map-room-9-7 | 22×26 | 1 | frames | the map page |  |
+| map-room-9-8 | 18×5 | 1 | frames | the map page |  |
 | memory-bread | 66×18 | 1 | frames | Hearthwick | **by hand** greys only: a shader makes it light |
 | memory-bread-shelf | 58×60 | 1 | frames | Hearthwick | **by hand** greys only: a shader makes it light |
 | memory-lamps-lit | 92×34 | 1 | frames | Keeper's House | **by hand** greys only: a shader makes it light |
