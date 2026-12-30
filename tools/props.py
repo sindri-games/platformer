@@ -340,6 +340,50 @@ def ladle():
     return p.done()
 
 
+def bell_ropes(seed):
+    """What the ringer rings by. Each has its wool where the hands go, but one, which has been cut."""
+    p = Pen(76, 150)
+    rng = np.random.default_rng(seed)
+    hemp, dark = rgb("a08a6c"), rgb("57483f")
+    for i, x in enumerate(range(5, 74, 13)):
+        cut = i == (4 if seed else 1)
+        foot = 62 if cut else int(rng.integers(4, 40))
+        for y in range(foot, 150):
+            p.rect(x, y, 2, 1, hemp if (y + x) % 4 < 2 else dark)
+        if cut:
+            p.line(x, foot, x - 2, foot - 3, hemp)
+            p.line(x + 1, foot, x + 3, foot - 4, hemp)
+            continue
+        wool, pale = CLOTH[(i + seed) % 3], rgb("b9ab98")
+        for y in range(foot + 12, foot + 34):
+            swell = 1 if y in (foot + 12, foot + 33) else 2
+            p.rect(x - swell, y, 2 + swell * 2, 1, wool if (y - foot) // 4 % 2 else pale)
+        p.rect(x - 1, foot, 4, 3, hemp)  # a knot, for those who are not tall
+    return p.done()
+
+
+def fallen_bell():
+    """The great one's fellow, on its side, as far into the ground as it went."""
+    was = np.asarray(Image.open(hand.ART / "pictures" / "bell-great.png").convert("RGBA"))
+    h, w = was.shape[:2]
+    out = blank(124, 84)
+    turn = math.radians(62)
+    for y in range(84):
+        for x in range(124):
+            a, b = x - 60, y - 52
+            sx, sy = int(a * math.cos(turn) + b * math.sin(turn) + w / 2), int(-a * math.sin(turn) + b * math.cos(turn) + h * 0.45)
+            if 0 <= sx < w and 0 <= sy < h and was[sy, sx, 3] > 0:
+                out[y, x] = was[sy, sx]
+    # The snow has been lying on it.
+    for x in range(124):
+        there = np.flatnonzero(out[:, x, 3])
+        if len(there) and there[0] < 60:
+            deep = 3 + int(2 * math.sin(x * 0.4) + math.sin(x * 1.3))
+            out[there[0] : there[0] + max(2, deep), x] = (*rgb("cbdcf4"), 255)
+            out[there[0], x] = (*rgb("f1f7ff"), 255)
+    return out
+
+
 def cards():
     """A card for everybody, on a rack by the clock. They are all on the one side."""
     p = Pen(54, 46)
@@ -1689,7 +1733,7 @@ SCENERY = {  # what it is drawn by, and the layer it stands on unless told other
     "great-bell": (lambda: bell(True), -3), "beacon": (beacon, -3), "well": (well, -2), "long-table": (long_table, -3),
     "banners": (banners, -4), "tower-hut": (tower_hut, -5), "spyglass": (spyglass, -2), "spyglass-down": (spyglass_down, -2), "wreck": (wreck, -1), "tally": (tally, -5), "scratches": (scratches, -4), "den-drawing": (den_drawing, -5), "den-cups": (den_cups, -3),
     "apples": (apples, -4), "bricked": (bricked, -5), "ladder-short": (lambda: ladder(78), -3), "string-wall": (string_wall, -5), "loom": (loom, -4), "clocks": (clocks, -5), "toys": (toys, -3),
-    "coal-heap": (coal_heap, -2), "ash": (ash, -2), "buckets": (buckets, -3), "hare-box": (hare_box, -2), "gauges": (gauges, -4), "pipes-0": (lambda: pipes(0), -5), "pipes-1": (lambda: pipes(1), -5), "ladle": (ladle, -4), "boiler": (boiler, -6), "cards": (cards, -4),
+    "coal-heap": (coal_heap, -2), "ash": (ash, -2), "buckets": (buckets, -3), "hare-box": (hare_box, -2), "gauges": (gauges, -4), "ropes-0": (lambda: bell_ropes(0), -4), "ropes-1": (lambda: bell_ropes(1), -4), "fallen-bell": (fallen_bell, -3), "pipes-0": (lambda: pipes(0), -5), "pipes-1": (lambda: pipes(1), -5), "ladle": (ladle, -4), "boiler": (boiler, -6), "cards": (cards, -4),
     "pine-snapped": (pine_snapped, -2), "pine-snapped-tall": (lambda: pine_snapped(96, 32), -3), "pine-felled": (pine_felled, -1), "pine-lean": (lambda: turned(pine_whole(), -21, 0.94), -3), "pine-whole": (pine_whole, -4),
     "heave-0": (lambda: heave(76, 52, 41), -1), "heave-1": (lambda: heave(112, 78, 42), -1), "lookout-down": (lambda: turned(hut(), 31, 0.8), -2), "beacon-down": (lambda: turned(beacon(), -104), -1),
     "window-lamp": (window_lamp, -5), "logs": (logs, -3), "roots-0": (roots, -5), "roots-1": (lambda: roots(82, 43), -5),

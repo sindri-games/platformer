@@ -54,7 +54,10 @@ In this order:
    they lived: the boots, the wash house, the bunks in a hall of their own, the pipes over
    it, and what shuts the flue. That opens for a flame, and then the flue is the quick way.
    Where they were paid is behind the ice. *Built, in rooms.*
-4. **The Bell Wood.** The floor, the crowns, and the tower as a climb of its own.
+4. **The Bell Wood.** The great bell stands on a tree there is room in, and the way over the
+   lake is up through that: the ropes, and over them where the ringer slept. The floor is at
+   the foot of it, with a bell that fell, and the way out to that is behind ice, so it is the
+   quick way later. In the crowns is where the owls were fed. *Built, in rooms.*
 
 New areas only where they are like nothing there is: the Harbour, the Core, and
 Under the Mountain. The Glasshouse, the Low Seam and the Salt Road become sections.

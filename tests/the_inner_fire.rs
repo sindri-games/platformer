@@ -251,7 +251,7 @@ fn a_bowl_lit_from_far_off_lets_a_basket_go() {
         [106.3, 64.43],
         1,
         "signal_10_0",
-        "heart_10_3",
+        "heart_10_6",
         101.6,
     );
 }
