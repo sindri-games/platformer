@@ -133,8 +133,9 @@ mountain has stood, each FROM TO Y, trodden down to ice.
     furnace LEFT RIGHT FLOOR IN OUT         the inside of it: where the hare lands, and as far as it has to get to be out
     embers X Y                              a bed in there to be lit, from the lowest; the last of them burns blue
     ashfall X Y HEIGHT PHASE                where ash comes down in there, and how many beats after
-    chamber X Y WIDTH HEIGHT SIZE           a room: from outside it is not to be seen into, and inside it there is nothing else
-                                            to see, at that SIZE; from one to the next it goes dark. Doors are where two of them touch
+    chamber X Y WIDTH HEIGHT SIZE [KIND]    a room: from outside it is not to be seen into, and inside it there is nothing else
+                                            to see, at that SIZE. Doors are where two of them touch, and are found, framed and lit by themselves.
+                                            One of a KIND is painted as a whole, by `cellars.py`
     finale X Y                              from where the mountain is seen to get up
     lip X Y DEPTH,DEPTH,...                 ground that comes down when it does, a tile wide for each DEPTH, its top at Y
     cloud X Y FULL CLEAR                    a bank of it across a way down, by its middle; all white at a height of FULL, and clear at CLEAR
@@ -671,7 +672,7 @@ def standing(level, words):
     elif kind == "view":
         level.views.append(dict(box=num(0, 1, 2, 3), size=float(rest[4]), up=float(rest[5]) if len(rest) > 5 else 0.0))
     elif kind == "chamber":
-        level.chambers.append(dict(box=num(0, 1, 2, 3), size=float(rest[4])))
+        level.chambers.append(dict(box=num(0, 1, 2, 3), size=float(rest[4]), kind=rest[5] if len(rest) > 5 else ""))
     elif kind == "dog":
         level.dog = dict(at=num(1, 2), ends=num(3, 4) if rest[0] == "yard" else None, post=float(rest[5]) if rest[0] == "yard" else 0.0)
     elif kind == "giant":

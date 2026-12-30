@@ -6,6 +6,8 @@ from pathlib import Path
 
 import numpy as np
 
+import cellars
+import doors
 import land
 import levels
 
@@ -217,6 +219,23 @@ class ThingsStandOnSomething(unittest.TestCase):
                 for page in look["pages"]:
                     with self.subTest(area=level.slug, at=look["at"]):
                         self.assertGreater(len(" ".join(page).strip()), 8)
+
+
+class Rooms(unittest.TestCase):
+    def test_every_way_out_is_seen_from_both_sides(self):
+        for level in LEVELS.values():
+            lit = {(round(d["transform_3d"]["position"][0]), round(d["transform_3d"]["position"][1])) for d in cellars.doors(level) if d["id"].endswith(("-a", "-b"))}
+            for a, b, along, x, y, long in doors.ways(level):
+                with self.subTest(area=level.slug, between=(a, b), at=(x, y)):
+                    self.assertGreaterEqual(long, 2, "nobody gets through there")
+                    middle = (x, y + long / 2) if along else (x + long / 2, y)
+                    near = [p for p in lit if abs(p[0] - middle[0]) <= 1.5 and abs(p[1] - middle[1]) <= 1.5]
+                    self.assertTrue(near)
+
+    def test_what_is_painted_can_be(self):
+        for level in LEVELS.values():
+            for chamber in level.chambers:
+                self.assertIn(chamber["kind"], {"", *cellars.ROOMS})
 
 
 if __name__ == "__main__":

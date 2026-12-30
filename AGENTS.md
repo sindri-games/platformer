@@ -87,6 +87,10 @@ What is decided and not built yet, and the rules for it, is in `docs/plans.md`.
   those places. Whoever drops is caught, never lost, and it has no other way to end it.
   `SLABS` in `tools/giant.py` is what comes down after it: ledges and never ground, so
   that nothing in the area can be shut off by them, and out of the way of the hand.
+- **A room is found by its doors.** `chamber` in `levels/*.txt`; `tools/cellars.py`
+  frames and lights every place where two of them meet, and paints those that are of a
+  KIND as one picture each; `rooms.decay` slides from one to the next. What a room is
+  held to is in `docs/bigger.md`. Look at it at the size of a phone.
 - **Loose earth is ground, but for a hare with the spade.** `:` in `levels/*.txt`.
   A dash into it does not end until the hare is out: `dig` in `hare.decay` and in
   `src/sim.rs`, and `Loose` in `buried.decay` lets go of it for as long as the hare

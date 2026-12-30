@@ -69,7 +69,7 @@ script Eye {
         if Run.home { pace = 0.35; }
         // In step with the dark lifting, not after it.
         if Run.clock < 0.3 && Run.clock > 0.05 { pace = 60.0; }
-        if Cell.since < 0.15 { pace = 60.0; }
+        if Cell.since < 0.6 { pace = 8.0; }
         this.size = lerp(this.size, fitted(Run.view), 1.0 - exp(-pace * dt));
         Run.view_up = lerp(Run.view_up, Run.view_up_to, 1.0 - exp(-pace * dt));
         Run.seen = this.size;

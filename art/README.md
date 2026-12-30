@@ -82,6 +82,22 @@ the script draws them, so they can be drawn one at a time.
 pixels down it, and what is above sticks up into the air: grass, or drifts. What
 is stood on is always the edge of the tile, so nothing should look solid above it.
 
+## `rooms/`: a room, painted as a whole
+
+`rooms/AREA-KIND-back.png` and `rooms/AREA-KIND-front.png` go in place of what
+`tools/cellars.py` draws for that room, at the same size: 16 pixels to a tile, with
+three tiles of the ground round it on every side. After a build the drawn ones are
+in `assets/textures/` as `room-AREA-KIND-back.png` and `-front.png`: start from those.
+
+- **The back** is all of the wall behind, and has no holes. It has what the room was in
+  it, large. It is paler and quieter than whatever can be stood on, and nothing in it
+  looks like a ledge.
+- **The front** is what is solid, and nothing else: where one can be, it is empty. Each
+  edge has to stay where it is, to the pixel, because that is where the hare stands. The
+  tops are the brightest there is in the room, and ten or twenty pixels in it is all dark.
+- Ledges, ice, lamps, beds, foes and the doors are put over it by the game. So is what
+  light there is, so there is no light painted on the front.
+
 ## Before it goes in
 
 Play the area, or take pictures of it, on a wide screen and on a phone held

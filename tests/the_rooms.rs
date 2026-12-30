@@ -26,7 +26,8 @@ fn from_outside_they_are_shut_and_inside_there_is_only_the_one() {
     run.wait(0.6);
     assert!((run.board("Cell.now")).abs() < 0.01, "in the store");
     let wall = run.position(run.find("wall-0").unwrap());
-    assert!(wall[0] + 60.0 < run.hare()[0] && wall[0] + 60.0 > 188.0);
+    // The room begins at 188, and a tile and a half of its own wall is seen.
+    assert!((wall[0] + 60.0 - 186.5).abs() < 0.1, "{wall:?}");
 }
 
 #[test]
@@ -44,6 +45,32 @@ fn there_is_no_moment_between_two_of_them_that_is_outside() {
         assert!(run.board("Cell.now") >= 0.0, "at {:?}", run.hare());
     }
     assert!((run.board("Cell.now") - 1.0).abs() < 0.01, "in the low way");
+}
+
+/// From one to the next what is seen slides over, and it is never dark in between.
+#[test]
+fn it_slides_from_one_to_the_next() {
+    let mut run = road(226.0, 8.43);
+    run.wait(0.6);
+    let from = run.board("Cell.left");
+    run.hold(Pad {
+        x: 1,
+        ..Pad::default()
+    });
+    let mut on_the_way = 0;
+    let mut was = from;
+    for _ in 0..90 {
+        run.advance();
+        let left = run.board("Cell.left");
+        assert!((left - was).abs() < 5.0, "from {was} to {left} at once");
+        if left > from + 1.0 && left < 225.0 {
+            on_the_way += 1;
+        }
+        was = left;
+    }
+    assert!((run.board("Cell.now") - 2.0).abs() < 0.01, "in the well");
+    assert!((was - 226.5).abs() < 0.1, "{was}");
+    assert!(on_the_way > 10, "{on_the_way}");
 }
 
 #[test]
