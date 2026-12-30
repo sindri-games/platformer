@@ -37,10 +37,10 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | gorge-mid | 1280×448 | 1 | size | The Gorge, The Harbour | **by hand**  |
 | gorge-near | 1280×448 | 1 | size | The Gorge, The Harbour | **by hand**  |
 | gorge-sky | 640×400 | 1 | size | The Gorge, The Harbour | **by hand**  |
-| harbour-far | 1280×448 | 1 | size | The Gorge, The Harbour |  |
-| harbour-mid | 1280×448 | 1 | size | The Gorge, The Harbour |  |
-| harbour-near | 1280×448 | 1 | size | The Gorge, The Harbour |  |
-| harbour-sky | 640×400 | 1 | size | The Gorge, The Harbour |  |
+| harbour-far | 1280×448 | 1 | size | The Gorge, The Harbour | **by hand**  |
+| harbour-mid | 1280×448 | 1 | size | The Gorge, The Harbour | **by hand**  |
+| harbour-near | 1280×448 | 1 | size | The Gorge, The Harbour | **by hand**  |
+| harbour-sky | 640×400 | 1 | size | The Gorge, The Harbour | **by hand**  |
 | lake-far | 1280×448 | 1 | size | Lake Bed | **by hand**  |
 | lake-mid | 1280×448 | 1 | size | Lake Bed | **by hand**  |
 | lake-near | 1280×448 | 1 | size | Lake Bed | **by hand**  |
@@ -127,7 +127,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | grown-reed | 40×48 | 4 × 1: open-0 to 3 | frames | Buried Wood | **by hand**  |
 | grown-star | 40×48 | 4 × 1: open-0 to 3 | frames | Buried Wood | **by hand**  |
 | hanger | 16×26 | 2 × 1: hang-0, wake-0 | frames | Glass Hollow, Long Drip | **by hand**  |
-| harbour-lamp | 64×64 | 5 × 1: cold, warm-0 to 3 | frames | The Harbour |  |
+| harbour-lamp | 64×64 | 5 × 1: cold, warm-0 to 3 | frames | The Harbour | **by hand**  |
 | hare | 32×32 | 23 × 3: 69 of them, named in assets/textures | size | every area | **by hand** the hare: everything about how it moves is timed to it |
 | heap | 30×26 | 6 × 1: heap-0, wake-0 to 1, leap-0, pant-0 to 1 | frames | First Frost, The Crossing, The Last Hearth, Bell Wood | **by hand**  |
 | hearth | 64×64 | 5 × 1: cold, lit-0 to 3 | frames | The Crossing, Glass Hollow, Long Drip, Cold Works, 4 more, the ending page | **by hand**  |
@@ -411,7 +411,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | eye | 48×24 | 1 | size | The Long Watch |  |
 | eye-ball | 96×64 | 1 | size | The Crossing, The Last Hearth, The Long Watch, Still Water, the ending page | behind the lids |
 | eye-iris | 44×44 | 1 | size | The Crossing, The Last Hearth, The Long Watch, Still Water, the ending page | it goes about behind the lids, and the hare is put in the middle of it |
-| floe | 32×16 | 1 | frames | The Harbour |  |
+| floe | 32×16 | 1 | frames | The Harbour | **by hand**  |
 | frost-run | 28×20 | 1 | frames | Cold Works, Icebound Mill |  |
 | gate-bar | 44×12 | 1 | frames | Hearthwick | **by hand**  |
 | gate-door | 32×48 | 1 | size | First Frost, Cold Works, Bell Wood, Hearthwick, 4 more | **by hand**  |
@@ -498,7 +498,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | ledge-works | 48×12 | 1 | size | Cold Works, Icebound Mill | **by hand**  |
 | lever | 14×48 | 1 | frames | Cold Works | **by hand**  |
 | lever-foot | 28×12 | 1 | frames | Cold Works | **by hand**  |
-| lighthouse | 432×1472 | 1 | frames | The Harbour |  |
+| lighthouse | 432×1472 | 1 | frames | The Harbour | **by hand**  |
 | line-11-0 | 1392×412 | 1 | frames | Hearthwick |  |
 | line-cord | 20×4 | 1 | frames | Bell Wood, The Long Watch | **by hand** stretched along its length; it is the piece that burns through |
 | line-hook | 12×12 | 1 | frames | The Long Watch | **by hand**  |
@@ -589,9 +589,9 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | shade-walk-hand | 56×66 | 1 | frames | The Crossing, Long Drip, Cold Works, Icebound Mill, 6 more | greys only: a shader makes it light |
 | shade-walk-stick | 56×66 | 1 | frames | The Crossing, Glass Hollow, Long Drip, Cold Works, 7 more | greys only: a shader makes it light |
 | shade-watcher | 56×66 | 1 | frames | The Crossing, Glass Hollow, Long Drip, Cold Works, 4 more | greys only: a shader makes it light |
-| ship-0 | 352×704 | 1 | frames | The Harbour |  |
-| ship-1 | 352×704 | 1 | frames | The Harbour |  |
-| ship-2 | 352×704 | 1 | frames | The Harbour |  |
+| ship-0 | 352×704 | 1 | frames | The Harbour | **by hand**  |
+| ship-1 | 352×704 | 1 | frames | The Harbour | **by hand**  |
+| ship-2 | 352×704 | 1 | frames | The Harbour | **by hand**  |
 | shovel-hung | 14×56 | 1 | frames | Cold Works | **by hand**  |
 | slab | 48×14 | 1 | size | Cold Works, Lamp Road, Hearthwick, Undercroft | **by hand**  |
 | snow-lump | 32×32 | 1 | frames | Lamp Road |  |
@@ -656,4 +656,4 @@ Laid by `tools/land.py` for each area, from the pieces in `art/ground` if it has
 | The Gorge | frostwood | back, end, indoor-0, indoor-1, indoor-2, rock, timber, top-0, top-1, top-2, under, wall | 66×130 |
 | Buried Wood | meadow | back, deep, end, rock, top-0, top-1, top-2, top-3, top-4, top-5, top-6, top-7, under, wall | 200×102 |
 | The Core | core | none: all drawn | 180×104 |
-| The Harbour | harbour | none: all drawn | 300×190 |
+| The Harbour | harbour | back, deep, end, rock, rock_n, timber, top-0, top-1, top-2, under, wall | 300×190 |
