@@ -204,6 +204,8 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-counter | 76×26 | 1 | frames | Hearthwick | **by hand**  |
 | prop-cradle | 34×24 | 1 | frames | The Last Hearth, Keeper's House | **by hand**  |
 | prop-cradle-bare | 34×24 | 1 | frames | Where It Lay | **by hand**  |
+| prop-den-cups | 40×12 | 1 | frames | Lamp Road |  |
+| prop-den-drawing | 52×30 | 1 | frames | Lamp Road |  |
 | prop-desk | 34×24 | 1 | frames | Hearthwick, The Long Watch, Schoolhouse | **by hand**  |
 | prop-dog-bowl | 22×11 | 1 | frames | Icebound Mill | **by hand**  |
 | prop-dog-claws | 30×30 | 1 | frames | Icebound Mill | **by hand**  |

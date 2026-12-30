@@ -960,6 +960,8 @@ script Dog {
 }
 
 // The yard's two ends: ice that stands up out of the ground while it guards.
+const AWAY: number = 400.0;
+
 script Rime {
     @export let tall: number = 6.0;
     // A door, and not frost.
@@ -968,7 +970,10 @@ script Rime {
     var risen: number = 0.0;
     var foot: number = 0.0;
 
-    fn start() { this.foot = this.transform.position.y; }
+    fn start() {
+        this.foot = this.transform.position.y;
+        this.transform.position.y -= AWAY;
+    }
 
     fn update(dt: number) {
         let was = this.risen;
@@ -985,6 +990,8 @@ script Rime {
         // Up fast, and over the last of it slowly.
         let eased = 1.0 - (1.0 - this.risen) * (1.0 - this.risen);
         this.transform.position.y = this.foot + eased * this.tall;
+        // There may be a way through under it.
+        if this.risen == 0.0 { this.transform.position.y -= AWAY; }
     }
 }
 

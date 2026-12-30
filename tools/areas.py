@@ -442,6 +442,7 @@ def the_snowman(level):
             thing("snow-head", {**sprite("snowman.png#whole-head-0", 6, 6, 6, color_transform={"multiply": [1, 1, 1, 1], "offset": [0, 0, 0, 0]}), **clips("whole-head-0", **still([n for n in snowman.NAMES if n.endswith("head-0")])), **script("snowman", "SnowHead"), **snow}, x, y),
             thing("snow-small", {**sprite("snow-small.png#stand-0", 6, 6, 4, oy=3 - PX), **clips("stand-0", **still(snowman.SMALL)), **script("snowman", "SnowSmall", left=left + 1, right=right - 1)}, x + 13.6, y),
             thing("kindling", {**sprite("kindling.png", 1, 1, 6, unlit=True), **light(WARM, 1, 4), **script("snowman", "Kindling"), **flecks(glow=True, speed=5, lifetime=0.9)}, x + 11, y),
+            thing("overhead", flecks("speck-puff", max=80, lifetime=1.2, speed=0.5, direction=270, spread=40, shape="box", shape_size=[0.9, 0.1], gravity=[0, -7], drag=0.3, size=0.2, size_end=0.1, layer=6, colors=DUST), x, y - 1.1),
             words("foe-name", "SOMEBODY TO WAIT WITH", 0.1, 0, 0.46, PALE, off=True)]
     for i in range(3):
         out.append(thing(f"snow-folk-{i}", {**sprite("snow-folk.png#stand-0", 6, 6, 4, oy=3 - PX, color_transform={"multiply": [1, 1, 1, 1], "offset": [0, 0, 0, 0]}), **clips("stand-0", **still(snowman.OTHERS)), **script("snowman", "SnowFolk", number=i), **snow}, x, y))
@@ -1000,9 +1001,13 @@ def zones(level):
         x, y, a, b = v["box"]
         out.append(thing(f"view-{i}", script("sights", "View", half_w=a / 2, half_h=b / 2, size=v["size"], up=v["up"]), x + a / 2, y + b / 2))
     dark = [0.0021, 0.0033, 0.0232, 1]
+    lids = land.shallow(level) if level.chambers else []
     for i, c in enumerate(level.chambers):
         x, y, a, b = c["box"]
-        out.append(thing(f"chamber-{i}", {**sprite("white.png", a, b, 44, unlit=True, tint=dark), **script("rooms", "Room", index=i, half_w=a / 2, half_h=b / 2, size=c["size"])}, x + a / 2, y + b / 2))
+        cover = sprite("white.png", a, b, 44, unlit=True, tint=dark)
+        if i in lids:  # it is seen what it is under
+            cover = sprite(f"lid-{level.number}-{i}.png", a + 2, b + 2, 44, normal_map=f"textures/lid-{level.number}-{i}_n.png")
+        out.append(thing(f"chamber-{i}", {**cover, **script("rooms", "Room", index=i, half_w=a / 2, half_h=b / 2, size=c["size"])}, x + a / 2, y + b / 2))
     if level.chambers:
         out.append(thing("walls", script("rooms", "Walls")))
         out += [thing(f"wall-{i}", sprite("white.png", 120, 120, 45 + i, unlit=True, tint=[0, 0, 0.002, 1]), 0, -900) for i in range(4)]

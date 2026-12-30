@@ -1254,6 +1254,44 @@ def tally():
     return p.done(None)
 
 
+def den_drawing():
+    """Three children and what they made, hand in hand, as high as a child gets on a wall."""
+    p = Pen(52, 30)
+    chalk, faint = rgb("a9a2c4"), rgb("6f6a8c")
+    for x, tall in ((3, 11), (12, 14), (42, 9)):
+        p.oval(x + 2, tall, 2, 2, chalk)
+        p.line(x + 2, 4, x + 2, tall - 2, chalk)
+        p.line(x + 2, 4, x, 0, chalk)
+        p.line(x + 2, 4, x + 4, 0, chalk)
+    for a, b, c, d in ((6, 7, 13, 8), (15, 8, 21, 9), (36, 9, 43, 6)):
+        p.line(a, b, c, d, chalk)
+    for y, r in ((7, 7), (18, 5)):
+        for i in range(40):
+            at = i / 40 * 6.283
+            p.line(round(28 + math.cos(at) * r), round(y + math.sin(at) * r), round(28 + math.cos(at) * r), round(y + math.sin(at) * r), chalk)
+    p.line(26, 19, 26, 19, chalk)
+    p.line(30, 19, 30, 19, chalk)
+    p.line(26, 16, 30, 16, chalk)
+    for x in range(1, 50, 3):  # and snow, or it was meant for that
+        p.line(x, 24 + x * 7 % 5, x, 24 + x * 7 % 5, faint)
+    return p.done(None)
+
+
+def den_cups():
+    """Four, set out in a row. The last is not empty."""
+    p = Pen(40, 12)
+    for x in (1, 10, 19):
+        p.rect(x, 0, 6, 6, BRASS["m"])
+        p.rect(x, 5, 6, 1, BRASS["l"])
+        p.rect(x + 1, 5, 4, 1, rgb("141022"))
+        p.rect(x + 6, 2, 1, 3, BRASS["m"])
+    p.rect(30, 0, 8, 8, BRASS["m"])
+    p.rect(30, 7, 8, 1, BRASS["l"])
+    p.rect(31, 7, 6, 3, rgb("9cc4e6"))
+    p.rect(32, 9, 3, 1, rgb("e2f3ff"))
+    return p.done()
+
+
 def scratches():
     """Where hands went up a wall."""
     p = Pen(20, 60)
@@ -1500,7 +1538,7 @@ SCENERY = {  # what it is drawn by, and the layer it stands on unless told other
     "hut": (hut, -5), "chimney": (chimney, -2), "roof-low": (roof_low, -2), "oven": (oven, -4), "counter": (counter, -3),
     "shelves": (shelves, -4), "desk": (desk, -3), "blackboard": (blackboard, -4), "stove": (stove, -4), "coats": (coats, -4),
     "great-bell": (lambda: bell(True), -3), "beacon": (beacon, -3), "well": (well, -2), "long-table": (long_table, -3),
-    "banners": (banners, -4), "tower-hut": (tower_hut, -5), "spyglass": (spyglass, -2), "spyglass-down": (spyglass_down, -2), "wreck": (wreck, -1), "tally": (tally, -5), "scratches": (scratches, -4),
+    "banners": (banners, -4), "tower-hut": (tower_hut, -5), "spyglass": (spyglass, -2), "spyglass-down": (spyglass_down, -2), "wreck": (wreck, -1), "tally": (tally, -5), "scratches": (scratches, -4), "den-drawing": (den_drawing, -5), "den-cups": (den_cups, -3),
     "coal-heap": (coal_heap, -2), "ash": (ash, -2), "buckets": (buckets, -3), "hare-box": (hare_box, -2), "gauges": (gauges, -4), "ladle": (ladle, -4), "boiler": (boiler, -6), "cards": (cards, -4),
     "pine-snapped": (pine_snapped, -2), "pine-snapped-tall": (lambda: pine_snapped(96, 32), -3), "pine-felled": (pine_felled, -1), "pine-lean": (lambda: turned(pine_whole(), -21, 0.94), -3), "pine-whole": (pine_whole, -4),
     "heave-0": (lambda: heave(76, 52, 41), -1), "heave-1": (lambda: heave(112, 78, 42), -1), "lookout-down": (lambda: turned(hut(), 31, 0.8), -2), "beacon-down": (lambda: turned(beacon(), -104), -1),

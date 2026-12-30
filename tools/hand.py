@@ -83,7 +83,7 @@ def pieces(name):
 
 def how(name, uses, borders):
     """What a picture has to keep: its `size`, its `shape`, or only its `frames`."""
-    if name in EXACT or name in borders or "nine" in uses or name.startswith(("ground-", "rooms-", "lip-")):
+    if name in EXACT or name in borders or "nine" in uses or name.startswith(("ground-", "rooms-", "lip-", "lid-")):
         return "size"
     if far_off(name):
         return "size"
@@ -492,7 +492,7 @@ def listing(pictures_, grids, sheets, documents, borders, taken, levels):
         return "; ".join(out)
 
     skies = [n for n in pictures_ if far_off(n)]
-    made = [n for n in pictures_ if n.startswith(("ground-", "rooms-", "lip-")) or n.endswith("_n")]
+    made = [n for n in pictures_ if n.startswith(("ground-", "rooms-", "lip-", "lid-")) or n.endswith("_n")]
     rest = [n for n in pictures_ if n not in skies and n not in made and n != "white"]
     groups = [("The sky and what is far off", skies), ("What moves, and what does something", [n for n in rest if n in sheets and n not in borders]),
               ("What stands about", [n for n in rest if n.startswith("prop-")]), ("On the screen", [n for n in rest if uses.get(n) and uses[n] <= {"ui"}])]

@@ -2,9 +2,9 @@
 // talked about the cart; and then everybody went on, and nobody told it.
 //
 // It only moves when it is not looked at. The first time the hare comes by, that
-// is all it does: it comes along behind, as far as its bit of road goes, and
-// stands there. It is waiting for somebody to come back. When somebody does,
-// it means to keep them.
+// is all it does: it comes along behind, as far as its bit of road goes, or over
+// the roof of the den the children dug, and stands there. It is waiting for
+// somebody to come back. When somebody does, it means to keep them.
 //
 // There are three parts to it. First it is only behind whoever it is after, and
 // a flare in its face sends it under the snow, and round. Then it makes some
@@ -42,6 +42,11 @@ const HALF_WIDE: number = 0.85;
 shared const AT_ARMS_LENGTH: number = 2.1;
 shared const ARMS_OUT: number = 0.44;
 const UNDER_PACE: number = 15.0;
+// So far along with somebody, and it has been met. In front of the den, and how
+// quick it is over the roof of it.
+const MET_AFTER: number = 5.0;
+const AT_THE_DOOR: number = 3.6;
+const OVERHEAD_PACE: number = 8.0;
 
 // Whether the hare is facing it. It does not know what is behind it, and that
 // is what all of this is about.
@@ -94,6 +99,8 @@ script Snowman {
     var last: String = "";
     var shaken: number = 0.0;
     var crunched: number = 0.0;
+    var came_along: number = 0.0;
+    var over_it: number = 0.0;
 
     fn start() {
         this.x = this.transform.position.x;
@@ -303,14 +310,66 @@ script Snowman {
     // --- Before ---------------------------------------------------------------
 
     fn waits(dt: number) {
+        let met = Save.flag("snow_came_along", false);
+        if in_the_den() {
+            overhead(dt);
+            return;
+        }
+        this.over_it = 0.0;
+        if !met && this.came_along > MET_AFTER && (Run.x < this.left || Run.x > this.right) { Save.set_flag("snow_came_along", true); }
         if Run.out || !in_the_yard() && (Run.x < this.left - 9.0 || Run.x > this.right + 9.0 || abs(Run.y - this.floor_y) > 8.0) { return; }
         if looked_at(this.x) { return; }
         // Somebody came back.
-        if Run.can_dash && Run.can_flare && Run.grounded && Run.x > this.left + 4.0 && Run.x < this.right - 3.0 && abs(Run.x - this.x) < 9.0 {
+        if met && Run.can_dash && Run.can_flare && Run.grounded && Run.x > this.left + 4.0 && Run.x < this.right - 3.0 && abs(Run.x - this.x) < 9.0 {
             wakes();
             return;
         }
+        let was = this.x;
         creep(4.4, 2.4, dt);
+        this.came_along += abs(this.x - was);
+    }
+
+    fn in_the_den() -> bool { return Cell.now >= 0.0 && Run.x > this.left && Run.x < this.right + 2.0 && Run.y < this.floor_y && Run.y > this.floor_y - 4.2; }
+
+    // It goes where they go, on the roof, and stops when they do; and when they are on
+    // their way out, it is there first.
+    fn overhead(dt: number) {
+        if Run.out { return; }
+        let door = this.right - AT_THE_DOOR;
+        let there = min(Run.x, door);
+        let off = there - this.x;
+        if abs(off) < 0.3 {
+            if there == door { face_the_hare(); }
+            // Still there.
+            let was = this.over_it;
+            this.over_it += dt;
+            if was < 2.6 && this.over_it >= 2.6 {
+                Audio.play("audio/creak.wav", 0.3);
+                sheds(10.0);
+            }
+            return;
+        }
+        if abs(off) < 0.9 && this.over_it > 0.0 { return; }
+        this.over_it = 0.0;
+        if off > 0.0 { this.facing = 1.0; } else { this.facing = -1.0; }
+        let step = min(OVERHEAD_PACE * dt, abs(off));
+        this.x += this.facing * step;
+        this.stood = 2.0;
+        this.crunched += step;
+        if this.crunched > 1.2 {
+            this.crunched = 0.0;
+            crunch(0.7);
+            Audio.play("audio/thud.wav", 0.12);
+            sheds(6.0);
+        }
+        Save.set_flag("snow_came_along", true);
+    }
+
+    // Off the roof of the den, from under it.
+    fn sheds(much: number) {
+        let roof = World.find("overhead");
+        roof.transform.position.x = this.x;
+        Effects.emit(roof, much);
     }
 
     fn wakes() {
