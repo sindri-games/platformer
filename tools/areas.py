@@ -18,6 +18,7 @@ import land
 import quilt
 import school
 import snowman
+import wearer
 import stoker
 from land import CHUNK, met_at, way_to
 from levels import CELL, GIFTS, HEARTHS, KEEPSAKES, LAST, LEDGE_THICK, LINE
@@ -440,14 +441,19 @@ def the_snowman(level):
     snow = flecks("speck-puff", max=160, direction=90, spread=140, speed=4, lifetime=0.7, shape="box", shape_size=[1.8, 0.5], offset=[0, 0.4], gravity=[0, -8], size=0.34, size_end=0.1, colors=DUST)
     out += [thing("snowman", {**sprite("snowman.png#whole-stand-0", 6, 6, 5, oy=3 - PX, color_transform={"multiply": [1, 1, 1, 1], "offset": [0, 0, 0, 0]}), **clips("whole-stand-0", **still(snowman.NAMES)), **light(WARM, 0, 5, 1.8),
                               **script("snowman", "Snowman", left=left, right=right), **snow}, x, y),
-            thing("closer", {**sprite("white.png", 120, 50, 3, unlit=True, tint=[0.012, 0.012, 0.055, 0]), **script("snowman", "Closer")}, (left + right) / 2, y + 6),
+            thing("closer", {**sprite("white.png", 120, 50, 3, unlit=True, tint=[0.002, 0.002, 0.009, 0]), **script("snowman", "Closer")}, (left + right) / 2, y + 6),
             thing("snowman-warmth", flecks(glow=True, max=90, speed=5, lifetime=0.8, shape_size=[1, 1], offset=[0, 1.8]), parent="snowman"),
-            thing("snow-head", {**sprite("snowman.png#whole-head-0", 6, 6, 6, color_transform={"multiply": [1, 1, 1, 1], "offset": [0, 0, 0, 0]}), **clips("whole-head-0", **still([n for n in snowman.NAMES if n.endswith("head-0")])), **script("snowman", "SnowHead"), **snow}, x, y),
+            thing("wearer", {**sprite("wearer.png#all-stand-0", 12, 11, 7, oy=5.5 - PX, color_transform={"multiply": [1, 1, 1, 1], "offset": [0, 0, 0, 0]}), **clips("all-stand-0", **still(wearer.NAMES)), **light(WARM, 0, 5, 2.4), **script("wearer", "Wearer"),
+                             **flecks("speck-puff", max=200, direction=90, spread=150, speed=6, lifetime=0.9, shape="box", shape_size=[2.2, 2.4], offset=[0, 2.4], gravity=[0, -9], size=0.4, size_end=0.1, colors=DUST)}, x, y),
+            thing("wearer-hands", snow, x, y),
             thing("snow-small", {**sprite("snow-small.png#stand-0", 6, 6, 4, oy=3 - PX), **clips("stand-0", **still(snowman.SMALL)), **script("snowman", "SnowSmall", left=left + 1, right=right - 1)}, x + 13.6, y),
             thing("kindling", {**sprite("kindling.png", 1, 1, 6, unlit=True), **light(WARM, 1, 4), **script("snowman", "Kindling"), **flecks(glow=True, speed=5, lifetime=0.9)}, x + 11, y),
             thing("overhead", flecks("speck-puff", max=80, lifetime=1.2, speed=0.5, direction=270, spread=40, shape="box", shape_size=[0.9, 0.1], gravity=[0, -7], drag=0.3, size=0.2, size_end=0.1, layer=6, colors=DUST), x, y - 1.1),
             words("foe-name", "SOMEBODY TO WAIT WITH", 0.1, 0, 0.46, PALE, off=True)]
     for i in range(3):
+        out.append(thing(f"snow-lump-{i}", {**sprite("snow-lump.png", 2, 2, 8), **script("wearer", "SnowLump"), **snow}, x, y))
+        # In the ground, and behind it.
+        out.append(thing(f"grasp-{i}", {**sprite("grasp.png", 3, 5, -1, oy=-2.5), **script("wearer", "Grasp"), **snow}, x, y))
         out.append(thing(f"snow-folk-{i}", {**sprite("snow-folk.png#stand-0", 6, 6, 4, oy=3 - PX, color_transform={"multiply": [1, 1, 1, 1], "offset": [0, 0, 0, 0]}), **clips("stand-0", **still(snowman.OTHERS)), **script("snowman", "SnowFolk", number=i), **snow}, x, y))
     memory = dict(unlit=True, shader="shaders/shade.wgsl", shader_params=[0, -400, 0, 0])
     for i, (kind, off, after) in enumerate((("child-stand", -1.9, 2.6), ("child-wave", 2.1, 3.1), ("child-stand", 3.7, 3.5))):
@@ -1010,10 +1016,10 @@ def zones(level):
         cover = sprite("white.png", a, b, 44, unlit=True, tint=dark)
         if i in lids:  # it is seen what it is under
             cover = sprite(f"lid-{level.number}-{i}.png", a + 2, b + 2, 44, normal_map=f"textures/lid-{level.number}-{i}_n.png")
-        out.append(thing(f"chamber-{i}", {**cover, **script("rooms", "Room", index=i, half_w=a / 2, half_h=b / 2, size=c["size"])}, x + a / 2, y + b / 2))
+        out.append(thing(f"chamber-{i}", {**cover, **script("rooms", "Room", index=i, half_w=a / 2, half_h=b / 2, size=c["size"], lid=i in lids)}, x + a / 2, y + b / 2))
     if level.chambers:
         out.append(thing("walls", script("rooms", "Walls")))
-        out += [thing(f"wall-{i}", sprite("white.png", 120, 120, 45 + i, unlit=True, tint=[0, 0, 0.002, 1]), 0, -900) for i in range(4)]
+        out += [thing(f"wall-{i}", sprite("white.png", 120, 120, 50 + i, unlit=True, tint=[0, 0, 0.002, 1]), 0, -900) for i in range(4)]
     if level.finale:
         # The valley, by night, once there is somewhere to see it from.
         out.append(thing("valley", script("sights", "Mountain", at_x=level.finale[0], low=0)))

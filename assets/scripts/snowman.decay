@@ -9,7 +9,8 @@
 // There are three parts to it. First it is only behind whoever it is after, and
 // a flare in its face sends it under the snow, and round. Then it makes some
 // company, out of itself; and there are two ways to look. Then it takes all of
-// that back, and does not mind being seen any more.
+// that back; and the next flare cracks it, and it is seen who has been doing
+// this. The rest is in `wearer.decay`.
 state Company {
     var on: bool = false;
     // Nought before, one to three as above, and four when it is over.
@@ -18,25 +19,24 @@ state Company {
     var left: number = 0.0;
     var right: number = 0.0;
     var floor_y: number = 0.0;
-    // Where the one that made the others is, and what it can be seen to be about:
-    // `stance` below has the numbers.
+    // Where the one that made the others is, or whoever wore it, and what it can be
+    // seen to be about: `stance` below has the numbers, and there are more in `wearer.decay`.
     var x: number = 0.0;
     var stance: number = 0.0;
     var facing: number = 1.0;
-    // How much of it there is, of one; and how long it takes over things.
+    // How much of it there is, of one; and how long whoever wore it takes over things.
     var size: number = 1.0;
     var pace: number = 1.0;
     // When next one of them may put its arms out: never two at once.
     var next_reach: number = 0.0;
+    // How dark it has got round the two of them.
+    var veil: number = 0.0;
     // Since it was over.
     var over: number = -1.0;
 }
 
 const COMPANY_AT: number = 4.0;
 const SEEN_AT: number = 8.0;
-const LESS_AT: number = 11.0;
-const LITTLE_AT: number = 14.0;
-const WARM_THROUGH: number = 17.0;
 const HALF_WIDE: number = 0.85;
 // How near it comes before it puts its arms out, and how long that takes.
 shared const AT_ARMS_LENGTH: number = 2.1;
@@ -88,15 +88,9 @@ script Snowman {
     var rests: number = 0.0;
     var flare_seen: number = 0.0;
     var glow: number = 0.0;
-    var from_x: number = 0.0;
     var to_x: number = 0.0;
     var then: String = "still";
-    var rolled: number = 0.0;
-    var bounced: number = 0.0;
-    var crowded: number = 0.0;
     var gone_for: number = 0.0;
-    var turns: number = 0.0;
-    var last: String = "";
     var shaken: number = 0.0;
     var crunched: number = 0.0;
     var came_along: number = 0.0;
@@ -125,21 +119,8 @@ script Snowman {
         this.since = 0.0;
     }
 
-    // One of it in, two in, three in: how much of it there is.
-    fn size() -> number {
-        if Company.part < 2.0 { return 1.0; }
-        if Company.part == 2.0 { return 0.78; }
-        if Company.warm >= LITTLE_AT { return 0.58; }
-        if Company.warm >= LESS_AT { return 0.78; }
-        return 1.0;
-    }
-
-    // Quicker the less there is of it.
-    fn pace() -> number {
-        if Company.warm >= LITTLE_AT { return 0.74; }
-        if Company.warm >= LESS_AT { return 0.87; }
-        return 1.0;
-    }
+    // Some of it goes into the others.
+    fn size() -> number { if Company.part == 2.0 { return 0.78; } return 1.0; }
 
     fn face_the_hare() {
         if Run.x > this.x + 0.2 { this.facing = 1.0; }
@@ -182,7 +163,8 @@ script Snowman {
         Company.warm = 0.0;
         wall_up(false);
         for i in 0..3 { SnowFolk.on(World.find("snow-folk-" + i.fixed(0))).falls_in(); }
-        SnowHead.on(World.find("snow-head")).put_by();
+        Wearer.on(World.find("wearer")).put_by();
+        SnowSmall.on(World.find("snow-small")).is_put_on();
         Hud.on(World.find("hud")).own_song();
         this.up = 0.0;
         begin("waits");
@@ -205,25 +187,17 @@ script Snowman {
             still(dt);
         } else if this.doing == "reach" {
             // Its arms stop where they are.
-            if Company.part < 3.0 && looked_at(this.x) {
+            if looked_at(this.x) {
                 this.since -= dt;
                 stares(dt);
-            } else if t >= ARMS_OUT * pace() {
+            } else if t >= ARMS_OUT {
                 Audio.play("audio/creak.wav", 0.5);
-                this.from_x = this.x;
-                if Company.part == 3.0 { begin("lunge"); } else { begin("hug"); }
+                begin("hug");
             }
         } else if this.doing == "hug" {
             if t < 0.14 { this.x += this.facing * 15.0 * dt; }
             if t < 0.26 && holds() { caught(this.x); }
             if t >= 0.6 { stand_still(0.8); }
-        } else if this.doing == "lunge" {
-            this.x += this.facing * 21.0 * dt;
-            kicks(dt);
-            if holds() { caught(this.x); }
-            if t >= 0.3 || at_the_end() { begin("tipped"); }
-        } else if this.doing == "tipped" {
-            if t >= 0.95 * pace() { begin("stand"); }
         } else if this.doing == "burst" {
             if t >= 0.34 { goes_under(); }
         } else if this.doing == "sink" {
@@ -242,61 +216,12 @@ script Snowman {
             calls(before, t);
         } else if this.doing == "gathers" {
             gathers(before, t, dt);
-        } else if this.doing == "stand" {
-            face_the_hare();
+        } else if this.doing == "full" {
             // It walks. That is all; but it is looked at, and it walks.
-            this.x += this.facing * 1.7 * dt;
-            crunches(1.7 * dt * 1.8);
-            if t >= 0.62 * pace() { choose(); }
-        } else if this.doing == "squat" {
-            if t < 0.3 { face_the_hare(); }
-            if t >= 0.6 * pace() {
-                this.bounced = 0.0;
-                this.rolled = 0.0;
-                Audio.play("audio/whump.wav", 0.4);
-                begin("roll");
-            }
-        } else if this.doing == "roll" {
-            rolls(t, dt);
-        } else if this.doing == "apart" {
-            if t >= 1.7 * pace() { begin("mends"); }
-        } else if this.doing == "mends" {
-            if t >= 0.45 { begin("stand"); }
-        } else if this.doing == "lift" {
             face_the_hare();
-            if t >= 0.62 * pace() {
-                Audio.play("audio/dash.wav", 0.4);
-                SnowHead.on(World.find("snow-head")).goes(this.x, this.floor_y + 4.2 * size(), Run.x);
-                begin("without");
-            }
-        } else if this.doing == "without" {
-            // It feels about for it.
-            this.x += sin(t * 2.6) * 1.6 * dt;
-        } else if this.doing == "hunts" {
-            // After the hare, underneath.
-            let step = (7.0 + 2.0 / pace()) * dt;
-            this.x += clamp(Run.x - this.x, -step, step);
-            kicks(dt);
-            if t >= 1.5 || t > 0.5 && abs(Run.x - this.x) < 0.3 {
-                Audio.play("audio/rustle.wav", 0.7);
-                begin("stirs");
-            }
-        } else if this.doing == "stirs" {
-            Effects.emit(this.entity, 2.0);
-            if t >= 0.46 {
-                Audio.play("audio/shatter.wav", 0.5);
-                Run.shake = max(Run.shake, 0.5);
-                Effects.emit(this.entity, 24.0);
-                face_the_hare();
-                begin("up");
-            }
-        } else if this.doing == "up" {
-            let u = min(1.0, t / 0.62);
-            this.up = 3.4 * 4.0 * u * (1.0 - u);
-            if u < 0.75 && hare_within(this.x, this.floor_y + this.up + 1.7 * size(), 0.8 * size(), 1.6 * size()) { caught(this.x); }
-            if u >= 1.0 {
-                this.up = 0.0;
-                comes_apart();
+            if abs(Run.x - this.x) > 1.6 {
+                this.x += this.facing * 2.2 * dt;
+                crunches(2.2 * dt);
             }
         } else if this.doing == "melts" {
             melts(before, t);
@@ -304,8 +229,6 @@ script Snowman {
     }
 
     fn holds() -> bool { return hare_within(this.x + this.facing * 0.9, this.floor_y + 1.6 * size(), 0.8, 1.3 * size()); }
-
-    fn at_the_end() -> bool { return this.facing > 0.0 && this.x >= this.right - 1.35 || this.facing < 0.0 && this.x <= this.left + 1.35; }
 
     // --- Before ---------------------------------------------------------------
 
@@ -417,7 +340,7 @@ script Snowman {
     fn stand_still(rests: number) {
         this.rests = rests;
         this.stared = 0.0;
-        if Company.part == 3.0 { begin("stand"); } else { begin("still"); }
+        begin("still");
     }
 
     fn still(dt: number) {
@@ -451,9 +374,6 @@ script Snowman {
         } else if Company.part == 2.0 && Company.warm >= SEEN_AT {
             this.then = "gathers";
             this.to_x = far_end();
-        } else if Company.part == 3.0 {
-            begin("hunts");
-            return;
         } else {
             this.to_x = behind_the_hare(Random.range(3.6, 6.6), 0.8);
         }
@@ -511,65 +431,7 @@ script Snowman {
         if before < 2.6 && t >= 2.6 { crunch(0.9); }
         if before < 3.3 && t >= 3.3 { Audio.play("audio/hollow.wav", 0.7); }
         if t < 3.9 { return; }
-        play_song(24.0);
-        this.turns = 0.0;
-        this.last = "";
-        begin("stand");
-    }
-
-    fn choose() {
-        this.crowded = 0.0;
-        this.turns += 1.0;
-        let dice = Random.range(0.0, 1.0);
-        var next: String = "squat";
-        if dice < 0.26 { next = "lift"; } else if dice < 0.5 { next = "hunt"; } else if dice < 0.74 { next = "reach"; }
-        // Each of them once, and then as it likes, but never the same again.
-        if this.turns == 1.0 { next = "squat"; }
-        if this.turns == 2.0 { next = "lift"; }
-        if this.turns == 3.0 { next = "hunt"; }
-        if this.turns == 4.0 { next = "reach"; }
-        if next == this.last { if next == "squat" { next = "reach"; } else { next = "squat"; } }
-        if next == "reach" && abs(Run.x - this.x) > 9.0 { next = "squat"; }
-        this.last = next;
-        if next == "hunt" {
-            Audio.play("audio/rustle.wav", 0.5);
-            begin("sink");
-            return;
-        }
-        if next == "reach" { Audio.play("audio/creak.wav", 0.5); }
-        if next == "squat" { Audio.play("audio/wheeze.wav", 0.4); }
-        begin(next);
-    }
-
-    fn round_as() -> number { return 1.09 * size(); }
-
-    fn rolls(t: number, dt: number) {
-        let speed = (12.4 + (1.0 - pace()) * 9.0) * min(1.0, 0.3 + t * 3.0);
-        this.x += this.facing * speed * dt;
-        this.rolled += speed * dt;
-        kicks(dt);
-        let r = round_as();
-        if hare_within(this.x, this.floor_y + r, r * 0.72, r * 0.8) { caught(this.x); }
-        if !at_the_end() { return; }
-        Audio.play("audio/bump.wav", 0.6);
-        Run.shake = max(Run.shake, 0.6);
-        this.bounced += 1.0;
-        this.facing = -this.facing;
-        this.x += this.facing * 0.1;
-        // There is less of it to break, the second time and the third.
-        if size() == 1.0 || this.bounced > 1.0 { comes_apart(); }
-    }
-
-    fn comes_apart() {
-        Audio.play("audio/whump.wav", 0.5);
-        Effects.emit(this.entity, 24.0);
-        begin("apart");
-    }
-
-    // Its head is on again.
-    fn has_it_back() {
-        Audio.play("audio/bump.wav", 0.3);
-        begin("stand");
+        begin("full");
     }
 
     fn kicks(dt: number) {
@@ -582,36 +444,29 @@ script Snowman {
     // ------------------------------------------------------------------------------
 
     fn can_feel() -> bool {
-        for not in ["wakes", "under", "sink", "burst", "calls", "gathers", "roll", "hunts", "stirs", "without", "melts"] { if this.doing == not { return false; } }
+        for not in ["wakes", "under", "sink", "burst", "calls", "gathers", "inside", "melts"] { if this.doing == not { return false; } }
         return true;
     }
 
     fn felt_a_flare() {
         let k = size();
-        var tall: number = 1.8 * k;
-        if this.doing == "apart" || this.doing == "mends" { tall = 0.9; }
-        // Rolled up, or without its head, there is nothing to warm.
-        if (this.doing == "roll" || this.doing == "without") && Run.flares != this.flare_seen && flared(this.x, this.floor_y + tall, HALF_WIDE * k, tall) { glanced(this.x, this.floor_y + tall); }
+        let tall = 1.8 * k;
         if Run.flares == this.flare_seen || !can_feel() || !flared(this.x, this.floor_y + this.up + tall, HALF_WIDE * k, tall) { return; }
         this.flare_seen = Run.flares;
         is_warmer(this.x, this.floor_y + this.up + tall);
-        if Company.part == 4.0 { return; }
-        if Company.part < 3.0 {
-            // As if it had only ever been snow.
-            Effects.emit(this.entity, 30.0);
-            Audio.play("audio/whump.wav", 0.4);
-            if Company.part == 2.0 { all_go_round(); }
-            begin("burst");
+        Effects.emit(this.entity, 30.0);
+        Audio.play("audio/whump.wav", 0.4);
+        if Company.part == 3.0 {
+            // It is not snow, in there.
+            Wearer.on(World.find("wearer")).cracks(this.x, this.facing);
+            begin("inside");
             return;
         }
-        if this.doing != "stand" && this.doing != "tipped" { return; }
-        this.crowded += 1.0;
-        if this.crowded < 2.0 { return; }
-        this.crowded = 0.0;
-        begin("sink");
+        // As if it had only ever been snow.
+        if Company.part == 2.0 { all_go_round(); }
+        begin("burst");
     }
 
-    // Wherever it was felt: its head can be somewhere else.
     fn is_warmer(x: number, y: number) {
         var away: number = 5.0;
         if Run.x < x { away = -5.0; }
@@ -619,38 +474,36 @@ script Snowman {
         Company.warm += how_warm();
         // Not past what comes next: that is for it to do.
         if Company.part == 1.0 { Company.warm = min(Company.warm, COMPANY_AT); }
-        if Company.part == 2.0 { Company.warm = min(Company.warm, SEEN_AT); }
+        if Company.part >= 2.0 { Company.warm = min(Company.warm, SEEN_AT); }
         this.glow = 1.0;
         Run.shake = max(Run.shake, 0.3);
         Audio.play("audio/warmed.wav", 0.55);
         Effects.emit(World.find("snowman-warmth"), 9.0);
         gives_back(x, y, OF_A_BLOW);
-        if Company.warm < WARM_THROUGH { return; }
-        breaks_open(this.x, this.floor_y + 1.1, 1.8, 1.4, 2.0, true);
-        SnowHead.on(World.find("snow-head")).put_by();
-        this.up = 0.0;
+    }
+
+    // There is nobody in it but who they made.
+    fn is_let_go(x: number, facing: number) {
+        this.x = x;
+        this.facing = facing;
         Company.part = 4.0;
         begin("melts");
     }
 
-    // It goes down to what they made; and that is still there.
+    // What they made is still there, and it was no bigger than that.
     fn melts(before: number, t: number) {
         if is_breaking() { return; }
         wall_up(false);
         if before <= 0.0 {
             Audio.play("audio/melt.wav", 0.6);
-            Effects.emit(this.entity, 60.0);
         }
-        if t < 1.6 {
-            Effects.emit(this.entity, 1.0);
-            return;
-        }
+        if t < 1.6 { return; }
         if before < 1.6 {
             Company.on = false;
             Company.over = 0.0;
             Save.set_flag("warmed_snowman", true);
             warm_through();
-            SnowSmall.on(World.find("snow-small")).gets_up(this.x, this.facing);
+            SnowSmall.on(World.find("snow-small")).is_safe();
             Kindling.on(World.find("kindling")).falls(this.x - this.facing * 1.6);
         }
         Company.over += this.since - before;
@@ -661,64 +514,50 @@ script Snowman {
     }
 
     fn show() {
+        if this.doing == "inside" || this.doing == "melts" {
+            this.transform.position.y = this.floor_y - 400.0;
+            return;
+        }
+        var fingers: number = 0.0;
+        if Company.part == 1.0 && this.doing == "still" && looked_at(this.x) { fingers = clamp(min(this.stared - 0.7, 1.5 - this.stared) * 5.0, 0.0, 1.0); }
+        Wearer.on(World.find("wearer")).shows_fingers(this.x, this.facing, fingers);
         var shake: number = 0.0;
-        if this.doing == "squat" || this.doing == "stirs" { shake = sin(this.since * 60.0) * 0.05; }
         if this.doing == "sink" { shake = sin(this.since * 70.0) * 0.04; }
         this.transform.position.x = this.x + shake + gives_way(this.glow);
         this.transform.position.y = this.floor_y + this.up;
         this.transform.scale.x = this.facing;
         this.sprite.color_multiply = struck_red(this.glow);
         this.sprite.color_offset = Color(this.glow * 0.25, this.glow * 0.1, 0.0, 0.0);
-        let warmth = Company.warm / WARM_THROUGH;
-        this.light2d.intensity = warmth * 1.1 + this.glow * 1.6;
-        if is_breaking() { this.light2d.intensity = 1.0; }
-        this.sprite.tint.a = 1.0;
-        if this.doing == "melts" { this.sprite.tint.a = clamp(3.0 - this.since, 0.0, 1.0); }
+        this.light2d.intensity = Company.warm / SEEN_AT * 0.5 + this.glow * 1.6;
         Company.x = this.x;
         Company.facing = this.facing;
         Company.stance = stance();
         Company.size = size();
-        Company.pace = pace();
         var how: String = "whole-";
-        let k = size();
-        if k < 1.0 { how = "less-"; }
-        if k < 0.7 { how = "little-"; }
+        if size() < 1.0 { how = "less-"; }
         Animation.play(this.entity, how + pose());
     }
 
     // What somebody who watches it would say it was doing.
     fn stance() -> number {
         if this.doing == "still" { return 1.0; }
-        if this.doing == "reach" || this.doing == "hug" || this.doing == "lunge" { return 2.0; }
+        if this.doing == "reach" || this.doing == "hug" { return 2.0; }
         if this.doing == "sink" || this.doing == "under" || this.doing == "burst" { return 3.0; }
-        if this.doing == "squat" || this.doing == "roll" { return 4.0; }
-        if this.doing == "apart" || this.doing == "tipped" { return 5.0; }
-        if this.doing == "lift" || this.doing == "without" { return 6.0; }
-        if this.doing == "hunts" || this.doing == "stirs" { return 7.0; }
-        if this.doing == "up" { return 8.0; }
-        if this.doing == "stand" || this.doing == "mends" { return 9.0; }
+        if this.doing == "full" { return 4.0; }
         return 0.0;
     }
 
     fn pose() -> String {
         let t = this.since;
         if this.doing == "waits" || this.doing == "still" || this.doing == "wakes" { return "stand-" + this.stood.fixed(0); }
-        if this.doing == "stand" { if sin(t * 13.0) > 0.0 { return "stand-3"; } else { return "stand-2"; } }
-        if this.doing == "reach" || this.doing == "calls" || this.doing == "up" { return "reach-0"; }
-        if this.doing == "hug" || this.doing == "lunge" || this.doing == "tipped" { return "reach-1"; }
-        if this.doing == "burst" || this.doing == "melts" { return "apart-0"; }
-        if this.doing == "apart" { if sin(t * 9.0) > 0.0 { return "apart-1"; } else { return "apart-0"; } }
+        if this.doing == "full" { if sin(t * 8.0) > 0.0 { return "stand-3"; } else { return "stand-2"; } }
+        if this.doing == "reach" || this.doing == "calls" { return "reach-0"; }
+        if this.doing == "hug" { return "reach-1"; }
+        if this.doing == "burst" { return "apart-0"; }
         if this.doing == "sink" { if t < 0.2 { return "sink-0"; } else { return "sink-1"; } }
-        if this.doing == "rise" || this.doing == "mends" { if t < 0.24 { return "sink-1"; } else { return "sink-0"; } }
-        if this.doing == "under" || this.doing == "hunts" || this.doing == "stirs" { return "mound-0"; }
+        if this.doing == "rise" { if t < 0.24 { return "sink-1"; } else { return "sink-0"; } }
+        if this.doing == "under" { return "mound-0"; }
         if this.doing == "gathers" { if t < 1.7 { return "stand-1"; } else if t < 2.6 { return "stand-0"; } else { return "stand-3"; } }
-        if this.doing == "squat" { return "squat-0"; }
-        if this.doing == "roll" {
-            let quarter = floor(this.rolled / (round_as() * PI * 0.5));
-            return "roll-" + (quarter - floor(quarter / 4.0) * 4.0).fixed(0);
-        }
-        if this.doing == "lift" { return "lift-0"; }
-        if this.doing == "without" { if sin(t * 5.0) > 0.0 { return "without-0"; } else { return "without-1"; } }
         return "stand-0";
     }
 }
@@ -890,107 +729,20 @@ script SnowFolk {
 
 // Its head, when it has thrown that. It lies where it fell, and can see
 // perfectly well; and then it goes home.
-const FLIES_FOR: number = 0.8;
-const LIES_UNTIL: number = 2.9;
-
-script SnowHead {
-    var doing: String = "away";
-    var since: number = 0.0;
-    var x: number = 0.0;
-    var up: number = 0.0;
-    var from: Vec2 = Vec2(0.0, 0.0);
-    var to_x: number = 0.0;
-    var way: number = 1.0;
-    var flare_seen: number = 0.0;
-    var turned: number = 0.0;
-
-    fn start() { put_by(); }
-
-    fn put_by() {
-        this.doing = "away";
-        this.transform.position.y = -400.0;
-    }
-
-    fn goes(x: number, y: number, to_x: number) {
-        this.doing = "flies";
-        this.since = 0.0;
-        this.from = Vec2(x, y);
-        this.x = x;
-        this.way = 1.0;
-        if to_x < x { this.way = -1.0; }
-        this.to_x = clamp(to_x, Company.left + 1.0, Company.right - 1.0);
-        this.flare_seen = Run.flares;
-    }
-
-    fn update(dt: number) {
-        if this.doing == "away" { return; }
-        this.sprite.color_multiply = struck_red(Snowman.on(World.find("snowman")).glow);
-        if Blow.hold > 0.0 { return; }
-        this.since += dt;
-        let t = this.since;
-        let man = Snowman.on(World.find("snowman"));
-        let r = 0.62 * Company.size;
-        let before = this.x;
-        if this.doing == "flies" {
-            let u = min(1.0, t / FLIES_FOR);
-            this.x = lerp(this.from.x, this.to_x, u);
-            this.transform.position.y = lerp(this.from.y, Company.floor_y + r, u) + 2.6 * 4.0 * u * (1.0 - u);
-            if u >= 1.0 {
-                Audio.play("audio/bump.wav", 0.5);
-                Effects.emit(this.entity, 14.0);
-                Run.shake = max(Run.shake, 0.3);
-                this.doing = "lies";
-            }
-        } else if this.doing == "lies" {
-            // A little further, and it rocks.
-            this.x += this.way * 5.0 * max(0.0, 1.0 - (t - FLIES_FOR) * 2.4) * dt;
-            this.transform.position.y = Company.floor_y + r + abs(sin((t - FLIES_FOR) * 7.0)) * 0.5 * max(0.0, 1.0 - (t - FLIES_FOR) * 1.6);
-            if t >= LIES_UNTIL * Company.pace + 0.3 {
-                Audio.play("audio/rustle.wav", 0.5);
-                this.doing = "home";
-            }
-        } else if this.doing == "home" {
-            var way: number = 1.0;
-            if man.x < this.x { way = -1.0; }
-            this.x += way * 9.0 * dt;
-            this.transform.position.y = Company.floor_y + r;
-            Effects.emit(this.entity, 1.0);
-            if abs(man.x - this.x) < 0.7 {
-                put_by();
-                man.has_it_back();
-                return;
-            }
-        }
-        this.x = clamp(this.x, Company.left + 0.8, Company.right - 0.8);
-        this.turned -= (this.x - before) / r;
-        this.transform.position.x = this.x;
-        this.transform.rotation_z = this.turned;
-        if this.doing != "lies" && hare_within(this.x, this.transform.position.y, r * 0.7, r * 0.7) { caught(this.x); }
-        let k = Company.size;
-        if k == 1.0 { Animation.play(this.entity, "whole-head-0"); } else if k > 0.7 { Animation.play(this.entity, "less-head-0"); } else { Animation.play(this.entity, "little-head-0"); }
-        if Run.flares == this.flare_seen || !flared(this.x, this.transform.position.y, r, r) { return; }
-        this.flare_seen = Run.flares;
-        if this.doing == "flies" {
-            this.since = FLIES_FOR;
-            this.doing = "lies";
-        }
-        man.is_warmer(this.x, this.transform.position.y);
-    }
-}
-
 // The night comes closer while it has somebody.
 script Closer {
     fn update(dt: number) {
         var much: number = 0.0;
         if Company.on { much = 0.3 + Company.part * 0.09; }
         let now = this.sprite.tint.a;
+        Company.veil = now;
         if now == much { return; }
         this.sprite.tint.a = now + clamp(much - now, -dt * 0.5, dt * 0.5);
     }
 }
 
-// What they made. It has not got any bigger ideas now; but it still only comes
-// when it is not looked at.
+// What they made, and nobody in it any more. It still only comes when it is not
+// looked at: that part was its own.
 script SnowSmall {
     @export let left: number = 0.0;
     @export let right: number = 0.0;
@@ -1009,18 +761,31 @@ script SnowSmall {
         if !this.here { this.transform.position.y -= 400.0; }
     }
 
-    fn gets_up(x: number, facing: number) {
+    // All the snow there is now, and somebody who wants it.
+    fn is_left(x: number, facing: number) {
         this.here = true;
         this.since = 0.0;
         this.x = x;
         this.facing = facing;
     }
 
+    fn is_put_on() {
+        this.here = false;
+        this.transform.position.y = -400.0;
+    }
+
+    fn is_safe() { this.since = 1.2; }
+
     fn update(dt: number) {
         if !this.here || Small.asleep { return; }
         this.since += dt;
         var pose: String = "stand-0";
         let off = Run.x - this.x;
+        var shakes: number = 0.0;
+        if Company.on {
+            this.since = min(this.since, 1.2);
+            shakes = sin(Run.clock * 50.0) * 0.04;
+        }
         if this.since < 9.0 {
             // Out of what is left of it, and it looks round at them.
             if this.since > 2.6 && this.since < 5.6 { pose = "wave-" + floor(abs(sin(this.since * 5.0)) * 1.99).fixed(0); }
@@ -1048,7 +813,7 @@ script SnowSmall {
             pose = "lean-0";
         }
         if abs(off) > 1.6 { this.by_it = 0.0; }
-        this.transform.position.x = this.x;
+        this.transform.position.x = this.x + shakes;
         this.transform.position.y = this.floor_y - max(0.0, 0.9 - this.since * 0.9);
         this.transform.scale.x = this.facing;
         Animation.play(this.entity, pose);
