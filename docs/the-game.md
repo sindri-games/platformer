@@ -170,6 +170,20 @@ comes down in pieces: some lodge between the pillars, some float at the bottom, 
 it keeps on its shoulders. All of them are ledges, and shut nothing off. And its hand goes up and down between the bottom
 of the drip and the top of it for whoever wants to.
 
+Down through the floor of the last inn, under the old ice, it is light, and nothing gives that
+light. What nobody remembers has stopped being there. Floors and walls are where there is light
+on them, and for a little after; a lamp keeps what is round it, and a lantern with a paw over it
+takes things away again. There are four places, and each has been seen before: the lamp by the road,
+somebody's kitchen, the schoolroom, the well. They are drawings of themselves, and whoever is in them has no
+face. Something small that belongs there has got lost a long way off. Hung up again where it
+was, it brings the place back for good, with its fire, and whoever that was looks round. When
+all four are whole they are waiting at a fire down there, which wants a flare.
+
+The White is what is left when nobody remembers: all of them, and nothing to tell one from the next.
+It does not chase. It stands there, and each time the hare turns to look it is nearer. A
+flare sends it off for a while. When it gets there it hurts nobody, and takes the light. Nobody has
+to go down there at all.
+
 The last of it is the mountain itself, which is climbed while it sleeps. It
 breathes, all of it at once: out, and its clefts lift a hare and the ground
 comes up; in, and they draw it down. Now and then it dreams, and the cold comes

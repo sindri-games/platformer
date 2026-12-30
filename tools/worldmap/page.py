@@ -15,7 +15,7 @@ document.getElementById('yes').onclick=async e=>{const b=e.target;b.disabled=tru
 """
 sys.path.insert(0,sys.path[0]); from areas import A
 P=sys.path[0]; sys.path.insert(1,P+"/.."); import levels; C={a.slug:dict(hearts=len(a.hearts)) for a in levels.every()}; COL=json.load(open(P+"/col.json"))
-SLUG=dict(keeper="keeper",road="road",gorge="gorge",bells="bells",wick="wick",still="still",mill="mill",watch="watch",lay="lay",frost="frost",crossing="crossing",peak="peak",undercroft="undercroft",drip="drip",hollow="hollow",works="works",lakebed="lakebed",school="school",buried="buried",core="core",harbour="harbour")
+SLUG=dict(keeper="keeper",road="road",gorge="gorge",bells="bells",wick="wick",still="still",mill="mill",watch="watch",lay="lay",frost="frost",crossing="crossing",peak="peak",undercroft="undercroft",drip="drip",hollow="hollow",works="works",lakebed="lakebed",school="school",buried="buried",core="core",harbour="harbour",under="under")
 TEXT={
 "keeper":("Where it starts. She held a little hare up to her last fire, and it climbed in.","Under it is a burrow, shut with loose earth. The attic is still to come."),
 "road":("The road the lamplighter walked every night. The bridge in the middle is broken.","Look over the edge of the bridge and you see the Gorge, long before you can go down."),
@@ -42,7 +42,7 @@ TEXT={
 "hollow":("Where they cut the ice in summer. The walls remember who worked there.","Cold light from below, at the bottom of the Long Drip."),
 "works":("Dug into the hill for the lake's water. One worker is still clocked in.","A red glow across the Long Drip, and shovelling."),
 "seam":("Where the coal came from. It gave out, and they did not tell the pit pony.","A black shaft, and warm air. It is nearer the mountain than it looks."),
-"under":("The mountain's roots, and what is left when nobody remembers.","The floor of the Low Seam moves, very slowly, up and down."),
+"under":("Where nobody remembers anything, and nothing is there unless there is light on it. Four places you know, and something small that is missing from each.","Look away from it as seldom as you can."),
 }
 POWERS=[ # id, name, colour, x, y, state, does, note
 ("flare","Flare","#ff9a45",700,585,0,"Lights things, and throws you up","Lamp Road"),
@@ -74,7 +74,7 @@ LOCKS=[ # needs, x, y, what is behind, state
 ("throw",1335,425,"A basket tied up over the Bell Wood",0),("throw",2541,430,"A basket over the Watch, on its own rope",0),("throw",2517,395,"A basket on a tie that goes through a ring",0),
 ("great",2900,585,"Old ice under First Frost, with a heart in it",0),("great",2988,590,"Old ice in the Crossing, with a heart in it",0),("great",1908,1010,"Old ice in the Long Drip, with a heart in it",0),("great",1728,1105,"Out of the furnace room again",0),("great",1762,640,"The cellar under the well, and a flask of oil",0),("great",2703,640,"Down to the Core, through old ice in the nest",0),("great",2585,745,"The last door: three bowls, three embers each",0),
 ("flame",1432,565,"In at the keyhole of the schoolhouse, and through the bolt",0),("flame",1540,610,"Down the chimney of a house under the snow",0),("flame",2865,565,"Through the ice, to those from the last cart",0),("flame",1372,590,"Between the roots, into the children's den",0),
-("great",475,615,"The Salt Road's frozen gate",0),("great",2780,1465,"Under the Mountain",2),
+("great",475,615,"The Salt Road's frozen gate",0),("great",2985,603,"Old ice in the floor of the Crossing, and Under the Mountain below it",0),
 ("kite",2540,280,"The top of the Watch",2),("kite",3075,130,"The mountain's other shoulder",2),
 ("fire",1610,690,"The hoist, up the well: the stove in the Undercroft",0),("fire",1685,560,"Each house's own door: its hearth, lit from the inside",0),("fire",1872,540,"The road east: every fire in Hearthwick",0),("fire",1845,470,"The great hearth: all three of Hearthwick's",0),("fire",2440,640,"Works to the surface: its furnace",0),("fire",3045,215,"The Last Hearth: all seven",0)]
 BOSS=[ # name,size,x,y,text,state

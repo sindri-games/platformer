@@ -990,6 +990,8 @@ def shut(level):
             by, key = 5, {"key": f"bowls_{level.number}"}
         if d["by"] == "light":
             by, key = 5, {"key": "fed_the_light"}
+        if d["by"] == "places":
+            by, key = 5, {"key": "places_whole"}
         parts = 1
         if d.get("keyhole"):
             key["keyhole"] = True
@@ -1005,7 +1007,7 @@ def shut(level):
             for k, (at, way) in enumerate(((x, 1), (x + a, -1))):
                 out.append(thing(f"{name}-{k}", sprite("gate-grate.png", a / 2, 0.875, 2, ox=a / 4), at, y + b - 0.44, sx=way))
         elif kind == gates.DOOR:
-            said = gates.SAID["frozen"] if by > 10 else gates.SAID["bolt"] if d["by"] == "stove" else gates.SAID["bar"] if d["by"] == "hearth" else gates.SAID["keyhole"] if d.get("keyhole") else gates.SAID[d["by"]] if d["by"] in ("bowls", "light") else gates.SAID["wick"] if key else ()
+            said = gates.SAID["frozen"] if by > 10 else gates.SAID["bolt"] if d["by"] == "stove" else gates.SAID["bar"] if d["by"] == "hearth" else gates.SAID["keyhole"] if d.get("keyhole") else gates.SAID[d["by"]] if d["by"] in ("bowls", "light", "places") else gates.SAID["wick"] if key else ()
             out.append(thing(f"{name}-0", nine("gate-door", a, b, 2, ox=a / 2), x, y + b / 2))
             if d["by"] == "hearth":
                 out.append(thing(f"{name}-bar", sprite("gate-bar.png", 2.75, 0.75, 3), x + a / 2, y + b * 0.45))

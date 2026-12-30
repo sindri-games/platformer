@@ -102,20 +102,14 @@ be made deeper is in [bigger.md](bigger.md). Take a thing out of here once it is
   - *Built*, all but the gulls. What it comes to is in `light.decay`: the lamp stops and
     looks, its panes throw the only shadow there is, and no fire gets past a pane.
 - **Under the Mountain**, where The White is. What nobody remembers has stopped being there.
-  - *A first room of it* is in the workshop, to be tried: no way leads to it yet. Things in it
-    are only there while there is light on them, floors and walls both; a flare draws what is
-    further on, a lamp keeps what is round it, and a lantern that is covered takes away what is
-    in the way, or underfoot. `under.decay` does it, and `drawn` in `levels/*.txt` is where.
-    If that is no fun, the rest of this will not be either.
-  - *The way in*, if it is built: old ice at the foot of the mountain, by the Crossing, once
-    it has come down to lie there.
-  - *What it is*: places that have been seen before, with something missing, and the people
-    without faces. A keepsake put back where it belongs keeps its place for good.
-  - *The White* does not chase. It stands nearer each time it is looked at. It takes the
-    place, then what the hare can do, a thing at a time and each soon given back, then the
-    hare, so that only the flame is left, and finds whoever was warmed on the way. It is
-    many people, and they are known again.
-  - Nobody has to go there to finish the game. None of this is decided but the room.
+  - *Built*: the way in, through old ice in the floor of the Crossing; four places with something missing,
+    the people without faces, and the thing put back that keeps a place for good; The White, that stands
+    nearer each time it is looked at; and the fire where they all are. `docs/the-game.md` says how it goes.
+  - *To come*: the fight. The White takes the place, then what the hare can do, a thing at a
+    time and each soon given back, then the hare, so that only the flame is left, and finds
+    whoever was warmed on the way. It is many people, and they are known again.
+    `docs/sketches/white/` has three ways it might look, and none of them is chosen; what stands there now is for the time being.
+  - Nobody has to go there to finish the game.
 - The Glasshouse, the Low Seam and the Salt Road become sections of what there is.
 
 ## The mountain itself

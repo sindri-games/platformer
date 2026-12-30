@@ -67,8 +67,12 @@ mountain has stood, each FROM TO Y, trodden down to ice.
     drawn X Y WIDTH HEIGHT                  ground, or a wall, that is only there while there is light on it, and for a little after
     faded KIND X Y                          scenery of the same kind: nothing to bump into, but only to be seen by light
     mark X Y REACH                          a lamp there, by its foot; lit, it keeps whatever is within REACH
-    mislaid X Y KIND                        a keepsake that has got lost down there, and comes along
-    belongs X Y REACH                       where that belongs: put back, it keeps all of the place, as far as REACH to either side
+    mislaid PLACE X Y KIND                  a keepsake that has got lost down there, and comes along; PLACE is what the place is saved as
+    belongs PLACE X Y REACH HX HY           where that belongs, and where it is hung: put back, it keeps all of the place for good, as far
+                                            as REACH to either side
+    somebody PLACE KIND X Y FACING          who lived there: nobody, until then. For `all` of the places it is once every one is whole
+    company X Y                             the fire they wait at, once they all are
+    white LEFT RIGHT Y                      a stretch where it stands, and is nearer each time it is looked at
     nothing X Y WIDTH HEIGHT                where whoever falls has fallen far enough
     beacon X Y SEA                          a light that goes round, by its lamp, over a sea with its top at SEA. What it falls on it takes
                                             the warmth from; and the water, every `w` with its top there, is ice for a while after
@@ -84,7 +88,7 @@ mountain has stood, each FROM TO Y, trodden down to ice.
     goesby X Y                              where the hare is, and the ground there, when what answered it goes over
     fire X Y HOUSE                          a household's hearth, to be lit
     door X Y WIDTH HEIGHT BY                a gate that opens when the `fires` of the village are lit, or its
-                                            `hearth`, or all `seven` great ones, or the area's `stove`, or a `wick`, or for `house1` that
+                                            `hearth`, or all `seven` great ones, or all `places` under the mountain are whole, or the area's `stove`, or a `wick`, or for `house1` that
                                             household's fire, which its door was frozen for the want of; what
                                             it is made of, and why it opens, is in tools/gates.py. One with a `keyhole` lets a flame by
     bars X Y WIDTH HEIGHT KIND              iron that never opens, and that a dash goes through once it is only flame: a `grate`, across a way or
@@ -232,8 +236,11 @@ class Level:
     drawn: list = field(default_factory=list)
     faded: list = field(default_factory=list)
     marks: list = field(default_factory=list)
-    mislaid: tuple | None = None
-    belongs: tuple | None = None
+    mislaid: list = field(default_factory=list)
+    belongs: dict = field(default_factory=dict)
+    somebody: list = field(default_factory=list)
+    company: tuple | None = None
+    whites: list = field(default_factory=list)
     ships: list = field(default_factory=list)
     scenery: list = field(default_factory=list)
     lamps: list = field(default_factory=list)
@@ -570,9 +577,15 @@ def standing(level, words):
     elif kind == "mark":
         level.marks.append(num(0, 1, 2))
     elif kind == "mislaid":
-        level.mislaid = (rest[2], *num(0, 1))
+        level.mislaid.append((rest[0], *num(1, 2), rest[3]))
     elif kind == "belongs":
-        level.belongs = num(0, 1, 2)
+        level.belongs[rest[0]] = num(1, 2, 3, 4, 5)
+    elif kind == "somebody":
+        level.somebody.append((rest[0], rest[1], *num(2, 3), int(rest[4])))
+    elif kind == "company":
+        level.company = num(0, 1)
+    elif kind == "white":
+        level.whites.append(num(0, 1, 2))
     elif kind == "nothing":
         level.hazards.append(num(0, 1, 2, 3))
     elif kind == "harbour-light":
@@ -845,6 +858,6 @@ def for_the_solver(level):
         slabs=level.slabs, springs=level.springs, coals=level.coals, hooks=[(x, y) for x, y, _ in level.swings], mended=level.mended, foes=level.foes, lamps=level.moth_lamps, draughts=level.draughts, breaths=level.breaths,
         exits=[dict(side=e["side"], low=e["low"], high=e["high"], to=e["to"], arrive=arrival(level, e)) for e in level.exits],
         gifts=[(g["x"], g["y"]) for g in level.gifts] + [(k["x"], k["y"] + 0.5) for k in level.keepsakes] + [(x, y + 0.5) for x, y in level.oils],
-        fires=[(f["x"], f["y"]) for f in level.fires], doors=[(d["box"], 2 + int(d["by"][5:]) if d["by"].startswith("house") else ["fires", "hearth", "seven"].index("fires" if d["by"] == "stove" else d["by"])) for d in level.doors if d["by"] not in ("wick", "bowls", "light")],
-        within=[d["box"] for d in level.doors if d["by"] in ("wick", "bowls", "light")], bars=[b["box"] for b in level.bars], old=[o["box"] for o in level.old], sighs=level.sighs, streams=level.streams, dreams=[dict(zip(("from", "to", "speed"), d)) for d in level.dreams], quilted=level.quilted, stoked=[(x - w / 2, y, w, h) for x, y, w, h in level.stoked],
+        fires=[(f["x"], f["y"]) for f in level.fires], doors=[(d["box"], 2 + int(d["by"][5:]) if d["by"].startswith("house") else ["fires", "hearth", "seven"].index("fires" if d["by"] == "stove" else d["by"])) for d in level.doors if d["by"] not in ("wick", "bowls", "light", "places")],
+        within=[d["box"] for d in level.doors if d["by"] in ("wick", "bowls", "light", "places")], bars=[b["box"] for b in level.bars], old=[o["box"] for o in level.old], sighs=level.sighs, streams=level.streams, dreams=[dict(zip(("from", "to", "speed"), d)) for d in level.dreams], quilted=level.quilted, stoked=[(x - w / 2, y, w, h) for x, y, w, h in level.stoked],
     )

@@ -6961,12 +6961,33 @@
        "shape": {
         "shape": "box",
         "half_extents": [
-         24.0,
+         19.0,
          3.0
         ]
        },
        "offset": [
-        30.0,
+        25.0,
+        3.0
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 1,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      },
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
+         3.0,
+         3.0
+        ]
+       },
+       "offset": [
+        51.0,
         3.0
        ],
        "rotation": 0,
@@ -7968,87 +7989,6 @@
    }
   },
   {
-   "id": "ledge-10",
-   "name": "ledge-10",
-   "transform_3d": {
-    "position": [
-     28.0,
-     6.85,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/ledge-frostwood.png",
-     "size": [
-      4,
-      0.75
-     ],
-     "offset": [
-      0.0,
-      -0.13125
-     ],
-     "layer": 1,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.0625
-    },
-    "sindri.tags": {
-     "tags": [
-      "ledge"
-     ]
-    },
-    "sindri.physics2d.collider": {
-     "pieces": [
-      {
-       "shape": {
-        "shape": "box",
-        "half_extents": [
-         2.0,
-         0.15
-        ]
-       },
-       "offset": [
-        0,
-        0
-       ],
-       "rotation": 0,
-       "sensor": false,
-       "layers": {
-        "memberships": 16,
-        "filter": 2
-       },
-       "friction": 0,
-       "restitution": 0
-      }
-     ]
-    },
-    "sindri.physics2d.one_way": {
-     "normal": [
-      0,
-      1
-     ],
-     "angle": 0.7853982
-    }
-   }
-  },
-  {
    "id": "ice-0",
    "name": "ice-0",
    "transform_3d": {
@@ -8440,6 +8380,157 @@
    }
   },
   {
+   "id": "old-1",
+   "name": "old-1",
+   "transform_3d": {
+    "position": [
+     46.0,
+     5.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/old-ice.png",
+     "size": [
+      4,
+      2
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "draw": "sliced",
+     "border_scale": 0.0625,
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.physics2d.collider": {
+     "pieces": [
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
+         2.0,
+         1.0
+        ]
+       },
+       "offset": [
+        0,
+        0
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 32,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      }
+     ]
+    },
+    "sindri.light2d": {
+     "color": [
+      0.3,
+      0.55,
+      1.0,
+      1
+     ],
+     "intensity": 0.55,
+     "radius": 6.5,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      0.0
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    },
+    "sindri.script": {
+     "source": "scripts/things.decay",
+     "script": "OldIce",
+     "properties": {
+      "key": "old_2_1",
+      "half_w": 2.0,
+      "half_h": 1.0,
+      "heart": -1
+     }
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-shard.png",
+     "rate": 0,
+     "max": 120,
+     "lifetime": 0.9,
+     "lifetime_spread": 0.4,
+     "speed": 9,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "box",
+     "shape_size": [
+      4,
+      2
+     ],
+     "gravity": [
+      0,
+      -14
+     ],
+     "drag": 1,
+     "size": 0.5,
+     "size_end": 0.15,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.8,
+       0.92,
+       1,
+       1
+      ],
+      [
+       0.2,
+       0.42,
+       0.85,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  {
    "id": "old-steam",
    "name": "old-steam",
    "transform_3d": {
@@ -8746,6 +8837,48 @@
       1.125
      ],
      "layer": -4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "scenery-6",
+   "name": "scenery-6",
+   "transform_3d": {
+    "position": [
+     36.4,
+     6.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/prop-white-gate.png",
+     "size": [
+      6.0,
+      7.0
+     ],
+     "offset": [
+      0.0,
+      3.4375
+     ],
+     "layer": -2,
      "tint": [
       1,
       1,
@@ -14393,7 +14526,7 @@
    "name": "skates-2",
    "transform_3d": {
     "position": [
-     31.6,
+     28.6,
      6.0,
      0.0
     ],
@@ -14524,8 +14657,8 @@
      "source": "scripts/foes.decay",
      "script": "Skates",
      "properties": {
-      "left": 31.0,
-      "right": 48.0
+      "left": 28.0,
+      "right": 43.0
      }
     }
    }
@@ -15787,6 +15920,137 @@
    }
   },
   {
+   "id": "through-1-light",
+   "name": "through-1-light",
+   "transform_3d": {
+    "position": [
+     46.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/seep.png",
+     "size": [
+      32,
+      32
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -9,
+     "tint": [
+      0.496,
+      0.533,
+      0.62,
+      0.38
+     ],
+     "unlit": true
+    }
+   }
+  },
+  {
+   "id": "through-1",
+   "name": "through-1",
+   "transform_3d": {
+    "position": [
+     46.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.light2d": {
+     "color": [
+      0.8,
+      0.86,
+      1.0,
+      1
+     ],
+     "intensity": 1.1,
+     "radius": 11.2,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      0.0
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    },
+    "sindri.particles": {
+     "playing": true,
+     "texture": "textures/speck-puff.png",
+     "rate": 11,
+     "max": 130,
+     "lifetime": 7,
+     "lifetime_spread": 0.4,
+     "speed": 1.5,
+     "speed_spread": 0.5,
+     "direction": 90,
+     "spread": 50,
+     "shape": "box",
+     "shape_size": [
+      4,
+      0.4
+     ],
+     "gravity": [
+      0,
+      0.1
+     ],
+     "drag": 0.1,
+     "size": 0.15,
+     "size_end": 0.1,
+     "space": "world",
+     "layer": 7,
+     "colors": [
+      [
+       0.95,
+       0.97,
+       1,
+       0
+      ],
+      [
+       0.95,
+       0.97,
+       1,
+       0.5
+      ],
+      [
+       0.95,
+       0.97,
+       1,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  {
    "id": "brazier-0",
    "name": "brazier-0",
    "transform_3d": {
@@ -16116,6 +16380,45 @@
    }
   },
   {
+   "id": "exit-2",
+   "name": "exit-2",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/things.decay",
+     "script": "Exit",
+     "properties": {
+      "side": 3,
+      "line": 0,
+      "low": 44,
+      "high": 48,
+      "to": 22,
+      "to_x": 134.0,
+      "to_y": 99.5,
+      "to_vx": 0,
+      "to_vy": -4
+     }
+    }
+   }
+  },
+  {
    "id": "look-0",
    "name": "look-0",
    "transform_3d": {
@@ -16345,6 +16648,85 @@
       "until": "",
       "a0": "IT HAS COME ALL THE WAY DOWN,",
       "a1": "AND LAIN ITS HEAD BY THE CROSSING."
+     }
+    }
+   }
+  },
+  {
+   "id": "look-3",
+   "name": "look-3",
+   "transform_3d": {
+    "position": [
+     36.4,
+     6.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
+    "sindri.script": {
+     "source": "scripts/look.decay",
+     "script": "Look",
+     "properties": {
+      "pages": 2,
+      "key": "look_2_3",
+      "after": "",
+      "until": "",
+      "a0": "IT IS LIGHT IN THERE,",
+      "a1": "AND THERE IS NOTHING IN THERE.",
+      "b0": "IT GOES ON DOWN,",
+      "b1": "UNDER THE FLOOR."
      }
     }
    }
@@ -17866,7 +18248,7 @@
    "name": "small-22",
    "transform_3d": {
     "position": [
-     30.5,
+     26.5,
      6.0,
      0.0
     ],
@@ -17909,7 +18291,7 @@
    "name": "small-23",
    "transform_3d": {
     "position": [
-     32.5,
+     28.5,
      6.0,
      0.0
     ],
@@ -17952,7 +18334,7 @@
    "name": "small-24",
    "transform_3d": {
     "position": [
-     35.5,
+     31.5,
      6.0,
      0.0
     ],
@@ -17995,7 +18377,7 @@
    "name": "small-25",
    "transform_3d": {
     "position": [
-     38.5,
+     34.5,
      6.0,
      0.0
     ],
@@ -18038,7 +18420,7 @@
    "name": "small-26",
    "transform_3d": {
     "position": [
-     45.5,
+     50.5,
      6.0,
      0.0
     ],
@@ -18081,7 +18463,7 @@
    "name": "small-27",
    "transform_3d": {
     "position": [
-     48.5,
+     53.5,
      6.0,
      0.0
     ],

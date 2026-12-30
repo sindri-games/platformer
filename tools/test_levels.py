@@ -197,6 +197,9 @@ class ThingsStandOnSomething(unittest.TestCase):
     def test_who_is_there(self):
         for level in LEVELS.values():
             for kind, x, y in level.faded:
+                if kind not in OFF_THE_FLOOR:
+                    self.stands(level, x, y, kind)
+            for _, kind, x, y, _ in level.somebody:
                 self.stands(level, x, y, kind)
             for s in level.shades:
                 if not s["kind"].endswith(("sleep", "sit")):  # those are on beds and benches

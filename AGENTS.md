@@ -97,9 +97,9 @@ What is decided and not built yet, and the rules for it, is in `docs/plans.md`.
   `Run.pad`, or else a keyboard. A new hint needs all three.
 - **Under the mountain, things are only there while there is light on them.** `drawn` in
   `levels/under.txt`, `Drawn` in `under.decay`. The solver knows nothing of it, so
-  `tests/under_the_mountain.rs` plays the room through. Whoever covers the lantern (down, on
-  the ground) must never be shut inside what comes back. It is a trial: no way leads there
-  but the workshop.
+  `tests/under_the_mountain.rs` plays all four places through, and has to when one is moved. Whoever covers the
+  lantern (down, on the ground) must never be shut inside what comes back, and `White` takes
+  everything but what the hare stands on. A place is saved as `whole_` and its name, and all four as `places_whole`.
 - **What is hidden can be heard**, by whoever has the little bell: `Hidden` in
   `school.decay` is put by everything in `put_away` in `tools/areas.py`, which is
   every heart, keepsake, flask of oil and small lamp. A new kind of thing to
