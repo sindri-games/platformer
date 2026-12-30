@@ -50,7 +50,10 @@ In this order:
    frozen shut until there is a fire in it, so the way through the village is not along the
    street but in by the chimneys and up out of the cellars, and the doors are the quick way
    once the fires burn. *Built, in rooms.*
-3. **The Cold Works.** Halls, shafts and pipes.
+3. **The Cold Works.** Its flue is shut half way up, so the way to the mill is through where
+   they lived: the boots, the wash house, the bunks in a hall of their own, the pipes over
+   it, and what shuts the flue. That opens for a flame, and then the flue is the quick way.
+   Where they were paid is behind the ice. *Built, in rooms.*
 4. **The Bell Wood.** The floor, the crowns, and the tower as a climb of its own.
 
 New areas only where they are like nothing there is: the Harbour, the Core, and

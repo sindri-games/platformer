@@ -956,7 +956,7 @@ def shut(level):
             out.append(thing(f"{name}-lock", {**sprite("keyhole.png", 0.5, 0.875, 4), **light(WARM, 0, 4), **flecks(glow=True, max=30, speed=1.5, lifetime=0.6, gravity=[0, 1])}, x + a * 0.72, y + b * 0.42))
         if kind == gates.HATCH:
             parts = 2
-            said = gates.SAID[gates.HATCH]
+            said = gates.SAID["damper" if d["by"] == "wick" else gates.HATCH]
             for k, (at, way) in enumerate(((x, 1), (x + a, -1))):
                 out.append(thing(f"{name}-{k}", nine("gate-hatch", a / 2, b, 2, ox=a / 4), at, y + b / 2, sx=way))
         elif kind == gates.GRATE:

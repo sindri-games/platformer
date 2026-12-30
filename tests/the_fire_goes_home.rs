@@ -498,3 +498,21 @@ fn it_sleeps_nowhere_else() {
     run.wait(1.5);
     assert!(state(&run, "flame") < 0.5);
 }
+
+/// Half way up the flue of the works it is shut. A flame lights the lamp by it,
+/// and then there is nothing in the way.
+#[test]
+fn what_shuts_the_flue_opens_for_its_lamp() {
+    let mut run = asleep("works", [110.4, 118.43]);
+    assert!(!run.flag("wick_5_0"));
+    fly(&mut run, &[[121.0, 119.0]]);
+    run.wait(0.1);
+    assert!(run.flag("wick_5_0"), "never lit");
+    for lit in [false, true] {
+        let mut run = Run::open_area("works", [127.0, 107.43, 0.0, 0.0], found()).unwrap();
+        run.saved_before(&[("wick_5_0", Flag(lit))]);
+        run.wait(2.5);
+        let y = run.hare()[1];
+        assert_eq!(y < 103.0, lit, "{y}");
+    }
+}
