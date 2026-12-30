@@ -15,6 +15,7 @@ from pixels import TILE, blank, ellipse, line, put, ramp, rect, rgb, smooth_nois
 from doors import extent, solid, ways
 from scenes import PX, WARM, clips, light, script, sprite, thing
 
+FAR_IN = 40  # and that one by hand goes on into a corner
 DEEP = 44  # pixels from the edge that a wall is seen at all
 
 
@@ -374,6 +375,33 @@ def front(level, chamber):
     return image
 
 
+def carried_on(image, hard):
+    """A front by hand, where the floors and the ceilings in it go on to the side, fading, into what was left dark:
+    under what stands on the floor, in behind a step, and in the wall."""
+    dark = hard & (image[..., :3].max(axis=2) < 34)
+    lost = dark & (reach(reach(~dark, 4) == 4, 5) < 5)  # and not a joint between two stones
+    # What lies flat: so far under an open top, or over an open bottom.
+    flat = np.zeros_like(hard)
+    for way in (1, -1):
+        far = np.full(hard.shape[1], 99)
+        for r in range(hard.shape[0])[::way]:
+            far = np.where(hard[r], far + 1, 0)
+            flat[r] |= hard[r] & (far <= 20)
+    best = image[..., :3].astype(float)
+    for flip in (1, -1):
+        gone, there, level_, from_ = lost[:, ::flip], best[:, ::flip], flat[:, ::flip], image[:, ::flip, :3]
+        since = np.zeros(gone.shape[0], dtype=int)
+        for c in range(1, gone.shape[1]):
+            since = np.where(gone[:, c], since + 1, 0)
+            back = np.clip(c - 2 * since + 1, 0, c)  # as in a mirror, from where it was last painted
+            rows = np.nonzero((since > 0) & (since < FAR_IN) & (c - 2 * since + 1 >= 0) & level_[np.arange(len(back)), back])[0]
+            fade = np.floor((1 - since[rows] / FAR_IN) ** 1.2 * 10) / 10
+            there[rows, c] = np.maximum(there[rows, c], from_[rows, back[rows]] * fade[:, None])
+    out = image.copy()
+    out[lost, :3] = best[lost].clip(0, 255).astype(np.uint8)
+    return out
+
+
 def pictures(all_levels):
     out = {}
     by_hand = hand.rooms()
@@ -390,6 +418,7 @@ def pictures(all_levels):
                             hard = mask(level, extent(chamber))
                             assert not (mine[..., 3] > 0)[~hard].mean() > 0.01, f"art/rooms/{name}-front.png has something where one can be"
                             assert (mine[..., 3] > 0)[hard & (reach(~hard, 8) < 8)].mean() > 0.97, f"art/rooms/{name}-front.png has holes along its edges"
+                            mine = carried_on(mine, hard)
                         image = mine
                     out[f"room-{name}-{part}"] = image
     assert not by_hand, f"no such room: {sorted(by_hand)}"
@@ -469,7 +498,7 @@ def doors(level):
     for n, (i, j, along, x, y, long) in enumerate(ways(level)):
         cold = bool(along) and ice(x, y)
         tint = [0.62, 0.86, 1, 1] if cold else [1, 0.64, 0.27, 1]
-        shone = lambda room: script("rooms", "DoorLight", room=room, much=0.5 if cold else 0.55)  # noqa: E731
+        shone = lambda room: script("rooms", "DoorLight", room=room, much=(0.42 if along else 0.34 if long < 6 else 0.16) * (0.9 if cold else 1))  # noqa: E731
         dim = dict(unlit=True, tint=tint[:3] + [0])
         if along:
             out.append(thing(f"door-{n}-a", {**sprite("door-light.png", 3, long, 45, **dim), **shone(i)}, x - (0.9 if i < 0 else 0.3), y + long / 2))
