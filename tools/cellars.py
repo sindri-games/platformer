@@ -788,6 +788,12 @@ def carried_on(image, hard):
         for r in range(hard.shape[0])[::way]:
             far = np.where(hard[r], far + 1, 0)
             flat[r] |= hard[r] & (far <= 20)
+    # But not what stands upright at the end of it, which would be seen twice.
+    for way in (1, -1):
+        far = np.full(hard.shape[0], 99)
+        for c in range(hard.shape[1])[::way]:
+            far = np.where(hard[:, c], far + 1, 0)
+            flat[:, c] &= far > 15
     best = image[..., :3].astype(float)
     for flip in (1, -1):
         gone, there, level_, from_ = lost[:, ::flip], best[:, ::flip], flat[:, ::flip], image[:, ::flip, :3]

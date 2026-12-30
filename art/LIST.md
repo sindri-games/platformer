@@ -181,7 +181,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 
 | Picture | One frame | Frames | Keeps | Seen in | |
 |---|---|---|---|---|---|
-| prop-apples | 60×44 | 1 | frames | Hearthwick |  |
+| prop-apples | 60×44 | 1 | shape |  |  |
 | prop-ash | 60×20 | 1 | shape |  |  |
 | prop-ash-bare | 60×20 | 1 | frames | Undercroft, Where It Lay | **by hand**  |
 | prop-banners | 96×76 | 1 | frames | Hearthwick | **by hand**  |
@@ -264,7 +264,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-long-table-bare | 132×26 | 1 | frames | Undercroft | **by hand**  |
 | prop-lookout-down | 121×86 | 1 | shape |  | **by hand**  |
 | prop-lookout-down-bare | 121×86 | 1 | frames | Where It Lay |  |
-| prop-loom | 56×56 | 1 | frames | Hearthwick |  |
+| prop-loom | 56×56 | 1 | shape |  |  |
 | prop-milestone | 20×24 | 1 | frames | First Frost, Lamp Road | **by hand**  |
 | prop-milestone-bare | 20×24 | 1 | frames | Where It Lay | **by hand**  |
 | prop-old-nets | 48×20 | 1 | frames | Icebound Mill, Lake Bed, The Harbour | **by hand**  |
@@ -619,12 +619,24 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | room-wick-apples-front | 480×320 | 1 | frames | Hearthwick |  |
 | room-wick-attic-back | 320×144 | 1 | frames | Hearthwick |  |
 | room-wick-attic-front | 320×144 | 1 | frames | Hearthwick |  |
+| room-wick-bakery-back | 480×208 | 1 | frames | Hearthwick |  |
+| room-wick-bakery-front | 544×272 | 1 | frames | Hearthwick |  |
+| room-wick-belltower-back | 160×480 | 1 | frames | Hearthwick |  |
+| room-wick-belltower-front | 224×544 | 1 | frames | Hearthwick |  |
+| room-wick-classroom-back | 576×144 | 1 | frames | Hearthwick |  |
+| room-wick-classroom-front | 640×208 | 1 | frames | Hearthwick |  |
+| room-wick-cloakroom-back | 576×192 | 1 | frames | Hearthwick |  |
+| room-wick-cloakroom-front | 640×256 | 1 | frames | Hearthwick |  |
 | room-wick-clocks-back | 384×480 | 1 | frames | Hearthwick |  |
 | room-wick-clocks-front | 384×480 | 1 | frames | Hearthwick |  |
 | room-wick-cobbler-back | 480×192 | 1 | frames | Hearthwick |  |
 | room-wick-cobbler-front | 480×192 | 1 | frames | Hearthwick |  |
 | room-wick-flour-back | 496×192 | 1 | frames | Hearthwick |  |
 | room-wick-flour-front | 496×192 | 1 | frames | Hearthwick |  |
+| room-wick-hall-back | 704×288 | 1 | frames | Hearthwick |  |
+| room-wick-hall-front | 768×352 | 1 | frames | Hearthwick |  |
+| room-wick-home-back | 256×112 | 1 | frames | Hearthwick |  |
+| room-wick-home-front | 320×176 | 1 | frames | Hearthwick |  |
 | room-wick-lane-back | 464×320 | 1 | frames | Hearthwick |  |
 | room-wick-lane-front | 464×320 | 1 | frames | Hearthwick |  |
 | room-wick-passage-back | 544×192 | 1 | frames | Hearthwick |  |
