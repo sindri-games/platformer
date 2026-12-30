@@ -29,6 +29,8 @@ script Room {
     @export let half_w: number = 1.0;
     @export let half_h: number = 1.0;
     @export let size: number = 13.0;
+    // Whether it can be seen what it is under, and so how dark it is there.
+    @export let lid: bool = false;
 
     fn within(more: number) -> bool {
         let p = this.transform.position;
@@ -51,7 +53,15 @@ script Room {
             Run.view_up_to = 0.0;
             Run.view_until = Run.clock + 0.1;
             this.entity.sprite.tint.a = 0.0;
-        } else { this.entity.sprite.tint.a = 1.0; }
+        } else {
+            this.entity.sprite.tint.a = 1.0;
+            if this.lid {
+                let lit = 1.0 - Company.veil;
+                this.entity.sprite.tint.r = lit;
+                this.entity.sprite.tint.g = lit;
+                this.entity.sprite.tint.b = lit;
+            }
+        }
     }
 }
 
@@ -62,6 +72,7 @@ script Walls {
     fn start() {
         Cell.now = -1.0;
         Cell.since = 9.0;
+        Company.veil = 0.0;
         this.was = -2.0;
     }
 

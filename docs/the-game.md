@@ -75,9 +75,17 @@ children made while the grown ones talked about the cart. It only moves when it
 is not looked at, and the first time that is all there is to it: it comes along
 behind. But whoever comes back that way with the dash is not let go again. It
 gets behind them; then it makes some company, and there are only two ways to
-look; and then it does not mind being seen. What is left of it, warm, is what
-they made. One of its coals was still in, and a flare lit at that reaches
-further.
+look; and then it takes them back, and the next flare cracks it.
+
+It is not snow in there. One of those nobody remembers had got in, and has been
+wearing it. That one is the other way about: it cannot see out of the dark, and
+stands and listens for as long as it is turned away from, and throws, and feels
+about under the snow. Looked at, it comes, with its arms over its face. It has to
+take them away to strike, and then a flare gets at it, and there is less snow
+round it each time. When there is none it wants the small one that is left, to
+get into, and somebody has to come between them. The small one is what the
+children made, and there was never any harm in it. One of its coals was still
+in, and a flare lit at that reaches further.
 
 On the hill over the village is the school. The children went down to the sea
 with the rest, but their coats had frozen to the pegs, and nobody told the coats

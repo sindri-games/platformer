@@ -51,15 +51,16 @@ fn toward(from: f32, to: f32) -> i8 {
     if to > from { 1 } else { -1 }
 }
 
-/// What somebody saw a moment ago: it, what it was about and which way, its
-/// head if that was about by itself, and the others.
+/// What somebody saw a moment ago: it, what it was about and which way, the
+/// others, and where the snow was stirring, and what was coming down.
 #[derive(Clone)]
 struct Seen {
     man: f32,
     stance: u32,
     facing: f32,
-    head: [f32; 2],
     folk: Vec<f32>,
+    hands: Vec<f32>,
+    lumps: Vec<[f32; 2]>,
 }
 
 /// What they do about it: which way, whether they flare, and for how many
@@ -67,17 +68,23 @@ struct Seen {
 type Does = (i8, bool, u32);
 
 fn sees(run: &Run) -> Seen {
-    let folk = (0..3)
-        .map(|i| place(run, &format!("snow-folk-{i}")))
-        .filter(|at| at[1] > 0.0)
-        .map(|at| at[0])
-        .collect();
+    let there = |name: &str| {
+        (0..3)
+            .map(|i| place(run, &format!("{name}-{i}")))
+            .filter(|at| at[1] > 0.0)
+            .map(|at| at[0])
+            .collect()
+    };
     Seen {
         man: company(run, "x"),
         stance: company(run, "stance").to_string().parse().unwrap(),
         facing: company(run, "facing"),
-        head: place(run, "snow-head"),
-        folk,
+        folk: there("snow-folk"),
+        hands: there("grasp"),
+        lumps: (0..3)
+            .map(|i| place(run, &format!("snow-lump-{i}")))
+            .filter(|at| at[1] > 0.0)
+            .collect(),
     }
 }
 
@@ -122,30 +129,25 @@ fn while_it_is_shy(x: f32, facing: f32, seen: &Seen) -> Does {
     (0, close, 0)
 }
 
-/// And once it does not mind.
-fn once_it_is_not(x: f32, facing: f32, seen: &Seen) -> Does {
+/// And once it is known who has been doing it: looked at, so that it comes;
+/// out of the way when its arms are up; and then at it.
+fn once_it_is_known(x: f32, facing: f32, seen: &Seen) -> Does {
     let (man, off) = (seen.man, (seen.man - x).abs());
-    let [head, high] = seen.head;
-    if high > 0.0 {
-        if high - FLOOR > 1.2 {
-            return (away_from(x, head), false, 0);
-        }
-        let (way, flare, _) = at_it(x, facing, head);
-        return (way, flare, if (head - x).abs() < 1.3 { 16 } else { 0 });
+    if let Some(hand) = seen.hands.iter().find(|at| (**at - x).abs() < 1.5) {
+        return (away_from(x, *hand), false, 0);
+    }
+    let mut lumps = seen.lumps.clone();
+    lumps.sort_by(|a, b| a[1].total_cmp(&b[1]));
+    if let Some([lump, _]) = lumps.iter().find(|at| (at[0] - x).abs() < 1.5) {
+        return (away_from(x, *lump), false, 0);
     }
     match seen.stance {
-        // Along the ground, and jumped.
-        4 if (man - x) * seen.facing < 0.0 && off < 5.2 => {
-            (toward(x, man), false, if off < 4.4 { 22 } else { 0 })
-        }
-        2 if off < 5.0 => (toward(x, man), false, 22),
-        // Kept ahead of, underneath.
-        7 if x > RIGHT - 5.0 => (-1, false, 0),
-        7 if x < LEFT + 5.0 => (1, false, 0),
-        7 => (-toward(x, man), false, 0),
-        5 => at_it(x, facing, man),
-        9 if off < 4.0 => at_it(x, facing, man),
-        0 | 3 | 6 | 8 if off < 5.0 => (away_from(x, man), false, 0),
+        4 | 14 => at_it(x, facing, man),
+        // Down over the small one.
+        17 => at_it(x, facing, man + seen.facing * 1.2),
+        12 | 13 if off < 7.5 => (away_from(x, man), false, 0),
+        10 | 11 if (man - x) * facing < 0.0 => (toward(x, man), false, 0),
+        10 if off < 3.0 => at_it(x, facing, man),
         _ => (0, false, 0),
     }
 }
@@ -174,7 +176,7 @@ fn plays(run: &mut Run, seconds: usize, slow: usize, until: f32) -> bool {
         let (way, flare, jumps) = if part < 2.9 {
             while_it_is_shy(x, facing, &was[0])
         } else {
-            once_it_is_not(x, facing, &was[0])
+            once_it_is_known(x, facing, &was[0])
         };
         let turns = f32::from(way) * facing < 0.0;
         let way = if part < 2.9 && turns && step < turned + 16 {
@@ -336,6 +338,85 @@ fn whoever_comes_back_is_kept_until_it_is_warm() {
         }
     }
     assert!(run.flag("kindled_flare") && run.shared("flare_half") > 0.9);
+}
+
+/// As far as who has been doing it, on its feet and listening.
+fn found_out() -> Run {
+    let mut run = come_back();
+    run.saved_before(&[("hearts", SaveValue::Number(12.0))]);
+    assert!(plays(&mut run, 90, 9, 2.5), "not found out");
+    for _ in 0..60 * 30 {
+        if (company(&run, "stance") - 10.0).abs() < 0.1 {
+            return run;
+        }
+        let (x, facing) = (run.hare()[0], run.shared("facing"));
+        let (way, flare, _) = at_it(x, facing, company(&run, "x"));
+        run.hold(Pad {
+            x: way,
+            flare,
+            ..Pad::default()
+        });
+        run.advance();
+        run.hold(Pad::default());
+        run.advance();
+    }
+    panic!("it is still in there");
+}
+
+#[test]
+fn what_wore_it_comes_when_it_is_looked_at_and_not_otherwise() {
+    let mut run = found_out();
+    let man = company(&run, "x");
+    let way = toward(run.hare()[0], man);
+    // Turned away from, it stays where it is.
+    go(&mut run, -way, 0.35);
+    run.wait(1.2);
+    assert!((company(&run, "x") - man).abs() < 0.1);
+    let far = (company(&run, "x") - run.hare()[0]).abs();
+    look(&mut run, way);
+    for _ in 0..240 {
+        run.advance();
+        if (company(&run, "stance") - 11.0).abs() < 0.1 {
+            break;
+        }
+    }
+    run.wait(0.3);
+    let near = (company(&run, "x") - run.hare()[0]).abs();
+    assert!(
+        near < far - 0.5 || company(&run, "stance") > 11.5,
+        "{far} {near}"
+    );
+}
+
+#[test]
+fn it_gets_into_the_small_one_unless_somebody_comes_between() {
+    let mut run = found_out();
+    run.set_board("Company.warm", 16.0);
+    let mut bent = 0;
+    // As far as that; and then nobody does anything about it.
+    for step in 0..60 * 60 {
+        let (x, facing, seen) = (run.hare()[0], run.shared("facing"), sees(&run));
+        if seen.stance == 17 {
+            bent = step;
+            break;
+        }
+        let (way, flare, _) = once_it_is_known(x, facing, &seen);
+        run.hold(Pad {
+            x: way,
+            flare: flare && step % 24 == 0,
+            ..Pad::default()
+        });
+        run.advance();
+    }
+    assert!(bent > 0, "never got as far");
+    run.hold(Pad::default());
+    assert!(place(&run, "snow-small")[1] > FLOOR - 1.0);
+    let man = company(&run, "x");
+    let away = away_from(run.hare()[0], man);
+    go(&mut run, away, 0.6);
+    run.wait(7.0);
+    assert!(place(&run, "snow-small")[1] < 0.0, "nobody took it");
+    assert!((company(&run, "warm") - 14.0).abs() < 0.1 && !run.flag("warmed_snowman"));
 }
 
 #[test]

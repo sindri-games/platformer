@@ -43,6 +43,8 @@ be made deeper is in [bigger.md](bigger.md). Take a thing out of here once it is
   to know.
 - Three children made the snowman. Everybody went on, and nobody told it. It only
   moves when it is not looked at.
+- One of those nobody remembers found that there was room in it, and has worn it since: the
+  same as come to the fire. The small one is what was the snowman's own. It is never said.
 - The snowman is making a small one, with ears, because the hare went on. When the big one is
   warm, the small one goes to the house by itself, ahead of whoever is going that way, and
   in the end stands by the cradle. It is never seen to go, and it is never said why.

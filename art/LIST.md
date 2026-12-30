@@ -160,6 +160,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | swing-lamp | 28×34 | 2 × 1: dead, lit | frames | Long Drip, Bell Wood, Hearthwick, The Gorge | **by hand**  |
 | tendrils | 40×28 | 4 × 1: up-0 to 3 | frames | Buried Wood | **by hand**  |
 | thrown | 20×12 | 3 × 1: burn-0 to 2 | frames | every area | **by hand**  |
+| wearer | 192×176 | 9 × 4: all-stand-0 to 1, all-walk-0 to 1, all-draw-0, all-strike-0, all-spent-0, all-hurt-0, all-bend-0 to 1, some-stand-0 to 1, some-walk-0 to 1, some-draw-0, some-strike-0, some-spent-0, some-hurt-0, some-bend-0 to 1, none-stand-0 to 1, none-walk-0 to 1, none-draw-0, none-strike-0, none-spent-0, none-hurt-0, none-bend-0 to 1, all-in-0 to 2, all-fingers-0, spare-0 to 1 | frames | Lamp Road |  |
 | wick | 16×22 | 2 × 1: dead, lit | frames | First Frost, Bell Wood, Hearthwick | **by hand**  |
 | wisp | 22×24 | 4 × 1: drift-0 to 3 | frames | Glass Hollow, Cold Works | **by hand**  |
 
@@ -424,6 +425,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | gift-great | 24×24 | 1 | shape | First Frost, Glass Hollow, Long Drip, Cold Works, 4 more, the map page | **by hand**  |
 | gift-hook | 24×24 | 1 | shape | First Frost, Glass Hollow, Long Drip, Cold Works, 4 more, the map page | **by hand**  |
 | gift-throw | 24×24 | 1 | shape | First Frost, Glass Hollow, Long Drip, Cold Works, 4 more, the map page | **by hand**  |
+| grasp | 48×80 | 1 | frames | Lamp Road |  |
 | grating | 64×10 | 1 | frames | Cold Works | **by hand**  |
 | halo | 112×112 | 1 | frames | every area | white: it is tinted |
 | heart | 16×16 | 1 | shape | every area | **by hand**  |
@@ -561,6 +563,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | shade-watcher | 56×66 | 1 | frames | The Crossing, Glass Hollow, Long Drip, Cold Works, 4 more | greys only: a shader makes it light |
 | shovel-hung | 14×56 | 1 | frames | Cold Works | **by hand**  |
 | slab | 48×14 | 1 | size | Cold Works, Lamp Road, Hearthwick, Undercroft | **by hand**  |
+| snow-lump | 32×32 | 1 | frames | Lamp Road |  |
 | snow-wall | 32×112 | 1 | frames | Lamp Road |  |
 | speck-flake | 8×8 | 1 | shape |  | tinted by what lets it go |
 | speck-puff | 8×8 | 1 | shape | every area | tinted by what lets it go |
