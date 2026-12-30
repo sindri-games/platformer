@@ -146,7 +146,7 @@ fn it_stops_and_looks_and_can_be_fed() {
         second: false,
         clock: 0,
     };
-    let mut panes = vec![3];
+    let mut panes = vec!["3".to_owned()];
     let mut steps = 0;
     while light(&run, "warm") < 0.5 {
         let pad = climbs.pad(&run);
@@ -155,12 +155,12 @@ fn it_stops_and_looks_and_can_be_fed() {
         steps += 1;
         assert!(steps < 150 * 60, "{:?} after {panes:?}", run.hare());
         assert!(run.shared("out") < 0.5, "it went out, after {panes:?}");
-        let left = light(&run, "panes").round() as i32;
+        let left = light(&run, "panes").to_string();
         if panes.last() != Some(&left) {
             panes.push(left);
         }
     }
-    assert_eq!(panes, [3, 2, 1, 0]);
+    assert_eq!(panes, ["3", "2", "1", "0"]);
     run.hold(STILL);
     run.wait(10.0);
     // It goes round again, and it is warm.

@@ -352,7 +352,7 @@ def met(level):
         for which, a, b in level.ships:
             out.append(thing(f"ship-{int(a)}", sprite(f"ship-{int(which)}.png", w, h, 3), a - harbour.SHIP["hull"][0] + w / 2, b + h / 2))
         out.append(thing("beacon", {**sprite("halo.png", 9, 9, 6, unlit=True, tint=[0.75, 0.93, 1, 0.9]), **light((0.7, 0.9, 1.0), 2.2, 22), **script("harbour", "HarbourLamp")}, x, y))
-        out.append(harbour.answer())
+        out += harbour.answers()
     if level.heat:
         out.append(thing("swelter", {**sprite("halo.png", 3.4, 3.4, 7, unlit=True, tint=[1, 0.7, 0.3, 0]), **light(WARM, 0, 6), **script("core", "Swelter")}, 0, -900))
     for i, (x, y, a, b) in enumerate(level.pockets):

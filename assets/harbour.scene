@@ -6556,69 +6556,6 @@
        "shape": {
         "shape": "box",
         "half_extents": [
-         7.0,
-         2.5
-        ]
-       },
-       "offset": [
-        293.0,
-        187.5
-       ],
-       "rotation": 0,
-       "sensor": false,
-       "layers": {
-        "memberships": 1,
-        "filter": 2
-       },
-       "friction": 0,
-       "restitution": 0
-      },
-      {
-       "shape": {
-        "shape": "box",
-        "half_extents": [
-         5.5,
-         2.0
-        ]
-       },
-       "offset": [
-        294.5,
-        183.0
-       ],
-       "rotation": 0,
-       "sensor": false,
-       "layers": {
-        "memberships": 1,
-        "filter": 2
-       },
-       "friction": 0,
-       "restitution": 0
-      },
-      {
-       "shape": {
-        "shape": "box",
-        "half_extents": [
-         3.5,
-         2.0
-        ]
-       },
-       "offset": [
-        296.5,
-        179.0
-       ],
-       "rotation": 0,
-       "sensor": false,
-       "layers": {
-        "memberships": 1,
-        "filter": 2
-       },
-       "friction": 0,
-       "restitution": 0
-      },
-      {
-       "shape": {
-        "shape": "box",
-        "half_extents": [
          13.0,
          11.5
         ]
@@ -7956,6 +7893,69 @@
        "offset": [
         1.0,
         95.0
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 32,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      },
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
+         7.0,
+         2.5
+        ]
+       },
+       "offset": [
+        293.0,
+        187.5
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 32,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      },
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
+         5.5,
+         2.0
+        ]
+       },
+       "offset": [
+        294.5,
+        183.0
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 32,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      },
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
+         3.5,
+         2.0
+        ]
+       },
+       "offset": [
+        296.5,
+        179.0
        ],
        "rotation": 0,
        "sensor": false,
@@ -20519,12 +20519,12 @@
    }
   },
   {
-   "id": "harbour-answer",
-   "name": "harbour-answer",
+   "id": "harbour-answer-0",
+   "name": "harbour-answer-0",
    "transform_3d": {
     "position": [
-     13.5,
-     103.4,
+     -10.6,
+     -2.75,
      0.0
     ],
     "rotation": [
@@ -20543,14 +20543,14 @@
     "sindri.sprite": {
      "texture": "textures/halo.png",
      "size": [
-      2.2,
-      2.2
+      1.7,
+      1.7
      ],
      "offset": [
       0.0,
       0.0
      ],
-     "layer": -24,
+     "layer": -32,
      "tint": [
       1,
       0.76,
@@ -20562,9 +20562,114 @@
     "sindri.script": {
      "source": "scripts/light.decay",
      "script": "Answer",
-     "properties": {}
+     "properties": {
+      "after": 0.0
+     }
     }
-   }
+   },
+   "parent": "far"
+  },
+  {
+   "id": "harbour-answer-1",
+   "name": "harbour-answer-1",
+   "transform_3d": {
+    "position": [
+     25.6,
+     -2.6,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/halo.png",
+     "size": [
+      1.7,
+      1.7
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -32,
+     "tint": [
+      1,
+      0.76,
+      0.4,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/light.decay",
+     "script": "Answer",
+     "properties": {
+      "after": 2.4
+     }
+    }
+   },
+   "parent": "far"
+  },
+  {
+   "id": "harbour-answer-2",
+   "name": "harbour-answer-2",
+   "transform_3d": {
+    "position": [
+     -31.0,
+     -2.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/halo.png",
+     "size": [
+      1.7,
+      1.7
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -32,
+     "tint": [
+      1,
+      0.76,
+      0.4,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/light.decay",
+     "script": "Answer",
+     "properties": {
+      "after": 4.8
+     }
+    }
+   },
+   "parent": "far"
   },
   {
    "id": "through-0-light",
@@ -22155,8 +22260,8 @@
       "after": "fed_the_light",
       "until": "",
       "a0": "THE SEA IS OPEN.",
-      "b0": "FAR OUT, SOMEBODY HAS PUT",
-      "b1": "A LIGHT IN A WINDOW."
+      "b0": "FAR OUT, SOMEBODY HAS LIT A LAMP.",
+      "b1": "AND THEN SOMEBODY ELSE."
      }
     }
    }

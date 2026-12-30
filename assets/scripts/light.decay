@@ -354,30 +354,31 @@ script HarbourLight {
     }
 }
 
-// A long way out, somebody has seen it.
+// A long way out, somebody has seen it; and then somebody else.
 script Answer {
+    @export let after: number = 0.0;
     var clock: number = 0.0;
     var was: bool = false;
 
     fn start() {
         this.sprite.tint.a = 0.0;
         // Whoever comes back to it need not wait.
-        if Save.flag("fed_the_light", false) { this.clock = 6.0; }
+        if Save.flag("fed_the_light", false) { this.clock = 12.0; }
     }
 
     fn update(dt: number) {
         if !Light.warm || Light.looks { return; }
         this.clock += dt;
-        if this.clock < 2.6 { return; }
+        if this.clock < 2.6 + this.after { return; }
         // Three, and then a while.
-        let t = (this.clock - 2.6) % 9.0;
+        let t = (this.clock - 2.6 - this.after) % 9.0;
         let on = t < 3.6 && t % 1.2 < 0.7;
-        if on && !this.was && this.clock < 7.0 { Audio.play("audio/answer.wav", 0.5); }
+        if on && !this.was && this.clock < 9.5 { Audio.play("audio/answer.wav", 0.5); }
         this.was = on;
         var to: number = 0.16;
         if on { to = 1.0; }
         this.sprite.tint.a = lerp(this.sprite.tint.a, to, 1.0 - exp(-9.0 * dt));
-        this.transform.scale.x = 0.6 + this.sprite.tint.a * 0.6;
+        this.transform.scale.x = 0.5 + this.sprite.tint.a * 0.5;
         this.transform.scale.y = this.transform.scale.x;
     }
 }

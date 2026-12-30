@@ -145,12 +145,13 @@ def wall():
     return out
 
 
-# Where somebody answers from: over the edge of the sea, as it is seen from the lamp.
-FROM = (13.5, 103.4)
+# Where somebody answers from: the islands in `harbour-far`, from the middle of it. One of them
+# is always in sight.
+FROM = ((-10.6, -2.75), (25.6, -2.6), (-31, -2.5))
 
 
-def answer():
-    return thing("harbour-answer", {**sprite("halo.png", 2.2, 2.2, -24, unlit=True, tint=[1, 0.76, 0.4, 0]), **script("light", "Answer")}, *FROM)
+def answers():
+    return [thing(f"harbour-answer-{i}", {**sprite("halo.png", 1.7, 1.7, -32, unlit=True, tint=[1, 0.76, 0.4, 0]), **script("light", "Answer", after=i * 2.4)}, x, y, parent="far") for i, (x, y) in enumerate(FROM)]
 
 
 def the_light(level, name):
