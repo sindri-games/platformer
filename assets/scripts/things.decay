@@ -384,6 +384,7 @@ script Draught {
         let p = this.transform.position;
         if hare_within(p.x, p.y, this.half_w - 0.2, this.half_h) {
             Hare.on(World.find("hare")).borne(this.push, this.most);
+            Heat.blown_until = Run.clock + 0.2;
         }
     }
 }

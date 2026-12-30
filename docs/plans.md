@@ -63,12 +63,23 @@ be made deeper is in [bigger.md](bigger.md). Take a thing out of here once it is
 
 ## New places
 
-- **The Core.** Under Where It Lay, to the right of the Cold Works. It is played the
-  other way round: there is too much fire, and it has to be spent, and the cold
-  pockets are where to rest. The way in is a bed of deep blue old ice in Where It Lay,
-  which opens after the seven fires and with the great flare. There is a hearth at the
-  bottom, the way back up is on the hot wind, and what is found is the mountain's own
-  ember.
+- **The Core.** What the mountain slept curled up round: under the floor of the nest in Where
+  It Lay, behind old blue ice, for whoever has the great flare.
+  - *It is the other way round.* The lantern fills by itself down there, and does not stop
+    when it is full. Then the hare glows, whiter and whiter, and what runs over goes off
+    all round it like a flare and costs it one flame. So it is thrown, flared and mended
+    away, all the time: whoever was careful with it for the whole game may waste it here.
+    There is no new thing on the screen for it.
+  - *Cold is where to rest.* In a pocket of cold the lantern goes down to half and stays
+    there. They have the blue of old ice, and there is always one to be seen from the last.
+  - *The way.* Down through snow, dripping rock and glowing cracks, each a room or two; an
+    open hall where the fire was; a fire to rest by at the bottom, and back up on the hot wind, which
+    comes out in the nest, where there has been a draught all along.
+  - *Doors of it.* Bowls that have to be fed three times: a way to spend it, and the way on.
+  - *What is found* is the mountain's own ember, still going. With it the lantern fills by
+    itself, slowly, anywhere. What the mountain does about that is for the ending.
+  - *Built*, all of the above. Not yet: crusts that only a throw melts, and small ones that
+    come for the light and are glad of it. Until then it is clinkers who live there.
 - **The Harbour**, and the people by the sea.
 - **Under the Mountain**, where The White is.
 - The Glasshouse, the Low Seam and the Salt Road become sections of what there is.

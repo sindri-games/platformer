@@ -37,6 +37,7 @@ LOOKS = {
     "meadow": dict(rock=ramp("0d1418", "161f22", "232d2c", "343d36", "4a5142", "646650"), stone=16, seed=51, lies=ramp("16281f", "243d2a", "3a5631", "5a6f38", "87904a")),
     "buried": dict(rock=ramp("0b1c1c", "12302a", "1b4438", "275c48", "38785a", "549a6c"), stone=16, seed=54, lies=ramp("1f4a30", "2f6b3a", "4c9145", "7fbf55", "c2ea83"), deep=0.75, runs=ramp("16231f", "273a2c", "44573a", "6b7a4a", "9aa365", "d3d69a")),
     "lake": dict(rock=ramp("07142a", "0d2140", "14335a", "1f4b76", "2f6a92", "4b8fb0"), stone=17, seed=52, glass=True, deep=0.7),
+    "core": dict(rock=ramp("120a12", "1f1118", "33191d", "4e2620", "6e3826", "93512e"), stone=18, seed=55, lies=ramp("33191d", "54281f", "7d3d25", "b0602e", "e79a4a"), deep=0.3),
     "undercroft": dict(rock=ramp("0f0e1e", "1a182f", "282442", "3a3459", "514870", "6d6289"), stone=13, seed=50, lies=ramp("2c2647", "3d3560", "544a78", "6f6394", "9186b4"), deep=0.3),
 }
 
@@ -166,6 +167,8 @@ def ground(level):
         thorns(image, normal, level)
     elif not hand.icicles(image, kit, level.rows):
         spikes(image, normal, level)
+    if level.region == "core":
+        seams(image, normal, any_solid, depth, np.random.default_rng(look["seed"] + 200))
     bark(image, normal, level, any_solid & ~snowy & ~capped, depth, dither)
     frozen_fall(image, normal, big(np.array([[ch == "|" for ch in row] for row in level.rows])) & earth, any_solid, look.get("runs"))
     normal[..., 2] = np.sqrt(np.clip(1 - normal[..., 0] ** 2 - normal[..., 1] ** 2, 0.1, 1))
@@ -712,6 +715,52 @@ def trunks(rng, colour, light, gap, wide, foot, haze):
     return image
 
 
+def basalt(rng, tones, gap, wide, low, high, glow=None):
+    """Columns that stand and columns that hang, five-sided, as rock goes when it has been slow to cool."""
+    image = blank(W, H)
+    dark, mid, light = (rgb(c) for c in tones)
+    ys = np.arange(H)
+    step = smooth_noise(rng, W, 180, True), smooth_noise(rng, W, 140, True)
+    x = 0
+    while x < W:
+        across = int(wide * (0.75 + rng.random() * 0.5))
+        up = int(low * (0.35 + step[0][x % W] * 1.1) + rng.integers(-14, 15))
+        down = int(high * (0.2 + step[1][x % W] * 1.2) + rng.integers(-14, 15))
+        a, b = across * 0.3, across * 0.78  # where it turns
+        for i in range(across):
+            at = (x + i) % W
+            tone = light if i < 1 else mid if i < a else dark if i > b else tuple(int((p + q) / 2) for p, q in zip(dark, mid))
+            foot, roof = H - up + int(abs(i - across / 2) * 0.25), down - int(abs(i - across / 2) * 0.3)
+            for there in ((ys >= foot), (ys < roof)):
+                image[there, at] = (*tone, 255)
+            if 0 <= foot < H - 2:
+                image[foot : foot + 2, at] = (*light, 255)
+            for joint in range(int(rng.integers(0, 60)) if i == 0 else 0, H, 60):
+                if joint >= foot or joint < roof:
+                    image[joint, at] = (*dark, 255)
+        x += across + (int(rng.integers(0, gap)) if rng.random() < 0.3 else 0)
+    if glow:  # it is not out, further in
+        seam = np.abs(np.sin(np.arange(W) * 2 * np.pi / W * 9 + smooth_noise(rng, W, 32, True) * 7))[None, :] < 0.03 + 0.03 * smooth_noise(rng, H, 40)[:, None]
+        image[seam & (image[..., 3] > 0), :3] = rgb(glow)
+    return image
+
+
+def seams(image, normal, solid, depth, rng):
+    """Where it cracked, and what is seen in there."""
+    tall, wide = solid.shape
+    ys, xs = np.mgrid[0:tall, 0:wide]
+    bend = smooth_noise(rng, wide, 23)[None, :] * 5 + smooth_noise(rng, tall, 17)[:, None] * 5
+    line_ = np.abs(np.sin(xs * 0.031 + bend + ys * 0.011))
+    other = np.abs(np.sin(ys * 0.037 + bend * 1.3 - xs * 0.017))
+    where = smooth_noise(rng, wide, 90)[None, :] + smooth_noise(rng, tall, 70)[:, None]
+    much = np.clip((where - 0.95) * 2.2, 0, 1) * np.clip((depth - 2) / 5, 0, 1) * np.clip(1.5 - depth / 22, 0, 1)
+    near = np.minimum(line_, other)
+    for width, colour in ((0.075, "6b2414"), (0.04, "c4501c"), (0.018, "ffb648")):
+        hot = solid & (near < width * much)
+        image[hot, :3] = rgb(colour)
+        normal[hot] = 0
+
+
 def roofs(rng, image, tops, colour, light, gap, chimneys):
     """A village a long way off, in snow to its window sills. Where its chimneys end is added to `chimneys`."""
     x = 20.0
@@ -890,6 +939,12 @@ def backdrop(region):
         near = fall(c, "122844", "2f5470", 80)
         firs(rng, near, c, 128, 58, ["0c1c33", "12263f", "476c86"])
         bank_up(near, fall(c, "122844", "2f5470", 80), c, "2c5069")
+    elif region == "core":
+        # What is left of it: a red dark, and columns that ran like wax and stopped.
+        sky = wash(640, 400, ["12070d", "1c0a10", "2c0f12", "431714", "602216", "833318", "a84a1d", "c96a28"])
+        far = basalt(rng, ("6a2a18", "7f361c", "a04c22"), 40, 17, 210, 120)
+        mid = basalt(rng, ("35141a", "4b1f1c", "6e3020"), 120, 27, 170, 90, "d8702a")
+        near = basalt(rng, ("160a12", "221018", "3c1a1c"), 420, 44, 110, 50)
     elif region == "torn":
         # The same north, the night something walked through it. Made to be seen
         # from First Frost: what is where is by how far each strip goes along there.

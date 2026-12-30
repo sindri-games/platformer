@@ -384,6 +384,27 @@ def fallen_bell():
     return out
 
 
+def own_ember():
+    """What it slept round: a coal as big as a hare, still going where it has cracked."""
+    out, rng = blank(44, 44), np.random.default_rng(8)
+    ys, xs = np.mgrid[0:44, 0:44]
+    a, b = (xs - 21.5) / 17, (ys - 22.5) / 16
+    edge = 1 + 0.05 * np.sin(np.arctan2(b, a) * 5 + 1) + 0.04 * np.sin(np.arctan2(b, a) * 9)
+    far = np.hypot(a, b) / edge
+    at = rng.random((13, 2)) * 34 + 5
+    off = np.sort(np.hypot(xs[..., None] - at[:, 0], ys[..., None] - at[:, 1]), axis=-1)
+    crack = off[..., 1] - off[..., 0]
+    crust = [rgb(c) for c in ("2a1218", "471d1c", "6e2f22", "9a4526")]
+    for y, x in zip(*np.nonzero(far < 1)):
+        lit = 1.7 - a[y, x] * 1.2 - b[y, x] * 1.5 + BAYER[y % 4, x % 4] * 0.7
+        colour = crust[max(0, min(3, int(lit)))]
+        if crack[y, x] < 2.6:
+            heat = (2.6 - crack[y, x]) / 2.6 + (1 - far[y, x]) * 0.7
+            colour = rgb("fff3c4") if heat > 1.25 else rgb("ffce5c") if heat > 0.85 else rgb("ff8a3d") if heat > 0.45 else rgb("d9432f")
+        out[y, x] = (*colour, 255)
+    return outline(out, rgb("ff8a3d"))
+
+
 def cards():
     """A card for everybody, on a rack by the clock. They are all on the one side."""
     p = Pen(54, 46)
@@ -1733,7 +1754,7 @@ SCENERY = {  # what it is drawn by, and the layer it stands on unless told other
     "great-bell": (lambda: bell(True), -3), "beacon": (beacon, -3), "well": (well, -2), "long-table": (long_table, -3),
     "banners": (banners, -4), "tower-hut": (tower_hut, -5), "spyglass": (spyglass, -2), "spyglass-down": (spyglass_down, -2), "wreck": (wreck, -1), "tally": (tally, -5), "scratches": (scratches, -4), "den-drawing": (den_drawing, -5), "den-cups": (den_cups, -3),
     "apples": (apples, -4), "bricked": (bricked, -5), "ladder-short": (lambda: ladder(78), -3), "string-wall": (string_wall, -5), "loom": (loom, -4), "clocks": (clocks, -5), "toys": (toys, -3),
-    "coal-heap": (coal_heap, -2), "ash": (ash, -2), "buckets": (buckets, -3), "hare-box": (hare_box, -2), "gauges": (gauges, -4), "ropes-0": (lambda: bell_ropes(0), -4), "ropes-1": (lambda: bell_ropes(1), -4), "fallen-bell": (fallen_bell, -3), "pipes-0": (lambda: pipes(0), -5), "pipes-1": (lambda: pipes(1), -5), "ladle": (ladle, -4), "boiler": (boiler, -6), "cards": (cards, -4),
+    "coal-heap": (coal_heap, -2), "ash": (ash, -2), "buckets": (buckets, -3), "hare-box": (hare_box, -2), "gauges": (gauges, -4), "own-ember": (own_ember, 5), "ropes-0": (lambda: bell_ropes(0), -4), "ropes-1": (lambda: bell_ropes(1), -4), "fallen-bell": (fallen_bell, -3), "pipes-0": (lambda: pipes(0), -5), "pipes-1": (lambda: pipes(1), -5), "ladle": (ladle, -4), "boiler": (boiler, -6), "cards": (cards, -4),
     "pine-snapped": (pine_snapped, -2), "pine-snapped-tall": (lambda: pine_snapped(96, 32), -3), "pine-felled": (pine_felled, -1), "pine-lean": (lambda: turned(pine_whole(), -21, 0.94), -3), "pine-whole": (pine_whole, -4),
     "heave-0": (lambda: heave(76, 52, 41), -1), "heave-1": (lambda: heave(112, 78, 42), -1), "lookout-down": (lambda: turned(hut(), 31, 0.8), -2), "beacon-down": (lambda: turned(beacon(), -104), -1),
     "window-lamp": (window_lamp, -5), "logs": (logs, -3), "roots-0": (roots, -5), "roots-1": (lambda: roots(82, 43), -5),

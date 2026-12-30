@@ -1,0 +1,192 @@
+// Down where the fire was, everything is the other way round. The lantern fills by
+// itself, and does not stop when it is full: what is too much has to be thrown, flared
+// or mended away, or it goes off, all round, and costs the hare a flame.
+state Heat {
+    // How near it is to that, from nothing to one, and until when it is somewhere cold.
+    var over: number = 0.0;
+    var cold_until: number = -1.0;
+    // In the wind the lantern fills, and what is over is blown off.
+    var blown_until: number = -1.0;
+    var burst: number = 0.0;
+    // Whether the hare has the mountain's own with it.
+    var ember: bool = false;
+}
+
+// So much of the lantern in a second, and so long from full to too much.
+const FILLS: number = 1.5;
+const HOLDS_ON: number = 4.0;
+// What is left in it after, and what the cold leaves in it, of all it holds.
+const AFTER: number = 0.35;
+const COOLED: number = 0.5;
+const COOLS: number = 5.0;
+
+// The whole place. It is also what is seen of it: a glow on the hare that grows.
+script Swelter {
+    var beat: number = 0.0;
+
+    fn start() {
+        Heat.over = 0.0;
+        Heat.cold_until = -1.0;
+        Heat.blown_until = -1.0;
+        dark();
+    }
+
+    fn dark() {
+        this.sprite.tint.a = 0.0;
+        this.light2d.intensity = 0.0;
+    }
+
+    fn update(dt: number) {
+        if Run.out || Run.home || Run.leaving || Run.reading || Ashes.flame || !Run.can_flare {
+            Heat.over = max(0.0, Heat.over - dt);
+            dark();
+            return;
+        }
+        if Run.clock < Heat.cold_until {
+            Heat.over = max(0.0, Heat.over - dt * 2.0);
+            let left = Run.fire_most * COOLED;
+            if Run.fire > left { Run.fire = max(left, Run.fire - COOLS * dt); }
+        } else if Run.fire < Run.fire_most || Run.clock < Heat.blown_until {
+            Run.fire = min(Run.fire_most, Run.fire + FILLS * dt);
+            Heat.over = max(0.0, Heat.over - dt * 1.4);
+        } else {
+            Heat.over += dt / HOLDS_ON;
+            if Heat.over >= 1.0 {
+                too_much();
+                return;
+            }
+        }
+        glow(dt);
+    }
+
+    fn glow(dt: number) {
+        let t = Heat.over;
+        this.transform.position.x = Run.x;
+        this.transform.position.y = Run.y + 0.2;
+        if t <= 0.02 {
+            dark();
+            return;
+        }
+        // It beats, faster and faster.
+        this.beat += dt * (5.0 + t * 26.0);
+        let up = 0.5 + 0.5 * sin(this.beat);
+        let size = 0.8 + t * 1.3 + up * 0.25 * t;
+        this.transform.scale.x = size;
+        this.transform.scale.y = size;
+        this.sprite.tint = Color(1.0, 0.62 + t * 0.34, 0.25 + t * 0.6, min(0.85, t * 0.7 + up * 0.25 * t));
+        this.light2d.intensity = t * (1.6 + up * 1.4);
+        if t > 0.35 && up > 0.98 { Audio.play("audio/kindle.wav", 0.1 + t * 0.25); }
+    }
+
+    fn too_much() {
+        Heat.over = 0.0;
+        Heat.burst += 1.0;
+        dark();
+        Run.fire = Run.fire_most * AFTER;
+        Hare.on(World.find("hare")).boiled_over();
+    }
+}
+
+// Where the cold has got in, and stayed. There the lantern goes down to half and is quiet.
+script Pocket {
+    @export let half_w: number = 1.0;
+    @export let half_h: number = 1.0;
+    var was: bool = false;
+
+    fn update(dt: number) {
+        let p = this.transform.position;
+        let is_in = hare_within(p.x, p.y, this.half_w, this.half_h);
+        if is_in {
+            Heat.cold_until = Run.clock + 0.1;
+            if !this.was && Heat.over > 0.05 { Audio.play("audio/out.wav", 0.25); }
+        }
+        this.was = is_in;
+    }
+}
+
+// A bowl that one ember is not enough for. What it has been given it keeps.
+const ENOUGH: number = 3.0;
+script Bowl {
+    @export let key: String = "";
+    @export let all: String = "";
+    @export let number: number = 0.0;
+    @export let many: number = 1.0;
+    var fed: number = 0.0;
+    var rest: number = 0.0;
+    var flare: number = 0.0;
+
+    fn start() {
+        this.fed = Save.number(this.key, 0.0);
+        look();
+    }
+
+    fn look() { if this.fed >= ENOUGH { Animation.play(this.entity, "lit"); } }
+
+    fn update(dt: number) {
+        let p = this.transform.position;
+        this.rest = max(0.0, this.rest - dt);
+        this.flare = max(0.0, this.flare - dt * 0.9);
+        // As much light as it has had, and a little less steady the less that is.
+        let up = this.fed / ENOUGH;
+        this.light2d.intensity = up * 1.5 + this.flare * 2.4 + sin(Run.clock * (6.0 + this.fed * 2.0) + p.x) * 0.1 * up;
+        if this.fed >= ENOUGH || this.rest > 0.0 { return; }
+        if !flared(p.x, p.y + 1.3, 0.7, 0.9) { return; }
+        this.rest = 0.45;
+        this.fed += 1.0;
+        this.flare = 1.0;
+        Save.set_number(this.key, this.fed);
+        Audio.play("audio/kindle.wav", 0.3 + this.fed * 0.15);
+        Effects.emit(this.entity, 10.0 * this.fed);
+        if this.fed < ENOUGH { return; }
+        look();
+        Audio.play("audio/brazier.wav", 0.6);
+        Run.shake = max(Run.shake, 0.2);
+        for i in 0..this.many {
+            if i != this.number && Bowl.on(World.find("bowl-" + i.fixed(0))).fed < ENOUGH { return; }
+        }
+        Save.set_flag(this.all, true);
+    }
+}
+
+// What the mountain slept curled up round. It has been waiting for somebody to bring
+// it out, and with it a lantern is never quite empty.
+script OwnEmber {
+    var since: number = -1.0;
+    var home_y: number = 0.0;
+
+    fn start() {
+        this.home_y = this.transform.position.y;
+        if Save.flag("own_ember", false) { gone(); }
+    }
+
+    fn gone() {
+        this.since = 99.0;
+        this.transform.position.y = -900.0;
+    }
+
+    fn update(dt: number) {
+        if this.since > 50.0 { return; }
+        let p = this.transform.position;
+        if this.since < 0.0 {
+            this.transform.position.y = this.home_y + sin(Run.clock * 1.1) * 0.18;
+            this.light2d.intensity = 2.4 + sin(Run.clock * 1.1) * 0.5;
+            if !hare_within(p.x, p.y, 0.9, 1.4) { return; }
+            this.since = 0.0;
+            Save.set_flag("own_ember", true);
+            Heat.ember = true;
+            hush();
+            Audio.play("audio/great.wav", 0.7);
+            Run.shake = 0.5;
+            Effects.emit(this.entity, 90.0);
+            Voice.on(World.find("voice")).say("IT WAS NOT ASLEEP HERE.", "IT WAS KEEPING THIS WARM.");
+            return;
+        }
+        this.since += dt;
+        let left = max(0.0, 1.0 - this.since / 1.6);
+        this.sprite.tint.a = left;
+        this.light2d.intensity = 5.0 * left;
+        this.transform.scale.x = 1.0 + this.since * 2.0;
+        this.transform.scale.y = 1.0 + this.since * 2.0;
+        if left <= 0.0 { gone(); }
+    }
+}

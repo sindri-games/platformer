@@ -103,6 +103,8 @@ const MEND_TIME: number = 0.995;
 
 // Let go of sooner than this, it was a throw that was meant; how soon there can
 // be another; and how one leaves: straight on, or down past the hare's feet.
+// What the mountain's own ember puts back into the lantern, in a second.
+const SMOULDERS: number = 0.2;
 const TAP: number = 0.215;
 const THROW_REST: number = 0.395;
 const GREAT_REST: number = 0.795;
@@ -275,6 +277,7 @@ script Hare {
         Run.flare_half = PLAIN_HALF;
         if Save.flag("kindled_flare", false) { Run.flare_half = KINDLED_HALF; }
         if great_fires() >= 7.0 { Run.called = true; }
+        Heat.ember = Save.flag("own_ember", false);
         Run.fire_most = lantern_holds();
         Run.fire = min(Run.fire, Run.fire_most);
         Run.hearts = Save.number("hearts", 0.0);
@@ -303,6 +306,7 @@ script Hare {
     }
 
     fn update(dt: number) {
+        if Heat.ember && !Run.out && Run.can_flare { Run.fire = min(Run.fire_most, Run.fire + SMOULDERS * dt); }
         this.dt = dt;
         this.wind = 0.0;
         Ashes.begun = this.begun;
@@ -1307,6 +1311,20 @@ script Hare {
     fn fell() {
         this.spared = 0.0;
         singe();
+    }
+
+    // More fire than there is room for. It goes off all round, and leaves it where it is.
+    fn boiled_over() {
+        if Run.out || Run.home || is_let_out() { return; }
+        great_flare();
+        lose_warmth();
+        if Run.warmth <= 0.0 {
+            go_out();
+            return;
+        }
+        this.spared = SPARED;
+        if !this.grounded { this.vy = max(this.vy, GREAT_LIFT); }
+        HarePicture.on(World.find("hare-picture")).flared();
     }
 
     // Something with a cold body: a little warmth gone, and thrown back.

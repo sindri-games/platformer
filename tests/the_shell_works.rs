@@ -58,6 +58,7 @@ fn every_area_can_be_left_for_the_pause_screen_and_come_back_to() {
             "peak" => [92.5, 25.5],
             "gorge" => [14.0, 28.0],
             "buried" => [26.5, 17.5],
+            "core" => [77.5, 15.5],
             "road" => [124.5, 12.5],
             "bells" => [20.5, 19.5],
             "watch" => [50.5, 49.5],

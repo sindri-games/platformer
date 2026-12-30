@@ -58,6 +58,10 @@ mountain has stood, each FROM TO Y, trodden down to ice.
     sign X Y ACTION TEXT                    a hint; ACTION picks its key names
     room X Y WIDTH HEIGHT                   the inside of a house, seen as if cut open
     hollow X Y WIDTH HEIGHT                 the same, but only rock behind it
+    heat                                    all of it is too hot: the lantern fills by itself, and runs over
+    pocket X Y WIDTH HEIGHT                 but not in here, where the cold got in
+    bowl X Y                                a bowl that has to be fed three times; the doors by the `bowls` open once all of them are
+    ember X Y                               what the mountain slept round
     bole X Y WIDTH HEIGHT                   a tree so big that there is room in it: the ground in there is bark, and what is hollow is wood
     scenery KIND X Y [LAYER]                a picture standing at X, Y
     lamp X Y [fails]                        a dead street lamp, lit in passing; one that `fails` goes out again once, behind the hare
@@ -151,7 +155,7 @@ LEVELS = ROOT / "levels"
 
 # By number, from one, which is how a save knows them. A new game starts in the
 # keeper's house, the eighth.
-AREAS = ["frost", "crossing", "hollow", "drip", "works", "mill", "peak", "keeper", "road", "bells", "wick", "watch", "undercroft", "lay", "still", "lakebed", "school", "gorge", "buried"]
+AREAS = ["frost", "crossing", "hollow", "drip", "works", "mill", "peak", "keeper", "road", "bells", "wick", "watch", "undercroft", "lay", "still", "lakebed", "school", "gorge", "buried", "core"]
 LAST = "peak"
 CELL = (16, 12)  # a square of the map, in tiles; `hud.decay` marks the same ones
 KEEPSAKES = ["mittens", "pole", "tongue", "recipe", "drawing", "rope", "lantern", "candle", "boot", "glass", "loaf", "names", "matches", "knitting", "toy", "list"]
@@ -208,6 +212,10 @@ class Level:
     rooms: list = field(default_factory=list)
     hollows: list = field(default_factory=list)
     boles: list = field(default_factory=list)
+    heat: bool = False
+    pockets: list = field(default_factory=list)
+    bowls: list = field(default_factory=list)
+    ember: tuple | None = None
     scenery: list = field(default_factory=list)
     lamps: list = field(default_factory=list)
     fails: list = field(default_factory=list)
@@ -527,6 +535,14 @@ def standing(level, words):
         level.rooms.append(tuple(map(int, rest)))
     elif kind == "hollow":
         level.hollows.append(tuple(map(int, rest)))
+    elif kind == "heat":
+        level.heat = True
+    elif kind == "pocket":
+        level.pockets.append(tuple(map(int, rest)))
+    elif kind == "bowl":
+        level.bowls.append(num(0, 1))
+    elif kind == "ember":
+        level.ember = num(0, 1)
     elif kind == "bole":
         level.boles.append(tuple(map(int, rest)))
     elif kind == "scenery":
@@ -757,6 +773,6 @@ def for_the_solver(level):
         slabs=level.slabs, springs=level.springs, coals=level.coals, hooks=[(x, y) for x, y, _ in level.swings], mended=level.mended, foes=level.foes, lamps=level.moth_lamps, draughts=level.draughts, breaths=level.breaths,
         exits=[dict(side=e["side"], low=e["low"], high=e["high"], to=e["to"], arrive=arrival(level, e)) for e in level.exits],
         gifts=[(g["x"], g["y"]) for g in level.gifts] + [(k["x"], k["y"] + 0.5) for k in level.keepsakes] + [(x, y + 0.5) for x, y in level.oils],
-        fires=[(f["x"], f["y"]) for f in level.fires], doors=[(d["box"], 2 + int(d["by"][5:]) if d["by"].startswith("house") else ["fires", "hearth", "seven"].index("fires" if d["by"] == "stove" else d["by"])) for d in level.doors if d["by"] != "wick"],
-        within=[d["box"] for d in level.doors if d["by"] == "wick"], bars=[b["box"] for b in level.bars], old=[o["box"] for o in level.old], sighs=level.sighs, streams=level.streams, dreams=[dict(zip(("from", "to", "speed"), d)) for d in level.dreams], quilted=level.quilted, stoked=[(x - w / 2, y, w, h) for x, y, w, h in level.stoked],
+        fires=[(f["x"], f["y"]) for f in level.fires], doors=[(d["box"], 2 + int(d["by"][5:]) if d["by"].startswith("house") else ["fires", "hearth", "seven"].index("fires" if d["by"] == "stove" else d["by"])) for d in level.doors if d["by"] not in ("wick", "bowls")],
+        within=[d["box"] for d in level.doors if d["by"] in ("wick", "bowls")], bars=[b["box"] for b in level.bars], old=[o["box"] for o in level.old], sighs=level.sighs, streams=level.streams, dreams=[dict(zip(("from", "to", "speed"), d)) for d in level.dreams], quilted=level.quilted, stoked=[(x - w / 2, y, w, h) for x, y, w, h in level.stoked],
     )

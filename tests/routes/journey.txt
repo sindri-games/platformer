@@ -10,7 +10,7 @@ still from wick: 8,10 60,10 68,19 86,4 137,13 188,14 exit:mill
 mill from still: 8,5 9,14 9,26 86,32 exit:watch
 watch from mill: 45,20 48,29 36,36 25,41 50,49 51,56 56,63 48,68 33,74 21,79 42,89 63,96 86,96
 // Down off the edge of it, into the hollow, and no way back up but round.
-lay from watch: 70,36 108,21 124,23 134,11 152,22 186,28 190,3 gift 216,17 229,24 240,24 298,26 exit:frost
+lay from watch: 70,36 108,21 124,23 134,11 152,22 186,28 183,3 gift 216,17 229,24 240,24 298,26 exit:frost
 frost from lay: 50,20 gift 41,31 50,20 71,31 88,25 100,21 124,28 exit:crossing
 crossing from frost with dash: hearth 40,6 8,6 exit:frost
 frost from crossing with dash: 50,20 0,20 exit:lay
@@ -123,3 +123,7 @@ road from keeper with dash: 198,2 226,2 235,8 317,13 308,2 339,9 339,21 339,30
 road from keeper with dash claws: 124,12 168,24 177,40 205,24 gift:2 224,24
 // The cellars of Hearthwick, for whatever is not on the way; and up under the roof of the school.
 wick from school with dash claws: 61,20 gift:0 48,11 37,11 13,14 22,3 46,3 72,3 84,29 101,43 107,39
+// What the mountain slept round: down through the old ice, and up on the wind.
+lay from frost with dash claws spark coat blue throw great: 191,3 exit:core
+core from lay#2 with dash claws spark coat blue throw great: 92,84 122,80 134,69 148,59 142,38 170,25 166,14 132,38 102,20 82,15
+core from 82,15 with dash claws spark coat blue throw great wicks: 60,18 51,36 42,38 34,21 18,12 82,15 exit:lay

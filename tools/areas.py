@@ -36,6 +36,7 @@ LOOK = {  # what falls on everything, the colour behind it all, and which song
     "caves": dict(ambient=[0.40, 0.54, 0.70], background=[0.02, 0.05, 0.09, 1], song=2),
     "works": dict(ambient=[0.60, 0.50, 0.62], background=[0.06, 0.04, 0.09, 1], song=3),
     "peak": dict(ambient=[0.54, 0.52, 0.88], background=[0.03, 0.03, 0.13, 1], song=17),
+    "core": dict(ambient=[0.66, 0.44, 0.42], background=[0.07, 0.02, 0.03, 1], song=3),
     "undercroft": dict(ambient=[0.36, 0.35, 0.58], background=[0.02, 0.02, 0.06, 1], song=11),
     "meadow": dict(ambient=[0.62, 0.70, 0.66], background=[0.04, 0.08, 0.10, 1], song=12),
     "gorge": dict(ambient=[0.40, 0.44, 0.76], background=[0.02, 0.03, 0.09, 1], song=26),
@@ -43,9 +44,9 @@ LOOK = {  # what falls on everything, the colour behind it all, and which song
     "lake": dict(ambient=[0.34, 0.46, 0.76], background=[0.01, 0.03, 0.09, 1], song=13),
 }
 SKY = {"house": "snowfield"}  # the house stands in the snowfield
-TREAD = {"caves": 1, "undercroft": 1, "lake": 1, "gorge": 1, "works": 3, "meadow": 2, "buried": 2}  # snow, stone, grass or iron underfoot, by number
-AIR = {"snowfield": 1, "village": 1, "frostwood": 1, "caves": 2, "undercroft": 2, "lake": 2, "gorge": 2, "works": 3, "house": 4, "bellwood": 5, "meadow": 6, "buried": 6}  # `shell.decay` has their names
-UNDER = ("caves", "works", "undercroft", "lake", "gorge", "buried")  # no sky, and nothing falling out of it
+TREAD = {"caves": 1, "undercroft": 1, "lake": 1, "gorge": 1, "works": 3, "meadow": 2, "buried": 2, "core": 1}  # snow, stone, grass or iron underfoot, by number
+AIR = {"snowfield": 1, "village": 1, "frostwood": 1, "caves": 2, "undercroft": 2, "lake": 2, "gorge": 2, "works": 3, "house": 4, "bellwood": 5, "meadow": 6, "buried": 6, "core": 3}  # `shell.decay` has their names
+UNDER = ("caves", "works", "undercroft", "lake", "gorge", "buried", "core")  # no sky, and nothing falling out of it
 # Where the mountain is from each place, how big, how low, and how it moves.
 # It is to be seen from the south until it gets up, and from the north after.
 MOUNTAIN = {
@@ -67,6 +68,7 @@ WEATHER = {
     "peak": dict(rate=64, max=400, lifetime=4, lifetime_spread=0.3, speed=6, speed_spread=0.4, direction=200, spread=14, shape="box", shape_size=[40, 22], gravity=[0, -0.4], size=0.15, size_end=0.13, colors=FALLING, offset=[9, 3]),
     "caves": dict(rate=7, max=60, lifetime=7, speed=0.25, shape="box", shape_size=[30, 16], gravity=[0, 0.03], size=0.12, size_end=0.09, colors=[[0.4, 0.95, 0.95, 0], [0.5, 1, 0.95, 0.5], [0.4, 0.9, 1, 0]]),
     "works": dict(rate=8, max=80, lifetime=6, speed=0.5, direction=90, spread=50, shape="box", shape_size=[30, 16], gravity=[0, 0.1], size=0.12, size_end=0.05, colors=[[1, 0.6, 0.3, 0], [1, 0.6, 0.3, 0.7], [0.8, 0.3, 0.2, 0]]),
+    "core": dict(rate=26, max=260, lifetime=6, speed=1.2, direction=90, spread=40, shape="box", shape_size=[36, 22], gravity=[0, 0.25], size=0.13, size_end=0.05, colors=[[1, 0.75, 0.35, 0], [1, 0.6, 0.25, 0.9], [0.8, 0.2, 0.12, 0]]),
     "undercroft": dict(rate=6, max=60, lifetime=9, speed=0.15, shape="box", shape_size=[30, 16], gravity=[0, -0.02], size=0.1, size_end=0.08, colors=[[0.9, 0.85, 1, 0], [0.9, 0.85, 1, 0.3], [0.9, 0.85, 1, 0]]),
     "gorge": dict(rate=16, max=220, lifetime=13, speed=0.5, direction=268, spread=30, shape="box", shape_size=[40, 26], gravity=[0, -0.03], size=0.13, size_end=0.11, colors=FALLING, offset=[0, 4]),
     "lake": dict(rate=10, max=90, lifetime=9, speed=0.35, direction=90, spread=40, shape="box", shape_size=[40, 24], gravity=[0, 0.05], size=0.14, size_end=0.06, colors=[[1, 0.8, 0.45, 0], [1, 0.8, 0.45, 0.55], [1, 0.7, 0.4, 0]]),
@@ -336,6 +338,17 @@ def met(level):
         out.append(thing(f"deep-{i}", {**sprite("deep-dark.png", a, b, 9, unlit=True), **script("things", "Deep", half_w=a / 2, half_h=b / 2)}, x + a / 2, y + b / 2))
     for i, (x, y, a, b) in enumerate(level.bitter):
         out.append(thing(f"bitter-{i}", {**sprite("white.png", a, b, 8, unlit=True, shader="shaders/bitter.wgsl", shader_params=[a, b, 0, 0]), **script("things", "Bitter", half_w=a / 2, half_h=b / 2)}, x + a / 2, y + b / 2))
+    if level.heat:
+        out.append(thing("swelter", {**sprite("halo.png", 3.4, 3.4, 7, unlit=True, tint=[1, 0.7, 0.3, 0]), **light(WARM, 0, 6), **script("core", "Swelter")}, 0, -900))
+    for i, (x, y, a, b) in enumerate(level.pockets):
+        out.append(thing(f"pocket-{i}", {**sprite("white.png", a, b, -2, unlit=True, shader="shaders/pocket.wgsl", shader_params=[a, b, 0.35 if a > 20 else 1, 0]), **light((0.35, 0.62, 1.0), 0.9, max(a, b)), **script("core", "Pocket", half_w=a / 2, half_h=b / 2),
+                                         **flecks("speck-puff", rate=3, max=20, lifetime=3, speed=0.25, shape="box", shape_size=[a - 1, b - 1], gravity=[0, -0.05], size=0.12, size_end=0.05, colors=FROST)}, x + a / 2, y + b / 2))
+    for i, (x, y) in enumerate(level.bowls):
+        out.append(thing(f"bowl-{i}", {**sprite("brazier.png#cold", 1.5, 2.5, 3, oy=0.72), **clips("cold", cold=(["cold"], 1), lit=([f"lit-{k}" for k in range(4)], 0.1)), **light(WARM, 0, 7, 1.0, 1.8),
+                                       **script("core", "Bowl", key=f"bowl_{level.number}_{i}", all=f"bowls_{level.number}", number=i, many=len(level.bowls)), **flecks(glow=True, speed=5, offset=[0, 0.9], lifetime=0.8)}, x, y))
+    if level.ember:
+        out.append(thing("ember", {**sprite("halo.png", 5, 5, 4, unlit=True, tint=[1, 0.6, 0.25, 0.9]), **light(WARM, 2.6, 16), **script("core", "OwnEmber"), **flecks(glow=True, max=160, speed=7, lifetime=1.2)}, level.ember[0], level.ember[1] + 1.4))
+        out.append(thing("ember-heart", sprite("prop-own-ember.png", 46 * PX, 46 * PX, 5, unlit=True), 0, 0, parent="ember"))
     return out
 
 
@@ -678,7 +691,7 @@ def undercroft(level):
 # What comes through from each: the colour of its light. What drifts in it is its weather.
 THROUGH = {
     "buried": (0.62, 0.95, 0.46),     "meadow": (0.56, 0.80, 0.42), "snowfield": (0.5, 0.64, 1.0), "watch": (0.56, 0.6, 1.0), "bellwood": (0.42, 0.80, 0.74), "village": (0.72, 0.52, 0.94),
-    "caves": (0.34, 0.80, 0.86), "gorge": (0.46, 0.56, 0.94), "undercroft": (0.56, 0.46, 0.80), "lake": (0.26, 0.56, 0.96), "works": (1.0, 0.56, 0.28), "frostwood": (0.44, 0.70, 0.88), "peak": (0.56, 0.44, 0.98),
+    "core": (1.0, 0.42, 0.2), "caves": (0.34, 0.80, 0.86), "gorge": (0.46, 0.56, 0.94), "undercroft": (0.56, 0.46, 0.80), "lake": (0.26, 0.56, 0.96), "works": (1.0, 0.56, 0.28), "frostwood": (0.44, 0.70, 0.88), "peak": (0.56, 0.44, 0.98),
 }
 
 
@@ -950,6 +963,8 @@ def shut(level):
         if d["by"] == "wick":
             by, key = 5, {"key": f"wick_{level.number}_{wicks}"}
             wicks += 1
+        if d["by"] == "bowls":
+            by, key = 5, {"key": f"bowls_{level.number}"}
         parts = 1
         if d.get("keyhole"):
             key["keyhole"] = True
@@ -965,7 +980,7 @@ def shut(level):
             for k, (at, way) in enumerate(((x, 1), (x + a, -1))):
                 out.append(thing(f"{name}-{k}", sprite("gate-grate.png", a / 2, 0.875, 2, ox=a / 4), at, y + b - 0.44, sx=way))
         elif kind == gates.DOOR:
-            said = gates.SAID["frozen"] if by > 10 else gates.SAID["bolt"] if d["by"] == "stove" else gates.SAID["bar"] if d["by"] == "hearth" else gates.SAID["keyhole"] if d.get("keyhole") else gates.SAID["wick"] if key else ()
+            said = gates.SAID["frozen"] if by > 10 else gates.SAID["bolt"] if d["by"] == "stove" else gates.SAID["bar"] if d["by"] == "hearth" else gates.SAID["keyhole"] if d.get("keyhole") else gates.SAID["bowls"] if d["by"] == "bowls" else gates.SAID["wick"] if key else ()
             out.append(thing(f"{name}-0", nine("gate-door", a, b, 2, ox=a / 2), x, y + b / 2))
             if d["by"] == "hearth":
                 out.append(thing(f"{name}-bar", sprite("gate-bar.png", 2.75, 0.75, 3), x + a / 2, y + b * 0.45))
@@ -1104,9 +1119,9 @@ def soft(kind):
 
 SMALL = {"gorge": ["grass-0", "boulder"], "house": ["grass-1", "grass-2"], "snowfield": ["grass-0", "grass-1", "grass-2", "bush"], "bellwood": ["grass-1", "grass-2", "bush"], "village": ["grass-1", "grass-2"], "watch": ["boulder", "grass-1", "grass-2"],
          "frostwood": ["grass-0", "grass-1", "grass-2", "bush"], "caves": ["crystal-0", "crystal-1", "grass-1"], "works": ["valve", "grass-0", "grass-2"], "peak": ["boulder", "grass-1", "grass-2"],
-         "undercroft": ["grass-1"], "meadow": ["turf", "flower-0", "flower-1", "turf", "turf"], "lake": ["crystal-0", "crystal-1", "grass-1"], "buried": ["turf", "flower-0", "flower-1", "turf"]}
+         "core": ["boulder"], "undercroft": ["grass-1"], "meadow": ["turf", "flower-0", "flower-1", "turf", "turf"], "lake": ["crystal-0", "crystal-1", "grass-1"], "buried": ["turf", "flower-0", "flower-1", "turf"]}
 DIM = {"turf": [0.52, 0.52, 0.5, 1], "flower": [0.56, 0.54, 0.6, 1]}  # nothing that grew under there is bright
-SMALL_THICK = {"meadow": 0.85, "buried": 0.8, "undercroft": 0.06}
+SMALL_THICK = {"meadow": 0.85, "buried": 0.8, "undercroft": 0.06, "core": 0}
 
 
 def small_things(level):
