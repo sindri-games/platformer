@@ -177,9 +177,9 @@ These are small finds. Many can only be reached as a flame, so each is a reward 
 
 ### Buried Wood (`buried`)
 
-- [ ] `buried-nobody` 464x192. Under a green summer wood. The roots have grown into a room: a window, an
+- [x] `buried-nobody` 464x192. Under a green summer wood. The roots have grown into a room: a window, an
   armchair, a door. Nobody has come to live in it. Moss and olive. The game puts flowers in.
-- [ ] `buried-plan` 512x208. A girl's den. Her chalk drawing of how she will dig from her house to the
+- [x] `buried-plan` 512x208. A girl's den. Her chalk drawing of how she will dig from her house to the
   sea, with a boat at the end. Earth.
 
 ### Lake Bed (`lakebed`)
