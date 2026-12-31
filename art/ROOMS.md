@@ -37,9 +37,9 @@ These are under the snow, but their windows show a night sky. Paint snow pressed
 pale blue, packed, dark at the bottom, a bit of frost. No sky, no stars, no moon. Only the glass is
 changed. The hall, the bell tower, the classroom and the attic are above the snow, and stay as they are.
 
-- [ ] `wick-bakery`
-- [ ] `wick-cloakroom`
-- [ ] `wick-home`
+- [x] `wick-bakery`
+- [x] `wick-cloakroom`
+- [x] `wick-home`
 
 ### The Cold Works (`works`)
 
