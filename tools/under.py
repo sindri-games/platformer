@@ -3,8 +3,9 @@
 import numpy as np
 
 import hand
-from pixels import blank, outline, rgb
-from props import SCENERY, shades
+import people
+from pixels import blank, rgb
+from props import SCENERY
 from scenes import PX, WARM, box, clips, flecks, light, script, sprite, thing
 
 INK, PAPER = (52, 66, 110), (206, 216, 236)
@@ -71,37 +72,9 @@ def the_white():
     return image
 
 
-# Who is in the hand, and what is left out of their pictures: what they hold does not fit in there.
-IN_IT = ("look-up", "teacher", "ringer-stand", "shush", "baker", "walk-stick", "bucket", "lamplighter", "child-stand", "walk-bundle")
-PALE = ((0, "42597f"), (70, "8ea4c4"), (125, "b4c5dc"), (165, "d8e3f0"), (205, "f3f7fc"))
-WARMED = ((0, "2a1a22"), (60, "6b3a35"), (115, "a85f3f"), (160, "d8965a"), (205, "ffd9a0"))
-
-
-def in_the_hand():
-    """All of them twice: as nobody, pale and with a line round them, and as who it was."""
-    by_hand = {**{f"shade-{name}": image for name, image in shades().items()}, **hand.pictures()}
-    frames, names = [], []
-    for what, folder, tones, round_ in (("nobody", "shade", PALE, "3b5378"), ("known", "awake", WARMED, "1c1220")):
-        seen = by_hand if what == "nobody" else hand.awake(IN_IT)[0]
-        for i, kind in enumerate(IN_IT):
-            image = seen[f"{folder}-{kind}"]
-            image = getattr(image, "image", image)
-            out = blank(58, 68)
-            there = image[..., 3] > 90
-            bright = image[..., :3].max(axis=2)
-            made = blank(image.shape[1], image.shape[0])
-            for least, tone in tones:
-                made[there & (bright >= least)] = (*rgb(tone), 255)
-            out[1 : 1 + image.shape[0], 1 : 1 + image.shape[1]] = made
-            outline(out, rgb(round_))
-            frames.append(out)
-            names.append(f"{what}-{i}")
-    return np.hstack(frames), names
-
-
 def pictures(all_levels):
     kinds = sorted({kind for level in all_levels for kind, _, _ in level.faded})
-    return {"the-white": the_white(), "palm-wall": wall(), **{f"faint-{kind}": faint(kind) for kind in kinds}}, {"palm": in_the_hand()}
+    return {"the-white": the_white(), "palm-wall": wall(), **{f"faint-{kind}": faint(kind) for kind in kinds}}, {"palm": people.sheet()}
 
 
 def kept_by(level, x, y, w, h):
@@ -126,11 +99,11 @@ def the_hand(x, y):
            thing("palm-held", {**sprite("halo.png", 3, 3, 12, unlit=True), **light(WARM, 0, 9), **flecks(glow=True, max=90, speed=2, lifetime=0.7, size=0.26, layer=12)}, x, -400),
            thing("palm-dark", {**sprite("white.png", 66, 14, -3, unlit=True, tint=[0.05, 0.075, 0.19, 0])}, 127, y + 7),
            thing("palm-dust", flecks("speck-puff", max=160, direction=90, spread=150, speed=6, lifetime=0.8, shape="box", shape_size=[5, 0.2], gravity=[0, -6], drag=1.5, size=0.5, size_end=0.2, layer=9, colors=[[0.95, 0.97, 1, 0.9], [0.7, 0.8, 0.95, 0]]), x, y)]
-    still = {f"{what}-{k}": ([f"{what}-{k}"], 1) for what in ("nobody", "known") for k in range(10)}
     for i in range(21):
+        still = {f"{what}-{i}": ([f"{what}-{i}"], 1) for what in ("nobody", "held", "known")}
         # The ends of the fingers in front of the rest of them, and those in front of the palm.
         layer = 7 if i < 11 else 8
-        out.append(thing(f"palm-{i}", {**sprite(f"palm.png#nobody-{i % 10}", 58 * PX, 68 * PX, layer, oy=34 * PX - PX, unlit=True, tint=[1, 1, 1, 0], color_transform={"multiply": [1, 1, 1, 1], "offset": [0, 0, 0, 0]}), **clips(f"nobody-{i % 10}", **still),
+        out.append(thing(f"palm-{i}", {**sprite(f"palm.png#nobody-{i}", 58 * PX, 68 * PX, layer, oy=34 * PX - PX, unlit=True, tint=[1, 1, 1, 0], color_transform={"multiply": [1, 1, 1, 1], "offset": [0, 0, 0, 0]}), **clips(f"nobody-{i}", **still),
                                        **flecks("speck-puff", glow=True, max=60, speed=4, lifetime=0.9, offset=[0, 1.2], colors=[[1, 0.9, 0.7, 0.9], [1, 0.7, 0.4, 0]], size=0.2)}, x, -400))
     for i, at in enumerate((x - 22.5, x + 22.5)):
         out.append(thing(f"palm-wall-{i}", {**sprite("palm-wall.png", 3, 16, 6, unlit=True), "sindri.physics2d.collider": {"pieces": [box(0, 0, 1, 16)]},

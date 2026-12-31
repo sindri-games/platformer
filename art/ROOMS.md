@@ -1,19 +1,77 @@
-# Rooms to paint
+# What to paint
 
-**Everything on it is painted.** What comes next will be added here, with boxes that are not ticked.
+This is the only list there is, and what is to be done is at the top of it. Whatever was said in an
+earlier brief is in here, or is done.
 
-This is the only list there is. Whatever was said in an earlier brief is in here, or is done.
+**How to go about it.** Start from the latest `main`, on a new branch `codex/hand`. Take the first group
+below with boxes that are not ticked. Paint it, look at it, tick it here, push, and go on to the next
+for as long as there is time. Then say which ones are painted. The full test suite and the pull request
+are Claude's.
 
-**How to go about it.** Start from the latest `main`, on the branch `codex/rooms` (if that has been
-merged, begin it again from `main`). Take the first area below with boxes that are not ticked. Paint
-its rooms, tick them here, push, and go on to the next area for as long as there is time. Then say
-which rooms are painted. The full test suite and the pull request are Claude's.
+## To do: the people in the hand
+
+Under the mountain, all those whom nobody remembers climb on top of each other, and what that comes to is
+one enormous hand. It is the boss there, and it is made of twenty-one people. As it is now they are ten
+drawings of somebody standing straight up, and it looks like a pile. It should be a HAND first, from far
+off, and only then does one see what it is made of. That is the horror of it, and it is sad: they only
+want to hold on to something.
+
+`python3 tools/people.py hand.png` puts the hand together from what there is, open and nearly shut, and
+says which place is where. Under it is everybody by themselves. It takes a few seconds: look at it after
+every picture.
+
+Each place has two pictures, 58x68, with nothing behind them, in `art/hand/`:
+
+- **`PLACE-held.png`**: how they hold on to the others. Pale, with NO FACE at all. Bent, stretched, arms
+  round the one below, or reaching up for the one above. As much of the picture can be filled as is
+  needed. What is at the bottom, in the middle, is what they turn about, and the way they reach is up.
+- **`PLACE-known.png`**: the same person, once somebody has remembered them. Warm, with a face, standing
+  on the bottom edge with only the line round them under their feet, looking to the right. The clothes and
+  what they carry have to be the same as in the hand, so one knows them again. They look like the people in
+  `art/awake/`, but smaller things can be seen here: who they were, and one thing each that was only theirs.
+
+The rules:
+
+- Colours as they are now, with a line round each of one pixel. Held: `3b5378` for the line, then `42597f`
+  `8ea4c4` `b4c5dc` `d8e3f0` `f3f7fc`. Known: `1c1220` for the line, then `2a1a22` `6b3a35` `a85f3f`
+  `d8965a` `ffd9a0`. No other colours: the game makes them glow.
+- The palm and the wrist are one shape: they overlap, and there are no holes to be seen through. They
+  need to be broad, thirty pixels at the least, with shoulders and backs.
+- A finger is two people, one holding the other up. They are long and narrow. The one at the tip reaches,
+  and with the head or the hands it ends as a finger does.
+- When the hand shuts, the fingers are made shorter, and the whole of it is turned round when it is the
+  other hand. Nothing in them may only look right one way up.
+- Twenty-one different people: old and young, large and small, two or three children. No hoods, scythes
+  or skulls: they are villagers. The keeper with her lamp and her bun is not one of them.
+- The pale one who is standing about before there is a hand is made from the known one by the build.
+- Both pictures of a place are needed, or the build stops.
+
+The groups. Look at the whole hand after each:
+
+- [ ] **The thumb**: `thumb-low`, `thumb-tip`
+- [ ] **The palm**: `palm-1` to `palm-8`. 1 to 4 are the lower row, from the thumb outwards, and 5 to 8
+  the upper, which is in front of it.
+- [ ] **The wrist**: `wrist-1`, `wrist-2`, `wrist-3`. Behind the palm, and they stand on the ground.
+- [ ] **The four fingers**: `index`, `middle`, `ring` and `little`, each `-low` and `-tip`. They are in
+  front of the palm.
+
+Before each push:
+
+    python3 tools/people.py hand.png
+    python3 tools/build.py --area under
+    python3 -m unittest discover -s tools
+
+Change nothing outside `art/` and what the build writes, and leave `hand.png` out of it.
+
+## Done: the rooms
+
+All sixty-three are painted. This is how they were made, for the next ones there are.
 
 **The outlines.** `python3 tools/cellars.py AREA SOME_FOLDER` writes `AREA-NAME-back.png` and
 `AREA-NAME-front.png` for every room of an area. Paint over them, and save them in `art/rooms/` with
 the same names and at the same sizes. The sizes below are of the backs; the fronts of houses are larger.
 
-**The rules**
+**The rules for rooms**
 
 - Back: the wall behind. No holes. What the room was, drawn large. Quieter and duller than anything
   one can stand on, and nothing in it looks like a ledge.
@@ -23,7 +81,7 @@ the same names and at the same sizes. The sizes below are of the backs; the fron
 - Each room has its own colour, and one thing it is remembered by.
 - Change nothing outside `art/` and what the build writes.
 
-**Before each push**
+**Before each push of a room**
 
     python3 tools/build.py --area AREA
     python3 -m unittest discover -s tools
@@ -31,7 +89,7 @@ the same names and at the same sizes. The sizes below are of the backs; the fron
 The build stops if a size is wrong, if something is painted where the hare can be, or if an edge has
 holes. Look at each room in the game at the size of a phone.
 
-## The list, in order
+## The rooms
 
 ### Three windows in Hearthwick (`wick`)
 

@@ -11,6 +11,7 @@ from PIL import Image
 import hand
 import land
 import levels
+import people
 
 
 def box(w, h, under=0, colour=(200, 40, 40)):
@@ -201,6 +202,21 @@ class Hand(unittest.TestCase):
         why("top-0", slant, "do not meet")
         with self.assertRaisesRegex(hand.Misfit, "no area has that ground"):
             hand.check_ground({"caves"})
+
+    def test_who_is_in_the_hand_is_painted_twice_and_stands_there_without_a_face(self):
+        known = box(58, 68)
+        known[12, 30] = (20, 10, 10, 255)  # an eye
+        self.put("hand/index-tip-known.png", known)
+        with self.assertRaisesRegex(hand.Misfit, "both are needed"):
+            people.painted()
+        self.put("hand/index-tip-held.png", box(58, 68))
+        self.assertEqual(["index-tip"], list(people.painted()))
+        nobody = people.faceless(known)
+        self.assertTrue((nobody[12, 30] == nobody[12, 28]).all())
+        self.put("hand/toe-1-held.png", box(58, 68))
+        self.put("hand/thumb-tip-held.png", box(40, 68))
+        with self.assertRaisesRegex(hand.Misfit, "(?s)no such place|has to be 58x68"):
+            people.painted()
 
 
 if __name__ == "__main__":

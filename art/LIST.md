@@ -147,7 +147,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | moth | 12×12 | 6 × 1: cold-0 to 2, warm-0 to 2 | frames | Undercroft | **by hand**  |
 | moth-lamp | 16×40 | 2 × 1: dead, lit | frames | Undercroft | **by hand**  |
 | owl | 34×26 | 7 × 1: sit-0, hark-0, alert-0, fly-0 to 3 | frames | Bell Wood | **by hand**  |
-| palm | 58×68 | 20 × 1: nobody-0 to 9, known-0 to 9 | frames | Under the Mountain |  |
+| palm | 58×68 | 21 × 3: nobody-0 to 20, held-0 to 20, known-0 to 20 | frames | Under the Mountain |  |
 | paper | 26×22 | 6 × 1: hang-0 to 1, crackle-0, dive-0, up-0 to 1 | frames | Schoolhouse |  |
 | patch | 16×16 | 16 × 1: cold-0 to 7, warm-0 to 7 | frames | Undercroft | **by hand**  |
 | pike | 28×52 | 3 × 1: swim-0 to 1, leap-0 | frames | Still Water | **by hand**  |

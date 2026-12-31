@@ -75,6 +75,8 @@ script TheHand {
     var warm: List<number> = [];
     // Who has a face again, and for how long.
     var faces: List<number> = [];
+    // Who has hold of the others, and is no longer only standing there.
+    var holds: List<bool> = [];
     var turn: number = 0.0;
     var left_to_do: number = 0.0;
     var way: number = 1.0;
@@ -115,6 +117,7 @@ script TheHand {
             this.at_y.push(0.0);
             this.warm.push(0.0);
             this.faces.push(-1.0);
+            this.holds.push(false);
         }
         for i in 0..5 { this.reach.push(0.0); }
         if Palm.over {
@@ -560,7 +563,7 @@ script TheHand {
     // Who that was.
     fn known(i: number) {
         this.faces[i] = 0.0;
-        Animation.play(this.them[i], "known-" + (i % 10.0).fixed(0));
+        Animation.play(this.them[i], "known-" + i.fixed(0));
         Effects.emit(this.them[i], 26.0);
     }
 
@@ -785,7 +788,14 @@ script TheHand {
         it.sprite.layer = layer;
         it.transform.rotation_z = turned;
         it.transform.scale.x = TALL * (0.72 + 0.28 * this.e);
-        if i % 2.0 == 1.0 { it.transform.scale.x = -it.transform.scale.x; }
+        if (k > 0.5) != this.holds[i] {
+            this.holds[i] = k > 0.5;
+            var how: String = "nobody-";
+            if this.holds[i] { how = "held-"; }
+            Animation.play(it, how + i.fixed(0));
+        }
+        // The other hand is this one turned round, and everybody in it.
+        if this.holds[i] && this.m < 0.0 { it.transform.scale.x = -it.transform.scale.x; }
         it.transform.scale.y = TALL * q;
         it.sprite.tint.a = solid;
         let half = 1.35 * TALL * q;
@@ -813,7 +823,7 @@ script TheHand {
         it.sprite.color_multiply = Color(1.0, 1.0, 1.0, 1.0);
         let stays = this.doing == "over" || this.doing == "lets go" || this.doing == "inside";
         if was >= 90.0 {
-            Animation.play(it, "known-" + (i % 10.0).fixed(0));
+            Animation.play(it, "known-" + i.fixed(0));
             it.transform.position.x = stands_at(i);
             it.transform.position.y = this.floor_y;
         }
