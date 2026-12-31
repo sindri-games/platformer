@@ -71,6 +71,6 @@ def going_by(x, ground):
     for i in range(4):
         shade = [0.62, 0.8, 0.86, 1] if i < 2 else [0.36, 0.5, 0.56, 1]
         out.append(thing(f"goes-by-{i}", {**sprite("mountain-leg.png", w, h, -13 if i < 2 else -14, oy=h / 2, unlit=True, tint=shade), **script("colossus", "OneLeg", which=i),
-                                          **flecks("speck-puff", max=220, lifetime=1.8, lifetime_spread=0.4, speed=3.4, speed_spread=0.6, direction=90, spread=150, shape="box", shape_size=[10, 0.6], offset=[0, 0.5], gravity=[0, -2.4], drag=1.2, size=0.3, size_end=0.6,
+                                          **flecks("speck-puff", max=220, lifetime=1.8, lifetime_spread=0.4, speed=3.4, speed_spread=0.6, direction=90, spread=150, shape="box", shape_size=[10, 0.6], offset=[0, 1.5], gravity=[0, -2.4], drag=1.2, size=0.3, size_end=0.6,
                                                    layer=9, colors=[[0.86, 0.95, 1, 0.9], [0.8, 0.9, 1, 0]])}, 0, -900))
     return out

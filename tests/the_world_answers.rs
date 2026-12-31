@@ -252,9 +252,9 @@ fn what_the_great_bell_wakes_goes_over_the_wood_and_only_its_legs_are_seen() {
         run.wait(0.1);
         for (i, landed) in landed.iter_mut().enumerate() {
             let [x, y] = leg(&run, i);
-            *landed |= (y - 21.8).abs() < 0.1;
+            *landed |= (y - 20.8).abs() < 0.1;
             // It is held up over the hare a while, and put down somewhere else.
-            if (x - run.hare()[0]).abs() < 1.5 && (25.0..28.0).contains(&y) {
+            if (x - run.hare()[0]).abs() < 1.5 && (24.0..27.0).contains(&y) {
                 over_it += 0.1;
             }
         }
@@ -264,6 +264,18 @@ fn what_the_great_bell_wakes_goes_over_the_wood_and_only_its_legs_are_seen() {
     assert!((0..4).all(|i| leg(&run, i)[1] < -800.0), "it has gone over");
     assert!(run.shared("hurts") < 0.5, "it knows where the hare is");
     assert!(run.flag("gone_by"));
+
+    // Whoever only runs sees it as well: it comes down before them, and they stop.
+    let mut run = Run::open_area("bells", [151.0, 24.6, 0.0, 0.0], ALL).unwrap();
+    run.saved_before(&[("answered", Flag(true))]);
+    walk(&mut run, 1, 4.6);
+    let [x, _] = run.hare();
+    let foot = leg(&run, 0);
+    assert_eq!(run.scene(), "bells.scene");
+    assert!((foot[1] - 20.8).abs() < 0.1, "{foot:?}");
+    assert!((4.0..12.0).contains(&(foot[0] - x)), "{x} {foot:?}");
+    // And whoever is gone before it was over them has not seen it yet.
+    assert!(!run.flag("gone_by"));
 
     // Not before it was rung for, and not a second time.
     for flags in [

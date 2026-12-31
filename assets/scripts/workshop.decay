@@ -55,6 +55,8 @@ script StartFrom {
     @export let woken: bool = true;
     // And whether the four places under it are whole again.
     @export let whole: bool = false;
+    // The great bell has been rung.
+    @export let answered: bool = false;
 
     fn begin() {
         clear_the_game();
@@ -64,6 +66,7 @@ script StartFrom {
         Save.set_flag("told_flare", true);
         Save.set_flag("dug", true);
         Save.set_flag("woken", this.woken);
+        Save.set_flag("answered", this.answered);
         // In the order they come: these are numbers of `gift_key`.
         let gifts = [0.0, 1.0, 7.0, 6.0, 3.0, 2.0, 4.0, 5.0, 8.0];
         for i in 0..this.gifts { Save.set_flag(gift_key(gifts[i]), true); }
