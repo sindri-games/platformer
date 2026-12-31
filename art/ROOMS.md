@@ -108,24 +108,24 @@ It stands above the snow, so night at the windows is right.
 Vaults under the village. All of Hearthwick hid here one winter without a fire, and tried to make it a
 home. Sad and kind, never a dungeon.
 
-- [ ] `undercroft-hoist` 480x928. The well they came down. Every ladder from forty houses tied end to
+- [x] `undercroft-hoist` 480x928. The well they came down. Every ladder from forty houses tied end to
   end, and none of them reach the top. Indigo.
-- [ ] `undercroft-numbers` 384x224. The number off every door, 1 to 40, nailed up in rows. Ochre.
-- [ ] `undercroft-washing` 960x320. Vaults hung with long pale sheets. Grey-blue.
-- [ ] `undercroft-hands` 320x240. Handprints in soot and ash, large and small. Red earth.
-- [ ] `undercroft-dormitory` 992x336. Where they slept, and a boss room. Pegs along the wall where the
+- [x] `undercroft-numbers` 384x224. The number off every door, 1 to 40, nailed up in rows. Ochre.
+- [x] `undercroft-washing` 960x320. Vaults hung with long pale sheets. Grey-blue.
+- [x] `undercroft-hands` 320x240. Handprints in soot and ash, large and small. Red earth.
+- [x] `undercroft-dormitory` 992x336. Where they slept, and a boss room. Pegs along the wall where the
   great quilt hung, and the paler patch it left. Violet. Very quiet: the fight has to be easy to see.
-- [ ] `undercroft-supper` 800x272. No windows down here, so somebody painted some: sun, a house, a tree,
+- [x] `undercroft-supper` 800x272. No windows down here, so somebody painted some: sun, a house, a tree,
   flowers. Clumsy and cheerful. Moss green.
-- [ ] `undercroft-footings` 1024x576. The village from below: the undersides of its houses, each with a
+- [x] `undercroft-footings` 1024x576. The village from below: the undersides of its houses, each with a
   lamp let down on a rope. Midnight blue.
-- [ ] `undercroft-cistern` 928x352. They told the children it was a lake. Old waterlines, and fish
+- [x] `undercroft-cistern` 928x352. They told the children it was a lake. Old waterlines, and fish
   painted on the wall. Teal.
-- [ ] `undercroft-ashes` 320x304. Forty fires carried down: heaps of ash, a name over each. Grey.
-- [ ] `undercroft-buckets` 352x352. One great wheel hung with buckets. Brown.
-- [ ] `undercroft-ember` 272x288. One heap is still warm. The glow on the wall, and the shadows of those
+- [x] `undercroft-ashes` 320x304. Forty fires carried down: heaps of ash, a name over each. Grey.
+- [x] `undercroft-buckets` 352x352. One great wheel hung with buckets. Brown.
+- [x] `undercroft-ember` 272x288. One heap is still warm. The glow on the wall, and the shadows of those
   who stood close. The only hot colours in the Undercroft.
-- [ ] `undercroft-unlit` 704x288. Everybody in the village, hand in hand, dark on the wall, round a
+- [x] `undercroft-unlit` 704x288. Everybody in the village, hand in hand, dark on the wall, round a
   great pyre that was built and never lit. They still go round it. Cold grey; no fire anywhere. A coat
   that comes alive hangs in front, so keep it quiet.
 
