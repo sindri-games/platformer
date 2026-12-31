@@ -165,7 +165,7 @@ These are small finds. Many can only be reached as a flame, so each is a reward 
 
 ### Long Drip (`drip`)
 
-- [ ] `drip-drips` 320x192. Somebody counted the drips: the whole wall is strokes, nine thousand of
+- [x] `drip-drips` 320x192. Somebody counted the drips: the whole wall is strokes, nine thousand of
   them. Teal.
 
 ### Glass Hollow (`hollow`)
