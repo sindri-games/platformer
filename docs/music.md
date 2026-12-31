@@ -2,10 +2,10 @@
 
 Every track the game needs, in the order worth making them, with a prompt for each.
 Today's songs are placeholders, made by `tools/story_sounds.py`. A finished track takes
-the place of the file named after it, in `assets/audio/`, and its name goes into `RECORDED`
-in `story_sounds.py`, so that the placeholder is never written over it.
+the place of the file named after it, in `assets/audio/`, its name goes into `RECORDED`
+in `story_sounds.py`, so that the placeholder is never written over it, and it gets its ✅ here.
 
-**In the game so far:** 2, the title and Keeper's House. 1 is in the trailer.
+**Done so far:** 3 of 32, marked ✅ below. 1 is in the trailer; 2 and 3 are in the game.
 
 ## Before the first one
 
@@ -43,8 +43,9 @@ clings too hard to the piano, lower the audio influence. If it loses the tune, r
 - As loud as the one it replaces, around -19 LUFS, so that nothing else has to be set again:
   `ffmpeg -i in.wav -map 0:a -map_metadata -1 -af "volume=-3.4dB,apad=pad_dur=1.6" -c:a libvorbis -q:a 4 out.ogg`
 - `-map_metadata -1` also takes out the maker's name and the link that Suno writes into the file.
-- A browser fetches and unpacks every song before the game starts, and a whole one takes about
-  65 MB of memory. Songs have to be loaded when they are wanted before many more go in.
+- A browser fetches and unpacks a song first when it is played, and a whole one takes about
+  65 MB of memory. A fight's song is asked for as its area is come into, with `song_soon` in
+  the boss's script, so that it starts on the beat.
 
 ## For every track
 
@@ -61,17 +62,17 @@ clings too hard to the piano, lower the audio influence. If it loses the tune, r
 
 Stop after these and listen to them in a row. If they belong together, the rest will.
 
-### 1. The trailer
+### 1. The trailer ✅
 Trailer only. Upload: slow. **This one does have an ending.**
 
 > Instrumental. Starts almost silent: a worn music box plays a simple lullaby alone, with wind. Felt piano joins, then a low solo cello. Halfway through, deep slow drums far apart like enormous footsteps, low brass, strings swelling, the same lullaby now huge and aching. Then it all stops at once, and the music box finishes the melody alone. Winter, wonder, loneliness, warmth. Cinematic but intimate. Minor key, 60 bpm, 90 seconds.
 
-### 2. Title and Keeper's House
+### 2. Title and Keeper's House ✅
 Replaces `story-house`. Upload: slow.
 
 > Instrumental. Slow, sparse felt piano and a worn music box, low solo cello, soft wind. A simple lullaby melody of few notes, warm but lonely, a winter night by a dying fire. Intimate, close, lots of silence. No drums, no build-up, no big ending. 60 bpm, minor key.
 
-### 3. Lamp Road
+### 3. Lamp Road ✅
 Replaces `story-road`. Upload: slow. The first long walk of the game.
 
 > Instrumental ambient. A wide empty road in snow at night. Fragments of a lullaby on felt piano, only a few notes at a time, with long pauses between them. Very low held cello notes underneath, distant wind. Lonely, beautiful, curious, not sad all the way through. No drums, no build-up, no ending. Minor key, very slow, about 55 bpm.
@@ -82,15 +83,15 @@ Replaces `story-warm`. Upload: slow. Hearthwick once its fire burns, and after m
 > Instrumental. The complete lullaby at last, played warmly by felt piano, music box, solo cello and a small string quartet, like people coming in from the cold and sitting down together by a fire. Tender, relieved, glowing, a little tearful. Gentle waltz in three. No drums, no triumph, no big ending. 66 bpm, minor key with warm major moments.
 
 ### 5. The giant
-Replaces `story-holds`. Upload: slow for A, fast for B. Make both, download the one that wins.
+Replaces `story-holds`. Upload: slow; fast if it comes out too calm. Epic, tense and sad at once:
+it holds the ice up so that nobody falls through, and catches whoever does. It is no villain.
 
-**A: sad.** It only ever wanted to hold the ice up, so that nobody would fall through.
+> Instrumental. Live symphony orchestra, recorded in a large hall. Epic, tense and heartbreaking: a gentle giant fights what it wants to protect. Restless low cellos and double basses in 6/8, slow heavy timpani like footsteps, dark horns and trombones swelling underneath. A tender lullaby melody on solo cello, swallowed by the orchestra, then returning huge and aching in full violins over the brass. The fury keeps breaking into sorrow and rising again. Noble, tragic, colossal. Acoustic instruments only. No big ending. Minor key, 104 bpm.
 
-> Instrumental. A slow, sorrowful boss fight. Solo cello carries a lullaby melody over deep low strings and distant low brass. One heavy drum, far apart, like footsteps under a frozen lake. Creaking ice. It builds in layers and becomes powerful, but it is grieving, not evil. Restrained, dignified, tragic. No heroic theme, no big ending. 70 bpm, minor key.
+Leave out, for this one: `electronic, EDM, techno, synth, synth bass, drum machine, four on the floor, sidechain, drop, riser, sub bass, electric guitar, dubstep, hybrid trailer music, vocals`
 
-**B: battle.** The same giant, but you should be scared of it.
-
-> Instrumental. A tense, driving boss battle for chamber orchestra. Urgent low string ostinato, pounding deep drums, growling low brass, piano hammered in the bass. A lullaby melody tears through on high violins and solo cello. Colossal, desperate, relentless, but with sadness in it. Real drums and strings, dark and raw. No big ending. 132 bpm, minor key, in three.
+A first try as "a tense, driving boss battle" came out as techno. Name the instruments and leave the
+word "boss" out; the prompts for the other fights may need the same.
 
 ---
 
@@ -249,6 +250,5 @@ New: it plays number 4 today. Upload: slow. **This one does have an ending.**
 ## Putting them in
 
 Whoever builds them in cuts each to a loop, brings them to the same loudness, and lines the
-Stoker's first beat up with `BEAT` in `stoker.decay`. All of today's songs together are about
-5 MB; thirty-two real ones will be many times that, so they must not all be fetched before
-the title is shown.
+Stoker's first beat up with `BEAT` in `stoker.decay`. A finished one is
+2 to 3 MB, and is fetched when it is first played.

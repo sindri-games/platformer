@@ -89,6 +89,8 @@ script Stoker {
             Save.set_flag("warmed_stoker", true);
             Shift.part = 4.0;
             begin("home");
+        } else {
+            song_soon(16.0);
         }
         show();
     }

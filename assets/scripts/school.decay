@@ -162,6 +162,7 @@ script SchoolBell {
             this.doing = "rests";
             Class.part = 5.0;
         }
+        if Class.part < 4.0 { song_soon(25.0); }
         show();
     }
 

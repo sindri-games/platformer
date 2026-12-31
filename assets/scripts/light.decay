@@ -73,6 +73,8 @@ script HarbourLight {
             Light.panes = 0.0;
             Animation.play(World.find("harbour-lamp"), "warm");
             begin("burns");
+        } else {
+            song_soon(24.0);
         }
         show(0.0);
     }

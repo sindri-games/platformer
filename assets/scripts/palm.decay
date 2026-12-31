@@ -123,6 +123,8 @@ script TheHand {
         if Palm.over {
             for i in 0..PEOPLE { this.faces[i] = 99.0; }
             begin("over");
+        } else {
+            song_soon(22.0);
         }
         show(0.0);
         // And so it is until something happens.

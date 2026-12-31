@@ -157,7 +157,7 @@ script Bridge {
             this.old_y.push(y);
         }
         this.flare_seen = Run.flares;
-        if Save.flag("warmed_bridge", false) { this.doing = "gone"; }
+        if Save.flag("warmed_bridge", false) { this.doing = "gone"; } else { song_soon(27.0); }
     }
 
     fn begin(doing: String) {

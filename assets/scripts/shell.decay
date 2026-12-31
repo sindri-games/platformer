@@ -153,36 +153,28 @@ shared fn play_song(song: number) {
     Shell.song = song;
     Audio.stop_all();
     air();
-    if song == 1.0 { Audio.loop("audio/story-north.ogg", 0.6); }
-    if song == 2.0 { Audio.loop("audio/story-caves.ogg", 0.6); }
-    if song == 3.0 { Audio.loop("audio/story-works.ogg", 0.6); }
-    if song == 4.0 { Audio.loop("audio/story-peak.ogg", 0.6); }
-    if song == 5.0 { Audio.loop("audio/story-house.ogg", 0.6); }
-    if song == 6.0 { Audio.loop("audio/story-road.ogg", 0.6); }
-    if song == 7.0 { Audio.loop("audio/story-wood.ogg", 0.6); }
-    if song == 8.0 { Audio.loop("audio/story-wick.ogg", 0.6); }
-    if song == 9.0 { Audio.loop("audio/story-warm.ogg", 0.6); }
-    if song == 10.0 { Audio.loop("audio/story-wind.ogg", 0.6); }
-    if song == 11.0 { Audio.loop("audio/story-under.ogg", 0.4); }
-    if song == 12.0 { Audio.loop("audio/story-green.ogg", 0.6); }
-    if song == 13.0 { Audio.loop("audio/story-lake.ogg", 0.6); }
-    if song == 14.0 { Audio.loop("audio/story-yard.ogg", 0.6); }
-    if song == 15.0 { Audio.loop("audio/story-covers.ogg", 0.6); }
-    if song == 16.0 { Audio.loop("audio/story-shift.ogg", 0.6); }
-    // 17 is only the air.
-    if song == 19.0 { Audio.loop("audio/story-tied.ogg", 0.6); }
-    if song == 20.0 { Audio.loop("audio/story-whiteout.ogg", 0.7); }
-    if song == 21.0 { Audio.loop("audio/story-seams.ogg", 0.65); }
-    if song == 22.0 { Audio.loop("audio/story-forgotten.ogg", 0.6); }
-    if song == 23.0 { Audio.loop("audio/story-company.ogg", 0.6); }
-    if song == 24.0 { Audio.loop("audio/story-seen.ogg", 0.65); }
-    if song == 25.0 { Audio.loop("audio/story-lesson.ogg", 0.6); }
-    if song == 26.0 { Audio.loop("audio/story-gorge.ogg", 0.6); }
-    if song == 27.0 { Audio.loop("audio/story-strung.ogg", 0.6); }
-    if song == 28.0 { Audio.loop("audio/story-across.ogg", 0.65); }
-    if song == 29.0 { Audio.loop("audio/story-buried.ogg", 0.6); }
-    if song == 30.0 { Audio.loop("audio/story-holds.ogg", 0.7); }
-    if song == 18.0 { Audio.loop("audio/story-ashes.ogg", 0.6); }
+    if song_named(song) == "" { return; }
+    var loud: number = 0.6;
+    if song == 11.0 { loud = 0.4; }
+    if song == 20.0 || song == 30.0 { loud = 0.7; }
+    if song == 21.0 || song == 24.0 || song == 28.0 { loud = 0.65; }
+    Audio.loop("audio/story-" + song_named(song) + ".ogg", loud);
+}
+
+// The song of a fight is asked for as its area is come into. A browser fetches
+// a song first when it is needed, and one that came late would be out of time
+// with what moves to it.
+shared fn song_soon(song: number) { Audio.prepare("audio/story-" + song_named(song) + ".ogg"); }
+
+// 17 has no name, and is only the air.
+fn song_named(song: number) -> String {
+    let songs = [
+        "", "north", "caves", "works", "peak", "house", "road", "wood",
+        "wick", "warm", "wind", "under", "green", "lake", "yard", "covers",
+        "shift", "", "ashes", "tied", "whiteout", "seams", "forgotten", "company",
+        "seen", "lesson", "gorge", "strung", "across", "buried", "holds"
+    ];
+    return songs[song];
 }
 
 // What there is to be heard where the hare is, under the song: the wind, or

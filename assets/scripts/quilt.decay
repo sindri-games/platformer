@@ -85,6 +85,8 @@ script Quilt {
             this.shown = 1.0;
             Save.set_flag("tucked_in", true);
             begin("home");
+        } else {
+            song_soon(15.0);
         }
         show();
     }
