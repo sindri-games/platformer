@@ -558,6 +558,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | map-room-13-0 | 26×54 | 1 | frames | the map page |  |
 | map-room-13-1 | 20×10 | 1 | frames | the map page |  |
 | map-room-13-10 | 13×14 | 1 | frames | the map page |  |
+| map-room-13-11 | 39×14 | 1 | frames | the map page |  |
 | map-room-13-2 | 56×16 | 1 | frames | the map page |  |
 | map-room-13-3 | 16×11 | 1 | frames | the map page |  |
 | map-room-13-4 | 58×17 | 1 | frames | the map page |  |
@@ -671,6 +672,8 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | room-road-filling-front | 512×240 | 1 | frames | Lamp Road |  |
 | room-road-foot-back | 416×224 | 1 | frames | Lamp Road |  |
 | room-road-foot-front | 416×224 | 1 | frames | Lamp Road |  |
+| room-road-four-back | 336×144 | 1 | frames | Lamp Road |  |
+| room-road-four-front | 336×144 | 1 | frames | Lamp Road |  |
 | room-road-low-back | 624×160 | 1 | frames | Lamp Road |  |
 | room-road-low-front | 624×160 | 1 | frames | Lamp Road |  |
 | room-road-oil-back | 544×304 | 1 | frames | Lamp Road |  |
@@ -703,6 +706,8 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | room-undercroft-numbers-front | 384×224 | 1 | frames | Undercroft |  |
 | room-undercroft-supper-back | 800×272 | 1 | frames | Undercroft |  |
 | room-undercroft-supper-front | 800×272 | 1 | frames | Undercroft |  |
+| room-undercroft-unlit-back | 704×288 | 1 | frames | Undercroft |  |
+| room-undercroft-unlit-front | 704×288 | 1 | frames | Undercroft |  |
 | room-undercroft-washing-back | 960×320 | 1 | frames | Undercroft |  |
 | room-undercroft-washing-front | 960×320 | 1 | frames | Undercroft |  |
 | room-watch-chimneys-back | 320×224 | 1 | frames | The Long Watch |  |

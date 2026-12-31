@@ -12,6 +12,7 @@ import foes
 import gates
 import buried
 import cellars
+import doors
 import colossus
 import digger
 import giant
@@ -1043,6 +1044,14 @@ def left_behind(level):
     return out
 
 
+def over(level, chamber):
+    """That it is no more than a tile to the open over a room, so that nobody sees the feet of what stands up there."""
+    x, y, w, h = chamber["box"]
+    top = math.ceil(y + h)
+    thin = [doors.solid(level, at, top) and not doors.solid(level, at, top + 1) and doors.room_at(level, at, top + 1) < 0 for at in range(math.floor(x), math.ceil(x + w))]
+    return {"over": 0.9} if sum(thin) * 2 > len(thin) else {}
+
+
 def zones(level):
     out = []
     for i, z in enumerate(level.looks):
@@ -1059,7 +1068,7 @@ def zones(level):
         cover = sprite("white.png", a, b, 44, unlit=True, tint=dark)
         if i in lids:  # it is seen what it is under
             cover = sprite(f"lid-{level.number}-{i}.png", a + 2, b + 2, 44, normal_map=f"textures/lid-{level.number}-{i}_n.png")
-        out.append(thing(f"chamber-{i}", {**cover, **script("rooms", "Room", index=i, half_w=a / 2, half_h=b / 2, size=c["size"], painted=bool(c["kind"]))}, x + a / 2, y + b / 2))
+        out.append(thing(f"chamber-{i}", {**cover, **script("rooms", "Room", index=i, half_w=a / 2, half_h=b / 2, size=c["size"], painted=bool(c["kind"]), **({"more": True} if i in lids else {}), **over(level, c))}, x + a / 2, y + b / 2))
     if level.chambers:
         out.append(thing("walls", script("rooms", "Walls")))
         out += [thing(f"wall-{i}", sprite("white.png", 120, 120, 50 + i, unlit=True, tint=[0, 0, 0.002, 1]), 0, -900) for i in range(4)]

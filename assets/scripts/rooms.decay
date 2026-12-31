@@ -35,6 +35,10 @@ script Room {
     @export let half_h: number = 1.0;
     @export let size: number = 13.0;
     @export let painted: bool = false;
+    // How thick what is over it is, when that is not much.
+    @export let over: number = 9.0;
+    // Whether its cover is a tile more than it is, all round.
+    @export let more: bool = false;
     var ground: number = 0.0;
     var tint_r: number = 1.0;
     var tint_g: number = 1.0;
@@ -64,7 +68,7 @@ script Room {
             var floor: number = FLOOR;
             if this.painted {
                 wall = THICK;
-                roof = THICK;
+                roof = min(THICK, this.over);
                 floor = THICK;
             }
             walls.to_left = p.x - this.half_w - wall;
@@ -88,6 +92,11 @@ script Room {
         var shown: number = 1.0;
         if Cell.now >= 0.0 && Cell.now != this.index { shown = 0.0; }
         this.ground = lerp(this.ground, shown, 1.0 - exp(-9.0 * dt));
+        // That tile may be the floor of the one the hare is in, or its roof.
+        if this.more {
+            this.transform.scale.x = lerp(this.half_w / (this.half_w + 1.0), 1.0, this.ground);
+            this.transform.scale.y = lerp(this.half_h / (this.half_h + 1.0), 1.0, this.ground);
+        }
         let lit = this.ground * (1.0 - Company.veil);
         this.entity.sprite.tint.r = this.tint_r * lit;
         this.entity.sprite.tint.g = this.tint_g * lit;
