@@ -191,7 +191,6 @@ def mountain(slug, x=0.0, y=0.0, still=False):
     parts = sprite("mountain.png", wide, 432 * k, LAYER["mountain"], unlit=True, tint=how.get("tint", [1, 1, 1, 1]))
     if slug == "watch":  # from its other side, with its head toward whoever comes: what lies on it can go off it
         parts["sindri.sprite"].update(shader="shaders/slides.wgsl", shader_params=[0, 1, *how["tint"][:2]])
-        parts.update(flecks("speck-puff", rate=0, max=400, lifetime=3.2, speed=2.2, direction=270, spread=70, shape="box", shape_size=[24, 9], gravity=[0, -2.4], drag=0.4, size=0.26, size_end=0.42, layer=-27, colors=[[0.85, 0.9, 1, 0.9], [0.7, 0.76, 0.95, 0]]))
     if not still:
         parts.update(script("sights", "Mountain", at_x=how["at_x"], low=how["low"], **{k: how[k] for k in ("head", "aside") if k in how}, **({f"nears_{i}": x for i, x in enumerate(how["nears"])} | {"area": level_number(slug)} if "nears" in how else {})))
     tint = how.get("tint", [1, 1, 1, 1])
@@ -1110,6 +1109,12 @@ def goes_under():
     """The fog the mountain goes down into, and comes up out of: `fog.decay` has what it does, and `fog.wgsl` how it looks."""
     out = [thing(f"fog-{kind}", {**sprite("white.png", 1, 1, layer, unlit=True, shader="shaders/fog.wgsl", shader_params=[0, 0, -400, kind]), **script("fog", "FogSheet", kind=kind, till=till, **{"from": start})}, 0, -400)
            for kind, (layer, start, till) in enumerate(((-28, 0.5, 4.8), (-24, 2.7, 6.0), (-12, 5.4, 60), (-13, 5.5, 9)))]
+    # And what comes off the mountain before that: powder all the way down behind the slabs, and
+    # what they throw up where they land, which rolls out over the valley.
+    blows = {"direction": 90, "layer": -14, "shape": "box", "colors": [[0.34, 0.48, 0.86, 0.6], [0.4, 0.54, 0.92, 1], [0.3, 0.4, 0.74, 0.9], [0.2, 0.26, 0.52, 0]]}
+    out.append(thing("slide-powder", flecks("speck-billow", **blows, max=700, lifetime=2, spread=360, speed=1.4, shape_size=[3.5, 3], gravity=[0, -3], size=2.2, size_end=5.5, turbulence=1.6), 0, -400))
+    out.append(thing("slide-rolls", flecks("speck-billow", **{**blows, "layer": -13}, max=300, lifetime=4, spread=170, speed=5, shape_size=[36, 1.5], gravity=[0, -0.5], drag=1.1, size=4.5, size_end=10, turbulence=1.8, turbulence_scale=8), 0, -400))
+    out.append(thing("slide-bits", flecks("speck-crumb", layer=-14, glow=True, max=400, lifetime=1.8, direction=270, spread=70, speed=5, shape="box", shape_size=[5, 2], gravity=[0, -13], drag=0.2, size=0.55, size_end=0.35, colors=[[0.5, 0.64, 0.92, 1], [0.42, 0.55, 0.85, 1], [0.3, 0.4, 0.7, 0]]), 0, -400))
     # Only the finest of it flies.
     out.append(thing("fog-spray", flecks("speck-puff", max=420, lifetime=1.6, lifetime_spread=0.5, speed=12, speed_spread=0.7, direction=90, spread=110, shape="box", shape_size=[18, 1], gravity=[0, -11], drag=0.5, size=0.2, size_end=0.34, layer=-12, colors=[[0.75, 0.81, 0.97, 0.9], [0.5, 0.56, 0.78, 0]])))
     return out
@@ -1117,7 +1122,7 @@ def goes_under():
 
 def looming(x, y, **who):
     """The mountain from beside it, and its eyes, wide open."""
-    out = [thing("looming", {**sprite("looming.png", 27, 68, -18, unlit=True), **who, **flecks("speck-puff", max=300, lifetime=2.4, speed=2.4, direction=270, spread=80, shape="box", shape_size=[24, 40], gravity=[0, -3], drag=0.4, size=0.3, size_end=0.5, layer=-13, colors=DUST)}, x, y)]
+    out = [thing("looming", {**sprite("looming.png", 27, 68, -18, unlit=True), **who, **flecks("speck-billow", max=300, lifetime=2.6, speed=2.4, direction=270, spread=80, shape="box", shape_size=[24, 40], gravity=[0, -3], drag=0.4, size=0.9, size_end=2.6, layer=-13, colors=[[0.4, 0.54, 0.92, 0.8], [0.32, 0.43, 0.76, 0.8], [0.2, 0.26, 0.52, 0]])}, x, y)]
     # As `land.looming` has them, by the pixel.
     return out + eyes.near("looming", [((along - 216) * PX, (544 - 176 - 226) * PX) for along in (138, 294)], -18, "looming")
 

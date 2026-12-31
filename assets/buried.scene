@@ -407,16 +407,28 @@
      "speed": 1
     },
     "sindri.particles": {
+     "frames": [
+      "at-0",
+      "at-1",
+      "at-2",
+      "at-3",
+      "at-4",
+      "at-5",
+      "at-6"
+     ],
+     "size_spread": 0.45,
+     "turbulence": 0.6,
+     "turbulence_scale": 1.6,
      "playing": false,
-     "texture": "textures/speck-puff.png",
+     "texture": "textures/speck-cloud.png",
      "rate": 0,
      "max": 60,
-     "lifetime": 0.4,
+     "lifetime": 0.6,
      "lifetime_spread": 0.4,
      "speed": 2.2,
      "speed_spread": 0.6,
      "direction": 90,
-     "spread": 150,
+     "spread": 165,
      "shape": "box",
      "shape_size": [
       0.5,
@@ -424,11 +436,11 @@
      ],
      "gravity": [
       0,
-      -3
+      -0.25
      ],
      "drag": 3,
-     "size": 0.2,
-     "size_end": 0.36,
+     "size": 0.624,
+     "size_end": 1.2,
      "space": "world",
      "layer": 5,
      "colors": [
@@ -447,13 +459,189 @@
      ],
      "offset": [
       0,
-      -0.9
+      -0.86
      ]
     },
     "sindri.script": {
      "source": "scripts/hare-picture.decay",
      "script": "HarePicture",
      "properties": {}
+    }
+   },
+   "parent": "hare"
+  },
+  {
+   "id": "hare-kicks-left",
+   "name": "hare-kicks-left",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.particles": {
+     "frames": [
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
+     ],
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
+     "playing": false,
+     "texture": "textures/speck-crumb.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 1.0,
+     "lifetime_spread": 0.4,
+     "speed": 3.8,
+     "speed_spread": 0.6,
+     "direction": 128,
+     "spread": 50,
+     "shape": "box",
+     "shape_size": [
+      0.35,
+      0.04
+     ],
+     "gravity": [
+      0,
+      -13
+     ],
+     "drag": 0.4,
+     "size": 0.204,
+     "size_end": 0.12,
+     "space": "world",
+     "layer": 5,
+     "colors": [
+      [
+       0.86,
+       0.92,
+       1,
+       1
+      ],
+      [
+       0.78,
+       0.87,
+       1,
+       1
+      ],
+      [
+       0.7,
+       0.8,
+       1,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      -0.36
+     ]
+    }
+   },
+   "parent": "hare"
+  },
+  {
+   "id": "hare-kicks-right",
+   "name": "hare-kicks-right",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.particles": {
+     "frames": [
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
+     ],
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
+     "playing": false,
+     "texture": "textures/speck-crumb.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 1.0,
+     "lifetime_spread": 0.4,
+     "speed": 3.8,
+     "speed_spread": 0.6,
+     "direction": 52,
+     "spread": 50,
+     "shape": "box",
+     "shape_size": [
+      0.35,
+      0.04
+     ],
+     "gravity": [
+      0,
+      -13
+     ],
+     "drag": 0.4,
+     "size": 0.204,
+     "size_end": 0.12,
+     "space": "world",
+     "layer": 5,
+     "colors": [
+      [
+       0.86,
+       0.92,
+       1,
+       1
+      ],
+      [
+       0.78,
+       0.87,
+       1,
+       1
+      ],
+      [
+       0.7,
+       0.8,
+       1,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      -0.36
+     ]
     }
    },
    "parent": "hare"
@@ -524,6 +712,12 @@
    },
    "components": {
     "sindri.particles": {
+     "blend": "add",
+     "size_spread": 0.5,
+     "trail": 0.04,
+     "turbulence": 0.7,
+     "turbulence_scale": 1.3,
+     "turbulence_speed": 0.5,
      "playing": false,
      "texture": "textures/speck-spark.png",
      "rate": 0,
@@ -544,8 +738,8 @@
       -4
      ],
      "drag": 1.5,
-     "size": 0.25,
-     "size_end": 0.05,
+     "size": 0.5,
+     "size_end": 0.1,
      "space": "world",
      "layer": 9,
      "colors": [
@@ -596,11 +790,23 @@
    },
    "components": {
     "sindri.particles": {
+     "frames": [
+      "at-0",
+      "at-1",
+      "at-2",
+      "at-3",
+      "at-4",
+      "at-5",
+      "at-6"
+     ],
+     "size_spread": 0.45,
+     "turbulence": 0.6,
+     "turbulence_scale": 1.6,
      "playing": false,
-     "texture": "textures/speck-puff.png",
+     "texture": "textures/speck-cloud.png",
      "rate": 0,
      "max": 60,
-     "lifetime": 0.6,
+     "lifetime": 0.9,
      "lifetime_spread": 0.4,
      "speed": 1.0,
      "speed_spread": 0.6,
@@ -613,11 +819,11 @@
      ],
      "gravity": [
       0,
-      2
+      0.5
      ],
-     "drag": 1.5,
-     "size": 0.2,
-     "size_end": 0.5,
+     "drag": 2.2,
+     "size": 0.48,
+     "size_end": 1.2,
      "space": "world",
      "layer": 5,
      "colors": [
@@ -1008,6 +1214,12 @@
    },
    "components": {
     "sindri.particles": {
+     "blend": "add",
+     "size_spread": 0.5,
+     "trail": 0.04,
+     "turbulence": 0.7,
+     "turbulence_scale": 1.3,
+     "turbulence_speed": 0.5,
      "playing": false,
      "texture": "textures/speck-spark.png",
      "rate": 0,
@@ -1028,8 +1240,8 @@
       -9
      ],
      "drag": 3.5,
-     "size": 0.3,
-     "size_end": 0.05,
+     "size": 0.6,
+     "size_end": 0.1,
      "space": "world",
      "layer": 10,
      "colors": [
@@ -1079,11 +1291,24 @@
    },
    "components": {
     "sindri.particles": {
+     "frames": [
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
+     ],
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 260,
+     "size_spread": 0.45,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.35,
      "playing": false,
      "texture": "textures/speck-shard.png",
      "rate": 0,
      "max": 80,
-     "lifetime": 0.5,
+     "lifetime": 1.1,
      "lifetime_spread": 0.4,
      "speed": 8,
      "speed_spread": 0.7,
@@ -1099,8 +1324,8 @@
       -14
      ],
      "drag": 2.5,
-     "size": 0.3,
-     "size_end": 0.05,
+     "size": 0.39,
+     "size_end": 0.065,
      "space": "world",
      "layer": 10,
      "colors": [
@@ -1193,6 +1418,12 @@
      "shadows": false
     },
     "sindri.particles": {
+     "blend": "add",
+     "size_spread": 0.5,
+     "trail": 0.04,
+     "turbulence": 0.7,
+     "turbulence_scale": 1.3,
+     "turbulence_speed": 0.5,
      "playing": false,
      "texture": "textures/speck-spark.png",
      "rate": 0,
@@ -1213,8 +1444,8 @@
       -0.5
      ],
      "drag": 1.6,
-     "size": 0.24,
-     "size_end": 0.05,
+     "size": 0.48,
+     "size_end": 0.1,
      "space": "world",
      "layer": 47,
      "colors": [
@@ -1269,6 +1500,19 @@
    },
    "components": {
     "sindri.particles": {
+     "frames": [
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
+     ],
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 260,
+     "size_spread": 0.45,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.35,
      "playing": false,
      "texture": "textures/speck-shard.png",
      "rate": 0,
@@ -1289,8 +1533,8 @@
       -22
      ],
      "drag": 1.2,
-     "size": 0.5,
-     "size_end": 0.2,
+     "size": 0.65,
+     "size_end": 0.26,
      "space": "world",
      "layer": 47,
      "colors": [
@@ -1391,6 +1635,12 @@
      "shadows": false
     },
     "sindri.particles": {
+     "blend": "add",
+     "size_spread": 0.5,
+     "trail": 0.04,
+     "turbulence": 0.7,
+     "turbulence_scale": 1.3,
+     "turbulence_speed": 0.5,
      "playing": false,
      "texture": "textures/speck-spark.png",
      "rate": 0,
@@ -1411,8 +1661,8 @@
       1.5
      ],
      "drag": 1.5,
-     "size": 0.24,
-     "size_end": 0.05,
+     "size": 0.48,
+     "size_end": 0.1,
      "space": "world",
      "layer": 6,
      "colors": [
@@ -1518,11 +1768,24 @@
      "shadows": false
     },
     "sindri.particles": {
+     "frames": [
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
+     ],
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
      "playing": false,
-     "texture": "textures/speck-puff.png",
+     "texture": "textures/speck-crumb.png",
      "rate": 0,
      "max": 120,
-     "lifetime": 0.55,
+     "lifetime": 1.0,
      "lifetime_spread": 0.4,
      "speed": 4.5,
      "speed_spread": 0.7,
@@ -1538,8 +1801,8 @@
       -13
      ],
      "drag": 0.6,
-     "size": 0.24,
-     "size_end": 0.14,
+     "size": 0.288,
+     "size_end": 0.168,
      "space": "world",
      "layer": 6,
      "colors": [
@@ -1645,6 +1908,12 @@
      "shadows": false
     },
     "sindri.particles": {
+     "blend": "add",
+     "size_spread": 0.5,
+     "trail": 0.04,
+     "turbulence": 0.7,
+     "turbulence_scale": 1.3,
+     "turbulence_speed": 0.5,
      "playing": false,
      "texture": "textures/speck-spark.png",
      "rate": 0,
@@ -1665,8 +1934,8 @@
       -2
      ],
      "drag": 1.5,
-     "size": 0.2,
-     "size_end": 0.05,
+     "size": 0.4,
+     "size_end": 0.1,
      "space": "world",
      "layer": 6,
      "colors": [
@@ -1765,6 +2034,12 @@
      "shadows": false
     },
     "sindri.particles": {
+     "blend": "add",
+     "size_spread": 0.5,
+     "trail": 0.04,
+     "turbulence": 0.7,
+     "turbulence_scale": 1.3,
+     "turbulence_speed": 0.5,
      "playing": false,
      "texture": "textures/speck-spark.png",
      "rate": 0,
@@ -1785,8 +2060,8 @@
       2
      ],
      "drag": 2.5,
-     "size": 0.26,
-     "size_end": 0.05,
+     "size": 0.52,
+     "size_end": 0.1,
      "space": "world",
      "layer": 9,
      "colors": [
@@ -2110,11 +2385,24 @@
      "shadows": false
     },
     "sindri.particles": {
+     "frames": [
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
+     ],
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 260,
+     "size_spread": 0.45,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.35,
      "playing": false,
      "texture": "textures/speck-shard.png",
      "rate": 0,
      "max": 80,
-     "lifetime": 0.6,
+     "lifetime": 1.1,
      "lifetime_spread": 0.4,
      "speed": 2.4,
      "speed_spread": 0.6,
@@ -2130,8 +2418,8 @@
       -7
      ],
      "drag": 1.5,
-     "size": 0.22,
-     "size_end": 0.05,
+     "size": 0.286,
+     "size_end": 0.065,
      "space": "world",
      "layer": 18,
      "colors": [
@@ -2226,6 +2514,12 @@
      "speed": 1
     },
     "sindri.particles": {
+     "blend": "add",
+     "size_spread": 0.5,
+     "trail": 0.04,
+     "turbulence": 0.7,
+     "turbulence_scale": 1.3,
+     "turbulence_speed": 0.5,
      "playing": false,
      "texture": "textures/speck-spark.png",
      "rate": 0,
@@ -2246,8 +2540,8 @@
       2.5
      ],
      "drag": 1.5,
-     "size": 0.2,
-     "size_end": 0.05,
+     "size": 0.4,
+     "size_end": 0.1,
      "space": "world",
      "layer": 17,
      "colors": [
@@ -5080,6 +5374,9 @@
    },
    "components": {
     "sindri.particles": {
+     "size_spread": 0.5,
+     "turbulence": 0.3,
+     "turbulence_scale": 3,
      "playing": true,
      "texture": "textures/speck-puff.png",
      "rate": 22,
@@ -9035,11 +9332,24 @@
      ]
     },
     "sindri.particles": {
+     "frames": [
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
+     ],
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
      "playing": false,
-     "texture": "textures/speck-puff.png",
+     "texture": "textures/speck-crumb.png",
      "rate": 0,
      "max": 60,
-     "lifetime": 0.7,
+     "lifetime": 1.0,
      "lifetime_spread": 0.4,
      "speed": 2.4,
      "speed_spread": 0.6,
@@ -9055,8 +9365,8 @@
       -9
      ],
      "drag": 0.4,
-     "size": 0.24,
-     "size_end": 0.12,
+     "size": 0.288,
+     "size_end": 0.144,
      "space": "world",
      "layer": 9,
      "colors": [
@@ -9205,11 +9515,24 @@
      ]
     },
     "sindri.particles": {
+     "frames": [
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
+     ],
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
      "playing": false,
-     "texture": "textures/speck-puff.png",
+     "texture": "textures/speck-crumb.png",
      "rate": 0,
      "max": 60,
-     "lifetime": 0.7,
+     "lifetime": 1.0,
      "lifetime_spread": 0.4,
      "speed": 2.4,
      "speed_spread": 0.6,
@@ -9225,8 +9548,8 @@
       -9
      ],
      "drag": 0.4,
-     "size": 0.24,
-     "size_end": 0.12,
+     "size": 0.288,
+     "size_end": 0.144,
      "space": "world",
      "layer": 9,
      "colors": [
@@ -9375,11 +9698,24 @@
      ]
     },
     "sindri.particles": {
+     "frames": [
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
+     ],
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
      "playing": false,
-     "texture": "textures/speck-puff.png",
+     "texture": "textures/speck-crumb.png",
      "rate": 0,
      "max": 60,
-     "lifetime": 0.7,
+     "lifetime": 1.0,
      "lifetime_spread": 0.4,
      "speed": 2.4,
      "speed_spread": 0.6,
@@ -9395,8 +9731,8 @@
       -9
      ],
      "drag": 0.4,
-     "size": 0.24,
-     "size_end": 0.12,
+     "size": 0.288,
+     "size_end": 0.144,
      "space": "world",
      "layer": 9,
      "colors": [
@@ -9545,11 +9881,24 @@
      ]
     },
     "sindri.particles": {
+     "frames": [
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
+     ],
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
      "playing": false,
-     "texture": "textures/speck-puff.png",
+     "texture": "textures/speck-crumb.png",
      "rate": 0,
      "max": 60,
-     "lifetime": 0.7,
+     "lifetime": 1.0,
      "lifetime_spread": 0.4,
      "speed": 2.4,
      "speed_spread": 0.6,
@@ -9565,8 +9914,8 @@
       -9
      ],
      "drag": 0.4,
-     "size": 0.24,
-     "size_end": 0.12,
+     "size": 0.288,
+     "size_end": 0.144,
      "space": "world",
      "layer": 9,
      "colors": [
@@ -9715,11 +10064,24 @@
      ]
     },
     "sindri.particles": {
+     "frames": [
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
+     ],
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
      "playing": false,
-     "texture": "textures/speck-puff.png",
+     "texture": "textures/speck-crumb.png",
      "rate": 0,
      "max": 60,
-     "lifetime": 0.7,
+     "lifetime": 1.0,
      "lifetime_spread": 0.4,
      "speed": 2.4,
      "speed_spread": 0.6,
@@ -9735,8 +10097,8 @@
       -9
      ],
      "drag": 0.4,
-     "size": 0.24,
-     "size_end": 0.12,
+     "size": 0.288,
+     "size_end": 0.144,
      "space": "world",
      "layer": 9,
      "colors": [
@@ -9885,11 +10247,24 @@
      ]
     },
     "sindri.particles": {
+     "frames": [
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
+     ],
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
      "playing": false,
-     "texture": "textures/speck-puff.png",
+     "texture": "textures/speck-crumb.png",
      "rate": 0,
      "max": 60,
-     "lifetime": 0.7,
+     "lifetime": 1.0,
      "lifetime_spread": 0.4,
      "speed": 2.4,
      "speed_spread": 0.6,
@@ -9905,8 +10280,8 @@
       -9
      ],
      "drag": 0.4,
-     "size": 0.24,
-     "size_end": 0.12,
+     "size": 0.288,
+     "size_end": 0.144,
      "space": "world",
      "layer": 9,
      "colors": [
@@ -10055,11 +10430,24 @@
      ]
     },
     "sindri.particles": {
+     "frames": [
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
+     ],
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
      "playing": false,
-     "texture": "textures/speck-puff.png",
+     "texture": "textures/speck-crumb.png",
      "rate": 0,
      "max": 60,
-     "lifetime": 0.7,
+     "lifetime": 1.0,
      "lifetime_spread": 0.4,
      "speed": 2.4,
      "speed_spread": 0.6,
@@ -10075,8 +10463,8 @@
       -9
      ],
      "drag": 0.4,
-     "size": 0.24,
-     "size_end": 0.12,
+     "size": 0.288,
+     "size_end": 0.144,
      "space": "world",
      "layer": 9,
      "colors": [
@@ -10225,11 +10613,24 @@
      ]
     },
     "sindri.particles": {
+     "frames": [
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
+     ],
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
      "playing": false,
-     "texture": "textures/speck-puff.png",
+     "texture": "textures/speck-crumb.png",
      "rate": 0,
      "max": 60,
-     "lifetime": 0.7,
+     "lifetime": 1.0,
      "lifetime_spread": 0.4,
      "speed": 2.4,
      "speed_spread": 0.6,
@@ -10245,8 +10646,8 @@
       -9
      ],
      "drag": 0.4,
-     "size": 0.24,
-     "size_end": 0.12,
+     "size": 0.288,
+     "size_end": 0.144,
      "space": "world",
      "layer": 9,
      "colors": [
@@ -10437,11 +10838,24 @@
      ]
     },
     "sindri.particles": {
+     "frames": [
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
+     ],
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
      "playing": false,
-     "texture": "textures/speck-puff.png",
+     "texture": "textures/speck-crumb.png",
      "rate": 0,
      "max": 60,
-     "lifetime": 0.7,
+     "lifetime": 1.0,
      "lifetime_spread": 0.4,
      "speed": 2.4,
      "speed_spread": 0.6,
@@ -10457,8 +10871,8 @@
       -9
      ],
      "drag": 0.4,
-     "size": 0.24,
-     "size_end": 0.12,
+     "size": 0.288,
+     "size_end": 0.144,
      "space": "world",
      "layer": 9,
      "colors": [
@@ -10649,11 +11063,24 @@
      ]
     },
     "sindri.particles": {
+     "frames": [
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
+     ],
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
      "playing": false,
-     "texture": "textures/speck-puff.png",
+     "texture": "textures/speck-crumb.png",
      "rate": 0,
      "max": 60,
-     "lifetime": 0.7,
+     "lifetime": 1.0,
      "lifetime_spread": 0.4,
      "speed": 2.4,
      "speed_spread": 0.6,
@@ -10669,8 +11096,8 @@
       -9
      ],
      "drag": 0.4,
-     "size": 0.24,
-     "size_end": 0.12,
+     "size": 0.288,
+     "size_end": 0.144,
      "space": "world",
      "layer": 9,
      "colors": [
@@ -10861,11 +11288,24 @@
      ]
     },
     "sindri.particles": {
+     "frames": [
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
+     ],
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
      "playing": false,
-     "texture": "textures/speck-puff.png",
+     "texture": "textures/speck-crumb.png",
      "rate": 0,
      "max": 60,
-     "lifetime": 0.7,
+     "lifetime": 1.0,
      "lifetime_spread": 0.4,
      "speed": 2.4,
      "speed_spread": 0.6,
@@ -10881,8 +11321,8 @@
       -9
      ],
      "drag": 0.4,
-     "size": 0.24,
-     "size_end": 0.12,
+     "size": 0.288,
+     "size_end": 0.144,
      "space": "world",
      "layer": 9,
      "colors": [
@@ -11073,11 +11513,24 @@
      ]
     },
     "sindri.particles": {
+     "frames": [
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
+     ],
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
      "playing": false,
-     "texture": "textures/speck-puff.png",
+     "texture": "textures/speck-crumb.png",
      "rate": 0,
      "max": 60,
-     "lifetime": 0.7,
+     "lifetime": 1.0,
      "lifetime_spread": 0.4,
      "speed": 2.4,
      "speed_spread": 0.6,
@@ -11093,8 +11546,8 @@
       -9
      ],
      "drag": 0.4,
-     "size": 0.24,
-     "size_end": 0.12,
+     "size": 0.288,
+     "size_end": 0.144,
      "space": "world",
      "layer": 9,
      "colors": [
@@ -11285,11 +11738,24 @@
      ]
     },
     "sindri.particles": {
+     "frames": [
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
+     ],
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
      "playing": false,
-     "texture": "textures/speck-puff.png",
+     "texture": "textures/speck-crumb.png",
      "rate": 0,
      "max": 60,
-     "lifetime": 0.7,
+     "lifetime": 1.0,
      "lifetime_spread": 0.4,
      "speed": 2.4,
      "speed_spread": 0.6,
@@ -11305,8 +11771,8 @@
       -9
      ],
      "drag": 0.4,
-     "size": 0.24,
-     "size_end": 0.12,
+     "size": 0.288,
+     "size_end": 0.144,
      "space": "world",
      "layer": 9,
      "colors": [
@@ -11425,6 +11891,9 @@
    },
    "components": {
     "sindri.particles": {
+     "size_spread": 0.5,
+     "turbulence": 0.3,
+     "turbulence_scale": 3,
      "playing": false,
      "texture": "textures/speck-puff.png",
      "rate": 0,
@@ -11565,11 +12034,24 @@
      "properties": {}
     },
     "sindri.particles": {
+     "frames": [
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
+     ],
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
      "playing": false,
-     "texture": "textures/speck-puff.png",
+     "texture": "textures/speck-crumb.png",
      "rate": 0,
      "max": 60,
-     "lifetime": 0.6,
+     "lifetime": 1.0,
      "lifetime_spread": 0.4,
      "speed": 2.6,
      "speed_spread": 0.6,
@@ -11585,8 +12067,8 @@
       -6
      ],
      "drag": 1.5,
-     "size": 0.2,
-     "size_end": 0.1,
+     "size": 0.24,
+     "size_end": 0.12,
      "space": "world",
      "layer": 9,
      "colors": [
@@ -27264,6 +27746,12 @@
      "speed": 1
     },
     "sindri.particles": {
+     "blend": "add",
+     "size_spread": 0.5,
+     "trail": 0.04,
+     "turbulence": 0.7,
+     "turbulence_scale": 1.3,
+     "turbulence_speed": 0.5,
      "playing": false,
      "texture": "textures/speck-spark.png",
      "rate": 0,
@@ -27284,8 +27772,8 @@
       -1.5
      ],
      "drag": 1.5,
-     "size": 0.18,
-     "size_end": 0.05,
+     "size": 0.36,
+     "size_end": 0.1,
      "space": "world",
      "layer": 9,
      "colors": [
@@ -27512,6 +28000,12 @@
      "speed": 1
     },
     "sindri.particles": {
+     "blend": "add",
+     "size_spread": 0.5,
+     "trail": 0.04,
+     "turbulence": 0.7,
+     "turbulence_scale": 1.3,
+     "turbulence_speed": 0.5,
      "playing": false,
      "texture": "textures/speck-spark.png",
      "rate": 0,
@@ -27532,8 +28026,8 @@
       -1.5
      ],
      "drag": 1.5,
-     "size": 0.18,
-     "size_end": 0.05,
+     "size": 0.36,
+     "size_end": 0.1,
      "space": "world",
      "layer": 9,
      "colors": [
@@ -27760,6 +28254,12 @@
      "speed": 1
     },
     "sindri.particles": {
+     "blend": "add",
+     "size_spread": 0.5,
+     "trail": 0.04,
+     "turbulence": 0.7,
+     "turbulence_scale": 1.3,
+     "turbulence_speed": 0.5,
      "playing": false,
      "texture": "textures/speck-spark.png",
      "rate": 0,
@@ -27780,8 +28280,8 @@
       -1.5
      ],
      "drag": 1.5,
-     "size": 0.18,
-     "size_end": 0.05,
+     "size": 0.36,
+     "size_end": 0.1,
      "space": "world",
      "layer": 9,
      "colors": [
@@ -28008,6 +28508,12 @@
      "speed": 1
     },
     "sindri.particles": {
+     "blend": "add",
+     "size_spread": 0.5,
+     "trail": 0.04,
+     "turbulence": 0.7,
+     "turbulence_scale": 1.3,
+     "turbulence_speed": 0.5,
      "playing": false,
      "texture": "textures/speck-spark.png",
      "rate": 0,
@@ -28028,8 +28534,8 @@
       -1.5
      ],
      "drag": 1.5,
-     "size": 0.18,
-     "size_end": 0.05,
+     "size": 0.36,
+     "size_end": 0.1,
      "space": "world",
      "layer": 9,
      "colors": [
@@ -28256,6 +28762,12 @@
      "speed": 1
     },
     "sindri.particles": {
+     "blend": "add",
+     "size_spread": 0.5,
+     "trail": 0.04,
+     "turbulence": 0.7,
+     "turbulence_scale": 1.3,
+     "turbulence_speed": 0.5,
      "playing": false,
      "texture": "textures/speck-spark.png",
      "rate": 0,
@@ -28276,8 +28788,8 @@
       -1.5
      ],
      "drag": 1.5,
-     "size": 0.18,
-     "size_end": 0.05,
+     "size": 0.36,
+     "size_end": 0.1,
      "space": "world",
      "layer": 9,
      "colors": [
@@ -28504,6 +29016,12 @@
      "speed": 1
     },
     "sindri.particles": {
+     "blend": "add",
+     "size_spread": 0.5,
+     "trail": 0.04,
+     "turbulence": 0.7,
+     "turbulence_scale": 1.3,
+     "turbulence_speed": 0.5,
      "playing": false,
      "texture": "textures/speck-spark.png",
      "rate": 0,
@@ -28524,8 +29042,8 @@
       -1.5
      ],
      "drag": 1.5,
-     "size": 0.18,
-     "size_end": 0.05,
+     "size": 0.36,
+     "size_end": 0.1,
      "space": "world",
      "layer": 9,
      "colors": [
@@ -28752,6 +29270,12 @@
      "speed": 1
     },
     "sindri.particles": {
+     "blend": "add",
+     "size_spread": 0.5,
+     "trail": 0.04,
+     "turbulence": 0.7,
+     "turbulence_scale": 1.3,
+     "turbulence_speed": 0.5,
      "playing": false,
      "texture": "textures/speck-spark.png",
      "rate": 0,
@@ -28772,8 +29296,8 @@
       -1.5
      ],
      "drag": 1.5,
-     "size": 0.18,
-     "size_end": 0.05,
+     "size": 0.36,
+     "size_end": 0.1,
      "space": "world",
      "layer": 9,
      "colors": [
@@ -29000,6 +29524,12 @@
      "speed": 1
     },
     "sindri.particles": {
+     "blend": "add",
+     "size_spread": 0.5,
+     "trail": 0.04,
+     "turbulence": 0.7,
+     "turbulence_scale": 1.3,
+     "turbulence_speed": 0.5,
      "playing": false,
      "texture": "textures/speck-spark.png",
      "rate": 0,
@@ -29020,8 +29550,8 @@
       -1.5
      ],
      "drag": 1.5,
-     "size": 0.18,
-     "size_end": 0.05,
+     "size": 0.36,
+     "size_end": 0.1,
      "space": "world",
      "layer": 9,
      "colors": [
@@ -29114,6 +29644,12 @@
      }
     },
     "sindri.particles": {
+     "blend": "add",
+     "size_spread": 0.5,
+     "trail": 0.04,
+     "turbulence": 0.7,
+     "turbulence_scale": 1.3,
+     "turbulence_speed": 0.5,
      "playing": false,
      "texture": "textures/speck-spark.png",
      "rate": 0,
@@ -29134,8 +29670,8 @@
       -1
      ],
      "drag": 1.5,
-     "size": 0.25,
-     "size_end": 0.05,
+     "size": 0.5,
+     "size_end": 0.1,
      "space": "world",
      "layer": 9,
      "colors": [
@@ -29433,11 +29969,24 @@
    },
    "components": {
     "sindri.particles": {
+     "frames": [
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
+     ],
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
      "playing": false,
-     "texture": "textures/speck-puff.png",
+     "texture": "textures/speck-crumb.png",
      "rate": 0,
      "max": 160,
-     "lifetime": 0.8,
+     "lifetime": 1.0,
      "lifetime_spread": 0.4,
      "speed": 6.5,
      "speed_spread": 0.6,
@@ -29453,8 +30002,8 @@
       -13
      ],
      "drag": 0.4,
-     "size": 0.32,
-     "size_end": 0.14,
+     "size": 0.384,
+     "size_end": 0.168,
      "space": "world",
      "layer": 9,
      "colors": [
@@ -30243,11 +30792,24 @@
      "shadows": false
     },
     "sindri.particles": {
+     "frames": [
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
+     ],
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
      "playing": false,
-     "texture": "textures/speck-puff.png",
+     "texture": "textures/speck-crumb.png",
      "rate": 0,
      "max": 60,
-     "lifetime": 0.7,
+     "lifetime": 1.0,
      "lifetime_spread": 0.4,
      "speed": 3.2,
      "speed_spread": 0.6,
@@ -30263,8 +30825,8 @@
       -6
      ],
      "drag": 1.5,
-     "size": 0.24,
-     "size_end": 0.1,
+     "size": 0.288,
+     "size_end": 0.12,
      "space": "world",
      "layer": 9,
      "colors": [
@@ -30399,11 +30961,24 @@
      "shadows": false
     },
     "sindri.particles": {
+     "frames": [
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
+     ],
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
      "playing": false,
-     "texture": "textures/speck-puff.png",
+     "texture": "textures/speck-crumb.png",
      "rate": 0,
      "max": 60,
-     "lifetime": 0.7,
+     "lifetime": 1.0,
      "lifetime_spread": 0.4,
      "speed": 3.2,
      "speed_spread": 0.6,
@@ -30419,8 +30994,8 @@
       -6
      ],
      "drag": 1.5,
-     "size": 0.24,
-     "size_end": 0.1,
+     "size": 0.288,
+     "size_end": 0.12,
      "space": "world",
      "layer": 9,
      "colors": [
@@ -30855,11 +31430,24 @@
      "shadows": false
     },
     "sindri.particles": {
+     "frames": [
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
+     ],
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
      "playing": false,
-     "texture": "textures/speck-puff.png",
+     "texture": "textures/speck-crumb.png",
      "rate": 0,
      "max": 60,
-     "lifetime": 0.7,
+     "lifetime": 1.0,
      "lifetime_spread": 0.4,
      "speed": 3.2,
      "speed_spread": 0.6,
@@ -30875,8 +31463,8 @@
       -6
      ],
      "drag": 1.5,
-     "size": 0.24,
-     "size_end": 0.1,
+     "size": 0.288,
+     "size_end": 0.12,
      "space": "world",
      "layer": 9,
      "colors": [
@@ -31011,11 +31599,24 @@
      "shadows": false
     },
     "sindri.particles": {
+     "frames": [
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
+     ],
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
      "playing": false,
-     "texture": "textures/speck-puff.png",
+     "texture": "textures/speck-crumb.png",
      "rate": 0,
      "max": 60,
-     "lifetime": 0.7,
+     "lifetime": 1.0,
      "lifetime_spread": 0.4,
      "speed": 3.2,
      "speed_spread": 0.6,
@@ -31031,8 +31632,8 @@
       -6
      ],
      "drag": 1.5,
-     "size": 0.24,
-     "size_end": 0.1,
+     "size": 0.288,
+     "size_end": 0.12,
      "space": "world",
      "layer": 9,
      "colors": [
@@ -31467,11 +32068,24 @@
      "shadows": false
     },
     "sindri.particles": {
+     "frames": [
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
+     ],
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
      "playing": false,
-     "texture": "textures/speck-puff.png",
+     "texture": "textures/speck-crumb.png",
      "rate": 0,
      "max": 60,
-     "lifetime": 0.7,
+     "lifetime": 1.0,
      "lifetime_spread": 0.4,
      "speed": 3.2,
      "speed_spread": 0.6,
@@ -31487,8 +32101,8 @@
       -6
      ],
      "drag": 1.5,
-     "size": 0.24,
-     "size_end": 0.1,
+     "size": 0.288,
+     "size_end": 0.12,
      "space": "world",
      "layer": 9,
      "colors": [
@@ -31623,11 +32237,24 @@
      "shadows": false
     },
     "sindri.particles": {
+     "frames": [
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
+     ],
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
      "playing": false,
-     "texture": "textures/speck-puff.png",
+     "texture": "textures/speck-crumb.png",
      "rate": 0,
      "max": 60,
-     "lifetime": 0.7,
+     "lifetime": 1.0,
      "lifetime_spread": 0.4,
      "speed": 3.2,
      "speed_spread": 0.6,
@@ -31643,8 +32270,8 @@
       -6
      ],
      "drag": 1.5,
-     "size": 0.24,
-     "size_end": 0.1,
+     "size": 0.288,
+     "size_end": 0.12,
      "space": "world",
      "layer": 9,
      "colors": [
@@ -32079,11 +32706,24 @@
      "shadows": false
     },
     "sindri.particles": {
+     "frames": [
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
+     ],
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
      "playing": false,
-     "texture": "textures/speck-puff.png",
+     "texture": "textures/speck-crumb.png",
      "rate": 0,
      "max": 60,
-     "lifetime": 0.7,
+     "lifetime": 1.0,
      "lifetime_spread": 0.4,
      "speed": 3.2,
      "speed_spread": 0.6,
@@ -32099,8 +32739,8 @@
       -6
      ],
      "drag": 1.5,
-     "size": 0.24,
-     "size_end": 0.1,
+     "size": 0.288,
+     "size_end": 0.12,
      "space": "world",
      "layer": 9,
      "colors": [
@@ -32235,11 +32875,24 @@
      "shadows": false
     },
     "sindri.particles": {
+     "frames": [
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
+     ],
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
      "playing": false,
-     "texture": "textures/speck-puff.png",
+     "texture": "textures/speck-crumb.png",
      "rate": 0,
      "max": 60,
-     "lifetime": 0.7,
+     "lifetime": 1.0,
      "lifetime_spread": 0.4,
      "speed": 3.2,
      "speed_spread": 0.6,
@@ -32255,8 +32908,8 @@
       -6
      ],
      "drag": 1.5,
-     "size": 0.24,
-     "size_end": 0.1,
+     "size": 0.288,
+     "size_end": 0.12,
      "space": "world",
      "layer": 9,
      "colors": [
@@ -35582,6 +36235,12 @@
    },
    "components": {
     "sindri.particles": {
+     "blend": "add",
+     "size_spread": 0.5,
+     "trail": 0.04,
+     "turbulence": 0.7,
+     "turbulence_scale": 1.3,
+     "turbulence_speed": 0.5,
      "playing": false,
      "texture": "textures/speck-spark.png",
      "rate": 0,
@@ -35602,8 +36261,8 @@
       -4
      ],
      "drag": 1.5,
-     "size": 0.2,
-     "size_end": 0.05,
+     "size": 0.4,
+     "size_end": 0.1,
      "space": "world",
      "layer": 9,
      "colors": [
@@ -35697,6 +36356,12 @@
      }
     },
     "sindri.particles": {
+     "blend": "add",
+     "size_spread": 0.5,
+     "trail": 0.04,
+     "turbulence": 0.7,
+     "turbulence_scale": 1.3,
+     "turbulence_speed": 0.5,
      "playing": false,
      "texture": "textures/speck-spark.png",
      "rate": 0,
@@ -35717,8 +36382,8 @@
       -4
      ],
      "drag": 1.5,
-     "size": 0.25,
-     "size_end": 0.05,
+     "size": 0.5,
+     "size_end": 0.1,
      "space": "world",
      "layer": 9,
      "colors": [
@@ -35812,6 +36477,12 @@
      }
     },
     "sindri.particles": {
+     "blend": "add",
+     "size_spread": 0.5,
+     "trail": 0.04,
+     "turbulence": 0.7,
+     "turbulence_scale": 1.3,
+     "turbulence_speed": 0.5,
      "playing": false,
      "texture": "textures/speck-spark.png",
      "rate": 0,
@@ -35832,8 +36503,8 @@
       -4
      ],
      "drag": 1.5,
-     "size": 0.25,
-     "size_end": 0.05,
+     "size": 0.5,
+     "size_end": 0.1,
      "space": "world",
      "layer": 9,
      "colors": [
@@ -35927,6 +36598,12 @@
      }
     },
     "sindri.particles": {
+     "blend": "add",
+     "size_spread": 0.5,
+     "trail": 0.04,
+     "turbulence": 0.7,
+     "turbulence_scale": 1.3,
+     "turbulence_speed": 0.5,
      "playing": false,
      "texture": "textures/speck-spark.png",
      "rate": 0,
@@ -35947,8 +36624,8 @@
       -4
      ],
      "drag": 1.5,
-     "size": 0.25,
-     "size_end": 0.05,
+     "size": 0.5,
+     "size_end": 0.1,
      "space": "world",
      "layer": 9,
      "colors": [
@@ -36084,6 +36761,12 @@
      }
     },
     "sindri.particles": {
+     "blend": "add",
+     "size_spread": 0.5,
+     "trail": 0.04,
+     "turbulence": 0.7,
+     "turbulence_scale": 1.3,
+     "turbulence_speed": 0.5,
      "playing": false,
      "texture": "textures/speck-spark.png",
      "rate": 0,
@@ -36104,8 +36787,8 @@
       -4
      ],
      "drag": 1.5,
-     "size": 0.25,
-     "size_end": 0.05,
+     "size": 0.5,
+     "size_end": 0.1,
      "space": "world",
      "layer": 9,
      "colors": [
@@ -36216,6 +36899,9 @@
      "shadows": false
     },
     "sindri.particles": {
+     "size_spread": 0.5,
+     "turbulence": 0.3,
+     "turbulence_scale": 3,
      "playing": true,
      "texture": "textures/speck-puff.png",
      "rate": 11,
@@ -36352,6 +37038,12 @@
      }
     },
     "sindri.particles": {
+     "blend": "add",
+     "size_spread": 0.5,
+     "trail": 0.04,
+     "turbulence": 0.7,
+     "turbulence_scale": 1.3,
+     "turbulence_speed": 0.5,
      "playing": false,
      "texture": "textures/speck-spark.png",
      "rate": 0,
@@ -36372,8 +37064,8 @@
       -4
      ],
      "drag": 1.5,
-     "size": 0.25,
-     "size_end": 0.05,
+     "size": 0.5,
+     "size_end": 0.1,
      "space": "world",
      "layer": 9,
      "colors": [
@@ -36493,6 +37185,12 @@
      }
     },
     "sindri.particles": {
+     "blend": "add",
+     "size_spread": 0.5,
+     "trail": 0.04,
+     "turbulence": 0.7,
+     "turbulence_scale": 1.3,
+     "turbulence_speed": 0.5,
      "playing": false,
      "texture": "textures/speck-spark.png",
      "rate": 0,
@@ -36513,8 +37211,8 @@
       -4
      ],
      "drag": 1.5,
-     "size": 0.25,
-     "size_end": 0.05,
+     "size": 0.5,
+     "size_end": 0.1,
      "space": "world",
      "layer": 9,
      "colors": [
@@ -36634,6 +37332,12 @@
      }
     },
     "sindri.particles": {
+     "blend": "add",
+     "size_spread": 0.5,
+     "trail": 0.04,
+     "turbulence": 0.7,
+     "turbulence_scale": 1.3,
+     "turbulence_speed": 0.5,
      "playing": false,
      "texture": "textures/speck-spark.png",
      "rate": 0,
@@ -36654,8 +37358,8 @@
       -4
      ],
      "drag": 1.5,
-     "size": 0.25,
-     "size_end": 0.05,
+     "size": 0.5,
+     "size_end": 0.1,
      "space": "world",
      "layer": 9,
      "colors": [
@@ -36775,6 +37479,12 @@
      }
     },
     "sindri.particles": {
+     "blend": "add",
+     "size_spread": 0.5,
+     "trail": 0.04,
+     "turbulence": 0.7,
+     "turbulence_scale": 1.3,
+     "turbulence_speed": 0.5,
      "playing": false,
      "texture": "textures/speck-spark.png",
      "rate": 0,
@@ -36795,8 +37505,8 @@
       -4
      ],
      "drag": 1.5,
-     "size": 0.25,
-     "size_end": 0.05,
+     "size": 0.5,
+     "size_end": 0.1,
      "space": "world",
      "layer": 9,
      "colors": [
@@ -36916,6 +37626,12 @@
      }
     },
     "sindri.particles": {
+     "blend": "add",
+     "size_spread": 0.5,
+     "trail": 0.04,
+     "turbulence": 0.7,
+     "turbulence_scale": 1.3,
+     "turbulence_speed": 0.5,
      "playing": false,
      "texture": "textures/speck-spark.png",
      "rate": 0,
@@ -36936,8 +37652,8 @@
       -4
      ],
      "drag": 1.5,
-     "size": 0.25,
-     "size_end": 0.05,
+     "size": 0.5,
+     "size_end": 0.1,
      "space": "world",
      "layer": 9,
      "colors": [
@@ -37057,6 +37773,12 @@
      }
     },
     "sindri.particles": {
+     "blend": "add",
+     "size_spread": 0.5,
+     "trail": 0.04,
+     "turbulence": 0.7,
+     "turbulence_scale": 1.3,
+     "turbulence_speed": 0.5,
      "playing": false,
      "texture": "textures/speck-spark.png",
      "rate": 0,
@@ -37077,8 +37799,8 @@
       -4
      ],
      "drag": 1.5,
-     "size": 0.25,
-     "size_end": 0.05,
+     "size": 0.5,
+     "size_end": 0.1,
      "space": "world",
      "layer": 9,
      "colors": [

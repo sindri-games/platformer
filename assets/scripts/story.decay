@@ -360,6 +360,8 @@ const LOOKS: number = 14.2;
 const LIES_X: number = 4.6;
 const LIES_Y: number = -8.9;
 const AS_BIG: number = 0.67;
+// How far right of its middle the peak of it is, in widths of it: `slides.wgsl`.
+const PEAK: number = 0.144;
 
 // The top of the watch, from where it can all be seen. The mountain gets up,
 // once, and the hare goes over the edge into the north.
@@ -420,10 +422,36 @@ script Finale {
         gets_up(t, mountain);
         if t > 16.0 && t < 21.2 {
             Run.shake = max(Run.shake, 0.22);
-            Effects.emit(mountain, 3.0);
         }
+        goes_off(slides, mountain);
         goes_under(t, dt);
         beside(t, dt);
+    }
+
+    // The powder behind each slab that goes, and what they throw up at the foot of it.
+    fn goes_off(slides: number, mountain: Entity) {
+        if slides <= 0.0 || slides > 4.4 { return; }
+        let size = mountain.transform.scale.x;
+        let from = mountain.transform.position;
+        for name in ["slide-powder", "slide-bits"] {
+            let it = World.find(name);
+            for i in 0..7 {
+                // As `slides.wgsl` has it: the ends of it first, and the peak last.
+                let across = Random.range(-1.0, 1.0);
+                let going = slides - max(0.0, (1.0 - abs(across * 0.5 - PEAK) * 1.7) * 1.3) - 0.2;
+                let down = going * going * 12.0;
+                if going < 0.0 || down > 20.0 { continue; }
+                it.transform.position.x = from.x + across * 19.0 * size;
+                it.transform.position.y = from.y + (8.0 - abs(across - PEAK * 2.0) * 9.0 - down) * size;
+                Effects.emit(it, 1.0);
+            }
+        }
+        if slides > 0.9 && slides < 3.4 {
+            let rolls = World.find("slide-rolls");
+            rolls.transform.position.x = from.x;
+            rolls.transform.position.y = from.y - 11.0 * size;
+            Effects.emit(rolls, 1.0);
+        }
     }
 
     // It has been lying there all along, as big as it is and where it is: the peak of

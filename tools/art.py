@@ -13,6 +13,7 @@ import dog
 import foes
 import gates
 import quilt
+import specks
 import stoker
 from pixels import (TILE, blank, depth_in, ellipse, folded, line, outline, paste, picture, put, ramp, rect, rgb, save,
                     smooth_noise, stones, strip)
@@ -945,19 +946,10 @@ def small_things():
     return strip(cells)
 
 
-def speck(kind):
+def dot():
+    """A flake too small to have a shape."""
     image = blank(8, 8)
-    if kind == "spark":
-        ellipse(image, 4, 4, 2, 2, (255, 255, 255))
-    elif kind == "flake":
-        for i in range(1, 7):
-            put(image, i, 3, (255, 255, 255))
-            put(image, 3, i, (255, 255, 255))
-    elif kind == "shard":
-        for y in range(7):
-            rect(image, 4 - (y + 1) // 2, y, max(1, (y + 1) // 2 + 1), 1, (255, 255, 255))
-    else:
-        ellipse(image, 4, 4, 3.6, 3.6, (255, 255, 255))
+    ellipse(image, 4, 4, 3.6, 3.6, (255, 255, 255))
     return image
 
 
@@ -1247,8 +1239,9 @@ def everything(levels, fonts):
     rng = np.random.default_rng(12)
     out["pine"] = pine(76, ["1c2550", "2c3a70", "d3e2f8"], rng)
     out["white"] = np.full((4, 4, 4), 255, dtype=np.uint8)
-    for kind in ("spark", "flake", "shard", "puff"):
-        out[f"speck-{kind}"] = speck(kind)
+    out["speck-puff"], out["speck-spark"] = dot(), specks.spark()
+    for kind, (picture, names) in specks.SHEETS.items():
+        sheet(f"speck-{kind}", picture(), names)
     out["plate"] = plate()
     out["disc"], out["knob"] = disc(48, 110), disc(20, 190)
     sheet("gifts", strip([gift(kind) for kind in GIFT_PICTURES if kind not in ALONE]), [kind for kind in GIFT_PICTURES if kind not in ALONE])

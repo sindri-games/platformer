@@ -169,6 +169,10 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | snow-small | 96×96 | 5 × 1: stand-0 to 1, wave-0 to 1, lean-0 | frames | The Last Hearth, Lamp Road | **by hand**  |
 | snowman | 96×96 | 20 × 3: 60 of them, named in assets/textures | frames | Lamp Road, Bell Wood, Hearthwick | **by hand**  |
 | snuffer | 26×44 | 4 × 1: hang-0, aim-0, clap-0, down-0 | frames | Lamp Road, The Harbour | **by hand**  |
+| speck-billow | 64×64 | 7 × 1: at-0 to 6 | shape | The Last Hearth, Bell Wood, The Long Watch | tinted by what lets it go |
+| speck-cloud | 24×24 | 7 × 1: at-0 to 6 | shape | every area | tinted by what lets it go |
+| speck-crumb | 6×6 | 4 × 1: bit-0 to 3 | shape | every area | tinted by what lets it go |
+| speck-shard | 8×8 | 4 × 1: bit-0 to 3 | shape | every area | tinted by what lets it go |
 | spirit | 24×28 | 4 × 1: burn-0 to 3 | frames | every area | **by hand**  |
 | stoker | 128×96 | 16 × 6: 96 of them, named in assets/textures | frames | Cold Works, The Last Hearth | **by hand**  |
 | swing-lamp | 28×34 | 2 × 1: dead, lit | frames | Long Drip, Bell Wood, Hearthwick, The Gorge | **by hand**  |
@@ -834,10 +838,8 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | slab | 48×14 | 1 | size | Cold Works, Lamp Road, Hearthwick, Undercroft | **by hand**  |
 | snow-lump | 32×32 | 1 | frames | Lamp Road |  |
 | snow-wall | 32×112 | 1 | frames | Lamp Road |  |
-| speck-flake | 8×8 | 1 | shape |  | tinted by what lets it go |
 | speck-puff | 8×8 | 1 | shape | every area | tinted by what lets it go |
-| speck-shard | 8×8 | 1 | shape | every area | tinted by what lets it go |
-| speck-spark | 8×8 | 1 | shape | every area | tinted by what lets it go |
+| speck-spark | 12×12 | 1 | shape | every area | tinted by what lets it go |
 | stalk-10.0 | 32×160 | 1 | frames | Buried Wood | **by hand**  |
 | stalk-11.0 | 32×176 | 1 | frames | Buried Wood | **by hand**  |
 | stalk-14.0 | 32×224 | 1 | frames | Buried Wood | **by hand**  |
