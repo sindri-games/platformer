@@ -772,6 +772,221 @@ def den(rng, w, h):
     return image
 
 
+def hoist(rng, w, h):
+    """Every ladder there was in forty houses, one tied to the end of the next. None of them reach."""
+    image = plaster(rng, w, h, ("232238", "2d2c47", "393856", "484668"))
+    for i, (x, top, low, lean) in enumerate(((112, 330, h - 60, 14), (176, 470, h - 60, -10), (258, 210, h - 60, 12), (318, 400, h - 60, -16), (366, 560, h - 60, 8))):
+        wood = rgb(("6b5564", "7a5f5c", "5b5a78", "80684f", "655a70")[i])
+        for y in range(top, low):
+            t = (y - top) / (low - top)
+            at = int(x + lean * (1 - t) * 2 + math.sin((y // 104) * 2.3 + i) * 5)
+            rect(image, at, y, 3, 1, wood)
+            rect(image, at + 20, y, 3, 1, wood)
+            if y % 13 == 0:
+                rect(image, at, y, 22, 3, wood)
+            if y % 104 < 7:
+                rect(image, at - 2, y, 7, 1, rgb("b39b7d"))
+                rect(image, at + 18, y, 7, 1, rgb("b39b7d"))
+    for y in range(70, 190):  # the light they left by
+        half = int(60 + (y - 70) * 0.7)
+        if (y // 2) % 2:
+            for x in range(150 - half // 4, 150 + half, 3):
+                put(image, x, y, rgb("55537c"))
+    return image
+
+
+def numbers(rng, w, h):
+    """The number off every door, so that everybody could find theirs."""
+    image = plaster(rng, w, h, ("2f2a22", "3d362a", "4d4434", "62573f"))
+    glyph = ("111101101101111", "010110010010111", "111001111100111", "111001011001111", "101101111001001", "111100111001111", "111100111101111", "111001010010010", "111101111101111", "111101111001111")
+    for i in range(40):
+        x, y = 56 + (i % 10) * 28, 82 + (i // 10) * 22
+        rect(image, x, y, 22, 17, rgb(("4a6178", "7b4c45", "6e7047", "8a7d63")[(i * 7 + i // 10) % 4]))
+        rect(image, x, y, 22, 1, rgb("b3a683"))
+        for k, digit in enumerate(str(i + 1)):
+            for j, on in enumerate(glyph[int(digit)]):
+                if on == "1":
+                    rect(image, x + (4 if i > 8 else 8) + k * 8 + j % 3 * 2, y + 4 + j // 3 * 2, 2, 2, rgb("d9cfae"))
+    return image
+
+
+def washing(rng, w, h):
+    """They went on washing the sheets."""
+    image = plaster(rng, w, h, ("1f3440", "28434f", "345561", "456b75"))
+    for x in range(20, w, 184):  # vaults
+        for t in range(200):
+            a = math.pi * t / 199
+            ellipse(image, int(x + 92 - math.cos(a) * 86), int(132 - math.sin(a) * 74), 3, 3, rgb("20313d"))
+        rect(image, x - 6, 130, 12, h - 190, rgb("20313d"))
+        rect(image, x - 6, 130, 2, h - 190, rgb("587c84"))
+    for k, (x0, x1, y) in enumerate(((60, 440, 76), (420, 900, 92))):
+        for x in range(x0, x1):
+            t = (x - x0) / (x1 - x0)
+            put(image, x, int(y + math.sin(math.pi * t) * 16), rgb("a99f8a"))
+        for i in range((x1 - x0) // 62):
+            x = x0 + 14 + i * 62
+            t = (x + 24 - x0) / (x1 - x0)
+            top = int(y + math.sin(math.pi * t) * 16)
+            for c in range(48):
+                deep = 74 + (i * 29 + k * 11) % 40 + int(math.sin(c * 0.4) * 3)
+                shade = rgb(("7f9aa0", "6d888f", "90a8aa")[(c // 6 + i) % 3])
+                rect(image, x + c, top, 1, deep, shade)
+            rect(image, x, top + 60, 48, 3, rgb(("8e5a5a", "5d6d96", "8b8455", "7b5f84")[(i + k) % 4]))
+    return image
+
+
+def handprints(rng, w, h):
+    """Whoever could climb put a hand to the wall first."""
+    image = plaster(rng, w, h, ("38231f", "4a2e27", "5f3b30", "7a4d3b"))
+    for i in range(34):
+        x, y = 62 + (i % 9) * 23 + (i // 9) * 7 + int(rng.random() * 6), 66 + (i // 9) * 27 + int(rng.random() * 7)
+        ash = rgb(("1c1518", "c8b59b", "271b1d")[i % 3])
+        size = 1 if i % 5 else 0
+        ellipse(image, x, y, 4 + size, 4 + size, ash)
+        for k in range(4):
+            rect(image, x - 5 + k * 3, y - 10 - size - (k in (1, 2)) * 2, 2, 8, ash)
+        line(image, x + 4, y + 1, x + 9, y - 3, ash, 2)
+    return image
+
+
+def dormitory(rng, w, h):
+    """Where it hung, before they needed it: the pegs, and what is paler."""
+    image = plaster(rng, w, h, ("2c2142", "392b53", "493968", "5e4b80"))
+    for x in range(48, w - 40, 128):  # ribs
+        for y in range(52, h - 48):
+            rect(image, x, y, 11, 1, rgb("251c39"))
+            put(image, x, y, rgb("6b588c"))
+    x0, y0, a, b = 288, 84, 416, 140
+    for i in range(a // 26):
+        for j in range(b // 28):
+            x, y = x0 + i * 26, y0 + j * 28 + int(math.sin(i * 0.9) * 3)
+            c = ("5d4c7d", "66517f", "574d86", "6b5578", "524a78")[(i * 3 + j * 5 + i * j) % 5]
+            rect(image, x + 1, y + 1, 24, 26, rgb(c))
+            for k in range(2, 24, 5):
+                put(image, x + k, y + 1, rgb("9683ab"))
+                put(image, x + 1, y + k, rgb("9683ab"))
+            if (i + j * 2) % 4 == 0:
+                for k in range(8):
+                    rect(image, x + 13 - k, y + 6 + k, 2 * k + 1, 1, rgb("75608f"))
+    rect(image, x0 - 14, y0 - 9, a + 28, 4, rgb("8b6f62"))
+    for i in range(20):
+        rect(image, x0 + i * 21, y0 - 6, 3, 8, rgb("c0a283"))
+    return image
+
+
+def supper(rng, w, h):
+    """There are no windows down here, so somebody painted some."""
+    image = plaster(rng, w, h, ("2c3324", "39432e", "4a5739", "61704a"))
+    for i, x in enumerate(range(92, w - 120, 112)):
+        rect(image, x - 5, 62, 84, 96, rgb("8a6a48"))
+        rect(image, x, 67, 74, 86, rgb("9fc0b8" if i % 2 else "a9c3a0"))
+        rect(image, x, 124, 74, 29, rgb("7e9a55"))
+        if i % 3 == 0:
+            ellipse(image, x + 52, 84, 10, 10, rgb("e3c56c"))
+            for k in range(8):
+                a = k * math.pi / 4
+                line(image, x + 52 + math.cos(a) * 13, 84 + math.sin(a) * 13, x + 52 + math.cos(a) * 18, 84 + math.sin(a) * 18, rgb("e3c56c"), 1)
+        elif i % 3 == 1:
+            rect(image, x + 14, 108, 26, 20, rgb("b06a4e"))
+            for k in range(14):
+                rect(image, x + 13 + k, 108 - k, 28 - 2 * k, 1, rgb("7a4540"))
+        else:
+            rect(image, x + 34, 104, 5, 26, rgb("6d4f38"))
+            ellipse(image, x + 36, 96, 17, 14, rgb("5f8a4e"))
+        for k in range(6):
+            rect(image, x + 6 + k * 12, 132 + k % 2 * 6, 3, 3, rgb(("d98a70", "e2d288", "c7a0c0")[k % 3]))
+        rect(image, x + 36, 67, 3, 86, rgb("8a6a48"))
+        rect(image, x, 108, 74, 3, rgb("8a6a48"))
+    return image
+
+
+def footings(rng, w, h):
+    """What the village stands on, from under it. Each let a lamp down."""
+    image = plaster(rng, w, h, ("202b45", "2a3856", "36476a", "475b82"))
+    for i, x in enumerate(range(70, w - 60, 118)):
+        deep = 250 + (i * 53) % 90 if x > 500 else 120 + (i * 41) % 80
+        brick = ("6b4a55", "57566f", "7a6257")[i % 3]
+        rect(image, x, 0, 74, deep, rgb(brick))
+        for y in range(4, deep, 9):
+            rect(image, x, y, 74, 1, rgb("2a2c42"))
+            for k in range((y // 9) % 2 * 9, 74, 18):
+                rect(image, x + k, y, 1, 9, rgb("2a2c42"))
+        rect(image, x - 5, deep, 84, 8, rgb("7f6a5d"))
+        rect(image, x + 36, deep + 8, 1, 44 + i % 3 * 16, rgb("a9977c"))
+        y = deep + 52 + i % 3 * 16
+        rect(image, x + 31, y, 11, 14, rgb("2a2c42"))
+        rect(image, x + 33, y + 3, 7, 8, rgb("667ba3"))
+    return image
+
+
+def cistern(rng, w, h):
+    """They told the children that it was a lake."""
+    image = plaster(rng, w, h, ("143a42", "1b4a52", "245d63", "327478"))
+    for y, c in ((128, "5f9d98"), (134, "2b696d"), (206, "4a8784")):
+        for x in range(w):
+            rect(image, x, y + int(math.sin(x * 0.06) * 2), 1, 2, rgb(c))
+    for i in range(11):  # and painted who lived in it
+        x, y, r = 90 + i * 78 + (i * 31) % 22, 166 + (i * 47) % 100, 13 + (i * 5) % 12
+        c = rgb(("b98f5f", "a8685a", "8fb3a0", "c0b27a")[i % 4])
+        ellipse(image, x, y, r, r // 2 + 1, c)
+        for k in range(r // 2 + 3):
+            rect(image, x + r - 2 + k, y - k, 1, 2 * k + 1, c)
+        rect(image, x - r // 2, y - 2, 3, 3, rgb("143a42"))
+    return image
+
+
+def ashes(rng, w, h):
+    """Forty fires, carried down. It says whose."""
+    image = plaster(rng, w, h, ("29282d", "363439", "464348", "5a565a"))
+    for i, x in enumerate(range(64, w - 60, 34)):
+        top = h - 132 + (i * 23) % 26
+        for y in range(top, h - 48):
+            half = int(3 + (y - top) * 0.21)
+            for k in range(-half, half + 1):
+                if (k * 7 + y * 3) % 5:
+                    put(image, x + k + int(math.sin(y * 0.09 + i) * 3), y, rgb("1e1c21"))
+        rect(image, x - 6, top - 22, 13, 13, rgb("5a565a"))
+        rect(image, x - 4, top - 14, 9, 1, rgb("c3bdb2"))
+        rect(image, x - 4, top - 18, 5, 1, rgb("c3bdb2"))
+    return image
+
+
+def buckets(rng, w, h):
+    """The hooks they hung on, and one went round and round."""
+    image = plaster(rng, w, h, ("2f2620", "3e322a", "504135", "685545"))
+    cx, cy = w // 2, 148
+    line(image, cx, 0, cx, cy, rgb("9a866b"), 2)
+    wheel(image, cx, cy, 58, 46, "7a5e48", "31261f")
+    for i in range(9):
+        a = i * 2 * math.pi / 9
+        x, y = int(cx + math.cos(a) * 74), int(cy + math.sin(a) * 74)
+        rect(image, x - 8, y, 17, 3, rgb("a0a4a8"))
+        for k in range(14):
+            half = 8 - k // 4
+            rect(image, x - half, y + 3 + k, half * 2 + 1, 1, rgb("6c7078"))
+        line(image, x - 7, y, x, y - 9, rgb("a0a4a8"), 1)
+        line(image, x + 7, y, x, y - 9, rgb("a0a4a8"), 1)
+    return image
+
+
+def ember(rng, w, h):
+    """One of them is still warm."""
+    image = plaster(rng, w, h, ("3a1d22", "512729", "6e3530", "93503c"))
+    cx, cy = w // 2, h - 74
+    ys, xs = np.mgrid[0:h, 0:w]
+    far = np.hypot(xs - cx, (ys - cy) * 1.15)
+    for r, c in ((118, "7b3b33"), (86, "95503c"), (56, "b56c46"), (30, "d89655")):
+        ring = (far < r) & ((far < r - 8) | ((xs + ys) % 2 == 0))
+        image[ring, :3] = rgb(c)[:3]
+    for i in range(14):  # they stood close
+        a = math.pi * (1.02 + i * 0.96 / 13)
+        x, y = int(cx + math.cos(a) * 96), int(cy + math.sin(a) * 84)
+        ellipse(image, x, y - 6, 4, 4, rgb("3a1d22"))
+        for k in range(16):
+            rect(image, x - 3 - k // 5, y - 2 + k, 7 + k // 5 * 2, 1, rgb("3a1d22"))
+    return image
+
+
 ROOMS = {  # how it is painted, and its rim: shade, stone, light; and what the floor is laid with
     "store": (store, ("4a4862", "8e8ca8", "d3d2e2"), 26),
     "low": (low, ("4a3b3d", "8a6f62", "c4a48c"), 17),
@@ -803,6 +1018,17 @@ ROOMS = {  # how it is painted, and its rim: shade, stone, light; and what the f
     "ringer": (ringer, ("4e2d32", "a86c62", "f0bfa8"), 21),
     "cracked": (cracked, ("2b3a38", "6f8c7d", "cbe3cc"), 25),
     "den": (den, ("45312a", "9c7657", "edc894"), 14),
+    "hoist": (hoist, ("2b2a42", "706d9a", "c5c2e6"), 23),
+    "numbers": (numbers, ("3a3328", "8d7c58", "e6d5a4"), 18),
+    "washing": (washing, ("223a45", "5f8f9a", "c2e2e2"), 27),
+    "hands": (handprints, ("432b25", "a26a50", "efbd9a"), 17),
+    "dormitory": (dormitory, ("32264a", "8168a8", "d6c2f0"), 24),
+    "supper": (supper, ("323b28", "7f915c", "dde8b0"), 20),
+    "footings": (footings, ("26334f", "6079a6", "bdd0f0"), 26),
+    "cistern": (cistern, ("17404a", "45918f", "b0e8dc"), 22),
+    "ashes": (ashes, ("302e33", "7d777c", "d3cdd0"), 16),
+    "buckets": (buckets, ("382c25", "8a6f59", "e0c5a4"), 20),
+    "ember": (ember, ("47242a", "b0603f", "ffc887"), 15),
 }
 
 
