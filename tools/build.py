@@ -49,7 +49,7 @@ BORDERS = {"panel": [6, 6, 6, 6], "ice": [6, 6, 6, 6], "old-ice": [6, 6, 6, 6], 
 
 def grid(name, names):
     """How many frames across, and down."""
-    rows = 3 if name in ("hare", "dog", "snowman") else 4 if name == "wearer" else 6 if name in ("quilt", "stoker", "school-coat", "school-reach") else len(names) // 16 if name == "map" else 1
+    rows = 3 if name in ("hare", "dog", "snowman", "palm") else 4 if name == "wearer" else 6 if name in ("quilt", "stoker", "school-coat", "school-reach") else len(names) // 16 if name == "map" else 1
     return len(names) // rows, rows
 
 

@@ -84,7 +84,7 @@ is stood on is always the edge of the tile, so nothing should look solid above i
 
 ## `rooms/`: a room, painted as a whole
 
-What there is left to paint, and in which order: [ROOMS.md](ROOMS.md).
+How they were made, and what there is left to paint: [ROOMS.md](ROOMS.md).
 
 `rooms/AREA-KIND-back.png` and `rooms/AREA-KIND-front.png` go in place of what
 `tools/cellars.py` draws for that room, at the same size: 16 pixels to a tile, with
@@ -140,3 +140,9 @@ address for the game, and the game opens over it. Its drawings in `site/home/art
 are copied from the game's by `tools/build.py`, so they are changed by changing
 those. The short films, their stills and the trailer beside it were taken from the
 game being played, and are not made by the build: new ones are filmed again.
+
+## `hand/`: the people in the hand
+
+`hand/PLACE-held.png` and `hand/PLACE-known.png`, 58×68, are one of the twenty-one the hand under
+the mountain is made of: how they hold on, and who they were. The places are in `tools/people.py`, and
+`python3 tools/people.py hand.png` shows the whole hand. Who is not painted is one of the others.

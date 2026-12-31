@@ -133,7 +133,8 @@ What is decided and not built yet, and the rules for it, is in `docs/plans.md`.
   first that is seen of the White. It is not warmed, it is known again. The hand
   they make (`assets/scripts/palm.decay`) has no picture of its own: it is 21 people, put
   where they go from the wrist out by `put`, and whatever it does is only where the wrist is, how it is
-  turned and how far the fingers are apart and shut. `tests/the_white.rs` plays it through.
+  turned and how far the fingers are apart and shut. Who they are is
+  `tools/people.py` and `art/hand/`, which has the same places: change both together. `tests/the_white.rs` plays it through.
 - Between two kinds of place there is a stretch that is neither, laid across the
   border: `meets` in `levels/`, said on both sides. It goes from all of one to all
   of the other, half and half at the way through, in one pattern. A way up or
