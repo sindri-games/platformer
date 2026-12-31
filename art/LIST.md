@@ -271,7 +271,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-old-nets | 48×20 | 1 | frames | Icebound Mill, Lake Bed, The Harbour | **by hand**  |
 | prop-oven | 76×76 | 1 | frames | Hearthwick | **by hand** the fire is put in its mouth |
 | prop-own-ember | 44×44 | 1 | frames | The Core | **by hand**  |
-| prop-pegs | 72×14 | 1 | frames | Cold Works, Schoolhouse |  |
+| prop-pegs | 72×14 | 1 | frames | Cold Works |  |
 | prop-pine-dead | 144×126 | 1 | frames | The Last Hearth, Keeper's House, Lamp Road, Hearthwick, 2 more | **by hand**  |
 | prop-pine-felled | 146×36 | 1 | frames | First Frost | **by hand**  |
 | prop-pine-felled-bare | 146×36 | 1 | frames | Where It Lay |  |
@@ -282,7 +282,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-pipes-0 | 240×72 | 1 | shape |  |  |
 | prop-pipes-1 | 240×72 | 1 | shape |  |  |
 | prop-plank-posts | 48×120 | 1 | frames | Icebound Mill, Still Water | **by hand**  |
-| prop-pots | 56×38 | 1 | frames | Cold Works, Keeper's House | **by hand**  |
+| prop-pots | 56×38 | 1 | frames | Keeper's House | **by hand**  |
 | prop-preserves | 40×32 | 1 | frames | The Crossing, Keeper's House, Undercroft | **by hand**  |
 | prop-register | 26×34 | 1 | frames | Cold Works, Schoolhouse, The Harbour |  |
 | prop-road-fir | 161×240 | 1 | frames | Lamp Road | **by hand**  |
@@ -296,7 +296,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-scratches-bare | 20×60 | 1 | frames | Undercroft | **by hand**  |
 | prop-shared-pot | 34×18 | 1 | frames | Undercroft | **by hand**  |
 | prop-shed-lock | 128×63 | 1 | frames | The Core | **by hand**  |
-| prop-shelves | 58×60 | 1 | frames | Glass Hollow, Cold Works, Lamp Road, Bell Wood, 2 more | **by hand**  |
+| prop-shelves | 58×60 | 1 | frames | Cold Works, Lamp Road, Bell Wood, Hearthwick, 1 more | **by hand**  |
 | prop-signpost | 48×52 | 1 | frames | First Frost, The Crossing, Icebound Mill, The Last Hearth, 6 more | **by hand**  |
 | prop-signpost-bare | 48×52 | 1 | frames | Where It Lay | **by hand**  |
 | prop-silt-boat | 85×27 | 1 | frames | Lake Bed | **by hand**  |
@@ -634,6 +634,8 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | room-bells-cracked-front | 368×224 | 1 | frames | Bell Wood |  |
 | room-bells-den-back | 368×176 | 1 | frames | Bell Wood |  |
 | room-bells-den-front | 368×176 | 1 | frames | Bell Wood |  |
+| room-bells-owls-back | 176×112 | 1 | frames | Bell Wood |  |
+| room-bells-owls-front | 240×176 | 1 | frames | Bell Wood |  |
 | room-bells-ringer-back | 368×384 | 1 | frames | Bell Wood |  |
 | room-bells-ringer-front | 368×384 | 1 | frames | Bell Wood |  |
 | room-bells-ropes-back | 368×400 | 1 | frames | Bell Wood |  |
@@ -650,16 +652,38 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | room-frost-turns-front | 352×192 | 1 | frames | First Frost |  |
 | room-frost-underfoot-back | 368×192 | 1 | frames | First Frost |  |
 | room-frost-underfoot-front | 368×192 | 1 | frames | First Frost |  |
+| room-harbour-bedside-back | 304×304 | 1 | frames | The Harbour |  |
+| room-harbour-bedside-front | 368×368 | 1 | frames | The Harbour |  |
+| room-harbour-coal-back | 304×288 | 1 | frames | The Harbour |  |
+| room-harbour-coal-front | 368×352 | 1 | frames | The Harbour |  |
 | room-harbour-knots-back | 192×512 | 1 | frames | The Harbour |  |
 | room-harbour-knots-front | 192×512 | 1 | frames | The Harbour |  |
+| room-harbour-light-back | 144×160 | 1 | frames | The Harbour |  |
+| room-harbour-light-front | 208×224 | 1 | frames | The Harbour |  |
+| room-harbour-lists-back | 352×128 | 1 | frames | The Harbour |  |
+| room-harbour-lists-front | 416×192 | 1 | frames | The Harbour |  |
+| room-harbour-loft-back | 352×128 | 1 | frames | The Harbour |  |
+| room-harbour-loft-front | 416×192 | 1 | frames | The Harbour |  |
 | room-harbour-marks-back | 656×288 | 1 | frames | The Harbour |  |
 | room-harbour-marks-front | 656×288 | 1 | frames | The Harbour |  |
+| room-harbour-nets-back | 352×144 | 1 | frames | The Harbour |  |
+| room-harbour-nets-front | 416×208 | 1 | frames | The Harbour |  |
+| room-harbour-register-back | 304×304 | 1 | frames | The Harbour |  |
+| room-harbour-register-front | 368×368 | 1 | frames | The Harbour |  |
 | room-harbour-thirty-back | 528×336 | 1 | frames | The Harbour |  |
 | room-harbour-thirty-front | 528×336 | 1 | frames | The Harbour |  |
 | room-hollow-blocks-back | 352×192 | 1 | frames | Glass Hollow |  |
 | room-hollow-blocks-front | 352×192 | 1 | frames | Glass Hollow |  |
 | room-hollow-glass-back | 464×208 | 1 | frames | Glass Hollow |  |
 | room-hollow-glass-front | 464×208 | 1 | frames | Glass Hollow |  |
+| room-keeper-beds-back | 704×144 | 1 | frames | Keeper's House |  |
+| room-keeper-beds-front | 768×208 | 1 | frames | Keeper's House |  |
+| room-keeper-cradle-back | 704×240 | 1 | frames | Keeper's House |  |
+| room-keeper-cradle-front | 768×304 | 1 | frames | Keeper's House |  |
+| room-keeper-hearth-back | 704×144 | 1 | frames | Keeper's House |  |
+| room-keeper-hearth-front | 768×208 | 1 | frames | Keeper's House |  |
+| room-keeper-lamps-back | 704×144 | 1 | frames | Keeper's House |  |
+| room-keeper-lamps-front | 768×208 | 1 | frames | Keeper's House |  |
 | room-lakebed-afloat-back | 320×192 | 1 | frames | Lake Bed |  |
 | room-lakebed-afloat-front | 320×192 | 1 | frames | Lake Bed |  |
 | room-mill-sacks-back | 384×176 | 1 | frames | Icebound Mill |  |
@@ -688,6 +712,18 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | room-road-well-front | 432×400 | 1 | frames | Lamp Road |  |
 | room-road-wicks-back | 400×240 | 1 | frames | Lamp Road |  |
 | room-road-wicks-front | 400×240 | 1 | frames | Lamp Road |  |
+| room-school-coats-back | 192×96 | 1 | frames | Schoolhouse |  |
+| room-school-coats-front | 256×160 | 1 | frames | Schoolhouse |  |
+| room-school-landing-back | 192×224 | 1 | frames | Schoolhouse |  |
+| room-school-landing-front | 256×288 | 1 | frames | Schoolhouse |  |
+| room-school-lessons-back | 544×192 | 1 | frames | Schoolhouse |  |
+| room-school-lessons-front | 608×256 | 1 | frames | Schoolhouse |  |
+| room-school-loft-back | 224×128 | 1 | frames | Schoolhouse |  |
+| room-school-loft-front | 288×192 | 1 | frames | Schoolhouse |  |
+| room-school-teacher-back | 192×192 | 1 | frames | Schoolhouse |  |
+| room-school-teacher-front | 256×256 | 1 | frames | Schoolhouse |  |
+| room-school-upstairs-back | 368×128 | 1 | frames | Schoolhouse |  |
+| room-school-upstairs-front | 432×192 | 1 | frames | Schoolhouse |  |
 | room-undercroft-ashes-back | 320×304 | 1 | frames | Undercroft |  |
 | room-undercroft-ashes-front | 320×304 | 1 | frames | Undercroft |  |
 | room-undercroft-buckets-back | 352×352 | 1 | frames | Undercroft |  |

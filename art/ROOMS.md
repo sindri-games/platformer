@@ -1,5 +1,7 @@
 # Rooms to paint
 
+**Everything on it is painted.** What comes next will be added here, with boxes that are not ticked.
+
 This is the only list there is. Whatever was said in an earlier brief is in here, or is done.
 
 **How to go about it.** Start from the latest `main`, on the branch `codex/rooms` (if that has been
