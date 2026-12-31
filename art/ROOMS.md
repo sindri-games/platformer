@@ -83,14 +83,14 @@ windows is right here. The four floors lie on top of each other, so the beams be
 
 It stands above the snow, so night at the windows is right.
 
-- [ ] `school-coats` 192x96. Pegs for the smallest at the height of a hare.
-- [ ] `school-landing` 192x224. The stairs up. Heights of children marked on the wall.
-- [ ] `school-lessons` 544x192. The classroom. A very large map of the valley. The game hangs the
+- [x] `school-coats` 192x96. Pegs for the smallest at the height of a hare.
+- [x] `school-landing` 192x224. The stairs up. Heights of children marked on the wall.
+- [x] `school-lessons` 544x192. The classroom. A very large map of the valley. The game hangs the
   blackboard on the right half: leave room.
-- [ ] `school-teacher` 192x192. Her room. Pressed flowers in frames.
-- [ ] `school-loft` 224x128. Where the scenery from the winter play was put: a big paper moon and paper
+- [x] `school-teacher` 192x192. Her room. Pressed flowers in frames.
+- [x] `school-loft` 224x128. Where the scenery from the winter play was put: a big paper moon and paper
   trees.
-- [ ] `school-upstairs` 368x128. The upper classroom. A paper chain, half fallen down.
+- [x] `school-upstairs` 368x128. The upper classroom. A paper chain, half fallen down.
 
 ### The Bell Wood (`bells`)
 
