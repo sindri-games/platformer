@@ -84,6 +84,8 @@ is stood on is always the edge of the tile, so nothing should look solid above i
 
 ## `rooms/`: a room, painted as a whole
 
+What there is left to paint, and in which order: [ROOMS.md](ROOMS.md).
+
 `rooms/AREA-KIND-back.png` and `rooms/AREA-KIND-front.png` go in place of what
 `tools/cellars.py` draws for that room, at the same size: 16 pixels to a tile, with
 three tiles of the ground round it on every side. After a build the drawn ones are
