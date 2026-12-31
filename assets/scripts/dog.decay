@@ -92,6 +92,9 @@ script Dog {
             Yard.part = 2.0;
             Yard.warm = FREE_AT;
             Post.on(World.find("dog-post")).snapped();
+            song_soon(14.0);
+        } else {
+            song_soon(19.0);
         }
         show();
     }

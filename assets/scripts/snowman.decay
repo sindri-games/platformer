@@ -111,6 +111,8 @@ script Snowman {
         if Save.flag("warmed_snowman", false) {
             this.doing = "gone";
             this.transform.position.y -= 400.0;
+        } else {
+            song_soon(23.0);
         }
     }
 

@@ -112,6 +112,8 @@ script GiantBody {
             Giant.down = SITS;
             Giant.woken = 1.0;
             begin("sits");
+        } else {
+            song_soon(30.0);
         }
     }
 
