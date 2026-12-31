@@ -8,8 +8,66 @@
   #sindri-loading { background: #07070f; }
   #sindri-loading canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
 </style>
+<style id="turn-it-looks">
+  /* The game is wide, so a phone held upright is asked to be turned: before the
+     game, and in the middle of it. */
+  #turn-it { display: none; }
+  @media (orientation: portrait) and (pointer: coarse) {
+    #turn-it { position: fixed; inset: 0; z-index: 20; display: grid; place-content: center; justify-items: center; gap: 30px; background: #07070f;
+      color: #ffeec9; font: 20px/1.4 system-ui, sans-serif; text-align: center; user-select: none; -webkit-user-select: none; touch-action: none; }
+  }
+  #turn-it .phone { box-sizing: border-box; width: 120px; height: 214px; display: grid; place-items: center; overflow: hidden; border: 4px solid #6b7196; border-radius: 20px;
+    background: radial-gradient(circle, rgba(255, 122, 40, .38), rgba(255, 122, 40, 0) 62%) #12121f; animation: turn-it 3.6s ease-in-out infinite; }
+  #turn-it .phone i { width: 96px; height: 96px; background-size: auto 96px; image-rendering: pixelated; animation: turn-it-back 3.6s ease-in-out infinite; }
+  #turn-it p { margin: 0; }
+  #turn-it small { display: block; margin-top: 8px; color: #8f95b8; font-size: 15px; }
+  /* The hare stays the right way up while the phone goes round it. */
+  @keyframes turn-it { 0%, 18% { transform: none; } 48%, 86% { transform: rotate(-90deg); } 100% { transform: none; } }
+  @keyframes turn-it-back { 0%, 18% { transform: none; } 48%, 86% { transform: rotate(90deg); } 100% { transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    #turn-it .phone { animation: none; transform: rotate(-90deg); }
+    #turn-it .phone i { animation: none; transform: rotate(90deg); }
+  }
+</style>
 <canvas id="cold-hearth" aria-hidden="true"></canvas>
 <script>
+(() => {
+  const upright = matchMedia("(orientation: portrait) and (pointer: coarse)");
+  const page = document.createElement("div");
+  page.id = "turn-it";
+  page.setAttribute("role", "alert");
+  page.innerHTML = '<div class="phone"><i></i></div><p>Turn your phone<small></small></p>';
+  page.querySelector("i").style.backgroundImage = "url({{files}}/hare.png)";
+  // What is in here goes away with the loading picture, and this has to stay.
+  page.append(document.querySelector("#turn-it-looks"));
+  document.body.append(page);
+
+  // A phone that is told to stay upright can be turned from here, where a browser lets it.
+  if (screen.orientation?.lock && document.documentElement.requestFullscreen) {
+    page.querySelector("small").textContent = "or tap here, if it will not turn";
+    page.addEventListener("click", async () => {
+      try {
+        await document.documentElement.requestFullscreen();
+        await screen.orientation.lock("landscape");
+      } catch {} // It is asked to be turned, still.
+    });
+  }
+
+  // The host holds a game still for as long as there is a loading screen over it,
+  // and looks again whenever it is told that one has gone. This is one.
+  const over = document.createElement("i");
+  over.id = "sindri-loading";
+  over.style.display = "none";
+  let begun = false;
+  const look = () => {
+    if (!begun || upright.matches === over.isConnected) return;
+    if (upright.matches) page.append(over); else over.remove();
+    dispatchEvent(new Event("sindri:revealed"));
+  };
+  upright.addEventListener("change", look);
+  addEventListener("sindri:revealed", () => { if (!begun) { begun = true; look(); } });
+})();
+
 (() => {
   const canvas = document.querySelector("#cold-hearth");
   const g = canvas.getContext("2d");
