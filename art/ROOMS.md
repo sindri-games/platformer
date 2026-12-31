@@ -72,11 +72,11 @@ brick, but homely, never a horror factory.
 The first thing anybody sees. A warm old wooden house, empty for years, snow outside. Night at the
 windows is right here. The four floors lie on top of each other, so the beams between them must match.
 
-- [ ] `keeper-hearth` 704x144. The kitchen. Smoke-dark wall round the fireplace at the left. Red-brown.
-- [ ] `keeper-beds` 704x144. The bedroom. Faded flowered paper, paler where pictures hung. Dusk blue.
-- [ ] `keeper-lamps` 704x144. Her workroom: a hook and a painted number for each of the 23 lamps on the
+- [x] `keeper-hearth` 704x144. The kitchen. Smoke-dark wall round the fireplace at the left. Red-brown.
+- [x] `keeper-beds` 704x144. The bedroom. Faded flowered paper, paler where pictures hung. Dusk blue.
+- [x] `keeper-lamps` 704x144. Her workroom: a hook and a painted number for each of the 23 lamps on the
   road. Ochre.
-- [ ] `keeper-cradle` 704x240. The attic, under the roof. One round window at the right with a big moon.
+- [x] `keeper-cradle` 704x240. The attic, under the roof. One round window at the right with a big moon.
   Grey-green.
 
 ### The school (`school`)
