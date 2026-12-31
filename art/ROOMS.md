@@ -94,14 +94,14 @@ It stands above the snow, so night at the windows is right.
 
 ### The Bell Wood (`bells`)
 
-- [ ] `bells-ropes` 368x400. In the foot of a hollow tree: ONE great wheel, and a rope from it to every
+- [x] `bells-ropes` 368x400. In the foot of a hollow tree: ONE great wheel, and a rope from it to every
   bough. Warm brown wood, grain running upwards. No bricks.
-- [ ] `bells-ringer` 368x384. The ringer's home above it. A huge round window where a branch used to be,
+- [x] `bells-ringer` 368x384. The ringer's home above it. A huge round window where a branch used to be,
   the misty green wood and the moon outside. Rosy brown wood.
-- [ ] `bells-cracked` 368x224. Shelves of cracked bells, each with its own blanket. Cold green stone.
-- [ ] `bells-den` 368x176. The children's den under the roots. A chalk hare drawn by a child, small
+- [x] `bells-cracked` 368x224. Shelves of cracked bells, each with its own blanket. Cold green stone.
+- [x] `bells-den` 368x176. The children's den under the roots. A chalk hare drawn by a child, small
   things hung on strings. Earth and roots.
-- [ ] `bells-owls` 176x112. A hut on a tree. Owls carved in the boards.
+- [x] `bells-owls` 176x112. A hut on a tree. Owls carved in the boards.
 
 ### The Undercroft (`undercroft`)
 
