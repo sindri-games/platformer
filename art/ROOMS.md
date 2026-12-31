@@ -198,15 +198,15 @@ These are small finds. Many can only be reached as a flame, so each is a reward 
 net-house, and `coal`, `register`, `bedside` and `light` the four floors of the lighthouse, which has
 round stone walls. In both of those night at the windows is right.
 
-- [ ] `harbour-thirty` 528x336. Thirty people slept here round one lamp: its glow on the wall, and all
+- [x] `harbour-thirty` 528x336. Thirty people slept here round one lamp: its glow on the wall, and all
   their shadows. Sea green.
-- [ ] `harbour-knots` 192x512. A shaft down: every sheet they had, knotted together.
-- [ ] `harbour-marks` 656x288. Eleven big chalk strokes, and then a sun. Grey, and the sun is the only
+- [x] `harbour-knots` 192x512. A shaft down: every sheet they had, knotted together.
+- [x] `harbour-marks` 656x288. Eleven big chalk strokes, and then a sun. Grey, and the sun is the only
   warm thing.
-- [ ] `harbour-nets` 352x144. Nets drying from the beams.
-- [ ] `harbour-loft` 352x128. Where sails were mended.
-- [ ] `harbour-lists` 352x128. The office. A chart of the coast on the wall.
-- [ ] `harbour-coal` 304x288. The coal room. Soot rising up the wall.
-- [ ] `harbour-register` 304x304. Shelves of logbooks. Every night he wrote LIT.
-- [ ] `harbour-bedside` 304x304. His bedroom. A window on the dark sea by the bed.
-- [ ] `harbour-light` 144x160. The lamp room. Glass all round, and it is dark.
+- [x] `harbour-nets` 352x144. Nets drying from the beams.
+- [x] `harbour-loft` 352x128. Where sails were mended.
+- [x] `harbour-lists` 352x128. The office. A chart of the coast on the wall.
+- [x] `harbour-coal` 304x288. The coal room. Soot rising up the wall.
+- [x] `harbour-register` 304x304. Shelves of logbooks. Every night he wrote LIT.
+- [x] `harbour-bedside` 304x304. His bedroom. A window on the dark sea by the bed.
+- [x] `harbour-light` 144x160. The lamp room. Glass all round, and it is dark.
