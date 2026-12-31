@@ -207,7 +207,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-cards | 54×46 | 1 | frames | Cold Works | **by hand**  |
 | prop-cart | 74×46 | 1 | frames | First Frost, Glass Hollow, Icebound Mill, Lamp Road, 3 more | **by hand**  |
 | prop-cart-bare | 74×46 | 1 | frames | Where It Lay, Lake Bed | **by hand**  |
-| prop-chalk-home | 48×30 | 1 | frames | Undercroft, The Harbour | **by hand**  |
+| prop-chalk-home | 48×30 | 1 | frames | Undercroft | **by hand**  |
 | prop-chimney | 34×44 | 1 | frames | Keeper's House, Hearthwick | **by hand**  |
 | prop-clock | 22×78 | 1 | frames | Cold Works, The Last Hearth, Keeper's House, Hearthwick, 2 more | **by hand**  |
 | prop-clock-bare | 22×78 | 1 | frames | Where It Lay | **by hand**  |
@@ -401,11 +401,11 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | dog-eyes | 16×9 | 1 | frames | Icebound Mill | **by hand**  |
 | dog-post | 16×18 | 1 | frames | Icebound Mill | **by hand**  |
 | dog-post-top | 16×26 | 1 | frames | Icebound Mill | **by hand**  |
-| door-head | 16×7 | 1 | frames | First Frost, The Crossing, Glass Hollow, Long Drip, 7 more | **by hand**  |
-| door-lamp | 13×17 | 1 | frames | First Frost, The Crossing, Glass Hollow, Long Drip, 7 more | **by hand**  |
-| door-light | 48×48 | 1 | frames | First Frost, The Crossing, Glass Hollow, Long Drip, 7 more |  |
-| door-light-up | 48×48 | 1 | frames | Cold Works, Icebound Mill, Lamp Road, Bell Wood, 3 more |  |
-| door-post | 7×16 | 1 | frames | First Frost, The Crossing, Glass Hollow, Long Drip, 7 more | **by hand**  |
+| door-head | 16×7 | 1 | frames | First Frost, The Crossing, Glass Hollow, Long Drip, 10 more | **by hand**  |
+| door-lamp | 13×17 | 1 | frames | First Frost, The Crossing, Glass Hollow, Long Drip, 10 more | **by hand**  |
+| door-light | 48×48 | 1 | frames | First Frost, The Crossing, Glass Hollow, Long Drip, 10 more |  |
+| door-light-up | 48×48 | 1 | frames | Cold Works, Icebound Mill, Lamp Road, Bell Wood, 5 more |  |
+| door-post | 7×16 | 1 | frames | First Frost, The Crossing, Glass Hollow, Long Drip, 10 more | **by hand**  |
 | earth-10-0 | 112×176 | 1 | frames | Bell Wood |  |
 | earth-19-0 | 96×144 | 1 | frames | Buried Wood |  |
 | earth-19-1 | 112×128 | 1 | frames | Buried Wood |  |
@@ -566,7 +566,13 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | map-room-13-7 | 54×18 | 1 | frames | the map page |  |
 | map-room-13-8 | 16×15 | 1 | frames | the map page |  |
 | map-room-13-9 | 18×18 | 1 | frames | the map page |  |
+| map-room-16-0 | 16×8 | 1 | frames | the map page |  |
+| map-room-19-0 | 25×8 | 1 | frames | the map page |  |
+| map-room-19-1 | 28×9 | 1 | frames | the map page |  |
 | map-room-2-0 | 17×10 | 1 | frames | the map page |  |
+| map-room-21-0 | 29×17 | 1 | frames | the map page |  |
+| map-room-21-1 | 37×14 | 1 | frames | the map page |  |
+| map-room-21-2 | 8×28 | 1 | frames | the map page |  |
 | map-room-3-0 | 18×8 | 1 | frames | the map page |  |
 | map-room-3-1 | 25×9 | 1 | frames | the map page |  |
 | map-room-4-0 | 16×8 | 1 | frames | the map page |  |
@@ -580,6 +586,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | map-room-5-7 | 24×15 | 1 | frames | the map page |  |
 | map-room-6-0 | 15×8 | 1 | frames | the map page |  |
 | map-room-6-1 | 20×7 | 1 | frames | the map page |  |
+| map-room-7-0 | 27×11 | 1 | frames | the map page |  |
 | map-room-9-0 | 42×15 | 1 | frames | the map page |  |
 | map-room-9-1 | 35×6 | 1 | frames | the map page |  |
 | map-room-9-2 | 23×21 | 1 | frames | the map page |  |
@@ -628,6 +635,10 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | room-bells-ringer-front | 368×384 | 1 | frames | Bell Wood |  |
 | room-bells-ropes-back | 368×400 | 1 | frames | Bell Wood |  |
 | room-bells-ropes-front | 368×400 | 1 | frames | Bell Wood |  |
+| room-buried-nobody-back | 464×192 | 1 | frames | Buried Wood |  |
+| room-buried-nobody-front | 464×192 | 1 | frames | Buried Wood |  |
+| room-buried-plan-back | 512×208 | 1 | frames | Buried Wood |  |
+| room-buried-plan-front | 512×208 | 1 | frames | Buried Wood |  |
 | room-crossing-soup-back | 336×224 | 1 | frames | The Crossing |  |
 | room-crossing-soup-front | 336×224 | 1 | frames | The Crossing |  |
 | room-drip-drips-back | 320×192 | 1 | frames | Long Drip |  |
@@ -636,14 +647,24 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | room-frost-turns-front | 352×192 | 1 | frames | First Frost |  |
 | room-frost-underfoot-back | 368×192 | 1 | frames | First Frost |  |
 | room-frost-underfoot-front | 368×192 | 1 | frames | First Frost |  |
+| room-harbour-knots-back | 192×512 | 1 | frames | The Harbour |  |
+| room-harbour-knots-front | 192×512 | 1 | frames | The Harbour |  |
+| room-harbour-marks-back | 656×288 | 1 | frames | The Harbour |  |
+| room-harbour-marks-front | 656×288 | 1 | frames | The Harbour |  |
+| room-harbour-thirty-back | 528×336 | 1 | frames | The Harbour |  |
+| room-harbour-thirty-front | 528×336 | 1 | frames | The Harbour |  |
 | room-hollow-blocks-back | 352×192 | 1 | frames | Glass Hollow |  |
 | room-hollow-blocks-front | 352×192 | 1 | frames | Glass Hollow |  |
 | room-hollow-glass-back | 464×208 | 1 | frames | Glass Hollow |  |
 | room-hollow-glass-front | 464×208 | 1 | frames | Glass Hollow |  |
+| room-lakebed-afloat-back | 320×192 | 1 | frames | Lake Bed |  |
+| room-lakebed-afloat-front | 320×192 | 1 | frames | Lake Bed |  |
 | room-mill-sacks-back | 384×176 | 1 | frames | Icebound Mill |  |
 | room-mill-sacks-front | 384×176 | 1 | frames | Icebound Mill |  |
 | room-mill-stones-back | 304×192 | 1 | frames | Icebound Mill |  |
 | room-mill-stones-front | 304×192 | 1 | frames | Icebound Mill |  |
+| room-peak-held-back | 496×240 | 1 | frames | The Last Hearth |  |
+| room-peak-held-front | 496×240 | 1 | frames | The Last Hearth |  |
 | room-road-bunks-back | 768×240 | 1 | frames | Lamp Road |  |
 | room-road-bunks-front | 768×240 | 1 | frames | Lamp Road |  |
 | room-road-filling-back | 512×240 | 1 | frames | Lamp Road |  |

@@ -64,9 +64,12 @@ Where an area is mostly under the sky, the few small rooms in it are made the sa
 turned the stones of the mill, and the good flour over from it; the last night the watch drew,
 and what they had laid in for a winter; the moons the burners slept by, and the five toes over
 those who hid in First Frost; the soup at the Crossing; the drips that were counted; the
-blocks that were cut, and the glass that was blown.
+blocks that were cut, and the glass that was blown. Further on: at the Harbour, where thirty
+slept round one lamp, the sheets they let down, and the eleven marks; in the Buried Wood, the
+room nobody came to live in and the way she meant to dig; the small lamps under the lake; and
+in the Last Hearth, how it dreams of them.
 
-The floors of the keeper's house and of the school are each an `inside`, to be painted as a whole.
+The floors of the keeper's house, the school, the net-house and the lighthouse are each an `inside`, to be painted as a whole.
 Rooms that are not of a KIND are still laid from the ground's pieces, and are to be made over
 in the order they are come to.
 
