@@ -47,22 +47,22 @@ A huge ironworks that went out. Forty people lived and worked here. It is cold n
 they looked after each other, and after the stoker, the furnace that walks. Iron, rivets, copper and
 brick, but homely, never a horror factory.
 
-- [ ] `works-pay` 336x208. The pay office. A barred window in the wall and a row of pigeonholes, all
+- [x] `works-pay` 336x208. The pay office. A barred window in the wall and a row of pigeonholes, all
   empty. The game hangs the cards and a clock on the wall. Dark green, brass.
-- [ ] `works-sleepers` 672x448. Where they slept. One great iron stove in the middle, its pipe going up
+- [x] `works-sleepers` 672x448. Where they slept. One great iron stove in the middle, its pipe going up
   through the roof, warm once and out now. Names chalked along the wall over where the beds stand. Night
   blue. The largest room, so give it time.
-- [ ] `works-wash` 480x352. The wash-house. Three enormous copper boilers joined by pipes, on teal
+- [x] `works-wash` 480x352. The wash-house. Three enormous copper boilers joined by pipes, on teal
   tiles.
-- [ ] `works-boots` 512x256. One hot pipe going back and forth across the whole wall, and boots hung on
+- [x] `works-boots` 512x256. One hot pipe going back and forth across the whole wall, and boots hung on
   it to dry. Exactly one hook is empty. Rust and orange.
-- [ ] `works-pipes` 1072x304. Over their heads: large pipes the whole length of it, some wrapped in old
+- [x] `works-pipes` 1072x304. Over their heads: large pipes the whole length of it, some wrapped in old
   blankets to keep the warm in. Plum and copper. Very wide, so make its two ends look different.
-- [ ] `works-damper` 464x304. A round iron lid as high as the room, with rivets and a red wheel in the
+- [x] `works-damper` 464x304. A round iron lid as high as the room, with rivets and a red wheel in the
   middle. It is SHUT, and that is the story. Cold steel.
-- [ ] `works-mess` 480x240. Where they ate. Two rows of hooks with a mug on each, forty in all, no two
+- [x] `works-mess` 480x240. Where they ate. Two rows of hooks with a mug on each, forty in all, no two
   quite alike. Mustard and cream.
-- [ ] `works-kept` 400x192. The heart of the place. A small dark room where they made up a bed for the
+- [x] `works-kept` 400x192. The heart of the place. A small dark room where they made up a bed for the
   stoker. On the wall, in chalk, they drew it: a square furnace with a kind face and a warm orange
   belly, and all of them holding hands on both sides. Drawn by people who can't draw. Nearly nothing
   else.
