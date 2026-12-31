@@ -140,9 +140,9 @@ The road's other rooms are painted already, and stay as they are.
 
 These are small finds. Many can only be reached as a flame, so each is a reward for being curious.
 
-- [ ] `mill-stones` 304x192. Under the mill: the great wooden cogwheel that turned the millstones,
+- [x] `mill-stones` 304x192. Under the mill: the great wooden cogwheel that turned the millstones,
   stopped. Slate blue.
-- [ ] `mill-sacks` 384x176. The good flour: sacks piled to the ceiling, each with a chimney chalked on
+- [x] `mill-sacks` 384x176. The good flour: sacks piled to the ceiling, each with a chimney chalked on
   it, so nobody would sell it. Wheat.
 
 ### The Long Watch (`watch`)
