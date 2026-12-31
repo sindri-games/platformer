@@ -48,7 +48,7 @@ The rules:
 
 The groups. Look at the whole hand after each:
 
-- [ ] **The thumb**: `thumb-low`, `thumb-tip`
+- [x] **The thumb**: `thumb-low`, `thumb-tip`
 - [ ] **The palm**: `palm-1` to `palm-8`. 1 to 4 are the lower row, from the thumb outwards, and 5 to 8
   the upper, which is in front of it.
 - [ ] **The wrist**: `wrist-1`, `wrist-2`, `wrist-3`. Behind the palm, and they stand on the ground.
