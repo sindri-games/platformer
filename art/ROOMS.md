@@ -154,9 +154,9 @@ These are small finds. Many can only be reached as a flame, so each is a reward 
 
 ### First Frost (`frost`)
 
-- [ ] `frost-turns` 352x192. Where the charcoal burners slept in turns: the phases of the moon drawn in
+- [x] `frost-turns` 352x192. Where the charcoal burners slept in turns: the phases of the moon drawn in
   charcoal in an arch, the full one in the middle. Soot brown.
-- [ ] `frost-underfoot` 368x192. A family hid here while the mountain stepped over them. Five huge toes
+- [x] `frost-underfoot` 368x192. A family hid here while the mountain stepped over them. Five huge toes
   press down through the roof, and nothing fell in. Eerie and gentle. Ice blue.
 
 ### The Crossing (`crossing`)
