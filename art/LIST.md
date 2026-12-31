@@ -538,8 +538,10 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | loose-end-4 | 20×64 | 1 | frames | The Gorge | **by hand**  |
 | loose-end-5 | 20×80 | 1 | frames | The Gorge | **by hand**  |
 | map-hearth | 16×16 | 1 | frames | Hearthwick, the map page | **by hand**  |
-| map-room-10-0 | 19×21 | 1 | frames | the map page |  |
-| map-room-10-1 | 19×20 | 1 | frames | the map page |  |
+| map-room-10-0 | 19×10 | 1 | frames | the map page |  |
+| map-room-10-1 | 18×7 | 1 | frames | the map page |  |
+| map-room-10-2 | 19×21 | 1 | frames | the map page |  |
+| map-room-10-3 | 19×20 | 1 | frames | the map page |  |
 | map-room-11-0 | 27×8 | 1 | frames | the map page |  |
 | map-room-11-1 | 26×16 | 1 | frames | the map page |  |
 | map-room-11-2 | 30×8 | 1 | frames | the map page |  |
@@ -597,6 +599,14 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | quilt-lump | 34×18 | 1 | frames | Undercroft | **by hand**  |
 | quilt-shadow | 112×12 | 1 | frames | Undercroft | **by hand**  |
 | resting | 896×400 | 1 | size | The Crossing, the ending page | **by hand** its eyes open at 218,288 and 366,288 |
+| room-bells-cracked-back | 368×224 | 1 | frames | Bell Wood |  |
+| room-bells-cracked-front | 368×224 | 1 | frames | Bell Wood |  |
+| room-bells-den-back | 368×176 | 1 | frames | Bell Wood |  |
+| room-bells-den-front | 368×176 | 1 | frames | Bell Wood |  |
+| room-bells-ringer-back | 368×384 | 1 | frames | Bell Wood |  |
+| room-bells-ringer-front | 368×384 | 1 | frames | Bell Wood |  |
+| room-bells-ropes-back | 368×400 | 1 | frames | Bell Wood |  |
+| room-bells-ropes-front | 368×400 | 1 | frames | Bell Wood |  |
 | room-road-bunks-back | 768×240 | 1 | frames | Lamp Road |  |
 | room-road-bunks-front | 768×240 | 1 | frames | Lamp Road |  |
 | room-road-filling-back | 512×240 | 1 | frames | Lamp Road |  |
