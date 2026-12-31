@@ -152,7 +152,6 @@ be made deeper is in [bigger.md](bigger.md). Take a thing out of here once it is
 
 ## Things that are not right yet
 
-- Hints are cut off on a phone held upright, and the workshop menu is too wide there.
 - The title shows its buttons for a frame under the loading picture.
 - Something carried upwards is stopped if it grazes a wall. That one is the engine's.
 

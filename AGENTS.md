@@ -193,7 +193,7 @@ to be made is in `docs/music.md`, one prompt for each track.
   and what the build writes, these are enough before pushing: a whole
   `python3 tools/build.py`, then `python3 tools/build.py --check`,
   `python3 -m unittest discover -s tools` and `sindri project check .`. Look at
-  it on a wide screen and an upright phone too. The rest is run in review and by
+  it on a screen as wide as a phone on its side too. The rest is run in review and by
   CI, before it is merged. Anything else changed, and it is all of them.
 - For engine behaviour, Decay and the scene format, read the engine's
   `AGENTS.md`, `docs/scripting.md` and `decay/LANGUAGE.md` at the pinned commit.
