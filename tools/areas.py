@@ -60,7 +60,7 @@ MOUNTAIN = {
     "keeper": dict(at_x=330, wide=15, low=-1.6),
     "road": dict(at_x=440, wide=30, low=0.2, nears=(127, 236, 296)),
     "wick": dict(at_x=400, wide=38, low=1.0, nears=(58, 118, 176), tint=[0.86, 0.78, 1, 1]),
-    "watch": dict(at_x=236, wide=46, low=1.6, head=(451 - 368) / 16, tint=[0.92, 0.88, 1, 1]),
+    "watch": dict(at_x=245, wide=42, low=1.6, head=-4.9, aside=4.6, tint=[0.92, 0.88, 1, 1]),
     "frost": dict(at_x=112, up=0.34, turned=True, low=-4.6, tint=[0.62, 0.82, 0.92, 1], after=True, strides=True),
     "crossing": dict(at_x=130, up=0.27, low=-4.8, behind=True, tint=[0.62, 0.82, 0.92, 1], after=True),
     "mill": dict(at_x=-40, up=0.27, turned=True, low=-4.8, behind=True, tint=[0.62, 0.82, 0.92, 1], after=True),
@@ -189,17 +189,14 @@ def mountain(slug, x=0.0, y=0.0, still=False):
     wide = how["wide"]
     k = wide / 736
     parts = sprite("mountain.png", wide, 432 * k, LAYER["mountain"], unlit=True, tint=how.get("tint", [1, 1, 1, 1]))
-    if slug == "watch":
+    if slug == "watch":  # from its other side, with its head toward whoever comes: what lies on it can go off it
+        parts["sindri.sprite"].update(shader="shaders/slides.wgsl", shader_params=[0, 1, *how["tint"][:2]])
         parts.update(flecks("speck-puff", rate=0, max=400, lifetime=3.2, speed=2.2, direction=270, spread=70, shape="box", shape_size=[24, 9], gravity=[0, -2.4], drag=0.4, size=0.26, size_end=0.42, layer=-27, colors=[[0.85, 0.9, 1, 0.9], [0.7, 0.76, 0.95, 0]]))
     if not still:
-        parts.update(script("sights", "Mountain", at_x=how["at_x"], low=how["low"], **({f"nears_{i}": x for i, x in enumerate(how["nears"])} | {"area": level_number(slug)} if "nears" in how else {}), **({"head": how["head"]} if "head" in how else {})))
+        parts.update(script("sights", "Mountain", at_x=how["at_x"], low=how["low"], **{k: how[k] for k in ("head", "aside") if k in how}, **({f"nears_{i}": x for i, x in enumerate(how["nears"])} | {"area": level_number(slug)} if "nears" in how else {})))
     tint = how.get("tint", [1, 1, 1, 1])
     mist = [a * b for a, b in zip((0.2747, 0.3325, 0.5520, 1), tint)]  # the colour of its foot, which goes on down
     out = [thing("mountain", parts, x, y), thing("mountain-foot", sprite("white.png", wide * 0.96, 16, LAYER["mountain"], unlit=True, tint=mist), 0, -216 * k - 8 + 0.1, parent="mountain")]
-    if slug == "watch":
-        for i, along in enumerate((438, 464)):
-            out.append(thing(f"eye-{i}", sprite("eye-far.png", 22 * k, 12 * k, LAYER["mountain"] + 1, unlit=True, tint=[1, 1, 1, 0]), (along - 368) * k, (232 - 216) * k, parent="mountain"))
-            out[-1]["transform_3d"]["scale"] = [1 - 2 * i, 1, 1]
     return out
 
 
@@ -1091,7 +1088,7 @@ def zones(level):
             along, up = 5.5 + 16 * t + np.sin(t * 9) * 1.6, -11.0 + 6.4 * t**0.8 + rng.random() * 0.5
             out.append(thing(f"glint-{i}", {**sprite("eye.png", size * 7, size * 7, -24, unlit=True, tint=[1, 0.42, 0.1, 0.8])}, along, up, parent="valley"))
             out.append(thing(f"glint-heart-{i}", sprite("white.png", size * 0.8, size, -23, unlit=True, tint=[1, 0.78, 0.36, 1]), parent=f"glint-{i}"))
-        out += colossus.standing("got-up", LAYER["mountain"] - 1, MOUNTAIN["watch"]["tint"], eye="up-eye", y=-900)
+        out += colossus.standing("got-up", LAYER["mountain"] - 1, MOUNTAIN["watch"]["tint"], eye="up-eye", y=-900, before=2)
         out += looming(0, -400)
         out += goes_under()
         out.append(thing("finale", script("story", "Finale"), *level.finale))
