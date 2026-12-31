@@ -324,7 +324,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-trunk-great | 112×1184 | 1 | frames | Bell Wood | **by hand**  |
 | prop-walkway-remains | 116×84 | 1 | frames | Bell Wood | **by hand**  |
 | prop-washing | 84×30 | 1 | frames | Cold Works, Keeper's House | **by hand**  |
-| prop-washing-bare | 84×30 | 1 | frames | Undercroft, Where It Lay | **by hand**  |
+| prop-washing-bare | 84×30 | 1 | frames | Where It Lay | **by hand**  |
 | prop-well | 50×58 | 1 | shape |  | **by hand**  |
 | prop-well-bare | 50×58 | 1 | frames | Undercroft, Where It Lay | **by hand**  |
 | prop-well-square | 108×88 | 1 | frames | Hearthwick, Under the Mountain | **by hand**  |
@@ -401,11 +401,11 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | dog-eyes | 16×9 | 1 | frames | Icebound Mill | **by hand**  |
 | dog-post | 16×18 | 1 | frames | Icebound Mill | **by hand**  |
 | dog-post-top | 16×26 | 1 | frames | Icebound Mill | **by hand**  |
-| door-head | 16×7 | 1 | frames | Cold Works, Lamp Road, Bell Wood, Hearthwick | **by hand**  |
-| door-lamp | 13×17 | 1 | frames | Cold Works, Lamp Road, Bell Wood, Hearthwick | **by hand**  |
-| door-light | 48×48 | 1 | frames | Cold Works, Lamp Road, Bell Wood, Hearthwick |  |
-| door-light-up | 48×48 | 1 | frames | Cold Works, Lamp Road, Bell Wood, Hearthwick |  |
-| door-post | 7×16 | 1 | frames | Cold Works, Lamp Road, Bell Wood, Hearthwick | **by hand**  |
+| door-head | 16×7 | 1 | frames | Cold Works, Lamp Road, Bell Wood, Hearthwick, 1 more | **by hand**  |
+| door-lamp | 13×17 | 1 | frames | Cold Works, Lamp Road, Bell Wood, Hearthwick, 1 more | **by hand**  |
+| door-light | 48×48 | 1 | frames | Cold Works, Lamp Road, Bell Wood, Hearthwick, 1 more |  |
+| door-light-up | 48×48 | 1 | frames | Cold Works, Lamp Road, Bell Wood, Hearthwick, 1 more |  |
+| door-post | 7×16 | 1 | frames | Cold Works, Lamp Road, Bell Wood, Hearthwick, 1 more | **by hand**  |
 | earth-10-0 | 112×176 | 1 | frames | Bell Wood |  |
 | earth-19-0 | 96×144 | 1 | frames | Buried Wood |  |
 | earth-19-1 | 112×128 | 1 | frames | Buried Wood |  |
@@ -551,6 +551,17 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | map-room-11-6 | 19×26 | 1 | frames | the map page |  |
 | map-room-11-7 | 23×9 | 1 | frames | the map page |  |
 | map-room-11-8 | 16×5 | 1 | frames | the map page |  |
+| map-room-13-0 | 26×54 | 1 | frames | the map page |  |
+| map-room-13-1 | 20×10 | 1 | frames | the map page |  |
+| map-room-13-10 | 13×14 | 1 | frames | the map page |  |
+| map-room-13-2 | 56×16 | 1 | frames | the map page |  |
+| map-room-13-3 | 16×11 | 1 | frames | the map page |  |
+| map-room-13-4 | 58×17 | 1 | frames | the map page |  |
+| map-room-13-5 | 46×13 | 1 | frames | the map page |  |
+| map-room-13-6 | 60×32 | 1 | frames | the map page |  |
+| map-room-13-7 | 54×18 | 1 | frames | the map page |  |
+| map-room-13-8 | 16×15 | 1 | frames | the map page |  |
+| map-room-13-9 | 18×18 | 1 | frames | the map page |  |
 | map-room-5-0 | 21×8 | 1 | frames | the map page |  |
 | map-room-5-1 | 25×11 | 1 | frames | the map page |  |
 | map-room-5-2 | 27×12 | 1 | frames | the map page |  |
@@ -625,6 +636,28 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | room-road-well-front | 432×400 | 1 | frames | Lamp Road |  |
 | room-road-wicks-back | 400×240 | 1 | frames | Lamp Road |  |
 | room-road-wicks-front | 400×240 | 1 | frames | Lamp Road |  |
+| room-undercroft-ashes-back | 320×304 | 1 | frames | Undercroft |  |
+| room-undercroft-ashes-front | 320×304 | 1 | frames | Undercroft |  |
+| room-undercroft-buckets-back | 352×352 | 1 | frames | Undercroft |  |
+| room-undercroft-buckets-front | 352×352 | 1 | frames | Undercroft |  |
+| room-undercroft-cistern-back | 928×352 | 1 | frames | Undercroft |  |
+| room-undercroft-cistern-front | 928×352 | 1 | frames | Undercroft |  |
+| room-undercroft-dormitory-back | 992×336 | 1 | frames | Undercroft |  |
+| room-undercroft-dormitory-front | 992×336 | 1 | frames | Undercroft |  |
+| room-undercroft-ember-back | 272×288 | 1 | frames | Undercroft |  |
+| room-undercroft-ember-front | 272×288 | 1 | frames | Undercroft |  |
+| room-undercroft-footings-back | 1024×576 | 1 | frames | Undercroft |  |
+| room-undercroft-footings-front | 1024×576 | 1 | frames | Undercroft |  |
+| room-undercroft-hands-back | 320×240 | 1 | frames | Undercroft |  |
+| room-undercroft-hands-front | 320×240 | 1 | frames | Undercroft |  |
+| room-undercroft-hoist-back | 480×928 | 1 | frames | Undercroft |  |
+| room-undercroft-hoist-front | 480×928 | 1 | frames | Undercroft |  |
+| room-undercroft-numbers-back | 384×224 | 1 | frames | Undercroft |  |
+| room-undercroft-numbers-front | 384×224 | 1 | frames | Undercroft |  |
+| room-undercroft-supper-back | 800×272 | 1 | frames | Undercroft |  |
+| room-undercroft-supper-front | 800×272 | 1 | frames | Undercroft |  |
+| room-undercroft-washing-back | 960×320 | 1 | frames | Undercroft |  |
+| room-undercroft-washing-front | 960×320 | 1 | frames | Undercroft |  |
 | room-wick-apples-back | 480×320 | 1 | frames | Hearthwick |  |
 | room-wick-apples-front | 480×320 | 1 | frames | Hearthwick |  |
 | room-wick-attic-back | 320×144 | 1 | frames | Hearthwick |  |
