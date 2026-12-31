@@ -189,7 +189,7 @@ These are small finds. Many can only be reached as a flame, so each is a reward 
 
 ### The Last Hearth (`peak`)
 
-- [ ] `peak-held` 496x240. How the mountain dreams: a huge gentle hand, holding a tiny house with its
+- [x] `peak-held` 496x240. How the mountain dreams: a huge gentle hand, holding a tiny house with its
   windows lit. A goat is fought here, so keep it quiet. Violet, and gold only in the windows.
 
 ### The Harbour (`harbour`)
