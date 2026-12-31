@@ -147,9 +147,9 @@ These are small finds. Many can only be reached as a flame, so each is a reward 
 
 ### The Long Watch (`watch`)
 
-- [ ] `watch-chimneys` 320x224. The lookout. Strokes for every night, and above them the last night,
+- [x] `watch-chimneys` 320x224. The lookout. Strokes for every night, and above them the last night,
   drawn in chalk: all the chimneys of the village and nothing coming out of them. Violet.
-- [ ] `watch-winter` 1152x208. A long tunnel of jars, enough for four people for a winter. Full shelves
+- [x] `watch-winter` 1152x208. A long tunnel of jars, enough for four people for a winter. Full shelves
   at the left, nearly empty at the right. Blue.
 
 ### First Frost (`frost`)
