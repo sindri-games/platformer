@@ -184,7 +184,7 @@ These are small finds. Many can only be reached as a flame, so each is a reward 
 
 ### Lake Bed (`lakebed`)
 
-- [ ] `lakebed-afloat` 320x192. Small lamps set afloat in paper boats, rows of them, painted on the
+- [x] `lakebed-afloat` 320x192. Small lamps set afloat in paper boats, rows of them, painted on the
   wall. Deep blue, little gold lights.
 
 ### The Last Hearth (`peak`)
