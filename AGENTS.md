@@ -5,7 +5,8 @@ connected winter world, finds what opens it, and lights its seven hearths and
 the last one. It is the proof of the plain 2D platformer path. Read `docs/the-game.md`
 for how it plays and `docs/making.md` for how it is made. README.md is the shop window: no
 spoilers and nothing technical in it, but keep its counts, controls and pictures true.
-What is decided and not built yet, and the rules for it, is in `docs/plans.md`.
+What is decided and not built yet, and the rules for it, is in `docs/plans.md`. The music still
+to be made is in `docs/music.md`, one prompt for each track.
 
 - All gameplay lives in Decay, scenes in `assets/`. The Rust crate is only the
   headless harness, and holds no rules a player meets. `src/sim.rs` is the

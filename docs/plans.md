@@ -161,4 +161,4 @@ be made deeper is in [bigger.md](bigger.md). Take a thing out of here once it is
 - The hearth on the loading screen, the giant's bare leg (`giant-shin`), the frost at
   the edge of the screen, and the skid, rail and millstones of the chase.
 - A better trailer when the game is nearer done, with longer shots of the bosses and
-  music made for it.
+  music made for it: number 1 in [music.md](music.md).
