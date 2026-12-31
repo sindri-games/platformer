@@ -161,7 +161,7 @@ These are small finds. Many can only be reached as a flame, so each is a reward 
 
 ### The Crossing (`crossing`)
 
-- [ ] `crossing-soup` 336x224. One enormous pot of soup, for whoever comes. Terracotta.
+- [x] `crossing-soup` 336x224. One enormous pot of soup, for whoever comes. Terracotta.
 
 ### Long Drip (`drip`)
 
