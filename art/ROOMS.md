@@ -170,9 +170,9 @@ These are small finds. Many can only be reached as a flame, so each is a reward 
 
 ### Glass Hollow (`hollow`)
 
-- [ ] `hollow-blocks` 352x192. Blocks of ice from the lake, stacked. A fish in one, a leaf in another, a
+- [x] `hollow-blocks` 352x192. Blocks of ice from the lake, stacked. A fish in one, a leaf in another, a
   hare scratched into one. Glacier.
-- [ ] `hollow-glass` 464x208. Where every lamp in the valley was blown: coloured glass hung from the
+- [x] `hollow-glass` 464x208. Where every lamp in the valley was blown: coloured glass hung from the
   ceiling. The game puts the furnace in the middle. Lilac.
 
 ### Buried Wood (`buried`)
