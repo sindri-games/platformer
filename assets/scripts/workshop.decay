@@ -53,6 +53,8 @@ script StartFrom {
     @export let warmed: number = 0.0;
     // Whether the mountain has got up.
     @export let woken: bool = true;
+    // And whether the four places under it are whole again.
+    @export let whole: bool = false;
 
     fn begin() {
         clear_the_game();
@@ -70,6 +72,7 @@ script StartFrom {
         if this.hearths >= 7.0 { Save.set_flag("called", true); }
         let warmed = ["warmed_dog", "warmed_quilt", "quilt_apart", "warmed_snowman", "belts_on", "stoker_lit", "warmed_stoker", "warmed_bridge"];
         for i in 0..this.warmed { Save.set_flag(warmed[i], true); }
+        if this.whole { for place in ["whole_road", "whole_kitchen", "whole_school", "whole_well", "places_whole"] { Save.set_flag(place, true); } }
         find_hearts();
         Save.set_number("rest_area", this.rest_area);
         Save.set_number("rest_x", this.rest_x);

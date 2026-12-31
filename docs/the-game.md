@@ -184,6 +184,17 @@ It does not chase. It stands there, and each time the hare turns to look it is n
 flare sends it off for a while. When it gets there it hurts nobody, and takes the light. Nobody has
 to go down there at all.
 
+Once the fire down there is lit they are warm for a moment, and then it goes white. Out of both sides
+come more of them than were ever counted, and climb onto each other's shoulders, and what that
+comes to is a hand. It has nothing, so it takes hold of what there is. The fire; what is to be heard;
+the dash; the leap: one at a time, each by one finger, and that finger glows. The hand comes down as a fist,
+goes along the floor, drums, shuts round the hare; and then it has to rest, and that finger
+is warmed. Whoever it was drops off and has a face, what was taken goes back, and the hand has a finger less.
+In the end it takes the hare. Then there is only the flame, in the dark, and all who are left,
+adrift. There is nothing there that can hurt it. Each it stays with for a moment is somebody again, and when
+the last of them is, the hare lies by the fire. They all stay there; and what stood about in the white does not
+any more.
+
 The last of it is the mountain itself, which is climbed while it sleeps. It
 breathes, all of it at once: out, and its clefts lift a hare and the ground
 comes up; in, and they draw it down. Now and then it dreams, and the cold comes

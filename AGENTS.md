@@ -130,7 +130,10 @@ What is decided and not built yet, and the rules for it, is in `docs/plans.md`.
   (`assets/scripts/vigil.decay`, `vigil` in `tools/areas.py`). Their faces are
   `art/awake/`. Nobody has one before that. What is left standing behind them
   has none at all, and is what is left when nobody remembers who it was: the
-  first that is seen of the White. It is not warmed, it is known again.
+  first that is seen of the White. It is not warmed, it is known again. The hand
+  they make (`assets/scripts/palm.decay`) has no picture of its own: it is 21 people, put
+  where they go from the wrist out by `put`, and whatever it does is only where the wrist is, how it is
+  turned and how far the fingers are apart and shut. `tests/the_white.rs` plays it through.
 - Between two kinds of place there is a stretch that is neither, laid across the
   border: `meets` in `levels/`, said on both sides. It goes from all of one to all
   of the other, half and half at the way through, in one pattern. A way up or

@@ -1,0 +1,906 @@
+// Everybody nobody remembers, on top of each other, and what that comes to is a hand.
+// It is not cross. It has nothing, and it takes hold of what there is: the fire they were
+// all sitting at, and what is to be heard, and then what the hare can do, a thing at a
+// time. The finger that has hold of it glows. Once that is warm it lets go, whoever
+// it was is somebody again, and the hand is that much less of one.
+//
+// In the end it takes the hare itself, and then there is only the flame, and them.
+const PEOPLE: number = 21.0;
+const FIRST_FINGER: number = 11.0;
+// How large it is, and how large they are.
+const LARGE: number = 1.1;
+const TALL: number = 0.86;
+// From the wrist to the ends of the fingers.
+const LONG: number = 10.2;
+const FINGERS_LOST: number = 4.0;
+// So warm a finger has to be, by which it is.
+const WARM_ENOUGH: number = 8.0;
+// And no more than this of it before it takes its hand away.
+const STANDS: number = 4.0;
+const RESTS: number = 2.5;
+const WALLS: number = 14.0;
+const AWAY: number = 400.0;
+const NOWHERE: number = -400.0;
+const FINDS: number = 1.8;
+
+state Palm {
+    // The fire has been lit, and it is coming.
+    var called: bool = false;
+    var on: bool = false;
+    // How many fingers there are the fewer.
+    var known: number = 0.0;
+    // It has the fire; and they have all let go.
+    var has_fire: bool = false;
+    var over: bool = false;
+    // Which of the things it does it is at: over the hare, along the floor, its fingers
+    // one after another, round the hare; and at rest.
+    var at: number = 0.0;
+    // The hare went out, and the fire with it.
+    var was_lost: bool = false;
+    // Of those that are left when the hare is gone, how many the flame has found.
+    var found: number = 0.0;
+    // As long as it is there, there is the hall to be seen and nothing else: how much
+    // that holds, and what of it there is.
+    var framed: number = 0.0;
+    var left: number = 0.0;
+    var right: number = 0.0;
+    var bottom: number = 0.0;
+    var top: number = 0.0;
+}
+
+script TheHand {
+    @export let left: number = 0.0;
+    @export let right: number = 0.0;
+    @export let floor_y: number = 0.0;
+    @export let fire_x: number = 0.0;
+    var doing: String = "away";
+    var since: number = 0.0;
+    // Where its wrist is, how it is turned, how much of it faces this way, which side the
+    // thumb is on, how far the fingers are apart, and how far they are shut.
+    var x: number = 0.0;
+    var y: number = 0.0;
+    var a: number = 0.0;
+    var e: number = 1.0;
+    var m: number = 1.0;
+    var s: number = 1.0;
+    var c: number = 0.1;
+    var solid: number = 1.0;
+    // How far they have got into it, from wherever they stood.
+    var made: number = 0.0;
+    var them: List<Entity> = [];
+    var at_x: List<number> = [];
+    var at_y: List<number> = [];
+    // How far each finger reaches past itself, and how warm each of them is.
+    var reach: List<number> = [];
+    var warm: List<number> = [];
+    // Who has a face again, and for how long.
+    var faces: List<number> = [];
+    var turn: number = 0.0;
+    var left_to_do: number = 0.0;
+    var way: number = 1.0;
+    var aim: number = 0.0;
+    var fell: number = 0.0;
+    var hurts: bool = false;
+    var flare_seen: number = 0.0;
+    var rest: number = 0.0;
+    var settled: bool = false;
+    var stood: number = 0.0;
+    var glow: number = 0.0;
+    var held: number = 0.0;
+    var from_x: number = 0.0;
+    var from_y: number = 0.0;
+    var up: number = 0.0;
+    var dark: number = 0.0;
+    var could_dash: bool = false;
+    var could_spark: bool = false;
+
+    fn start() {
+        Run.rapt = false;
+        Palm.called = false;
+        Palm.on = false;
+        Palm.was_lost = false;
+        Palm.at = 0.0;
+        Palm.known = 0.0;
+        Palm.has_fire = false;
+        Palm.found = 0.0;
+        Palm.framed = 0.0;
+        Palm.left = this.left - 3.0;
+        Palm.right = this.right + 3.0;
+        Palm.bottom = this.floor_y - 2.4;
+        Palm.top = this.floor_y + 16.2;
+        Palm.over = Save.flag("known_white", false);
+        for i in 0..PEOPLE {
+            this.them.push(World.find("palm-" + i.fixed(0)));
+            this.at_x.push(0.0);
+            this.at_y.push(0.0);
+            this.warm.push(0.0);
+            this.faces.push(-1.0);
+        }
+        for i in 0..5 { this.reach.push(0.0); }
+        if Palm.over {
+            for i in 0..PEOPLE { this.faces[i] = 99.0; }
+            begin("over");
+        }
+        show(0.0);
+        // And so it is until something happens.
+        this.settled = !Palm.over;
+    }
+
+    fn begin(doing: String) {
+        this.settled = false;
+        this.doing = doing;
+        this.since = 0.0;
+        Palm.at = 0.0;
+        for i in 1..6 { if doing == ["", "over it", "sweeps", "drums", "round it", "rests"][i] { Palm.at = i; } }
+    }
+
+    fn mid() -> number { return (this.left + this.right) * 0.5; }
+
+    // On its way to how it is to be, and faster or slower.
+    fn goes(x: number, y: number, a: number, pace: number, dt: number) {
+        let k = 1.0 - exp(-pace * dt);
+        this.x = lerp(this.x, x, k);
+        this.y = lerp(this.y, y, k);
+        this.a = lerp(this.a, a, k);
+    }
+
+    fn holds_itself(e: number, m: number, s: number, c: number, pace: number, dt: number) {
+        let k = 1.0 - exp(-pace * dt);
+        this.e = lerp(this.e, e, k);
+        this.m = lerp(this.m, m, k);
+        this.s = lerp(this.s, s, k);
+        this.c = lerp(this.c, c, k);
+    }
+
+    fn update(dt: number) {
+        if Run.leaving { return; }
+        // Nobody there, or everybody, and nothing on its way: there is nothing to do.
+        if this.settled && !Palm.called { return; }
+        this.settled = false;
+        if Blow.hold > 0.0 {
+            show(0.0);
+            return;
+        }
+        let before = this.since;
+        this.since += dt;
+        this.rest = max(0.0, this.rest - dt);
+        this.glow = max(0.0, this.glow - dt * 1.7);
+        this.hurts = false;
+        for i in 0..5 { this.reach[i] = lerp(this.reach[i], 0.0, 1.0 - exp(-9.0 * dt)); }
+        if this.doing == "away" { waits(); }
+        else if this.doing == "comes" { comes(before, dt); }
+        else if this.doing == "over" { this.made = 0.0; }
+        else if this.doing == "inside" { inside(dt); }
+        else if this.doing == "lets go" { lets_go(before, dt); }
+        else if this.doing == "takes it" { takes_it(before, dt); }
+        else { fights(before, dt); }
+        show(dt);
+        let idle = this.doing == "away" || this.doing == "over";
+        this.settled = idle && this.since > 14.0 && Palm.framed <= 0.0 && this.up <= 0.0 && this.dark < 0.005;
+    }
+
+    // --- How it comes ------------------------------------------------------------------
+
+    fn waits() {
+        this.made = 0.0;
+        if !Palm.called || Run.out || Small.asleep { return; }
+        Palm.called = false;
+        this.could_dash = Run.can_dash;
+        this.could_spark = Run.can_spark;
+        this.x = this.fire_x;
+        this.y = this.floor_y - 0.6;
+        this.a = 0.0;
+        this.e = 1.0;
+        this.m = 1.0;
+        this.s = 0.6;
+        this.c = 0.05;
+        this.solid = 1.0;
+        this.turn = 0.0;
+        for i in 0..PEOPLE {
+            this.warm[i] = 0.0;
+            this.faces[i] = -1.0;
+        }
+        begin("comes");
+    }
+
+    fn comes(before: number, dt: number) {
+        let t = this.since;
+        if hare_is_out() { return; }
+        if before < 1.4 && t >= 1.4 {
+            // They were warm for a moment.
+            Palm.on = true;
+            hush();
+            Run.fought = true;
+            Audio.play("audio/hollow.wav", 0.8);
+            Run.shake = max(Run.shake, 0.2);
+        }
+        if before < 2.6 && t >= 2.6 { Audio.play("audio/creak.wav", 0.7); }
+        if before < 4.4 && t >= 4.4 { Audio.play("audio/indrawn.wav", 0.8); }
+        this.made = clamp((t - 1.8) / 3.4, 0.0, 1.0);
+        holds_itself(1.0, 1.0, 1.0, 0.05, 1.4, dt);
+        if before < 5.4 && t >= 5.4 {
+            Hud.on(World.find("hud")).name_it();
+            play_song(22.0);
+            Run.shake = max(Run.shake, 0.5);
+            Audio.play("audio/stomp.wav", 0.6);
+        }
+        if t < 7.0 { return; }
+        this.flare_seen = Run.flares;
+        begin("takes");
+    }
+
+    // Whoever goes out here is laid by the fire, and all of it is as it was.
+    fn hare_is_out() -> bool {
+        if !Run.out && !Run.home {
+            would_keep(this.fire_x - 2.6, this.floor_y + 0.43);
+            return false;
+        }
+        gives_all_back();
+        Palm.was_lost = true;
+        Palm.on = false;
+        Palm.known = 0.0;
+        Palm.has_fire = false;
+        this.held = 0.0;
+        begin("away");
+        return true;
+    }
+
+    fn gives_all_back() {
+        if this.could_dash { Run.can_dash = true; }
+        if this.could_spark { Run.can_spark = true; }
+    }
+
+    // --- What it does ------------------------------------------------------------------
+
+    fn fights(before: number, dt: number) {
+        if hare_is_out() { return; }
+        let t = this.since;
+        if this.doing == "takes" { takes(before, dt); }
+        else if this.doing == "looms" { looms(dt); }
+        else if this.doing == "over it" { over_it(before, dt); }
+        else if this.doing == "comes down" { comes_down(before, dt); }
+        else if this.doing == "draws back" { draws_back(before, dt); }
+        else if this.doing == "sweeps" { sweeps(before, dt); }
+        else if this.doing == "drums" { drums(before, dt); }
+        else if this.doing == "round it" { round_it(before, dt); }
+        else if this.doing == "rests" { rests(before, dt); }
+        else if this.doing == "is less" { is_less(before, dt); }
+        if this.hurts { touches_it(); }
+        felt();
+    }
+
+    // It beckons, and whatever it was goes to it.
+    fn takes(before: number, dt: number) {
+        let t = this.since;
+        goes(this.fire_x, this.floor_y - 0.6, 0.0, 3.0, dt);
+        var shut: number = 0.05;
+        if t > 0.9 && t < 2.0 { shut = 0.55; }
+        holds_itself(1.0, 1.0, 1.0, shut, 5.0, dt);
+        if before < 0.9 && t >= 0.9 {
+            Audio.play("audio/indrawn.wav", 0.9);
+            this.held = 0.01;
+            this.from_x = this.fire_x;
+            this.from_y = this.floor_y + 1.2;
+            if Palm.known == 1.0 { this.from_y = this.floor_y + 11.0; }
+            if Palm.known >= 2.0 {
+                this.from_x = Run.x;
+                this.from_y = Run.y;
+            }
+        }
+        if t > 0.9 { this.held = min(1.0, this.held + dt / 0.8); }
+        if before < 1.1 && t >= 1.1 {
+            if Palm.known == 0.0 {
+                Palm.has_fire = true;
+                Audio.play("audio/out.wav", 0.9);
+            }
+            if Palm.known == 1.0 { hush(); }
+            if Palm.known == 2.0 { Run.can_dash = false; }
+            if Palm.known == 3.0 { Run.can_spark = false; }
+            if Palm.known >= 2.0 {
+                Audio.play("audio/out.wav", 0.8);
+                Effects.emit(World.find("hare-smoke"), 16.0);
+                Run.shake = max(Run.shake, 0.4);
+            }
+        }
+        if t < 2.2 { return; }
+        this.turn = 0.0;
+        next();
+    }
+
+    // One thing and then another, and then it has to rest. What it does goes by
+    // how much of it there is left.
+    fn next() {
+        if this.left_to_do <= 0.0 { this.left_to_do = min(2.0, 1.0 + Palm.known); }
+        let n = (this.turn + Palm.known) % 4.0;
+        this.turn += 1.0;
+        this.way = 1.0;
+        if Run.x > mid() { this.way = -1.0; }
+        if n == 0.0 { begin("over it"); }
+        else if n == 1.0 { begin("drums"); }
+        else if n == 2.0 { begin("draws back"); }
+        else { begin("round it"); }
+        this.aim = Run.x;
+        this.fell = 0.0;
+        Audio.play("audio/creak.wav", 0.35);
+    }
+
+    fn done_one() {
+        this.left_to_do -= 1.0;
+        this.stood = 0.0;
+        if this.left_to_do > 0.0 { begin("looms"); } else { begin("rests"); }
+    }
+
+    fn sooner() -> number { return 1.0 - Palm.known * 0.07; }
+
+    fn looms(dt: number) {
+        goes(clamp(Run.x, this.left + 4.0, this.right - 4.0), this.floor_y + 9.0, PI * 0.7 * -this.way, 3.0, dt);
+        holds_itself(0.8, this.way, 1.0, 0.3, 4.0, dt);
+        if this.since > 0.55 { next(); }
+    }
+
+    // Shut, over the hare; and then down.
+    fn over_it(before: number, dt: number) {
+        let t = this.since;
+        let waits = 1.15 * sooner();
+        if t < waits - 0.4 { this.aim = clamp(Run.x + Run.vx * 0.1, this.left + 2.0, this.right - 2.0); }
+        var shudder: number = 0.0;
+        if t > waits - 0.4 { shudder = sin(t * 70.0) * 0.1; }
+        goes(this.aim, this.floor_y + 13.2 + max(0.0, t - waits + 0.4) * 2.0, PI, 7.0, dt);
+        this.x += shudder;
+        holds_itself(0.8, 1.0, 0.4, 1.0, 7.0, dt);
+        if t < waits { return; }
+        this.x = this.aim;
+        this.a = PI;
+        this.c = 1.0;
+        Audio.play("audio/swoop.wav", 0.6);
+        begin("comes down");
+    }
+
+    fn comes_down(before: number, dt: number) {
+        let down = this.floor_y + 6.1;
+        if this.y > down {
+            this.hurts = true;
+            this.fell += 190.0 * dt;
+            this.y = max(down, this.y - (12.0 + this.fell) * dt);
+            if this.y <= down {
+                Run.shake = max(Run.shake, 0.9);
+                Audio.play("audio/stomp.wav", 0.9);
+                Audio.play("audio/thud.wav", 0.6);
+                dust(this.x, 40.0);
+                this.since = 0.0;
+            }
+            return;
+        }
+        if this.since > 0.5 { done_one(); }
+    }
+
+    // On the floor from one end to the other. It goes over whoever stays, and under whoever jumps.
+    fn draws_back(before: number, dt: number) {
+        let t = this.since;
+        let from = end_of(this.way) - this.way * LONG;
+        let flat = -this.way * PI * 0.5;
+        var back: number = 0.0;
+        if t > 0.7 { back = 1.6 * clamp((t - 0.7) * 4.0, 0.0, 1.0); }
+        goes(from + this.way * (1.8 - back), this.floor_y + 0.95, flat, 6.0, dt);
+        holds_itself(0.15, this.way, 0.3, 0.0, 7.0, dt);
+        if before < 0.7 && t >= 0.7 { Audio.play("audio/scrape.wav", 0.7); }
+        if t < 1.2 * sooner() { return; }
+        this.a = flat;
+        this.y = this.floor_y + 0.95;
+        Audio.play("audio/rush.wav", 0.7);
+        begin("sweeps");
+    }
+
+    fn end_of(way: number) -> number {
+        if way > 0.0 { return this.left; }
+        return this.right;
+    }
+
+    fn sweeps(before: number, dt: number) {
+        this.hurts = true;
+        this.x += this.way * min(22.0, 9.0 + this.since * 60.0) * dt;
+        dust(this.x + this.way * LONG, 1.0);
+        Run.shake = max(Run.shake, 0.12);
+        if (this.x - end_of(-this.way)) * this.way < 1.5 { return; }
+        done_one();
+    }
+
+    // Its fingers come down one after another, and between them there is room.
+    fn drums(before: number, dt: number) {
+        let t = this.since;
+        if t < 0.7 { this.aim = clamp(Run.x + Run.vx * 0.1, this.left + 8.0, this.right - 8.0); }
+        goes(this.aim, this.floor_y + 13.6, PI, 6.0, dt);
+        holds_itself(1.0, this.way, 2.7, 0.0, 6.0, dt);
+        let each = 0.36 * sooner();
+        for j in 0..5 {
+            let when = 1.15 + j * each;
+            // From the thumb on, or from the other side.
+            let f = (j + 4.0) % 5.0;
+            if t > when - 0.42 && t < when { this.reach[f] = lerp(this.reach[f], -0.32, 1.0 - exp(-18.0 * dt)); }
+            if t >= when && t < when + 0.24 {
+                this.reach[f] = min(0.52, this.reach[f] + dt * 9.0);
+                if before < when {
+                    Audio.play("audio/thud.wav", 0.55);
+                    Run.shake = max(Run.shake, 0.25);
+                }
+            }
+        }
+        if t < 1.15 + each * 5.0 + 0.4 { return; }
+        done_one();
+    }
+
+    // Open, behind the hare, and then not.
+    fn round_it(before: number, dt: number) {
+        let t = this.since;
+        let waits = 1.35 * sooner();
+        if t < waits - 0.5 {
+            this.aim = clamp(Run.x + Run.vx * 0.08, this.left + 2.0, this.right - 2.0);
+            this.fell = max(this.floor_y - 2.6, Run.y - 4.6);
+        }
+        this.solid = lerp(this.solid, 0.62, 1.0 - exp(-6.0 * dt));
+        goes(this.aim, this.fell, 0.0, 8.0, dt);
+        var shut: number = 0.0;
+        if t > waits - 0.5 { shut = -0.12; }
+        if t > waits { shut = 1.0; }
+        var pace: number = 7.0;
+        if t > waits { pace = 24.0; }
+        holds_itself(1.0, 1.0, 1.7, shut, pace, dt);
+        if before < waits - 0.5 && t >= waits - 0.5 { Audio.play("audio/indrawn.wav", 0.7); }
+        if before < waits && t >= waits {
+            Audio.play("audio/whump.wav", 0.8);
+            Run.shake = max(Run.shake, 0.6);
+        }
+        if t > waits { this.solid = 1.0; }
+        if t > waits + 0.03 && t < waits + 0.16 && hare_within(this.x, this.y + 4.4, 2.1, 2.3) { grabs(); }
+        if t > waits + 0.55 { done_one(); }
+    }
+
+    fn grabs() {
+        if Run.spared || Run.blue || Run.home { return; }
+        Hare.on(World.find("hare")).knocked(this.x);
+    }
+
+    // It lies there, open, and the one that has hold of something is the lowest of them.
+    fn rests(before: number, dt: number) {
+        let t = this.since;
+        if before <= 0.0 || t < 0.25 {
+            this.way = 1.0;
+            if Run.x < this.x { this.way = -1.0; }
+            // There is to be room for all of it.
+            if Run.x - this.way * LONG < this.left - 8.0 { this.way = -1.0; }
+            if Run.x - this.way * LONG > this.right + 8.0 { this.way = 1.0; }
+            this.aim = clamp(Run.x - this.way * (LONG + 2.6), this.left - 9.0, this.right + 9.0);
+        }
+        var turned: number = this.way;
+        if Palm.known < 2.0 { turned = -this.way; }
+        goes(this.aim, this.floor_y + 1.35 + sin(t * 2.0) * 0.08, -this.way * PI * 0.5, 7.0, dt);
+        holds_itself(0.36, turned, 0.8, 0.12 + sin(t * 3.0) * 0.04, 7.0, dt);
+        if before < 0.35 && t >= 0.35 {
+            Audio.play("audio/thud.wav", 0.5);
+            Audio.play("audio/wheeze.wav", 0.4);
+        }
+        if t < RESTS { return; }
+        next();
+    }
+
+    fn dust(x: number, much: number) {
+        let it = World.find("palm-dust");
+        it.transform.position.x = x;
+        it.transform.position.y = this.floor_y + 0.2;
+        Effects.emit(it, much);
+    }
+
+    // Whoever is in the way of any of them.
+    fn touches_it() {
+        if Run.spared || Run.blue || Run.home { return; }
+        for i in 0..PEOPLE {
+            if this.faces[i] >= 0.0 || !hare_within(this.at_x[i], this.at_y[i], 0.4, 0.4) { continue; }
+            Hare.on(World.find("hare")).knocked(this.x);
+            return;
+        }
+    }
+
+    // --- What it wants -----------------------------------------------------------------
+
+    fn finger_of(i: number) -> number {
+        if i < FIRST_FINGER { return -1.0; }
+        return floor((i - FIRST_FINGER) / 2.0);
+    }
+
+    fn felt() {
+        if this.rest > 0.0 || this.held < 1.0 || this.doing == "takes" || this.doing == "is less" || this.doing == "takes it" { return; }
+        if Run.flares == this.flare_seen && !Throw.going && !great_burns() { return; }
+        let one = FIRST_FINGER + Palm.known * 2.0;
+        for i in 0..2 {
+            if !flared(this.at_x[one + i], this.at_y[one + i], 0.7, 0.75) { continue; }
+            warms(one, this.at_x[one + i], this.at_y[one + i]);
+            return;
+        }
+        // On any of the others it is no use: they have hold of nothing.
+        if !Run.flaring { return; }
+        for i in 0..PEOPLE {
+            if this.faces[i] >= 0.0 || abs(Run.flare_x - this.at_x[i]) > 1.0 || abs(Run.flare_y - this.at_y[i]) > 1.0 { continue; }
+            glanced(this.at_x[i], this.at_y[i]);
+            this.flare_seen = Run.flares;
+            return;
+        }
+    }
+
+    fn warms(one: number, x: number, y: number) {
+        this.flare_seen = Run.flares;
+        this.rest = 0.25;
+        this.glow = 1.0;
+        this.warm[one] = min(WARM_ENOUGH, this.warm[one] + how_warm());
+        this.warm[one + 1.0] = this.warm[one];
+        var push: number = 4.0;
+        if Run.x < x { push = -4.0; }
+        Hare.on(World.find("hare")).off_the_flare(push);
+        Audio.play("audio/warmed.wav", 0.55);
+        gives_back(x, y, OF_A_BLOW);
+        this.stood += how_warm();
+        if this.warm[one] < WARM_ENOUGH {
+            if this.stood < STANDS { return; }
+            Audio.play("audio/indrawn.wav", 0.6);
+            Audio.play("audio/creak.wav", 0.5);
+            Run.shake = max(Run.shake, 0.4);
+            begin("looms");
+            return;
+        }
+        known(one);
+        known(one + 1.0);
+        let_out(x, y, 1.6, 1.6, false);
+        Audio.play("audio/known.wav", 0.8);
+        Audio.play("audio/thaw.wav", 0.6);
+        Run.shake = max(Run.shake, 0.7);
+        this.from_x = x;
+        this.from_y = y;
+        begin("is less");
+    }
+
+    // Who that was.
+    fn known(i: number) {
+        this.faces[i] = 0.0;
+        Animation.play(this.them[i], "known-" + (i % 10.0).fixed(0));
+        Effects.emit(this.them[i], 26.0);
+    }
+
+    // What it had goes back to where it was, and what is left of it does not know what to do.
+    fn is_less(before: number, dt: number) {
+        let t = this.since;
+        goes(this.fire_x, this.floor_y + 1.0, sin(t * 9.0) * 0.12 * max(0.0, 1.0 - t * 0.5), 2.2, dt);
+        holds_itself(1.0, 1.0, 1.3, 0.35, 4.0, dt);
+        this.held = max(0.0, 1.0 - t / 0.7);
+        if before < 0.7 && t >= 0.7 {
+            if Palm.known == 0.0 {
+                Palm.has_fire = false;
+                Audio.play("audio/hearth.wav", 0.9);
+            }
+            if Palm.known == 1.0 { play_song(20.0); }
+            if Palm.known >= 2.0 {
+                gives_all_back();
+                Audio.play("audio/rekindle.wav", 0.5);
+                Effects.emit(World.find("hare-sparks"), 24.0);
+            }
+            Palm.known += 1.0;
+        }
+        if t < 2.3 { return; }
+        this.left_to_do = 0.0;
+        if Palm.known >= FINGERS_LOST { begin("takes it"); } else { begin("takes"); }
+    }
+
+    // --- And then the hare ---------------------------------------------------------------
+
+    fn takes_it(before: number, dt: number) {
+        let t = this.since;
+        if t < 1.7 && hare_is_out() { return; }
+        // There is no getting out of the way of it.
+        Run.rapt = t < 1.7;
+        if before < 0.1 && t >= 0.1 {
+            hush();
+            Audio.play("audio/hollow.wav", 0.9);
+        }
+        goes(Run.x, max(this.floor_y - 2.6, Run.y - 4.4), 0.0, 4.0, dt);
+        var shut: number = -0.1;
+        if t > 1.4 { shut = 1.0; }
+        holds_itself(1.0, 1.0, 1.5, shut, 5.0 + clamp(t - 1.4, 0.0, 1.0) * 60.0, dt);
+        if before < 1.4 && t >= 1.4 {
+            Audio.play("audio/whump.wav", 1.0);
+            Audio.play("audio/out.wav", 0.9);
+            Run.shake = max(Run.shake, 0.8);
+        }
+        if before < 1.7 && t >= 1.7 {
+            Run.rapt = false;
+            only_the_flame(this.fire_x, this.floor_y + 1.4);
+            Hud.on(World.find("hud")).darken(1.0);
+            play_song(18.0);
+            begin("inside");
+        }
+    }
+
+    // They are all over the place, and it is only a flame. But it can be seen by.
+    fn inside(dt: number) {
+        this.made = max(0.0, this.made - dt * 0.9);
+        if !Ashes.flame { return; }
+        for i in 0..PEOPLE {
+            if this.faces[i] >= 0.0 { continue; }
+            let off = Vec2(this.at_x[i] - Run.x, this.at_y[i] - Run.y).length;
+            if off > FINDS {
+                this.warm[i] = max(0.0, this.warm[i] - dt * 0.5);
+                continue;
+            }
+            this.warm[i] += dt * 4.0;
+            if this.warm[i] < 1.0 { continue; }
+            known(i);
+            Palm.found += 1.0;
+            Ashes.burn = 1.0;
+            Audio.play("audio/known.wav", 0.35 + Palm.found * 0.03);
+        }
+        for i in 0..PEOPLE { if this.faces[i] < 0.0 { return; } }
+        begin("lets go");
+    }
+
+    fn lets_go(before: number, dt: number) {
+        let t = this.since;
+        this.made = 0.0;
+        if before < 0.8 && t >= 0.8 {
+            Save.set_flag("known_white", true);
+            Palm.over = true;
+            Palm.has_fire = false;
+            let_out(this.fire_x, this.floor_y + 4.0, 12.0, 6.0, true);
+            Audio.play("audio/hearth.wav", 1.0);
+            Audio.play("audio/lets-out.wav", 0.8);
+            Run.shake = max(Run.shake, 1.0);
+        }
+        // And there it is, by the fire.
+        if before < 2.4 && t >= 2.4 {
+            Ashes.x = this.fire_x - 2.6;
+            Ashes.y = this.floor_y + 0.43;
+            Effects.emit(World.find("cold-hare"), 14.0);
+        }
+        if t < 2.6 || Ashes.flame || Run.out { return; }
+        Palm.on = false;
+        gives_all_back();
+        play_song(23.0);
+        Run.fought = false;
+        begin("over");
+    }
+
+    // --- What is seen of it --------------------------------------------------------------
+
+    // Where each stands when it is nobody's finger: to both sides of the fire.
+    fn stands_at(i: number) -> number {
+        let n = (i * 8.0) % 21.0;
+        if n < 10.0 { return this.fire_x - 9.0 - n * 1.95; }
+        return this.fire_x + 9.0 + (n - 10.0) * 1.95;
+    }
+
+    fn show(dt: number) {
+        let fights = this.doing != "away" && this.doing != "over";
+        if this.doing == "over" || this.doing == "away" { this.solid = 1.0; }
+        if this.doing != "round it" { this.solid = min(1.0, this.solid + dt * 5.0); }
+        if fights && this.since > 0.5 || Palm.on {
+            Run.view = 18.5;
+            Run.view_up_to = 4.6;
+            Run.view_until = Run.clock + 0.1;
+        }
+        var held_in: number = 0.0;
+        if Palm.on { held_in = 1.0; }
+        Palm.framed += clamp(held_in - Palm.framed, -0.7 * dt, 0.7 * dt);
+        for i in 0..PEOPLE { put(i, dt); }
+        shows_what_it_has();
+        walls(dt);
+        gets_dark(dt);
+    }
+
+    fn put(i: number, dt: number) {
+        let it = this.them[i];
+        if this.faces[i] >= 0.0 {
+            is_somebody(i, dt);
+            return;
+        }
+        if this.doing == "away" || this.doing == "over" || (this.doing == "comes" && this.since < 1.4) {
+            it.sprite.tint.a = 0.0;
+            it.transform.position.y = NOWHERE;
+            return;
+        }
+        // Where it goes in the hand, from the wrist: across, and along.
+        let f = finger_of(i);
+        var u: number = 0.0;
+        var v: number = 0.0;
+        var r: number = 0.0;
+        var q: number = 1.0;
+        if i < 3.0 {
+            u = (i - 1.0) * 1.45;
+        } else if i < 7.0 {
+            u = (i - 4.5) * 1.35;
+            v = 1.45;
+        } else if i < 11.0 {
+            u = (i - 8.5) * 1.35;
+            v = 2.95;
+        } else {
+            let k = (i - FIRST_FINGER) % 2.0;
+            var from_u: number = -2.05 + f * 1.36;
+            var from_v: number = 4.5;
+            var leans: number = 0.27 - f * 0.18;
+            var long: number = 2.05;
+            if f == 1.0 || f == 2.0 {
+                from_v = 4.75;
+                long = 2.2;
+            }
+            if f == 4.0 {
+                from_u = -2.5;
+                from_v = 1.5;
+                leans = 0.62;
+                long = 1.95;
+            }
+            leans *= this.s;
+            if f == 4.0 { leans = min(leans, 1.25); }
+            long *= 1.0 + this.reach[f];
+            let first = this.c * 1.5;
+            q = cos(first);
+            var along: number = 0.0;
+            if k == 1.0 {
+                along = long * q;
+                q = cos(first * 2.0);
+            }
+            u = from_u - sin(leans) * along;
+            v = from_v + cos(leans) * along;
+            r = leans;
+            q *= 1.0 + this.reach[f];
+        }
+        u *= this.e * this.m;
+        // Nobody stands quite still.
+        let sway = sin(Run.clock * 1.6 + i * 2.1) * 0.05;
+        var x: number = this.x + LARGE * (cos(this.a) * u - sin(this.a) * v);
+        var y: number = this.y + LARGE * (sin(this.a) * u + cos(this.a) * v);
+        var turned: number = this.a + r * this.m * this.e + sway;
+        // On the way into it, or out of it; and when there is no hand, in the air, and nowhere.
+        let mine = clamp(this.made * 1.9 - (i / PEOPLE) * 0.9, 0.0, 1.0);
+        let k = mine * mine * (3.0 - 2.0 * mine);
+        var solid: number = this.solid;
+        if k < 1.0 {
+            var from_x: number = stands_at(i);
+            var from_y: number = this.floor_y;
+            var from_turned: number = 0.0;
+            if this.doing == "inside" {
+                let slow = Run.clock * 0.35 + i * 1.7;
+                from_x = this.left + 3.0 + ((i * 8.0) % 21.0) * 1.8 + sin(slow) * 1.6;
+                from_y = this.floor_y + 1.2 + ((i * 5.0) % 7.0) * 1.35 + cos(slow * 1.3) * 0.8;
+                from_turned = sin(slow * 0.8) * 0.5;
+                solid = 0.86;
+            } else {
+                solid = clamp((this.since - 1.4 - i * 0.03) * 1.6, 0.0, 1.0);
+            }
+            x = lerp(from_x, x, k);
+            y = lerp(from_y, y, k) + sin(k * PI) * 1.4;
+            turned = lerp(from_turned, turned, k);
+            q = lerp(1.0, q, k);
+        }
+        it.transform.position.x = x;
+        it.transform.position.y = y;
+        // Behind the fire and the hare, but where it is to be seen what shuts over it.
+        var layer: number = -1.0;
+        if this.doing == "takes it" || (this.doing == "round it" && f >= 0.0) || this.doing == "comes down" || this.doing == "sweeps" { layer = 7.0; }
+        if f >= 0.0 { layer += 1.0; }
+        it.sprite.layer = layer;
+        it.transform.rotation_z = turned;
+        it.transform.scale.x = TALL * (0.72 + 0.28 * this.e);
+        if i % 2.0 == 1.0 { it.transform.scale.x = -it.transform.scale.x; }
+        it.transform.scale.y = TALL * q;
+        it.sprite.tint.a = solid;
+        let half = 1.35 * TALL * q;
+        this.at_x[i] = x - sin(turned) * half;
+        this.at_y[i] = y + cos(turned) * half;
+        // The warmer, the more of it can be seen.
+        var w: number = this.warm[i];
+        if this.doing != "inside" { w = w / WARM_ENOUGH; }
+        var glow: number = 0.0;
+        if f == Palm.known && this.held > 0.0 && this.doing != "inside" {
+            w = 0.25 + 0.75 * w + sin(Run.clock * 6.0) * 0.06;
+            glow = this.glow;
+        }
+        it.sprite.color_offset = struck_white(glow);
+        it.sprite.color_multiply = Color(1.0, 1.0 - w * 0.3, 1.0 - w * 0.62, 1.0);
+    }
+
+    // It comes down on its feet, looks about, and goes to where the others are.
+    fn is_somebody(i: number, dt: number) {
+        let it = this.them[i];
+        let was = this.faces[i];
+        this.faces[i] = was + dt;
+        let t = this.faces[i];
+        it.sprite.color_offset = struck_white(max(0.0, 1.0 - t * 2.0));
+        it.sprite.color_multiply = Color(1.0, 1.0, 1.0, 1.0);
+        let stays = this.doing == "over" || this.doing == "lets go" || this.doing == "inside";
+        if was >= 90.0 {
+            Animation.play(it, "known-" + (i % 10.0).fixed(0));
+            it.transform.position.x = stands_at(i);
+            it.transform.position.y = this.floor_y;
+        }
+        it.transform.rotation_z = lerp(it.transform.rotation_z, 0.0, 1.0 - exp(-7.0 * dt));
+        it.transform.scale.y = lerp(it.transform.scale.y, TALL, 1.0 - exp(-9.0 * dt));
+        if it.transform.position.y > this.floor_y { it.transform.position.y = max(this.floor_y, it.transform.position.y - min(14.0, t * 22.0) * dt); }
+        if it.transform.position.y < this.floor_y { it.transform.position.y = min(this.floor_y, it.transform.position.y + 9.0 * dt); }
+        var to: number = stands_at(i);
+        if t > 1.2 {
+            let off = to - it.transform.position.x;
+            it.transform.position.x += clamp(off, -2.6 * dt, 2.6 * dt);
+            if abs(off) > 0.1 { it.transform.position.y = this.floor_y + abs(sin(t * 7.0)) * 0.08; }
+        }
+        // Everybody looks at the fire. During the rest of it they are only just there.
+        var way: number = 1.0;
+        if it.transform.position.x > this.fire_x { way = -1.0; }
+        it.transform.scale.x = way * TALL;
+        var solid: number = 1.0;
+        if !stays { solid = clamp(3.4 - t, 0.0, 1.0); }
+        it.sprite.tint.a = lerp(it.sprite.tint.a, solid, 1.0 - exp(-8.0 * max(dt, 0.016)));
+    }
+
+    // It is at the end of the finger that has it.
+    fn shows_what_it_has() {
+        let it = World.find("palm-held");
+        if this.held <= 0.0 || this.doing == "away" || this.doing == "over" || this.doing == "inside" {
+            it.transform.position.y = NOWHERE;
+            it.light2d.intensity = 0.0;
+            return;
+        }
+        let tip = FIRST_FINGER + Palm.known * 2.0 + 1.0;
+        let k = this.held * this.held * (3.0 - 2.0 * this.held);
+        var to_x: number = this.at_x[min(tip, 18.0)];
+        var to_y: number = this.at_y[min(tip, 18.0)];
+        if this.doing == "is less" {
+            // Back to whoever it was taken from.
+            to_x = this.from_x;
+            to_y = this.from_y;
+        }
+        var from_x: number = this.from_x;
+        var from_y: number = this.from_y;
+        if this.doing == "is less" {
+            from_x = this.fire_x;
+            from_y = this.floor_y + 1.2;
+            if Palm.known >= 1.0 {
+                from_x = Run.x;
+                from_y = Run.y + 0.2;
+            }
+        }
+        it.transform.position.x = lerp(from_x, to_x, k);
+        it.transform.position.y = lerp(from_y, to_y, k) + sin(k * PI) * 1.5;
+        let beat = 1.0 + sin(Run.clock * 6.0) * 0.12 + this.glow * 0.5;
+        it.transform.scale.x = beat;
+        it.transform.scale.y = beat;
+        var tint: Color = Color(1.0, 0.62, 0.26, 1.0);
+        if Palm.known == 1.0 { tint = Color(0.86, 0.6, 1.0, 1.0); }
+        if Palm.known == 2.0 { tint = Color(0.5, 0.8, 1.0, 1.0); }
+        if Palm.known == 3.0 { tint = Color(1.0, 0.92, 0.4, 1.0); }
+        it.sprite.tint = tint;
+        it.light2d.color = tint;
+        it.light2d.intensity = 1.8 * beat;
+        Effects.emit(it, 1.0);
+    }
+
+    // It was the fire it was light by. The less there is left of that, the darker.
+    fn gets_dark(dt: number) {
+        var to: number = 0.0;
+        if Palm.on && this.doing != "lets go" {
+            to = 0.78;
+            if Palm.has_fire { to = 0.93; }
+            if Palm.known >= 1.0 { to = 0.9; }
+            if this.doing == "takes it" || this.doing == "inside" { to = 0.975; }
+        }
+        this.dark = lerp(this.dark, to, 1.0 - exp(-1.6 * dt));
+        World.find("palm-dark").sprite.tint.a = this.dark;
+    }
+
+    // What is on both sides of it then is only white.
+    fn walls(dt: number) {
+        var to: number = 0.0;
+        if Palm.on && !Palm.over { to = 1.0; }
+        this.up += clamp(to - this.up, -1.2 * dt, 1.2 * dt);
+        for i in 0..2 {
+            let wall = World.find("palm-wall-" + i.fixed(0));
+            var y: number = this.floor_y + 7.0 - (1.0 - this.up) * WALLS;
+            if this.up <= 0.0 { y -= AWAY; }
+            wall.transform.position.y = y;
+        }
+    }
+}

@@ -279,6 +279,8 @@ script Nobody {
 // And who that was, after all.
 script Somebody {
     @export let place: String = "";
+    // Which of those at the fire: they go blank when it is taken, and come back one by one.
+    @export let nth: number = 0.0;
     var much: number = 0.0;
     var faces: number = 1.0;
 
@@ -288,7 +290,9 @@ script Somebody {
     }
 
     fn update(dt: number) {
-        if whole(this.place) { this.much = min(1.0, this.much + dt / 2.2); }
+        if this.place == "all" && Palm.on && !Palm.over && Palm.known <= this.nth {
+            this.much = max(0.0, this.much - dt / 1.2);
+        } else if whole(this.place) { this.much = min(1.0, this.much + dt / 2.2); }
         this.sprite.shader_params.w = this.much;
         if this.much < 1.0 || this.place == "all" { return; }
         // They look at whoever it was that remembered.
@@ -300,10 +304,12 @@ script Somebody {
 // The fire they wait at, all of them, once each has a place to have come from.
 script Gathering {
     var lit: bool = false;
+    var taken: bool = false;
     var since: number = 0.0;
 
     fn start() {
-        this.lit = Save.flag("company_lit", false);
+        // Whoever has only ever lit it had it taken again.
+        this.lit = Save.flag("known_white", false);
         this.since = 9.0;
         if this.lit { Animation.play(this.entity, "lit"); }
     }
@@ -311,7 +317,8 @@ script Gathering {
     fn update(dt: number) {
         let p = this.transform.position;
         if !this.lit {
-            if !whole("all") || !flared(p.x, p.y + 0.7, 1.4, 1.2) { return; }
+            if !whole("all") || Palm.on || !flared(p.x, p.y + 0.7, 1.4, 1.2) { return; }
+            Palm.called = true;
             this.lit = true;
             this.since = 0.0;
             Save.set_flag("company_lit", true);
@@ -320,6 +327,26 @@ script Gathering {
             Audio.play("audio/known.wav", 0.5);
             Effects.emit(this.entity, 90.0);
             Run.shake = max(Run.shake, 0.3);
+        }
+        if Palm.has_fire || (Palm.was_lost && !Palm.called) {
+            // It is in somebody else's hand, or that has gone off with it.
+            if !this.taken {
+                this.taken = true;
+                Animation.play(this.entity, "cold");
+                this.light2d.intensity = 0.0;
+            }
+            if Palm.was_lost {
+                Palm.was_lost = false;
+                this.taken = false;
+                this.lit = false;
+            }
+            return;
+        }
+        if this.taken {
+            this.taken = false;
+            this.since = 0.0;
+            Animation.play(this.entity, "lit");
+            Effects.emit(this.entity, 60.0);
         }
         this.since += dt;
         this.light2d.intensity = 2.2 + sin(Run.clock * 6.0) * 0.12 + max(0.0, 1.5 - this.since) * 1.6;

@@ -88,6 +88,7 @@ STARTS = (
     ("THE HARBOUR", "harbour", (291.5, 171, "harbour", 0), 9, 30, 7, 8),
     ("THE LIGHT AT THE HARBOUR", "harbour", (29.5, 96, "harbour", 0), 9, 30, 7, 8),
     ("UNDER THE MOUNTAIN", "under", 0, 9, 30, 7, 8),
+    ("THE WHITE", "under", (116.0, 8, "under", 0), 9, 30, 7, 8),
     ("THE LAST CLIMB", "peak", 0, 9, 30, 7, 8),
     ("NEAR THE LAST HEARTH", "peak", 3, 9, 30, 7, 8),
 )
@@ -96,7 +97,7 @@ STARTS = (
 def workshop(levels):
     """Behind the title, for whoever makes the game: see `workshop.decay`."""
     by = {a.slug: a for a in levels}
-    assert len(STARTS) <= 22, "the third column is what the hare can do"
+    assert len(STARTS) <= 24, "the third column is what the hare can do"
     out = [panel("back-panel", 2.7, 1.8), words("heading", "THE WORKSHOP", 0.09, 0, 0.78, EMBER_TEXT), words("workshop-note", "START FROM ANYWHERE. IT BEGINS A NEW SAVE.", 0.045, 0, 0.67, PALE)]
     for i, (name, slug, at, gifts, hearts, hearths, warmed) in enumerate(STARTS):
         area = rest = by[slug]
@@ -107,10 +108,10 @@ def workshop(levels):
             fire = at
             x, y = area.braziers[at]
         there = rest.braziers[fire]
-        b = button(f"start-{i}", name, 0.76, 0.092, -0.82 + 0.8 * (i // 11), 0.53 - 0.107 * (i % 11), 0.042, first=i == 0)
+        b = button(f"start-{i}", name, 0.76, 0.092, -0.82 + 0.8 * (i // 12), 0.53 - 0.107 * (i % 12), 0.042, first=i == 0)
         ground = lambda y: round(int(y) + 0.43, 2)  # noqa: E731
         b[0]["components"].update(script("workshop", "StartFrom", area=area.number, x=x, y=ground(y), rest_area=rest.number, rest_x=there[0], rest_y=ground(there[1]),
-                                         gifts=gifts, hearts=hearts, hearths=hearths, warmed=warmed, woken=gifts > 0))
+                                         gifts=gifts, hearts=hearts, hearths=hearths, warmed=warmed, woken=gifts > 0, whole=name == "THE WHITE"))
         out.append(b)
     for i, kind in enumerate(GIFTS):
         out.append(button(f"gift-{i}", kind.upper(), 0.36, 0.12, 0.61 + 0.4 * (i % 2), 0.5 - 0.145 * (i // 2), 0.045))

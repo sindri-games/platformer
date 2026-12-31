@@ -230,14 +230,23 @@ def area_scene(level, areas):
     out += cut(level, "ground", 0, lambda c, r: solid_in(level, c, r), normal_map="textures/{}_n.png")
     out.append(thing("ground", {"sindri.physics2d.collider": {"pieces": [box(x + a / 2, y + b / 2, a, b) for x, y, a, b in level.firm]}}))
     out += workings(level, LEDGE.get(region, "frostwood"))
-    out += scenery(level) + people(level) + lights(level) + under.pieces(level) + cellars.painted(level) + cellars.doors(level) + gorge.swings(level) + gorge.pieces(level) + gorge.bridge(level) + buried.loose(level) + buried.grows(level) + buried.leaves(level) + buried.the_bell(level) + digger.the_digger(level, words("foe-name", "SOMEBODY LISTENING", 0.1, 0, 0.46, PALE, off=True)) + giant.the_giant(level, words("foe-name", "WHAT HOLDS UP THE LAKE", 0.1, 0, 0.46, PALE, off=True)) + harbour.the_light(level, words("foe-name", "WHAT IS LEFT OF THE LIGHT", 0.1, 0, 0.46, PALE, off=True)) + bells(level) + homes(level) + left_behind(level) + alive.about(level)
+    out += scenery(level) + people(level) + lights(level) + under.pieces(level) + cellars.painted(level) + cellars.doors(level) + gorge.swings(level) + gorge.pieces(level) + gorge.bridge(level) + buried.loose(level) + buried.grows(level) + buried.leaves(level) + buried.the_bell(level) + digger.the_digger(level, words("foe-name", "SOMEBODY LISTENING", 0.1, 0, 0.46, PALE, off=True)) + giant.the_giant(level, words("foe-name", "WHAT HOLDS UP THE LAKE", 0.1, 0, 0.46, PALE, off=True)) + harbour.the_light(level, words("foe-name", "WHAT IS LEFT OF THE LIGHT", 0.1, 0, 0.46, PALE, off=True)) + ([words("foe-name", "EVERYBODY NOBODY REMEMBERS", 0.1, 0, 0.46, PALE, off=True)] if level.company else []) + bells(level) + homes(level) + left_behind(level) + alive.about(level)
     out += met(level) + the_dog(level) + the_snowman(level) + the_quilt(level) + the_stoker(level) + the_school(level) + undercroft(level) + on_the_mountain(level) + meetings(level) + braziers(level) + beacons(level) + lines(level) + ways_out(level, areas) + zones(level)
     signs = [dict(s, when="") for s in level.signs]
     if level.hearth and level.slug != LAST:
         out.append(thing("travel", script("things", "Travel", key=f"hearth_{n}"), *level.hearth))
         signs.append(dict(x=level.hearth[0], y=level.hearth[1] + 4.1, action="travel", text="TRAVEL", when=f"hearth_{n}"))
     out += hints(signs) + small_things(level) + put_away(level) + hud(level)
+    out += [narrow(one) for one in out if one["id"] == "foe-name"]
     return scene(level.name, out)
+
+
+def narrow(name):
+    """The same name for a screen that is held upright, which has no room for all of it."""
+    more = name["components"]["sindri.ui.text"]
+    size = min(more["font_size"], round(1.55 / len(more["text"]), 4))
+    small = {**more, "font_size": size, "line_height": round(size * 1.25, 4), "outline": {**more["outline"], "width": round(size * 0.09, 4)}}
+    return {**name, "id": "foe-name-narrow", "name": "foe-name-narrow", "components": {"sindri.ui.text": small}}
 
 
 def small_one(i, f):

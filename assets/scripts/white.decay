@@ -43,7 +43,8 @@ script TheWhite {
         White.blink += dt;
         this.rest = max(0.0, this.rest - dt);
         let stretch = (Run.x > this.from_0 && Run.x < this.to_0 && abs(Run.y - this.floor_0) < 12.0) || (Run.x > this.from_1 && Run.x < this.to_1 && abs(Run.y - this.floor_1) < 12.0);
-        if Run.out || !stretch {
+        // Nor when there is nobody left who is nobody.
+        if Run.out || !stretch || Palm.over {
             if this.here { goes(3.0); }
             return;
         }
