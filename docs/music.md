@@ -5,7 +5,7 @@ Today's songs are placeholders, made by `tools/story_sounds.py`. A finished trac
 the place of the file named after it, in `assets/audio/`, its name goes into `RECORDED`
 in `story_sounds.py`, so that the placeholder is never written over it, and it gets its ✅ here.
 
-**Done so far:** 3 of 32, marked ✅ below. 1 is in the trailer; 2 and 3 are in the game.
+**Done so far:** 4 of 32, marked ✅ below. 1 is in the trailer; 2, 3 and 5 are in the game.
 
 ## Before the first one
 
@@ -86,7 +86,7 @@ Replaces `story-warm`. Upload: slow. Hearthwick once its fire burns, and after m
 
 > Instrumental. The complete lullaby at last, played warmly by felt piano, music box, solo cello and a small string quartet, like people coming in from the cold and sitting down together by a fire. Tender, relieved, glowing, a little tearful. Gentle waltz in three. No drums, no triumph, no big ending. 66 bpm, minor key with warm major moments.
 
-### 5. The giant
+### 5. The giant ✅
 Replaces `story-holds`. Upload: giant. Epic, tense and sad at once:
 it holds the ice up so that nobody falls through, and catches whoever does. It is no villain.
 
