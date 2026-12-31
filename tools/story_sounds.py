@@ -631,7 +631,7 @@ def save(path, wave_, rate=RATE):
 
 
 # Real recordings by now, that are not to be written over: `docs/music.md`.
-RECORDED = ("story-house", "story-road")
+RECORDED = ("story-house", "story-road", "story-holds")
 
 
 def main():
