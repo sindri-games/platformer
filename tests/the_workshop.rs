@@ -87,6 +87,12 @@ const STARTS: [(&str, usize, usize); 24] = [
     ("peak", 9, 30),
 ];
 
+/// The button of the first of them that is there.
+fn start_at(place: &str) -> String {
+    let i = STARTS.iter().position(|(at, ..)| *at == place).unwrap();
+    format!("start-{i}")
+}
+
 fn starts(range: std::ops::Range<usize>) {
     for i in range {
         let (place, gifts, hearts) = STARTS[i];
@@ -154,7 +160,7 @@ fn it_starts_at_each_of_the_last_ones() {
 #[test]
 fn the_bridge_wakes_for_whoever_starts_there() {
     let mut run = workshop(&[]);
-    run.press("start-7");
+    run.press(&start_at("gorge"));
     run.until_in("gorge.scene");
     for _ in 0..10 * 60 {
         run.hold(tinderfoot::sim::Pad {
@@ -176,18 +182,18 @@ fn a_game_that_was_played_is_asked_about_first() {
         ("rest_area", SaveValue::Number(8.0)),
         ("heart_8_0", SaveValue::Flag(true)),
     ]);
-    run.press("start-3");
+    run.press(&start_at("mill"));
     run.wait(0.3);
     assert_eq!(run.scene(), "workshop.scene");
     assert!(run.flag("heart_8_0"));
-    run.press("start-3");
+    run.press(&start_at("mill"));
     run.until_in("mill.scene");
 }
 
 #[test]
 fn from_the_pause_screen_it_gives_and_takes_and_nothing_hurts() {
     let mut run = workshop(&[]);
-    run.press("start-7");
+    run.press(&start_at("gorge"));
     run.until_in("gorge.scene");
     run.wait(0.5);
     let pause = |run: &mut Run| {
