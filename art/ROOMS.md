@@ -133,7 +133,7 @@ home. Sad and kind, never a dungeon.
 
 The road's other rooms are painted already, and stay as they are.
 
-- [ ] `road-four` 336x144. A den dug by three small children: paper snowflakes hung on threads. Bright
+- [x] `road-four` 336x144. A den dug by three small children: paper snowflakes hung on threads. Bright
   blue, and cosy. Leave the wall plain at x 175-235: a chalk drawing goes there in the game.
 
 ### Icebound Mill (`mill`)
