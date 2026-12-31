@@ -37,9 +37,9 @@ These are under the snow, but their windows show a night sky. Paint snow pressed
 pale blue, packed, dark at the bottom, a bit of frost. No sky, no stars, no moon. Only the glass is
 changed. The hall, the bell tower, the classroom and the attic are above the snow, and stay as they are.
 
-- [ ] `wick-bakery`
-- [ ] `wick-cloakroom`
-- [ ] `wick-home`
+- [x] `wick-bakery`
+- [x] `wick-cloakroom`
+- [x] `wick-home`
 
 ### The Cold Works (`works`)
 
@@ -47,22 +47,22 @@ A huge ironworks that went out. Forty people lived and worked here. It is cold n
 they looked after each other, and after the stoker, the furnace that walks. Iron, rivets, copper and
 brick, but homely, never a horror factory.
 
-- [ ] `works-pay` 336x208. The pay office. A barred window in the wall and a row of pigeonholes, all
+- [x] `works-pay` 336x208. The pay office. A barred window in the wall and a row of pigeonholes, all
   empty. The game hangs the cards and a clock on the wall. Dark green, brass.
-- [ ] `works-sleepers` 672x448. Where they slept. One great iron stove in the middle, its pipe going up
+- [x] `works-sleepers` 672x448. Where they slept. One great iron stove in the middle, its pipe going up
   through the roof, warm once and out now. Names chalked along the wall over where the beds stand. Night
   blue. The largest room, so give it time.
-- [ ] `works-wash` 480x352. The wash-house. Three enormous copper boilers joined by pipes, on teal
+- [x] `works-wash` 480x352. The wash-house. Three enormous copper boilers joined by pipes, on teal
   tiles.
-- [ ] `works-boots` 512x256. One hot pipe going back and forth across the whole wall, and boots hung on
+- [x] `works-boots` 512x256. One hot pipe going back and forth across the whole wall, and boots hung on
   it to dry. Exactly one hook is empty. Rust and orange.
-- [ ] `works-pipes` 1072x304. Over their heads: large pipes the whole length of it, some wrapped in old
+- [x] `works-pipes` 1072x304. Over their heads: large pipes the whole length of it, some wrapped in old
   blankets to keep the warm in. Plum and copper. Very wide, so make its two ends look different.
-- [ ] `works-damper` 464x304. A round iron lid as high as the room, with rivets and a red wheel in the
+- [x] `works-damper` 464x304. A round iron lid as high as the room, with rivets and a red wheel in the
   middle. It is SHUT, and that is the story. Cold steel.
-- [ ] `works-mess` 480x240. Where they ate. Two rows of hooks with a mug on each, forty in all, no two
+- [x] `works-mess` 480x240. Where they ate. Two rows of hooks with a mug on each, forty in all, no two
   quite alike. Mustard and cream.
-- [ ] `works-kept` 400x192. The heart of the place. A small dark room where they made up a bed for the
+- [x] `works-kept` 400x192. The heart of the place. A small dark room where they made up a bed for the
   stoker. On the wall, in chalk, they drew it: a square furnace with a kind face and a warm orange
   belly, and all of them holding hands on both sides. Drawn by people who can't draw. Nearly nothing
   else.
@@ -72,60 +72,60 @@ brick, but homely, never a horror factory.
 The first thing anybody sees. A warm old wooden house, empty for years, snow outside. Night at the
 windows is right here. The four floors lie on top of each other, so the beams between them must match.
 
-- [ ] `keeper-hearth` 704x144. The kitchen. Smoke-dark wall round the fireplace at the left. Red-brown.
-- [ ] `keeper-beds` 704x144. The bedroom. Faded flowered paper, paler where pictures hung. Dusk blue.
-- [ ] `keeper-lamps` 704x144. Her workroom: a hook and a painted number for each of the 23 lamps on the
+- [x] `keeper-hearth` 704x144. The kitchen. Smoke-dark wall round the fireplace at the left. Red-brown.
+- [x] `keeper-beds` 704x144. The bedroom. Faded flowered paper, paler where pictures hung. Dusk blue.
+- [x] `keeper-lamps` 704x144. Her workroom: a hook and a painted number for each of the 23 lamps on the
   road. Ochre.
-- [ ] `keeper-cradle` 704x240. The attic, under the roof. One round window at the right with a big moon.
+- [x] `keeper-cradle` 704x240. The attic, under the roof. One round window at the right with a big moon.
   Grey-green.
 
 ### The school (`school`)
 
 It stands above the snow, so night at the windows is right.
 
-- [ ] `school-coats` 192x96. Pegs for the smallest at the height of a hare.
-- [ ] `school-landing` 192x224. The stairs up. Heights of children marked on the wall.
-- [ ] `school-lessons` 544x192. The classroom. A very large map of the valley. The game hangs the
+- [x] `school-coats` 192x96. Pegs for the smallest at the height of a hare.
+- [x] `school-landing` 192x224. The stairs up. Heights of children marked on the wall.
+- [x] `school-lessons` 544x192. The classroom. A very large map of the valley. The game hangs the
   blackboard on the right half: leave room.
-- [ ] `school-teacher` 192x192. Her room. Pressed flowers in frames.
-- [ ] `school-loft` 224x128. Where the scenery from the winter play was put: a big paper moon and paper
+- [x] `school-teacher` 192x192. Her room. Pressed flowers in frames.
+- [x] `school-loft` 224x128. Where the scenery from the winter play was put: a big paper moon and paper
   trees.
-- [ ] `school-upstairs` 368x128. The upper classroom. A paper chain, half fallen down.
+- [x] `school-upstairs` 368x128. The upper classroom. A paper chain, half fallen down.
 
 ### The Bell Wood (`bells`)
 
-- [ ] `bells-ropes` 368x400. In the foot of a hollow tree: ONE great wheel, and a rope from it to every
+- [x] `bells-ropes` 368x400. In the foot of a hollow tree: ONE great wheel, and a rope from it to every
   bough. Warm brown wood, grain running upwards. No bricks.
-- [ ] `bells-ringer` 368x384. The ringer's home above it. A huge round window where a branch used to be,
+- [x] `bells-ringer` 368x384. The ringer's home above it. A huge round window where a branch used to be,
   the misty green wood and the moon outside. Rosy brown wood.
-- [ ] `bells-cracked` 368x224. Shelves of cracked bells, each with its own blanket. Cold green stone.
-- [ ] `bells-den` 368x176. The children's den under the roots. A chalk hare drawn by a child, small
+- [x] `bells-cracked` 368x224. Shelves of cracked bells, each with its own blanket. Cold green stone.
+- [x] `bells-den` 368x176. The children's den under the roots. A chalk hare drawn by a child, small
   things hung on strings. Earth and roots.
-- [ ] `bells-owls` 176x112. A hut on a tree. Owls carved in the boards.
+- [x] `bells-owls` 176x112. A hut on a tree. Owls carved in the boards.
 
 ### The Undercroft (`undercroft`)
 
 Vaults under the village. All of Hearthwick hid here one winter without a fire, and tried to make it a
 home. Sad and kind, never a dungeon.
 
-- [ ] `undercroft-hoist` 480x928. The well they came down. Every ladder from forty houses tied end to
+- [x] `undercroft-hoist` 480x928. The well they came down. Every ladder from forty houses tied end to
   end, and none of them reach the top. Indigo.
-- [ ] `undercroft-numbers` 384x224. The number off every door, 1 to 40, nailed up in rows. Ochre.
-- [ ] `undercroft-washing` 960x320. Vaults hung with long pale sheets. Grey-blue.
-- [ ] `undercroft-hands` 320x240. Handprints in soot and ash, large and small. Red earth.
-- [ ] `undercroft-dormitory` 992x336. Where they slept, and a boss room. Pegs along the wall where the
+- [x] `undercroft-numbers` 384x224. The number off every door, 1 to 40, nailed up in rows. Ochre.
+- [x] `undercroft-washing` 960x320. Vaults hung with long pale sheets. Grey-blue.
+- [x] `undercroft-hands` 320x240. Handprints in soot and ash, large and small. Red earth.
+- [x] `undercroft-dormitory` 992x336. Where they slept, and a boss room. Pegs along the wall where the
   great quilt hung, and the paler patch it left. Violet. Very quiet: the fight has to be easy to see.
-- [ ] `undercroft-supper` 800x272. No windows down here, so somebody painted some: sun, a house, a tree,
+- [x] `undercroft-supper` 800x272. No windows down here, so somebody painted some: sun, a house, a tree,
   flowers. Clumsy and cheerful. Moss green.
-- [ ] `undercroft-footings` 1024x576. The village from below: the undersides of its houses, each with a
+- [x] `undercroft-footings` 1024x576. The village from below: the undersides of its houses, each with a
   lamp let down on a rope. Midnight blue.
-- [ ] `undercroft-cistern` 928x352. They told the children it was a lake. Old waterlines, and fish
+- [x] `undercroft-cistern` 928x352. They told the children it was a lake. Old waterlines, and fish
   painted on the wall. Teal.
-- [ ] `undercroft-ashes` 320x304. Forty fires carried down: heaps of ash, a name over each. Grey.
-- [ ] `undercroft-buckets` 352x352. One great wheel hung with buckets. Brown.
-- [ ] `undercroft-ember` 272x288. One heap is still warm. The glow on the wall, and the shadows of those
+- [x] `undercroft-ashes` 320x304. Forty fires carried down: heaps of ash, a name over each. Grey.
+- [x] `undercroft-buckets` 352x352. One great wheel hung with buckets. Brown.
+- [x] `undercroft-ember` 272x288. One heap is still warm. The glow on the wall, and the shadows of those
   who stood close. The only hot colours in the Undercroft.
-- [ ] `undercroft-unlit` 704x288. Everybody in the village, hand in hand, dark on the wall, round a
+- [x] `undercroft-unlit` 704x288. Everybody in the village, hand in hand, dark on the wall, round a
   great pyre that was built and never lit. They still go round it. Cold grey; no fire anywhere. A coat
   that comes alive hangs in front, so keep it quiet.
 
@@ -133,63 +133,63 @@ home. Sad and kind, never a dungeon.
 
 The road's other rooms are painted already, and stay as they are.
 
-- [ ] `road-four` 336x144. A den dug by three small children: paper snowflakes hung on threads. Bright
+- [x] `road-four` 336x144. A den dug by three small children: paper snowflakes hung on threads. Bright
   blue, and cosy. Leave the wall plain at x 175-235: a chalk drawing goes there in the game.
 
 ### Icebound Mill (`mill`)
 
 These are small finds. Many can only be reached as a flame, so each is a reward for being curious.
 
-- [ ] `mill-stones` 304x192. Under the mill: the great wooden cogwheel that turned the millstones,
+- [x] `mill-stones` 304x192. Under the mill: the great wooden cogwheel that turned the millstones,
   stopped. Slate blue.
-- [ ] `mill-sacks` 384x176. The good flour: sacks piled to the ceiling, each with a chimney chalked on
+- [x] `mill-sacks` 384x176. The good flour: sacks piled to the ceiling, each with a chimney chalked on
   it, so nobody would sell it. Wheat.
 
 ### The Long Watch (`watch`)
 
-- [ ] `watch-chimneys` 320x224. The lookout. Strokes for every night, and above them the last night,
+- [x] `watch-chimneys` 320x224. The lookout. Strokes for every night, and above them the last night,
   drawn in chalk: all the chimneys of the village and nothing coming out of them. Violet.
-- [ ] `watch-winter` 1152x208. A long tunnel of jars, enough for four people for a winter. Full shelves
+- [x] `watch-winter` 1152x208. A long tunnel of jars, enough for four people for a winter. Full shelves
   at the left, nearly empty at the right. Blue.
 
 ### First Frost (`frost`)
 
-- [ ] `frost-turns` 352x192. Where the charcoal burners slept in turns: the phases of the moon drawn in
+- [x] `frost-turns` 352x192. Where the charcoal burners slept in turns: the phases of the moon drawn in
   charcoal in an arch, the full one in the middle. Soot brown.
-- [ ] `frost-underfoot` 368x192. A family hid here while the mountain stepped over them. Five huge toes
+- [x] `frost-underfoot` 368x192. A family hid here while the mountain stepped over them. Five huge toes
   press down through the roof, and nothing fell in. Eerie and gentle. Ice blue.
 
 ### The Crossing (`crossing`)
 
-- [ ] `crossing-soup` 336x224. One enormous pot of soup, for whoever comes. Terracotta.
+- [x] `crossing-soup` 336x224. One enormous pot of soup, for whoever comes. Terracotta.
 
 ### Long Drip (`drip`)
 
-- [ ] `drip-drips` 320x192. Somebody counted the drips: the whole wall is strokes, nine thousand of
+- [x] `drip-drips` 320x192. Somebody counted the drips: the whole wall is strokes, nine thousand of
   them. Teal.
 
 ### Glass Hollow (`hollow`)
 
-- [ ] `hollow-blocks` 352x192. Blocks of ice from the lake, stacked. A fish in one, a leaf in another, a
+- [x] `hollow-blocks` 352x192. Blocks of ice from the lake, stacked. A fish in one, a leaf in another, a
   hare scratched into one. Glacier.
-- [ ] `hollow-glass` 464x208. Where every lamp in the valley was blown: coloured glass hung from the
+- [x] `hollow-glass` 464x208. Where every lamp in the valley was blown: coloured glass hung from the
   ceiling. The game puts the furnace in the middle. Lilac.
 
 ### Buried Wood (`buried`)
 
-- [ ] `buried-nobody` 464x192. Under a green summer wood. The roots have grown into a room: a window, an
+- [x] `buried-nobody` 464x192. Under a green summer wood. The roots have grown into a room: a window, an
   armchair, a door. Nobody has come to live in it. Moss and olive. The game puts flowers in.
-- [ ] `buried-plan` 512x208. A girl's den. Her chalk drawing of how she will dig from her house to the
+- [x] `buried-plan` 512x208. A girl's den. Her chalk drawing of how she will dig from her house to the
   sea, with a boat at the end. Earth.
 
 ### Lake Bed (`lakebed`)
 
-- [ ] `lakebed-afloat` 320x192. Small lamps set afloat in paper boats, rows of them, painted on the
+- [x] `lakebed-afloat` 320x192. Small lamps set afloat in paper boats, rows of them, painted on the
   wall. Deep blue, little gold lights.
 
 ### The Last Hearth (`peak`)
 
-- [ ] `peak-held` 496x240. How the mountain dreams: a huge gentle hand, holding a tiny house with its
+- [x] `peak-held` 496x240. How the mountain dreams: a huge gentle hand, holding a tiny house with its
   windows lit. A goat is fought here, so keep it quiet. Violet, and gold only in the windows.
 
 ### The Harbour (`harbour`)
@@ -198,15 +198,15 @@ These are small finds. Many can only be reached as a flame, so each is a reward 
 net-house, and `coal`, `register`, `bedside` and `light` the four floors of the lighthouse, which has
 round stone walls. In both of those night at the windows is right.
 
-- [ ] `harbour-thirty` 528x336. Thirty people slept here round one lamp: its glow on the wall, and all
+- [x] `harbour-thirty` 528x336. Thirty people slept here round one lamp: its glow on the wall, and all
   their shadows. Sea green.
-- [ ] `harbour-knots` 192x512. A shaft down: every sheet they had, knotted together.
-- [ ] `harbour-marks` 656x288. Eleven big chalk strokes, and then a sun. Grey, and the sun is the only
+- [x] `harbour-knots` 192x512. A shaft down: every sheet they had, knotted together.
+- [x] `harbour-marks` 656x288. Eleven big chalk strokes, and then a sun. Grey, and the sun is the only
   warm thing.
-- [ ] `harbour-nets` 352x144. Nets drying from the beams.
-- [ ] `harbour-loft` 352x128. Where sails were mended.
-- [ ] `harbour-lists` 352x128. The office. A chart of the coast on the wall.
-- [ ] `harbour-coal` 304x288. The coal room. Soot rising up the wall.
-- [ ] `harbour-register` 304x304. Shelves of logbooks. Every night he wrote LIT.
-- [ ] `harbour-bedside` 304x304. His bedroom. A window on the dark sea by the bed.
-- [ ] `harbour-light` 144x160. The lamp room. Glass all round, and it is dark.
+- [x] `harbour-nets` 352x144. Nets drying from the beams.
+- [x] `harbour-loft` 352x128. Where sails were mended.
+- [x] `harbour-lists` 352x128. The office. A chart of the coast on the wall.
+- [x] `harbour-coal` 304x288. The coal room. Soot rising up the wall.
+- [x] `harbour-register` 304x304. Shelves of logbooks. Every night he wrote LIT.
+- [x] `harbour-bedside` 304x304. His bedroom. A window on the dark sea by the bed.
+- [x] `harbour-light` 144x160. The lamp room. Glass all round, and it is dark.
