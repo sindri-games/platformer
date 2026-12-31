@@ -5,6 +5,7 @@
 state Fog {
     // How long since it began to go down, and where it comes up.
     var since: number = -1.0;
+    var down_x: number = 0.0;
     var up_x: number = 0.0;
     var up_y: number = 0.0;
     // How high the top of its head is.
@@ -36,7 +37,7 @@ script FogSheet {
         this.transform.position.x = camera.x;
         this.transform.position.y = camera.y;
         this.transform.scale = Vec3(Run.seen * max(1.0, Viewport.aspect) + 4.0, Run.seen + 4.0, 1.0);
-        var x: number = camera.x + 5.0;
+        var x: number = Fog.down_x;
         var y: number = camera.y - LINE * Run.seen;
         if this.kind == 1.0 {
             // From one hill of it to the next, and lower down the nearer it is.

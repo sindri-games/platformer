@@ -2,7 +2,10 @@
 
 Every track the game needs, in the order worth making them, with a prompt for each.
 Today's songs are placeholders, made by `tools/story_sounds.py`. A finished track takes
-the place of the file named after it, in `assets/audio/`.
+the place of the file named after it, in `assets/audio/`, and its name goes into `RECORDED`
+in `story_sounds.py`, so that the placeholder is never written over it.
+
+**In the game so far:** 2, the title and Keeper's House. 1 is in the trailer.
 
 ## Before the first one
 
@@ -33,6 +36,15 @@ game, so it can be uploaded to Suno and built on:
 
 Upload the file the track names, choose *Cover*, and paste the prompt as the style. If it
 clings too hard to the piano, lower the audio influence. If it loses the tune, raise it.
+
+## Putting one in
+
+- One that dies away by itself needs no loop: a breath of silence after it, and it starts again.
+- As loud as the one it replaces, around -19 LUFS, so that nothing else has to be set again:
+  `ffmpeg -i in.wav -map 0:a -map_metadata -1 -af "volume=-3.4dB,apad=pad_dur=1.6" -c:a libvorbis -q:a 4 out.ogg`
+- `-map_metadata -1` also takes out the maker's name and the link that Suno writes into the file.
+- A browser fetches and unpacks every song before the game starts, and a whole one takes about
+  65 MB of memory. Songs have to be loaded when they are wanted before many more go in.
 
 ## For every track
 

@@ -349,8 +349,17 @@ script Keepsake {
 
 // When it goes over, in seconds from when it is first looked for.
 const OVER: number = 32.4;
+// How much of it is seen, then.
+const SEES: number = 36.0;
 // When it goes down into the fog.
 const DIVES: number = 21.5;
+// When its head comes up out of the fog, and when it opens its eyes.
+const RAISES: number = 11.6;
+const LOOKS: number = 14.2;
+// Where it lies in the mountain it was taken for, and how big it is by it.
+const LIES_X: number = 4.6;
+const LIES_Y: number = -8.9;
+const AS_BIG: number = 0.67;
 
 // The top of the watch, from where it can all be seen. The mountain gets up,
 // once, and the hare goes over the edge into the north.
@@ -361,7 +370,6 @@ script Finale {
     var fell: number = -1.0;
 
     fn start() {
-        for name in ["eye-0", "eye-1"] { hide(name); }
         for i in 0..GLINTS { hide("glint-" + i.fixed(0)); }
     }
 
@@ -377,7 +385,7 @@ script Finale {
             this.since = 0.0;
             Run.home = true;
             Run.facing = 1.0;
-            Run.view = 30.0;
+            Run.view = SEES;
             Run.view_up_to = 5.5;
             hush();
             play_song(10.0);
@@ -391,55 +399,58 @@ script Finale {
             World.set_active(World.find("glint-" + i.fixed(0)), true);
             if i % 3.0 == 0.0 { Audio.play("audio/lamp.wav", 0.12); }
         }
-        if at(13.6, dt) {
-            World.set_active(World.find("eye-0"), true);
-            World.set_active(World.find("eye-1"), true);
-            Audio.play("audio/eyes.wav", 0.8);
-        }
-        if at(16.0, dt) {
-            Audio.play("audio/answer.wav", 1.0);
-            Effects.emit(World.find("mountain"), 90.0);
-        }
-        // Up it gets, out of the snow that lay on it, which is all there was of the
-        // mountain; and has a look, and goes down.
-        let up = clamp((t - 16.0) / 4.8, 0.0, 1.0);
+        // Something that was not there comes up out of what lies in the valley, and
+        // looks; and the mountain behind it is the rest of it. Then it gets up, and the
+        // snow that lay on it goes off.
         let mountain = World.find("mountain");
-        let slid = clamp((t - 16.9) / 3.0, 0.0, 1.0);
-        Mountain.on(mountain).risen = min(up * 6.0, 1.0) * sin(t * 31.0) * 0.07 * (1.0 - slid) - slid * slid * 30.0;
+        // It is no bigger for being looked at from further off than that.
+        Mountain.on(mountain).near = min(1.0, 30.0 / Run.seen);
+        if at(DIVES + 1.0, dt) { Run.view = 30.0; }
+        if at(RAISES, dt) { Audio.play("audio/hollow.wav", 0.8); }
+        if at(LOOKS, dt) { Audio.play("audio/eyes.wav", 0.8); }
+        if at(16.0, dt) { Audio.play("audio/answer.wav", 1.0); }
+        if t > RAISES && t < LOOKS { Run.shake = max(Run.shake, 0.05); }
+        let slides = max(0.0, t - 16.4);
+        mountain.sprite.shader_params.x = slides;
+        var risen: number = 0.0;
+        if t > 16.0 { risen = sin(t * 31.0) * 0.05 * clamp(17.4 - t, 0.0, 1.0); }
+        // All of it is off by then, and none of it is seen to be put away.
+        if slides > 4.2 { risen = -30.0; }
+        Mountain.on(mountain).risen = risen;
         gets_up(t, mountain);
-        if up > 0.0 && t < 21.2 {
+        if t > 16.0 && t < 21.2 {
             Run.shake = max(Run.shake, 0.22);
-            if Random.range(0.0, 1.0) < 0.5 { Effects.emit(mountain, 3.0); }
+            Effects.emit(mountain, 3.0);
         }
         goes_under(t, dt);
-        let open = clamp((t - 13.6) / 1.6, 0.0, 1.0);
-        for name in ["eye-0", "eye-1"] {
-            let eye = World.find(name);
-            eye.sprite.tint = Color(1.0, 1.0, 1.0, open);
-            // It has looked at nothing else since.
-            var blink: number = 1.0;
-            if t > 15.4 && t < 15.65 { blink = 0.1; }
-            eye.transform.scale.y = max(0.05, open * blink);
-        }
         beside(t, dt);
     }
 
+    // It has been lying there all along, as big as it is and where it is: the peak of
+    // it is the mountain's.
     fn gets_up(t: number, mountain: Entity) {
-        if t < 16.0 { return; }
+        if t < RAISES - 0.2 { return; }
         let it = World.find("got-up");
         let size = mountain.transform.scale.x;
-        let comes = clamp((t - 16.2) / 3.6, 0.0, 1.0);
-        let rises = comes * comes * (3.0 - 2.0 * comes);
         let under = max(0.0, t - DIVES);
         let gone = clamp((under - 0.45) / (gone_under() - 0.45), 0.0, 1.0);
-        let stands = mountain.transform.position.y - Mountain.on(mountain).risen * size;
-        it.transform.position.x = mountain.transform.position.x + 2.0 * size;
-        it.transform.position.y = stands + ((rises - 1.0) * 15.0 - 11.4 - gone * gone * 42.0) * size;
-        it.transform.scale = Vec3(size * 0.58, size * 0.58, 1.0);
-        let low = 1.0 - clamp((t - 17.2) / 3.0, 0.0, 1.0);
-        Colossus.on(World.find("colossus")).pose(0.0, low * low * (3.0 - 2.0 * low) + min(1.0, under / 0.45) * 0.6, 0.0);
-        var open: number = clamp((t - 18.0) / 0.5, 0.0, 1.0);
-        if t > 20.6 && t < 20.78 { open = 0.1; }
+        let lies = mountain.transform.position.y - Mountain.on(mountain).risen * size;
+        it.transform.position.x = mountain.transform.position.x + LIES_X * size;
+        // Lower, as long as anything lies on it, than would show over that.
+        let hides = 1.0 - clamp((t - 16.4) / 1.5, 0.0, 1.0);
+        let under_it = hides * hides * 6.0;
+        it.transform.position.y = lies + (LIES_Y - under_it - gone * gone * 42.0) * size;
+        it.transform.scale = Vec3(size * AS_BIG, size * AS_BIG, 1.0);
+        let up = clamp((t - 17.7) / 3.2, 0.0, 1.0);
+        let low = 1.0 - up * up * (3.0 - 2.0 * up) * 0.62;
+        let it_is = Colossus.on(World.find("colossus"));
+        it_is.pose(0.0, low + min(1.0, under / 0.45) * 0.5, 0.0);
+        // Slowly out of it, and heavily, and it stops.
+        let head = clamp((t - RAISES) / 2.8, 0.0, 1.0);
+        let left = 1.0 - head * head * (3.0 - 2.0 * head);
+        it_is.bows(left * 17.0 - under_it / AS_BIG);
+        var open: number = clamp((t - LOOKS) / 1.0, 0.0, 1.0);
+        if (t > 16.2 && t < 16.4) || (t > 20.6 && t < 20.78) { open = 0.1; }
         for name in ["up-eye-0", "up-eye-1"] {
             let eye = World.find(name);
             eye.sprite.tint = Color(1.0, 1.0, 1.0, min(1.0, open * 4.0));
@@ -450,6 +461,7 @@ script Finale {
     fn goes_under(t: number, dt: number) {
         if t < DIVES { return; }
         Fog.since = t - DIVES;
+        Fog.down_x = World.find("got-up").transform.position.x;
         Fog.up_x = World.find("looming").transform.position.x;
         Fog.up_y = this.transform.position.y;
         let spray = World.find("fog-spray");
@@ -461,7 +473,7 @@ script Finale {
             Run.shake = 0.8;
         }
         if Fog.since > 0.8 && Fog.since < 2.4 {
-            spray.transform.position.x = camera.x + 5.0 * Run.seen / 30.0;
+            spray.transform.position.x = Fog.down_x;
             spray.transform.position.y = camera.y - Run.seen * 0.15;
             Effects.emit(spray, 5.0);
             Run.shake = max(Run.shake, 0.3);

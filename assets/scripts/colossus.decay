@@ -17,10 +17,12 @@ const LIFTS: number = 3.4;
 script Colossus {
     var body: Entity = null;
     var head: Entity = null;
+    var neck_y: number = 0.0;
 
     fn start() {
         this.body = World.find("colossus-body");
         this.head = World.find("colossus-head");
+        this.neck_y = this.head.transform.position.y;
         pose(0.0, 0.0, 0.0);
     }
 
@@ -38,6 +40,9 @@ script Colossus {
         this.head.transform.rotation_z = sin(Run.clock * 0.43) * 0.025 - lean * 1.5 + low * 0.1;
         for i in 0..4 { leg(i, beats, high, lean, walks); }
     }
+
+    // Its head down by this much, whatever the rest of it does.
+    fn bows(down: number) { this.head.transform.position.y = this.neck_y - down; }
 
     fn leg(i: number, beats: number, high: number, lean: number, walks: number) {
         let thigh = World.find("colossus-thigh-" + i.fixed(0));

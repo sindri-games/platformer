@@ -5809,8 +5809,8 @@
     "sindri.sprite": {
      "texture": "textures/mountain.png",
      "size": [
-      46,
-      27.0
+      42,
+      24.65217
      ],
      "offset": [
       0.0,
@@ -5823,7 +5823,14 @@
       1,
       1
      ],
-     "unlit": true
+     "unlit": true,
+     "shader": "shaders/slides.wgsl",
+     "shader_params": [
+      0,
+      1,
+      0.92,
+      0.88
+     ]
     },
     "sindri.particles": {
      "playing": false,
@@ -5869,9 +5876,10 @@
      "source": "scripts/sights.decay",
      "script": "Mountain",
      "properties": {
-      "at_x": 236,
+      "at_x": 245,
       "low": 1.6,
-      "head": 5.1875
+      "head": -4.9,
+      "aside": 4.6
      }
     }
    }
@@ -5882,7 +5890,7 @@
    "transform_3d": {
     "position": [
      0.0,
-     -21.4,
+     -20.22609,
      0.0
     ],
     "rotation": [
@@ -5901,7 +5909,7 @@
     "sindri.sprite": {
      "texture": "textures/white.png",
      "size": [
-      44.16,
+      40.32,
       16
      ],
      "offset": [
@@ -5914,94 +5922,6 @@
       0.2926,
       0.552,
       1
-     ],
-     "unlit": true
-    }
-   },
-   "parent": "mountain"
-  },
-  {
-   "id": "eye-0",
-   "name": "eye-0",
-   "transform_3d": {
-    "position": [
-     4.375,
-     1.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1,
-     1,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/eye-far.png",
-     "size": [
-      1.375,
-      0.75
-     ],
-     "offset": [
-      0.0,
-      0.0
-     ],
-     "layer": -30,
-     "tint": [
-      1,
-      1,
-      1,
-      0
-     ],
-     "unlit": true
-    }
-   },
-   "parent": "mountain"
-  },
-  {
-   "id": "eye-1",
-   "name": "eye-1",
-   "transform_3d": {
-    "position": [
-     6.0,
-     1.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     -1,
-     1,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/eye-far.png",
-     "size": [
-      1.375,
-      0.75
-     ],
-     "offset": [
-      0.0,
-      0.0
-     ],
-     "layer": -30,
-     "tint": [
-      1,
-      1,
-      1,
-      0
      ],
      "unlit": true
     }
@@ -19717,7 +19637,7 @@
       -3.4375,
       0.375
      ],
-     "layer": -32,
+     "layer": -30,
      "tint": [
       0.92,
       0.88,
@@ -19761,7 +19681,7 @@
       0.0,
       0.0
      ],
-     "layer": -32,
+     "layer": -30,
      "tint": [
       1,
       1,
@@ -19805,7 +19725,7 @@
       0.0,
       0.0
      ],
-     "layer": -32,
+     "layer": -30,
      "tint": [
       1,
       1,

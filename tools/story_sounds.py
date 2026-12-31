@@ -630,13 +630,17 @@ def save(path, wave_, rate=RATE):
         file.writeframes((wave_ * 32767).astype("<i2").tobytes())
 
 
+# Real recordings by now, that are not to be written over: `docs/music.md`.
+RECORDED = ("story-house",)
+
+
 def main():
     wanted = sys.argv[1:]
     for name, make in effects().items():
         if not wanted or name in wanted:
             save(OUT / f"{name}.wav", level_off(make(), 0.85))
     for name, make in {**{f"story-{k}": v for k, v in music().items()}, **{f"air-{k}": v for k, v in airs().items()}}.items():
-        if wanted and name not in wanted:
+        if name in RECORDED or (wanted and name not in wanted):
             continue
         with tempfile.NamedTemporaryFile(suffix=".wav") as raw:
             save(raw.name, level_off(make(), 0.5 if name == "story-wind" or name.startswith("air-") else 0.8))

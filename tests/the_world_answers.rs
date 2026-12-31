@@ -292,16 +292,38 @@ fn what_the_great_bell_wakes_goes_over_the_wood_and_only_its_legs_are_seen() {
 #[test]
 fn the_mountain_gets_up_out_of_what_lay_on_it() {
     let mut run = Run::open_area("watch", [92.0, 96.44, 0.0, 0.0], ALL).unwrap();
-    run.wait(14.0);
-    let before = place(&run, "mountain")[1];
+    let open = |run: &Run| {
+        let eye = run.find("up-eye-0").unwrap();
+        run.world.get(eye).unwrap().components["sindri.sprite"]["tint"][3]
+            .as_f64()
+            .unwrap()
+    };
+    run.wait(11.0);
+    let mountain = place(&run, "mountain");
     assert!(place(&run, "got-up")[1] < -800.0);
-    run.wait(7.0);
-    let (snow, it) = (place(&run, "mountain")[1], place(&run, "got-up")[1]);
-    assert!(snow < before - 25.0, "what lay on it has slid off: {snow}");
-    assert!(it > before - 25.0, "and it stands there: {it}");
+    run.wait(3.0);
+    // First its head, with its eyes shut, and only then does it look.
+    assert!(open(&run) < 0.01);
+    run.wait(1.6);
+    assert!(open(&run) > 0.99);
+    let lies = place(&run, "got-up");
+    let still = place(&run, "mountain");
+    assert!(
+        (still[1] - mountain[1]).abs() < 1.0,
+        "nothing has moved yet"
+    );
+    run.wait(5.4);
+    let (snow, it) = (place(&run, "mountain")[1], place(&run, "got-up"));
+    assert!(
+        snow < still[1] - 25.0,
+        "what lay on it has slid off: {snow}"
+    );
+    // It is the same mountain, that stands up from where it lay.
+    assert!((it[0] - lies[0]).abs() < 1.0, "{} and {}", it[0], lies[0]);
+    assert!(it[1] > lies[1] - 1.0, "and it stands there: {}", it[1]);
     run.wait(3.0);
     let gone = place(&run, "got-up")[1];
-    assert!(gone < it - 30.0, "and then it goes under: {gone}");
+    assert!(gone < it[1] - 30.0, "and then it goes under: {gone}");
 }
 
 #[test]

@@ -40,8 +40,9 @@ def from_middle(at, size):
     return (at[0] - size[0] / 2) * PX, (size[1] / 2 - at[1]) * PX
 
 
-def standing(root, layer, tint, size=1.0, turned=False, eye="eye", here=None, y=0.0):
-    """All of it, by the ground under the middle of its body. It faces left, or right if it is `turned`; `here` is what else is on the root of it.
+def standing(root, layer, tint, size=1.0, turned=False, eye="eye", here=None, y=0.0, before=0):
+    """All of it, by the ground under the middle of its body. It faces left, or right if it is `turned`; `here` is what else is on the root of it;
+    and its head is so many layers `before` the rest.
 
     It is all in one layer, and which part is before which is how far off each is."""
     dark = [*(c * FAR for c in tint[:3]), tint[3]]
@@ -58,9 +59,9 @@ def standing(root, layer, tint, size=1.0, turned=False, eye="eye", here=None, y=
         # What hangs from the body is behind it.
         out.append(part(-3 if far else -1, f"colossus-thigh-{i}", hung("thigh", THIGH, THIGH_BY, layer, dark if far else tint), *from_middle(HIPS[i], BODY), parent="colossus-body"))
         out.append(part(-0.5, f"colossus-shin-{i}", hung("shin", SHIN, SHIN_BY, layer, dark if far else tint), (KNEE[0] - THIGH_BY[0]) * PX, (THIGH_BY[1] - KNEE[1]) * PX, parent=f"colossus-thigh-{i}"))
-    out.append(part(1, "colossus-head", hung("head", HEAD, HEAD_BY, layer, tint), *from_middle(NECK, BODY), parent="colossus-body"))
+    out.append(part(1, "colossus-head", hung("head", HEAD, HEAD_BY, layer + before, tint), *from_middle(NECK, BODY), parent="colossus-body"))
     for i, (x, down) in enumerate(EYES):
-        out.append(part(1, f"{eye}-{i}", sprite("eye-far.png", 48 * PX, 26 * PX, layer, unlit=True, tint=[1, 1, 1, 0]), (x - HEAD_BY[0]) * PX, (HEAD_BY[1] - down) * PX, sx=1 - 2 * i, parent="colossus-head"))
+        out.append(part(1, f"{eye}-{i}", sprite("eye-far.png", 48 * PX, 26 * PX, layer + before, unlit=True, tint=[1, 1, 1, 0]), (x - HEAD_BY[0]) * PX, (HEAD_BY[1] - down) * PX, sx=1 - 2 * i, parent="colossus-head"))
     return out
 
 
