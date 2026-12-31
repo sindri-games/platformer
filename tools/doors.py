@@ -15,7 +15,9 @@ def extent(chamber, part="back"):
 
 
 def solid(level, x, y):
-    return not (0 <= x < level.width and 0 <= y < level.height) or level.rows[level.height - 1 - y][x] in "#%|:"
+    """Past the edge it goes on as it was at the edge, so that a room can have a way out there."""
+    x, y = min(max(x, 0), level.width - 1), min(max(y, 0), level.height - 1)
+    return level.rows[level.height - 1 - y][x] in "#%|:"
 
 
 def room_at(level, x, y):

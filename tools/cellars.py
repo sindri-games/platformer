@@ -1311,6 +1311,44 @@ def held(rng, w, h):
     return image
 
 
+def unlit(rng, w, h):
+    """Nobody ever lit it. They still go round it."""
+    image = plaster(rng, w, h, ("33303a", "403c48", "544e5d", "6b6476"))
+    cx, floor = w // 2 + 66, h - 54
+    for i in range(22):  # everybody, hand in hand
+        a = math.pi * (0.02 + i * 0.96 / 21)
+        x, y = int(cx - math.cos(a) * 208), int(floor - 34 - math.sin(a) * 74)
+        r = 5 + i % 3
+        c = rgb(("2a2731", "302c39", "25222b")[i % 3])
+        ellipse(image, x, y, r, r, c)
+        for k in range(20 + r):
+            rect(image, x - 4 - k // 4, y + r + k, 9 + k // 4 * 2, 1, c)
+        b = math.pi * (0.02 + (i + 1) * 0.96 / 21)
+        if i < 21:
+            line(image, x + 4, y + r + 9, int(cx - math.cos(b) * 208) - 4, int(floor - 34 - math.sin(b) * 74) + r + 9, c, 2)
+    for i in range(15):  # what they built, as high as they could
+        lean = (i - 7) / 7
+        line(image, cx + lean * 78, floor, cx + lean * 9, floor - 92 + abs(lean) * 20, rgb("2a2430"), 8)
+        line(image, cx + lean * 78 - 1, floor, cx + lean * 9 - 1, floor - 92 + abs(lean) * 20, rgb(("8b7a78", "7b6c70", "968480")[i % 3]), 5)
+    for k in range(3):
+        line(image, cx - 60 + k * 14, floor - 18 - k * 22, cx + 60 - k * 14, floor - 21 - k * 22, rgb("5c5058"), 4)
+    return image
+
+
+def four(rng, w, h):
+    """Dug out by three small ones. They cut out the snow for it as well."""
+    image = plaster(rng, w, h, ("2a3560", "354274", "45548d", "5a6ba8"))
+    for i in range(9):
+        x, low, r = 62 + i * 24, 58 + (i * 5) % 9, 4 + i % 3
+        if i in (5, 6):  # and one of them drew on the wall there
+            continue
+        rect(image, x, 46, 1, low - 46 - r, rgb("8a93c0"))
+        for k in range(6):
+            a = k * math.pi / 3 + i * 0.2
+            line(image, x, low, x + math.cos(a) * r, low + math.sin(a) * r, rgb("ccd4f0"), 1)
+    return image
+
+
 ROOMS = {  # how it is painted, and its rim: shade, stone, light; and what the floor is laid with
     "store": (store, ("4a4862", "8e8ca8", "d3d2e2"), 26),
     "low": (low, ("4a3b3d", "8a6f62", "c4a48c"), 17),
@@ -1370,6 +1408,8 @@ ROOMS = {  # how it is painted, and its rim: shade, stone, light; and what the f
     "plan": (plan, ("3b2f25", "94765e", "e8cca8"), 19),
     "afloat": (afloat, ("173550", "4783a4", "b4dcf0"), 20),
     "held": (held, ("241d44", "6757a4", "cabef6"), 23),
+    "unlit": (unlit, ("3b3744", "857c94", "dcd4e8"), 21),
+    "four": (four, ("303c6c", "7384c4", "d2dcfa"), 15),
 }
 
 

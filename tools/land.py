@@ -1358,14 +1358,16 @@ def lids(level):
         image, bumps = ground(replace(level, rows=["".join(row) for row in rows]))
         for r, row in enumerate(rows):  # whoever is by the way in is not behind it
             for at in (x - 1, x + w):
-                if row[at] not in "#%|":
+                if 0 <= at < level.width and row[at] not in "#%|":
                     image[r * TILE : (r + 1) * TILE, at * TILE : (at + 1) * TILE] = 0
         for up in range(y - 1, y + h + 1):  # and what is round it may be the wall of another
-            for at in range(x - 1, x + w + 1):
+            for at in range(max(x - 1, 0), min(x + w + 1, level.width)):
                 if doors.room_at(level, at, up) not in (-1, i):
                     r = level.height - 1 - up
                     image[r * TILE : (r + 1) * TILE, at * TILE : (at + 1) * TILE] = 0
-        cut = np.s_[(level.height - y - h - 1) * TILE : (level.height - y + 1) * TILE, (x - 1) * TILE : (x + w + 1) * TILE]
+        # One at the edge of the map has its last tile once more.
+        image, bumps = (np.pad(p, ((0, 0), (TILE, TILE), (0, 0)), mode="edge") for p in (image, bumps))
+        cut = np.s_[(level.height - y - h - 1) * TILE : (level.height - y + 1) * TILE, x * TILE : (x + w + 2) * TILE]
         out[f"lid-{level.number}-{i}"], out[f"lid-{level.number}-{i}_n"] = image[cut], bumps[cut]
     return out
 

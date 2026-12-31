@@ -6933,13 +6933,34 @@
        "shape": {
         "shape": "box",
         "half_extents": [
+         12.5,
+         0.5
+        ]
+       },
+       "offset": [
+        199.5,
+        22.5
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 1,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      },
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
          12.0,
-         2.0
+         1.5
         ]
        },
        "offset": [
         199.0,
-        21.0
+        20.5
        ],
        "rotation": 0,
        "sensor": false,
@@ -18482,6 +18503,104 @@
      "script": "Painted",
      "properties": {
       "room": 8
+     }
+    }
+   }
+  },
+  {
+   "id": "room-9-back",
+   "name": "room-9-back",
+   "transform_3d": {
+    "position": [
+     218.5,
+     21.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/room-road-four-back.png",
+     "size": [
+      21,
+      9
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -9,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/rooms.decay",
+     "script": "Painted",
+     "properties": {
+      "room": 9
+     }
+    }
+   }
+  },
+  {
+   "id": "room-9-front",
+   "name": "room-9-front",
+   "transform_3d": {
+    "position": [
+     218.5,
+     21.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/room-road-four-front.png",
+     "size": [
+      21,
+      9
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/rooms.decay",
+     "script": "Painted",
+     "properties": {
+      "room": 9
      }
     }
    }
@@ -32928,7 +33047,8 @@
       "half_w": 20.0,
       "half_h": 6.5,
       "size": 14.0,
-      "painted": true
+      "painted": true,
+      "more": true
      }
     }
    }
@@ -33036,7 +33156,8 @@
       "half_w": 10.5,
       "half_h": 9.5,
       "size": 15.0,
-      "painted": true
+      "painted": true,
+      "more": true
      }
     }
    }
@@ -33360,7 +33481,8 @@
       "half_w": 6.5,
       "half_h": 8.0,
       "size": 11.0,
-      "painted": true
+      "painted": true,
+      "more": true
      }
     }
    }
@@ -33413,8 +33535,10 @@
       "index": 9,
       "half_w": 7.5,
       "half_h": 1.5,
-      "size": 13.0,
-      "painted": false
+      "size": 9.5,
+      "painted": true,
+      "more": true,
+      "over": 0.9
      }
     }
    }
