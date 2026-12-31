@@ -15798,7 +15798,8 @@
      "source": "scripts/under.decay",
      "script": "Somebody",
      "properties": {
-      "place": "all"
+      "place": "all",
+      "nth": 0
      }
     }
    }
@@ -15855,7 +15856,8 @@
      "source": "scripts/under.decay",
      "script": "Somebody",
      "properties": {
-      "place": "all"
+      "place": "all",
+      "nth": 1
      }
     }
    }
@@ -15912,7 +15914,8 @@
      "source": "scripts/under.decay",
      "script": "Somebody",
      "properties": {
-      "place": "all"
+      "place": "all",
+      "nth": 2
      }
     }
    }
@@ -15969,7 +15972,8 @@
      "source": "scripts/under.decay",
      "script": "Somebody",
      "properties": {
-      "place": "all"
+      "place": "all",
+      "nth": 3
      }
     }
    }
@@ -16026,7 +16030,8 @@
      "source": "scripts/under.decay",
      "script": "Somebody",
      "properties": {
-      "place": "all"
+      "place": "all",
+      "nth": 4
      }
     }
    }
@@ -16083,7 +16088,8 @@
      "source": "scripts/under.decay",
      "script": "Somebody",
      "properties": {
-      "place": "all"
+      "place": "all",
+      "nth": 5
      }
     }
    }
@@ -16680,6 +16686,5639 @@
    }
   },
   {
+   "id": "palm",
+   "name": "palm",
+   "transform_3d": {
+    "position": [
+     127.0,
+     8.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/palm.decay",
+     "script": "TheHand",
+     "properties": {
+      "left": 106.0,
+      "right": 148.0,
+      "floor_y": 8.0,
+      "fire_x": 127.0
+     }
+    }
+   }
+  },
+  {
+   "id": "palm-held",
+   "name": "palm-held",
+   "transform_3d": {
+    "position": [
+     127.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/halo.png",
+     "size": [
+      3,
+      3
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 12,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.68,
+      0.36,
+      1
+     ],
+     "intensity": 0,
+     "radius": 9,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      0.0
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-spark.png",
+     "rate": 0,
+     "max": 90,
+     "lifetime": 0.7,
+     "lifetime_spread": 0.4,
+     "speed": 2,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.26,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 12,
+     "colors": [
+      [
+       1,
+       0.93,
+       0.6,
+       1
+      ],
+      [
+       1,
+       0.5,
+       0.2,
+       1
+      ],
+      [
+       0.7,
+       0.2,
+       0.2,
+       0
+      ]
+     ],
+     "glow": true
+    }
+   }
+  },
+  {
+   "id": "palm-dark",
+   "name": "palm-dark",
+   "transform_3d": {
+    "position": [
+     127.0,
+     15.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/white.png",
+     "size": [
+      66,
+      14
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -3,
+     "tint": [
+      0.05,
+      0.075,
+      0.19,
+      0
+     ],
+     "unlit": true
+    }
+   }
+  },
+  {
+   "id": "palm-dust",
+   "name": "palm-dust",
+   "transform_3d": {
+    "position": [
+     127.0,
+     8.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 160,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 6,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 150,
+     "shape": "box",
+     "shape_size": [
+      5,
+      0.2
+     ],
+     "gravity": [
+      0,
+      -6
+     ],
+     "drag": 1.5,
+     "size": 0.5,
+     "size_end": 0.2,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.95,
+       0.97,
+       1,
+       0.9
+      ],
+      [
+       0.7,
+       0.8,
+       0.95,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "palm-0",
+   "name": "palm-0",
+   "transform_3d": {
+    "position": [
+     127.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/palm.png#nobody-0",
+     "size": [
+      3.625,
+      4.25
+     ],
+     "offset": [
+      0.0,
+      2.0625
+     ],
+     "layer": 7,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true,
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "nobody-0": {
+       "frames": [
+        "nobody-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-1": {
+       "frames": [
+        "nobody-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-2": {
+       "frames": [
+        "nobody-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-3": {
+       "frames": [
+        "nobody-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-4": {
+       "frames": [
+        "nobody-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-5": {
+       "frames": [
+        "nobody-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-6": {
+       "frames": [
+        "nobody-6"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-7": {
+       "frames": [
+        "nobody-7"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-8": {
+       "frames": [
+        "nobody-8"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-9": {
+       "frames": [
+        "nobody-9"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-0": {
+       "frames": [
+        "known-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-1": {
+       "frames": [
+        "known-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-2": {
+       "frames": [
+        "known-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-3": {
+       "frames": [
+        "known-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-4": {
+       "frames": [
+        "known-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-5": {
+       "frames": [
+        "known-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-6": {
+       "frames": [
+        "known-6"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-7": {
+       "frames": [
+        "known-7"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-8": {
+       "frames": [
+        "known-8"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-9": {
+       "frames": [
+        "known-9"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "nobody-0",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.9,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.2,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       0.9,
+       0.7,
+       0.9
+      ],
+      [
+       1,
+       0.7,
+       0.4,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      0,
+      1.2
+     ]
+    }
+   }
+  },
+  {
+   "id": "palm-1",
+   "name": "palm-1",
+   "transform_3d": {
+    "position": [
+     127.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/palm.png#nobody-1",
+     "size": [
+      3.625,
+      4.25
+     ],
+     "offset": [
+      0.0,
+      2.0625
+     ],
+     "layer": 7,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true,
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "nobody-0": {
+       "frames": [
+        "nobody-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-1": {
+       "frames": [
+        "nobody-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-2": {
+       "frames": [
+        "nobody-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-3": {
+       "frames": [
+        "nobody-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-4": {
+       "frames": [
+        "nobody-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-5": {
+       "frames": [
+        "nobody-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-6": {
+       "frames": [
+        "nobody-6"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-7": {
+       "frames": [
+        "nobody-7"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-8": {
+       "frames": [
+        "nobody-8"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-9": {
+       "frames": [
+        "nobody-9"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-0": {
+       "frames": [
+        "known-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-1": {
+       "frames": [
+        "known-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-2": {
+       "frames": [
+        "known-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-3": {
+       "frames": [
+        "known-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-4": {
+       "frames": [
+        "known-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-5": {
+       "frames": [
+        "known-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-6": {
+       "frames": [
+        "known-6"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-7": {
+       "frames": [
+        "known-7"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-8": {
+       "frames": [
+        "known-8"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-9": {
+       "frames": [
+        "known-9"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "nobody-1",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.9,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.2,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       0.9,
+       0.7,
+       0.9
+      ],
+      [
+       1,
+       0.7,
+       0.4,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      0,
+      1.2
+     ]
+    }
+   }
+  },
+  {
+   "id": "palm-2",
+   "name": "palm-2",
+   "transform_3d": {
+    "position": [
+     127.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/palm.png#nobody-2",
+     "size": [
+      3.625,
+      4.25
+     ],
+     "offset": [
+      0.0,
+      2.0625
+     ],
+     "layer": 7,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true,
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "nobody-0": {
+       "frames": [
+        "nobody-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-1": {
+       "frames": [
+        "nobody-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-2": {
+       "frames": [
+        "nobody-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-3": {
+       "frames": [
+        "nobody-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-4": {
+       "frames": [
+        "nobody-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-5": {
+       "frames": [
+        "nobody-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-6": {
+       "frames": [
+        "nobody-6"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-7": {
+       "frames": [
+        "nobody-7"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-8": {
+       "frames": [
+        "nobody-8"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-9": {
+       "frames": [
+        "nobody-9"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-0": {
+       "frames": [
+        "known-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-1": {
+       "frames": [
+        "known-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-2": {
+       "frames": [
+        "known-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-3": {
+       "frames": [
+        "known-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-4": {
+       "frames": [
+        "known-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-5": {
+       "frames": [
+        "known-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-6": {
+       "frames": [
+        "known-6"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-7": {
+       "frames": [
+        "known-7"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-8": {
+       "frames": [
+        "known-8"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-9": {
+       "frames": [
+        "known-9"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "nobody-2",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.9,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.2,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       0.9,
+       0.7,
+       0.9
+      ],
+      [
+       1,
+       0.7,
+       0.4,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      0,
+      1.2
+     ]
+    }
+   }
+  },
+  {
+   "id": "palm-3",
+   "name": "palm-3",
+   "transform_3d": {
+    "position": [
+     127.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/palm.png#nobody-3",
+     "size": [
+      3.625,
+      4.25
+     ],
+     "offset": [
+      0.0,
+      2.0625
+     ],
+     "layer": 7,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true,
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "nobody-0": {
+       "frames": [
+        "nobody-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-1": {
+       "frames": [
+        "nobody-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-2": {
+       "frames": [
+        "nobody-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-3": {
+       "frames": [
+        "nobody-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-4": {
+       "frames": [
+        "nobody-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-5": {
+       "frames": [
+        "nobody-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-6": {
+       "frames": [
+        "nobody-6"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-7": {
+       "frames": [
+        "nobody-7"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-8": {
+       "frames": [
+        "nobody-8"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-9": {
+       "frames": [
+        "nobody-9"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-0": {
+       "frames": [
+        "known-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-1": {
+       "frames": [
+        "known-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-2": {
+       "frames": [
+        "known-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-3": {
+       "frames": [
+        "known-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-4": {
+       "frames": [
+        "known-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-5": {
+       "frames": [
+        "known-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-6": {
+       "frames": [
+        "known-6"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-7": {
+       "frames": [
+        "known-7"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-8": {
+       "frames": [
+        "known-8"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-9": {
+       "frames": [
+        "known-9"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "nobody-3",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.9,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.2,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       0.9,
+       0.7,
+       0.9
+      ],
+      [
+       1,
+       0.7,
+       0.4,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      0,
+      1.2
+     ]
+    }
+   }
+  },
+  {
+   "id": "palm-4",
+   "name": "palm-4",
+   "transform_3d": {
+    "position": [
+     127.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/palm.png#nobody-4",
+     "size": [
+      3.625,
+      4.25
+     ],
+     "offset": [
+      0.0,
+      2.0625
+     ],
+     "layer": 7,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true,
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "nobody-0": {
+       "frames": [
+        "nobody-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-1": {
+       "frames": [
+        "nobody-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-2": {
+       "frames": [
+        "nobody-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-3": {
+       "frames": [
+        "nobody-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-4": {
+       "frames": [
+        "nobody-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-5": {
+       "frames": [
+        "nobody-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-6": {
+       "frames": [
+        "nobody-6"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-7": {
+       "frames": [
+        "nobody-7"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-8": {
+       "frames": [
+        "nobody-8"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-9": {
+       "frames": [
+        "nobody-9"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-0": {
+       "frames": [
+        "known-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-1": {
+       "frames": [
+        "known-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-2": {
+       "frames": [
+        "known-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-3": {
+       "frames": [
+        "known-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-4": {
+       "frames": [
+        "known-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-5": {
+       "frames": [
+        "known-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-6": {
+       "frames": [
+        "known-6"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-7": {
+       "frames": [
+        "known-7"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-8": {
+       "frames": [
+        "known-8"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-9": {
+       "frames": [
+        "known-9"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "nobody-4",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.9,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.2,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       0.9,
+       0.7,
+       0.9
+      ],
+      [
+       1,
+       0.7,
+       0.4,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      0,
+      1.2
+     ]
+    }
+   }
+  },
+  {
+   "id": "palm-5",
+   "name": "palm-5",
+   "transform_3d": {
+    "position": [
+     127.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/palm.png#nobody-5",
+     "size": [
+      3.625,
+      4.25
+     ],
+     "offset": [
+      0.0,
+      2.0625
+     ],
+     "layer": 7,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true,
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "nobody-0": {
+       "frames": [
+        "nobody-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-1": {
+       "frames": [
+        "nobody-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-2": {
+       "frames": [
+        "nobody-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-3": {
+       "frames": [
+        "nobody-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-4": {
+       "frames": [
+        "nobody-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-5": {
+       "frames": [
+        "nobody-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-6": {
+       "frames": [
+        "nobody-6"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-7": {
+       "frames": [
+        "nobody-7"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-8": {
+       "frames": [
+        "nobody-8"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-9": {
+       "frames": [
+        "nobody-9"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-0": {
+       "frames": [
+        "known-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-1": {
+       "frames": [
+        "known-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-2": {
+       "frames": [
+        "known-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-3": {
+       "frames": [
+        "known-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-4": {
+       "frames": [
+        "known-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-5": {
+       "frames": [
+        "known-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-6": {
+       "frames": [
+        "known-6"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-7": {
+       "frames": [
+        "known-7"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-8": {
+       "frames": [
+        "known-8"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-9": {
+       "frames": [
+        "known-9"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "nobody-5",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.9,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.2,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       0.9,
+       0.7,
+       0.9
+      ],
+      [
+       1,
+       0.7,
+       0.4,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      0,
+      1.2
+     ]
+    }
+   }
+  },
+  {
+   "id": "palm-6",
+   "name": "palm-6",
+   "transform_3d": {
+    "position": [
+     127.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/palm.png#nobody-6",
+     "size": [
+      3.625,
+      4.25
+     ],
+     "offset": [
+      0.0,
+      2.0625
+     ],
+     "layer": 7,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true,
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "nobody-0": {
+       "frames": [
+        "nobody-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-1": {
+       "frames": [
+        "nobody-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-2": {
+       "frames": [
+        "nobody-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-3": {
+       "frames": [
+        "nobody-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-4": {
+       "frames": [
+        "nobody-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-5": {
+       "frames": [
+        "nobody-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-6": {
+       "frames": [
+        "nobody-6"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-7": {
+       "frames": [
+        "nobody-7"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-8": {
+       "frames": [
+        "nobody-8"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-9": {
+       "frames": [
+        "nobody-9"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-0": {
+       "frames": [
+        "known-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-1": {
+       "frames": [
+        "known-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-2": {
+       "frames": [
+        "known-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-3": {
+       "frames": [
+        "known-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-4": {
+       "frames": [
+        "known-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-5": {
+       "frames": [
+        "known-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-6": {
+       "frames": [
+        "known-6"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-7": {
+       "frames": [
+        "known-7"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-8": {
+       "frames": [
+        "known-8"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-9": {
+       "frames": [
+        "known-9"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "nobody-6",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.9,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.2,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       0.9,
+       0.7,
+       0.9
+      ],
+      [
+       1,
+       0.7,
+       0.4,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      0,
+      1.2
+     ]
+    }
+   }
+  },
+  {
+   "id": "palm-7",
+   "name": "palm-7",
+   "transform_3d": {
+    "position": [
+     127.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/palm.png#nobody-7",
+     "size": [
+      3.625,
+      4.25
+     ],
+     "offset": [
+      0.0,
+      2.0625
+     ],
+     "layer": 7,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true,
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "nobody-0": {
+       "frames": [
+        "nobody-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-1": {
+       "frames": [
+        "nobody-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-2": {
+       "frames": [
+        "nobody-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-3": {
+       "frames": [
+        "nobody-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-4": {
+       "frames": [
+        "nobody-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-5": {
+       "frames": [
+        "nobody-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-6": {
+       "frames": [
+        "nobody-6"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-7": {
+       "frames": [
+        "nobody-7"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-8": {
+       "frames": [
+        "nobody-8"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-9": {
+       "frames": [
+        "nobody-9"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-0": {
+       "frames": [
+        "known-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-1": {
+       "frames": [
+        "known-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-2": {
+       "frames": [
+        "known-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-3": {
+       "frames": [
+        "known-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-4": {
+       "frames": [
+        "known-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-5": {
+       "frames": [
+        "known-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-6": {
+       "frames": [
+        "known-6"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-7": {
+       "frames": [
+        "known-7"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-8": {
+       "frames": [
+        "known-8"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-9": {
+       "frames": [
+        "known-9"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "nobody-7",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.9,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.2,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       0.9,
+       0.7,
+       0.9
+      ],
+      [
+       1,
+       0.7,
+       0.4,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      0,
+      1.2
+     ]
+    }
+   }
+  },
+  {
+   "id": "palm-8",
+   "name": "palm-8",
+   "transform_3d": {
+    "position": [
+     127.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/palm.png#nobody-8",
+     "size": [
+      3.625,
+      4.25
+     ],
+     "offset": [
+      0.0,
+      2.0625
+     ],
+     "layer": 7,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true,
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "nobody-0": {
+       "frames": [
+        "nobody-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-1": {
+       "frames": [
+        "nobody-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-2": {
+       "frames": [
+        "nobody-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-3": {
+       "frames": [
+        "nobody-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-4": {
+       "frames": [
+        "nobody-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-5": {
+       "frames": [
+        "nobody-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-6": {
+       "frames": [
+        "nobody-6"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-7": {
+       "frames": [
+        "nobody-7"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-8": {
+       "frames": [
+        "nobody-8"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-9": {
+       "frames": [
+        "nobody-9"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-0": {
+       "frames": [
+        "known-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-1": {
+       "frames": [
+        "known-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-2": {
+       "frames": [
+        "known-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-3": {
+       "frames": [
+        "known-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-4": {
+       "frames": [
+        "known-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-5": {
+       "frames": [
+        "known-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-6": {
+       "frames": [
+        "known-6"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-7": {
+       "frames": [
+        "known-7"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-8": {
+       "frames": [
+        "known-8"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-9": {
+       "frames": [
+        "known-9"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "nobody-8",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.9,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.2,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       0.9,
+       0.7,
+       0.9
+      ],
+      [
+       1,
+       0.7,
+       0.4,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      0,
+      1.2
+     ]
+    }
+   }
+  },
+  {
+   "id": "palm-9",
+   "name": "palm-9",
+   "transform_3d": {
+    "position": [
+     127.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/palm.png#nobody-9",
+     "size": [
+      3.625,
+      4.25
+     ],
+     "offset": [
+      0.0,
+      2.0625
+     ],
+     "layer": 7,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true,
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "nobody-0": {
+       "frames": [
+        "nobody-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-1": {
+       "frames": [
+        "nobody-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-2": {
+       "frames": [
+        "nobody-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-3": {
+       "frames": [
+        "nobody-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-4": {
+       "frames": [
+        "nobody-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-5": {
+       "frames": [
+        "nobody-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-6": {
+       "frames": [
+        "nobody-6"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-7": {
+       "frames": [
+        "nobody-7"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-8": {
+       "frames": [
+        "nobody-8"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-9": {
+       "frames": [
+        "nobody-9"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-0": {
+       "frames": [
+        "known-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-1": {
+       "frames": [
+        "known-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-2": {
+       "frames": [
+        "known-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-3": {
+       "frames": [
+        "known-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-4": {
+       "frames": [
+        "known-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-5": {
+       "frames": [
+        "known-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-6": {
+       "frames": [
+        "known-6"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-7": {
+       "frames": [
+        "known-7"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-8": {
+       "frames": [
+        "known-8"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-9": {
+       "frames": [
+        "known-9"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "nobody-9",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.9,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.2,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       0.9,
+       0.7,
+       0.9
+      ],
+      [
+       1,
+       0.7,
+       0.4,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      0,
+      1.2
+     ]
+    }
+   }
+  },
+  {
+   "id": "palm-10",
+   "name": "palm-10",
+   "transform_3d": {
+    "position": [
+     127.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/palm.png#nobody-0",
+     "size": [
+      3.625,
+      4.25
+     ],
+     "offset": [
+      0.0,
+      2.0625
+     ],
+     "layer": 7,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true,
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "nobody-0": {
+       "frames": [
+        "nobody-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-1": {
+       "frames": [
+        "nobody-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-2": {
+       "frames": [
+        "nobody-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-3": {
+       "frames": [
+        "nobody-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-4": {
+       "frames": [
+        "nobody-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-5": {
+       "frames": [
+        "nobody-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-6": {
+       "frames": [
+        "nobody-6"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-7": {
+       "frames": [
+        "nobody-7"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-8": {
+       "frames": [
+        "nobody-8"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-9": {
+       "frames": [
+        "nobody-9"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-0": {
+       "frames": [
+        "known-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-1": {
+       "frames": [
+        "known-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-2": {
+       "frames": [
+        "known-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-3": {
+       "frames": [
+        "known-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-4": {
+       "frames": [
+        "known-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-5": {
+       "frames": [
+        "known-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-6": {
+       "frames": [
+        "known-6"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-7": {
+       "frames": [
+        "known-7"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-8": {
+       "frames": [
+        "known-8"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-9": {
+       "frames": [
+        "known-9"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "nobody-0",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.9,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.2,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       0.9,
+       0.7,
+       0.9
+      ],
+      [
+       1,
+       0.7,
+       0.4,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      0,
+      1.2
+     ]
+    }
+   }
+  },
+  {
+   "id": "palm-11",
+   "name": "palm-11",
+   "transform_3d": {
+    "position": [
+     127.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/palm.png#nobody-1",
+     "size": [
+      3.625,
+      4.25
+     ],
+     "offset": [
+      0.0,
+      2.0625
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true,
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "nobody-0": {
+       "frames": [
+        "nobody-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-1": {
+       "frames": [
+        "nobody-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-2": {
+       "frames": [
+        "nobody-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-3": {
+       "frames": [
+        "nobody-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-4": {
+       "frames": [
+        "nobody-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-5": {
+       "frames": [
+        "nobody-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-6": {
+       "frames": [
+        "nobody-6"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-7": {
+       "frames": [
+        "nobody-7"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-8": {
+       "frames": [
+        "nobody-8"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-9": {
+       "frames": [
+        "nobody-9"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-0": {
+       "frames": [
+        "known-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-1": {
+       "frames": [
+        "known-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-2": {
+       "frames": [
+        "known-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-3": {
+       "frames": [
+        "known-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-4": {
+       "frames": [
+        "known-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-5": {
+       "frames": [
+        "known-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-6": {
+       "frames": [
+        "known-6"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-7": {
+       "frames": [
+        "known-7"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-8": {
+       "frames": [
+        "known-8"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-9": {
+       "frames": [
+        "known-9"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "nobody-1",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.9,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.2,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       0.9,
+       0.7,
+       0.9
+      ],
+      [
+       1,
+       0.7,
+       0.4,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      0,
+      1.2
+     ]
+    }
+   }
+  },
+  {
+   "id": "palm-12",
+   "name": "palm-12",
+   "transform_3d": {
+    "position": [
+     127.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/palm.png#nobody-2",
+     "size": [
+      3.625,
+      4.25
+     ],
+     "offset": [
+      0.0,
+      2.0625
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true,
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "nobody-0": {
+       "frames": [
+        "nobody-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-1": {
+       "frames": [
+        "nobody-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-2": {
+       "frames": [
+        "nobody-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-3": {
+       "frames": [
+        "nobody-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-4": {
+       "frames": [
+        "nobody-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-5": {
+       "frames": [
+        "nobody-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-6": {
+       "frames": [
+        "nobody-6"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-7": {
+       "frames": [
+        "nobody-7"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-8": {
+       "frames": [
+        "nobody-8"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-9": {
+       "frames": [
+        "nobody-9"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-0": {
+       "frames": [
+        "known-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-1": {
+       "frames": [
+        "known-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-2": {
+       "frames": [
+        "known-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-3": {
+       "frames": [
+        "known-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-4": {
+       "frames": [
+        "known-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-5": {
+       "frames": [
+        "known-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-6": {
+       "frames": [
+        "known-6"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-7": {
+       "frames": [
+        "known-7"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-8": {
+       "frames": [
+        "known-8"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-9": {
+       "frames": [
+        "known-9"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "nobody-2",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.9,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.2,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       0.9,
+       0.7,
+       0.9
+      ],
+      [
+       1,
+       0.7,
+       0.4,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      0,
+      1.2
+     ]
+    }
+   }
+  },
+  {
+   "id": "palm-13",
+   "name": "palm-13",
+   "transform_3d": {
+    "position": [
+     127.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/palm.png#nobody-3",
+     "size": [
+      3.625,
+      4.25
+     ],
+     "offset": [
+      0.0,
+      2.0625
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true,
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "nobody-0": {
+       "frames": [
+        "nobody-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-1": {
+       "frames": [
+        "nobody-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-2": {
+       "frames": [
+        "nobody-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-3": {
+       "frames": [
+        "nobody-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-4": {
+       "frames": [
+        "nobody-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-5": {
+       "frames": [
+        "nobody-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-6": {
+       "frames": [
+        "nobody-6"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-7": {
+       "frames": [
+        "nobody-7"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-8": {
+       "frames": [
+        "nobody-8"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-9": {
+       "frames": [
+        "nobody-9"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-0": {
+       "frames": [
+        "known-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-1": {
+       "frames": [
+        "known-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-2": {
+       "frames": [
+        "known-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-3": {
+       "frames": [
+        "known-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-4": {
+       "frames": [
+        "known-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-5": {
+       "frames": [
+        "known-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-6": {
+       "frames": [
+        "known-6"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-7": {
+       "frames": [
+        "known-7"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-8": {
+       "frames": [
+        "known-8"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-9": {
+       "frames": [
+        "known-9"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "nobody-3",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.9,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.2,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       0.9,
+       0.7,
+       0.9
+      ],
+      [
+       1,
+       0.7,
+       0.4,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      0,
+      1.2
+     ]
+    }
+   }
+  },
+  {
+   "id": "palm-14",
+   "name": "palm-14",
+   "transform_3d": {
+    "position": [
+     127.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/palm.png#nobody-4",
+     "size": [
+      3.625,
+      4.25
+     ],
+     "offset": [
+      0.0,
+      2.0625
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true,
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "nobody-0": {
+       "frames": [
+        "nobody-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-1": {
+       "frames": [
+        "nobody-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-2": {
+       "frames": [
+        "nobody-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-3": {
+       "frames": [
+        "nobody-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-4": {
+       "frames": [
+        "nobody-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-5": {
+       "frames": [
+        "nobody-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-6": {
+       "frames": [
+        "nobody-6"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-7": {
+       "frames": [
+        "nobody-7"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-8": {
+       "frames": [
+        "nobody-8"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-9": {
+       "frames": [
+        "nobody-9"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-0": {
+       "frames": [
+        "known-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-1": {
+       "frames": [
+        "known-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-2": {
+       "frames": [
+        "known-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-3": {
+       "frames": [
+        "known-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-4": {
+       "frames": [
+        "known-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-5": {
+       "frames": [
+        "known-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-6": {
+       "frames": [
+        "known-6"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-7": {
+       "frames": [
+        "known-7"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-8": {
+       "frames": [
+        "known-8"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-9": {
+       "frames": [
+        "known-9"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "nobody-4",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.9,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.2,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       0.9,
+       0.7,
+       0.9
+      ],
+      [
+       1,
+       0.7,
+       0.4,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      0,
+      1.2
+     ]
+    }
+   }
+  },
+  {
+   "id": "palm-15",
+   "name": "palm-15",
+   "transform_3d": {
+    "position": [
+     127.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/palm.png#nobody-5",
+     "size": [
+      3.625,
+      4.25
+     ],
+     "offset": [
+      0.0,
+      2.0625
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true,
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "nobody-0": {
+       "frames": [
+        "nobody-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-1": {
+       "frames": [
+        "nobody-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-2": {
+       "frames": [
+        "nobody-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-3": {
+       "frames": [
+        "nobody-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-4": {
+       "frames": [
+        "nobody-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-5": {
+       "frames": [
+        "nobody-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-6": {
+       "frames": [
+        "nobody-6"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-7": {
+       "frames": [
+        "nobody-7"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-8": {
+       "frames": [
+        "nobody-8"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-9": {
+       "frames": [
+        "nobody-9"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-0": {
+       "frames": [
+        "known-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-1": {
+       "frames": [
+        "known-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-2": {
+       "frames": [
+        "known-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-3": {
+       "frames": [
+        "known-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-4": {
+       "frames": [
+        "known-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-5": {
+       "frames": [
+        "known-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-6": {
+       "frames": [
+        "known-6"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-7": {
+       "frames": [
+        "known-7"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-8": {
+       "frames": [
+        "known-8"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-9": {
+       "frames": [
+        "known-9"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "nobody-5",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.9,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.2,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       0.9,
+       0.7,
+       0.9
+      ],
+      [
+       1,
+       0.7,
+       0.4,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      0,
+      1.2
+     ]
+    }
+   }
+  },
+  {
+   "id": "palm-16",
+   "name": "palm-16",
+   "transform_3d": {
+    "position": [
+     127.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/palm.png#nobody-6",
+     "size": [
+      3.625,
+      4.25
+     ],
+     "offset": [
+      0.0,
+      2.0625
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true,
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "nobody-0": {
+       "frames": [
+        "nobody-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-1": {
+       "frames": [
+        "nobody-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-2": {
+       "frames": [
+        "nobody-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-3": {
+       "frames": [
+        "nobody-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-4": {
+       "frames": [
+        "nobody-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-5": {
+       "frames": [
+        "nobody-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-6": {
+       "frames": [
+        "nobody-6"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-7": {
+       "frames": [
+        "nobody-7"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-8": {
+       "frames": [
+        "nobody-8"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-9": {
+       "frames": [
+        "nobody-9"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-0": {
+       "frames": [
+        "known-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-1": {
+       "frames": [
+        "known-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-2": {
+       "frames": [
+        "known-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-3": {
+       "frames": [
+        "known-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-4": {
+       "frames": [
+        "known-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-5": {
+       "frames": [
+        "known-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-6": {
+       "frames": [
+        "known-6"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-7": {
+       "frames": [
+        "known-7"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-8": {
+       "frames": [
+        "known-8"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-9": {
+       "frames": [
+        "known-9"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "nobody-6",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.9,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.2,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       0.9,
+       0.7,
+       0.9
+      ],
+      [
+       1,
+       0.7,
+       0.4,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      0,
+      1.2
+     ]
+    }
+   }
+  },
+  {
+   "id": "palm-17",
+   "name": "palm-17",
+   "transform_3d": {
+    "position": [
+     127.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/palm.png#nobody-7",
+     "size": [
+      3.625,
+      4.25
+     ],
+     "offset": [
+      0.0,
+      2.0625
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true,
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "nobody-0": {
+       "frames": [
+        "nobody-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-1": {
+       "frames": [
+        "nobody-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-2": {
+       "frames": [
+        "nobody-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-3": {
+       "frames": [
+        "nobody-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-4": {
+       "frames": [
+        "nobody-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-5": {
+       "frames": [
+        "nobody-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-6": {
+       "frames": [
+        "nobody-6"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-7": {
+       "frames": [
+        "nobody-7"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-8": {
+       "frames": [
+        "nobody-8"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-9": {
+       "frames": [
+        "nobody-9"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-0": {
+       "frames": [
+        "known-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-1": {
+       "frames": [
+        "known-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-2": {
+       "frames": [
+        "known-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-3": {
+       "frames": [
+        "known-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-4": {
+       "frames": [
+        "known-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-5": {
+       "frames": [
+        "known-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-6": {
+       "frames": [
+        "known-6"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-7": {
+       "frames": [
+        "known-7"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-8": {
+       "frames": [
+        "known-8"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-9": {
+       "frames": [
+        "known-9"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "nobody-7",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.9,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.2,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       0.9,
+       0.7,
+       0.9
+      ],
+      [
+       1,
+       0.7,
+       0.4,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      0,
+      1.2
+     ]
+    }
+   }
+  },
+  {
+   "id": "palm-18",
+   "name": "palm-18",
+   "transform_3d": {
+    "position": [
+     127.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/palm.png#nobody-8",
+     "size": [
+      3.625,
+      4.25
+     ],
+     "offset": [
+      0.0,
+      2.0625
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true,
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "nobody-0": {
+       "frames": [
+        "nobody-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-1": {
+       "frames": [
+        "nobody-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-2": {
+       "frames": [
+        "nobody-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-3": {
+       "frames": [
+        "nobody-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-4": {
+       "frames": [
+        "nobody-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-5": {
+       "frames": [
+        "nobody-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-6": {
+       "frames": [
+        "nobody-6"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-7": {
+       "frames": [
+        "nobody-7"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-8": {
+       "frames": [
+        "nobody-8"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-9": {
+       "frames": [
+        "nobody-9"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-0": {
+       "frames": [
+        "known-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-1": {
+       "frames": [
+        "known-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-2": {
+       "frames": [
+        "known-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-3": {
+       "frames": [
+        "known-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-4": {
+       "frames": [
+        "known-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-5": {
+       "frames": [
+        "known-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-6": {
+       "frames": [
+        "known-6"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-7": {
+       "frames": [
+        "known-7"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-8": {
+       "frames": [
+        "known-8"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-9": {
+       "frames": [
+        "known-9"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "nobody-8",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.9,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.2,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       0.9,
+       0.7,
+       0.9
+      ],
+      [
+       1,
+       0.7,
+       0.4,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      0,
+      1.2
+     ]
+    }
+   }
+  },
+  {
+   "id": "palm-19",
+   "name": "palm-19",
+   "transform_3d": {
+    "position": [
+     127.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/palm.png#nobody-9",
+     "size": [
+      3.625,
+      4.25
+     ],
+     "offset": [
+      0.0,
+      2.0625
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true,
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "nobody-0": {
+       "frames": [
+        "nobody-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-1": {
+       "frames": [
+        "nobody-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-2": {
+       "frames": [
+        "nobody-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-3": {
+       "frames": [
+        "nobody-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-4": {
+       "frames": [
+        "nobody-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-5": {
+       "frames": [
+        "nobody-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-6": {
+       "frames": [
+        "nobody-6"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-7": {
+       "frames": [
+        "nobody-7"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-8": {
+       "frames": [
+        "nobody-8"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-9": {
+       "frames": [
+        "nobody-9"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-0": {
+       "frames": [
+        "known-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-1": {
+       "frames": [
+        "known-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-2": {
+       "frames": [
+        "known-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-3": {
+       "frames": [
+        "known-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-4": {
+       "frames": [
+        "known-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-5": {
+       "frames": [
+        "known-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-6": {
+       "frames": [
+        "known-6"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-7": {
+       "frames": [
+        "known-7"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-8": {
+       "frames": [
+        "known-8"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-9": {
+       "frames": [
+        "known-9"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "nobody-9",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.9,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.2,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       0.9,
+       0.7,
+       0.9
+      ],
+      [
+       1,
+       0.7,
+       0.4,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      0,
+      1.2
+     ]
+    }
+   }
+  },
+  {
+   "id": "palm-20",
+   "name": "palm-20",
+   "transform_3d": {
+    "position": [
+     127.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/palm.png#nobody-0",
+     "size": [
+      3.625,
+      4.25
+     ],
+     "offset": [
+      0.0,
+      2.0625
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true,
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "nobody-0": {
+       "frames": [
+        "nobody-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-1": {
+       "frames": [
+        "nobody-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-2": {
+       "frames": [
+        "nobody-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-3": {
+       "frames": [
+        "nobody-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-4": {
+       "frames": [
+        "nobody-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-5": {
+       "frames": [
+        "nobody-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-6": {
+       "frames": [
+        "nobody-6"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-7": {
+       "frames": [
+        "nobody-7"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-8": {
+       "frames": [
+        "nobody-8"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "nobody-9": {
+       "frames": [
+        "nobody-9"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-0": {
+       "frames": [
+        "known-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-1": {
+       "frames": [
+        "known-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-2": {
+       "frames": [
+        "known-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-3": {
+       "frames": [
+        "known-3"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-4": {
+       "frames": [
+        "known-4"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-5": {
+       "frames": [
+        "known-5"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-6": {
+       "frames": [
+        "known-6"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-7": {
+       "frames": [
+        "known-7"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-8": {
+       "frames": [
+        "known-8"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "known-9": {
+       "frames": [
+        "known-9"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "nobody-0",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.9,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.2,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       0.9,
+       0.7,
+       0.9
+      ],
+      [
+       1,
+       0.7,
+       0.4,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      0,
+      1.2
+     ]
+    }
+   }
+  },
+  {
+   "id": "palm-wall-0",
+   "name": "palm-wall-0",
+   "transform_3d": {
+    "position": [
+     104.5,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/palm-wall.png",
+     "size": [
+      3,
+      16
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 6,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    },
+    "sindri.physics2d.collider": {
+     "pieces": [
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
+         0.5,
+         8.0
+        ]
+       },
+       "offset": [
+        0,
+        0
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 1,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      }
+     ]
+    },
+    "sindri.physics2d.rigid_body": {
+     "kind": "kinematic_velocity",
+     "pose": {
+      "position": [
+       0,
+       0
+      ],
+      "rotation": 0
+     },
+     "linear_velocity": [
+      0,
+      0
+     ],
+     "angular_velocity": 0,
+     "gravity_scale": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "lock_rotation": true,
+     "continuous_collision": false
+    }
+   }
+  },
+  {
+   "id": "palm-wall-1",
+   "name": "palm-wall-1",
+   "transform_3d": {
+    "position": [
+     149.5,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/palm-wall.png",
+     "size": [
+      3,
+      16
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 6,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    },
+    "sindri.physics2d.collider": {
+     "pieces": [
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
+         0.5,
+         8.0
+        ]
+       },
+       "offset": [
+        0,
+        0
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 1,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      }
+     ]
+    },
+    "sindri.physics2d.rigid_body": {
+     "kind": "kinematic_velocity",
+     "pose": {
+      "position": [
+       0,
+       0
+      ],
+      "rotation": 0
+     },
+     "linear_velocity": [
+      0,
+      0
+     ],
+     "angular_velocity": 0,
+     "gravity_scale": 0,
+     "linear_damping": 0,
+     "angular_damping": 0,
+     "lock_rotation": true,
+     "continuous_collision": false
+    }
+   }
+  },
+  {
    "id": "the-white",
    "name": "the-white",
    "transform_3d": {
@@ -16825,6 +22464,56 @@
      "properties": {}
     }
    }
+  },
+  {
+   "id": "foe-name",
+   "name": "foe-name",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.46,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "anchor": "center",
+     "font": "fonts/PixelifySans.ttf",
+     "font_size": 0.1,
+     "line_height": 0.125,
+     "layer": 100,
+     "text": "EVERYBODY NOBODY REMEMBERS",
+     "color": [
+      0.72,
+      0.77,
+      0.95,
+      1
+     ],
+     "bold": false,
+     "line_align": "center",
+     "outline": {
+      "color": [
+       0.08,
+       0.075,
+       0.16,
+       1
+      ],
+      "width": 0.009
+     }
+    }
+   },
+   "disabled": true
   },
   {
    "id": "door-0-0",
@@ -18201,7 +23890,7 @@
       "half_w": 33.0,
       "half_h": 7.0,
       "size": 15.0,
-      "up": 0.0
+      "up": 3.0
      }
     }
    }
@@ -21554,6 +27243,56 @@
     ]
    },
    "components": {},
+   "disabled": true
+  },
+  {
+   "id": "foe-name-narrow",
+   "name": "foe-name-narrow",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.46,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "anchor": "center",
+     "font": "fonts/PixelifySans.ttf",
+     "font_size": 0.0596,
+     "line_height": 0.0745,
+     "layer": 100,
+     "text": "EVERYBODY NOBODY REMEMBERS",
+     "color": [
+      0.72,
+      0.77,
+      0.95,
+      1
+     ],
+     "bold": false,
+     "line_align": "center",
+     "outline": {
+      "color": [
+       0.08,
+       0.075,
+       0.16,
+       1
+      ],
+      "width": 0.0054
+     }
+    }
+   },
    "disabled": true
   }
  ]

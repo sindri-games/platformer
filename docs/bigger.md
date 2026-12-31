@@ -108,6 +108,6 @@ In this order:
    quick way later. In the crowns is where the owls were fed. *Built, in rooms.*
 
 New areas only where they are like nothing there is: the Core, the Harbour and
-Under the Mountain, which are built, the last of them but for its end. The Glasshouse, the Low Seam and the Salt Road become sections.
+Under the Mountain, which are built. The Glasshouse, the Low Seam and the Salt Road become sections.
 
 What else is to come is in [plans.md](plans.md).

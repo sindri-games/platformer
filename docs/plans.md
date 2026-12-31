@@ -109,10 +109,7 @@ be made deeper is in [bigger.md](bigger.md). Take a thing out of here once it is
   - *Built*: the way in, through old ice in the floor of the Crossing; four places with something missing,
     the people without faces, and the thing put back that keeps a place for good; The White, that stands
     nearer each time it is looked at; and the fire where they all are. `docs/the-game.md` says how it goes.
-  - *To come*: the fight. The White takes the place, then what the hare can do, a thing at a
-    time and each soon given back, then the hare, so that only the flame is left, and finds
-    whoever was warmed on the way. It is many people, and they are known again.
-    `docs/sketches/white/` has three ways it might look, and none of them is chosen; what stands there now is for the time being.
+  - *Built too*: the fight, `palm.decay`. It is a hand, made of all of them, out of `docs/sketches/white/c.png`.
   - Nobody has to go there to finish the game.
 - The Glasshouse, the Low Seam and the Salt Road become sections of what there is.
 

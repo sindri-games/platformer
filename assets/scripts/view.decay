@@ -8,6 +8,9 @@ script Lookout {
 
     fn start() {
         this.calm = Save.flag("reduced_motion", false);
+        // Wherever this is, it is not there yet.
+        Palm.on = false;
+        Palm.framed = 0.0;
         jump_to();
     }
 
@@ -53,6 +56,13 @@ script Lookout {
 
     // In a room there is only the room to see.
     fn stays_in() {
+        if Palm.framed > 0.0 {
+            let p = this.transform.position;
+            let k = Palm.framed * Palm.framed * (3.0 - 2.0 * Palm.framed);
+            this.transform.position.x = lerp(p.x, kept_in(p.x, Palm.left, Palm.right, Run.seen * Viewport.aspect * 0.5), k);
+            this.transform.position.y = lerp(p.y, kept_in(p.y, Palm.bottom, Palm.top, Run.seen * 0.5), k);
+            return;
+        }
         if Cell.now < 0.0 { return; }
         this.transform.position.x = kept_in(this.transform.position.x, Cell.left, Cell.right, Run.seen * Viewport.aspect * 0.5);
         this.transform.position.y = kept_in(this.transform.position.y, Cell.bottom, Cell.top, Run.seen * 0.5);

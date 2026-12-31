@@ -60,7 +60,7 @@ fn five_quick_taps_on_the_name_and_no_fewer() {
 }
 
 /// Where each leaves the hare, how many gifts it has there and how many hearts.
-const STARTS: [(&str, usize, usize); 22] = [
+const STARTS: [(&str, usize, usize); 23] = [
     ("road", 0, 1),
     ("bells", 0, 1),
     ("watch", 0, 6),
@@ -80,6 +80,7 @@ const STARTS: [(&str, usize, usize); 22] = [
     ("core", 9, 30),
     ("harbour", 9, 30),
     ("harbour", 9, 30),
+    ("under", 9, 30),
     ("under", 9, 30),
     ("peak", 9, 30),
     ("peak", 9, 30),

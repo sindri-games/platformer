@@ -6,6 +6,7 @@ const A_BAR: number = 4.0;
 const BARS: number = 6.0;
 const KEEPER: number = 8.0;
 const WICK: number = 11.0;
+const BENEATH: number = 22.0;
 const PEAK: number = 7.0;
 const HARDIEST: number = 18.0;
 
@@ -74,6 +75,7 @@ script Hud {
         Run.fought = false;
         var song: number = this.song;
         if this.area == WICK && fire_lit(4.0) { song = 9.0; }
+        if this.area == BENEATH && Save.flag("known_white", false) { song = 23.0; }
         if Ashes.flame { song = 18.0; }
         play_song(song);
     }
@@ -209,7 +211,9 @@ script Hud {
     fn titles(dt: number) {
         if this.foe_left > 0.0 {
             this.foe_left = max(0.0, this.foe_left - dt);
-            World.set_active(World.find("foe-name"), this.foe_left > 0.0 && this.foe_left < 2.6);
+            let seen = this.foe_left > 0.0 && this.foe_left < 2.6;
+            World.set_active(World.find("foe-name"), seen && Viewport.aspect >= 1.0);
+            World.set_active(World.find("foe-name-narrow"), seen && Viewport.aspect < 1.0);
         }
         if !this.named && this.title_in < 0.0 && Run.x > 62.0 && !Save.flag("been_8", false) {
             Save.set_flag("been_8", true);

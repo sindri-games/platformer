@@ -290,6 +290,25 @@ shared fn fall_asleep(x: number, y: number) {
     Effects.emit(World.find("spirit"), 16.0);
 }
 
+// Something has shut round the hare, and it is not to be found until that lets go of it:
+// for as long, there is only its fire, and where it goes out it is lit again. Nothing
+// of this is saved either.
+shared fn only_the_flame(x: number, y: number) {
+    Ashes.area = Run.area;
+    Ashes.map_x = Run.area_x;
+    Ashes.map_y = Run.area_y;
+    Ashes.x = x;
+    Ashes.y = -300.0;
+    Ashes.kept = true;
+    Ashes.asleep = true;
+    Ashes.apart = true;
+    Run.out = true;
+    be_a_flame(Run.area, x, y);
+    Ashes.vy = 6.0;
+    forget_the_way();
+    Effects.emit(World.find("spirit"), 30.0);
+}
+
 fn be_a_flame(area: number, x: number, y: number) {
     Ashes.flame = true;
     Ashes.light_area = area;

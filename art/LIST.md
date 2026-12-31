@@ -147,6 +147,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | moth | 12×12 | 6 × 1: cold-0 to 2, warm-0 to 2 | frames | Undercroft | **by hand**  |
 | moth-lamp | 16×40 | 2 × 1: dead, lit | frames | Undercroft | **by hand**  |
 | owl | 34×26 | 7 × 1: sit-0, hark-0, alert-0, fly-0 to 3 | frames | Bell Wood | **by hand**  |
+| palm | 58×68 | 20 × 1: nobody-0 to 9, known-0 to 9 | frames | Under the Mountain |  |
 | paper | 26×22 | 6 × 1: hang-0 to 1, crackle-0, dive-0, up-0 to 1 | frames | Schoolhouse |  |
 | patch | 16×16 | 16 × 1: cold-0 to 7, warm-0 to 7 | frames | Undercroft | **by hand**  |
 | pike | 28×52 | 3 × 1: swim-0 to 1, leap-0 | frames | Still Water | **by hand**  |
@@ -621,6 +622,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | old-ice | 48×48 | 1 | size | First Frost, The Crossing, Glass Hollow, Long Drip, 4 more | **by hand** what is in it is seen through it, so all but the edge lets some of that by |
 | owl-bough | 34×10 | 1 | frames | Bell Wood | **by hand**  |
 | page | 416×72 | 1 | frames | every area |  |
+| palm-wall | 48×256 | 1 | frames | Under the Mountain |  |
 | panel | 24×24 | 1 | size | First Frost, Glass Hollow, Long Drip, Cold Works, 10 more, the pause page, the settings page, the workshop page |  |
 | pine | 41×76 | 1 | frames | The Crossing, Icebound Mill | **by hand**  |
 | plate | 16×16 | 1 | size | every area |  |
