@@ -776,6 +776,9 @@
    },
    "components": {
     "sindri.particles": {
+     "size_spread": 0.5,
+     "turbulence": 0.3,
+     "turbulence_scale": 3,
      "playing": true,
      "texture": "textures/speck-puff.png",
      "rate": 34,
@@ -1903,11 +1906,23 @@
    },
    "components": {
     "sindri.particles": {
+     "frames": [
+      "at-0",
+      "at-1",
+      "at-2",
+      "at-3",
+      "at-4",
+      "at-5",
+      "at-6"
+     ],
+     "size_spread": 0.45,
+     "turbulence": 0.6,
+     "turbulence_scale": 1.6,
      "playing": false,
-     "texture": "textures/speck-puff.png",
+     "texture": "textures/speck-cloud.png",
      "rate": 0,
      "max": 160,
-     "lifetime": 4.5,
+     "lifetime": 6.75,
      "lifetime_spread": 0.4,
      "speed": 2.4,
      "speed_spread": 0.5,
@@ -1920,11 +1935,11 @@
      ],
      "gravity": [
       0,
-      0.12
+      0.03
      ],
-     "drag": 0.7,
-     "size": 0.9,
-     "size_end": 2.8,
+     "drag": 2.2,
+     "size": 2.16,
+     "size_end": 6.72,
      "space": "world",
      "layer": -3,
      "colors": [

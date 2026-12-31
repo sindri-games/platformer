@@ -39,14 +39,16 @@ script HarePicture {
 
     fn jumped() {
         kick(4.6);
-        Effects.emit(this.entity, 5.0);
+        Effects.emit(this.entity, 4.0);
+        kicks_up(3.0, 0.0);
     }
 
     fn landed(speed: number) {
         if speed < 3.0 { return; }
         kick(-min(speed, 17.0) * 0.36);
         this.landing = 0.09;
-        Effects.emit(this.entity, floor(speed * 0.6));
+        Effects.emit(this.entity, floor(speed * 0.7));
+        kicks_up(floor(speed * 0.5), 0.0);
         Audio.play("audio/land.wav", min(0.34, speed * 0.018));
         Audio.play(underfoot() + "0.wav", min(0.4, speed * 0.026));
         if speed > 16.0 { Run.shake = max(Run.shake, 0.16); }
@@ -184,6 +186,14 @@ script HarePicture {
         this.light.light2d.intensity = this.light.light2d.intensity + 0.25;
     }
 
+    // Snow, where it is snow that is stood on: behind whoever runs, and to both sides
+    // of whoever does not.
+    fn kicks_up(much: number, way: number) {
+        if Run.tread != 0.0 || Run.clock < Run.boards_until { return; }
+        if way >= 0.0 { Effects.emit(World.find("hare-kicks-left"), much); }
+        if way <= 0.0 { Effects.emit(World.find("hare-kicks-right"), much); }
+    }
+
     // What the hare is running on, as a sound without its number.
     fn underfoot() -> String {
         if Run.clock < Run.boards_until { return "audio/step-wood-"; }
@@ -239,6 +249,7 @@ script HarePicture {
                 this.foot = 1.0 - this.foot;
                 Audio.play(underfoot() + this.foot.fixed(0) + ".wav", 0.15);
                 Effects.emit(this.entity, 1.0);
+                kicks_up(3.0, Run.facing);
             }
         } else if this.landing > 0.0 {
             clip = "land";

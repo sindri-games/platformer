@@ -1,6 +1,7 @@
 """The parts every scene is put together from: `areas.py` makes the areas of
 them, and `pages.py` the title, the map and the rest."""
 
+import specks
 from art import BLOWS, HARE
 from land import met_at
 from levels import AREAS, BEACON, LEDGE_THICK, arrival, floes, groups
@@ -48,11 +49,51 @@ def light(colour, intensity, radius, oy=0.0, height=1.6, falloff=1.4, flicker=0.
 
 
 def flecks(texture="speck-spark", **more):
+    """Something thrown. `more` is how it goes; what it is made of is the same for all of a kind.
+
+    Sizes are of the thing itself, whatever room its picture leaves round it."""
     base = {"playing": False, "texture": f"textures/{texture}.png", "rate": 0, "max": 60, "lifetime": 0.5, "lifetime_spread": 0.4,
             "speed": 3, "speed_spread": 0.6, "direction": 90, "spread": 360, "shape": "circle", "shape_size": [0.3, 0.3],
             "gravity": [0, -4], "drag": 1.5, "size": 0.25, "size_end": 0.05, "space": "world", "layer": 9,
             "colors": [[1, 0.93, 0.6, 1], [1, 0.5, 0.2, 1], [0.7, 0.2, 0.2, 0]]}
-    return {"sindri.particles": {**base, **more}}
+    how = {**base, **more}
+    light_on_dark = min(how["colors"][0][:3]) > 0.55
+    falls = how["gravity"][1] <= -5
+    if texture == "speck-billow":  # a great cloud of powder, the right way up
+        return {"sindri.particles": {**CLOUDY, **base, "glow": True, "drag": 0.8, "turbulence_scale": 5, **more}}
+    if texture == "speck-crumb":
+        return {"sindri.particles": {**CRUMBLY, **base, **more}}
+    if texture == "speck-spark":  # light: it brightens what is behind it, and wavers in its own heat
+        how = {"blend": "add", "size_spread": 0.5, "trail": 0.04, "turbulence": 0.7, "turbulence_scale": 1.3, "turbulence_speed": 0.5, **how}
+        room = 2.0
+    elif texture == "speck-shard":  # hard: it turns over, and comes to rest
+        how = {"frames": SHARDS, "frame_order": "random", "random_rotation": True, "spin": 260, "size_spread": 0.45, **LANDS, "bounce": 0.35, **how}
+        how["lifetime"] = max(how["lifetime"], 1.1) if falls else how["lifetime"]
+        room = 1.3
+    elif texture == "speck-puff" and how["size"] >= 0.18 and light_on_dark:  # powder: a cloud, which hangs
+        how = {**CLOUDY, "turbulence_scale": 1.6, **how, "texture": "textures/speck-cloud.png"}
+        how["gravity"] = [how["gravity"][0], how["gravity"][1] * 0.25]
+        how["drag"] = max(how["drag"], 2.2)
+        how["lifetime"] *= 1.5
+        how["size_end"] = max(how["size_end"], how["size"] * 1.35)
+        room = 2.4
+    elif texture == "speck-puff" and falls:  # earth, moss, soot: crumbs
+        how = {**CRUMBLY, **LANDS, "bounce": 0.2, **how, "texture": "textures/speck-crumb.png"}
+        how["lifetime"] = max(how["lifetime"], 1.0)
+        room = 1.2
+    else:
+        how = {"size_spread": 0.5, "turbulence": 0.3, "turbulence_scale": 3, **how}
+        room = 1
+    how["size"], how["size_end"] = round(how["size"] * room, 3), round(how["size_end"] * room, 3)
+    how["lifetime"] = round(how["lifetime"], 3)
+    return {"sindri.particles": how}
+
+
+CLOUD, SHARDS = specks.SHEETS["cloud"][1], specks.SHEETS["shard"][1]
+CLOUDY = {"frames": CLOUD, "size_spread": 0.45, "turbulence": 0.6}
+CRUMBLY = {"frames": SHARDS, "frame_order": "random", "random_rotation": True, "spin": 200, "size_spread": 0.5}
+# What they come to rest on: ground and ledges, not ice, which is what mostly broke.
+LANDS = {"landing": "bounce", "land_on": GROUND | LEDGE_BIT}
 
 
 FROST = [[1, 1, 1, 1], [0.7, 0.9, 1, 0.9], [0.4, 0.65, 0.9, 0]]
@@ -122,8 +163,11 @@ def hare(level):
             "sindri.physics2d.character": {"skin": 0.01, "max_iterations": 8, "up": [0, 1], "max_slope_angle": 0.7853982, "snap_distance": 0.12, "step_height": 0, "carry_platforms": True},
             **script("hare", "Hare")}, x, y),
         thing("hare-picture", {**sprite("hare.png#idle-0", size, size, 6, color_transform={"multiply": [1, 1, 1, 1], "offset": [0, 0, 0, 0]}), **clips("idle", **poses),
-                               **flecks("speck-puff", lifetime=0.4, speed=2.2, direction=90, spread=150, shape="box", offset=[0, -0.9], shape_size=[0.5, 0.05], gravity=[0, -3], drag=3, size=0.2, size_end=0.36, layer=5, colors=DUST),
+                               **flecks("speck-puff", lifetime=0.4, speed=2.2, direction=90, spread=165, shape="box", offset=[0, -0.86], shape_size=[0.5, 0.05], gravity=[0, -1], drag=3, size=0.26, size_end=0.5, layer=5, colors=DUST),
                                **script("hare-picture", "HarePicture")}, 0, 0.48, parent="hare"),
+        # What it kicks up behind it, whichever way that is, and which comes down again.
+        *(thing(f"hare-kicks-{way}", flecks("speck-puff", max=60, lifetime=0.9, speed=3.8, direction=direction, spread=50, shape="box", offset=[0, -0.36], shape_size=[0.35, 0.04], gravity=[0, -13], drag=0.4, size=0.17, size_end=0.1, layer=5,
+                                            colors=[[0.86, 0.92, 1, 1], [0.78, 0.87, 1, 1], [0.7, 0.8, 1, 0]]), parent="hare") for way, direction in (("left", 128), ("right", 52))),
         thing("hare-light", light(WARM, 1.15, 5.2, 0.1, 1.5), parent="hare"),
         thing("hare-sparks", flecks(speed=5, glow=True), parent="hare"),
         thing("hare-smoke", flecks("speck-puff", lifetime=0.6, speed=1.0, gravity=[0, 2], size=0.2, size_end=0.5, colors=[[0.7, 0.72, 0.85, 0.7], [0.5, 0.52, 0.7, 0]], layer=5), parent="hare"),
