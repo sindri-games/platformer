@@ -819,6 +819,8 @@ script TheHand {
         let was = this.faces[i];
         this.faces[i] = was + dt;
         let t = this.faces[i];
+        // Behind the fire and the hare, also for whoever comes back later.
+        it.sprite.layer = -1.0;
         it.sprite.color_offset = struck_white(max(0.0, 1.0 - t * 2.0));
         it.sprite.color_multiply = Color(1.0, 1.0, 1.0, 1.0);
         let stays = this.doing == "over" || this.doing == "lets go" || this.doing == "inside";

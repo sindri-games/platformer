@@ -1,18 +1,20 @@
 # What to paint
 
+**Everything here is painted.** What comes next will be put at the top, with boxes that are not ticked.
+
 This is the only list there is, and what is to be done is at the top of it. Whatever was said in an
 earlier brief is in here, or is done.
 
-**How to go about it.** Start from the latest `main`, on a new branch `codex/hand`. Take the first group
+**How to go about it.** Start from the latest `main`, on a new branch `codex/` and what it is about. Take the first group
 below with boxes that are not ticked. Paint it, look at it, tick it here, push, and go on to the next
 for as long as there is time. Then say which ones are painted. The full test suite and the pull request
 are Claude's.
 
-## To do: the people in the hand
+## Done: the people in the hand
 
 Under the mountain, all those whom nobody remembers climb on top of each other, and what that comes to is
-one enormous hand. It is the boss there, and it is made of twenty-one people. As it is now they are ten
-drawings of somebody standing straight up, and it looks like a pile. It should be a HAND first, from far
+one enormous hand. It is the boss there, and it is made of twenty-one people. They were ten
+drawings of somebody standing straight up, and it looked like a pile. It is to be a HAND first, from far
 off, and only then does one see what it is made of. That is the horror of it, and it is sad: they only
 want to hold on to something.
 
