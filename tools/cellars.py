@@ -1164,6 +1164,153 @@ def glass(rng, w, h):
     return image
 
 
+def thirty(rng, w, h):
+    """Thirty slept here, round one lamp."""
+    image = plaster(rng, w, h, ("1d2c38", "273a47", "354e5b", "476775"))
+    cx, cy = w // 2 - 10, h - 62
+    ys, xs = np.mgrid[0:h, 0:w]
+    far = np.hypot(xs - cx, (ys - cy) * 1.25)
+    for r, c in ((150, "3f5a62"), (112, "5a6b62"), (76, "7d7a5c"), (42, "a68f5c")):
+        ring = (far < r) & ((far < r - 10) | ((xs + ys) % 2 == 0))
+        image[ring, :3] = rgb(c)[:3]
+    for i in range(30):  # what the lamp threw on the wall
+        a = math.pi * (1.03 + (i % 15) * 0.94 / 14)
+        r = 122 if i < 15 else 158
+        x, y = int(cx + math.cos(a) * r), int(cy + math.sin(a) * r * 0.72)
+        ellipse(image, x, y, 5, 5, rgb("1d2c38"))
+        for k in range(15):
+            rect(image, x - 4 - k // 3, y + 4 + k, 9 + k // 3 * 2, 1, rgb("1d2c38"))
+    return image
+
+
+def marks(rng, w, h):
+    """Eleven, and then a circle with lines coming out of it."""
+    image = plaster(rng, w, h, ("232b30", "2f3a3f", "414f53", "57686b"))
+    for i in range(11):
+        x = 92 + i * 27
+        line(image, x, 92 + (i * 7) % 9, x + 4 - i % 3 * 3, 152 + (i * 5) % 11, rgb("bfc9c2"), 3)
+    cx, cy = w - 166, 122
+    for r in (28, 27, 26):
+        for t in range(260):
+            a = t * math.pi / 130
+            put(image, int(cx + math.cos(a) * r), int(cy + math.sin(a) * r), rgb("e2c27a"))
+    for k in range(12):
+        a = k * math.pi / 6
+        line(image, cx + math.cos(a) * 35, cy + math.sin(a) * 35, cx + math.cos(a) * 50, cy + math.sin(a) * 50, rgb("e2c27a"), 2)
+    return image
+
+
+def knots(rng, w, h):
+    """Every sheet they had, knotted, all the way down."""
+    image = plaster(rng, w, h, ("1f2836", "2a3546", "394860", "4c5f7c"))
+    for y in range(h):
+        x = w // 2 + int(math.sin(y * 0.021) * 10)
+        n = y // 46
+        t = (y % 46) / 46
+        half = 3 + int(math.sin(math.pi * t) * 7)
+        c = ("8d9cab", "9a7f7c", "7f9486", "a59a7c", "867f9c")[n % 5]
+        rect(image, x - half, y, half * 2 + 1, 1, rgb(c))
+        if half > 6:
+            put(image, x - half // 2, y, rgb("c3ccd2"))
+        if t < 0.1:
+            rect(image, x - 7, y, 15, 1, rgb("c3ccd2"))
+    return image
+
+
+def nobody(rng, w, h):
+    """The roots have made a room: a window, a chair, a door. Nobody has come."""
+    image = plaster(rng, w, h, ("2c2a1e", "393626", "4b4731", "625c3f"))
+    root = rgb("7a6248")
+    dark = rgb("463828")
+    def grown(points, thick):
+        for (x0, y0), (x1, y1) in zip(points, points[1:]):
+            line(image, x0 + 1, y0 + 2, x1 + 1, y1 + 2, dark, thick)
+            line(image, x0, y0, x1, y1, root, thick)
+    for x in range(56, w - 60, 47):
+        grown([(x, 40), (x + 5, 56), (x - 2, 66)], 2)
+    x = 128
+    grown([(x, 66), (x + 25, 62), (x + 50, 67), (x + 53, 92), (x + 48, 116), (x + 22, 119), (x - 2, 115), (x - 4, 90), (x, 66)], 4)
+    grown([(x + 24, 64), (x + 26, 90), (x + 23, 117)], 2)
+    grown([(x - 2, 90), (x + 26, 92), (x + 52, 90)], 2)
+    x = 222
+    grown([(x, h - 50), (x + 2, h - 68), (x - 4, h - 92), (x + 4, h - 98), (x + 8, h - 70), (x + 34, h - 71), (x + 36, h - 50)], 4)
+    grown([(x + 30, h - 71), (x + 33, h - 83), (x + 40, h - 84)], 3)
+    x = 300
+    grown([(x, h - 50), (x + 2, h - 84), (x + 13, h - 98), (x + 28, h - 95), (x + 34, h - 80), (x + 33, h - 50)], 4)
+    ellipse(image, x + 26, h - 70, 2, 2, rgb("b09a6e"))
+    return image
+
+
+def plan(rng, w, h):
+    """She was going to dig to the sea."""
+    image = plaster(rng, w, h, ("33291f", "42352a", "57463a", "70594a"))
+    chalk = rgb("cfc2a8")
+    y0 = 88
+    line(image, 60, y0, 150, y0, chalk, 1)
+    for k in range(5):
+        line(image, 76 + k * 5, y0, 78 + k * 5, y0 - 6, rgb("8fa36c"), 1)
+    for a, b, c, d in ((108, 88, 108, 74), (108, 74, 118, 66), (118, 66, 128, 74), (128, 74, 128, 88)):
+        line(image, a, b, c, d, chalk, 1)
+    x, y = 138.0, 88.0
+    for k in range(230):
+        nx, ny = 138 + k * 0.94, 88 + min(k, 46) * 0.8 + math.sin(k * 0.06) * 5 - max(0, k - 190) * 0.7
+        if k % 9 < 6:
+            line(image, x, y, nx, ny, rgb("c98f5c"), 2)
+        x, y = nx, ny
+    for k in range(3):
+        for i in range(66):
+            put(image, w - 116 + i, 92 + k * 8 + int(math.sin(i * 0.4 + k) * 2), rgb("7fb0c4"))
+    bx = w - 92
+    for a, b, c, d in ((bx, 84, bx + 26, 84), (bx, 84, bx + 5, 90), (bx + 26, 84, bx + 21, 90), (bx + 12, 84, bx + 12, 64), (bx + 12, 64, bx + 23, 78), (bx + 23, 78, bx + 12, 78)):
+        line(image, a, b, c, d, chalk, 1)
+    line(image, 214, 118, 222, 106, chalk, 2)  # and with what
+    rect(image, 210, 117, 6, 7, rgb("b4574c"))
+    return image
+
+
+def afloat(rng, w, h):
+    """The smallest lamps came down with the last of the water."""
+    image = plaster(rng, w, h, ("122b44", "193954", "234c69", "306382"))
+    for row in range(4):
+        y = 66 + row * 18
+        for x in range(w):
+            put(image, x, y + 8 + int(math.sin(x * 0.09 + row) * 2), rgb("4f86a0"))
+        for i in range(12):
+            x = 40 + row * 9 + i * 27 + (i * row * 5) % 7
+            at = y + int(math.sin(x * 0.09 + row) * 2)
+            for k in range(5):
+                rect(image, x - 7 + k, at + 2 + k, 15 - 2 * k, 1, rgb("a59f8f"))
+            ellipse(image, x, at - 4, 4, 5, rgb("7a6f58"))
+            rect(image, x - 1, at - 6, 3, 6, rgb("e8bd6a"))
+    return image
+
+
+def held(rng, w, h):
+    """How it dreams of them: in its hand, and with a light on."""
+    image = plaster(rng, w, h, ("1d1838", "28214a", "392f63", "4e4182"))
+    cx, cy = w // 2 - 6, h - 86
+    skin, dark, rim = rgb("6b5f98"), rgb("332a59"), rgb("9185bf")
+    for x, y, r, s in ((cx - 92, cy - 34, 15, 34), (cx - 62, cy - 14, 17, 30), (cx + 60, cy - 24, 16, 34), (cx + 88, cy - 40, 14, 32), (cx + 114, cy - 28, 12, 26)):
+        ellipse(image, x, y, r + 2, s + 2, dark)
+        ellipse(image, x, y, r, s, skin)
+        ellipse(image, x - 2, y - s + 9, r - 7, 6, rim)
+    ellipse(image, cx, cy + 30, 128, 38, dark)
+    ellipse(image, cx, cy + 32, 125, 36, skin)
+    for k in range(3):
+        line(image, cx - 70 + k * 14, cy + 34 + k * 5, cx + 62 - k * 9, cy + 30 + k * 6, dark, 1)
+    x, y = cx - 22, cy - 34
+    ellipse(image, cx, cy - 14, 44, 36, rgb("5d4d86"))
+    rect(image, x, y, 45, 32, rgb("8a5f56"))
+    for k in range(19):
+        rect(image, x - 5 + k, y - k, 55 - 2 * k, 1, rgb("4a3a5c" if k % 4 else "d8d6ea"))
+    rect(image, x + 32, y - 22, 6, 14, rgb("6e4c4c"))
+    for a in (7, 28):
+        rect(image, x + a, y + 9, 10, 10, rgb("ffcf74"))
+        rect(image, x + a + 4, y + 9, 1, 10, rgb("8a5f56"))
+    rect(image, x + 19, y + 14, 8, 18, rgb("4a3a5c"))
+    return image
+
+
 ROOMS = {  # how it is painted, and its rim: shade, stone, light; and what the floor is laid with
     "store": (store, ("4a4862", "8e8ca8", "d3d2e2"), 26),
     "low": (low, ("4a3b3d", "8a6f62", "c4a48c"), 17),
@@ -1216,6 +1363,13 @@ ROOMS = {  # how it is painted, and its rim: shade, stone, light; and what the f
     "drips": (drips, ("1a3a42", "4f8e96", "b8e6e4"), 15),
     "blocks": (blocks, ("204352", "5d9fb0", "c6eef2"), 20),
     "glass": (glass, ("322b40", "8a7cae", "dfd2f4"), 18),
+    "thirty": (thirty, ("223440", "5e8292", "c2e0e8"), 20),
+    "marks": (marks, ("293338", "72868a", "d2e0de"), 22),
+    "knots": (knots, ("263143", "667d9f", "c6d6ec"), 18),
+    "nobody": (nobody, ("343121", "80794f", "dcd49c"), 17),
+    "plan": (plan, ("3b2f25", "94765e", "e8cca8"), 19),
+    "afloat": (afloat, ("173550", "4783a4", "b4dcf0"), 20),
+    "held": (held, ("241d44", "6757a4", "cabef6"), 23),
 }
 
 
