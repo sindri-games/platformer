@@ -98,11 +98,11 @@ fn one_lamp_goes_out_behind_it_and_only_once() {
         run.hold(Pad::default());
         run.wait(0.3);
     };
-    go(&mut run, 1, 61.0);
+    go(&mut run, 1, 60.0);
     assert!(run.flag(lamp));
     // Looked at from as far off, it burns.
-    go(&mut run, 1, 62.4);
-    go(&mut run, -1, 62.3);
+    go(&mut run, 1, 61.3);
+    go(&mut run, -1, 61.0);
     assert!(run.flag(lamp));
     go(&mut run, 1, 66.0);
     assert!(!run.flag(lamp) && run.flag("lamp_failed"));

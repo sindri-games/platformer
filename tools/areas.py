@@ -226,7 +226,7 @@ def area_scene(level, areas):
     out += cut(level, "ground", 0, lambda c, r: solid_in(level, c, r), normal_map="textures/{}_n.png")
     out.append(thing("ground", {"sindri.physics2d.collider": {"pieces": [box(x + a / 2, y + b / 2, a, b) for x, y, a, b in level.firm]}}))
     out += workings(level, LEDGE.get(region, "frostwood"))
-    out += scenery(level) + people(level) + lights(level) + under.pieces(level) + cellars.painted(level) + cellars.doors(level) + gorge.swings(level) + gorge.pieces(level) + gorge.bridge(level) + buried.loose(level) + buried.grows(level) + buried.leaves(level) + buried.the_bell(level) + digger.the_digger(level, words("foe-name", "SOMEBODY LISTENING", 0.1, 0, 0.46, PALE, off=True)) + giant.the_giant(level, words("foe-name", "WHAT HOLDS UP THE LAKE", 0.1, 0, 0.46, PALE, off=True)) + harbour.the_light(level, words("foe-name", "WHAT IS LEFT OF THE LIGHT", 0.1, 0, 0.46, PALE, off=True)) + ([words("foe-name", "EVERYBODY NOBODY REMEMBERS", 0.1, 0, 0.46, PALE, off=True)] if level.company else []) + bells(level) + homes(level) + left_behind(level) + alive.about(level)
+    out += scenery(level) + people(level) + lights(level) + followed(level) + under.pieces(level) + cellars.painted(level) + cellars.doors(level) + gorge.swings(level) + gorge.pieces(level) + gorge.bridge(level) + buried.loose(level) + buried.grows(level) + buried.leaves(level) + buried.the_bell(level) + digger.the_digger(level, words("foe-name", "SOMEBODY LISTENING", 0.1, 0, 0.46, PALE, off=True)) + giant.the_giant(level, words("foe-name", "WHAT HOLDS UP THE LAKE", 0.1, 0, 0.46, PALE, off=True)) + harbour.the_light(level, words("foe-name", "WHAT IS LEFT OF THE LIGHT", 0.1, 0, 0.46, PALE, off=True)) + ([words("foe-name", "EVERYBODY NOBODY REMEMBERS", 0.1, 0, 0.46, PALE, off=True)] if level.company else []) + bells(level) + homes(level) + left_behind(level) + alive.about(level)
     out += met(level) + the_dog(level) + the_snowman(level) + the_quilt(level) + the_stoker(level) + the_school(level) + undercroft(level) + on_the_mountain(level) + meetings(level) + braziers(level) + beacons(level) + lines(level) + ways_out(level, areas) + zones(level)
     signs = [dict(s, when="") for s in level.signs]
     if level.hearth and level.slug != LAST:
@@ -842,7 +842,33 @@ def lights(level):
     out = []
     for i, (x, y) in enumerate(level.lamps):
         out.append(thing(f"lamp-{i}", {**sprite("lamp.png#dead", 1.75, 4.75, 2, oy=2.375 - PX), **clips("dead", dead=(["dead"], 1), lit=(["lit"], 1)), **light(WARM, 0, 6.2, 3.6, 1.8),
-                                       **script("story", "Lamp", key=f"lamp_{level.number}_{i}", fails=i in level.fails), **flecks(glow=True, speed=2.4, offset=[0, 3.6], lifetime=0.9, gravity=[0, -2])}, x, y))
+                                       **script("story", "Lamp", key=f"lamp_{level.number}_{i}", fails=i in level.fails, ahead=i in level.ahead), **flecks(glow=True, speed=2.4, offset=[0, 3.6], lifetime=0.9, gravity=[0, -2])}, x, y))
+    return out
+
+
+def top_at(level, x):
+    """How high the ground goes at X."""
+    return next(level.height - row for row, line in enumerate(level.rows) if line[int(x)] in "#=")
+
+
+def followed(level):
+    """Whoever comes along behind the hare: where they will put their feet, and where they look over an edge."""
+    def mark(name, x, y):
+        # One foot nearer than the other.
+        return thing(f"mark-{name}", {**sprite("footprint.png", 0.75, 0.3125, 1, oy=-0.22 - 0.3 * (name[-1] in "13579"), unlit=True, tint=[1, 1, 1, 0]), **flecks("speck-puff", speed=1.4, direction=90, spread=120, lifetime=0.6, gravity=[0, -5], size=0.16, size_end=0.06, colors=DUST, max=12)}, x, y)
+    out = []
+    if level.follows:
+        first, last, ahead = level.follows
+        at = [first + i * 1.1 for i in range(int((last - 0.9 - first) / 1.1))] + [last - 0.5, last + 0.3]
+        # Nobody steps on the very edge of anything.
+        at = [x for x in at if top_at(level, x - 0.5) == top_at(level, x + 0.5)]
+        out += [mark(str(i), x, top_at(level, x)) for i, x in enumerate(at)] + [mark(f"ahead-{i}", x, top_at(level, x)) for i, x in enumerate((ahead - 1.1, ahead - 0.3))]
+        out.append(thing("follows", script("follows", "Follows", many=len(at)), first, 0))
+    if level.peeks:
+        x, y = level.peeks
+        high = top_at(level, x)
+        out += [mark(f"edge-{i}", x + off, high) for i, off in enumerate((0.7, 1.5))]
+        out.append(thing("peeks", {**sprite("over-the-edge.png", 4, 5, -1, oy=2.5, unlit=True, tint=[0.85, 0.85, 0.92, 0]), **script("follows", "Peeks", edge=x, floor_y=y)}, x - 0.5, y, sy=0))
     return out
 
 

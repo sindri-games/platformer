@@ -7,7 +7,7 @@ grow. The tall one is the same, and is what all of them come from.
 
 import numpy as np
 
-from pixels import blank, paste
+from pixels import blank, paste, rgb
 
 WIDE, TALL = 96, 96  # six tiles either way
 BIG_WIDE, BIG_TALL = 192, 176  # twelve, and eleven
@@ -93,6 +93,24 @@ def arm(open_, seed):
     return shape(ARM_WIDE, ARM_TALL, [(0, 30, 2, 110, 5, 7), (2, 110, 0, 200, 7, 9), (0, 32, 0, 22, 5, 7), *fingers], None, 0, seed)
 
 
+def over_the_edge():
+    """Standing down there, against the rock, with its hands on the edge: that is three tiles up, and eight pixels to the right."""
+    return shape(64, 80, [(-9, 0, -5, 42, 9, 6), (-5, 42, -3, 50, 7, 3), (-1, 57, 0, 62, 5.6, 5), (-3, 44, 5, 52, 2.4, 1.8), (5, 52, 11, 50, 1.8, 1.4), (-8, 44, -2, 54, 2.2, 1.6),
+                          *[(10, 50, 13 + k, 49.4 - k * 0.2, 1.4, 0.9) for k in (0, 3, 6)]], (2, 59.5, 3.8, 5.2), 12, 21)
+
+
+def footprint():
+    """Somebody's, and not a hare's: a heel and a sole, pressed into the snow, with the light on the far side of it."""
+    out = blank(12, 5)
+    dark, deep, light = ((*rgb(c), 255) for c in ("37427f", "1f2757", "f2f5ff"))
+    out[0, 1:3] = out[0, 5:11] = dark
+    out[1, 0:4] = out[1, 5:12] = deep
+    out[2, 0:4] = out[2, 5:12] = deep
+    out[3, 1:3] = out[3, 6:11] = dark
+    out[4, 1:3] = out[4, 6:10] = light
+    return out
+
+
 def row(made):
     out = blank(sum(i.shape[1] for i in made), made[0].shape[0])
     x = 0
@@ -109,4 +127,4 @@ BIG_NAMES = ["loom-0", "loom-1", "bow-0", "bow-1", "blow-0", "hurt-0"]
 def pictures():
     small = [standing(-1.5, 1), standing(0, 2), standing(1.5, 3), drawing(0, 4), drawing(4, 5), reaching(41, 6), reaching(46, 7), bent(0, 8), bent(3, 9), falling(10)]
     big = [looming(-2, 11), looming(2, 12), bowing(0, 0, 13), bowing(-3, 1, 14), bowing(-6, 4, 15), looming(9, 16)]
-    return {}, {"forgotten": (row(small), NAMES), "forgotten-tall": (row(big), BIG_NAMES), "forgotten-arm": (row([arm(0, 17), arm(4, 18)]), ["over-0", "down-0"])}
+    return {"footprint": footprint(), "over-the-edge": over_the_edge()}, {"forgotten": (row(small), NAMES), "forgotten-tall": (row(big), BIG_NAMES), "forgotten-arm": (row([arm(0, 17), arm(4, 18)]), ["over-0", "down-0"])}

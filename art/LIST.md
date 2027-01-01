@@ -442,6 +442,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | faint-table | 56×26 | 1 | frames | Under the Mountain | **by hand**  |
 | faint-well-square | 108×88 | 1 | frames | Under the Mountain | **by hand**  |
 | floe | 32×16 | 1 | frames | The Harbour | **by hand**  |
+| footprint | 12×5 | 1 | frames | Lamp Road |  |
 | frost-run | 28×20 | 1 | frames | Cold Works, Icebound Mill |  |
 | gate-bar | 44×12 | 1 | frames | Hearthwick | **by hand**  |
 | gate-door | 32×48 | 1 | size | First Frost, Cold Works, Bell Wood, Hearthwick, 5 more | **by hand**  |
@@ -624,6 +625,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | needle-dent | 28×10 | 1 | frames | Undercroft | **by hand**  |
 | oil | 16×20 | 1 | frames | Long Drip, Lamp Road, Hearthwick, Still Water, 1 more | **by hand**  |
 | old-ice | 48×48 | 1 | size | First Frost, The Crossing, Glass Hollow, Long Drip, 4 more | **by hand** what is in it is seen through it, so all but the edge lets some of that by |
+| over-the-edge | 64×80 | 1 | frames | Lamp Road |  |
 | owl-bough | 34×10 | 1 | frames | Bell Wood | **by hand**  |
 | page | 416×72 | 1 | frames | every area |  |
 | palm-wall | 48×256 | 1 | frames | Under the Mountain |  |

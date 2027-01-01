@@ -52,6 +52,8 @@ be made deeper is in [bigger.md](bigger.md). Take a thing out of here once it is
 - The snowman is making a small one, with ears, because the hare went on. When the big one is
   warm, the small one goes to the house by itself, ahead of whoever is going that way, and
   in the end stands by the cradle. It is never seen to go, and it is never said why.
+- Who comes along behind the hare on the Lamp Road is one of those nobody remembers. They
+  only want to be where the light is. It is never said, and they are never met there.
 - The lamplighter and the ringer are each "he".
 
 ## Next
@@ -61,9 +63,7 @@ be made deeper is in [bigger.md](bigger.md). Take a thing out of here once it is
    Undercroft and the small rooms everywhere else have their shapes, and are to be painted.
    There are none left of the old kind. The bakery, the cloakroom and the buried house are
    under the snow: their windows are to have snow against them, not a sky.
-2. More that happens behind the hare on the Lamp Road, or because of it: there is one lamp
-   that goes dark, once, when it is not looked at.
-3. What `bigger.md` has after those four.
+2. What `bigger.md` has after those four.
 
 ## New places
 

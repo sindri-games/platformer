@@ -79,7 +79,10 @@ mountain has stood, each FROM TO Y, trodden down to ice.
                                             the warmth from; and the water, every `w` with its top there, is ice for a while after
     bole X Y WIDTH HEIGHT                   a tree so big that there is room in it: the ground in there is bark, and what is hollow is wood
     scenery KIND X Y [LAYER]                a picture standing at X, Y
-    lamp X Y [fails]                        a dead street lamp, lit in passing; one that `fails` goes out again once, behind the hare
+    lamp X Y [fails|ahead]                  a dead street lamp, lit in passing; one that `fails` goes out again once, behind the hare,
+                                            and then the one `ahead` is lit, by nobody
+    follows FROM TO LAMP                    somebody's feet in the snow, behind the hare, as far as the lamp at TO; and then by the one at LAMP
+    peeks X Y                               somebody looks over the edge at X, from the ground at Y, once the hare has its back to it
     shade KIND X Y FACING [HOUSE] [then:KIND]
                                             one of those who were here, seen only by firelight; and what it does once it has seen a flame
     memory KIND X Y [HOUSE]                 a thing as it was, seen the same way
@@ -248,6 +251,9 @@ class Level:
     scenery: list = field(default_factory=list)
     lamps: list = field(default_factory=list)
     fails: list = field(default_factory=list)
+    ahead: list = field(default_factory=list)
+    follows: tuple = None
+    peeks: tuple = None
     swings: list = field(default_factory=list)
     strung: list = field(default_factory=list)
     lines: list = field(default_factory=list)
@@ -607,6 +613,12 @@ def standing(level, words):
         level.lamps.append(num(0, 1))
         if "fails" in rest:
             level.fails.append(len(level.lamps) - 1)
+        if "ahead" in rest:
+            level.ahead.append(len(level.lamps) - 1)
+    elif kind == "follows":
+        level.follows = num(0, 1, 2)
+    elif kind == "peeks":
+        level.peeks = num(0, 1)
     elif kind == "bridge":
         level.bridge = num(0, 1, 2)
     elif kind == "mended":
