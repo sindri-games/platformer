@@ -3,7 +3,10 @@ What they do is in `dark.decay`; what holds them together is in `docs/enemies.md
 
 import numpy as np
 
-from forgotten import DARK, DEEP, EDGE, PLATE, PLATE_LOW, row, shape, wet
+import shades
+import worse
+from forgotten import PLATE, PLATE_LOW, row, shape, wet
+from ink import EYE, FUR, WOLF_H, WOLF_W, drawn, finger_hand, furred, inked, tendrils
 from pixels import blank, paste, rgb
 
 OOZE_W, OOZE_H = 56, 44
@@ -75,43 +78,6 @@ def crawler(doing, k):
     return shape(CRAWL_W, CRAWL_H, made, face, 0, 30 + k)
 
 
-FUR = [rgb(c) for c in ("2c3557", "5a6890", "93a4c4", "c6d3e4", "f1f6fb")]
-WOLF_W, WOLF_H = 132, 72
-
-
-def furred(limbs, far=False, seed=0, size=(WOLF_W, WOLF_H), coat=FUR):
-    """A beast out of limbs, as `shape` has them, with the moon on its back."""
-    wide, tall = size
-    v, u = np.mgrid[0:tall, 0:wide]
-    x, y = u + 0.5 - wide / 2, tall - v - 0.5
-    rng = np.random.default_rng(seed + 9)
-    tuft = np.repeat(rng.random((tall, wide // 2 + 1)), 2, axis=1)[:, :wide]
-    image = blank(wide, tall)
-    best = np.full((tall, wide), -99.0)
-    tone = np.zeros((tall, wide), int)
-    for ax, ay, bx, by, ra, rb in limbs:
-        dx, dy = bx - ax, by - ay
-        along = np.clip(((x - ax) * dx + (y - ay) * dy) / max(dx * dx + dy * dy, 1e-6), 0, 1)
-        r = ra + (rb - ra) * along
-        cx, cy = ax + along * dx, ay + along * dy
-        inside = r - np.hypot(x - cx, y - cy)
-        lit = ((y - cy) * 0.9 - (x - cx) * 0.25) / r + (tuft - 0.5) * 0.45
-        near = (inside > 0) & (inside / r > best)
-        best[near] = (inside / r)[near]
-        tone[near] = np.digitize(lit, (-0.55, 0.0, 0.5, 0.95))[near]
-    there = best > 0
-    if far:
-        tone = np.minimum(tone, 1)
-    image[there] = np.array([(*c, 255) for c in coat], np.uint8)[tone[there]]
-    grown = np.pad(there, 1)
-    rim = ~there & (grown[:-2, 1:-1] | grown[2:, 1:-1] | grown[1:-1, :-2] | grown[1:-1, 2:])
-    image[rim] = (*rgb("0d1120"), 255)
-    return image
-
-
-EYE = (255, 190, 64)  # the shader knows it by this, and makes it white for as long as somebody else looks out of it
-
-
 def wolf(doing, k):
     """Thin, and longer in the leg than it should be. Facing right."""
     # Hip and shoulder; where the head is, and how it is held; the tail; the four feet, far ones first.
@@ -160,35 +126,6 @@ def wolf(doing, k):
     return far
 
 
-RIM = (62, 72, 112)  # only so much that there is an edge to them at night
-
-
-def inked(inside):
-    """Smooth, and black all through."""
-    image = blank(inside.shape[1], inside.shape[0])
-    image[inside] = (5, 6, 14, 255)
-    grown = np.pad(inside, 1)
-    lit = ~inside & (grown[2:, 1:-1] | grown[1:-1, 2:])  # from over its shoulder, as the moon is
-    image[lit] = (*RIM, 255)
-    return image
-
-
-def tendrils(each, seed=0, size=(WOLF_W, WOLF_H)):
-    """What has come out of it: (x, y, which way it starts, how far round it bends, how much it wavers, how long, how thick).
-    Smooth, and black all through, and drawn out to nothing at the end."""
-    wide, tall = size
-    v, u = np.mgrid[0:tall, 0:wide]
-    px, py = u + 0.5 - wide / 2, tall - v - 0.5
-    inside = np.zeros((tall, wide), bool)
-    for i, (x, y, way, bend, waver, long, thick) in enumerate(each):
-        for j in range(110):
-            s = j / 110
-            now = way + bend * s * s + waver * np.sin(s * 5.2 + i * 1.7 + seed) * s
-            inside |= np.hypot(px - x, py - y) < max(0.55, thick * (1 - s) ** 0.75)
-            x, y = x + np.cos(now) * long / 110, y + np.sin(now) * long / 110
-    return inked(inside)
-
-
 # What each of them does, by what the wolf does: which way it starts, how far round it bends, how much it wavers, and how long it is.
 ARMS = {
     "tear": [((2.3, 0.3, 0.2, 9), (1.9, 0.2, 0.2, 12), (1.5, 0, 0.2, 14), (1.1, -0.2, 0.2, 12), (0.8, -0.3, 0.2, 9)),
@@ -224,16 +161,6 @@ def opened(doing, k):
 HANDS_W, HANDS_H = 96, 60
 
 
-def finger_hand(x, y, way, open_, size=1.0):
-    """One hand on the end of something: where the wrist is, which way it goes, and how far its fingers are apart."""
-    out = [(x, y, x + np.cos(way) * 3 * size, y + np.sin(way) * 3 * size, 2 * size, 2.3 * size)]
-    for i in range(4):
-        to = way + (i - 1.5) * open_
-        k = (x + np.cos(way) * 3 * size + np.cos(to) * 3.4 * size, y + np.sin(way) * 3 * size + np.sin(to) * 3.4 * size)
-        out += [(x + np.cos(way) * 2 * size, y + np.sin(way) * 2 * size, *k, 1.1, 0.95), (*k, k[0] + np.cos(to - 0.25) * 3.4 * size, k[1] + np.sin(to - 0.25) * 3.4 * size, 0.95, 0.6)]
-    return out
-
-
 def hands(doing, k):
     """Only those. There is a stain on the floor, and they come out of it."""
     limbs = [(-30, 0.4, 30, 0.4, 2, 2)]
@@ -255,14 +182,7 @@ def hands(doing, k):
         for i, x in enumerate((-20, -8, 7, 19)):
             side = -1 if i < 2 else 1
             limbs += [(x, 0, x + side * 7, 7 - k * 2, 2.8, 2.1), (x + side * 7, 7 - k * 2, x + side * 13, 2.4, 2.1, 1.7), *finger_hand(x + side * 13, 2.4, (0 if side > 0 else np.pi) - side * 0.1, 0.25, 1.3)]
-    v, u = np.mgrid[0:HANDS_H, 0:HANDS_W]
-    x, y = u + 0.5 - HANDS_W / 2, HANDS_H - v - 0.5
-    inside = np.zeros((HANDS_H, HANDS_W), bool)
-    for ax, ay, bx, by, ra, rb in limbs:
-        dx, dy = bx - ax, by - ay
-        along = np.clip(((x - ax) * dx + (y - ay) * dy) / max(dx * dx + dy * dy, 1e-6), 0, 1)
-        inside |= np.hypot(x - ax - along * dx, y - ay - along * dy) < ra + (rb - ra) * along
-    return inked(inside)
+    return inked(drawn(limbs, (HANDS_W, HANDS_H)))
 
 
 def shred(doing, k):
@@ -288,15 +208,8 @@ TURNED = (80, 64)  # by the middle of it
 def turned(doing, k):
     """What a crow is for as long as it comes at somebody. There is not much bird in it."""
     wide, tall = TURNED
-    def at(limbs):
-        v, u = np.mgrid[0:tall, 0:wide]
-        x, y = u + 0.5 - wide / 2, tall / 2 - v - 0.5
-        inside = np.zeros((tall, wide), bool)
-        for ax, ay, bx, by, ra, rb in limbs:
-            dx, dy = bx - ax, by - ay
-            along = np.clip(((x - ax) * dx + (y - ay) * dy) / max(dx * dx + dy * dy, 1e-6), 0, 1)
-            inside |= np.hypot(x - ax - along * dx, y - ay - along * dy) < ra + (rb - ra) * along
-        return inked(inside)
+    def at(limbs):  # by the middle of it
+        return inked(drawn([(ax, ay + tall / 2, bx, by + tall / 2, ra, rb) for ax, ay, bx, by, ra, rb in limbs], TURNED))
 
     half = tall / 2
     if doing == "turn":  # it swells, and comes out of itself, and hangs there on that
@@ -393,11 +306,13 @@ LOOK = {  # one frame's size, and how many of each
     "shred": ((18, 18), {"turn": 4}, shred),
     "stag": (STAG, {"stand": 1, "walk": 4, "scrape": 2, "charge": 3, "stuck": 2, "reel": 1, "open-walk": 4, "open-scrape": 2, "open-charge": 3, "open-stuck": 2, "open-reel": 1, "open-stand": 2}, stag),
     "turned": (TURNED, {"turn": 3, "dive": 2}, turned),
+    **shades.LOOK,
+    **worse.LOOK,
 }
-PACE = {"dive": 0.06, "wait": 0.28, "reach": 0.16, "hold": 0.1, "turn": 0.11, "lie": 0.2, "slide": 0.09, "gather": 0.07, "rise": 0.05, "spent": 0.4, "crawl": 0.07, "stare": 0.2, "down": 0.3, "sit": 0.9, "prowl": 0.14, "crouch": 0.16, "shake": 0.07, "tear": 0.16, "open-prowl": 0.14, "open-crouch": 0.16, "lash-back": 0.12, "lash": 0.08, "slack": 0.3}
+PACE = {**shades.PACE, **worse.PACE, "dive": 0.06, "wait": 0.28, "reach": 0.16, "hold": 0.1, "turn": 0.11, "lie": 0.2, "slide": 0.09, "gather": 0.07, "rise": 0.05, "spent": 0.4, "crawl": 0.07, "stare": 0.2, "down": 0.3, "sit": 0.9, "prowl": 0.14, "crouch": 0.16, "shake": 0.07, "tear": 0.16, "open-prowl": 0.14, "open-crouch": 0.16, "lash-back": 0.12, "lash": 0.08, "slack": 0.3}
 
 
-DOWN = {"wolf": 4, "stag": 3}  # so many rows, for a sheet that would be too wide
+DOWN = {"wolf": 4, "stag": 3, "bear": 2}  # so many rows, for a sheet that would be too wide
 
 
 def names(kind):
@@ -411,6 +326,3 @@ def pictures():
         across = len(made) // DOWN.get(kind, 1)
         out[kind] = np.concatenate([row(made[k : k + across]) for k in range(0, len(made), across)]), names(kind)
     return out
-
-
-__all__ = ["DARK", "DEEP", "EDGE", "LOOK", "PACE", "names", "pictures"]

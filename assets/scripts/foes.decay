@@ -101,10 +101,12 @@ shared fn pushed_off(how: number, x: number) -> number {
 
 const HEAP_COLD: number = 4.0;
 
-// A heap of snow, until somebody comes past it.
+// A heap of snow, until somebody comes past it. Or somebody else is in under it: then it has
+// that in the seams of it, and some of it comes out wherever it lands.
 script Heap {
     // How far it will go from where it lies.
     @export let range: number = 6.0;
+    @export let goo: String = "";
     var doing: String = "heap";
     var since: number = 0.0;
     var home: Vec2 = Vec2(0.0, 0.0);
@@ -118,7 +120,22 @@ script Heap {
     var high: number = 0.0;
     var glow: number = 0.0;
 
-    fn start() { this.home = Vec2(this.transform.position.x, this.transform.position.y); }
+    fn start() {
+        this.home = Vec2(this.transform.position.x, this.transform.position.y);
+        is_so_far();
+    }
+
+    // How far gone the snow is; or how much of it is not snow.
+    fn is_so_far() {
+        if this.goo == "" { this.sprite.shader_params.x = 1.0 - this.cold / HEAP_COLD; } else { this.sprite.shader_params.x = 0.95 * this.cold / HEAP_COLD; }
+    }
+
+    fn spills() {
+        for i in 0..2 {
+            let side = i * 2.0 - 1.0;
+            Goo.on(World.find(this.goo + i.fixed(0))).goes(this.to, this.home.y + 0.8, clamp(this.to + side * 1.7, this.home.x - this.range - 1.0, this.home.x + this.range + 1.0), this.home.y, 0.4, 2.0);
+        }
+    }
 
     fn begin(doing: String) {
         this.doing = doing;
@@ -156,6 +173,7 @@ script Heap {
             if u >= 1.0 {
                 Audio.play("audio/whump.wav", 0.35);
                 Effects.emit(this.entity, 8.0);
+                if this.goo != "" { spills(); }
                 begin("pant");
             }
         } else if this.doing == "reel" {
@@ -185,7 +203,7 @@ script Heap {
     fn hit(how: number, x: number, up: number) {
         this.by = Run.flares;
         this.cold = thawed_by(how, this.cold, x, this.home.y + up + 0.5);
-        this.sprite.shader_params.x = 1.0 - this.cold / HEAP_COLD;
+        is_so_far();
         if this.cold <= 0.0 {
             burst("audio/melt.wav");
             return;
@@ -220,7 +238,7 @@ script Heap {
         this.transform.position.x = this.home.x;
         this.transform.position.y = this.home.y;
         this.cold = HEAP_COLD;
-        this.sprite.shader_params.x = 0.0;
+        is_so_far();
         begin("heap");
     }
 }
@@ -286,226 +304,6 @@ script Hanger {
         Effects.emit(this.entity, 20.0);
         this.transform.position.y -= AWAY;
         begin("gone");
-    }
-}
-
-// Iron, and shut. What is warm about it is underneath.
-script Clinker {
-    @export let range: number = 5.0;
-    var home: Vec2 = Vec2(0.0, 0.0);
-    var doing: String = "walk";
-    var since: number = 0.0;
-    var facing: number = 1.0;
-    var seen: number = -1.0;
-
-    fn start() { this.home = Vec2(this.transform.position.x, this.transform.position.y); }
-
-    fn begin(doing: String) {
-        this.doing = doing;
-        this.since = 0.0;
-        Animation.play(this.entity, doing);
-    }
-
-    fn update(dt: number) {
-        if Small.asleep { return; }
-        if this.doing == "gone" { return; }
-        this.since += dt;
-        let x = this.transform.position.x;
-        let y = this.home.y;
-        let off = Run.x - x;
-        let sees = !Run.out && abs(off) < 5.0 && abs(Run.y - y - 0.5) < 2.0;
-        if this.doing == "walk" {
-            if sees && abs(off) > 0.8 && off * this.facing < 0.0 && this.since > 0.9 {
-                // Round, to look at it. That takes a moment.
-                this.since = 0.0;
-                this.facing = -this.facing;
-            }
-            go(1.5 * dt);
-        } else if this.doing == "ring" {
-            // It has been struck, and means to do something about it.
-            if this.since > 0.4 {
-                Audio.play("audio/scrape.wav", 0.4);
-                begin("rush");
-            }
-        } else if this.doing == "rush" {
-            go(8.5 * dt);
-            if this.since > 0.75 { begin("walk"); }
-        } else if this.since > 2.6 {
-            Audio.play("audio/thud.wav", 0.3);
-            begin("walk");
-        }
-        this.transform.scale.x = this.facing;
-        meet(this.transform.position.x, y + 0.5);
-    }
-
-    fn go(much: number) {
-        let x = this.transform.position.x + this.facing * much;
-        if x > this.home.x + this.range || x < this.home.x - this.range {
-            this.facing = -this.facing;
-            return;
-        }
-        this.transform.position.x = x;
-    }
-
-    fn meet(x: number, y: number) {
-        let hare = Hare.on(World.find("hare"));
-        if this.doing == "over" {
-            // On its back, with everything to be got at.
-            if !flared(x, y, 0.6, 0.5) { return; }
-            hare.off_the_flare(0.0);
-            gives_back(x, y, OF_A_FOE);
-            Audio.play("audio/warmed.wav", 0.5);
-            Audio.play("audio/hinge.wav", 0.3);
-            Effects.emit(this.entity, 20.0);
-            Blows.on(World.find("blow")).takes(this.entity);
-            this.doing = "gone";
-            return;
-        }
-        if flared(x, y, 0.6, 0.5) && this.seen != Run.flares {
-            this.seen = Run.flares;
-            Audio.play("audio/clang.wav", 0.4);
-            glanced(x, y);
-            if Run.flare_dy < 0.0 {
-                // From above, it only rings.
-                hare.off_the_flare(0.0);
-                return;
-            }
-            var away: number = 9.0;
-            if Run.x < x { away = -9.0; }
-            hare.off_the_flare(away);
-            this.facing = 1.0;
-            if Run.x < x { this.facing = -1.0; }
-            begin("ring");
-            return;
-        }
-        if !hare_within(x, y, 0.55, 0.38) || Run.home || Run.spared { return; }
-        if Run.vy < 0.5 && Run.y > y + 0.35 {
-            hare.thrown(12.0, 16.0);
-            Audio.play("audio/clang.wav", 0.45);
-            begin("over");
-            return;
-        }
-        hare.knocked(x);
-    }
-
-    on Rekindled() {
-        this.transform.position.x = this.home.x;
-        this.transform.position.y = this.home.y;
-        begin("walk");
-    }
-}
-
-// So much flour in the air at once, and something lit.
-event FlourUp(x: number, y: number);
-
-const BOOM: number = 2.3;
-
-script Sack {
-    @export let range: number = 6.0;
-    var home: Vec2 = Vec2(0.0, 0.0);
-    var doing: String = "slump";
-    var since: number = 0.0;
-    var from: number = 0.0;
-    var to: number = 0.0;
-    var fuse: number = 0.0;
-
-    fn start() { this.home = Vec2(this.transform.position.x, this.transform.position.y); }
-
-    fn begin(doing: String) {
-        this.doing = doing;
-        this.since = 0.0;
-        Animation.play(this.entity, doing);
-    }
-
-    fn update(dt: number) {
-        if Small.asleep { return; }
-        if this.doing == "gone" { return; }
-        this.since += dt;
-        let t = this.since;
-        let x = this.transform.position.x;
-        var up: number = 0.0;
-        if this.doing == "lit" {
-            // Fuller, and fuller.
-            let u = min(1.0, t / this.fuse);
-            let size = 1.0 + u * 0.35 + sin(t * 40.0) * 0.04;
-            this.transform.scale.x = size;
-            this.transform.scale.y = size;
-            this.sprite.color_offset = Color(u * 0.7, u * 0.4, u * 0.05, 0.0);
-            if t >= this.fuse { boom(); }
-            return;
-        }
-        if this.doing == "slump" {
-            if t > 0.7 && !Run.out && abs(Run.x - x) < 7.0 && abs(Run.y - this.home.y - 0.6) < 3.0 { hop(); }
-        } else if this.doing == "hop" {
-            let u = min(1.0, t / 0.46);
-            this.transform.position.x = lerp(this.from, this.to, u);
-            up = 1.1 * 4.0 * u * (1.0 - u);
-            if u >= 1.0 {
-                Audio.play("audio/thud.wav", 0.25);
-                Effects.emit(this.entity, 3.0);
-                begin("slump");
-            }
-        }
-        this.transform.position.y = this.home.y + up;
-        let y = this.home.y + up + 0.6;
-        if flared(x, y, 0.42, 0.55) {
-            Hare.on(World.find("hare")).off_the_flare(6.0 * side());
-            gives_back(x, y, OF_A_FOE);
-            light_it(0.85);
-            return;
-        }
-        if !hare_within(x, y, 0.36, 0.5) || Run.home || Run.spared || Run.blue { return; }
-        let hare = Hare.on(World.find("hare"));
-        if Run.vy < 0.5 && Run.y > y + 0.35 {
-            hare.thrown(12.0, 16.0);
-            Audio.play("audio/whump.wav", 0.4);
-            Effects.emit(this.entity, 8.0);
-            begin("slump");
-            return;
-        }
-        hare.knocked(x);
-    }
-
-    fn side() -> number { if Run.x < this.transform.position.x { return -1.0; } else { return 1.0; } }
-
-    fn hop() {
-        this.from = this.transform.position.x;
-        this.to = clamp(this.from + 1.5 * side(), this.home.x - this.range, this.home.x + this.range);
-        begin("hop");
-    }
-
-    fn light_it(fuse: number) {
-        if this.doing == "lit" || this.doing == "gone" { return; }
-        this.fuse = fuse;
-        this.transform.position.y = this.home.y;
-        Audio.play("audio/rekindle.wav", 0.4);
-        begin("lit");
-    }
-
-    fn boom() {
-        let x = this.transform.position.x;
-        let y = this.home.y + 0.6;
-        Audio.play("audio/whump.wav", 0.7);
-        Audio.play("audio/flare.wav", 0.6);
-        Run.shake = max(Run.shake, 0.8);
-        Effects.emit(this.entity, 60.0);
-        this.transform.position.y = this.home.y - AWAY;
-        this.sprite.color_offset = Color(0.0, 0.0, 0.0, 0.0);
-        this.transform.scale.x = 1.0;
-        this.transform.scale.y = 1.0;
-        this.doing = "gone";
-        FlourUp.emit(x, y);
-        if hare_within(x, y, BOOM, BOOM) && !Run.home && !Run.spared { Hare.on(World.find("hare")).knocked(x); }
-    }
-
-    on FlourUp(x: number, y: number) {
-        if this.doing != "gone" && abs(this.transform.position.x - x) < BOOM + 1.0 && abs(this.transform.position.y - y) < BOOM + 1.0 { light_it(0.22); }
-    }
-
-    on Rekindled() {
-        this.transform.position.x = this.home.x;
-        this.transform.position.y = this.home.y;
-        begin("slump");
     }
 }
 
@@ -785,142 +583,6 @@ script Cat {
     }
 }
 
-// In the wall of the hollow there is another hare, and it goes the other way.
-script Mirrored {
-    // Where the two of them meet, and how far off it is seen.
-    @export let middle: number = 0.0;
-    @export let range: number = 12.0;
-    var floor_y: number = 0.0;
-    var gone: bool = false;
-    var clip: String = "";
-    var much: number = 0.0;
-
-    fn start() { this.floor_y = this.transform.position.y; }
-
-    fn update(dt: number) {
-        if Small.asleep { return; }
-        if this.gone { return; }
-        let off = Run.x - this.middle;
-        let there = !Run.out && abs(off) < this.range && Run.y > this.floor_y - 0.2 && Run.y < this.floor_y + 6.0;
-        if there { this.much = min(1.0, this.much + dt * 1.6); } else { this.much = max(0.0, this.much - dt * 1.6); }
-        this.sprite.tint.a = this.much * 0.9;
-        this.transform.position.x = this.middle - off;
-        this.transform.position.y = max(this.floor_y, Run.y - 0.43);
-        this.transform.scale.x = -Run.facing;
-        var clip: String = "idle";
-        if !Run.grounded { clip = "jump"; } else if abs(Run.vx) > 1.0 { clip = "run"; }
-        if clip != this.clip {
-            this.clip = clip;
-            Animation.play(this.entity, clip);
-        }
-        if this.much < 0.9 { return; }
-        let x = this.transform.position.x;
-        let y = this.transform.position.y + 0.43;
-        // It cannot be jumped on: it jumps.
-        if flared(x, y, 0.3, 0.4) {
-            Hare.on(World.find("hare")).off_the_flare(0.0);
-            gives_back(x, y, OF_A_FOE);
-            this.gone = true;
-            Audio.play("audio/shatter.wav", 0.6);
-            Effects.emit(this.entity, 40.0);
-            Run.shake = max(Run.shake, 0.4);
-            this.transform.position.y = this.floor_y - AWAY;
-            return;
-        }
-        if hare_within(x, y, 0.1, 0.2) && !Run.home && !Run.spared && !Run.blue { Hare.on(World.find("hare")).knocked(x); }
-    }
-
-    on Rekindled() {
-        this.gone = false;
-        this.much = 0.0;
-        this.transform.position.y = this.floor_y;
-    }
-}
-
-// Somebody's school bag. It is shut, and while it is shut there is no warming
-// it: that is leather. It has to open its mouth to bite.
-script Satchel {
-    @export let range: number = 5.0;
-    var doing: String = "shut";
-    var since: number = 0.0;
-    var home: Vec2 = Vec2(0.0, 0.0);
-    var from: number = 0.0;
-    var to: number = 0.0;
-    var snaps: number = 0.0;
-
-    fn start() { this.home = Vec2(this.transform.position.x, this.transform.position.y); }
-
-    fn begin(doing: String) {
-        this.doing = doing;
-        this.since = 0.0;
-        Animation.play(this.entity, doing);
-    }
-
-    fn update(dt: number) {
-        if Small.asleep || this.doing == "gone" { return; }
-        this.since += dt;
-        let t = this.since;
-        var up: number = 0.0;
-        if this.doing == "shut" {
-            let near = !Run.out && abs(Run.x - this.transform.position.x) < 4.6 && abs(Run.y - this.home.y - 0.6) < 2.4;
-            if near && t > 0.7 {
-                this.snaps = 0.0;
-                Audio.play("audio/thud.wav", 0.3);
-                begin("rattle");
-            }
-        } else if this.doing == "rattle" {
-            if t >= TELLS {
-                // Low, and a long way, and as far again.
-                this.snaps += 1.0;
-                this.from = this.transform.position.x;
-                var way: number = 1.0;
-                if Run.x < this.from { way = -1.0; }
-                this.transform.scale.x = way;
-                this.to = clamp(this.from + way * 4.6, this.home.x - this.range, this.home.x + this.range);
-                Audio.play("audio/flap.wav", 0.4);
-                begin("snap");
-            }
-        } else if this.doing == "snap" {
-            let u = min(1.0, t / 0.42);
-            this.transform.position.x = lerp(this.from, this.to, u);
-            up = 0.75 * 4.0 * u * (1.0 - u);
-            if u >= 1.0 {
-                Audio.play("audio/thud.wav", 0.45);
-                begin("gape");
-            }
-        } else if t >= 1.25 {
-            // Twice, and then it has to get its breath.
-            if this.snaps < 2.0 { begin("rattle"); } else { begin("shut"); }
-        }
-        this.transform.position.y = this.home.y + up;
-        let x = this.transform.position.x;
-        let mid = this.home.y + up + 0.55;
-        if this.doing == "shut" || this.doing == "rattle" {
-            if flared(x, mid, 0.55, 0.4) { glanced(x, mid); }
-            // Only a bag.
-            if Run.vy < 0.5 && Run.y > mid + 0.2 && hare_within(x, mid, 0.5, 0.4) && !Run.dashing { Hare.on(World.find("hare")).thrown(9.0, 13.0); }
-            return;
-        }
-        let how = met_with(x, mid, 0.5, 0.42);
-        if how == WARMED { bursts("audio/melt.wav"); }
-        if how == TRODDEN { bursts("audio/stomp.wav"); }
-    }
-
-    fn bursts(sound: String) {
-        Audio.play(sound, 0.5);
-        Effects.emit(this.entity, 24.0);
-        Run.shake = max(Run.shake, 0.3);
-        Blows.on(World.find("blow")).takes(this.entity);
-        this.doing = "gone";
-    }
-
-    on Rekindled() {
-        this.transform.position.x = this.home.x;
-        this.transform.position.y = this.home.y;
-        begin("shut");
-    }
-}
-
 // It has the mountain to itself, and means to keep it.
 script Goat {
     @export let left: number = 0.0;
@@ -1107,74 +769,6 @@ script Later {
     fn start() { if !Save.flag(this.after, false) { World.set_active(World.find(this.of), false); } }
 }
 
-// The river froze the week before, and they were all out on it. One pair is
-// still going, up and down, with a leap in the middle where the bank could see.
-script Skates {
-    @export let left: number = 0.0;
-    @export let right: number = 0.0;
-    var home: Vec2 = Vec2(0.0, 0.0);
-    var way: number = 1.0;
-    var speed: number = 0.0;
-    var since: number = 0.0;
-    var doing: String = "glide";
-
-    fn start() { this.home = Vec2(this.transform.position.x, this.transform.position.y); }
-
-    fn begin(doing: String) {
-        this.doing = doing;
-        this.since = 0.0;
-        Animation.play(this.entity, doing);
-    }
-
-    fn update(dt: number) {
-        if Small.asleep { return; }
-        if this.doing == "gone" { return; }
-        this.since += dt;
-        let t = this.since;
-        let x = this.transform.position.x;
-        let middle = (this.left + this.right) / 2.0;
-        var up: number = 0.0;
-        this.speed = min(7.5, this.speed + dt * 6.0);
-        if this.doing == "glide" {
-            let to = (middle - x) * this.way;
-            // Down first, and then up.
-            if to > 1.6 && to < 4.4 && this.speed > 5.5 { begin("dip"); }
-            if (this.way > 0.0 && x > this.right - 0.6) || (this.way < 0.0 && x < this.left + 0.6) {
-                Audio.play("audio/scrape.wav", 0.15);
-                Effects.emit(this.entity, 8.0);
-                this.way = -this.way;
-                this.speed = 0.0;
-            }
-        } else if this.doing == "dip" {
-            if t >= 0.35 { begin("leap"); }
-        } else {
-            let u = min(1.0, t / 0.6);
-            up = 2.1 * 4.0 * u * (1.0 - u);
-            if u >= 1.0 {
-                Effects.emit(this.entity, 6.0);
-                begin("glide");
-            }
-        }
-        let now = clamp(x + this.way * this.speed * dt, this.left, this.right);
-        this.transform.position.x = now;
-        this.transform.position.y = this.home.y + up;
-        this.transform.scale.x = this.way;
-        let how = met_with(now, this.home.y + up + 0.35, 0.4, 0.3);
-        if how != WARMED && how != TRODDEN { return; }
-        Audio.play("audio/warmed.wav", 0.4);
-        Effects.emit(this.entity, 22.0);
-        Blows.on(World.find("blow")).takes(this.entity);
-        this.doing = "gone";
-    }
-
-    on Rekindled() {
-        this.transform.position.x = this.home.x;
-        this.transform.position.y = this.home.y;
-        this.speed = 0.0;
-        begin("glide");
-    }
-}
-
 // Water that gets as far as the floor, and no further.
 script Drop {
     @export let floor_y: number = 0.0;
@@ -1232,156 +826,4 @@ script Drop {
             }
         }
     }
-}
-
-// It went round after the lamplighter, and put out what was left burning in the
-// morning. There is one light left on the road.
-script Snuffer {
-    @export let range: number = 12.0;
-    var home: Vec2 = Vec2(0.0, 0.0);
-    var at: Vec2 = Vec2(0.0, 0.0);
-    var from: number = 0.0;
-    var doing: String = "hang";
-    var since: number = 0.0;
-    var clock: number = 0.0;
-
-    fn start() { this.home = Vec2(this.transform.position.x, this.transform.position.y); }
-
-    fn begin(doing: String) {
-        this.doing = doing;
-        this.since = 0.0;
-        Animation.play(this.entity, doing);
-    }
-
-    // Towards a place, no faster than it goes.
-    fn drift(x: number, y: number, much: number) {
-        let dx = x - this.transform.position.x;
-        let dy = y - this.transform.position.y;
-        let far = sqrt(dx * dx + dy * dy);
-        if far < 0.01 { return; }
-        let go = min(far, much);
-        this.transform.position.x += dx / far * go;
-        this.transform.position.y += dy / far * go;
-    }
-
-    fn update(dt: number) {
-        if Small.asleep { return; }
-        if this.doing == "gone" { return; }
-        this.since += dt;
-        this.clock += dt;
-        let t = this.since;
-        let there = !Run.out && abs(Run.x - this.home.x) < this.range && Run.y > this.home.y - 5.0 && Run.y < this.home.y + 3.0;
-        if this.doing == "hang" {
-            this.transform.rotation_z = sin(this.clock * 2.0) * 0.12;
-            if there {
-                drift(Run.x, Run.y + 2.7, dt * 5.2);
-                let over = Vec2(abs(Run.x - this.transform.position.x), this.transform.position.y - Run.y);
-                // A flare is a great light, and it cannot leave that alone.
-                if t > 0.7 && ((over.x < 0.5 && over.y > 1.8 && over.y < 3.4) || (Run.flaring && over.x < 6.0)) {
-                    this.at = Vec2(Run.x, Run.y);
-                    this.from = this.transform.position.y;
-                    Audio.play("audio/hinge.wav", 0.35);
-                    begin("aim");
-                }
-            } else {
-                drift(this.home.x, this.home.y, dt * 3.0);
-            }
-        } else if this.doing == "aim" {
-            // Over where the light was. It does not look again.
-            this.transform.rotation_z = sin(t * 40.0) * 0.05;
-            drift(this.at.x, this.at.y + 2.7, dt * 11.0);
-            if t >= 0.5 {
-                this.from = this.transform.position.y;
-                this.transform.rotation_z = 0.0;
-                begin("clap");
-            }
-        } else if this.doing == "clap" {
-            let u = min(1.0, t / 0.13);
-            this.transform.position.y = lerp(this.from, this.at.y - 0.4, u * u);
-            if hare_within(this.transform.position.x, this.transform.position.y + 0.4, 0.45, 0.5) && !Run.home && !Run.spared && !Run.blue { Hare.on(World.find("hare")).knocked(this.transform.position.x); }
-            if u >= 1.0 {
-                Audio.play("audio/clang.wav", 0.3);
-                Run.shake = max(Run.shake, 0.12);
-                Effects.emit(this.entity, 10.0);
-                begin("down");
-            }
-        } else {
-            // Nothing under it. It takes a while to be sure.
-            if flared(this.transform.position.x, this.transform.position.y + 0.5, 0.5, 0.6) || (t > 0.1 && hare_within(this.transform.position.x, this.transform.position.y + 0.5, 0.35, 0.5) && Run.blue) {
-                Hare.on(World.find("hare")).off_the_flare(0.0);
-                gives_back(this.transform.position.x, this.transform.position.y + 0.5, OF_A_FOE);
-                Audio.play("audio/lamp.wav", 0.5);
-                Effects.emit(this.entity, 24.0);
-                Blows.on(World.find("blow")).takes(this.entity);
-                this.doing = "gone";
-                return;
-            }
-            if t >= 1.1 { begin("hang"); }
-        }
-    }
-
-    on Rekindled() {
-        this.transform.position.x = this.home.x;
-        this.transform.position.y = this.home.y;
-        begin("hang");
-    }
-}
-
-// It has not had a fire to blow on for a long time. It never hurt anybody: it
-// is what is behind them that does.
-script Bellows {
-    @export let way: number = 1.0;
-    @export let reach: number = 9.0;
-    var doing: String = "rest";
-    var since: number = 0.0;
-
-    fn start() { this.transform.scale.x = this.way; }
-
-    fn begin(doing: String) {
-        this.doing = doing;
-        this.since = 0.0;
-        Animation.play(this.entity, doing);
-    }
-
-    fn update(dt: number) {
-        if Small.asleep { return; }
-        if this.doing == "gone" { return; }
-        this.since += dt;
-        let t = this.since;
-        let x = this.transform.position.x;
-        let y = this.transform.position.y;
-        let ahead = (Run.x - x) * this.way;
-        let before = !Run.out && ahead > -0.5 && ahead < this.reach && Run.y > y - 0.5 && Run.y < y + 2.4;
-        // Fire, on the way in: that is what it was waiting for.
-        if flared(x + this.way * 0.4, y + 0.6, 0.8, 0.6) && (this.doing == "draw" || ahead < 0.0) {
-            Hare.on(World.find("hare")).off_the_flare(0.0);
-            gives_back(x, y + 0.6, OF_A_FOE);
-            Audio.play("audio/whump.wav", 0.6);
-            Effects.emit(this.entity, 40.0);
-            Run.shake = max(Run.shake, 0.3);
-            Blows.on(World.find("blow")).takes(this.entity);
-            this.doing = "gone";
-            return;
-        }
-        if this.doing == "rest" {
-            if before && t > 0.9 {
-                Audio.play("audio/wheeze.wav", 0.4);
-                begin("draw");
-            }
-        } else if this.doing == "draw" {
-            if t >= 0.85 {
-                Audio.play("audio/breath.wav", 0.5);
-                begin("blow");
-            }
-        } else {
-            Effects.emit(this.entity, 2.0);
-            if before {
-                // Less of it, the further off.
-                Hare.on(World.find("hare")).blown(this.way * lerp(15.0, 7.0, clamp(ahead / this.reach, 0.0, 1.0)));
-            }
-            if t >= 0.7 { begin("rest"); }
-        }
-    }
-
-    on Rekindled() { this.transform.scale.x = this.way; if this.doing == "gone" { this.transform.position.y += AWAY; } begin("rest"); }
 }

@@ -1,0 +1,378 @@
+// A bear, and a fox, and that somebody else is in them. See worn.decay for the others.
+
+const BEAR_COLD: number = 12.0;
+const BEAR_LOSES: number = 0.35;
+
+// More of it than there is room for. Up on its hind legs, and down, twice; and then it has to
+// get its breath. Every third time it is a roar instead, and that is a wind. Halfway through
+// it comes open.
+script Bear {
+    @export let left: number = 0.0;
+    @export let right: number = 0.0;
+    @export let key: String = "";
+    @export let stray: String = "";
+    var doing: String = "sleep";
+    var since: number = 0.0;
+    var home: Vec2 = Vec2(0.0, 0.0);
+    var cold: number = BEAR_COLD;
+    var by: number = -1.0;
+    var glow: number = 0.0;
+    var way: number = -1.0;
+    var blows: number = 0.0;
+    var rounds: number = 0.0;
+    var taken: number = 0.0;
+    var struck: bool = false;
+    var opened: bool = false;
+    var free: bool = false;
+    var theirs: number = BEAR_LOSES;
+    var drips: number = 0.0;
+
+    fn start() {
+        this.home = Vec2(this.transform.position.x, this.transform.position.y);
+        this.sprite.shader_params.x = this.theirs;
+        this.transform.scale.x = this.way;
+        if Save.flag(this.key, false) { is_let_go(); }
+    }
+
+    fn begin(doing: String) {
+        this.doing = doing;
+        this.since = 0.0;
+        if this.opened { Animation.play(this.entity, "open-" + doing); } else { Animation.play(this.entity, doing); }
+    }
+
+    fn there() -> bool { return !Run.out && !Ashes.flame && Run.x > this.left - 3.0 && Run.x < this.right + 4.0 && Run.y > this.home.y - 1.0 && Run.y < this.home.y + 7.0; }
+
+    fn faces() {
+        this.way = sign(Run.x - this.transform.position.x + 0.01);
+        this.transform.scale.x = this.way;
+    }
+
+    fn update(dt: number) {
+        if Small.asleep { return; }
+        this.glow = max(0.0, this.glow - dt * 5.0);
+        this.sprite.color_offset = struck_white(this.glow);
+        if this.free {
+            this.theirs = max(0.0, this.theirs - dt * 1.2);
+            this.sprite.shader_params.x = this.theirs;
+            return;
+        }
+        if Blow.hold > 0.0 { return; }
+        this.since += dt;
+        this.drips += dt * 4.0;
+        if this.drips > 1.0 {
+            this.drips = 0.0;
+            Effects.emit(this.entity, 1.0);
+        }
+        goes_on(dt);
+        meets_it();
+    }
+
+    fn goes_on(dt: number) {
+        let t = this.since;
+        let x = this.transform.position.x;
+        let off = Run.x - x;
+        if this.doing == "sleep" {
+            if Save.flag(this.key, false) {
+                is_let_go();
+            } else if t > 0.5 && there() && abs(off) < 8.5 {
+                faces();
+                roars();
+            }
+        } else if this.doing == "walk" {
+            faces();
+            if there() && abs(off) > 2.6 { this.transform.position.x = clamp(x + this.way * 3.4 * dt, this.left, this.right); }
+            if t > 0.5 && there() && abs(off) < 4.4 {
+                this.blows = 2.0;
+                rears();
+            }
+        } else if this.doing == "rear" {
+            if t < 0.3 { faces(); }
+            // The second comes sooner, now that it is up.
+            if t >= 0.35 + this.blows * 0.16 { swipes(); }
+        } else if this.doing == "swipe" {
+            var reach: number = 1.9;
+            if this.opened { reach = 2.5; }
+            // Past it, or over it, and there is nothing to be hit by.
+            if t > 0.05 && t < 0.24 && !this.struck && hare_within(x + this.way * (1.6 + reach), this.home.y + 1.2, reach, 1.2) {
+                this.struck = true;
+                harms_by(x);
+            }
+            this.transform.position.x = clamp(x + this.way * max(0.0, 0.2 - t) * 24.0 * dt, this.left, this.right);
+            if t >= 0.34 {
+                this.blows -= 1.0;
+                if this.blows > 0.0 { rears(); } else {
+                    this.taken = 0.0;
+                    begin("reel");
+                }
+            }
+        } else if this.doing == "roar" {
+            let at = sign(Run.x - x + 0.01);
+            if t > 0.3 {
+                Run.shake = max(Run.shake, 0.3);
+                if there() && abs(off) < 11.0 && at * this.way > 0.0 { Hare.on(World.find("hare")).blown(at * 9.0); }
+            }
+            if t >= 1.0 { begin("walk"); }
+        } else if t >= 1.5 {
+            this.rounds += 1.0;
+            faces();
+            if this.rounds % 3.0 == 2.0 { roars(); } else { begin("walk"); }
+        }
+    }
+
+    fn rears() {
+        Audio.play("audio/indrawn.wav", 0.5);
+        begin("rear");
+    }
+
+    fn roars() {
+        Audio.play("audio/rush.wav", 0.6);
+        Audio.play("audio/hollow.wav", 0.6);
+        begin("roar");
+    }
+
+    fn swipes() {
+        this.struck = false;
+        Audio.play("audio/stomp.wav", 0.55);
+        Run.shake = max(Run.shake, 0.35);
+        begin("swipe");
+    }
+
+    fn harms_by(x: number) {
+        if Run.home || Run.spared || Run.blue { return; }
+        Hare.on(World.find("hare")).knocked(x);
+    }
+
+    fn meets_it() {
+        let x = this.transform.position.x;
+        let soft = this.doing == "reel" || this.doing == "sleep" || this.doing == "roar";
+        let how = meets(x, this.home.y + 1.7, 1.9, 1.6, this.by, soft);
+        if how == WARMED { hit(x + sign(Run.x - x) * 1.2, this.home.y + 1.8); }
+    }
+
+    fn hit(x: number, y: number) {
+        this.by = Run.flares;
+        this.cold = thawed_by(WARMED, this.cold, x, y);
+        Effects.emit(this.entity, 16.0);
+        this.glow = 1.0;
+        this.theirs = max(0.1, BEAR_LOSES * this.cold / BEAR_COLD);
+        this.sprite.shader_params.x = this.theirs;
+        if this.cold <= 0.0 {
+            Save.set_flag(this.key, true);
+            Audio.play("audio/known.wav", 0.6);
+            Effects.emit(this.entity, 80.0);
+            Run.shake = max(Run.shake, 0.6);
+            Stray.on(World.find(this.stray)).is_out(this.transform.position.x, this.home.y, -sign(Run.x - this.transform.position.x + 0.01));
+            is_let_go();
+            return;
+        }
+        if !this.opened && this.cold <= BEAR_COLD * 0.5 {
+            this.opened = true;
+            Audio.play("audio/shatter.wav", 0.4);
+            Effects.emit(this.entity, 70.0);
+            this.taken = 1.0;
+            begin("reel");
+        } else if this.doing == "reel" {
+            // Twice, and it has had enough of that.
+            this.taken += 1.0;
+            if this.taken >= 2.0 { this.since = max(this.since, 1.25); }
+        } else if this.doing == "sleep" {
+            faces();
+            roars();
+        }
+    }
+
+    // It lies down where it is, and sleeps, and that is all it wanted.
+    fn is_let_go() {
+        this.free = true;
+        this.opened = false;
+        begin("sleep");
+    }
+
+    on Rekindled() {
+        if this.free { return; }
+        this.opened = false;
+        this.cold = BEAR_COLD;
+        this.theirs = BEAR_LOSES;
+        this.rounds = 0.0;
+        this.sprite.shader_params.x = this.theirs;
+        this.transform.position.x = this.home.x;
+        begin("sleep");
+    }
+}
+
+const FOX_COLD: number = 6.0;
+const FOX_LOSES: number = 0.55;
+const UNDER: number = 1.05;
+
+// Down into the snow with it, nose first, and all there is to see is a tail. It comes up on
+// the other side from where that points.
+script Fox {
+    @export let left: number = 0.0;
+    @export let right: number = 0.0;
+    @export let key: String = "";
+    @export let stray: String = "";
+    var doing: String = "trot";
+    var since: number = 0.0;
+    var home: Vec2 = Vec2(0.0, 0.0);
+    var cold: number = FOX_COLD;
+    var by: number = -1.0;
+    var glow: number = 0.0;
+    var way: number = -1.0;
+    var from: number = 0.0;
+    var to: number = 0.0;
+    var dives: number = 0.0;
+    var struck: bool = false;
+    var free: bool = false;
+    var theirs: number = FOX_LOSES;
+
+    fn start() {
+        this.home = Vec2(this.transform.position.x, this.transform.position.y);
+        this.sprite.shader_params.x = this.theirs;
+        this.transform.scale.x = this.way;
+        if Save.flag(this.key, false) { is_let_go(); }
+    }
+
+    fn begin(doing: String) {
+        this.doing = doing;
+        this.since = 0.0;
+        Animation.play(this.entity, doing);
+    }
+
+    fn there() -> bool { return !Run.out && !Ashes.flame && Run.x > this.left - 3.0 && Run.x < this.right + 3.0 && Run.y > this.home.y - 1.0 && Run.y < this.home.y + 5.0; }
+
+    fn update(dt: number) {
+        if Small.asleep { return; }
+        this.glow = max(0.0, this.glow - dt * 5.0);
+        this.sprite.color_offset = struck_white(this.glow);
+        if this.free {
+            this.theirs = max(0.0, this.theirs - dt * 1.2);
+            this.sprite.shader_params.x = this.theirs;
+            return;
+        }
+        if Blow.hold > 0.0 { return; }
+        this.since += dt;
+        goes_on(dt);
+        meets_it();
+    }
+
+    fn goes_on(dt: number) {
+        let t = this.since;
+        let x = this.transform.position.x;
+        if this.doing == "trot" {
+            if Save.flag(this.key, false) {
+                is_let_go();
+                return;
+            }
+            // To and fro, until somebody is there; and then round to where it can see them.
+            if there() {
+                this.way = sign(Run.x - x + 0.01);
+                if t >= 0.5 {
+                    Audio.play("audio/rustle.wav", 0.4);
+                    begin("crouch");
+                }
+            } else if (this.way > 0.0 && x >= this.right - 0.1) || (this.way < 0.0 && x <= this.left + 0.1) { this.way = -this.way; }
+            if !there() { this.transform.position.x = clamp(x + this.way * 2.4 * dt, this.left, this.right); }
+            this.transform.scale.x = this.way;
+        } else if this.doing == "crouch" {
+            if t >= 0.45 {
+                this.from = x;
+                this.to = clamp(x + this.way * 2.6, this.left, this.right);
+                Audio.play("audio/flap.wav", 0.4);
+                begin("leap");
+            }
+        } else if this.doing == "leap" {
+            let u = min(1.0, t / 0.42);
+            this.transform.position.x = lerp(this.from, this.to, u);
+            this.transform.position.y = this.home.y + 4.0 * u * (1.0 - u) * 1.3 - u * u * 1.2;
+            if u >= 1.0 { is_under(); }
+        } else if this.doing == "tail" {
+            this.transform.rotation_z = sin(t * 17.0) * 0.08;
+            if t >= UNDER { comes_up(); }
+        } else if this.doing == "burst" {
+            let u = t / 0.5;
+            this.transform.position.y = this.home.y - 0.8 + 4.0 * u * (1.0 - u) * 1.9 + 0.8 * min(1.0, u * 2.0);
+            this.transform.position.x = clamp(x + this.way * 3.0 * dt, this.left, this.right);
+            if u >= 1.0 {
+                this.transform.position.y = this.home.y;
+                begin("crouch-after");
+                Animation.play(this.entity, "trot");
+            }
+        } else if t >= 1.2 {
+            begin("trot");
+        }
+    }
+
+    // Right by whoever it is: one side of them or the other, and never twice and twice.
+    fn is_under() {
+        this.dives += 1.0;
+        this.way = 1.0;
+        if this.dives % 3.0 == 1.0 || this.dives % 5.0 == 0.0 { this.way = -1.0; }
+        this.transform.position.x = clamp(Run.x + Run.vx * 0.25, this.left + 1.0, this.right - 1.0);
+        this.transform.position.y = this.home.y;
+        this.transform.scale.x = this.way;
+        Audio.play("audio/whump.wav", 0.35);
+        Effects.emit(this.entity, 20.0);
+        begin("tail");
+    }
+
+    fn comes_up() {
+        this.transform.rotation_z = 0.0;
+        this.transform.position.x = clamp(this.transform.position.x - this.way * 1.5, this.left, this.right);
+        this.transform.scale.x = this.way;
+        this.struck = false;
+        Audio.play("audio/whump.wav", 0.6);
+        Run.shake = max(Run.shake, 0.3);
+        Effects.emit(this.entity, 40.0);
+        begin("burst");
+    }
+
+    fn meets_it() {
+        let x = this.transform.position.x;
+        let y = this.transform.position.y;
+        if this.doing == "burst" && this.since < 0.25 && !this.struck && hare_within(x, y + 1.3, 1.25, 1.3) && !Run.home && !Run.spared && !Run.blue && !flared(x, y + 1.3, 1.0, 1.1) {
+            this.struck = true;
+            Hare.on(World.find("hare")).knocked(x);
+            return;
+        }
+        // By the tail, it can be had; and it is a surprise to both.
+        let how = meets(x, y + 0.8, 0.9, 0.8, this.by, this.doing != "leap");
+        if how == WARMED { hit(x, y + 0.9); }
+    }
+
+    fn hit(x: number, y: number) {
+        this.by = Run.flares;
+        this.cold = thawed_by(WARMED, this.cold, x, y);
+        Effects.emit(this.entity, 14.0);
+        this.glow = 1.0;
+        this.theirs = max(0.12, FOX_LOSES * this.cold / FOX_COLD);
+        this.sprite.shader_params.x = this.theirs;
+        if this.cold <= 0.0 {
+            Save.set_flag(this.key, true);
+            Audio.play("audio/known.wav", 0.5);
+            Effects.emit(this.entity, 50.0);
+            Run.shake = max(Run.shake, 0.4);
+            Stray.on(World.find(this.stray)).is_out(x, this.home.y, -sign(Run.x - x + 0.01));
+            is_let_go();
+            return;
+        }
+        if this.doing == "tail" { comes_up(); this.struck = true; }
+    }
+
+    fn is_let_go() {
+        this.free = true;
+        this.transform.position.y = this.home.y;
+        this.transform.rotation_z = 0.0;
+        begin("sit");
+    }
+
+    on Rekindled() {
+        if this.free { return; }
+        this.cold = FOX_COLD;
+        this.theirs = FOX_LOSES;
+        this.sprite.shader_params.x = this.theirs;
+        this.transform.position.x = this.home.x;
+        this.transform.position.y = this.home.y;
+        this.transform.rotation_z = 0.0;
+        begin("trot");
+    }
+}

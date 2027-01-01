@@ -1,0 +1,492 @@
+// The last of those nobody remembers, by themselves: the stilts, the veil and the mouths.
+
+const AWAY: number = 400.0;
+
+fn harms(x: number) {
+    if Run.spared || Run.blue || Run.home || Run.out || Ashes.flame { return; }
+    Hare.on(World.find("hare")).knocked(x);
+}
+
+const STILTS_COLD: number = 10.0;
+// How high it goes, how long each half of a leg is, and how low it gets.
+const HIGH: number = 8.0;
+const BONE: number = 5.5;
+const LOW: number = 0.8;
+const LIFTS: number = 0.4;
+const HOVERS: number = 0.5;
+
+// Two legs, and not much on top of them. It steps over whatever there is, and where a foot is
+// going to be can be seen first. Nobody gets at it up there: but it stands on something.
+script Stilts {
+    @export let left: number = 0.0;
+    @export let right: number = 0.0;
+    @export let of: String = "";
+    var doing: String = "stands";
+    var since: number = 0.0;
+    var home: Vec2 = Vec2(0.0, 0.0);
+    var feet: List<number> = [];
+    var high: number = HIGH;
+    var lifted: number = -1.0;
+    var up: number = 0.0;
+    var from: number = 0.0;
+    var to: number = 0.0;
+    var unsteady: number = 0.0;
+    var cold: number = STILTS_COLD;
+    var by: number = -1.0;
+    var glow: number = 0.0;
+
+    fn start() {
+        this.home = Vec2(this.transform.position.x, this.transform.position.y);
+        this.feet.push(this.home.x - 2.0);
+        this.feet.push(this.home.x + 2.0);
+        stands_so();
+    }
+
+    fn begin(doing: String, clip: String) {
+        this.doing = doing;
+        this.since = 0.0;
+        Animation.play(this.entity, clip);
+    }
+
+    fn there() -> bool { return !Run.out && !Ashes.flame && Run.x > this.left - 1.0 && Run.x < this.right + 1.0 && Run.y > this.home.y - 1.0 && Run.y < this.home.y + 9.0; }
+
+    fn part(name: String, i: number) -> Entity { return World.find(this.of + name + i.fixed(0)); }
+
+    // A length of it, from one end to the other.
+    fn lies(bone: Entity, ax: number, ay: number, bx: number, by: number) {
+        bone.transform.position.x = (ax + bx) * 0.5;
+        bone.transform.position.y = (ay + by) * 0.5;
+        bone.transform.rotation_z = atan2(by - ay, bx - ax) - 1.5708;
+    }
+
+    // Everything there is of it, by where its feet are and how high it has got.
+    fn stands_so() {
+        let bx = (this.feet[0] + this.feet[1]) * 0.5;
+        let hip = this.home.y + this.high;
+        this.transform.position.x = bx;
+        this.transform.position.y = hip - 1.0;
+        for i in 0..2 {
+            let side = i * 2.0 - 1.0;
+            var fy: number = this.home.y + 0.3;
+            if this.lifted == i { fy += this.up; }
+            let hx = bx + side * 0.5;
+            let dx = this.feet[i] - hx;
+            let dy = fy - hip;
+            let long = max(0.1, sqrt(dx * dx + dy * dy));
+            // Its knees go out; and when it is down, up.
+            let out = sqrt(max(0.0, BONE * BONE - long * long * 0.25)) / long;
+            let kx = hx + dx * 0.5 - side * dy * out;
+            let ky = hip + dy * 0.5 + side * dx * out;
+            lies(part("-thigh-", i), kx, ky, hx, hip);
+            lies(part("-shin-", i), this.feet[i], fy, kx, ky);
+            let foot = part("-foot-", i);
+            foot.transform.position.x = this.feet[i];
+            foot.transform.position.y = fy - 0.3;
+        }
+        let mark = World.find(this.of + "-mark");
+        mark.transform.position.x = this.to;
+        mark.sprite.tint.a = 0.0;
+        if this.lifted >= 0.0 {
+            let much = clamp(this.since / (LIFTS + HOVERS), 0.0, 1.0);
+            mark.sprite.tint.a = 0.25 + 0.5 * much;
+            mark.transform.scale.x = 0.5 + 0.6 * much;
+        }
+    }
+
+    fn update(dt: number) {
+        if Small.asleep || this.doing == "gone" { return; }
+        this.glow = max(0.0, this.glow - dt * 5.0);
+        this.sprite.color_offset = struck_white(this.glow);
+        if Blow.hold > 0.0 { return; }
+        this.since += dt;
+        goes_on(dt);
+        stands_so();
+        meets_it();
+    }
+
+    fn goes_on(dt: number) {
+        let t = this.since;
+        if this.doing == "stands" {
+            this.high = HIGH + sin(t * 2.0) * 0.12;
+            if t >= 0.55 && there() { lifts(); }
+        } else if this.doing == "steps" {
+            // Up, and over to where it will be; and there it waits, a little.
+            let u = clamp(t / LIFTS, 0.0, 1.0);
+            this.up = 4.0 * sin(u * 1.5708);
+            this.feet[this.lifted] = lerp(this.from, this.to, u * u * (3.0 - 2.0 * u));
+            if t >= LIFTS + HOVERS {
+                Audio.play("audio/swoop.wav", 0.4);
+                begin("stamps", "looks");
+            }
+        } else if this.doing == "stamps" {
+            this.up = max(0.0, this.up - dt * 42.0);
+            if this.up <= 0.0 { lands(); }
+        } else if this.doing == "falls" {
+            this.high = max(LOW, HIGH - 30.0 * t * t);
+            if this.high <= LOW {
+                Audio.play("audio/stomp.wav", 0.6);
+                Run.shake = max(Run.shake, 0.5);
+                Effects.emit(this.entity, 30.0);
+                if hare_within(this.transform.position.x, this.home.y + 0.9, 1.0, 0.9) { harms(this.transform.position.x); }
+                begin("down", "down");
+            }
+        } else if this.doing == "down" {
+            if t >= 2.4 {
+                Audio.play("audio/creak.wav", 0.5);
+                begin("rises", "stride");
+            }
+        } else {
+            let u = min(1.0, t / 0.7);
+            this.high = lerp(LOW, HIGH, u * u * (3.0 - 2.0 * u));
+            if u >= 1.0 { begin("stands", "stride"); }
+        }
+    }
+
+    // The one that is farthest from whoever it is after, and never so far that it does not reach.
+    fn lifts() {
+        let after = Run.x + Run.vx * 0.3;
+        this.lifted = 0.0;
+        if abs(this.feet[1] - after) > abs(this.feet[0] - after) { this.lifted = 1.0; }
+        let other = this.feet[1.0 - this.lifted];
+        this.from = this.feet[this.lifted];
+        this.to = clamp(clamp(after, other - 8.0, other + 8.0), this.left, this.right);
+        Audio.play("audio/creak.wav", 0.4);
+        begin("steps", "looks");
+    }
+
+    fn lands() {
+        let x = this.feet[this.lifted];
+        this.up = 0.0;
+        // Left is left, whichever of them it was that went over.
+        if this.feet[0] > this.feet[1] {
+            let over = this.feet[0];
+            this.feet[0] = this.feet[1];
+            this.feet[1] = over;
+        }
+        this.lifted = -1.0;
+        Audio.play("audio/stomp.wav", 0.5);
+        Run.shake = max(Run.shake, 0.3);
+        if hare_within(x, this.home.y + 0.7, 0.8, 0.7) { harms(x); }
+        begin("stands", "stride");
+    }
+
+    fn meets_it() {
+        if this.doing == "down" {
+            let x = this.transform.position.x;
+            if meets(x, this.home.y + 1.0, 1.7, 1.0, this.by, true) == WARMED { hit(x, this.home.y + 1.1); }
+            return;
+        }
+        if this.doing == "falls" || this.doing == "rises" { return; }
+        for i in 0..2 {
+            if this.lifted != i && this.by != Run.flares && flared(this.feet[i], this.home.y + 1.0, 0.45, 1.0) {
+                if meets(this.feet[i], this.home.y + 1.0, 0.45, 1.0, this.by, true) == WARMED {
+                    this.unsteady += 1.0;
+                    hit(this.feet[i], this.home.y + 0.9);
+                    return;
+                }
+            }
+        }
+    }
+
+    fn hit(x: number, y: number) {
+        this.by = Run.flares;
+        this.cold = thawed_by(WARMED, this.cold, x, y);
+        Effects.emit(this.entity, 10.0);
+        if this.cold <= 0.0 {
+            Audio.play("audio/known.wav", 0.5);
+            Run.shake = max(Run.shake, 0.5);
+            Effects.emit(this.entity, 70.0);
+            is_gone();
+            return;
+        }
+        this.glow = 1.0;
+        if this.unsteady >= 2.0 {
+            this.unsteady = 0.0;
+            this.lifted = -1.0;
+            this.up = 0.0;
+            Audio.play("audio/crack.wav", 0.6);
+            begin("falls", "down");
+        }
+    }
+
+    fn is_gone() {
+        Blows.on(World.find("blow")).takes(this.entity);
+        for i in 0..2 {
+            Blows.on(World.find("blow")).takes(part("-foot-", i));
+            part("-thigh-", i).transform.position.y -= AWAY;
+            part("-shin-", i).transform.position.y -= AWAY;
+        }
+        World.find(this.of + "-mark").sprite.tint.a = 0.0;
+        this.doing = "gone";
+    }
+
+    on Rekindled() {
+        this.feet[0] = this.home.x - 2.0;
+        this.feet[1] = this.home.x + 2.0;
+        this.high = HIGH;
+        this.up = 0.0;
+        this.lifted = -1.0;
+        this.unsteady = 0.0;
+        this.cold = STILTS_COLD;
+        begin("stands", "stride");
+        stands_so();
+    }
+}
+
+const VEIL_COLD: number = 4.0;
+const CHILLS: number = 2.8;
+const TURNS: number = 4.0;
+
+// Among what else hangs there, and as white. It lets go when somebody is under it, and then it
+// is dark, until they have shaken it off: this way and that way, or with a flare.
+script Veil {
+    @export let floor_y: number = 0.0;
+    @export let dark: String = "";
+    var doing: String = "hang";
+    var since: number = 0.0;
+    var home: Vec2 = Vec2(0.0, 0.0);
+    var from: Vec2 = Vec2(0.0, 0.0);
+    var falls: number = 0.0;
+    var cold: number = VEIL_COLD;
+    var by: number = -1.0;
+    var glow: number = 0.0;
+    var turns: number = 0.0;
+    var way: number = 0.0;
+    var flares: number = 0.0;
+    var much: number = 0.0;
+
+    fn start() { this.home = Vec2(this.transform.position.x, this.transform.position.y); }
+
+    fn begin(doing: String, clip: String) {
+        this.doing = doing;
+        this.since = 0.0;
+        Animation.play(this.entity, clip);
+    }
+
+    fn update(dt: number) {
+        if this.doing == "gone" && this.much <= 0.0 { return; }
+        if Small.asleep { return; }
+        this.glow = max(0.0, this.glow - dt * 5.0);
+        this.sprite.color_offset = struck_white(this.glow);
+        // The dark is there for as long as it is on, and a little after.
+        var want: number = 0.0;
+        if this.doing == "on" { want = 1.0; }
+        this.much += clamp(want - this.much, -4.0 * dt, 7.0 * dt);
+        let dark = World.find(this.dark);
+        dark.transform.position.x = Run.x;
+        dark.transform.position.y = Run.y + 0.1;
+        dark.sprite.tint.a = this.much;
+        if Blow.hold > 0.0 || this.doing == "gone" { return; }
+        this.since += dt;
+        goes_on(dt);
+    }
+
+    fn goes_on(dt: number) {
+        let t = this.since;
+        let x = this.transform.position.x;
+        let y = this.transform.position.y;
+        if this.doing == "hang" {
+            if t > 0.6 && !Run.out && !Ashes.flame && abs(Run.x + Run.vx * 0.15 - x) < 1.7 && Run.y < this.home.y + 0.6 && Run.y > this.floor_y - 0.5 {
+                Audio.play("audio/rustle.wav", 0.6);
+                begin("stirs", "hang");
+            }
+            meets_it(x, y + 2.6, 1.2, 1.6);
+        } else if this.doing == "stirs" {
+            this.transform.position.x = this.home.x + sin(t * 46.0) * 0.06;
+            if t >= 0.5 {
+                this.falls = 2.0;
+                Audio.play("audio/swoop.wav", 0.5);
+                begin("fall", "fall");
+            }
+            meets_it(x, y + 2.6, 1.2, 1.6);
+        } else if this.doing == "fall" {
+            // Spread out, and not very fast, and a little after whoever it is.
+            this.falls = min(11.0, this.falls + dt * 26.0);
+            this.transform.position.y -= this.falls * dt;
+            this.transform.position.x = x + clamp(Run.x - x, -2.2 * dt, 2.2 * dt);
+            if meets_it(x, y + 2.2, 1.6, 0.9) { return; }
+            if hare_within(x, y + 1.5, 1.4, 1.2) && !Run.home && !Run.spared && !Run.blue {
+                this.turns = 0.0;
+                this.way = Run.facing;
+                this.flares = Run.flares;
+                Audio.play("audio/hollow.wav", 0.5);
+                begin("on", "on");
+                return;
+            }
+            if y <= this.floor_y {
+                this.transform.position.y = this.floor_y;
+                Audio.play("audio/rustle.wav", 0.4);
+                begin("lies", "on");
+            }
+        } else if this.doing == "on" {
+            is_on(dt);
+        } else if this.doing == "lies" {
+            if meets_it(x, y + 0.7, 1.0, 0.8) { return; }
+            if t >= 1.4 { goes_up(); }
+        } else {
+            let u = min(1.0, t / 1.5);
+            this.transform.position.x = lerp(this.from.x, this.home.x, u);
+            this.transform.position.y = lerp(this.from.y, this.home.y, u * u);
+            if u >= 1.0 { begin("hang", "hang"); return; }
+            meets_it(x, y + 2.0, 1.5, 0.9);
+        }
+    }
+
+    fn is_on(dt: number) {
+        this.transform.position.x = Run.x + sin(this.since * 31.0) * 0.05;
+        this.transform.position.y = Run.y - 0.5;
+        if Run.out {
+            goes_up();
+            return;
+        }
+        if Run.facing * this.way < 0.0 {
+            this.way = Run.facing;
+            this.turns += 1.0;
+            Audio.play("audio/rustle.wav", 0.4);
+            Effects.emit(this.entity, 6.0);
+        }
+        if Run.flares != this.flares {
+            if !hit(Run.x, Run.y + 0.4) { goes_up(); }
+            return;
+        }
+        if this.turns >= TURNS {
+            goes_up();
+        } else if this.since >= CHILLS {
+            harms(Run.x);
+            goes_up();
+        }
+    }
+
+    fn goes_up() {
+        this.from = Vec2(this.transform.position.x, this.transform.position.y);
+        Audio.play("audio/swoop.wav", 0.3);
+        begin("up", "fall");
+    }
+
+    fn meets_it(x: number, y: number, half_w: number, half_h: number) -> bool {
+        if !flared(x, y, half_w, half_h) { return false; }
+        if meets(x, y, half_w, half_h, this.by, true) != WARMED { return false; }
+        if !hit(x, y) { goes_up(); }
+        return true;
+    }
+
+    // Whether that was the end of it.
+    fn hit(x: number, y: number) -> bool {
+        this.by = Run.flares;
+        this.cold = thawed_by(WARMED, this.cold, x, y);
+        Effects.emit(this.entity, 20.0);
+        this.glow = 1.0;
+        if this.cold > 0.0 { return false; }
+        Audio.play("audio/known.wav", 0.4);
+        Effects.emit(this.entity, 40.0);
+        Blows.on(World.find("blow")).takes(this.entity);
+        this.doing = "gone";
+        return true;
+    }
+
+    on Rekindled() {
+        this.transform.position.x = this.home.x;
+        this.transform.position.y = this.home.y;
+        this.cold = VEIL_COLD;
+        begin("hang", "hang");
+    }
+}
+
+const MOUTHS_COLD: number = 6.0;
+const CALLS: number = 1.3;
+
+// All they have is a mouth each, and nothing they do hurts. But they call, and somebody comes;
+// and somebody else, for as long as nobody makes them stop.
+script Mouths {
+    @export let range: number = 15.0;
+    @export let others: String = "";
+    @export let many: number = 3.0;
+    var doing: String = "still";
+    var since: number = 0.0;
+    var rest: number = 0.4;
+    var home: Vec2 = Vec2(0.0, 0.0);
+    var cold: number = MOUTHS_COLD;
+    var by: number = -1.0;
+    var glow: number = 0.0;
+
+    fn start() { this.home = Vec2(this.transform.position.x, this.transform.position.y); }
+
+    fn begin(doing: String) {
+        this.doing = doing;
+        this.since = 0.0;
+        Animation.play(this.entity, doing);
+    }
+
+    fn there() -> bool { return !Run.out && !Ashes.flame && abs(Run.x - this.home.x) < this.range && Run.y > this.home.y - 1.0 && Run.y < this.home.y + 7.0; }
+
+    fn other(i: number) -> Ooze { return Ooze.on(World.find(this.others + i.fixed(0))); }
+
+    fn update(dt: number) {
+        if Small.asleep || this.doing == "gone" { return; }
+        this.glow = max(0.0, this.glow - dt * 5.0);
+        this.sprite.color_offset = struck_white(this.glow);
+        if Blow.hold > 0.0 { return; }
+        this.since += dt;
+        if this.doing == "still" {
+            if there() { this.rest -= dt; } else { this.rest = max(this.rest, 0.4); }
+            if this.rest <= 0.0 && somebody() >= 0.0 {
+                Audio.play("audio/hollow.wav", 0.6);
+                Audio.play("audio/indrawn.wav", 0.4);
+                begin("call");
+            }
+        } else if this.doing == "call" {
+            Run.shake = max(Run.shake, 0.1);
+            if this.since >= CALLS {
+                let i = somebody();
+                // Up out of the floor between them and whoever is there.
+                if i >= 0.0 { other(i).arrives(this.home.x + sign(Run.x - this.home.x) * (3.0 + i * 1.5)); }
+                Audio.play("audio/whump.wav", 0.4);
+                this.rest = 3.6;
+                begin("still");
+            }
+        } else if this.since >= 1.1 {
+            this.rest = 0.6;
+            begin("still");
+        }
+        let y = this.home.y + 1.5;
+        if meets(this.home.x, y, 1.9, 1.5, this.by, true) == WARMED { hit(y); }
+    }
+
+    // Anybody left to call.
+    fn somebody() -> number {
+        for i in 0..this.many {
+            if other(i).doing == "gone" { return i; }
+        }
+        return -1.0;
+    }
+
+    fn hit(y: number) {
+        this.by = Run.flares;
+        this.cold = thawed_by(WARMED, this.cold, this.home.x, y);
+        Effects.emit(this.entity, 20.0);
+        if this.cold <= 0.0 {
+            Audio.play("audio/known.wav", 0.5);
+            Effects.emit(this.entity, 50.0);
+            // Nobody has called them, then.
+            for i in 0..this.many {
+                if other(i).doing != "gone" {
+                    Effects.emit(World.find(this.others + i.fixed(0)), 30.0);
+                    other(i).is_kept();
+                }
+            }
+            Blows.on(World.find("blow")).takes(this.entity);
+            this.doing = "gone";
+            return;
+        }
+        this.glow = 1.0;
+        begin("hush");
+    }
+
+    on Rekindled() {
+        this.transform.position.x = this.home.x;
+        this.transform.position.y = this.home.y;
+        this.cold = MOUTHS_COLD;
+        this.rest = 0.4;
+        begin("still");
+    }
+}

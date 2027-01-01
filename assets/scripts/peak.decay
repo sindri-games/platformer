@@ -68,6 +68,8 @@ script Cold {
             if this.transform.position.y < Run.y - 30.0 { away(); }
             return;
         }
+        // It does not get in where somebody lived.
+        if Cell.now >= 0.0 { return; }
         if !this.awake {
             if Run.out || Run.y <= this.from || Run.y >= this.to { return; }
             this.awake = true;

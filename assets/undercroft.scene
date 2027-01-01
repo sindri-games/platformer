@@ -25090,6 +25090,202 @@
    }
   },
   {
+   "id": "veil-6-dark",
+   "name": "veil-6-dark",
+   "transform_3d": {
+    "position": [
+     86.4,
+     12.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/veiled.png#dark-0",
+     "size": [
+      66.0,
+      37.125
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 40,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    }
+   }
+  },
+  {
+   "id": "veil-6",
+   "name": "veil-6",
+   "transform_3d": {
+    "position": [
+     86.4,
+     12.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/veil.png#hang-0",
+     "size": [
+      5.5,
+      4.75
+     ],
+     "offset": [
+      0.0,
+      2.375
+     ],
+     "layer": 6,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "hang": {
+       "frames": [
+        "hang-0",
+        "hang-1",
+        "hang-2"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "fall": {
+       "frames": [
+        "fall-0",
+        "fall-1"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "on": {
+       "frames": [
+        "on-0",
+        "on-1",
+        "on-2"
+       ],
+       "seconds_per_frame": 0.09,
+       "looping": true
+      }
+     },
+     "playing": "hang",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "frames": [
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
+     ],
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
+     "playing": false,
+     "texture": "textures/speck-crumb.png",
+     "rate": 0,
+     "max": 140,
+     "lifetime": 1.0,
+     "lifetime_spread": 0.4,
+     "speed": 6,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -9
+     ],
+     "drag": 1.5,
+     "size": 0.408,
+     "size_end": 0.12,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.03,
+       0.035,
+       0.08,
+       1
+      ],
+      [
+       0.1,
+       0.12,
+       0.22,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      0.7
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/looming.decay",
+     "script": "Veil",
+     "properties": {
+      "floor_y": 8.0,
+      "dark": "veil-6-dark"
+     }
+    }
+   }
+  },
+  {
    "id": "ember-0",
    "name": "ember-0",
    "transform_3d": {

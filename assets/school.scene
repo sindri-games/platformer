@@ -11854,11 +11854,11 @@
    }
   },
   {
-   "id": "satchel-0",
-   "name": "satchel-0",
+   "id": "ooze-0",
+   "name": "ooze-0",
    "transform_3d": {
     "position": [
-     49.0,
+     50.0,
      40.0,
      0.0
     ],
@@ -11876,16 +11876,16 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/satchel.png#shut-0",
+     "texture": "textures/ooze.png#lie-0",
      "size": [
-      1.875,
-      1.5
+      3.5,
+      2.75
      ],
      "offset": [
       0.0,
-      0.6875
+      1.375
      ],
-     "layer": 4,
+     "layer": 5,
      "tint": [
       1,
       1,
@@ -11909,60 +11909,80 @@
     },
     "sindri.animation.sprite": {
      "clips": {
-      "shut": {
+      "lie": {
        "frames": [
-        "shut-0"
+        "lie-0",
+        "lie-1",
+        "lie-2",
+        "lie-3",
+        "lie-4",
+        "lie-5"
        ],
        "seconds_per_frame": 0.2,
        "looping": true
       },
-      "rattle": {
+      "slide": {
        "frames": [
-        "rattle-0",
-        "rattle-1"
+        "slide-0",
+        "slide-1",
+        "slide-2",
+        "slide-3"
+       ],
+       "seconds_per_frame": 0.09,
+       "looping": true
+      },
+      "gather": {
+       "frames": [
+        "gather-0",
+        "gather-1",
+        "gather-2",
+        "gather-3"
        ],
        "seconds_per_frame": 0.07,
        "looping": true
       },
-      "snap": {
+      "rise": {
        "frames": [
-        "snap-0"
+        "rise-0",
+        "rise-1",
+        "rise-2"
        ],
-       "seconds_per_frame": 0.2,
+       "seconds_per_frame": 0.05,
        "looping": true
       },
-      "gape": {
+      "spent": {
        "frames": [
-        "gape-0",
-        "gape-1"
+        "spent-0",
+        "spent-1"
        ],
-       "seconds_per_frame": 0.16,
+       "seconds_per_frame": 0.4,
        "looping": true
       }
      },
-     "playing": "shut",
+     "playing": "lie",
      "speed": 1
     },
     "sindri.particles": {
      "frames": [
-      "at-0",
-      "at-1",
-      "at-2",
-      "at-3",
-      "at-4",
-      "at-5",
-      "at-6"
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
      ],
-     "size_spread": 0.45,
-     "turbulence": 0.6,
-     "turbulence_scale": 1.6,
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
      "playing": false,
-     "texture": "textures/speck-cloud.png",
+     "texture": "textures/speck-crumb.png",
      "rate": 0,
-     "max": 60,
-     "lifetime": 1.05,
+     "max": 140,
+     "lifetime": 1.0,
      "lifetime_spread": 0.4,
-     "speed": 5,
+     "speed": 6,
      "speed_spread": 0.6,
      "direction": 90,
      "spread": 360,
@@ -11973,37 +11993,38 @@
      ],
      "gravity": [
       0,
-      -2.0
+      -9
      ],
-     "drag": 2.2,
-     "size": 0.624,
-     "size_end": 0.842,
+     "drag": 1.5,
+     "size": 0.408,
+     "size_end": 0.12,
      "space": "world",
      "layer": 9,
      "colors": [
       [
-       0.96,
-       0.92,
-       0.84,
+       0.03,
+       0.035,
+       0.08,
        1
       ],
       [
-       0.6,
-       0.45,
-       0.35,
+       0.1,
+       0.12,
+       0.22,
        0
       ]
      ],
      "offset": [
       0,
-      0.5
+      0.7
      ]
     },
     "sindri.script": {
-     "source": "scripts/foes.decay",
-     "script": "Satchel",
+     "source": "scripts/dark.decay",
+     "script": "Ooze",
      "properties": {
-      "range": 3.0
+      "left": 48.0,
+      "right": 53.0
      }
     }
    }
@@ -13021,8 +13042,8 @@
    }
   },
   {
-   "id": "satchel-2",
-   "name": "satchel-2",
+   "id": "folded-2",
+   "name": "folded-2",
    "transform_3d": {
     "position": [
      90.0,
@@ -13043,16 +13064,16 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/satchel.png#shut-0",
+     "texture": "textures/folded.png#lean-0",
      "size": [
-      1.875,
-      1.5
+      8.0,
+      7.0
      ],
      "offset": [
       0.0,
-      0.6875
+      3.5
      ],
-     "layer": 4,
+     "layer": 5,
      "tint": [
       1,
       1,
@@ -13076,60 +13097,86 @@
     },
     "sindri.animation.sprite": {
      "clips": {
-      "shut": {
+      "lean": {
        "frames": [
-        "shut-0"
+        "lean-0",
+        "lean-0",
+        "lean-0",
+        "lean-0",
+        "lean-0",
+        "lean-0",
+        "lean-0",
+        "lean-0",
+        "lean-0",
+        "lean-0",
+        "lean-0",
+        "lean-0",
+        "lean-0",
+        "lean-0",
+        "lean-1"
        ],
        "seconds_per_frame": 0.2,
        "looping": true
       },
-      "rattle": {
+      "unfold": {
        "frames": [
-        "rattle-0",
-        "rattle-1"
+        "unfold-0",
+        "unfold-1",
+        "unfold-2"
        ],
-       "seconds_per_frame": 0.07,
+       "seconds_per_frame": 0.15,
        "looping": true
       },
-      "snap": {
+      "slash": {
        "frames": [
-        "snap-0"
+        "slash-0",
+        "slash-1"
        ],
-       "seconds_per_frame": 0.2,
+       "seconds_per_frame": 0.09,
        "looping": true
       },
-      "gape": {
+      "stuck": {
        "frames": [
-        "gape-0",
-        "gape-1"
+        "stuck-0",
+        "stuck-1"
        ],
-       "seconds_per_frame": 0.16,
+       "seconds_per_frame": 0.4,
+       "looping": true
+      },
+      "fold": {
+       "frames": [
+        "unfold-2",
+        "unfold-1",
+        "unfold-0"
+       ],
+       "seconds_per_frame": 0.15,
        "looping": true
       }
      },
-     "playing": "shut",
+     "playing": "lean",
      "speed": 1
     },
     "sindri.particles": {
      "frames": [
-      "at-0",
-      "at-1",
-      "at-2",
-      "at-3",
-      "at-4",
-      "at-5",
-      "at-6"
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
      ],
-     "size_spread": 0.45,
-     "turbulence": 0.6,
-     "turbulence_scale": 1.6,
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
      "playing": false,
-     "texture": "textures/speck-cloud.png",
+     "texture": "textures/speck-crumb.png",
      "rate": 0,
-     "max": 60,
-     "lifetime": 1.05,
+     "max": 140,
+     "lifetime": 1.0,
      "lifetime_spread": 0.4,
-     "speed": 5,
+     "speed": 6,
      "speed_spread": 0.6,
      "direction": 90,
      "spread": 360,
@@ -13140,38 +13187,36 @@
      ],
      "gravity": [
       0,
-      -2.0
+      -9
      ],
-     "drag": 2.2,
-     "size": 0.624,
-     "size_end": 0.842,
+     "drag": 1.5,
+     "size": 0.408,
+     "size_end": 0.12,
      "space": "world",
      "layer": 9,
      "colors": [
       [
-       0.96,
-       0.92,
-       0.84,
+       0.03,
+       0.035,
+       0.08,
        1
       ],
       [
-       0.6,
-       0.45,
-       0.35,
+       0.1,
+       0.12,
+       0.22,
        0
       ]
      ],
      "offset": [
       0,
-      0.5
+      0.7
      ]
     },
     "sindri.script": {
-     "source": "scripts/foes.decay",
-     "script": "Satchel",
-     "properties": {
-      "range": 4.0
-     }
+     "source": "scripts/lurking.decay",
+     "script": "Folded",
+     "properties": {}
     }
    }
   },

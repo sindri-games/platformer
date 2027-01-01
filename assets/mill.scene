@@ -17213,11 +17213,990 @@
    }
   },
   {
-   "id": "sack-0",
-   "name": "sack-0",
+   "id": "swollen-0",
+   "name": "swollen-0",
    "transform_3d": {
     "position": [
-     125.6,
+     90.0,
+     10.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/swollen.png#waddle-0",
+     "size": [
+      5.5,
+      5.0
+     ],
+     "offset": [
+      0.0,
+      2.5
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "waddle": {
+       "frames": [
+        "waddle-0",
+        "waddle-1",
+        "waddle-2",
+        "waddle-3"
+       ],
+       "seconds_per_frame": 0.16,
+       "looping": true
+      },
+      "heave": {
+       "frames": [
+        "heave-0",
+        "heave-1"
+       ],
+       "seconds_per_frame": 0.14,
+       "looping": true
+      },
+      "spit": {
+       "frames": [
+        "spit-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "full": {
+       "frames": [
+        "full-0",
+        "full-1",
+        "full-2"
+       ],
+       "seconds_per_frame": 0.07,
+       "looping": true
+      }
+     },
+     "playing": "waddle",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "frames": [
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
+     ],
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
+     "playing": false,
+     "texture": "textures/speck-crumb.png",
+     "rate": 0,
+     "max": 140,
+     "lifetime": 1.0,
+     "lifetime_spread": 0.4,
+     "speed": 6,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -9
+     ],
+     "drag": 1.5,
+     "size": 0.408,
+     "size_end": 0.12,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.03,
+       0.035,
+       0.08,
+       1
+      ],
+      [
+       0.1,
+       0.12,
+       0.22,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      0.7
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/lurking.decay",
+     "script": "Swollen",
+     "properties": {
+      "left": 86.5,
+      "right": 93.0,
+      "goo": "swollen-0-goo-",
+      "many": 6
+     }
+    }
+   }
+  },
+  {
+   "id": "swollen-0-goo-0",
+   "name": "swollen-0-goo-0",
+   "transform_3d": {
+    "position": [
+     90.0,
+     -390.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/goo.png#fly-0",
+     "size": [
+      2.25,
+      1.375
+     ],
+     "offset": [
+      0.0,
+      0.6875
+     ],
+     "layer": 6,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "fly": {
+       "frames": [
+        "fly-0",
+        "fly-1"
+       ],
+       "seconds_per_frame": 0.08,
+       "looping": true
+      },
+      "lie": {
+       "frames": [
+        "lie-0",
+        "lie-1",
+        "lie-2",
+        "lie-3"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "dry": {
+       "frames": [
+        "dry-0",
+        "dry-1"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      }
+     },
+     "playing": "fly",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "frames": [
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
+     ],
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
+     "playing": false,
+     "texture": "textures/speck-crumb.png",
+     "rate": 0,
+     "max": 30,
+     "lifetime": 1.0,
+     "lifetime_spread": 0.4,
+     "speed": 3,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -8
+     ],
+     "drag": 1.5,
+     "size": 0.288,
+     "size_end": 0.096,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.03,
+       0.035,
+       0.08,
+       1
+      ],
+      [
+       0.1,
+       0.12,
+       0.22,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      0.2
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/lurking.decay",
+     "script": "Goo",
+     "properties": {}
+    }
+   }
+  },
+  {
+   "id": "swollen-0-goo-1",
+   "name": "swollen-0-goo-1",
+   "transform_3d": {
+    "position": [
+     90.0,
+     -390.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/goo.png#fly-0",
+     "size": [
+      2.25,
+      1.375
+     ],
+     "offset": [
+      0.0,
+      0.6875
+     ],
+     "layer": 6,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "fly": {
+       "frames": [
+        "fly-0",
+        "fly-1"
+       ],
+       "seconds_per_frame": 0.08,
+       "looping": true
+      },
+      "lie": {
+       "frames": [
+        "lie-0",
+        "lie-1",
+        "lie-2",
+        "lie-3"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "dry": {
+       "frames": [
+        "dry-0",
+        "dry-1"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      }
+     },
+     "playing": "fly",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "frames": [
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
+     ],
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
+     "playing": false,
+     "texture": "textures/speck-crumb.png",
+     "rate": 0,
+     "max": 30,
+     "lifetime": 1.0,
+     "lifetime_spread": 0.4,
+     "speed": 3,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -8
+     ],
+     "drag": 1.5,
+     "size": 0.288,
+     "size_end": 0.096,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.03,
+       0.035,
+       0.08,
+       1
+      ],
+      [
+       0.1,
+       0.12,
+       0.22,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      0.2
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/lurking.decay",
+     "script": "Goo",
+     "properties": {}
+    }
+   }
+  },
+  {
+   "id": "swollen-0-goo-2",
+   "name": "swollen-0-goo-2",
+   "transform_3d": {
+    "position": [
+     90.0,
+     -390.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/goo.png#fly-0",
+     "size": [
+      2.25,
+      1.375
+     ],
+     "offset": [
+      0.0,
+      0.6875
+     ],
+     "layer": 6,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "fly": {
+       "frames": [
+        "fly-0",
+        "fly-1"
+       ],
+       "seconds_per_frame": 0.08,
+       "looping": true
+      },
+      "lie": {
+       "frames": [
+        "lie-0",
+        "lie-1",
+        "lie-2",
+        "lie-3"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "dry": {
+       "frames": [
+        "dry-0",
+        "dry-1"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      }
+     },
+     "playing": "fly",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "frames": [
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
+     ],
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
+     "playing": false,
+     "texture": "textures/speck-crumb.png",
+     "rate": 0,
+     "max": 30,
+     "lifetime": 1.0,
+     "lifetime_spread": 0.4,
+     "speed": 3,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -8
+     ],
+     "drag": 1.5,
+     "size": 0.288,
+     "size_end": 0.096,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.03,
+       0.035,
+       0.08,
+       1
+      ],
+      [
+       0.1,
+       0.12,
+       0.22,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      0.2
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/lurking.decay",
+     "script": "Goo",
+     "properties": {}
+    }
+   }
+  },
+  {
+   "id": "swollen-0-goo-3",
+   "name": "swollen-0-goo-3",
+   "transform_3d": {
+    "position": [
+     90.0,
+     -390.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/goo.png#fly-0",
+     "size": [
+      2.25,
+      1.375
+     ],
+     "offset": [
+      0.0,
+      0.6875
+     ],
+     "layer": 6,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "fly": {
+       "frames": [
+        "fly-0",
+        "fly-1"
+       ],
+       "seconds_per_frame": 0.08,
+       "looping": true
+      },
+      "lie": {
+       "frames": [
+        "lie-0",
+        "lie-1",
+        "lie-2",
+        "lie-3"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "dry": {
+       "frames": [
+        "dry-0",
+        "dry-1"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      }
+     },
+     "playing": "fly",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "frames": [
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
+     ],
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
+     "playing": false,
+     "texture": "textures/speck-crumb.png",
+     "rate": 0,
+     "max": 30,
+     "lifetime": 1.0,
+     "lifetime_spread": 0.4,
+     "speed": 3,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -8
+     ],
+     "drag": 1.5,
+     "size": 0.288,
+     "size_end": 0.096,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.03,
+       0.035,
+       0.08,
+       1
+      ],
+      [
+       0.1,
+       0.12,
+       0.22,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      0.2
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/lurking.decay",
+     "script": "Goo",
+     "properties": {}
+    }
+   }
+  },
+  {
+   "id": "swollen-0-goo-4",
+   "name": "swollen-0-goo-4",
+   "transform_3d": {
+    "position": [
+     90.0,
+     -390.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/goo.png#fly-0",
+     "size": [
+      2.25,
+      1.375
+     ],
+     "offset": [
+      0.0,
+      0.6875
+     ],
+     "layer": 6,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "fly": {
+       "frames": [
+        "fly-0",
+        "fly-1"
+       ],
+       "seconds_per_frame": 0.08,
+       "looping": true
+      },
+      "lie": {
+       "frames": [
+        "lie-0",
+        "lie-1",
+        "lie-2",
+        "lie-3"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "dry": {
+       "frames": [
+        "dry-0",
+        "dry-1"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      }
+     },
+     "playing": "fly",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "frames": [
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
+     ],
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
+     "playing": false,
+     "texture": "textures/speck-crumb.png",
+     "rate": 0,
+     "max": 30,
+     "lifetime": 1.0,
+     "lifetime_spread": 0.4,
+     "speed": 3,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -8
+     ],
+     "drag": 1.5,
+     "size": 0.288,
+     "size_end": 0.096,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.03,
+       0.035,
+       0.08,
+       1
+      ],
+      [
+       0.1,
+       0.12,
+       0.22,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      0.2
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/lurking.decay",
+     "script": "Goo",
+     "properties": {}
+    }
+   }
+  },
+  {
+   "id": "swollen-0-goo-5",
+   "name": "swollen-0-goo-5",
+   "transform_3d": {
+    "position": [
+     90.0,
+     -390.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/goo.png#fly-0",
+     "size": [
+      2.25,
+      1.375
+     ],
+     "offset": [
+      0.0,
+      0.6875
+     ],
+     "layer": 6,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "fly": {
+       "frames": [
+        "fly-0",
+        "fly-1"
+       ],
+       "seconds_per_frame": 0.08,
+       "looping": true
+      },
+      "lie": {
+       "frames": [
+        "lie-0",
+        "lie-1",
+        "lie-2",
+        "lie-3"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "dry": {
+       "frames": [
+        "dry-0",
+        "dry-1"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      }
+     },
+     "playing": "fly",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "frames": [
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
+     ],
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
+     "playing": false,
+     "texture": "textures/speck-crumb.png",
+     "rate": 0,
+     "max": 30,
+     "lifetime": 1.0,
+     "lifetime_spread": 0.4,
+     "speed": 3,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -8
+     ],
+     "drag": 1.5,
+     "size": 0.288,
+     "size_end": 0.096,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.03,
+       0.035,
+       0.08,
+       1
+      ],
+      [
+       0.1,
+       0.12,
+       0.22,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      0.2
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/lurking.decay",
+     "script": "Goo",
+     "properties": {}
+    }
+   }
+  },
+  {
+   "id": "swollen-1",
+   "name": "swollen-1",
+   "transform_3d": {
+    "position": [
+     124.5,
      9.0,
      0.0
     ],
@@ -17235,16 +18214,16 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/sack.png#slump-0",
+     "texture": "textures/swollen.png#waddle-0",
      "size": [
-      1.5,
-      1.625
+      5.5,
+      5.0
      ],
      "offset": [
       0.0,
-      0.75
+      2.5
      ],
-     "layer": 4,
+     "layer": 5,
      "tint": [
       1,
       1,
@@ -17268,52 +18247,65 @@
     },
     "sindri.animation.sprite": {
      "clips": {
-      "slump": {
+      "waddle": {
        "frames": [
-        "slump-0"
+        "waddle-0",
+        "waddle-1",
+        "waddle-2",
+        "waddle-3"
+       ],
+       "seconds_per_frame": 0.16,
+       "looping": true
+      },
+      "heave": {
+       "frames": [
+        "heave-0",
+        "heave-1"
+       ],
+       "seconds_per_frame": 0.14,
+       "looping": true
+      },
+      "spit": {
+       "frames": [
+        "spit-0"
        ],
        "seconds_per_frame": 0.2,
        "looping": true
       },
-      "hop": {
+      "full": {
        "frames": [
-        "hop-0"
+        "full-0",
+        "full-1",
+        "full-2"
        ],
-       "seconds_per_frame": 0.2,
-       "looping": true
-      },
-      "lit": {
-       "frames": [
-        "lit-0",
-        "lit-1"
-       ],
-       "seconds_per_frame": 0.08,
+       "seconds_per_frame": 0.07,
        "looping": true
       }
      },
-     "playing": "slump",
+     "playing": "waddle",
      "speed": 1
     },
     "sindri.particles": {
      "frames": [
-      "at-0",
-      "at-1",
-      "at-2",
-      "at-3",
-      "at-4",
-      "at-5",
-      "at-6"
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
      ],
-     "size_spread": 0.45,
-     "turbulence": 0.6,
-     "turbulence_scale": 1.6,
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
      "playing": false,
-     "texture": "textures/speck-cloud.png",
+     "texture": "textures/speck-crumb.png",
      "rate": 0,
-     "max": 90,
-     "lifetime": 1.05,
+     "max": 140,
+     "lifetime": 1.0,
      "lifetime_spread": 0.4,
-     "speed": 7,
+     "speed": 6,
      "speed_spread": 0.6,
      "direction": 90,
      "spread": 360,
@@ -17324,48 +18316,51 @@
      ],
      "gravity": [
       0,
-      -0.25
+      -9
      ],
-     "drag": 3,
-     "size": 1.68,
-     "size_end": 2.268,
+     "drag": 1.5,
+     "size": 0.408,
+     "size_end": 0.12,
      "space": "world",
      "layer": 9,
      "colors": [
       [
-       1,
-       0.86,
-       0.6,
+       0.03,
+       0.035,
+       0.08,
        1
       ],
       [
-       0.95,
-       0.9,
-       0.85,
+       0.1,
+       0.12,
+       0.22,
        0
       ]
      ],
      "offset": [
       0,
-      0.6
+      0.7
      ]
     },
     "sindri.script": {
-     "source": "scripts/foes.decay",
-     "script": "Sack",
+     "source": "scripts/lurking.decay",
+     "script": "Swollen",
      "properties": {
-      "range": 3.0
+      "left": 122.0,
+      "right": 127.0,
+      "goo": "swollen-1-goo-",
+      "many": 6
      }
     }
    }
   },
   {
-   "id": "sack-1",
-   "name": "sack-1",
+   "id": "swollen-1-goo-0",
+   "name": "swollen-1-goo-0",
    "transform_3d": {
     "position": [
-     127.5,
-     9.0,
+     124.5,
+     -391.0,
      0.0
     ],
     "rotation": [
@@ -17382,85 +18377,76 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/sack.png#slump-0",
+     "texture": "textures/goo.png#fly-0",
      "size": [
-      1.5,
-      1.625
+      2.25,
+      1.375
      ],
      "offset": [
       0.0,
-      0.75
+      0.6875
      ],
-     "layer": 4,
+     "layer": 6,
      "tint": [
       1,
       1,
       1,
       1
-     ],
-     "color_transform": {
-      "multiply": [
-       1,
-       1,
-       1,
-       1
-      ],
-      "offset": [
-       0,
-       0,
-       0,
-       0
-      ]
-     }
+     ]
     },
     "sindri.animation.sprite": {
      "clips": {
-      "slump": {
+      "fly": {
        "frames": [
-        "slump-0"
-       ],
-       "seconds_per_frame": 0.2,
-       "looping": true
-      },
-      "hop": {
-       "frames": [
-        "hop-0"
-       ],
-       "seconds_per_frame": 0.2,
-       "looping": true
-      },
-      "lit": {
-       "frames": [
-        "lit-0",
-        "lit-1"
+        "fly-0",
+        "fly-1"
        ],
        "seconds_per_frame": 0.08,
        "looping": true
+      },
+      "lie": {
+       "frames": [
+        "lie-0",
+        "lie-1",
+        "lie-2",
+        "lie-3"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "dry": {
+       "frames": [
+        "dry-0",
+        "dry-1"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
       }
      },
-     "playing": "slump",
+     "playing": "fly",
      "speed": 1
     },
     "sindri.particles": {
      "frames": [
-      "at-0",
-      "at-1",
-      "at-2",
-      "at-3",
-      "at-4",
-      "at-5",
-      "at-6"
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
      ],
-     "size_spread": 0.45,
-     "turbulence": 0.6,
-     "turbulence_scale": 1.6,
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
      "playing": false,
-     "texture": "textures/speck-cloud.png",
+     "texture": "textures/speck-crumb.png",
      "rate": 0,
-     "max": 90,
-     "lifetime": 1.05,
+     "max": 30,
+     "lifetime": 1.0,
      "lifetime_spread": 0.4,
-     "speed": 7,
+     "speed": 3,
      "speed_spread": 0.6,
      "direction": 90,
      "spread": 360,
@@ -17471,48 +18457,46 @@
      ],
      "gravity": [
       0,
-      -0.25
+      -8
      ],
-     "drag": 3,
-     "size": 1.68,
-     "size_end": 2.268,
+     "drag": 1.5,
+     "size": 0.288,
+     "size_end": 0.096,
      "space": "world",
      "layer": 9,
      "colors": [
       [
-       1,
-       0.86,
-       0.6,
+       0.03,
+       0.035,
+       0.08,
        1
       ],
       [
-       0.95,
-       0.9,
-       0.85,
+       0.1,
+       0.12,
+       0.22,
        0
       ]
      ],
      "offset": [
       0,
-      0.6
+      0.2
      ]
     },
     "sindri.script": {
-     "source": "scripts/foes.decay",
-     "script": "Sack",
-     "properties": {
-      "range": 3.0
-     }
+     "source": "scripts/lurking.decay",
+     "script": "Goo",
+     "properties": {}
     }
    }
   },
   {
-   "id": "sack-2",
-   "name": "sack-2",
+   "id": "swollen-1-goo-1",
+   "name": "swollen-1-goo-1",
    "transform_3d": {
     "position": [
-     111.0,
-     11.0,
+     124.5,
+     -391.0,
      0.0
     ],
     "rotation": [
@@ -17529,85 +18513,76 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/sack.png#slump-0",
+     "texture": "textures/goo.png#fly-0",
      "size": [
-      1.5,
-      1.625
+      2.25,
+      1.375
      ],
      "offset": [
       0.0,
-      0.75
+      0.6875
      ],
-     "layer": 4,
+     "layer": 6,
      "tint": [
       1,
       1,
       1,
       1
-     ],
-     "color_transform": {
-      "multiply": [
-       1,
-       1,
-       1,
-       1
-      ],
-      "offset": [
-       0,
-       0,
-       0,
-       0
-      ]
-     }
+     ]
     },
     "sindri.animation.sprite": {
      "clips": {
-      "slump": {
+      "fly": {
        "frames": [
-        "slump-0"
-       ],
-       "seconds_per_frame": 0.2,
-       "looping": true
-      },
-      "hop": {
-       "frames": [
-        "hop-0"
-       ],
-       "seconds_per_frame": 0.2,
-       "looping": true
-      },
-      "lit": {
-       "frames": [
-        "lit-0",
-        "lit-1"
+        "fly-0",
+        "fly-1"
        ],
        "seconds_per_frame": 0.08,
        "looping": true
+      },
+      "lie": {
+       "frames": [
+        "lie-0",
+        "lie-1",
+        "lie-2",
+        "lie-3"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "dry": {
+       "frames": [
+        "dry-0",
+        "dry-1"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
       }
      },
-     "playing": "slump",
+     "playing": "fly",
      "speed": 1
     },
     "sindri.particles": {
      "frames": [
-      "at-0",
-      "at-1",
-      "at-2",
-      "at-3",
-      "at-4",
-      "at-5",
-      "at-6"
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
      ],
-     "size_spread": 0.45,
-     "turbulence": 0.6,
-     "turbulence_scale": 1.6,
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
      "playing": false,
-     "texture": "textures/speck-cloud.png",
+     "texture": "textures/speck-crumb.png",
      "rate": 0,
-     "max": 90,
-     "lifetime": 1.05,
+     "max": 30,
+     "lifetime": 1.0,
      "lifetime_spread": 0.4,
-     "speed": 7,
+     "speed": 3,
      "speed_spread": 0.6,
      "direction": 90,
      "spread": 360,
@@ -17618,48 +18593,46 @@
      ],
      "gravity": [
       0,
-      -0.25
+      -8
      ],
-     "drag": 3,
-     "size": 1.68,
-     "size_end": 2.268,
+     "drag": 1.5,
+     "size": 0.288,
+     "size_end": 0.096,
      "space": "world",
      "layer": 9,
      "colors": [
       [
-       1,
-       0.86,
-       0.6,
+       0.03,
+       0.035,
+       0.08,
        1
       ],
       [
-       0.95,
-       0.9,
-       0.85,
+       0.1,
+       0.12,
+       0.22,
        0
       ]
      ],
      "offset": [
       0,
-      0.6
+      0.2
      ]
     },
     "sindri.script": {
-     "source": "scripts/foes.decay",
-     "script": "Sack",
-     "properties": {
-      "range": 3.5
-     }
+     "source": "scripts/lurking.decay",
+     "script": "Goo",
+     "properties": {}
     }
    }
   },
   {
-   "id": "sack-3",
-   "name": "sack-3",
+   "id": "swollen-1-goo-2",
+   "name": "swollen-1-goo-2",
    "transform_3d": {
     "position": [
-     73.5,
-     16.0,
+     124.5,
+     -391.0,
      0.0
     ],
     "rotation": [
@@ -17676,85 +18649,76 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/sack.png#slump-0",
+     "texture": "textures/goo.png#fly-0",
      "size": [
-      1.5,
-      1.625
+      2.25,
+      1.375
      ],
      "offset": [
       0.0,
-      0.75
+      0.6875
      ],
-     "layer": 4,
+     "layer": 6,
      "tint": [
       1,
       1,
       1,
       1
-     ],
-     "color_transform": {
-      "multiply": [
-       1,
-       1,
-       1,
-       1
-      ],
-      "offset": [
-       0,
-       0,
-       0,
-       0
-      ]
-     }
+     ]
     },
     "sindri.animation.sprite": {
      "clips": {
-      "slump": {
+      "fly": {
        "frames": [
-        "slump-0"
-       ],
-       "seconds_per_frame": 0.2,
-       "looping": true
-      },
-      "hop": {
-       "frames": [
-        "hop-0"
-       ],
-       "seconds_per_frame": 0.2,
-       "looping": true
-      },
-      "lit": {
-       "frames": [
-        "lit-0",
-        "lit-1"
+        "fly-0",
+        "fly-1"
        ],
        "seconds_per_frame": 0.08,
        "looping": true
+      },
+      "lie": {
+       "frames": [
+        "lie-0",
+        "lie-1",
+        "lie-2",
+        "lie-3"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "dry": {
+       "frames": [
+        "dry-0",
+        "dry-1"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
       }
      },
-     "playing": "slump",
+     "playing": "fly",
      "speed": 1
     },
     "sindri.particles": {
      "frames": [
-      "at-0",
-      "at-1",
-      "at-2",
-      "at-3",
-      "at-4",
-      "at-5",
-      "at-6"
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
      ],
-     "size_spread": 0.45,
-     "turbulence": 0.6,
-     "turbulence_scale": 1.6,
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
      "playing": false,
-     "texture": "textures/speck-cloud.png",
+     "texture": "textures/speck-crumb.png",
      "rate": 0,
-     "max": 90,
-     "lifetime": 1.05,
+     "max": 30,
+     "lifetime": 1.0,
      "lifetime_spread": 0.4,
-     "speed": 7,
+     "speed": 3,
      "speed_spread": 0.6,
      "direction": 90,
      "spread": 360,
@@ -17765,38 +18729,444 @@
      ],
      "gravity": [
       0,
-      -0.25
+      -8
      ],
-     "drag": 3,
-     "size": 1.68,
-     "size_end": 2.268,
+     "drag": 1.5,
+     "size": 0.288,
+     "size_end": 0.096,
      "space": "world",
      "layer": 9,
      "colors": [
       [
-       1,
-       0.86,
-       0.6,
+       0.03,
+       0.035,
+       0.08,
        1
       ],
       [
-       0.95,
-       0.9,
-       0.85,
+       0.1,
+       0.12,
+       0.22,
        0
       ]
      ],
      "offset": [
       0,
-      0.6
+      0.2
      ]
     },
     "sindri.script": {
-     "source": "scripts/foes.decay",
-     "script": "Sack",
-     "properties": {
-      "range": 3.0
-     }
+     "source": "scripts/lurking.decay",
+     "script": "Goo",
+     "properties": {}
+    }
+   }
+  },
+  {
+   "id": "swollen-1-goo-3",
+   "name": "swollen-1-goo-3",
+   "transform_3d": {
+    "position": [
+     124.5,
+     -391.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/goo.png#fly-0",
+     "size": [
+      2.25,
+      1.375
+     ],
+     "offset": [
+      0.0,
+      0.6875
+     ],
+     "layer": 6,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "fly": {
+       "frames": [
+        "fly-0",
+        "fly-1"
+       ],
+       "seconds_per_frame": 0.08,
+       "looping": true
+      },
+      "lie": {
+       "frames": [
+        "lie-0",
+        "lie-1",
+        "lie-2",
+        "lie-3"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "dry": {
+       "frames": [
+        "dry-0",
+        "dry-1"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      }
+     },
+     "playing": "fly",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "frames": [
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
+     ],
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
+     "playing": false,
+     "texture": "textures/speck-crumb.png",
+     "rate": 0,
+     "max": 30,
+     "lifetime": 1.0,
+     "lifetime_spread": 0.4,
+     "speed": 3,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -8
+     ],
+     "drag": 1.5,
+     "size": 0.288,
+     "size_end": 0.096,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.03,
+       0.035,
+       0.08,
+       1
+      ],
+      [
+       0.1,
+       0.12,
+       0.22,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      0.2
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/lurking.decay",
+     "script": "Goo",
+     "properties": {}
+    }
+   }
+  },
+  {
+   "id": "swollen-1-goo-4",
+   "name": "swollen-1-goo-4",
+   "transform_3d": {
+    "position": [
+     124.5,
+     -391.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/goo.png#fly-0",
+     "size": [
+      2.25,
+      1.375
+     ],
+     "offset": [
+      0.0,
+      0.6875
+     ],
+     "layer": 6,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "fly": {
+       "frames": [
+        "fly-0",
+        "fly-1"
+       ],
+       "seconds_per_frame": 0.08,
+       "looping": true
+      },
+      "lie": {
+       "frames": [
+        "lie-0",
+        "lie-1",
+        "lie-2",
+        "lie-3"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "dry": {
+       "frames": [
+        "dry-0",
+        "dry-1"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      }
+     },
+     "playing": "fly",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "frames": [
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
+     ],
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
+     "playing": false,
+     "texture": "textures/speck-crumb.png",
+     "rate": 0,
+     "max": 30,
+     "lifetime": 1.0,
+     "lifetime_spread": 0.4,
+     "speed": 3,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -8
+     ],
+     "drag": 1.5,
+     "size": 0.288,
+     "size_end": 0.096,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.03,
+       0.035,
+       0.08,
+       1
+      ],
+      [
+       0.1,
+       0.12,
+       0.22,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      0.2
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/lurking.decay",
+     "script": "Goo",
+     "properties": {}
+    }
+   }
+  },
+  {
+   "id": "swollen-1-goo-5",
+   "name": "swollen-1-goo-5",
+   "transform_3d": {
+    "position": [
+     124.5,
+     -391.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/goo.png#fly-0",
+     "size": [
+      2.25,
+      1.375
+     ],
+     "offset": [
+      0.0,
+      0.6875
+     ],
+     "layer": 6,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "fly": {
+       "frames": [
+        "fly-0",
+        "fly-1"
+       ],
+       "seconds_per_frame": 0.08,
+       "looping": true
+      },
+      "lie": {
+       "frames": [
+        "lie-0",
+        "lie-1",
+        "lie-2",
+        "lie-3"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "dry": {
+       "frames": [
+        "dry-0",
+        "dry-1"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      }
+     },
+     "playing": "fly",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "frames": [
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
+     ],
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
+     "playing": false,
+     "texture": "textures/speck-crumb.png",
+     "rate": 0,
+     "max": 30,
+     "lifetime": 1.0,
+     "lifetime_spread": 0.4,
+     "speed": 3,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -8
+     ],
+     "drag": 1.5,
+     "size": 0.288,
+     "size_end": 0.096,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.03,
+       0.035,
+       0.08,
+       1
+      ],
+      [
+       0.1,
+       0.12,
+       0.22,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      0.2
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/lurking.decay",
+     "script": "Goo",
+     "properties": {}
     }
    }
   },
