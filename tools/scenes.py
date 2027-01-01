@@ -313,6 +313,12 @@ def words(id_, text, size, x=0.0, y=0.0, colour=CREAM, anchor="center", layer=10
                                           "outline": {"color": INK, "width": round(size * 0.09, 4)}}}, x, y, parent=parent, off=off)
 
 
+def named(name):
+    """Who it is that has got up, in two lines: `foe_left` in hud.decay."""
+    over, name = name.split("/")
+    return [words("foe-over", over, 0.08, 0, 0.62, PALE, off=True), words("foe-name", name, 0.25, 0, 0.44, PALE, off=True)]
+
+
 def picture(id_, texture, w, h, x=0.0, y=0.0, anchor="center", layer=99, parent=None, off=False, **more):
     return thing(id_, {"sindri.ui.image": {"texture": f"textures/{texture}.png", "anchor": anchor, "layer": layer, "tint": [1, 1, 1, 1], **more}}, x, y, w, h, parent=parent, off=off)
 

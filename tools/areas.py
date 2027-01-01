@@ -29,7 +29,7 @@ import stoker
 from land import CHUNK, met_at, way_to
 from levels import BEACON, CELL, GIFTS, HEARTHS, KEEPSAKES, LAST, LEDGE_THICK, LINE
 from props import MEMORIES, NEW, SCENERY, spyglass
-from scenes import (BLUE, BLUE_SPARKS, CREAM, DUST, EMBER_TEXT, FROST, GROUND, ICE_BIT, LEDGE, LEDGE_BIT, PALE, PX, TEXT, WARM, bindings, box, braziers, button, camera, clips, flecks, hare, hints, light, nine, one_way, panel, picture, plate, scene,
+from scenes import (BLUE, BLUE_SPARKS, CREAM, DUST, EMBER_TEXT, FROST, GROUND, ICE_BIT, LEDGE, LEDGE_BIT, PALE, PX, TEXT, WARM, bindings, box, braziers, button, camera, clips, flecks, hare, hints, light, named, nine, one_way, panel, picture, plate, scene,
                     script, sprite, thing, thumb_pads, ways_out, words, workings)
 
 LOOK = {  # what falls on everything, the colour behind it all, and which song
@@ -227,14 +227,14 @@ def area_scene(level, areas):
     out += cut(level, "ground", 0, lambda c, r: solid_in(level, c, r), normal_map="textures/{}_n.png")
     out.append(thing("ground", {"sindri.physics2d.collider": {"pieces": [box(x + a / 2, y + b / 2, a, b) for x, y, a, b in level.firm]}}))
     out += workings(level, LEDGE.get(region, "frostwood"))
-    out += scenery(level) + people(level) + lights(level) + followed(level) + under.pieces(level) + cellars.painted(level) + cellars.doors(level) + gorge.swings(level) + gorge.pieces(level) + gorge.bridge(level) + buried.loose(level) + buried.grows(level) + buried.leaves(level) + buried.the_bell(level) + digger.the_digger(level, words("foe-name", "SOMEBODY LISTENING", 0.1, 0, 0.46, PALE, off=True)) + giant.the_giant(level, words("foe-name", "WHAT HOLDS UP THE LAKE", 0.1, 0, 0.46, PALE, off=True)) + harbour.the_light(level, words("foe-name", "WHAT IS LEFT OF THE LIGHT", 0.1, 0, 0.46, PALE, off=True)) + ([words("foe-name", "EVERYBODY NOBODY REMEMBERS", 0.1, 0, 0.46, PALE, off=True)] if level.company else []) + bells(level) + homes(level) + left_behind(level) + alive.about(level)
+    out += scenery(level) + people(level) + lights(level) + followed(level) + under.pieces(level) + cellars.painted(level) + cellars.doors(level) + gorge.swings(level) + gorge.pieces(level) + gorge.bridge(level) + buried.loose(level) + buried.grows(level) + buried.leaves(level) + buried.the_bell(level) + digger.the_digger(level, named("SOMEBODY/LISTENING")) + giant.the_giant(level, named("WHAT HOLDS UP/THE LAKE")) + harbour.the_light(level, named("WHAT IS LEFT OF/THE LIGHT")) + ([*named("EVERYBODY/NOBODY REMEMBERS")] if level.company else []) + bells(level) + homes(level) + left_behind(level) + alive.about(level)
     out += met(level) + the_dog(level) + the_snowman(level) + the_quilt(level) + the_stoker(level) + the_school(level) + undercroft(level) + on_the_mountain(level) + meetings(level) + braziers(level) + beacons(level) + lines(level) + ways_out(level, areas) + zones(level)
     signs = [dict(s, when="") for s in level.signs]
     if level.hearth and level.slug != LAST:
         out.append(thing("travel", script("things", "Travel", key=f"hearth_{n}"), *level.hearth))
         signs.append(dict(x=level.hearth[0], y=level.hearth[1] + 4.1, action="travel", text="TRAVEL", when=f"hearth_{n}"))
     out += hints(signs) + small_things(level) + put_away(level) + hud(level)
-    out += [narrow(one) for one in out if one["id"] == "foe-name"]
+    out += [narrow(one) for one in out if one["id"] in ("foe-over", "foe-name")]
     return scene(level.name, out)
 
 
@@ -243,7 +243,7 @@ def narrow(name):
     more = name["components"]["sindri.ui.text"]
     size = min(more["font_size"], round(1.55 / len(more["text"]), 4))
     small = {**more, "font_size": size, "line_height": round(size * 1.25, 4), "outline": {**more["outline"], "width": round(size * 0.09, 4)}}
-    return {**name, "id": "foe-name-narrow", "name": "foe-name-narrow", "components": {"sindri.ui.text": small}}
+    return {**name, "id": name["id"] + "-narrow", "name": name["id"] + "-narrow", "components": {"sindri.ui.text": small}}
 
 
 # Of whom it is seen how much of the cold is off.
@@ -436,7 +436,7 @@ def the_dog(level):
             thing("chain-dust", dust, x, -400),
             thing("chain", script("chain", "Chain", floor_y=y + 0.1, ring_y=y + 0.62)),
             thing("whiteout", {**sprite("white.png", 1, 1, 10, unlit=True, shader="shaders/storm.wgsl", shader_params=[0, 0, 7.4, 0]), **script("chain", "Whiteout")}, x, y),
-            words("foe-name", "THE MILLER'S DOG", 0.1, 0, 0.46, PALE, off=True)]
+            *named("THE MILLER'S/DOG")]
     out += [thing(f"link-{i}", sprite("chain-link.png", 12 * PX, 7 * PX, 6), post, y) for i in range(14)]
     for i, (at, wide, tall) in enumerate(((left + 0.5, 1, 6), (right + 1, 2, 9))):
         # Down, it is in the ground, and behind it.
@@ -472,7 +472,7 @@ def the_snowman(level):
             thing("snow-small", {**sprite("snow-small.png#stand-0", 6, 6, 4, oy=3 - PX), **clips("stand-0", **still(snowman.SMALL)), **script("snowman", "SnowSmall", left=left + 1, right=right - 1)}, x + 13.6, y),
             thing("kindling", {**sprite("kindling.png", 1, 1, 6, unlit=True), **light(WARM, 1, 4), **script("snowman", "Kindling"), **flecks(glow=True, speed=5, lifetime=0.9)}, x + 11, y),
             thing("overhead", flecks("speck-puff", max=80, lifetime=1.2, speed=0.5, direction=270, spread=40, shape="box", shape_size=[0.9, 0.1], gravity=[0, -7], drag=0.3, size=0.2, size_end=0.1, layer=6, colors=DUST), x, y - 1.1),
-            words("foe-name", "SOMEBODY TO WAIT WITH", 0.1, 0, 0.46, PALE, off=True)]
+            *named("SOMEBODY TO/WAIT WITH")]
     for i in range(3):
         out.append(thing(f"snow-lump-{i}", {**sprite("snow-lump.png", 2, 2, 8), **script("wearer", "SnowLump"), **snow}, x, y))
         # In the ground, and behind it.
@@ -514,7 +514,7 @@ def the_school(level):
             thing("school-dark", {**sprite("white.png", 1, 1, 10, unlit=True, shader="shaders/schooldark.wgsl", shader_params=[0, 0, 6, 0], tint=[1, 1, 1, 0]), **script("school", "SchoolDark")}, x, y),
             thing("little-bell", {**sprite("little-bell.png", 12 * PX, 14 * PX, 6, unlit=True), **light(WARM, 0.9, 4), **flecks(glow=True, speed=5, lifetime=0.9), **script("school", "LittleBell")}, x, y),
             thing("count", {**flecks("speck-puff", max=40, speed=0.6, lifetime=0.9, direction=270, spread=30, shape="box", shape_size=[7, 0.1], gravity=[0, -5], size=0.2, size_end=0.12, colors=DUST), **script("school", "SchoolCount", steps_x=26)}, x, y),
-            words("foe-name", "WHAT THEY WERE TOLD TO WAIT FOR", 0.09, 0, 0.46, PALE, off=True)]
+            *named("WHAT THEY WERE TOLD/TO WAIT FOR")]
     for k in range(2):
         out.append(thing(f"bell-rope-{k}", sprite("white.png", 2 * PX, 1, 3, tint=[0.55, 0.45, 0.34, 1]), x, tied))
     out.append(thing("bell-pull", {**sprite("bell-pull.png", 8 * PX, 4, 3, oy=-2), **light(WARM, 0.5, 2.5, -3.6)}, x, y))
@@ -583,7 +583,7 @@ def quilt_pieces(left, right, y):
            thing("dent", {**sprite("needle-dent.png", 28 * PX, 10 * PX, 6, unlit=True), **flecks("speck-puff", max=60, speed=3, lifetime=0.4, direction=90, spread=120, gravity=[0, -6], size=0.24, size_end=0.1, colors=DUST)}, middle, -400),
            thing("big-needle", {**sprite("needle-big.png", 14 * PX, 100 * PX, 7), **light(cold, 0.8, 3), **script("patches", "BigNeedle")}, middle, -400),
            thing("seam-ash", flecks(glow=True, max=90, speed=6, lifetime=0.6), middle, -400),
-           words("foe-name", "WHAT FORTY HOUSES SEWED", 0.1, 0, 0.46, PALE, off=True)]
+           *named("WHAT FORTY HOUSES/SEWED")]
     for i, way in enumerate((-1, 1)):
         out.append(thing(f"fold-{i}", {"sindri.physics2d.collider": {"pieces": [box(0, 0, 2, 18)]}, **script("patches", "Fold", way=way)}, middle, -400))
     for i in range(3):
@@ -1259,6 +1259,9 @@ def hud(level):
     out = [
         thing("hud", script("hud", "Hud", area=level.number, area_x=x, area_y=y, song=LOOK[level.region]["song"], tread=TREAD.get(level.region, 0), air=AIR.get(level.region, 0), rows=-(-level.height // CELL[1]), named=level.slug != "keeper")),
         thing("thumbs", script("hud", "Thumbs")),
+        thing("opening", script("opening", "Opens")),
+        *(picture(f"opening-{which}", "white", 8, 0.24, 0, y, anchor=anchor, layer=59, tint=[0.008, 0.008, 0.028, 1]) for which, anchor, y in (("top", "top", 0.13), ("foot", "bottom", -0.13))),
+        *(thing(f"roar-{which}", flecks("speck-puff", max=420, speed=34, lifetime=0.8, direction=turned, spread=5, shape="box", shape_size=[10, 15], size=0.16, size_end=0.5, trail=0.05, layer=11, colors=DUST)) for which, turned in (("right", 0), ("left", 180))),
         edges_dark(),
         picture("frost-edge", "frost-edge", 5, 2.02, layer=61, tint=[1, 1, 1, 0]),
         picture("hud-dark", "white", 6, 2.4, layer=120, tint=[0.008, 0.008, 0.028, 1]),

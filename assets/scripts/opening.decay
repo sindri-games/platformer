@@ -1,0 +1,119 @@
+// How a fight begins, which is the same for all of them, so that nobody is in
+// doubt: something sets it off; it goes quiet, and the way out shuts; the hare
+// stands, and nothing can hurt it; it is looked at while it gets up in its own
+// way; and it roars, and there is its name, and the song. Whoever has met it
+// before gets only the roar.
+//
+// Whoever is fought calls `opens`, once what shuts has shut, and is told how long it
+// has before its first blow. What it does until then is its own affair, but
+// for the roar: that is at `Opening.roars`.
+state Opening {
+    // How long it has been going on, or less than nothing.
+    var since: number = -1.0;
+    var x: number = 0.0;
+    var y: number = 0.0;
+    var song: number = 0.0;
+    var roars: number = 0.0;
+    var ends: number = 0.0;
+    // All of it, and not only the roar.
+    var whole: bool = false;
+}
+
+const AFTER_THE_ROAR: number = 2.1;
+const SHORT_ROAR: number = 0.45;
+const SHORT: number = 1.5;
+// How long there is a wind from it.
+const BLOWS: number = 0.9;
+
+shared fn opens(x: number, y: number, song: number, roars: number, met: String) -> number {
+    hush();
+    Opening.since = 0.0;
+    Opening.x = x;
+    Opening.y = y;
+    Opening.song = song;
+    Opening.whole = !Save.flag(met, false);
+    Save.set_flag(met, true);
+    Opening.roars = SHORT_ROAR;
+    Opening.ends = SHORT;
+    Hud.on(World.find("hud")).no_title();
+    if Opening.whole {
+        Opening.roars = roars;
+        Opening.ends = roars + AFTER_THE_ROAR;
+        Run.rapt = true;
+        Audio.play("audio/thud.wav", 0.8);
+    }
+    Run.shake = max(Run.shake, 0.4);
+    return Opening.ends;
+}
+
+// The hare can do nothing, and nothing can be done to it.
+shared fn is_opening() -> bool { return Opening.whole && Opening.since >= 0.0; }
+
+// How much it is whoever is getting up that is looked at, and not the hare.
+shared fn drawn_to_who() -> number {
+    if !is_opening() { return 0.0; }
+    let k = min(clamp(Opening.since / 0.8, 0.0, 1.0), clamp((Opening.ends - Opening.since) / 0.7, 0.0, 1.0));
+    return k * k * (3.0 - 2.0 * k);
+}
+
+script Opens {
+    var bars: number = 0.0;
+
+    fn start() {
+        Opening.since = -1.0;
+        frame();
+    }
+
+    fn update(dt: number) {
+        var wanted: number = 0.0;
+        if Opening.since >= 0.0 {
+            goes_on(dt);
+            if is_opening() { wanted = 1.0; }
+        }
+        if this.bars == wanted { return; }
+        this.bars = clamp(this.bars + sign(wanted - this.bars) * dt * 3.6, 0.0, 1.0);
+        frame();
+    }
+
+    fn goes_on(dt: number) {
+        if Run.leaving || Run.out {
+            over();
+            return;
+        }
+        let before = Opening.since;
+        Opening.since += dt;
+        if before < Opening.roars && Opening.since >= Opening.roars {
+            play_song(Opening.song);
+            Run.shake = max(Run.shake, 1.0);
+            Hud.on(World.find("hud")).name_it();
+        }
+        if Opening.since >= Opening.roars && Opening.since < Opening.roars + BLOWS { blows(); }
+        if Opening.since >= Opening.ends { over(); }
+    }
+
+    fn over() {
+        if Opening.whole { Run.rapt = false; }
+        Opening.since = -1.0;
+    }
+
+    // What lies about is blown past the hare, away from whoever it is.
+    fn blows() {
+        var way: String = "roar-right";
+        var from: number = -9.0;
+        if Opening.x > Run.x {
+            way = "roar-left";
+            from = 9.0;
+        }
+        let wind = World.find(way);
+        wind.transform.position.x = World.find("lookout").transform.position.x + from;
+        wind.transform.position.y = World.find("lookout").transform.position.y;
+        Effects.emit(wind, 15.0);
+    }
+
+    // Two dark edges, for as long as it is only to be looked at.
+    fn frame() {
+        let k = this.bars * this.bars * (3.0 - 2.0 * this.bars);
+        World.find("opening-top").transform.position.y = 0.13 - 0.24 * k;
+        World.find("opening-foot").transform.position.y = -0.13 + 0.24 * k;
+    }
+}

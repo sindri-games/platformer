@@ -20311,6 +20311,241 @@
    }
   },
   {
+   "id": "opening",
+   "name": "opening",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/opening.decay",
+     "script": "Opens",
+     "properties": {}
+    }
+   }
+  },
+  {
+   "id": "opening-top",
+   "name": "opening-top",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.13,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     8.0,
+     0.24,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.image": {
+     "texture": "textures/white.png",
+     "anchor": "top",
+     "layer": 59,
+     "tint": [
+      0.008,
+      0.008,
+      0.028,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "opening-foot",
+   "name": "opening-foot",
+   "transform_3d": {
+    "position": [
+     0.0,
+     -0.13,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     8.0,
+     0.24,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.image": {
+     "texture": "textures/white.png",
+     "anchor": "bottom",
+     "layer": 59,
+     "tint": [
+      0.008,
+      0.008,
+      0.028,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "roar-right",
+   "name": "roar-right",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.particles": {
+     "size_spread": 0.5,
+     "turbulence": 0.3,
+     "turbulence_scale": 3,
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 420,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 34,
+     "speed_spread": 0.6,
+     "direction": 0,
+     "spread": 5,
+     "shape": "box",
+     "shape_size": [
+      10,
+      15
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.16,
+     "size_end": 0.5,
+     "space": "world",
+     "layer": 11,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "trail": 0.05
+    }
+   }
+  },
+  {
+   "id": "roar-left",
+   "name": "roar-left",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.particles": {
+     "size_spread": 0.5,
+     "turbulence": 0.3,
+     "turbulence_scale": 3,
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 420,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 34,
+     "speed_spread": 0.6,
+     "direction": 180,
+     "spread": 5,
+     "shape": "box",
+     "shape_size": [
+      10,
+      15
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.16,
+     "size_end": 0.5,
+     "space": "world",
+     "layer": 11,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "trail": 0.05
+    }
+   }
+  },
+  {
    "id": "vignette",
    "name": "vignette",
    "transform_3d": {

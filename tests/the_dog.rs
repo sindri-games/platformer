@@ -20,6 +20,14 @@ fn at_the_yard(x: f64) -> Run {
     Run::open_area("mill", [x, 5.43, 0.0, 0.0], found()).unwrap()
 }
 
+/// With so many hearts: six have been found by the time anybody gets there.
+fn come_to_the_yard(x: f64, hearts: f64) -> Run {
+    let mut run = at_the_yard(x);
+    run.saved_before(&[("hearts", SaveValue::Number(hearts))]);
+    run.wait(0.3);
+    run
+}
+
 fn dog(run: &Run) -> [f32; 2] {
     let dog = run.find("dog").expect("a dog");
     let [x, y] = run.position(dog);
@@ -166,8 +174,7 @@ fn play_part_of_it(run: &mut Run, seconds: u32, hands: Hands, part: f32) -> bool
 
 #[test]
 fn it_can_be_warmed_through_and_then_the_yard_is_open() {
-    let mut run = at_the_yard(19.0);
-    run.wait(0.3);
+    let mut run = come_to_the_yard(19.0, 6.0);
     assert!(play_the_yard(&mut run, 150, CAREFUL), "still guarding");
     run.hold(Pad::default());
     run.wait(8.5);
@@ -198,9 +205,8 @@ fn it_can_be_warmed_through_and_then_the_yard_is_open() {
 #[test]
 fn crowding_it_is_quicker_and_hurts_more() {
     // As far as the storm; and in there, standing close is no way to win.
-    let until_the_storm = |hands: Hands| {
-        let mut run = at_the_yard(19.0);
-        run.wait(0.3);
+    let until_the_storm = |hands: Hands, hearts: f64| {
+        let mut run = come_to_the_yard(19.0, hearts);
         let clock = run.shared("clock");
         assert!(play_part_of_it(&mut run, 120, hands, 2.5), "no storm");
         (run.shared("clock") - clock, run.shared("hurts"), run)
@@ -214,7 +220,8 @@ fn crowding_it_is_quicker_and_hurts_more() {
         std::thread::scope(|all| {
             let each = [28, 34, 40, 46].map(|pause| {
                 all.spawn(move || {
-                    let (clock, hurts, _) = until_the_storm(Hands { pause, ..hands });
+                    // Warm enough to last: it is counted how often, and not whether.
+                    let (clock, hurts, _) = until_the_storm(Hands { pause, ..hands }, 12.0);
                     (clock, hurts)
                 })
             });
@@ -231,7 +238,7 @@ fn crowding_it_is_quicker_and_hurts_more() {
         hurt / quick > safe / slow,
         "{hurt} in {quick} and {safe} in {slow}"
     );
-    let (_, _, mut run) = until_the_storm(close);
+    let (_, _, mut run) = until_the_storm(close, 3.0);
     assert!(!play_the_yard(&mut run, 60, close), "and got away with it");
 }
 

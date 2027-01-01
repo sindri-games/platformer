@@ -65,6 +65,8 @@ script Dog {
     var more: number = 0.0;
     // In the storm: runs still to come, and where the eyes are.
     var runs: number = 0.0;
+    // How long it has to get up in.
+    var gets_up: number = 0.0;
     var passed: bool = false;
     var eyes_x: number = 0.0;
     var eyes_up: number = 0.0;
@@ -150,7 +152,8 @@ script Dog {
             felt_a_flare();
         }
         act(dt);
-        this.x = clamp(this.x + this.vx * dt, low_end(), high_end());
+        // Asleep it is where it lay down, wherever its post is just then.
+        if this.doing != "lie" { this.x = clamp(this.x + this.vx * dt, low_end(), high_end()); }
         weather(dt);
         show();
         if fierce() && !Run.out { meet_the_hare(); }
@@ -198,10 +201,17 @@ script Dog {
             Yard.warm = max(least, Yard.warm - dt * 2.0);
             listen(dt);
             // Near enough to be heard breathing.
-            if in_the_yard() && Run.x > this.left + 2.2 && Run.x < this.right - 2.2 && abs(Run.x - this.x) < 10.5 && !Run.out { wake(); }
+            if in_the_yard() && Run.x > this.left + 2.2 && Run.x < this.right - 2.2 && too_near() && !Run.out { wake(); }
         } else if this.doing == "wake" {
+            // An ear, its head, its feet; and then it is heard all the way home.
             face_the_hare();
-            if t >= 1.8 { begin("stand"); }
+            if this.before < 0.9 && t >= 0.9 && Opening.whole { Audio.play("audio/growl.wav", 0.8); }
+            if this.before < Opening.roars && t >= Opening.roars {
+                Audio.play("audio/howl.wav", 0.9);
+                Audio.play("audio/bark.wav", 0.6);
+                Effects.emit(World.find("dog-breath"), 30.0);
+            }
+            if t >= this.gets_up { begin("stand"); }
         } else if this.doing == "stand" {
             face_the_hare();
             if t >= 0.4 * pace() { choose(); }
@@ -386,16 +396,21 @@ script Dog {
         Audio.play("audio/breath.wav", 0.12);
     }
 
+    // Inside as far as it can get, while it is tied; or near enough, when it is not.
+    fn too_near() -> bool {
+        if Yard.broken { return abs(Run.x - this.x) < 10.5; }
+        return abs(Run.x - Yard.post_x) < TETHER + 1.6;
+    }
+
     fn wake() {
         face_the_hare();
-        Audio.play("audio/growl.wav", 0.7);
+        var song: number = 19.0;
+        if Yard.broken { song = 14.0; }
+        this.gets_up = opens(this.x, this.floor_y + 1.0, song, 1.9, "met_dog");
         Audio.play("audio/chain.wav", 0.6);
-        if Yard.broken { play_song(14.0); } else { play_song(19.0); }
-        Run.shake = max(Run.shake, 0.3);
         wall_up(true);
         this.flare_seen = Run.flares;
         this.gone_for = 0.0;
-        Hud.on(World.find("hud")).name_it();
         begin("wake");
     }
 
@@ -942,7 +957,12 @@ script Dog {
 
     fn pose() -> String {
         let t = this.since;
-        if this.doing == "wake" { if t < 0.9 { return "wake"; } else { return "stand"; } }
+        if this.doing == "wake" {
+            if t >= Opening.roars && t < Opening.roars + 1.1 { return "rear"; }
+            if !Opening.whole || t >= 1.4 { return "stand"; }
+            if t < 0.7 { return "lie"; }
+            return "wake";
+        }
         if this.doing == "charge" || this.doing == "climb" || this.doing == "back" || this.doing == "into" || this.doing == "pass" { return "run"; }
         if this.doing == "circle" || this.doing == "edge" { return "stand"; }
         if this.doing == "landed" || this.doing == "hauls" || this.doing == "skid" { return "crouch"; }

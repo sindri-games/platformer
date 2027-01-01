@@ -67,6 +67,8 @@ to be made is in `docs/music.md`, one prompt for each track.
   everything there keeps one breath, `BREATH` in `tools/levels.py`, `BREATHS` in
   `peak.decay` and again in `src/sim.rs`, and each of the three helpers has a
   way round for whoever left them frozen. `journey.txt` goes up both ways.
+- **A fight begins with `opens`** (`opening.decay`), whoever it is: what sets it off and how it gets up are its own, and
+  the stop, the dark edges, the roar, the name and the song are the same for all of them. `tests/the_opening.rs` holds it to that.
 - **Every button has one job.** The flare warms creatures, and lights things. The
   dash gets the hare somewhere, and through ice. Neither does the other's: ice
   only steams at a flare, and a plain dash into a creature hurts. The blue dash

@@ -53,6 +53,10 @@ jump at it from near by, and ride along until it is warm.
 Or hold down at the fire, and get up there with half the warmth; the other half
 stays out in the cold with the hare that was left, and flares get it back.
 
+A fight says so when it begins. Something sets it off, it goes quiet, and the way out shuts. The
+hare stands, and nothing can hurt it, while whoever it is gets up in its own way; and then
+there is a roar with a wind in it, a name, and the song. Coming back after a fall there is only the roar.
+
 Some of what is out there froze while it was still doing what it loved. Nothing
 of that kind is killed: it is warmed through, and afterwards it is somewhere in
 the world, changed. The first is the miller's dog, in the yard of the Icebound

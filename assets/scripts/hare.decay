@@ -1347,7 +1347,7 @@ script Hare {
     // Something with a cold body: a little warmth gone, and thrown back.
     // There is nothing of a flame to knock.
     fn knocked(from_x: number) {
-        if Run.out || Run.home || this.blue || this.spared > 0.0 || is_let_out() { return; }
+        if Run.out || Run.home || this.blue || this.spared > 0.0 || is_let_out() || is_opening() { return; }
         lose_warmth();
         if Run.warmth <= 0.0 {
             go_out();
