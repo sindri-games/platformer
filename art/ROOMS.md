@@ -25,11 +25,11 @@ and never a cartoon ghost. Blue light on the wet of it, so that it can be seen a
 
 **These four first**, since everything after them is made of what is found out here:
 
-- [ ] `ooze`: a pool that slides in under somebody, draws itself in, comes up as spikes, and sags
-- [ ] `crawler`: on its hands along the roof, its head the wrong way round; and then it lets go
-- [ ] `wolf`: a wolf with it run down over the back and the eyes gone white. At half its life the back bursts open and what comes out is arms,
+- [x] `ooze`: a pool that slides in under somebody, draws itself in, comes up as spikes, and sags
+- [x] `crawler`: on its hands along the roof, its head the wrong way round; and then it lets go
+- [x] `wolf`: a wolf with it run down over the back and the eyes gone white. At half its life the back bursts open and what comes out is arms,
       alive, as many as there is room for. This is the one that has to be best: all the others that somebody has got into follow from it
-- [ ] `stilts`, `stilt-leg`, `stilt-foot`: two legs as high as a room, and not much on top. The leg is one length of it, used four times, and bent at the knee
+- [x] `stilts`, `stilt-leg`, `stilt-foot`: two legs as high as a room, and not much on top. The leg is one length of it, used four times, and bent at the knee
 
 Then stop, push, and show a picture of each of them in the game, where it is met, next to the hare.
 

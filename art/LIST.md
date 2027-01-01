@@ -110,7 +110,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | coal | 20×20 | 4 × 1: burn-0 to 3 | frames | Glass Hollow, Long Drip, The Last Hearth, Lamp Road | **by hand**  |
 | coal-pile | 60×32 | 3 × 1: dead, lit-0 to 1 | frames | Cold Works | **by hand**  |
 | cold-hare | 32×32 | 23 × 1: idle-0 to 3, run-0 to 7, jump, hang, fall, land, dash, cling, proud, puff, doze-0 to 1, flare | size | every area | **by hand** the hare, when it has gone out: pose for pose the same |
-| crawler | 84×56 | 9 × 1: crawl-0 to 3, stare-0 to 1, fall-0, down-0 to 1 | frames | Lamp Road, Undercroft |  |
+| crawler | 84×56 | 9 × 1: crawl-0 to 3, stare-0 to 1, fall-0, down-0 to 1 | frames | Lamp Road, Undercroft | **by hand**  |
 | crow | 26×22 | 7 × 1: sit, peck, doze, fly-0 to 3 | frames | First Frost, The Crossing, Icebound Mill, Keeper's House, 6 more | **by hand**  |
 | curl | 28×24 | 5 × 1: ball, peek, walk-0 to 1, lie | frames | Buried Wood | **by hand**  |
 | dead-coal | 20×20 | 2 × 1: dead, lit | frames | Cold Works | **by hand**  |
@@ -154,7 +154,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | moth | 12×12 | 6 × 1: cold-0 to 2, warm-0 to 2 | frames | Undercroft | **by hand**  |
 | moth-lamp | 16×40 | 2 × 1: dead, lit | frames | Undercroft | **by hand**  |
 | mouths | 80×60 | 6 × 1: still-0 to 1, call-0 to 2, hush-0 | frames | Cold Works |  |
-| ooze | 56×44 | 19 × 1: lie-0 to 5, slide-0 to 3, gather-0 to 3, rise-0 to 2, spent-0 to 1 | frames | First Frost, Cold Works, The Last Hearth, Lamp Road, 5 more |  |
+| ooze | 56×44 | 19 × 1: lie-0 to 5, slide-0 to 3, gather-0 to 3, rise-0 to 2, spent-0 to 1 | frames | First Frost, Cold Works, The Last Hearth, Lamp Road, 5 more | **by hand**  |
 | owl | 34×26 | 7 × 1: sit-0, hark-0, alert-0, fly-0 to 3 | frames | Bell Wood | **by hand**  |
 | palm | 58×68 | 21 × 3: nobody-0 to 20, held-0 to 20, known-0 to 20 | frames | Under the Mountain, the ending-all page, the ending-some page, the last-night page |  |
 | patch | 16×16 | 16 × 1: cold-0 to 7, warm-0 to 7 | frames | Undercroft | **by hand**  |
@@ -180,9 +180,9 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | speck-shard | 8×8 | 4 × 1: bit-0 to 3 | shape | every area | tinted by what lets it go |
 | spirit | 24×28 | 4 × 1: burn-0 to 3 | frames | every area | **by hand**  |
 | stag | 152×110 | 9 × 3: stand-0, walk-0 to 3, scrape-0 to 1, charge-0 to 2, stuck-0 to 1, reel-0, open-walk-0 to 3, open-scrape-0 to 1, open-charge-0 to 2, open-stuck-0 to 1, open-reel-0, open-stand-0 to 1 | frames | Still Water |  |
-| stilt-foot | 40×16 | 1 × 1: foot-0 | frames | Cold Works |  |
-| stilt-leg | 14×96 | 1 × 1: leg-0 | frames | Cold Works |  |
-| stilts | 72×56 | 5 × 1: stride-0 to 1, looks-0, down-0 to 1 | frames | Cold Works |  |
+| stilt-foot | 40×16 | 1 × 1: foot-0 | frames | Cold Works | **by hand**  |
+| stilt-leg | 14×96 | 1 × 1: leg-0 | frames | Cold Works | **by hand**  |
+| stilts | 72×56 | 5 × 1: stride-0 to 1, looks-0, down-0 to 1 | frames | Cold Works | **by hand**  |
 | stoker | 128×96 | 16 × 6: 96 of them, named in assets/textures | frames | Cold Works, The Last Hearth | **by hand**  |
 | swing-lamp | 28×34 | 2 × 1: dead, lit | frames | Long Drip, Bell Wood, Hearthwick, The Gorge | **by hand**  |
 | swollen | 88×80 | 10 × 1: waddle-0 to 3, heave-0 to 1, spit-0, full-0 to 2 | frames | Cold Works, Icebound Mill |  |
@@ -194,7 +194,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | wearer | 192×176 | 9 × 4: all-stand-0 to 1, all-walk-0 to 1, all-draw-0, all-strike-0, all-spent-0, all-hurt-0, all-bend-0 to 1, some-stand-0 to 1, some-walk-0 to 1, some-draw-0, some-strike-0, some-spent-0, some-hurt-0, some-bend-0 to 1, none-stand-0 to 1, none-walk-0 to 1, none-draw-0, none-strike-0, none-spent-0, none-hurt-0, none-bend-0 to 1, all-in-0 to 2, all-fingers-0, spare-0 to 1 | frames | Lamp Road |  |
 | wick | 16×22 | 2 × 1: dead, lit | frames | First Frost, Cold Works, Bell Wood, Hearthwick | **by hand**  |
 | wisp | 22×24 | 4 × 1: drift-0 to 3 | frames | Glass Hollow, Cold Works | **by hand**  |
-| wolf | 132×72 | 8 × 4: sit-0 to 1, prowl-0 to 3, crouch-0 to 1, spring-0, skid-0, reel-0, shake-0 to 1, tear-0 to 2, open-prowl-0 to 3, open-crouch-0 to 1, open-spring-0, open-skid-0, open-reel-0, lash-back-0 to 1, lash-0 to 1, slack-0 to 1, howl-0 | frames | Bell Wood |  |
+| wolf | 132×72 | 8 × 4: sit-0 to 1, prowl-0 to 3, crouch-0 to 1, spring-0, skid-0, reel-0, shake-0 to 1, tear-0 to 2, open-prowl-0 to 3, open-crouch-0 to 1, open-spring-0, open-skid-0, open-reel-0, lash-back-0 to 1, lash-0 to 1, slack-0 to 1, howl-0 | frames | Bell Wood | **by hand**  |
 
 ## What stands about
 
