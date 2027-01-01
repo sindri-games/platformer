@@ -35,11 +35,11 @@ Then stop, push, and show a picture of each of them in the game, where it is met
 
 ## To do: those who are out there, 2. The rest of them
 
-- [ ] `hands`, `shred`, `swollen`, `goo`, `bulge`, `folded`, `veil`, `mouths`, and the tall one, `forgotten`, if what was found out above asks for it
-- [ ] `turned`: what a crow is for as long as it dives. The crow itself is as it should be
-- [ ] The one that is like whoever is there has no picture: it is the hare's own, in black. It should have one, `likeyou`, with the hare's own movements
-- [ ] `stag`, `bear`, `fox`: as the wolf. The bear and the stag burst open, the fox does not
-- [ ] `owl`, `cat`, `goat`, `pike`, `heap`: these have it run down over them by `worn.wgsl`, and nothing else. Better ones of them, and the black of them too if that is better drawn
+- [x] `hands`, `shred`, `swollen`, `goo`, `bulge`, `folded`, `veil`, `mouths`, and the tall one, `forgotten`, if what was found out above asks for it
+- [x] `turned`: what a crow is for as long as it dives. The crow itself is as it should be
+- [x] The one that is like whoever is there has no picture: it is the hare's own, in black. It should have one, `likeyou`, with the hare's own movements
+- [x] `stag`, `bear`, `fox`: as the wolf. The bear and the stag burst open, the fox does not
+- [x] `owl`, `cat`, `goat`, `pike`, `heap`: these have it run down over them by `worn.wgsl`, and nothing else. Better ones of them, and the black of them too if that is better drawn
 
 What is only the winter (frostling, wisp, drop, hanger, hill, snapper, curl) has nobody in it, and is to stay white and blue.
 

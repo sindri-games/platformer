@@ -1178,6 +1178,8 @@ def everything(levels, fonts):
     sheet("blue-flame", blue_flame(), [f"burn-{i}" for i in range(3)])
     cold = cold_hare()
     sheet("cold-hare", strip([p[1] for p in cold]), [p[0] for p in cold])
+    mimic = [(name, frame) for name, frame in poses[0] if name.startswith(("idle-", "run-")) or name == "jump"]
+    sheet("likeyou", strip([frame for _, frame in mimic]), [name for name, _ in mimic])
     sheet("spirit", spirit(), [f"burn-{i}" for i in range(4)])
     out["print"] = print_of_it()
     flames = ["cold", "lit-0", "lit-1", "lit-2", "lit-3"]

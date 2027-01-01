@@ -10,7 +10,6 @@ KINDS = ("ooze", "crawler", "wolf", "hands", "shreds", "stag", "crows", "swollen
 VEILED = 2.2  # so many times as large as it is drawn, for what is seen past the edge of a wide screen
 CALLED = 3  # as many as come
 GOOS = 6  # as much as one of them has in it at a time
-LIKE_EYE = (0.35, 0.95)
 SHREDS = 14  # bits to one of them
 INKS = [[0.03, 0.035, 0.08, 1], [0.1, 0.12, 0.22, 0]]
 WORN = dict(shader="shaders/worn.wgsl", shader_params=[0, 0, 0, 0])
@@ -124,9 +123,9 @@ def one(i, f, level, kept=False):
         return [thing(name, {**looks, **script("beasts", kind.title(), left=more[0], right=more[1], key=f"{kind}_{level.slug}", stray=f"{name}-stray")}, x, y), stray(name, x, y)]
     if kind == "likeyou":
         # Whoever it is, in black.
-        look = {**sprite("hare.png#idle-0", 2, 2, 5, oy=1 - PX, tint=[0.02, 0.025, 0.06, 1]), **clips("idle", idle=([f"idle-{k}" for k in range(4)], 0.2), run=([f"run-{k}" for k in range(8)], 0.06), jump=(["jump"], 1))}
+        look = {**sprite("likeyou.png#idle-0", 2, 2, 5, oy=1 - PX), **clips("idle", idle=([f"idle-{k}" for k in range(4)], 0.2), run=([f"run-{k}" for k in range(8)], 0.06), jump=(["jump"], 1))}
         drips = flecks("speck-puff", max=120, speed=2, lifetime=0.6, offset=[0, 0.5], gravity=[0, -7], size=0.26, size_end=0.08, colors=INKS)
-        return [thing(f"likeyou-{i}", {**look, **drips, **script("lurking", "LikeYou", range=more[0])}, x, y), thing(f"likeyou-{i}-eye", sprite("white.png", 2 * PX, 3 * PX, 6), *LIKE_EYE, parent=f"likeyou-{i}")]
+        return [thing(f"likeyou-{i}", {**look, **drips, **script("lurking", "LikeYou", range=more[0])}, x, y)]
     name = f"{kind}-{i}"
     look = look_of(kind, **(WORN if kind in ("wolf", "stag") else {}))
     if kind == "ooze":
