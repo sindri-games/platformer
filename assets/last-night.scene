@@ -1,0 +1,4019 @@
+{
+ "format_version": 10,
+ "metadata": {
+  "name": "The last night"
+ },
+ "entities": [
+  {
+   "id": "camera",
+   "name": "Camera",
+   "transform_3d": {
+    "position": [
+     0,
+     5,
+     10
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.camera": {
+     "projection": "orthographic",
+     "vertical_size": 12,
+     "near": 0.1,
+     "far": 100,
+     "fit": "height"
+    }
+   }
+  },
+  {
+   "id": "environment",
+   "name": "environment",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.environment": {
+     "background": [
+      0.02,
+      0.02,
+      0.07,
+      1
+     ],
+     "shadows": {
+      "enabled": false,
+      "map_size": 1024,
+      "distance": 48,
+      "bias": 0.002
+     },
+     "lighting_2d": {
+      "enabled": true,
+      "ambient": [
+       0.36,
+       0.4,
+       0.7
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "physics",
+   "name": "physics",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.physics2d.world": {
+     "gravity": [
+      0,
+      -30
+     ],
+     "layers": [
+      "ground",
+      "hare",
+      "hazard",
+      "ice",
+      "ledge",
+      "sheer"
+     ]
+    },
+    "sindri.input.actions": {
+     "actions": [
+      {
+       "name": "run",
+       "kind": "axis",
+       "bindings": [
+        {
+         "axis": {
+          "negative": "key.ArrowLeft",
+          "positive": "key.ArrowRight"
+         }
+        },
+        {
+         "axis": {
+          "negative": "key.A",
+          "positive": "key.D"
+         }
+        },
+        "gamepad.axis.left_x",
+        {
+         "axis": {
+          "negative": "gamepad.dpad_left",
+          "positive": "gamepad.dpad_right"
+         }
+        }
+       ]
+      },
+      {
+       "name": "look",
+       "kind": "axis",
+       "bindings": [
+        {
+         "axis": {
+          "negative": "key.ArrowDown",
+          "positive": "key.ArrowUp"
+         }
+        },
+        {
+         "axis": {
+          "negative": "key.S",
+          "positive": "key.W"
+         }
+        },
+        {
+         "axis": {
+          "negative": "gamepad.dpad_down",
+          "positive": "gamepad.dpad_up"
+         }
+        },
+        {
+         "axis": {
+          "negative": "gamepad.axis.left_y",
+          "positive": "gamepad.dpad_up"
+         }
+        }
+       ]
+      },
+      {
+       "name": "jump",
+       "kind": "button",
+       "bindings": [
+        "key.Space",
+        "key.Z",
+        "key.K",
+        "gamepad.south"
+       ]
+      },
+      {
+       "name": "dash",
+       "kind": "button",
+       "bindings": [
+        "key.X",
+        "key.J",
+        "key.ShiftLeft",
+        "key.ShiftRight",
+        "gamepad.right_trigger"
+       ]
+      },
+      {
+       "name": "flare",
+       "kind": "button",
+       "bindings": [
+        "key.C",
+        "key.L",
+        "gamepad.west"
+       ]
+      },
+      {
+       "name": "lantern",
+       "kind": "button",
+       "bindings": [
+        "key.V",
+        "key.I",
+        "gamepad.east",
+        "gamepad.left_trigger"
+       ]
+      },
+      {
+       "name": "hook",
+       "kind": "button",
+       "bindings": [
+        "key.E",
+        "key.U",
+        "gamepad.right_bumper"
+       ]
+      },
+      {
+       "name": "back",
+       "kind": "button",
+       "bindings": [
+        "key.Escape",
+        "key.P",
+        "gamepad.start"
+       ]
+      },
+      {
+       "name": "map",
+       "kind": "button",
+       "bindings": [
+        "key.M",
+        "key.Tab",
+        "gamepad.select"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "hall-back",
+   "name": "hall-back",
+   "transform_3d": {
+    "position": [
+     0.0,
+     9.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/room-wick-hall-back.png",
+     "size": [
+      44,
+      18
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -9,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "hall-front",
+   "name": "hall-front",
+   "transform_3d": {
+    "position": [
+     0.0,
+     9.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/room-wick-hall-front.png",
+     "size": [
+      48,
+      22
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "table-0",
+   "name": "table-0",
+   "transform_3d": {
+    "position": [
+     -14.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/prop-long-table.png",
+     "size": [
+      8.25,
+      1.625
+     ],
+     "offset": [
+      0.0,
+      0.75
+     ],
+     "layer": -2,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "banners-0",
+   "name": "banners-0",
+   "transform_3d": {
+    "position": [
+     -11.0,
+     17.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/prop-banners.png",
+     "size": [
+      6,
+      4.75
+     ],
+     "offset": [
+      0.0,
+      -2.375
+     ],
+     "layer": -2,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "table-1",
+   "name": "table-1",
+   "transform_3d": {
+    "position": [
+     14.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/prop-long-table.png",
+     "size": [
+      8.25,
+      1.625
+     ],
+     "offset": [
+      0.0,
+      0.75
+     ],
+     "layer": -2,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "banners-1",
+   "name": "banners-1",
+   "transform_3d": {
+    "position": [
+     11.0,
+     17.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/prop-banners.png",
+     "size": [
+      6,
+      4.75
+     ],
+     "offset": [
+      0.0,
+      -2.375
+     ],
+     "layer": -2,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "morning-0",
+   "name": "morning-0",
+   "transform_3d": {
+    "position": [
+     0.0,
+     11.25,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/halo.png",
+     "size": [
+      10.6,
+      10.6
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -8,
+     "tint": [
+      1,
+      0.8,
+      0.52,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.84,
+      0.62,
+      1
+     ],
+     "intensity": 0,
+     "radius": 20.139999999999997,
+     "falloff": 1.4,
+     "height": 3.0,
+     "offset": [
+      0,
+      0
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    }
+   }
+  },
+  {
+   "id": "morning-1",
+   "name": "morning-1",
+   "transform_3d": {
+    "position": [
+     -16.75,
+     10.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/halo.png",
+     "size": [
+      7,
+      7
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -8,
+     "tint": [
+      1,
+      0.8,
+      0.52,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.84,
+      0.62,
+      1
+     ],
+     "intensity": 0,
+     "radius": 13.299999999999999,
+     "falloff": 1.4,
+     "height": 3.0,
+     "offset": [
+      0,
+      0
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    }
+   }
+  },
+  {
+   "id": "morning-2",
+   "name": "morning-2",
+   "transform_3d": {
+    "position": [
+     16.75,
+     10.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/halo.png",
+     "size": [
+      7,
+      7
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -8,
+     "tint": [
+      1,
+      0.8,
+      0.52,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.84,
+      0.62,
+      1
+     ],
+     "intensity": 0,
+     "radius": 13.299999999999999,
+     "falloff": 1.4,
+     "height": 3.0,
+     "offset": [
+      0,
+      0
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    }
+   }
+  },
+  {
+   "id": "fire",
+   "name": "fire",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/hearth.png#lit-0",
+     "size": [
+      5,
+      5
+     ],
+     "offset": [
+      0.0,
+      1.97
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "lit": {
+       "frames": [
+        "lit-0",
+        "lit-1",
+        "lit-2",
+        "lit-3"
+       ],
+       "seconds_per_frame": 0.1,
+       "looping": true
+      }
+     },
+     "playing": "lit",
+     "speed": 1
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.68,
+      0.36,
+      1
+     ],
+     "intensity": 2.2,
+     "radius": 13,
+     "falloff": 1.4,
+     "height": 2.4,
+     "offset": [
+      0,
+      0.8
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    },
+    "sindri.particles": {
+     "blend": "add",
+     "size_spread": 0.5,
+     "trail": 0.04,
+     "turbulence": 0.7,
+     "turbulence_scale": 1.3,
+     "turbulence_speed": 0.5,
+     "playing": false,
+     "texture": "textures/speck-spark.png",
+     "rate": 0,
+     "max": 160,
+     "lifetime": 1.5,
+     "lifetime_spread": 0.4,
+     "speed": 9,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.5,
+     "size_end": 0.1,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       0.93,
+       0.6,
+       1
+      ],
+      [
+       1,
+       0.5,
+       0.2,
+       1
+      ],
+      [
+       0.7,
+       0.2,
+       0.2,
+       0
+      ]
+     ],
+     "glow": true,
+     "offset": [
+      0,
+      0.4
+     ]
+    }
+   }
+  },
+  {
+   "id": "night",
+   "name": "night",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/white.png",
+     "size": [
+      100,
+      64
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 13,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true,
+     "shader": "shaders/snuffed.wgsl",
+     "shader_params": [
+      1.9,
+      0.9,
+      4,
+      9
+     ]
+    }
+   }
+  },
+  {
+   "id": "round-hare",
+   "name": "round-hare",
+   "transform_3d": {
+    "position": [
+     1.9,
+     0.8375,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/hare.png#idle-0",
+     "size": [
+      1.875,
+      1.875
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 6,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "idle": {
+       "frames": [
+        "idle-0",
+        "idle-1",
+        "idle-0",
+        "idle-3",
+        "idle-0",
+        "idle-2"
+       ],
+       "seconds_per_frame": 0.42,
+       "looping": true
+      },
+      "proud": {
+       "frames": [
+        "proud"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "puff": {
+       "frames": [
+        "puff"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "doze": {
+       "frames": [
+        "doze-0",
+        "doze-1"
+       ],
+       "seconds_per_frame": 1.6,
+       "looping": true
+      }
+     },
+     "playing": "idle",
+     "speed": 1
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.68,
+      0.36,
+      1
+     ],
+     "intensity": 1.1,
+     "radius": 5,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      0.0
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    }
+   }
+  },
+  {
+   "id": "round-dog",
+   "name": "round-dog",
+   "transform_3d": {
+    "position": [
+     -5.3,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/dog.png#warm-sleep-0",
+     "size": [
+      4,
+      3
+     ],
+     "offset": [
+      0.0,
+      1.4375
+     ],
+     "layer": 6,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "sleep": {
+       "frames": [
+        "warm-sleep-0",
+        "warm-sleep-1"
+       ],
+       "seconds_per_frame": 1.3,
+       "looping": true
+      },
+      "look": {
+       "frames": [
+        "warm-look-0",
+        "warm-look-1"
+       ],
+       "seconds_per_frame": 0.9,
+       "looping": true
+      }
+     },
+     "playing": "sleep",
+     "speed": 1
+    }
+   }
+  },
+  {
+   "id": "menu",
+   "name": "menu",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "LastNight",
+     "properties": {}
+    }
+   }
+  },
+  {
+   "id": "vignette",
+   "name": "vignette",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     5.0,
+     2.02,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.image": {
+     "texture": "textures/vignette.png",
+     "anchor": "center",
+     "layer": 60,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "over-all",
+   "name": "over-all",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     6.0,
+     2.4,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.image": {
+     "texture": "textures/white.png",
+     "anchor": "center",
+     "layer": 120,
+     "tint": [
+      0.008,
+      0.008,
+      0.028,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "guest-0",
+   "name": "guest-0",
+   "transform_3d": {
+    "position": [
+     -2.6,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/shade-child-stand.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/shade.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "Guest",
+     "properties": {
+      "rank": 0,
+      "dim": 1.0,
+      "from": 1.0,
+      "to": 5.8999999999999995
+     }
+    }
+   }
+  },
+  {
+   "id": "guest-0-0",
+   "name": "guest-0-0",
+   "transform_3d": {
+    "position": [
+     -2.6,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/awake-child-stand.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/woken.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "Guest",
+     "properties": {
+      "rank": 0,
+      "dim": 1.0,
+      "from": 5.6,
+      "to": 8.3,
+      "faced": true
+     }
+    }
+   }
+  },
+  {
+   "id": "guest-0-1",
+   "name": "guest-0-1",
+   "transform_3d": {
+    "position": [
+     -2.6,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/awake-child-shush.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/woken.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "Guest",
+     "properties": {
+      "rank": 0,
+      "dim": 1.0,
+      "from": 8.1,
+      "to": 12.0,
+      "faced": true
+     }
+    }
+   }
+  },
+  {
+   "id": "guest-0-2",
+   "name": "guest-0-2",
+   "transform_3d": {
+    "position": [
+     -2.6,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/awake-child-wave.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/woken.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "Guest",
+     "properties": {
+      "rank": 0,
+      "dim": 1.0,
+      "from": 11.8,
+      "to": 14.6,
+      "faced": true
+     }
+    }
+   }
+  },
+  {
+   "id": "guest-0-3",
+   "name": "guest-0-3",
+   "transform_3d": {
+    "position": [
+     -2.6,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/awake-child-stand.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/woken.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "Guest",
+     "properties": {
+      "rank": 0,
+      "dim": 1.0,
+      "from": 14.4,
+      "to": 17.3,
+      "faced": true
+     }
+    }
+   }
+  },
+  {
+   "id": "guest-0-4",
+   "name": "guest-0-4",
+   "transform_3d": {
+    "position": [
+     -2.6,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/awake-child-wave.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/woken.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "Guest",
+     "properties": {
+      "rank": 0,
+      "dim": 1.0,
+      "from": 17.1,
+      "to": 99,
+      "faced": true
+     }
+    }
+   }
+  },
+  {
+   "id": "guest-1",
+   "name": "guest-1",
+   "transform_3d": {
+    "position": [
+     2.6,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/shade-walk-stick.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/shade.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "Guest",
+     "properties": {
+      "rank": 1,
+      "dim": 1.0,
+      "from": 1.26,
+      "to": 6.3
+     }
+    }
+   }
+  },
+  {
+   "id": "guest-1-0",
+   "name": "guest-1-0",
+   "transform_3d": {
+    "position": [
+     2.6,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/awake-walk-stick.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/woken.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "Guest",
+     "properties": {
+      "rank": 1,
+      "dim": 1.0,
+      "from": 6.0,
+      "to": 8.8,
+      "faced": true
+     }
+    }
+   }
+  },
+  {
+   "id": "guest-1-1",
+   "name": "guest-1-1",
+   "transform_3d": {
+    "position": [
+     2.6,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/awake-shush.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/woken.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "Guest",
+     "properties": {
+      "rank": 1,
+      "dim": 1.0,
+      "from": 8.6,
+      "to": 11.7,
+      "faced": true
+     }
+    }
+   }
+  },
+  {
+   "id": "guest-1-2",
+   "name": "guest-1-2",
+   "transform_3d": {
+    "position": [
+     2.6,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/awake-walk-stick.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/woken.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "Guest",
+     "properties": {
+      "rank": 1,
+      "dim": 1.0,
+      "from": 11.5,
+      "to": 99,
+      "faced": true
+     }
+    }
+   }
+  },
+  {
+   "id": "guest-2",
+   "name": "guest-2",
+   "transform_3d": {
+    "position": [
+     -4.35,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/shade-ringer-stand.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/shade.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "Guest",
+     "properties": {
+      "rank": 2,
+      "dim": 1.0,
+      "from": 1.52,
+      "to": 6.5
+     }
+    }
+   }
+  },
+  {
+   "id": "guest-2-0",
+   "name": "guest-2-0",
+   "transform_3d": {
+    "position": [
+     -4.35,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/awake-ringer-stand.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/woken.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "Guest",
+     "properties": {
+      "rank": 2,
+      "dim": 1.0,
+      "from": 6.2,
+      "to": 99,
+      "faced": true
+     }
+    }
+   }
+  },
+  {
+   "id": "guest-3",
+   "name": "guest-3",
+   "transform_3d": {
+    "position": [
+     4.35,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/shade-child-sit.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/shade.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "Guest",
+     "properties": {
+      "rank": 3,
+      "dim": 1.0,
+      "from": 1.78,
+      "to": 6.859999999999999
+     }
+    }
+   }
+  },
+  {
+   "id": "guest-3-0",
+   "name": "guest-3-0",
+   "transform_3d": {
+    "position": [
+     4.35,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/awake-child-sit.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/woken.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "Guest",
+     "properties": {
+      "rank": 3,
+      "dim": 1.0,
+      "from": 6.56,
+      "to": 99,
+      "faced": true
+     }
+    }
+   }
+  },
+  {
+   "id": "guest-4",
+   "name": "guest-4",
+   "transform_3d": {
+    "position": [
+     -6.1,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/shade-couple.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/shade.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "Guest",
+     "properties": {
+      "rank": 4,
+      "dim": 1.0,
+      "from": 2.04,
+      "to": 6.9799999999999995
+     }
+    }
+   }
+  },
+  {
+   "id": "guest-4-0",
+   "name": "guest-4-0",
+   "transform_3d": {
+    "position": [
+     -6.1,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/awake-couple.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/woken.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "Guest",
+     "properties": {
+      "rank": 4,
+      "dim": 1.0,
+      "from": 6.68,
+      "to": 99,
+      "faced": true
+     }
+    }
+   }
+  },
+  {
+   "id": "guest-5",
+   "name": "guest-5",
+   "transform_3d": {
+    "position": [
+     6.1,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/shade-lamplighter.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/shade.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "Guest",
+     "properties": {
+      "rank": 5,
+      "dim": 1.0,
+      "from": 2.3,
+      "to": 7.1
+     }
+    }
+   }
+  },
+  {
+   "id": "guest-5-0",
+   "name": "guest-5-0",
+   "transform_3d": {
+    "position": [
+     6.1,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/awake-lamplighter.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/woken.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "Guest",
+     "properties": {
+      "rank": 5,
+      "dim": 1.0,
+      "from": 6.8,
+      "to": 99,
+      "faced": true
+     }
+    }
+   }
+  },
+  {
+   "id": "guest-6",
+   "name": "guest-6",
+   "transform_3d": {
+    "position": [
+     -7.85,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/shade-walk-hand.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/shade.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "Guest",
+     "properties": {
+      "rank": 6,
+      "dim": 1.0,
+      "from": 2.56,
+      "to": 7.22
+     }
+    }
+   }
+  },
+  {
+   "id": "guest-6-0",
+   "name": "guest-6-0",
+   "transform_3d": {
+    "position": [
+     -7.85,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/awake-walk-hand.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/woken.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "Guest",
+     "properties": {
+      "rank": 6,
+      "dim": 1.0,
+      "from": 6.92,
+      "to": 99,
+      "faced": true
+     }
+    }
+   }
+  },
+  {
+   "id": "guest-7",
+   "name": "guest-7",
+   "transform_3d": {
+    "position": [
+     7.85,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/shade-baker.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/shade.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "Guest",
+     "properties": {
+      "rank": 7,
+      "dim": 1.0,
+      "from": 2.82,
+      "to": 7.34
+     }
+    }
+   }
+  },
+  {
+   "id": "guest-7-0",
+   "name": "guest-7-0",
+   "transform_3d": {
+    "position": [
+     7.85,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/awake-baker.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/woken.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "Guest",
+     "properties": {
+      "rank": 7,
+      "dim": 1.0,
+      "from": 7.04,
+      "to": 99,
+      "faced": true
+     }
+    }
+   }
+  },
+  {
+   "id": "guest-8",
+   "name": "guest-8",
+   "transform_3d": {
+    "position": [
+     -3.5,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/shade-teacher.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/shade.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "Guest",
+     "properties": {
+      "rank": 8,
+      "dim": 0.6,
+      "from": 3.08,
+      "to": 7.46
+     }
+    }
+   }
+  },
+  {
+   "id": "guest-8-0",
+   "name": "guest-8-0",
+   "transform_3d": {
+    "position": [
+     -3.5,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/awake-teacher.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/woken.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "Guest",
+     "properties": {
+      "rank": 8,
+      "dim": 0.6,
+      "from": 7.16,
+      "to": 99,
+      "faced": true
+     }
+    }
+   }
+  },
+  {
+   "id": "guest-9",
+   "name": "guest-9",
+   "transform_3d": {
+    "position": [
+     3.5,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/shade-bucket.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/shade.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "Guest",
+     "properties": {
+      "rank": 9,
+      "dim": 0.6,
+      "from": 3.34,
+      "to": 7.58
+     }
+    }
+   }
+  },
+  {
+   "id": "guest-9-0",
+   "name": "guest-9-0",
+   "transform_3d": {
+    "position": [
+     3.5,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/awake-bucket.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/woken.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "Guest",
+     "properties": {
+      "rank": 9,
+      "dim": 0.6,
+      "from": 7.28,
+      "to": 99,
+      "faced": true
+     }
+    }
+   }
+  },
+  {
+   "id": "guest-10",
+   "name": "guest-10",
+   "transform_3d": {
+    "position": [
+     -5.25,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/shade-watcher.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/shade.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "Guest",
+     "properties": {
+      "rank": 10,
+      "dim": 0.6,
+      "from": 3.6,
+      "to": 7.7
+     }
+    }
+   }
+  },
+  {
+   "id": "guest-10-0",
+   "name": "guest-10-0",
+   "transform_3d": {
+    "position": [
+     -5.25,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/awake-watcher.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/woken.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "Guest",
+     "properties": {
+      "rank": 10,
+      "dim": 0.6,
+      "from": 7.4,
+      "to": 99,
+      "faced": true
+     }
+    }
+   }
+  },
+  {
+   "id": "guest-11",
+   "name": "guest-11",
+   "transform_3d": {
+    "position": [
+     5.25,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/shade-walk-bundle.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/shade.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "Guest",
+     "properties": {
+      "rank": 11,
+      "dim": 0.6,
+      "from": 3.86,
+      "to": 7.819999999999999
+     }
+    }
+   }
+  },
+  {
+   "id": "guest-11-0",
+   "name": "guest-11-0",
+   "transform_3d": {
+    "position": [
+     5.25,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/awake-walk-bundle.png",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/woken.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "Guest",
+     "properties": {
+      "rank": 11,
+      "dim": 0.6,
+      "from": 7.52,
+      "to": 99,
+      "faced": true
+     }
+    }
+   }
+  },
+  {
+   "id": "home-9",
+   "name": "home-9",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/palm.png#known-9",
+     "size": [
+      3.625,
+      4.25
+     ],
+     "offset": [
+      0.0,
+      2.0625
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "ComesHome",
+     "properties": {
+      "order": 0,
+      "alone": -2.8,
+      "among": -9.5
+     }
+    }
+   }
+  },
+  {
+   "id": "home-18",
+   "name": "home-18",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/palm.png#known-18",
+     "size": [
+      3.625,
+      4.25
+     ],
+     "offset": [
+      0.0,
+      2.0625
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "ComesHome",
+     "properties": {
+      "order": 1,
+      "alone": 2.8,
+      "among": 9.5
+     }
+    }
+   }
+  },
+  {
+   "id": "home-20",
+   "name": "home-20",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/palm.png#known-20",
+     "size": [
+      3.625,
+      4.25
+     ],
+     "offset": [
+      0.0,
+      2.0625
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "ComesHome",
+     "properties": {
+      "order": 2,
+      "alone": -4.55,
+      "among": -10.95
+     }
+    }
+   }
+  },
+  {
+   "id": "home-0",
+   "name": "home-0",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/palm.png#known-0",
+     "size": [
+      3.625,
+      4.25
+     ],
+     "offset": [
+      0.0,
+      2.0625
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "ComesHome",
+     "properties": {
+      "order": 3,
+      "alone": 4.55,
+      "among": 10.95
+     }
+    }
+   }
+  },
+  {
+   "id": "home-17",
+   "name": "home-17",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/palm.png#known-17",
+     "size": [
+      3.625,
+      4.25
+     ],
+     "offset": [
+      0.0,
+      2.0625
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "ComesHome",
+     "properties": {
+      "order": 4,
+      "alone": -6.3,
+      "among": -12.4
+     }
+    }
+   }
+  },
+  {
+   "id": "home-13",
+   "name": "home-13",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/palm.png#known-13",
+     "size": [
+      3.625,
+      4.25
+     ],
+     "offset": [
+      0.0,
+      2.0625
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "ComesHome",
+     "properties": {
+      "order": 5,
+      "alone": 6.3,
+      "among": 12.4
+     }
+    }
+   }
+  },
+  {
+   "id": "home-5",
+   "name": "home-5",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/palm.png#known-5",
+     "size": [
+      3.625,
+      4.25
+     ],
+     "offset": [
+      0.0,
+      2.0625
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "ComesHome",
+     "properties": {
+      "order": 6,
+      "alone": -8.05,
+      "among": -13.85
+     }
+    }
+   }
+  },
+  {
+   "id": "home-1",
+   "name": "home-1",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/palm.png#known-1",
+     "size": [
+      3.625,
+      4.25
+     ],
+     "offset": [
+      0.0,
+      2.0625
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "ComesHome",
+     "properties": {
+      "order": 7,
+      "alone": 8.05,
+      "among": 13.85
+     }
+    }
+   }
+  },
+  {
+   "id": "home-14",
+   "name": "home-14",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/palm.png#known-14",
+     "size": [
+      3.625,
+      4.25
+     ],
+     "offset": [
+      0.0,
+      2.0625
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "ComesHome",
+     "properties": {
+      "order": 8,
+      "alone": -9.8,
+      "among": -3.1
+     }
+    }
+   }
+  },
+  {
+   "id": "home-10",
+   "name": "home-10",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/palm.png#known-10",
+     "size": [
+      3.625,
+      4.25
+     ],
+     "offset": [
+      0.0,
+      2.0625
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "ComesHome",
+     "properties": {
+      "order": 9,
+      "alone": 9.8,
+      "among": 3.1
+     }
+    }
+   }
+  },
+  {
+   "id": "home-6",
+   "name": "home-6",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/palm.png#known-6",
+     "size": [
+      3.625,
+      4.25
+     ],
+     "offset": [
+      0.0,
+      2.0625
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "ComesHome",
+     "properties": {
+      "order": 10,
+      "alone": -11.55,
+      "among": -4.7
+     }
+    }
+   }
+  },
+  {
+   "id": "home-2",
+   "name": "home-2",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/palm.png#known-2",
+     "size": [
+      3.625,
+      4.25
+     ],
+     "offset": [
+      0.0,
+      2.0625
+     ],
+     "layer": 2,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "ComesHome",
+     "properties": {
+      "order": 11,
+      "alone": -3.7,
+      "among": 4.7
+     }
+    }
+   }
+  },
+  {
+   "id": "home-19",
+   "name": "home-19",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/palm.png#known-19",
+     "size": [
+      3.625,
+      4.25
+     ],
+     "offset": [
+      0.0,
+      2.0625
+     ],
+     "layer": 2,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "ComesHome",
+     "properties": {
+      "order": 12,
+      "alone": 3.7,
+      "among": -6.3
+     }
+    }
+   }
+  },
+  {
+   "id": "home-15",
+   "name": "home-15",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/palm.png#known-15",
+     "size": [
+      3.625,
+      4.25
+     ],
+     "offset": [
+      0.0,
+      2.0625
+     ],
+     "layer": 2,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "ComesHome",
+     "properties": {
+      "order": 13,
+      "alone": -5.45,
+      "among": 6.3
+     }
+    }
+   }
+  },
+  {
+   "id": "home-11",
+   "name": "home-11",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/palm.png#known-11",
+     "size": [
+      3.625,
+      4.25
+     ],
+     "offset": [
+      0.0,
+      2.0625
+     ],
+     "layer": 2,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "ComesHome",
+     "properties": {
+      "order": 14,
+      "alone": 5.45,
+      "among": -7.9
+     }
+    }
+   }
+  },
+  {
+   "id": "home-7",
+   "name": "home-7",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/palm.png#known-7",
+     "size": [
+      3.625,
+      4.25
+     ],
+     "offset": [
+      0.0,
+      2.0625
+     ],
+     "layer": 2,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "ComesHome",
+     "properties": {
+      "order": 15,
+      "alone": -7.2,
+      "among": 7.9
+     }
+    }
+   }
+  },
+  {
+   "id": "home-3",
+   "name": "home-3",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/palm.png#known-3",
+     "size": [
+      3.625,
+      4.25
+     ],
+     "offset": [
+      0.0,
+      2.0625
+     ],
+     "layer": 2,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "ComesHome",
+     "properties": {
+      "order": 16,
+      "alone": 7.2,
+      "among": -9.5
+     }
+    }
+   }
+  },
+  {
+   "id": "home-16",
+   "name": "home-16",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/palm.png#known-16",
+     "size": [
+      3.625,
+      4.25
+     ],
+     "offset": [
+      0.0,
+      2.0625
+     ],
+     "layer": 2,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "ComesHome",
+     "properties": {
+      "order": 17,
+      "alone": -8.95,
+      "among": 9.5
+     }
+    }
+   }
+  },
+  {
+   "id": "home-12",
+   "name": "home-12",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/palm.png#known-12",
+     "size": [
+      3.625,
+      4.25
+     ],
+     "offset": [
+      0.0,
+      2.0625
+     ],
+     "layer": 2,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "ComesHome",
+     "properties": {
+      "order": 18,
+      "alone": 8.95,
+      "among": -11.1
+     }
+    }
+   }
+  },
+  {
+   "id": "home-8",
+   "name": "home-8",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/palm.png#known-8",
+     "size": [
+      3.625,
+      4.25
+     ],
+     "offset": [
+      0.0,
+      2.0625
+     ],
+     "layer": 2,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "ComesHome",
+     "properties": {
+      "order": 19,
+      "alone": -10.7,
+      "among": 11.1
+     }
+    }
+   }
+  },
+  {
+   "id": "home-4",
+   "name": "home-4",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/palm.png#known-4",
+     "size": [
+      3.625,
+      4.25
+     ],
+     "offset": [
+      0.0,
+      2.0625
+     ],
+     "layer": 2,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/ending.decay",
+     "script": "ComesHome",
+     "properties": {
+      "order": 20,
+      "alone": 10.7,
+      "among": -12.7
+     }
+    }
+   }
+  }
+ ]
+}

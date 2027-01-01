@@ -2,8 +2,8 @@
 screen and the end. All but the map are the road at night, and whoever is on it."""
 
 import art
-from alive import at_rest
 from areas import LOOK, edges_dark, mountain, sky, world
+from endings import after, last_night
 from levels import CELL, GIFTS, HEARTHS, KEEPSAKES, LAST
 from scenes import CREAM, EMBER_TEXT, PALE, PX, TEXT, WARM, bindings, button, camera, clips, light, panel, picture, scene, script, slider, sprite, thing, words
 
@@ -92,13 +92,15 @@ STARTS = (
     ("THE WHITE", "under", (116.0, 8, "under", 0), 9, 30, 7, 8),
     ("THE LAST CLIMB", "peak", 0, 9, 30, 7, 8),
     ("NEAR THE LAST HEARTH", "peak", 3, 9, 30, 7, 8),
+    ("THERE, AND SOME COME HOME", "peak", 3, 9, 30, 7, 8),
+    ("THERE, AND ALL COME HOME", "peak", 3, 9, 30, 7, 8),
 )
 
 
 def workshop(levels):
     """Behind the title, for whoever makes the game: see `workshop.decay`."""
     by = {a.slug: a for a in levels}
-    assert len(STARTS) <= 24, "the third column is what the hare can do"
+    assert len(STARTS) <= 26, "the third column is what the hare can do"
     out = [panel("back-panel", 2.7, 1.8), words("heading", "THE WORKSHOP", 0.09, 0, 0.78, EMBER_TEXT), words("workshop-note", "START FROM ANYWHERE. IT BEGINS A NEW SAVE.", 0.045, 0, 0.67, PALE)]
     for i, (name, slug, at, gifts, hearts, hearths, warmed) in enumerate(STARTS):
         area = rest = by[slug]
@@ -109,10 +111,10 @@ def workshop(levels):
             fire = at
             x, y = area.braziers[at]
         there = rest.braziers[fire]
-        b = button(f"start-{i}", name, 0.76, 0.092, -0.82 + 0.8 * (i // 12), 0.53 - 0.107 * (i % 12), 0.042, first=i == 0)
+        b = button(f"start-{i}", name, 0.76, 0.092, -0.82 + 0.8 * (i // 13), 0.53 - 0.107 * (i % 13), 0.042, first=i == 0)
         ground = lambda y: round(int(y) + 0.43, 2)  # noqa: E731
         b[0]["components"].update(script("workshop", "StartFrom", area=area.number, x=x, y=ground(y), rest_area=rest.number, rest_x=there[0], rest_y=ground(there[1]),
-                                         gifts=gifts, hearts=hearts, hearths=hearths, warmed=warmed, woken=gifts > 0, whole=name == "THE WHITE", answered=name == "SOMETHING GOES BY"))
+                                         gifts=gifts, hearts=hearts, hearths=hearths, warmed=warmed, woken=gifts > 0, whole=name == "THE WHITE", home={"SOME": 1, "ALL": 2}.get(name.split()[2], 0) if name.startswith("THERE") else 0, answered=name == "SOMETHING GOES BY"))
         out.append(b)
     for i, kind in enumerate(GIFTS):
         out.append(button(f"gift-{i}", kind.upper(), 0.36, 0.12, 0.61 + 0.4 * (i % 2), 0.5 - 0.145 * (i // 2), 0.045))
@@ -120,16 +122,10 @@ def workshop(levels):
     return page("Workshop", "Bench", *out, source="workshop", starts=len(STARTS))
 
 
-def ending(levels):
-    """It has lain down by the fire. It fills the sky, and it is asleep."""
-    fire = thing("end-hearth", {**sprite("hearth.png#lit-0", 4, 4, 3), **clips("lit", lit=([f"lit-{k}" for k in range(4)], 0.1)), **light(WARM, 2.4, 11, 0, 2)}, 13.4, 3.92)
-    return page("Every hearth", "Ending", words("heading", "EVERY HEARTH IS LIT", 0.13, 0, 0.86, EMBER_TEXT),
-                [words(f"tale-{i}", line, 0.058, 0, 0.715 - i * 0.072, CREAM) for i, line in enumerate((
-                    "IT NEVER HATED THE FIRES. IT WAS COLD.", "IT HAD COME ALL THAT WAY TO SIT BY ONE.", "NOW IT SLEEPS, WITH ITS BACK TO THE WIND,", "AND THE HARE SLEEPS IN THE LEE OF IT."))],
-                words("tally", "", 0.05, 0, 0.4, PALE), words("tally-hurts", "", 0.05, 0, 0.34, PALE),
-                button("title", "THE END", 0.6, 0.14, 0, -0.86, 0.07, first=True),
-                at_rest(7.6, 1.9, 0.4, "Sleeps", size=0.4, layer=-8), fire, little_hare(10.7, asleep=True), lamp_at(1.2, True), lamp_at(18.8, True), hills=False,
-                hearts_in_all=sum(len(a.hearts) for a in levels), keepsakes_in_all=len(KEEPSAKES))
+def endings(levels):
+    """One for each way it can end, and the hall before all of them."""
+    of = lambda homes: after(homes, page, sum(len(a.hearts) for a in levels), len(KEEPSAKES), little_hare, lamp_at, button)  # noqa: E731
+    return {"last-night": last_night(), "ending": of(1), "ending-some": of(2), "ending-all": of(3)}
 
 
 # --- The map --------------------------------------------------------------
@@ -209,7 +205,7 @@ def middle_of(area, way):
 
 
 def all_pages(levels):
-    return {"title": title(), "map": map_page(levels), "settings": settings(), "pause": pause(), "ending": ending(levels), "workshop": workshop(levels)}
+    return {"title": title(), "map": map_page(levels), "settings": settings(), "pause": pause(), **endings(levels), "workshop": workshop(levels)}
 
 
 __all__ = ["LAST", "LOOK", "all_pages", "bindings"]

@@ -644,6 +644,9 @@ script Hearth {
             Keeping.on(World.find("vigil")).begin();
         } else if !this.lit || this.last && !this.over {
             light_up();
+        } else if this.last && how_it_ends() > Save.number("ended", 1.0) {
+            Run.home = true;
+            blaze();
         }
         rest_at(p.x, p.y - 0.06);
     }

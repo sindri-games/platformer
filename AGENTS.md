@@ -136,6 +136,9 @@ to be made is in `docs/music.md`, one prompt for each track.
   where they go from the wrist out by `put`, and whatever it does is only where the wrist is, how it is
   turned and how far the fingers are apart and shut. Who they are is
   `tools/people.py` and `art/hand/`, which has the same places: change both together. `tests/the_white.rs` plays it through.
+- **There are three endings**, and the game never says so, nor how many people there are still to find:
+  `assets/scripts/ending.decay` and `tools/endings.py`. None of it is to be seen in anything public: not in
+  the trailer, the README, or the page about the game.
 - Between two kinds of place there is a stretch that is neither, laid across the
   border: `meets` in `levels/`, said on both sides. It goes from all of one to all
   of the other, half and half at the way through, in one pattern. A way up or

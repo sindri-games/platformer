@@ -188,6 +188,8 @@ script Hud {
     }
 
     fn go_home(dt: number) {
+        // Up to it again, with more to come home to: the rest of it has been seen.
+        if Save.flag("over", false) { this.home_for = max(this.home_for, SEEN_OUT); }
         this.home_for += dt;
         // It may be seen out, or not.
         if this.home_for > 3.0 && this.home_for < SEEN_OUT && (Action.pressed("jump") || Action.pressed("back")) { this.home_for = SEEN_OUT; }
@@ -196,7 +198,9 @@ script Hud {
             keep_time();
             Save.set_flag("over", true);
             Scene.unload(area_scene(this.area));
-            Scene.restart("ending.scene");
+            Save.set_number("ended", how_it_ends());
+            hush();
+            Scene.restart("last-night.scene");
         }
     }
 

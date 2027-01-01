@@ -142,14 +142,6 @@ be made deeper is in [bigger.md](bigger.md). Take a thing out of here once it is
   too high. Perhaps, later, going out as the flame on purpose, from a fire. Neither
   of these two is decided.
 
-## How it ends
-
-- Three endings. What they might be: the last fire is lit, and it goes on snowing; or the
-  hare has been under the mountain, and those it could name come home; or it went with every
-  keepsake, and they all do.
-- Near the end, the fire scene in Hearthwick once more, with every fire lit, and
-  nobody blows it out.
-
 ## Things that are not right yet
 
 - The title shows its buttons for a frame under the loading picture.

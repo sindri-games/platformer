@@ -1,0 +1,254 @@
+// How it ends. There are three of them, and it is never said which, or that
+// there are more:
+//
+//   1  The last fire is lit. Those who are remembered come to it once more,
+//      and go; and it goes on snowing.
+//   2  Everybody in the hand under the mountain has been somebody again. They
+//      come home.
+//   3  And every keepsake has been found. Nobody goes, and it is morning.
+//
+// Before the last page comes the hall in Hearthwick, as it was on the night
+// they blew out the fire (`vigil.decay`): the same people, and the same finger
+// to the same lips. They bend down to it. And then they do not.
+//
+// Saved: `over` when one has been seen, and `ended`, which one. If there is
+// more to come home to since, the last hearth can be gone up to again.
+state Night {
+    var since: number = 0.0;
+    var ends: number = 1.0;
+}
+
+shared fn how_it_ends() -> number {
+    if !Save.flag("known_white", false) { return 1.0; }
+    if keepsakes_kept() < 16.0 { return 2.0; }
+    return 3.0;
+}
+
+// When they all bend down to it, and when it is plain that they will not.
+const BEND_AT: number = 9.4;
+const SPARED_AT: number = 11.8;
+// When the door is opened, if anybody is to come in at it.
+const DOOR_AT: number = 13.6;
+const GETS_LIGHT_AT: number = 18.0;
+
+fn bent(t: number) -> number {
+    let down = clamp((t - BEND_AT) / 1.1, 0.0, 1.0);
+    let up = clamp((t - SPARED_AT + 0.3) / 0.9, 0.0, 1.0);
+    return smooth(down) * (1.0 - smooth(up));
+}
+
+fn smooth(t: number) -> number { return t * t * (3.0 - 2.0 * t); }
+
+// How light it has got outside, from nought to one.
+fn morning(t: number) -> number {
+    if Night.ends < 3.0 { return 0.0; }
+    return smooth(clamp((t - GETS_LIGHT_AT) / 8.0, 0.0, 1.0));
+}
+
+script LastNight {
+    var lasts: number = 27.0;
+    var left_at: number = -1.0;
+    var flare: number = 0.0;
+    var dark: number = 0.0;
+    var view: number = 12.5;
+
+    fn start() {
+        Run.home = false;
+        Run.shake = 0.0;
+        Night.since = 0.0;
+        Night.ends = Save.number("ended", 1.0);
+        if Night.ends > 1.0 { this.lasts = 29.0; }
+        if Night.ends > 2.0 { this.lasts = 32.0; }
+        World.set_active(World.find("round-dog"), Save.flag("warmed_dog", false));
+        play_song(5.0);
+    }
+
+    fn at(when: number, dt: number) -> bool { return Night.since >= when && Night.since - dt < when; }
+
+    fn update(dt: number) {
+        frame_page();
+        Night.since += dt;
+        let t = Night.since;
+        Run.clock += dt;
+        sounds(dt);
+        looks(t, dt);
+        // It can be left, like the one before it.
+        if this.left_at < 0.0 && (t > this.lasts || t > 1.5 && (Action.pressed("jump") || Action.pressed("back"))) { this.left_at = t; }
+        var dim: number = clamp(1.0 - (t - 0.3) * 0.6, 0.0, 1.0);
+        if this.left_at >= 0.0 { dim = max(dim, clamp((t - this.left_at) * 0.7, 0.0, 1.0)); }
+        World.find("over-all").ui_image.tint.a = dim;
+        if this.left_at < 0.0 || t < this.left_at + 1.7 { return; }
+        if Night.ends > 2.0 { Scene.restart("ending-all.scene"); } else if Night.ends > 1.0 { Scene.restart("ending-some.scene"); } else { Scene.restart("ending.scene"); }
+    }
+
+    fn sounds(dt: number) {
+        // As it was, up to there.
+        if at(6.6, dt) {
+            hush();
+            Audio.play("audio/known.wav", 0.3);
+        }
+        if at(8.4, dt) { Audio.play("audio/shh.wav", 0.7); }
+        if at(BEND_AT, dt) { Audio.play("audio/breath.wav", 0.4); }
+        if at(SPARED_AT, dt) {
+            this.flare = 1.0;
+            Audio.play("audio/hearth.wav", 0.7);
+            Effects.emit(World.find("fire"), 90.0);
+            play_song(9.0);
+        }
+        if Night.ends > 1.0 {
+            if at(DOOR_AT, dt) { Audio.play("audio/hinge.wav", 0.5); }
+            // Somebody is stamping the snow off.
+            for i in 0..9 { if at(DOOR_AT + 0.7 + i * 0.47, dt) { Audio.play("audio/step-wood-" + (i % 2.0).fixed(0) + ".wav", 0.3 - i * 0.02); } }
+        }
+        if Night.ends > 2.0 && at(GETS_LIGHT_AT + 2.0, dt) { Audio.play("audio/known.wav", 0.5); }
+    }
+
+    fn looks(t: number, dt: number) {
+        let light = morning(t);
+        let fire = World.find("fire");
+        this.flare = max(0.0, this.flare - dt * 0.25);
+        // It goes down, with all of them over it.
+        fire.light2d.intensity = 2.2 - bent(t) * 1.5 + this.flare * 2.4 + sin(t * 8.0) * 0.12 - light * 0.6;
+        fire.light2d.radius = 13.0 + this.flare * 9.0;
+        var to: number = clamp((t - 0.8) * 0.2, 0.0, 0.9);
+        if t > SPARED_AT { to = 0.5; }
+        if Night.ends < 2.0 && t > 19.0 { to = 0.8; }
+        to *= 1.0 - light;
+        this.dark = lerp(this.dark, to, 1.0 - exp(-1.4 * dt));
+        let night = World.find("night");
+        night.sprite.tint.a = this.dark;
+        night.sprite.shader_params.w = 9.0 - bent(t) * 4.5 + this.flare * 5.0;
+        for i in 0..3 {
+            let pane = World.find("morning-" + i.fixed(0));
+            pane.sprite.tint.a = light * 0.6;
+            pane.light2d.intensity = light * 2.8;
+        }
+        hare(t, dt);
+        // As it was that night, and then back from it to have them all in.
+        var wide: number = 12.5;
+        if t > 4.5 { wide = 10.5; }
+        if t > 7.6 { wide = 9.0; }
+        if t > SPARED_AT + 1.0 { wide = 12.5; }
+        if Night.ends > 2.0 && t > DOOR_AT + 1.0 { wide = 16.0; }
+        if Night.ends < 2.0 && t > 19.5 { wide = 9.5; }
+        this.view = lerp(this.view, wide, 1.0 - exp(-0.9 * dt));
+        let camera = World.find("Camera");
+        Camera.orthographic_size(camera, this.view);
+        camera.transform.position.y = this.view * 0.5 - 1.3;
+    }
+
+    fn hare(t: number, dt: number) {
+        let it = World.find("round-hare");
+        if at(BEND_AT + 0.4, dt) { Animation.play(it, "puff"); }
+        if at(SPARED_AT + 0.2, dt) { Animation.play(it, "proud"); }
+        if at(SPARED_AT + 2.4, dt) { Animation.play(it, "idle"); }
+        if Night.ends < 2.0 && at(22.0, dt) { Animation.play(it, "doze"); }
+        if at(SPARED_AT + 0.4, dt) { Animation.play(World.find("round-dog"), "look"); }
+        if Night.ends < 3.0 && at(20.0, dt) { Animation.play(World.find("round-dog"), "sleep"); }
+    }
+}
+
+// Whoever used to be here: one of them, and one way of standing, from when until
+// when. They are a memory first, and then somebody.
+script Guest {
+    @export let rank: number = 0.0;
+    @export let from: number = 0.0;
+    @export let to: number = 0.0;
+    @export let faced: bool = false;
+    // Further back, and harder to make out.
+    @export let dim: number = 1.0;
+    var home: Vec2 = Vec2(0.0, 0.0);
+    var way: number = 1.0;
+
+    fn start() {
+        this.home = Vec2(this.transform.position.x, this.transform.position.y);
+        this.way = this.transform.scale.x;
+    }
+
+    // The one who came first goes last, and waves.
+    fn goes_at() -> number {
+        if Night.ends > 2.0 { return 999.0; }
+        if Night.ends > 1.0 { return 17.2 - this.rank * 0.24; }
+        if this.rank == 0.0 { return 21.0; }
+        return 19.4 - this.rank * 0.42;
+    }
+
+    fn update(dt: number) {
+        let t = Night.since;
+        var much: number = min(clamp((t - this.from) * 1.8, 0.0, 1.0), clamp((this.to - t) * 1.8, 0.0, 1.0));
+        much = min(much, clamp((goes_at() - t) * 0.8, 0.0, 1.0));
+        var x: number = this.home.x;
+        var bob: number = sin(t * 2.1 + this.rank * 1.7) * 0.012;
+        if !this.faced {
+            // In from the dark, one step after another.
+            let left = clamp(1.0 - (t - this.from) * 0.55, 0.0, 1.0);
+            x -= this.way * left * 1.8;
+            bob = abs(sin(t * 7.0 + this.rank)) * 0.07 * min(1.0, left * 4.0);
+        }
+        let leans = bent(t);
+        this.transform.position.x = x + this.way * leans * 0.22;
+        this.transform.position.y = this.home.y + bob;
+        this.transform.rotation_z = -this.way * leans * 0.13;
+        if !this.faced {
+            this.sprite.shader_params.x = 0.0;
+            this.sprite.shader_params.y = 1.0;
+            this.sprite.shader_params.w = much * this.dim;
+            return;
+        }
+        this.sprite.shader_params.x = 0.0;
+        this.sprite.shader_params.y = (8.5 + morning(t) * 12.0) * this.dim;
+        this.sprite.shader_params.z = 1.0 - leans * 0.45;
+        this.sprite.shader_params.w = much;
+    }
+}
+
+// And one of those who were under the mountain. They come in out of the snow,
+// by both the doors, and find themselves somewhere to stand.
+script ComesHome {
+    // Which of them it is to come in, and where it goes: with only them there,
+    // or with everybody.
+    @export let order: number = 0.0;
+    @export let alone: number = 0.0;
+    @export let among: number = 0.0;
+    var to: number = 0.0;
+    var came: number = 0.0;
+
+    fn start() {
+        this.to = this.alone;
+        if Night.ends > 2.0 { this.to = this.among; }
+        this.came = DOOR_AT + 0.5 + this.order * 0.24;
+        if Night.ends < 2.0 { World.set_active(this.entity, false); }
+    }
+
+    fn update(dt: number) {
+        let side = sign(this.to);
+        let t = Night.since - this.came;
+        // Slower, the nearer it gets to it.
+        let gone = 1.0 - clamp(t / 4.2, 0.0, 1.0);
+        let left = gone * gone * 13.0;
+        this.transform.position.x = this.to + side * left;
+        this.transform.position.y = abs(sin(t * 6.4 + this.order)) * 0.08 * min(1.0, left) + sin(t * 1.9 + this.order) * 0.01;
+        this.transform.scale.x = -side;
+        this.sprite.tint.a = clamp(t * 2.0, 0.0, 1.0);
+    }
+}
+
+// The last page: what it took.
+script Ending {
+    @export let hearts_in_all: number = 0.0;
+    @export let keepsakes_in_all: number = 0.0;
+
+    fn start() {
+        Run.dozes = false;
+        play_song(9.0);
+        let hearts = Save.number("hearts", 0.0).fixed(0) + " OF " + this.hearts_in_all.fixed(0) + " HEARTS   ";
+        let kept = keepsakes_kept().fixed(0) + " OF " + this.keepsakes_in_all.fixed(0) + " KEEPSAKES   ";
+        Ui.set_text(World.find("tally"), hearts + kept + clock_words(Save.number("time", 0.0)));
+        Ui.set_text(World.find("tally-hurts"), "HIT " + Save.number("hurts", 0.0).fixed(0) + " TIMES, BURNT OUT " + Save.number("falls", 0.0).fixed(0));
+    }
+
+    fn update(dt: number) {
+        frame_page();
+        if chosen("title") || Action.pressed("back") { Scene.restart("title.scene"); }
+    }
+}

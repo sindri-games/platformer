@@ -40,6 +40,7 @@
 //   been_A                        an area whose name has been shown
 //   woken, called                 the mountain has got up; has come and lain down
 //   time, falls, hurts, over      over: the last hearth has been lit
+//   ended                         which of the three endings that was: `ending.decay`
 //   volume_music, volume_effects  0 to 1
 //   reduced_motion                no shaking
 //   one_world                     saved since there was only the one game
@@ -382,31 +383,5 @@ script Pause {
             Scene.unload(area);
             Scene.restart("title.scene");
         }
-    }
-}
-
-// Every hearth lit: what it took.
-script Ending {
-    @export let hearts_in_all: number = 0.0;
-    @export let keepsakes_in_all: number = 0.0;
-
-    fn start() {
-        Run.dozes = false;
-        play_song(9.0);
-        if Viewport.aspect < 1.0 {
-            Ui.set_text(World.find("heading"), "ALL ARE LIT");
-            let lines = ["IT NEVER HATED THE FIRES.", "IT WAS COLD, AND IT CAME ALL", "THAT WAY TO SIT BY ONE. IT SLEEPS,", "AND THE HARE IN THE LEE OF IT."];
-            for i in 0..4 { Ui.set_text(World.find("tale-" + i.fixed(0)), lines[i]); }
-            World.find("Camera").transform.position.x += 1.6;
-        }
-        let hearts = Save.number("hearts", 0.0).fixed(0) + " OF " + this.hearts_in_all.fixed(0) + " HEARTS   ";
-        let kept = keepsakes_kept().fixed(0) + " OF " + this.keepsakes_in_all.fixed(0) + " KEEPSAKES   ";
-        Ui.set_text(World.find("tally"), hearts + kept + clock_words(Save.number("time", 0.0)));
-        Ui.set_text(World.find("tally-hurts"), "HIT " + Save.number("hurts", 0.0).fixed(0) + " TIMES, BURNT OUT " + Save.number("falls", 0.0).fixed(0));
-    }
-
-    fn update(dt: number) {
-        frame_page();
-        if chosen("title") || Action.pressed("back") { Scene.restart("title.scene"); }
     }
 }

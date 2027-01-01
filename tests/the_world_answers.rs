@@ -107,7 +107,8 @@ fn the_end_is_seen_out_and_can_be_left() {
         }
         assert!(watched > least, "{watched}");
         run.wait(1.0);
-        assert_eq!(run.scene(), "ending.scene");
+        // What comes after it is in `how_it_ends.rs`.
+        assert_eq!(run.scene(), "last-night.scene");
         assert!(run.flag("over"));
     }
 }
