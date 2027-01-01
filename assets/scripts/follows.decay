@@ -1,0 +1,103 @@
+// Somebody comes along the lamp road, behind the hare. They are never seen to: there
+// are only their feet in the snow, and what becomes of the lamps.
+
+// How far behind they keep, and how near they come to a hare that stands still.
+const BEHIND: number = 4.6;
+const CLOSE: number = 1.5;
+
+// The prints are `mark-0` and on, each where a foot will be put, and the last two under
+// the lamp that goes out. `mark-ahead-0` and the one after are under the next lamp.
+script Follows {
+    @export let many: number = 0.0;
+    var next: number = 0.0;
+    var wait: number = 0.0;
+    var over: bool = false;
+    var ahead: bool = false;
+
+    fn start() {
+        this.over = Save.flag("lamp_failed", false);
+        this.ahead = Save.flag("lamp_ahead", false);
+    }
+
+    fn update(dt: number) {
+        if !this.ahead && Save.flag("lamp_ahead", false) {
+            this.ahead = true;
+            for i in 0..2 { World.find("mark-ahead-" + i.fixed(0)).sprite.tint.a = 1.0; }
+        }
+        this.wait -= dt;
+        if this.over || this.next >= this.many || this.wait > 0.0 { return; }
+        // Not while it is looked at.
+        if Run.facing < 0.0 || Run.out || Small.asleep || Ashes.flame { return; }
+        var keeps: number = BEHIND;
+        if abs(Run.vx) < 0.5 { keeps = CLOSE; }
+        let mark = World.find("mark-" + this.next.fixed(0));
+        let late = Run.x - keeps - mark.transform.position.x;
+        if late < 0.0 || abs(Run.y - mark.transform.position.y) > 5.0 { return; }
+        // Whoever comes by from somewhere else is not run after all the way.
+        if late > 9.0 {
+            this.next += 1.0;
+            return;
+        }
+        mark.sprite.tint.a = 1.0;
+        Effects.emit(mark, 4.0);
+        let foot = (this.next - floor(this.next / 2.0) * 2.0).fixed(0);
+        Audio.play("audio/crunch-" + foot + ".wav", 0.16);
+        this.next += 1.0;
+        // It hurries, if it has to, and comes the last of the way slowly.
+        this.wait = 0.42;
+        if late > 0.6 { this.wait = 0.1; }
+    }
+}
+
+// What comes up out of the gorge after it, as far as the edge, once. Turned round to,
+// there is nobody there.
+const LOOKS_FROM: number = 2.5;
+const LOOKS_TO: number = 10.5;
+script Peeks {
+    @export let edge: number = 0.0;
+    @export let floor_y: number = 0.0;
+    var up: number = 0.0;
+    var done: bool = false;
+    var fades: number = 0.0;
+
+    fn start() {
+        // Once they are all somebody again there is nobody left to.
+        this.done = Save.flag("looked_after", false) || Save.flag("known_white", false);
+        put();
+    }
+
+    fn put() {
+        // Up off the ground, as a shadow gets longer.
+        this.transform.scale.y = this.up * this.up * (3.0 - 2.0 * this.up);
+        this.sprite.tint.a = min(1.0, this.up * 3.0);
+    }
+
+    fn update(dt: number) {
+        if this.done {
+            if this.up > 0.0 {
+                this.up = max(0.0, this.up - dt / 0.16);
+                put();
+            }
+            return;
+        }
+        let off = Run.x - this.edge;
+        let there = off > LOOKS_FROM && off < LOOKS_TO && Run.y > this.floor_y && Run.y < this.floor_y + 14.0;
+        let seen = Run.facing < 0.0 || Run.out || Small.asleep || Ashes.flame;
+        if there && !seen {
+            if this.up == 0.0 { Audio.play("audio/breath.wav", 0.16); }
+            this.up = min(1.0, this.up + dt / 1.5);
+            put();
+            return;
+        }
+        if this.up <= 0.0 { return; }
+        // It has only been once, if there was anything of it to be seen.
+        if this.up > 0.6 {
+            this.done = true;
+            Save.set_flag("looked_after", true);
+            for i in 0..2 { World.find("mark-edge-" + i.fixed(0)).sprite.tint.a = 1.0; }
+        }
+        if seen { Audio.play("audio/indrawn.wav", 0.3); }
+        this.up = max(0.0, this.up - dt / 0.16);
+        put();
+    }
+}

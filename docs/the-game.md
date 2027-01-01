@@ -143,6 +143,13 @@ What stands behind them when they have gone is somebody nobody remembers. A flar
 is enough to know one of them again, once it has reached and has nothing left. The
 tall one wants the last of the coals, and bends down to them to get it.
 
+Somebody comes along the Lamp Road behind the hare, the first time. There are only their feet
+in the snow, one after the other, and they stop when it turns round; if it stands still, they
+come closer. They go as far as a lamp, and when the hare has its back to it that lamp goes out.
+Then the next one is lit, and nobody has been there, but for two feet in the snow. Later, past
+the bridge, one of them stands and looks after the hare over the edge it has just climbed.
+Turned round to, there is nobody.
+
 Before it gets up the mountain comes nearer. On the Lamp Road and in Hearthwick, three
 times each, there is one step that is felt and shakes down what is loose, and then
 there is more of it than there was. It is not to be seen from Still Water, where
