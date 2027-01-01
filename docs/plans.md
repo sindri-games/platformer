@@ -84,8 +84,7 @@ is to be fought in [enemies.md](enemies.md). Take a thing out of here once it is
   - *Doors of it.* Bowls that have to be fed three times: a way to spend it, and the way on.
   - *What is found* is the mountain's own ember, still going. With it the lantern fills by
     itself, slowly, anywhere. What the mountain does about that is for the ending.
-  - *Built*, all of the above. Not yet: crusts that only a throw melts, and small ones that
-    come for the light and are glad of it. Until then it is clinkers who live there.
+  - *Built*, all of the above. Not yet: crusts that only a throw melts.
 - **The Harbour**, and the people by the sea. Down the cliffs behind the Keeper's House,
   through the frozen gate that is seen in the first minute of the game: for the great flare.
   - *One light, and it is cold.* The lamp at the end of the mole still goes round, though

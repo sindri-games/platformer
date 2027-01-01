@@ -93,7 +93,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 |---|---|---|---|---|---|
 | ash-11 | 28×176 | 4 × 1: fall-0 to 3 | frames | Cold Works | **by hand**  |
 | ash-22 | 28×352 | 4 × 1: fall-0 to 3 | frames | Cold Works | **by hand**  |
-| bellows | 38×26 | 5 × 1: rest-0, draw-0 to 1, blow-0 to 1 | frames | Cold Works | **by hand**  |
+| bear | 184×132 | 11 × 2: sleep-0 to 1, walk-0 to 3, rear-0, swipe-0 to 1, roar-0 to 1, reel-0, open-walk-0 to 3, open-rear-0, open-swipe-0 to 1, open-roar-0 to 1, open-reel-0 | frames | The Last Hearth |  |
 | belt | 64×10 | 4 × 1: go-0 to 3 | frames | Cold Works | **by hand**  |
 | black-drips | 32×30 | 6 × 1: still-0 to 5 | frames | Lamp Road |  |
 | black-lamp | 24×34 | 6 × 1: still-0 to 5 | frames | Lamp Road |  |
@@ -104,9 +104,9 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | brazier | 24×40 | 5 × 1: cold, lit-0 to 3 | frames | First Frost, The Crossing, Glass Hollow, Long Drip, 17 more | **by hand**  |
 | bridge-board | 28×32 | 2 × 1: board, rope | frames | The Gorge | **by hand**  |
 | bridge-hand | 56×56 | 2 × 1: fist, open | frames | The Gorge | **by hand**  |
+| bulge | 48×72 | 7 × 1: hang-0 to 3, swell-0 to 1, fall-0 | frames | Hearthwick |  |
 | cat | 30×22 | 6 × 1: wash-0 to 1, creep-0 to 1, crouch-0, pounce-0 | frames | Hearthwick | **by hand**  |
 | cinder | 12×14 | 6 × 1: burn-0 to 5 | frames | First Frost, The Crossing, Glass Hollow, Long Drip, 13 more | **by hand**  |
-| clinker | 30×20 | 9 × 1: walk-0 to 3, ring-0, rush-0 to 1, over-0 to 1 | frames | Cold Works, The Core | **by hand**  |
 | coal | 20×20 | 4 × 1: burn-0 to 3 | frames | Glass Hollow, Long Drip, The Last Hearth, Lamp Road | **by hand**  |
 | coal-pile | 60×32 | 3 × 1: dead, lit-0 to 1 | frames | Cold Works | **by hand**  |
 | cold-hare | 32×32 | 23 × 1: idle-0 to 3, run-0 to 7, jump, hang, fall, land, dash, cling, proud, puff, doze-0 to 1, flare | size | every area | **by hand** the hare, when it has gone out: pose for pose the same |
@@ -121,20 +121,23 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | eye-lids | 96×64 | 6 × 1: lid-0 to 5 | size | The Crossing, The Last Hearth, The Long Watch, Still Water, the ending page, the ending-all page, the ending-some page | six frames, from shut to open, of the left one: the other is it turned round |
 | finch | 26×22 | 7 × 1: sit, peck, doze, fly-0 to 3 | frames | The Crossing, Glass Hollow, Long Drip, Icebound Mill, 4 more | **by hand**  |
 | flare | 40×40 | 4 × 1: burn-0 to 3 | frames | every area | **by hand**  |
+| folded | 128×112 | 9 × 1: lean-0 to 1, unfold-0 to 2, slash-0 to 1, stuck-0 to 1 | frames | Cold Works, Hearthwick, Schoolhouse, The Core, 1 more |  |
 | forgotten | 96×96 | 10 × 1: stand-0 to 2, draw-0 to 1, reach-0 to 1, spent-0 to 1, fall-0 | frames | The Crossing, Glass Hollow, Long Drip, Cold Works, 3 more |  |
 | forgotten-arm | 48×192 | 2 × 1: over-0, down-0 | frames | The Crossing, Glass Hollow, Long Drip, Cold Works, 2 more |  |
 | forgotten-tall | 192×176 | 6 × 1: loom-0 to 1, bow-0 to 1, blow-0, hurt-0 | frames | The Crossing, Glass Hollow, Long Drip, Cold Works, 2 more |  |
+| fox | 80×52 | 12 × 1: trot-0 to 3, crouch-0 to 1, leap-0, tail-0 to 1, burst-0, sit-0 to 1 | frames | First Frost |  |
 | frostling | 22×20 | 4 × 1: walk-0 to 3 | frames | First Frost, The Crossing, Glass Hollow, Cold Works, 2 more | **by hand**  |
 | giant-hand | 128×96 | 4 × 1: feels, fist, flat, open | frames | Long Drip | **by hand**  |
 | giant-head | 224×208 | 6 × 1: shut, looks-0 to 2, winces, sleeps | frames | Long Drip | **by hand**  |
 | gifts | 24×24 | 4 × 1: dash, claws, spark, coat | frames | First Frost, Long Drip, Cold Works, Undercroft | **by hand**  |
 | goat | 40×34 | 6 × 1: stand-0, paw-0 to 1, charge-0 to 1, skid-0 | frames | The Last Hearth | **by hand**  |
+| goo | 36×22 | 8 × 1: fly-0 to 1, lie-0 to 3, dry-0 to 1 | frames | The Crossing, Cold Works, Icebound Mill, The Last Hearth |  |
 | great-bloom | 96×96 | 5 × 1: look-0 to 4 | frames | Buried Wood | **by hand**  |
 | grown-bloom | 40×48 | 4 × 1: open-0 to 3 | frames | Buried Wood | **by hand**  |
 | grown-fern | 40×48 | 4 × 1: open-0 to 3 | frames | Buried Wood | **by hand**  |
 | grown-reed | 40×48 | 4 × 1: open-0 to 3 | frames | Buried Wood | **by hand**  |
 | grown-star | 40×48 | 4 × 1: open-0 to 3 | frames | Buried Wood | **by hand**  |
-| hands | 96×60 | 10 × 1: wait-0 to 3, reach-0 to 1, hold-0 to 1, spent-0 to 1 | frames | Undercroft |  |
+| hands | 96×60 | 10 × 1: wait-0 to 3, reach-0 to 1, hold-0 to 1, spent-0 to 1 | frames | Cold Works, Undercroft |  |
 | hanger | 16×26 | 2 × 1: hang-0, wake-0 | frames | Glass Hollow, Long Drip | **by hand**  |
 | harbour-lamp | 64×64 | 5 × 1: cold, warm-0 to 3 | frames | The Harbour | **by hand**  |
 | hare | 32×32 | 23 × 3: 69 of them, named in assets/textures | size | every area | **by hand** the hare: everything about how it moves is timed to it |
@@ -150,14 +153,13 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | mole | 28×20 | 2 × 1: dig-0 to 1 | frames | every area |  |
 | moth | 12×12 | 6 × 1: cold-0 to 2, warm-0 to 2 | frames | Undercroft | **by hand**  |
 | moth-lamp | 16×40 | 2 × 1: dead, lit | frames | Undercroft | **by hand**  |
-| ooze | 56×44 | 19 × 1: lie-0 to 5, slide-0 to 3, gather-0 to 3, rise-0 to 2, spent-0 to 1 | frames | Lamp Road, Bell Wood, Still Water |  |
+| mouths | 80×60 | 6 × 1: still-0 to 1, call-0 to 2, hush-0 | frames | Cold Works |  |
+| ooze | 56×44 | 19 × 1: lie-0 to 5, slide-0 to 3, gather-0 to 3, rise-0 to 2, spent-0 to 1 | frames | First Frost, Cold Works, The Last Hearth, Lamp Road, 5 more |  |
 | owl | 34×26 | 7 × 1: sit-0, hark-0, alert-0, fly-0 to 3 | frames | Bell Wood | **by hand**  |
 | palm | 58×68 | 21 × 3: nobody-0 to 20, held-0 to 20, known-0 to 20 | frames | Under the Mountain, the ending-all page, the ending-some page, the last-night page |  |
 | patch | 16×16 | 16 × 1: cold-0 to 7, warm-0 to 7 | frames | Undercroft | **by hand**  |
 | pike | 28×52 | 3 × 1: swim-0 to 1, leap-0 | frames | Still Water | **by hand**  |
 | quilt | 128×96 | 14 × 6: 84 of them, named in assets/textures | frames | The Last Hearth, Undercroft | **by hand**  |
-| sack | 24×26 | 4 × 1: slump-0, hop-0, lit-0 to 1 | frames | Icebound Mill | **by hand**  |
-| satchel | 30×24 | 6 × 1: shut-0, rattle-0 to 1, snap-0, gape-0 to 1 | frames | Schoolhouse |  |
 | school-arm | 24×84 | 6 × 1: 0, 1, 2, 3, 4, 5 | frames | Schoolhouse |  |
 | school-bell | 56×64 | 3 × 1: tied, cold, warm | frames | Schoolhouse |  |
 | school-board | 96×64 | 7 × 1: plain, one, two, three, both, four, home | frames | Schoolhouse |  |
@@ -166,25 +168,29 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | school-reach | 64×12 | 1 × 6: 0, 1, 2, 3, 4, 5 | frames | Schoolhouse |  |
 | shred | 18×18 | 4 × 1: turn-0 to 3 | frames | Undercroft, Schoolhouse |  |
 | signal | 24×40 | 5 × 1: cold, lit-0 to 3 | frames | Bell Wood, The Long Watch | **by hand**  |
-| skates | 26×20 | 4 × 1: glide-0 to 1, dip-0, leap-0 | frames | The Crossing | **by hand**  |
 | small | 32×32 | 11 × 1: grass-0 to 2, bush, crystal-0 to 1, valve, boulder, flower-0 to 1, turf | frames | First Frost, The Crossing, Glass Hollow, Long Drip, 16 more | **by hand** each stands on the ground by itself |
 | snapper | 36×32 | 5 × 1: shut, gape, wide, snap, bloom | frames | Buried Wood | **by hand**  |
 | snow-folk | 96×96 | 9 × 1: stand-0 to 2, reach-0 to 1, sink-0 to 1, heap-0, mound-0 | frames | Lamp Road | **by hand**  |
 | snow-hare | 96×96 | 2 × 1: begun-0, made-0 | frames | Keeper's House, Lamp Road |  |
 | snow-small | 96×96 | 5 × 1: stand-0 to 1, wave-0 to 1, lean-0 | frames | The Last Hearth, Lamp Road | **by hand**  |
 | snowman | 96×96 | 20 × 3: 60 of them, named in assets/textures | frames | Lamp Road, Bell Wood, Hearthwick | **by hand**  |
-| snuffer | 26×44 | 4 × 1: hang-0, aim-0, clap-0, down-0 | frames | Lamp Road, The Harbour | **by hand**  |
 | speck-billow | 64×64 | 7 × 1: at-0 to 6 | shape | The Last Hearth, Bell Wood, The Long Watch | tinted by what lets it go |
 | speck-cloud | 24×24 | 7 × 1: at-0 to 6 | shape | every area | tinted by what lets it go |
 | speck-crumb | 6×6 | 4 × 1: bit-0 to 3 | shape | every area | tinted by what lets it go |
 | speck-shard | 8×8 | 4 × 1: bit-0 to 3 | shape | every area | tinted by what lets it go |
 | spirit | 24×28 | 4 × 1: burn-0 to 3 | frames | every area | **by hand**  |
 | stag | 152×110 | 9 × 3: stand-0, walk-0 to 3, scrape-0 to 1, charge-0 to 2, stuck-0 to 1, reel-0, open-walk-0 to 3, open-scrape-0 to 1, open-charge-0 to 2, open-stuck-0 to 1, open-reel-0, open-stand-0 to 1 | frames | Still Water |  |
+| stilt-foot | 40×16 | 1 × 1: foot-0 | frames | Cold Works |  |
+| stilt-leg | 14×96 | 1 × 1: leg-0 | frames | Cold Works |  |
+| stilts | 72×56 | 5 × 1: stride-0 to 1, looks-0, down-0 to 1 | frames | Cold Works |  |
 | stoker | 128×96 | 16 × 6: 96 of them, named in assets/textures | frames | Cold Works, The Last Hearth | **by hand**  |
 | swing-lamp | 28×34 | 2 × 1: dead, lit | frames | Long Drip, Bell Wood, Hearthwick, The Gorge | **by hand**  |
+| swollen | 88×80 | 10 × 1: waddle-0 to 3, heave-0 to 1, spit-0, full-0 to 2 | frames | Cold Works, Icebound Mill |  |
 | tendrils | 40×28 | 4 × 1: up-0 to 3 | frames | Buried Wood | **by hand**  |
 | thrown | 20×12 | 3 × 1: burn-0 to 2 | frames | every area | **by hand**  |
 | turned | 80×64 | 5 × 1: turn-0 to 2, dive-0 to 1 | frames | The Long Watch |  |
+| veil | 88×76 | 8 × 1: hang-0 to 2, fall-0 to 1, on-0 to 2 | frames | Undercroft, The Harbour |  |
+| veiled | 480×270 | 1 × 1: dark-0 | frames | Undercroft, The Harbour |  |
 | wearer | 192×176 | 9 × 4: all-stand-0 to 1, all-walk-0 to 1, all-draw-0, all-strike-0, all-spent-0, all-hurt-0, all-bend-0 to 1, some-stand-0 to 1, some-walk-0 to 1, some-draw-0, some-strike-0, some-spent-0, some-hurt-0, some-bend-0 to 1, none-stand-0 to 1, none-walk-0 to 1, none-draw-0, none-strike-0, none-spent-0, none-hurt-0, none-bend-0 to 1, all-in-0 to 2, all-fingers-0, spare-0 to 1 | frames | Lamp Road |  |
 | wick | 16×22 | 2 × 1: dead, lit | frames | First Frost, Cold Works, Bell Wood, Hearthwick | **by hand**  |
 | wisp | 22×24 | 4 × 1: drift-0 to 3 | frames | Glass Hollow, Cold Works | **by hand**  |

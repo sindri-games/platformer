@@ -98,11 +98,11 @@ class WaysOut(unittest.TestCase):
 def goes(f):
     """From where to where along the ground one of the small ones can be met."""
     x, more = f["at"][0], f["more"]
-    if f["kind"] in ("pike", "cat", "goat", "skates", "ooze", "wolf", "crawler", "stag", "crows"):
+    if f["kind"] in ("pike", "cat", "goat", "ooze", "wolf", "crawler", "stag", "crows", "swollen", "stilts", "bear", "fox"):
         return more[0], more[1]
-    if f["kind"] == "bellows":
-        return min(x, x + more[0] * more[1]), max(x, x + more[0] * more[1])
-    reach = more[0] if f["kind"] in ("heap", "clinker", "sack", "snuffer", "mirrored", "hill", "shreds") else 1
+    if f["kind"] == "mouths":
+        return more[1], more[2]
+    reach = more[0] if f["kind"] in ("heap", "drift", "likeyou", "hill", "shreds") else 1
     return x - reach, x + reach
 
 
@@ -122,10 +122,11 @@ class SmallOnes(unittest.TestCase):
     def test_what_keeps_to_the_ground_has_level_ground(self):
         for slug, level in LEVELS.items():
             for f in level.small:
-                if f["kind"] not in ("ooze", "wolf", "stag", "crows"):
+                if f["kind"] not in ("ooze", "wolf", "stag", "crows", "swollen", "stilts", "bear", "fox", "mouths"):
                     continue
                 y = int(f["at"][1])
-                for x in range(int(f["more"][0]), int(f["more"][1]) + 1):
+                low, high = goes(f)
+                for x in range(int(low), int(high) + 1):
                     with self.subTest(area=slug, small=f["kind"], x=x):
                         self.assertIn(level.at(x, level.height - y), "#%-")  # boards, if they are let in level with it
                         self.assertNotIn(level.at(x, level.height - 1 - y), "#%^")

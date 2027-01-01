@@ -232,93 +232,6 @@ fn what_hangs_there_falls_behind_whoever_goes_by_and_on_whoever_stops() {
 }
 
 #[test]
-fn iron_is_not_warmed_from_the_front_but_from_underneath() {
-    let mut run = there("works", 25.0, 24.0);
-    let (clinker, _) = nearest(&run, "clinker");
-    let near = |run: &mut Run| {
-        for _ in 0..600 {
-            let off = at(run, &clinker)[0] - run.hare()[0];
-            if off.abs() < 1.9 {
-                return;
-            }
-            let way = if off > 0.0 { 1 } else { -1 };
-            hold(run, 1, Pad { x: way, ..STILL });
-        }
-        panic!("never near it");
-    };
-    near(&mut run);
-    flare(&mut run, 1, 0);
-    run.wait(0.2);
-    assert!(!gone(&run, &clinker));
-    // It is struck, and comes at the hare: over it, down on it, and it is over.
-    let mut down = false;
-    for step in 0..240 {
-        let [x, y] = at(&run, &clinker);
-        let off = x - run.hare()[0];
-        run.hold(Pad {
-            x: if off > 0.15 {
-                1
-            } else if off < -0.15 {
-                -1
-            } else {
-                0
-            },
-            jump: off.abs() < 3.0 && step % 40 < 14,
-            ..STILL
-        });
-        run.advance();
-        if run.shared("vy") > 11.0 && run.hare()[1] > y + 0.8 && off.abs() < 1.0 {
-            down = true;
-            break;
-        }
-    }
-    assert!(down, "never trodden on");
-    for _ in 0..60 {
-        let off = at(&run, &clinker)[0] - run.hare()[0];
-        let way = if off > 0.0 { 1 } else { -1 };
-        run.hold(Pad {
-            x: if off.abs() > 1.0 { way } else { 0 },
-            ..STILL
-        });
-        run.advance();
-        if run.shared("grounded") > 0.5 {
-            break;
-        }
-    }
-    let off = at(&run, &clinker)[0] - run.hare()[0];
-    flare(&mut run, if off > 0.0 { 1 } else { -1 }, 0);
-    run.wait(0.1);
-    assert!(gone(&run, &clinker), "still shut");
-}
-
-#[test]
-fn flour_goes_up_and_takes_the_next_sack_with_it() {
-    let mut run = there("mill", 128.9, 9.0);
-    let sacks: Vec<String> = (0..4)
-        .map(|i| format!("sack-{i}"))
-        .filter(|name| at(&run, name)[0] > 120.0)
-        .collect();
-    assert_eq!(sacks.len(), 2);
-    // Only once one of them has come hopping up.
-    for _ in 0..600 {
-        run.advance();
-        if run.hare()[0] - at(&run, &sacks[1])[0] < 1.7 {
-            break;
-        }
-    }
-    flare(&mut run, -1, 0);
-    // There is time to get away from it, and no more than that.
-    run.wait(0.2);
-    assert!(!gone(&run, &sacks[1]));
-    hold(&mut run, 11, Pad { x: 1, ..STILL });
-    run.hold(STILL);
-    run.wait(1.2);
-    assert!(gone(&run, &sacks[0]), "{:?}", at(&run, &sacks[0]));
-    assert!(gone(&run, &sacks[1]), "{:?}", at(&run, &sacks[1]));
-    assert!(!hurt(&run));
-}
-
-#[test]
 fn the_shadow_under_the_ice_comes_up_where_somebody_stands() {
     let mut run = there("still", 44.0, 4.0);
     let (pike, _) = nearest(&run, "pike");
@@ -385,25 +298,6 @@ fn the_cat_only_comes_while_nobody_looks() {
 }
 
 #[test]
-fn the_other_hare_goes_the_other_way_and_breaks() {
-    let mut run = there("hollow", 102.0, 3.0);
-    run.wait(1.0);
-    let (other, _) = nearest(&run, "mirrored");
-    let both = |run: &Run| run.hare()[0] + at(run, &other)[0];
-    assert!((both(&run) - 216.0).abs() < 0.2, "{}", both(&run));
-    for _ in 0..200 {
-        hold(&mut run, 1, Pad { x: 1, ..STILL });
-        if run.hare()[0] > 106.9 {
-            break;
-        }
-    }
-    assert!((both(&run) - 216.0).abs() < 0.4, "{}", both(&run));
-    flare(&mut run, 1, 0);
-    run.wait(0.1);
-    assert!(gone(&run, &other) && !hurt(&run));
-}
-
-#[test]
 fn the_goat_paws_the_ground_and_can_be_let_by() {
     let mut run = there("peak", 124.0, 46.0);
     let (goat, home) = nearest(&run, "goat");
@@ -449,27 +343,6 @@ fn the_owl_goes_for_where_it_heard_somebody() {
 }
 
 #[test]
-fn the_skates_leap_in_the_middle_and_can_be_let_by_underneath() {
-    // Waiting where they leap: they go over.
-    let mut run = there("crossing", 35.9, 6.0);
-    let (skates, home) = nearest(&run, "skates");
-    let mut high: f32 = 0.0;
-    for _ in 0..60 * 3 {
-        run.advance();
-        let [x, y] = at(&run, &skates);
-        high = high.max(y - home[1]);
-        if x > 38.0 {
-            break;
-        }
-    }
-    assert!(high > 1.5 && !hurt(&run), "{high}");
-    // Anywhere else they do not.
-    let mut run = there("crossing", 30.4, 6.0);
-    run.wait(4.0);
-    assert!(hurt(&run));
-}
-
-#[test]
 fn a_drop_swells_then_stands_where_it_fell_and_goes() {
     let mut run = there("drip", 40.0, 77.0);
     let (drop, home) = nearest(&run, "drop");
@@ -488,60 +361,6 @@ fn a_drop_swells_then_stands_where_it_fell_and_goes() {
     let mut run = there("drip", 41.4, 77.0);
     run.wait(8.0);
     assert!(!hurt(&run));
-}
-
-#[test]
-fn the_snuffer_claps_where_the_light_was() {
-    let mut run = later("road", 52.0, 12.0);
-    let (snuffer, _) = nearest(&run, "snuffer");
-    run.wait(1.15);
-    assert!(!hurt(&run), "it did not aim first");
-    run.wait(1.0);
-    assert!(hurt(&run));
-    // Told, and out from under it: then it is down, and can be warmed.
-    let mut run = later("road", 52.0, 12.0);
-    let mut aimed = false;
-    for step in 0..60 * 6 {
-        let [x, y] = at(&run, &snuffer);
-        let down = y < 12.6;
-        aimed |= step > 50;
-        run.hold(Pad {
-            x: if down {
-                i8::from(x > run.hare()[0]) * 2 - 1
-            } else {
-                i8::from(aimed && (x - run.hare()[0]).abs() < 1.6)
-            },
-            flare: down,
-            ..STILL
-        });
-        run.advance();
-        if gone(&run, &snuffer) {
-            assert!(!hurt(&run));
-            return;
-        }
-    }
-    panic!("still there, {:?} {:?}", run.hare(), at(&run, &snuffer));
-}
-
-#[test]
-fn the_bellows_blow_along_and_swallow_a_flare() {
-    let mut run = there("works", 86.5, 4.0);
-    let (bellows, _) = nearest(&run, "bellows");
-    let from = run.hare()[0];
-    run.wait(1.0);
-    assert!((run.hare()[0] - from).abs() < 0.1);
-    run.wait(1.6);
-    assert!(
-        run.hare()[0] > from + 2.0 && !hurt(&run),
-        "{:?}",
-        run.hare()
-    );
-    // A flare in its face as it draws.
-    let mut run = there("works", 85.7, 4.0);
-    run.wait(1.2);
-    flare(&mut run, -1, 0);
-    run.wait(0.2);
-    assert!(gone(&run, &bellows));
 }
 
 #[test]
@@ -585,42 +404,4 @@ fn a_hill_gets_up_and_comes_along_and_sleeps_once_it_is_warm() {
         most = most.max(run.hare()[1] - lies[1]);
     }
     assert!(most > 4.4, "thrown {most} up off its back");
-}
-
-#[test]
-fn a_satchel_is_only_open_when_it_has_bitten() {
-    // Far off, it is a bag.
-    let mut run = there("school", 97.0, 46.0);
-    let (bag, home) = nearest(&run, "satchel");
-    run.wait(3.0);
-    assert!((at(&run, &bag)[0] - home[0]).abs() < 0.1);
-    // Near, it rattles; and whoever goes back as it does is not bitten.
-    hold(&mut run, 24, Pad { x: -1, ..STILL });
-    let mut rattled = 0;
-    while (at(&run, &bag)[0] - home[0]).abs() < 0.1 {
-        run.advance();
-        rattled += 1;
-        assert!(rattled < 120, "it never went for anybody");
-    }
-    assert!(rattled > 20, "it did not say so first: {rattled}");
-    // Shut, it is only leather; gaping, it can be warmed.
-    let mut run = there("school", 91.8, 46.0);
-    flare(&mut run, -1, 0);
-    run.wait(0.1);
-    assert!(!gone(&run, &bag), "through a shut bag");
-    let mut steps = 0;
-    while !gone(&run, &bag) {
-        let off = at(&run, &bag)[0] - run.hare()[0];
-        let shut = (at(&run, &bag)[0] - home[0]).abs() < 0.1;
-        // Over it as it comes, and round.
-        run.hold(Pad {
-            x: if off > 0.0 { 1 } else { -1 },
-            jump: !shut && steps % 40 < 16,
-            flare: !shut && off.abs() < 1.8 && steps % 24 == 0,
-            ..STILL
-        });
-        run.advance();
-        steps += 1;
-        assert!(steps < 60 * 10, "never warmed");
-    }
 }

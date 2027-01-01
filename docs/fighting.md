@@ -66,13 +66,12 @@ can be *seen*: each flare thaws some of it.
    | | Thaws at | Plain | Kindled |
    |---|---|---|---|
    | What only falls or flies by: drop, hanger, snapper, crow | 2 | 1 | 1 |
-   | Frostling, wisp, heap, cat, hands | 4 | 2 | 2 |
-   | Curl, snuffer, skates, owl, shreds | 6 | 3 | 2 |
-   | Satchel, clinker, bellows | 8 | 4 | 3 |
-   | Stag | 10 | 5 | 4 |
-   | Goat, pike | 12 | 6 | 4 |
+   | Frostling, wisp, heap, cat, hands, ooze, veil | 4 | 2 | 2 |
+   | Curl, owl, shreds, crawler, swollen, folded, one like you, mouths, fox | 6 | 3 | 2 |
+   | Stag, stilts | 10 | 5 | 4 |
+   | Goat, pike, bear | 12 | 6 | 4 |
 
-   The sack goes up at the first spark, as ever, and the hill and the mirrored one are not fought.
+   The bulge only comes down, and the hill is not fought.
 2. **It is seen how far it has come.** Frost over all of it, then half, then hardly any, with bits flying off at each. No bars,
    and no numbers.
 3. **Both are pushed.** The small one goes back a good bit and has to begin again with what it was doing. The hare goes back a little, less

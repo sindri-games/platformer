@@ -27127,499 +27127,8 @@
    }
   },
   {
-   "id": "snuffer-0",
-   "name": "snuffer-0",
-   "transform_3d": {
-    "position": [
-     52.0,
-     15.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/snuffer.png#hang-0",
-     "size": [
-      1.625,
-      2.75
-     ],
-     "offset": [
-      0.0,
-      1.3125
-     ],
-     "layer": 5,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "color_transform": {
-      "multiply": [
-       1,
-       1,
-       1,
-       1
-      ],
-      "offset": [
-       0,
-       0,
-       0,
-       0
-      ]
-     }
-    },
-    "sindri.animation.sprite": {
-     "clips": {
-      "hang": {
-       "frames": [
-        "hang-0"
-       ],
-       "seconds_per_frame": 0.4,
-       "looping": true
-      },
-      "aim": {
-       "frames": [
-        "aim-0"
-       ],
-       "seconds_per_frame": 0.2,
-       "looping": true
-      },
-      "clap": {
-       "frames": [
-        "clap-0"
-       ],
-       "seconds_per_frame": 0.2,
-       "looping": true
-      },
-      "down": {
-       "frames": [
-        "down-0"
-       ],
-       "seconds_per_frame": 0.2,
-       "looping": true
-      }
-     },
-     "playing": "hang",
-     "speed": 1
-    },
-    "sindri.particles": {
-     "frames": [
-      "at-0",
-      "at-1",
-      "at-2",
-      "at-3",
-      "at-4",
-      "at-5",
-      "at-6"
-     ],
-     "size_spread": 0.45,
-     "turbulence": 0.6,
-     "turbulence_scale": 1.6,
-     "playing": false,
-     "texture": "textures/speck-cloud.png",
-     "rate": 0,
-     "max": 50,
-     "lifetime": 1.05,
-     "lifetime_spread": 0.4,
-     "speed": 3,
-     "speed_spread": 0.6,
-     "direction": 90,
-     "spread": 160,
-     "shape": "circle",
-     "shape_size": [
-      0.3,
-      0.3
-     ],
-     "gravity": [
-      0,
-      -0.5
-     ],
-     "drag": 2.2,
-     "size": 0.72,
-     "size_end": 0.972,
-     "space": "world",
-     "layer": 9,
-     "colors": [
-      [
-       0.93,
-       0.96,
-       1,
-       0.9
-      ],
-      [
-       0.75,
-       0.84,
-       1,
-       0
-      ]
-     ],
-     "offset": [
-      0,
-      0.2
-     ]
-    },
-    "sindri.script": {
-     "source": "scripts/foes.decay",
-     "script": "Snuffer",
-     "properties": {
-      "range": 10.0
-     }
-    }
-   }
-  },
-  {
-   "id": "later-0",
-   "name": "later-0",
-   "transform_3d": {
-    "position": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.script": {
-     "source": "scripts/foes.decay",
-     "script": "Later",
-     "properties": {
-      "of": "snuffer-0",
-      "after": "found_dash"
-     }
-    }
-   }
-  },
-  {
-   "id": "snuffer-1",
-   "name": "snuffer-1",
-   "transform_3d": {
-    "position": [
-     170.0,
-     27.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/snuffer.png#hang-0",
-     "size": [
-      1.625,
-      2.75
-     ],
-     "offset": [
-      0.0,
-      1.3125
-     ],
-     "layer": 5,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "color_transform": {
-      "multiply": [
-       1,
-       1,
-       1,
-       1
-      ],
-      "offset": [
-       0,
-       0,
-       0,
-       0
-      ]
-     }
-    },
-    "sindri.animation.sprite": {
-     "clips": {
-      "hang": {
-       "frames": [
-        "hang-0"
-       ],
-       "seconds_per_frame": 0.4,
-       "looping": true
-      },
-      "aim": {
-       "frames": [
-        "aim-0"
-       ],
-       "seconds_per_frame": 0.2,
-       "looping": true
-      },
-      "clap": {
-       "frames": [
-        "clap-0"
-       ],
-       "seconds_per_frame": 0.2,
-       "looping": true
-      },
-      "down": {
-       "frames": [
-        "down-0"
-       ],
-       "seconds_per_frame": 0.2,
-       "looping": true
-      }
-     },
-     "playing": "hang",
-     "speed": 1
-    },
-    "sindri.particles": {
-     "frames": [
-      "at-0",
-      "at-1",
-      "at-2",
-      "at-3",
-      "at-4",
-      "at-5",
-      "at-6"
-     ],
-     "size_spread": 0.45,
-     "turbulence": 0.6,
-     "turbulence_scale": 1.6,
-     "playing": false,
-     "texture": "textures/speck-cloud.png",
-     "rate": 0,
-     "max": 50,
-     "lifetime": 1.05,
-     "lifetime_spread": 0.4,
-     "speed": 3,
-     "speed_spread": 0.6,
-     "direction": 90,
-     "spread": 160,
-     "shape": "circle",
-     "shape_size": [
-      0.3,
-      0.3
-     ],
-     "gravity": [
-      0,
-      -0.5
-     ],
-     "drag": 2.2,
-     "size": 0.72,
-     "size_end": 0.972,
-     "space": "world",
-     "layer": 9,
-     "colors": [
-      [
-       0.93,
-       0.96,
-       1,
-       0.9
-      ],
-      [
-       0.75,
-       0.84,
-       1,
-       0
-      ]
-     ],
-     "offset": [
-      0,
-      0.2
-     ]
-    },
-    "sindri.script": {
-     "source": "scripts/foes.decay",
-     "script": "Snuffer",
-     "properties": {
-      "range": 11.0
-     }
-    }
-   }
-  },
-  {
-   "id": "snuffer-2",
-   "name": "snuffer-2",
-   "transform_3d": {
-    "position": [
-     306.0,
-     42.4,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/snuffer.png#hang-0",
-     "size": [
-      1.625,
-      2.75
-     ],
-     "offset": [
-      0.0,
-      1.3125
-     ],
-     "layer": 5,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "color_transform": {
-      "multiply": [
-       1,
-       1,
-       1,
-       1
-      ],
-      "offset": [
-       0,
-       0,
-       0,
-       0
-      ]
-     }
-    },
-    "sindri.animation.sprite": {
-     "clips": {
-      "hang": {
-       "frames": [
-        "hang-0"
-       ],
-       "seconds_per_frame": 0.4,
-       "looping": true
-      },
-      "aim": {
-       "frames": [
-        "aim-0"
-       ],
-       "seconds_per_frame": 0.2,
-       "looping": true
-      },
-      "clap": {
-       "frames": [
-        "clap-0"
-       ],
-       "seconds_per_frame": 0.2,
-       "looping": true
-      },
-      "down": {
-       "frames": [
-        "down-0"
-       ],
-       "seconds_per_frame": 0.2,
-       "looping": true
-      }
-     },
-     "playing": "hang",
-     "speed": 1
-    },
-    "sindri.particles": {
-     "frames": [
-      "at-0",
-      "at-1",
-      "at-2",
-      "at-3",
-      "at-4",
-      "at-5",
-      "at-6"
-     ],
-     "size_spread": 0.45,
-     "turbulence": 0.6,
-     "turbulence_scale": 1.6,
-     "playing": false,
-     "texture": "textures/speck-cloud.png",
-     "rate": 0,
-     "max": 50,
-     "lifetime": 1.05,
-     "lifetime_spread": 0.4,
-     "speed": 3,
-     "speed_spread": 0.6,
-     "direction": 90,
-     "spread": 160,
-     "shape": "circle",
-     "shape_size": [
-      0.3,
-      0.3
-     ],
-     "gravity": [
-      0,
-      -0.5
-     ],
-     "drag": 2.2,
-     "size": 0.72,
-     "size_end": 0.972,
-     "space": "world",
-     "layer": 9,
-     "colors": [
-      [
-       0.93,
-       0.96,
-       1,
-       0.9
-      ],
-      [
-       0.75,
-       0.84,
-       1,
-       0
-      ]
-     ],
-     "offset": [
-      0,
-      0.2
-     ]
-    },
-    "sindri.script": {
-     "source": "scripts/foes.decay",
-     "script": "Snuffer",
-     "properties": {
-      "range": 12.0
-     }
-    }
-   }
-  },
-  {
-   "id": "crawler-3-hold-0",
-   "name": "crawler-3-hold-0",
+   "id": "crawler-0-hold-0",
+   "name": "crawler-0-hold-0",
    "transform_3d": {
     "position": [
      221.5,
@@ -27650,8 +27159,8 @@
    }
   },
   {
-   "id": "crawler-3-hold-1",
-   "name": "crawler-3-hold-1",
+   "id": "crawler-0-hold-1",
+   "name": "crawler-0-hold-1",
    "transform_3d": {
     "position": [
      220.5,
@@ -27682,8 +27191,8 @@
    }
   },
   {
-   "id": "crawler-3-hold-2",
-   "name": "crawler-3-hold-2",
+   "id": "crawler-0-hold-2",
+   "name": "crawler-0-hold-2",
    "transform_3d": {
     "position": [
      219.5,
@@ -27714,8 +27223,8 @@
    }
   },
   {
-   "id": "crawler-3-hold-3",
-   "name": "crawler-3-hold-3",
+   "id": "crawler-0-hold-3",
+   "name": "crawler-0-hold-3",
    "transform_3d": {
     "position": [
      219.0,
@@ -27746,8 +27255,8 @@
    }
   },
   {
-   "id": "crawler-3-hold-4",
-   "name": "crawler-3-hold-4",
+   "id": "crawler-0-hold-4",
+   "name": "crawler-0-hold-4",
    "transform_3d": {
     "position": [
      218.5,
@@ -27778,8 +27287,8 @@
    }
   },
   {
-   "id": "crawler-3-hold-5",
-   "name": "crawler-3-hold-5",
+   "id": "crawler-0-hold-5",
+   "name": "crawler-0-hold-5",
    "transform_3d": {
     "position": [
      217.5,
@@ -27810,8 +27319,8 @@
    }
   },
   {
-   "id": "crawler-3-hold-6",
-   "name": "crawler-3-hold-6",
+   "id": "crawler-0-hold-6",
+   "name": "crawler-0-hold-6",
    "transform_3d": {
     "position": [
      216.5,
@@ -27842,8 +27351,8 @@
    }
   },
   {
-   "id": "crawler-3-hold-7",
-   "name": "crawler-3-hold-7",
+   "id": "crawler-0-hold-7",
+   "name": "crawler-0-hold-7",
    "transform_3d": {
     "position": [
      215.5,
@@ -27874,8 +27383,8 @@
    }
   },
   {
-   "id": "crawler-3-hold-8",
-   "name": "crawler-3-hold-8",
+   "id": "crawler-0-hold-8",
+   "name": "crawler-0-hold-8",
    "transform_3d": {
     "position": [
      214.5,
@@ -27906,8 +27415,8 @@
    }
   },
   {
-   "id": "crawler-3-hold-9",
-   "name": "crawler-3-hold-9",
+   "id": "crawler-0-hold-9",
+   "name": "crawler-0-hold-9",
    "transform_3d": {
     "position": [
      213.5,
@@ -27938,8 +27447,8 @@
    }
   },
   {
-   "id": "crawler-3-hold-10",
-   "name": "crawler-3-hold-10",
+   "id": "crawler-0-hold-10",
+   "name": "crawler-0-hold-10",
    "transform_3d": {
     "position": [
      212.5,
@@ -27970,8 +27479,8 @@
    }
   },
   {
-   "id": "crawler-3-hold-11",
-   "name": "crawler-3-hold-11",
+   "id": "crawler-0-hold-11",
+   "name": "crawler-0-hold-11",
    "transform_3d": {
     "position": [
      211.5,
@@ -28002,8 +27511,8 @@
    }
   },
   {
-   "id": "crawler-3-hold-12",
-   "name": "crawler-3-hold-12",
+   "id": "crawler-0-hold-12",
+   "name": "crawler-0-hold-12",
    "transform_3d": {
     "position": [
      210.5,
@@ -28034,8 +27543,8 @@
    }
   },
   {
-   "id": "crawler-3-hold-13",
-   "name": "crawler-3-hold-13",
+   "id": "crawler-0-hold-13",
+   "name": "crawler-0-hold-13",
    "transform_3d": {
     "position": [
      210.0,
@@ -28066,8 +27575,8 @@
    }
   },
   {
-   "id": "crawler-3-hold-14",
-   "name": "crawler-3-hold-14",
+   "id": "crawler-0-hold-14",
+   "name": "crawler-0-hold-14",
    "transform_3d": {
     "position": [
      209.5,
@@ -28098,8 +27607,8 @@
    }
   },
   {
-   "id": "crawler-3-hold-15",
-   "name": "crawler-3-hold-15",
+   "id": "crawler-0-hold-15",
+   "name": "crawler-0-hold-15",
    "transform_3d": {
     "position": [
      209.0,
@@ -28130,8 +27639,8 @@
    }
   },
   {
-   "id": "crawler-3-hold-16",
-   "name": "crawler-3-hold-16",
+   "id": "crawler-0-hold-16",
+   "name": "crawler-0-hold-16",
    "transform_3d": {
     "position": [
      208.5,
@@ -28162,8 +27671,8 @@
    }
   },
   {
-   "id": "crawler-3-hold-17",
-   "name": "crawler-3-hold-17",
+   "id": "crawler-0-hold-17",
+   "name": "crawler-0-hold-17",
    "transform_3d": {
     "position": [
      207.5,
@@ -28194,8 +27703,8 @@
    }
   },
   {
-   "id": "crawler-3-hold-18",
-   "name": "crawler-3-hold-18",
+   "id": "crawler-0-hold-18",
+   "name": "crawler-0-hold-18",
    "transform_3d": {
     "position": [
      206.5,
@@ -28226,8 +27735,8 @@
    }
   },
   {
-   "id": "crawler-3-hold-19",
-   "name": "crawler-3-hold-19",
+   "id": "crawler-0-hold-19",
+   "name": "crawler-0-hold-19",
    "transform_3d": {
     "position": [
      205.5,
@@ -28258,8 +27767,8 @@
    }
   },
   {
-   "id": "crawler-3-hold-20",
-   "name": "crawler-3-hold-20",
+   "id": "crawler-0-hold-20",
+   "name": "crawler-0-hold-20",
    "transform_3d": {
     "position": [
      205.0,
@@ -28290,8 +27799,8 @@
    }
   },
   {
-   "id": "crawler-3-hold-21",
-   "name": "crawler-3-hold-21",
+   "id": "crawler-0-hold-21",
+   "name": "crawler-0-hold-21",
    "transform_3d": {
     "position": [
      204.5,
@@ -28322,8 +27831,8 @@
    }
   },
   {
-   "id": "crawler-3-hold-22",
-   "name": "crawler-3-hold-22",
+   "id": "crawler-0-hold-22",
+   "name": "crawler-0-hold-22",
    "transform_3d": {
     "position": [
      204.0,
@@ -28354,8 +27863,8 @@
    }
   },
   {
-   "id": "crawler-3-hold-23",
-   "name": "crawler-3-hold-23",
+   "id": "crawler-0-hold-23",
+   "name": "crawler-0-hold-23",
    "transform_3d": {
     "position": [
      203.5,
@@ -28386,8 +27895,8 @@
    }
   },
   {
-   "id": "crawler-3-hold-24",
-   "name": "crawler-3-hold-24",
+   "id": "crawler-0-hold-24",
+   "name": "crawler-0-hold-24",
    "transform_3d": {
     "position": [
      202.5,
@@ -28418,8 +27927,8 @@
    }
   },
   {
-   "id": "crawler-3-hold-25",
-   "name": "crawler-3-hold-25",
+   "id": "crawler-0-hold-25",
+   "name": "crawler-0-hold-25",
    "transform_3d": {
     "position": [
      201.5,
@@ -28450,8 +27959,8 @@
    }
   },
   {
-   "id": "crawler-3-hold-26",
-   "name": "crawler-3-hold-26",
+   "id": "crawler-0-hold-26",
+   "name": "crawler-0-hold-26",
    "transform_3d": {
     "position": [
      200.5,
@@ -28482,8 +27991,8 @@
    }
   },
   {
-   "id": "crawler-3-hold-27",
-   "name": "crawler-3-hold-27",
+   "id": "crawler-0-hold-27",
+   "name": "crawler-0-hold-27",
    "transform_3d": {
     "position": [
      199.5,
@@ -28514,8 +28023,8 @@
    }
   },
   {
-   "id": "crawler-3-hold-28",
-   "name": "crawler-3-hold-28",
+   "id": "crawler-0-hold-28",
+   "name": "crawler-0-hold-28",
    "transform_3d": {
     "position": [
      198.5,
@@ -28546,8 +28055,8 @@
    }
   },
   {
-   "id": "crawler-3-hold-29",
-   "name": "crawler-3-hold-29",
+   "id": "crawler-0-hold-29",
+   "name": "crawler-0-hold-29",
    "transform_3d": {
     "position": [
      197.5,
@@ -28578,8 +28087,8 @@
    }
   },
   {
-   "id": "crawler-3-hold-30",
-   "name": "crawler-3-hold-30",
+   "id": "crawler-0-hold-30",
+   "name": "crawler-0-hold-30",
    "transform_3d": {
     "position": [
      196.5,
@@ -28610,8 +28119,8 @@
    }
   },
   {
-   "id": "crawler-3-hold-31",
-   "name": "crawler-3-hold-31",
+   "id": "crawler-0-hold-31",
+   "name": "crawler-0-hold-31",
    "transform_3d": {
     "position": [
      196.0,
@@ -28642,8 +28151,8 @@
    }
   },
   {
-   "id": "crawler-3",
-   "name": "crawler-3",
+   "id": "crawler-0",
+   "name": "crawler-0",
    "transform_3d": {
     "position": [
      212.0,
@@ -28795,7 +28304,7 @@
      "source": "scripts/dark.decay",
      "script": "Crawler",
      "properties": {
-      "on": "crawler-3",
+      "on": "crawler-0",
       "many": 32,
       "first": 10
      }
@@ -28803,8 +28312,8 @@
    }
   },
   {
-   "id": "drop-4",
-   "name": "drop-4",
+   "id": "drop-1",
+   "name": "drop-1",
    "transform_3d": {
     "position": [
      260.0,
@@ -28957,8 +28466,8 @@
    }
   },
   {
-   "id": "ooze-5",
-   "name": "ooze-5",
+   "id": "ooze-2",
+   "name": "ooze-2",
    "transform_3d": {
     "position": [
      254.0,
@@ -29133,161 +28642,8 @@
    }
   },
   {
-   "id": "snuffer-6",
-   "name": "snuffer-6",
-   "transform_3d": {
-    "position": [
-     294.0,
-     9.6,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/snuffer.png#hang-0",
-     "size": [
-      1.625,
-      2.75
-     ],
-     "offset": [
-      0.0,
-      1.3125
-     ],
-     "layer": 5,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "color_transform": {
-      "multiply": [
-       1,
-       1,
-       1,
-       1
-      ],
-      "offset": [
-       0,
-       0,
-       0,
-       0
-      ]
-     }
-    },
-    "sindri.animation.sprite": {
-     "clips": {
-      "hang": {
-       "frames": [
-        "hang-0"
-       ],
-       "seconds_per_frame": 0.4,
-       "looping": true
-      },
-      "aim": {
-       "frames": [
-        "aim-0"
-       ],
-       "seconds_per_frame": 0.2,
-       "looping": true
-      },
-      "clap": {
-       "frames": [
-        "clap-0"
-       ],
-       "seconds_per_frame": 0.2,
-       "looping": true
-      },
-      "down": {
-       "frames": [
-        "down-0"
-       ],
-       "seconds_per_frame": 0.2,
-       "looping": true
-      }
-     },
-     "playing": "hang",
-     "speed": 1
-    },
-    "sindri.particles": {
-     "frames": [
-      "at-0",
-      "at-1",
-      "at-2",
-      "at-3",
-      "at-4",
-      "at-5",
-      "at-6"
-     ],
-     "size_spread": 0.45,
-     "turbulence": 0.6,
-     "turbulence_scale": 1.6,
-     "playing": false,
-     "texture": "textures/speck-cloud.png",
-     "rate": 0,
-     "max": 50,
-     "lifetime": 1.05,
-     "lifetime_spread": 0.4,
-     "speed": 3,
-     "speed_spread": 0.6,
-     "direction": 90,
-     "spread": 160,
-     "shape": "circle",
-     "shape_size": [
-      0.3,
-      0.3
-     ],
-     "gravity": [
-      0,
-      -0.5
-     ],
-     "drag": 2.2,
-     "size": 0.72,
-     "size_end": 0.972,
-     "space": "world",
-     "layer": 9,
-     "colors": [
-      [
-       0.93,
-       0.96,
-       1,
-       0.9
-      ],
-      [
-       0.75,
-       0.84,
-       1,
-       0
-      ]
-     ],
-     "offset": [
-      0,
-      0.2
-     ]
-    },
-    "sindri.script": {
-     "source": "scripts/foes.decay",
-     "script": "Snuffer",
-     "properties": {
-      "range": 7.0
-     }
-    }
-   }
-  },
-  {
-   "id": "ooze-7",
-   "name": "ooze-7",
+   "id": "ooze-3",
+   "name": "ooze-3",
    "transform_3d": {
     "position": [
      310.0,
@@ -29462,8 +28818,8 @@
    }
   },
   {
-   "id": "drop-8",
-   "name": "drop-8",
+   "id": "drop-4",
+   "name": "drop-4",
    "transform_3d": {
     "position": [
      315.0,

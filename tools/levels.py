@@ -117,21 +117,24 @@ mountain has stood, each FROM TO Y, trodden down to ice.
                                             else, and does not go on from this one before FLAG
     foe KIND X Y [MORE] [found_X]            one of those that belong to a place, by its feet, from the start or once found_X
                                             has been saved; `foes.decay` has what they do:
-                                            heap, clinker, sack X Y RANGE, as far as it goes either way
+                                            heap X Y RANGE, as far as it goes either way; and drift, which is one with somebody in under it
                                             hill X Y RANGE, the same, and it comes along to whatever is warm
                                             hanger X Y FLOOR, by what it hangs from, over that floor
                                             owl X Y RANGE, where it sits, and how far it hears
-                                            pike, cat, goat, skates X Y LEFT RIGHT, and as far as they go; a pike is under the ice at Y
-                                            mirrored X Y RANGE, where the two hares meet, and how far off the other is seen
-                                            satchel X Y RANGE, as far as it goes either way
+                                            pike, cat, goat X Y LEFT RIGHT, and as far as they go; a pike is under the ice at Y
                                             drop X Y FLOOR PHASE, by what it hangs from, over that floor
-                                            snuffer X Y RANGE, where it hangs, and how far it goes after a light
-                                            bellows X Y WAY REACH, 1 to the right or -1, and how far it blows
+                                            veil X Y FLOOR, where it hangs, by its lower edge, and where it lands
+                                            stilts, bear, fox X Y LEFT RIGHT, as far as they go
+                                            mouths X Y RANGE LEFT RIGHT, how far off they call, and where those that come keep to
                                             snapper X Y, by the foot of its stalk
                                             curl X Y RANGE, as far as it rolls either way
                                             ooze, wolf, stag X Y LEFT RIGHT, and as far as they go, all of it level; a stag wants a wall a bit past each
                                             crows X Y LEFT RIGHT, by the one that looks, the others to the right of it
                                             shreds X Y RANGE, by the middle of them, in the air
+                                            swollen X Y LEFT RIGHT; what it throws up may lie a bit past each
+                                            bulge X Y FLOOR LEFT RIGHT, by the roof it is in, and where it goes about when it has come down
+                                            folded X Y, by the foot of it; it wants a wall, or something to stand among
+                                            likeyou X Y RANGE, where it waits, and how far off it goes along
                                             hands X Y, in the middle of where they hold
                                             crawler X Y LEFT RIGHT, by the roof it hangs under, and how far along roofs and walls it goes
     howl X Y WIDTH HEIGHT LOUD              where the miller's dog is heard, for as long as it is left out there

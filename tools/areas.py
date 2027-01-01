@@ -249,55 +249,41 @@ def narrow(name):
 # Of whom it is seen how much of the cold is off.
 THAWS = dict(shader="shaders/thawed.wgsl", shader_params=[0, 0, 0, 0])
 
+# Those with somebody in them, and how much of them that is.
+THEIRS = {"drift": 0.95, "owl": 0.75, "cat": 0.85, "goat": 0.5, "pike": 0.3}
+
 
 def small_one(i, f, level):
     """One of those that belong to a place."""
     kind, (x, y), more = f["kind"], f["at"], f["more"]
-    if kind == "mirrored":  # the hare, in the ice
-        look = {**sprite("cold-hare.png#idle-0", 2, 2, 5, oy=1 - PX, tint=[0.7, 0.92, 1, 0]), **clips("idle", idle=([f"idle-{k}" for k in range(4)], 0.2), run=([f"run-{k}" for k in range(8)], 0.06), jump=(["jump"], 1))}
-        return [thing(f"mirrored-{i}", {**look, **script("foes", "Mirrored", middle=x, range=more[0]), **flecks("speck-shard", max=80, speed=6, offset=[0, 0.8], gravity=[0, -12], size=0.34, colors=FROST)}, x, y)]
     if kind in buried.CREATURES:
         return buried.small_one(i, f)
     if kind in nobody.KINDS:
         return nobody.one(i, f, level)
-    (w, h), doing = foes.LOOK[kind]
+    black = kind == "drift"  # a heap, and somebody in under it
+    of = "heap" if black else kind
+    (w, h), doing = foes.LOOK[of]
     first = next(iter(doing))
-    look = {**sprite(f"{kind}.png#{first}-0", w * PX, h * PX, 4, oy=(h / 2 - 1) * PX, color_transform={"multiply": [1, 1, 1, 1], "offset": [0, 0, 0, 0]}, **(THAWS if kind == "heap" else {})),
+    look = {**sprite(f"{of}.png#{first}-0", w * PX, h * PX, 4, oy=(h / 2 - 1) * PX, color_transform={"multiply": [1, 1, 1, 1], "offset": [0, 0, 0, 0]}, **(THAWS if kind == "heap" else dict(shader="shaders/worn.wgsl", shader_params=[THEIRS.get(kind, 0), 0, 0, 0]) if kind in THEIRS else {})),
             **clips(first, **{d: ([f"{d}-{k}" for k in range(many)], foes.PACE.get(d, 0.2)) for d, many in doing.items()})}
     shards = flecks("speck-shard", max=60, speed=5, offset=[0, 0.6], gravity=[0, -12], size=0.3, colors=FROST)
     name = f"{kind}-{i}"
     if kind == "heap":
         return [thing(name, {**look, **shards, **script("foes", "Heap", range=more[0])}, x, y)]
+    if black:
+        return [thing(name, {**look, **shards, **script("foes", "Heap", range=more[0], goo=f"{name}-goo-")}, x, y), *(nobody.goo(f"{name}-goo-{k}", x, y) for k in range(2))]
     if kind == "hanger":
         look["sindri.sprite"]["offset"][1] = -h / 2 * PX
         return [thing(name, {**look, **shards, **script("foes", "Hanger", floor_y=more[0])}, x, y)]
-    if kind == "clinker":
-        sparks = flecks(glow=True, max=60, speed=5, offset=[0, 0.5], gravity=[0, -9], size=0.22)
-        return [thing(name, {**look, **sparks, **light((1.0, 0.56, 0.28), 0.5, 2.2, 0.4), **script("foes", "Clinker", range=more[0])}, x, y)]
-    if kind == "sack":
-        flour = flecks("speck-puff", max=90, speed=7, lifetime=0.7, offset=[0, 0.6], drag=3, gravity=[0, -1], size=0.7, size_end=0.2, colors=[[1, 0.86, 0.6, 1], [0.95, 0.9, 0.85, 0]])
-        return [thing(name, {**look, **flour, **script("foes", "Sack", range=more[0])}, x, y)]
     if kind == "owl":
         feathers = flecks("speck-puff", max=40, speed=3, lifetime=0.9, offset=[0, 0.4], gravity=[0, -2], drag=2, size=0.24, colors=DUST)
         look["sindri.sprite"]["layer"] = 5
         return [thing(f"{name}-bough", sprite("owl-bough.png", 34 * PX, 10 * PX, -1, oy=-3 * PX), x, y),
                 thing(name, {**look, **feathers, **light((1.0, 0.85, 0.5), 0.3, 1.8, 0.8), **script("foes", "Owl", range=more[0])}, x, y)]
-    if kind == "skates":
-        return [thing(name, {**look, **shards, **script("foes", "Skates", left=more[0], right=more[1])}, x, y)]
     if kind == "drop":
         # Its place is the middle of its picture: it hangs under that, and stands on it.
         look["sindri.sprite"]["offset"][1] = 0
         return [thing(name, {**look, **shards, **script("foes", "Drop", floor_y=more[0], phase=more[1])}, x, y)]
-    if kind == "snuffer":
-        look["sindri.sprite"]["layer"] = 5
-        soot = flecks("speck-puff", max=50, speed=3, lifetime=0.7, offset=[0, 0.2], direction=90, spread=160, gravity=[0, -2], size=0.3, colors=DUST)
-        return [thing(name, {**look, **soot, **script("foes", "Snuffer", range=more[0])}, x, y)]
-    if kind == "bellows":
-        blast = flecks("speck-puff", max=120, speed=13, lifetime=0.6, direction=0 if more[0] > 0 else 180, spread=16, offset=[more[0] * 1.1, 0.7], gravity=[0, 0], drag=1.2, size=0.3, size_end=0.6, colors=[[0.9, 0.95, 1, 0.5], [0.8, 0.9, 1, 0]])
-        return [thing(name, {**look, **blast, **script("foes", "Bellows", way=more[0], reach=more[1])}, x, y)]
-    if kind == "satchel":
-        ink = flecks("speck-puff", max=60, speed=5, lifetime=0.7, offset=[0, 0.5], gravity=[0, -8], size=0.26, size_end=0.1, colors=[[0.96, 0.92, 0.84, 1], [0.6, 0.45, 0.35, 0]])
-        return [thing(name, {**look, **ink, **script("foes", "Satchel", range=more[0])}, x, y)]
     if kind == "cat":
         return [thing(name, {**look, **shards, **script("foes", "Cat", left=more[0], right=more[1])}, x, y)]
     if kind == "hill":

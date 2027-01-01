@@ -6,7 +6,11 @@ from alive import BIRD
 from dark import LOOK, PACE
 from scenes import PX, clips, flecks, script, sprite, thing
 
-KINDS = ("ooze", "crawler", "wolf", "hands", "shreds", "stag", "crows")
+KINDS = ("ooze", "crawler", "wolf", "hands", "shreds", "stag", "crows", "swollen", "bulge", "folded", "likeyou", "stilts", "veil", "mouths", "bear", "fox")
+VEILED = 2.2  # so many times as large as it is drawn, for what is seen past the edge of a wide screen
+CALLED = 3  # as many as come
+GOOS = 6  # as much as one of them has in it at a time
+LIKE_EYE = (0.35, 0.95)
 SHREDS = 14  # bits to one of them
 INKS = [[0.03, 0.035, 0.08, 1], [0.1, 0.12, 0.22, 0]]
 WORN = dict(shader="shaders/worn.wgsl", shader_params=[0, 0, 0, 0])
@@ -46,7 +50,30 @@ def holds(level, x, y, low, high):
     return out, len(ways[0])
 
 
-def one(i, f, level):
+def goo(name, x, y):
+    """What somebody throws up, before that."""
+    (w, h), frames, _ = LOOK["goo"]
+    look = {**sprite("goo.png#fly-0", w * PX, h * PX, 6, oy=h / 2 * PX), **clips("fly", **{d: ([f"{d}-{k}" for k in range(many)], PACE.get(d, 0.2)) for d, many in frames.items()})}
+    return thing(name, {**look, **flecks("speck-puff", max=30, speed=3, lifetime=0.5, offset=[0, 0.2], gravity=[0, -8], size=0.24, size_end=0.08, colors=INKS), **script("lurking", "Goo")}, x, y - 400)
+
+
+def look_of(kind, layer=5, **more):
+    """Its picture, by its feet, all it does, and what comes off it."""
+    (w, h), frames, _ = LOOK[kind]
+    first = next(iter(frames))
+    return {**sprite(f"{kind}.png#{first}-0", w * PX, h * PX, layer, oy=h / 2 * PX, color_transform={"multiply": [1, 1, 1, 1], "offset": [0, 0, 0, 0]}, **more),
+            **clips(first, **{d: ([f"{d}-{k}" for k in range(many)], PACE.get(d, 0.2)) for d, many in frames.items()}),
+            **flecks("speck-puff", max=140, speed=6, lifetime=0.7, offset=[0, 0.7], gravity=[0, -9], size=0.34, size_end=0.1, colors=INKS)}
+
+
+def stray(name, x, y):
+    """What comes out of somebody, and gets away."""
+    (w, h), run, _ = LOOK["ooze"]
+    small = {**sprite("ooze.png#slide-0", w * PX, h * PX, 5, oy=h / 2 * PX), **clips("slide", slide=([f"slide-{k}" for k in range(run["slide"])], 0.06)), **flecks("speck-puff", max=60, speed=2, lifetime=0.6, gravity=[0, -3], size=0.24, size_end=0.1, colors=INKS)}
+    return thing(f"{name}-stray", {**small, **script("dark", "Stray")}, x, y - 400)
+
+
+def one(i, f, level, kept=False):
     """One of them, and whatever goes along with it."""
     kind, (x, y), more = f["kind"], f["at"], f["more"]
     if kind == "shreds":
@@ -67,20 +94,57 @@ def one(i, f, level):
             bird = f"crow-{i}-{k}"
             out += [thing(bird, {**look, **script("worn", "Crow", of=f"crows-{i}", k=k)}, x + off, y), thing(f"{bird}-in", {**inside, **script("worn", "Turned", of=bird)}, 0, 0.7, parent=bird)]
         return out
-    (w, h), frames, _ = LOOK[kind]
-    first = next(iter(frames))
+    if kind == "stilts":
+        name = f"stilts-{i}"
+
+        def part(what, layer):
+            (w, h), _, _ = LOOK[what]
+            return sprite(f"{what}.png#{what.removeprefix('stilt-')}-0", w * PX, h * PX, layer, color_transform={"multiply": [1, 1, 1, 1], "offset": [0, 0, 0, 0]})
+        foot = part("stilt-foot", 6)
+        foot["sindri.sprite"]["offset"][1] = LOOK["stilt-foot"][0][1] / 2 * PX
+        out = [thing(f"{name}-mark", sprite("white.png", 2.4, 0.14, 5, tint=[0.72, 0.84, 1, 0], unlit=True), x, y + 0.07)]
+        for k in range(2):
+            out += [thing(f"{name}-thigh-{k}", part("stilt-leg", 4), x, y), thing(f"{name}-shin-{k}", part("stilt-leg", 4), x, y), thing(f"{name}-foot-{k}", foot, x, y)]
+        return [*out, thing(name, {**look_of(kind), **script("looming", "Stilts", left=more[0], right=more[1], of=name)}, x, y)]
+    if kind == "veil":
+        name = f"veil-{i}"
+        (w, h), _, _ = LOOK["veiled"]
+        dark = sprite("veiled.png#dark-0", w * PX * VEILED, h * PX * VEILED, 40, tint=[1, 1, 1, 0], unlit=True)
+        return [thing(f"{name}-dark", dark, x, y), thing(name, {**look_of(kind, 6), **script("looming", "Veil", floor_y=more[0], dark=f"{name}-dark")}, x, y)]
+    if kind == "mouths":
+        down = {"kind": "ooze", "at": (x, y), "more": more[1:]}
+        called = [one(f"{i}-{k}", down, level, kept=True)[0] for k in range(CALLED)]
+        return [thing(f"mouths-{i}", {**look_of(kind, 4), **script("looming", "Mouths", range=more[0], others=f"ooze-{i}-", many=CALLED)}, x, y), *called]
+    if kind in ("bear", "fox"):
+        name = f"{kind}-{i}"
+        looks = look_of(kind, 4, **WORN)
+        if kind == "fox":
+            # It leans one way, and the picture is turned for the other.
+            looks["sindri.animation.sprite"]["clips"]["tail"]["frames"] = ["tail-1"]
+        return [thing(name, {**looks, **script("beasts", kind.title(), left=more[0], right=more[1], key=f"{kind}_{level.slug}", stray=f"{name}-stray")}, x, y), stray(name, x, y)]
+    if kind == "likeyou":
+        # Whoever it is, in black.
+        look = {**sprite("hare.png#idle-0", 2, 2, 5, oy=1 - PX, tint=[0.02, 0.025, 0.06, 1]), **clips("idle", idle=([f"idle-{k}" for k in range(4)], 0.2), run=([f"run-{k}" for k in range(8)], 0.06), jump=(["jump"], 1))}
+        drips = flecks("speck-puff", max=120, speed=2, lifetime=0.6, offset=[0, 0.5], gravity=[0, -7], size=0.26, size_end=0.08, colors=INKS)
+        return [thing(f"likeyou-{i}", {**look, **drips, **script("lurking", "LikeYou", range=more[0])}, x, y), thing(f"likeyou-{i}-eye", sprite("white.png", 2 * PX, 3 * PX, 6), *LIKE_EYE, parent=f"likeyou-{i}")]
     name = f"{kind}-{i}"
-    ink = flecks("speck-puff", max=140, speed=6, lifetime=0.7, offset=[0, 0.7], gravity=[0, -9], size=0.34, size_end=0.1, colors=INKS)
-    look = {**sprite(f"{kind}.png#{first}-0", w * PX, h * PX, 5, oy=h / 2 * PX, color_transform={"multiply": [1, 1, 1, 1], "offset": [0, 0, 0, 0]}, **(WORN if kind in ("wolf", "stag") else {})),
-            **clips(first, **{d: ([f"{d}-{k}" for k in range(many)], PACE.get(d, 0.2)) for d, many in frames.items()}), **ink}
+    look = look_of(kind, **(WORN if kind in ("wolf", "stag") else {}))
     if kind == "ooze":
-        return [thing(name, {**look, **script("dark", "Ooze", left=more[0], right=more[1])}, x, y)]
+        return [thing(name, {**look, **script("dark", "Ooze", left=more[0], right=more[1], **({"kept": True} if kept else {}))}, x, y)]
     if kind == "crawler":
         at, start = holds(level, x, y, *more)
         out = [thing(f"{name}-hold-{k}", script("dark", "Hold", up=round(up, 4), under=under), hx, hy) for k, (hx, hy, up, under) in enumerate(at)]
         return [*out, thing(name, {**look, **script("dark", "Crawler", on=name, many=len(at), first=start)}, x, y)]
+    if kind == "swollen":
+        out = [goo(f"{name}-goo-{k}", x, y) for k in range(GOOS)]
+        return [thing(name, {**look, **script("lurking", "Swollen", left=more[0], right=more[1], goo=f"{name}-goo-", many=GOOS)}, x, y), *out]
+    if kind == "bulge":
+        look["sindri.sprite"]["offset"][1] = -LOOK[kind][0][1] / 2 * PX
+        down = {"kind": "ooze", "at": (x, more[0]), "more": more[1:]}
+        return [thing(name, {**look, **script("lurking", "Bulge", floor_y=more[0], ooze=f"ooze-{i}")}, x, y), *one(i, down, level, kept=True)]
+    if kind == "folded":
+        look |= clips("lean", lean=(["lean-0"] * 14 + ["lean-1"], 0.2), unfold=([f"unfold-{k}" for k in range(3)], 0.15), slash=(["slash-0", "slash-1"], 0.09), stuck=(["stuck-0", "stuck-1"], 0.4), fold=(["unfold-2", "unfold-1", "unfold-0"], 0.15))
+        return [thing(name, {**look, **script("lurking", "Folded")}, x, y)]
     if kind == "hands":
         return [thing(name, {**look, **script("shapes", "Hands")}, x, y)]
-    (sw, sh), run, _ = LOOK["ooze"]
-    small = {**sprite("ooze.png#slide-0", sw * PX, sh * PX, 5, oy=sh / 2 * PX), **clips("slide", slide=([f"slide-{k}" for k in range(run["slide"])], 0.06)), **flecks("speck-puff", max=60, speed=2, lifetime=0.6, gravity=[0, -3], size=0.24, size_end=0.1, colors=INKS)}
-    return [thing(name, {**look, **script(*{"wolf": ("dark", "Wolf"), "stag": ("worn", "Stag")}[kind], left=more[0], right=more[1], key=f"{kind}_{level.slug}", stray=f"{name}-stray")}, x, y), thing(f"{name}-stray", {**small, **script("dark", "Stray")}, x, y - 400)]
+    return [thing(name, {**look, **script(*{"wolf": ("dark", "Wolf"), "stag": ("worn", "Stag")}[kind], left=more[0], right=more[1], key=f"{kind}_{level.slug}", stray=f"{name}-stray")}, x, y), stray(name, x, y)]

@@ -10,6 +10,49 @@ below with boxes that are not ticked. Paint it, look at it, tick it here, push, 
 for as long as there is time. Then say which ones are painted. The full test suite and the pull request
 are Claude's.
 
+## To do: those who are out there, 1. Four of them, to find out what they are
+
+There are 30 kinds of enemies now, and they all play as they should. But they are drawn by a program, and it shows: flat
+black, straight arms, a white box for an eye. **This job is yours all the way: what they look like, how
+they move, how many pictures it takes.** What they are and do is in [docs/enemies.md](../docs/enemies.md). Branch: `codex/enemies`.
+
+**What it is.** Those nobody remembers. They are not after anybody, and they are not evil. They are cold, and they crawl in where it is
+warm, and that is what makes them horrible: they press themselves against whoever has any warmth left, and get in under the skin of them.
+Black, wet, disgusting, and never still. It runs, it swells, it drips, something turns over in under it. Arms that are too long and
+have one joint too many, or none. Ends that come to a point and curl. Now and then, in the middle of it, something that was somebody
+once: fingers, a row of teeth, half a face pushed up against it from inside, a white plate with no face on it. It is never funny,
+and never a cartoon ghost. Blue light on the wet of it, so that it can be seen against a dark wall; no red, and no orange: those are ours.
+
+**These four first**, since everything after them is made of what is found out here:
+
+- [ ] `ooze`: a pool that slides in under somebody, draws itself in, comes up as spikes, and sags
+- [ ] `crawler`: on its hands along the roof, its head the wrong way round; and then it lets go
+- [ ] `wolf`: a wolf with it run down over the back and the eyes gone white. At half its life the back bursts open and what comes out is arms,
+      alive, as many as there is room for. This is the one that has to be best: all the others that somebody has got into follow from it
+- [ ] `stilts`, `stilt-leg`, `stilt-foot`: two legs as high as a room, and not much on top. The leg is one length of it, used four times, and bent at the knee
+
+Then stop, push, and show a picture of each of them in the game, where it is met, next to the hare.
+
+## To do: those who are out there, 2. The rest of them
+
+- [ ] `hands`, `shred`, `swollen`, `goo`, `bulge`, `folded`, `veil`, `mouths`, and the tall one, `forgotten`, if what was found out above asks for it
+- [ ] `turned`: what a crow is for as long as it dives. The crow itself is as it should be
+- [ ] The one that is like whoever is there has no picture: it is the hare's own, in black. It should have one, `likeyou`, with the hare's own movements
+- [ ] `stag`, `bear`, `fox`: as the wolf. The bear and the stag burst open, the fox does not
+- [ ] `owl`, `cat`, `goat`, `pike`, `heap`: these have it run down over them by `worn.wgsl`, and nothing else. Better ones of them, and the black of them too if that is better drawn
+
+What is only the winter (frostling, wisp, drop, hanger, hill, snapper, curl) has nobody in it, and is to stay white and blue.
+
+The rules:
+
+- A picture is a strip, or rows of one, in `art/pictures/NAME.png`, and each kind's size, what it does, and how many pictures of each are in `LOOK` beside its drawing, in
+  `tools/dark.py`, `shades.py` and `worse.py`; how fast they go is in `PACE`. **Both can be changed.** More pictures of a thing is better
+  than larger ones. The names of what it does stay, since the scripts ask for them.
+- What can be hit, and what hurts, is in the scripts, and stays as it is. So it has to stand as high and as wide as now, more or less, and have its feet where they are.
+- What it is about to do has to be seen *before* it does it, in the shape of it, from a phone.
+- No sheet over 2048 in either direction: `DOWN` in `tools/dark.py` is how many rows there are of one.
+- It faces right. The game turns it.
+
 ## To do: the screens, 1. The title, and what the rest is made of
 
 The world is painted, and what is put over it is not: flat blue boxes with orange ones among them, as in

@@ -13,6 +13,8 @@ const OOZE_SLIDES: number = 5.6;
 script Ooze {
     @export let left: number = 0.0;
     @export let right: number = 0.0;
+    // It is still up in something, and comes down later.
+    @export let kept: bool = false;
     var doing: String = "lie";
     var since: number = 0.0;
     var home: Vec2 = Vec2(0.0, 0.0);
@@ -22,7 +24,23 @@ script Ooze {
     var reels: number = 0.0;
     var glow: number = 0.0;
 
-    fn start() { this.home = Vec2(this.transform.position.x, this.transform.position.y); }
+    fn start() {
+        this.home = Vec2(this.transform.position.x, this.transform.position.y);
+        if this.kept { is_kept(); }
+    }
+
+    fn is_kept() {
+        this.doing = "gone";
+        this.transform.position.y = this.home.y - AWAY;
+    }
+
+    fn arrives(x: number) {
+        this.transform.position.x = clamp(x, this.left, this.right);
+        this.transform.position.y = this.home.y;
+        this.cold = OOZE_COLD;
+        Effects.emit(this.entity, 24.0);
+        begin("spent");
+    }
 
     fn begin(doing: String) {
         this.doing = doing;
@@ -112,6 +130,7 @@ script Ooze {
         this.transform.position.y = this.home.y;
         this.cold = OOZE_COLD;
         begin("lie");
+        if this.kept { is_kept(); }
     }
 }
 

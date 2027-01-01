@@ -166,7 +166,17 @@ is a wolf, from then on. In the Undercroft there are stains on the floor with th
 that is all they do, but there is somebody in the roof over the second of them. Any flare is enough to get loose, and so is jumping, in the end. In the
 schoolhouse it is only bits, as of burnt paper, that come together, and go through whoever is there, and apart. In Still Water it is a stag, that does not stop
 before there is a wall to stop it, and then its antlers sit fast in that. And on the Long Watch there are crows that sit and peck, as they do everywhere; only,
-when they get up these do not leave, and one of them at a time is not a bird for as long as it takes to get down here. All of them are in [enemies.md](enemies.md), with those that are still to come.
+when they get up these do not leave, and one of them at a time is not a bird for as long as it takes to get down here.
+
+In the mill there is one that is too full, and throws up where somebody stands, and is all over the place at the end. Under the
+ice of the Glass Hollow it has the shape of the hare, and is wherever the hare was a little while ago. In Hearthwick there is a stick that leans on a wall for as long
+as it is looked at, and a swelling up under a roof. Among the washing in the Undercroft there is a sheet that is nobody's: it
+comes down over whoever goes under it, and it is dark in there until it is shaken off. In the Cold Works there is a heap of
+faces that only calls, and then others come; and two legs as high as the room, that step over things; where one of them is going to be the floor
+goes white first. In the deep snow of First Frost there is a fox that goes down into the snow, and comes up on the other side from where
+its tail points. And in the cave under the top somebody has got into a bear: it is up on its hind legs, and down, twice, and then
+it has to get its breath. All it wanted was to sleep, and when it is let go of that is what it does. All of them are in
+[enemies.md](enemies.md).
 
 Before it gets up the mountain comes nearer. On the Lamp Road and in Hearthwick, three
 times each, there is one step that is felt and shakes down what is loose, and then
