@@ -3,6 +3,7 @@
 //!
 //! Most of it is tried in First Frost, in the yard of the house, by tiles 98 to 105.
 
+use sindri_core::SaveValue;
 use tinderfoot::Run;
 use tinderfoot::sim::{Found, Pad};
 
@@ -330,13 +331,13 @@ fn a_flare_lights_a_fire_from_further_off_than_it_is_lit_by_touch() {
 
 #[test]
 fn ice_only_steams_at_a_flare_and_gives_way_to_a_dash() {
-    // The pillar at the way into the mill, at 14.
+    // The block in the works, at 20.
     let through = |pad: Pad| {
-        let mut run = Run::open_area("mill", [12.6, 5.43, 0.0, 0.0], all()).unwrap();
+        let mut run = Run::open_area("works", [18.6, 24.43, 0.0, 0.0], all()).unwrap();
         hold(&mut run, REST, 10);
         hold(&mut run, pad, 4);
         hold(&mut run, RIGHT, 24);
-        run.hare()[0] > 14.5
+        run.hare()[0] > 20.5
     };
     assert!(!through(flare(1, 0)));
     assert!(through(Pad {
@@ -510,10 +511,12 @@ fn a_dash_down_goes_through_the_ice_it_is_stood_on() {
     for (area, x, top) in [
         ("still", 81.0, 4.0),
         ("undercroft", 52.0, 26.0),
-        ("wick", 174.0, 34.0),
+        ("wick", 174.0, 33.0),
         ("works", 90.0, 24.0),
     ] {
         let mut run = Run::open_area(area, [x, top + 0.43, 0.0, 0.0], all()).unwrap();
+        // The mountain has walked: until then there is a lid on the well.
+        run.saved_before(&[("woken", SaveValue::Flag(true))]);
         hold(&mut run, REST, 10);
         assert!(run.shared("grounded") > 0.5, "{area} {x}");
         hold(&mut run, DOWN, 20);
