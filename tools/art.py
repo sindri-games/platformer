@@ -973,17 +973,6 @@ def halo():
     return image
 
 
-def panel():
-    """The frame round every menu: nine-sliced."""
-    image = blank(24, 24)
-    rect(image, 1, 1, 22, 22, rgb("1b1a38"), 240)
-    for i in range(1, 23):
-        for x, y in [(i, 0), (i, 23), (0, i), (23, i)]:
-            put(image, x, y, rgb("e8945a") if y == 0 else rgb("7a4660"))
-    rect(image, 2, 2, 20, 1, rgb("35315f"))
-    return image
-
-
 def plate():
     """A button, in greys for a script to tint: nine-sliced."""
     image = blank(16, 16)
@@ -1234,7 +1223,7 @@ def everything(levels, fonts):
     sheet("wisp", wisp(), [f"drift-{i}" for i in range(4)])
     sheet("small", small_things(), ["grass-0", "grass-1", "grass-2", "bush", "crystal-0", "crystal-1", "valve", "boulder", "flower-0", "flower-1", "turf"])
     out.update({"heart": heart(), "heart-empty": heart(empty=True), "hud-lantern": hud_lantern(), "toadstool": toadstool(), "ice": ice_block(), "old-ice": old_ice(), "oil": oil(),
-                "thin-ice": thin_ice(), "slab": slab(), "halo": halo(), "seep": seep(), "panel": panel(),
+                "thin-ice": thin_ice(), "slab": slab(), "halo": halo(), "seep": seep(),
                 "logo": logo(fonts / "PixelifySans.ttf")})
     rng = np.random.default_rng(12)
     out["pine"] = pine(76, ["1c2550", "2c3a70", "d3e2f8"], rng)

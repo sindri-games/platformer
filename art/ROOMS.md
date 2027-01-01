@@ -21,10 +21,10 @@ Now the title is two dead lamps, a hare and two boxes in the middle. It is the f
 sees of the game, and it should be one picture that one would want to stay in for a while: large, cold and
 quiet, with one small warm thing in it. How, is up to you.
 
-- [ ] **The title screen**, all of it: what it is a picture of, the name, the line under it, and the buttons
-- [ ] **The name itself**, `logo.png`: snow on the letters, and fire in them, is right. Do it as well as it can be done
-- [ ] **A button**: at rest, chosen, and pressed. Chosen has to be seen at once, from a sofa, with no pointer on the screen
-- [ ] **A panel**, for everything that has to have something behind it
+- [x] **The title screen**, all of it: what it is a picture of, the name, the line under it, and the buttons
+- [x] **The name itself**, `logo.png`: snow on the letters, and fire in them, is right. Do it as well as it can be done
+- [x] **A button**: at rest, chosen, and pressed. Chosen has to be seen at once, from a sofa, with no pointer on the screen
+- [x] **A panel**, for everything that has to have something behind it
 
 Then stop, push, and show a picture of the title and of the settings screen with the new panel in it, both wide and
 as on a phone. That is where it is decided whether the rest is to be made this way.

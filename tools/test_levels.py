@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 
 import numpy as np
+from PIL import Image
 
 import cellars
 import doors
@@ -236,6 +237,25 @@ class Rooms(unittest.TestCase):
         for level in LEVELS.values():
             for chamber in level.chambers:
                 self.assertIn(chamber["kind"], {"", *cellars.ROOMS})
+
+
+class Trees(unittest.TestCase):
+    def test_all_of_them_stand_in_something(self):
+        """The trunk of a picture need not be in the middle of it: it is the trunk that has to be over ground."""
+        assets = Path(__file__).resolve().parent.parent / "assets"
+        for slug, level in LEVELS.items():
+            entities = {e["id"]: e for e in json.loads((assets / f"{slug}.scene").read_text())["entities"]}
+            for i, s in enumerate(level.scenery):
+                if s["kind"] not in ("pine-dead", "tree-green", "trunk-great"):
+                    continue
+                entity = entities[f"scenery-{i}"]
+                sprite = entity["components"]["sindri.sprite"]
+                there = np.array(Image.open(assets / sprite["texture"]).convert("RGBA"))[:, :, 3] > 40
+                foot = np.where(there[np.where(there.any(1))[0][-1]])[0]
+                off = (foot.mean() + 0.5 - there.shape[1] / 2) * sprite["size"][0] / there.shape[1]
+                x = s["x"] + off * entity["transform_3d"]["scale"][0]
+                with self.subTest(area=slug, tree=(s["x"], s["y"])):
+                    self.assertNotIn(level.at(int(x), level.height - round(s["y"])), " .", f"nothing under it at {x:.1f}")
 
 
 if __name__ == "__main__":

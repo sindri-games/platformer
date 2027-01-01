@@ -174,6 +174,15 @@ def take(drawn, sheets, grids, documents, borders, partly=False):
     """
     made, wrong = pictures(), []
     uses, _ = seen_in(documents)
+    # The menu artwork has no procedural stand-in. Keep the slices and
+    # the position of the hare in the valley tied to these dimensions.
+    for name, (w, h) in {"title-valley": (864, 360), "menu-button": (36, 24), "panel": (56, 56)}.items():
+        if name not in uses:
+            continue
+        if name not in made or made[name].image.shape[:2] != (h, w):
+            wrong.append(f"art/pictures/{name}.png: expected a {w}x{h} picture")
+        else:
+            drawn[name] = made[name].image
     offsets = {}
     for document in documents.values():
         for entity in document["entities"]:

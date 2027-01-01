@@ -360,7 +360,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | icon-map | 24×24 | 1 | shape | every area | white: it is tinted |
 | icon-pause | 24×24 | 1 | shape | every area | white: it is tinted |
 | knob | 20×20 | 1 | shape | every area |  |
-| logo | 307×50 | 1 | shape | Keeper's House, the title page |  |
+| logo | 307×50 | 1 | shape | Keeper's House, the title page | **by hand**  |
 | vignette | 320×180 | 1 | size | every area |  |
 
 ## Everything else
@@ -611,6 +611,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | memory-lesson | 62×38 | 1 | frames | Hearthwick | **by hand** greys only: a shader makes it light |
 | memory-quilt | 50×14 | 1 | frames | Keeper's House | **by hand** greys only: a shader makes it light |
 | memory-supper | 56×24 | 1 | frames | Keeper's House | **by hand** greys only: a shader makes it light |
+| menu-button | 36×24 | 1 | size | First Frost, Glass Hollow, Long Drip, Cold Works, 10 more, the ending page, the ending-all page, the ending-some page | **by hand**  |
 | mill-alight | 176×216 | 1 | frames | Icebound Mill | **by hand** comes with mill-house |
 | mill-house | 176×216 | 1 | frames | Icebound Mill | **by hand** comes with mill-alight |
 | mill-wheel | 152×152 | 1 | frames | Icebound Mill | **by hand** comes with wheel-ice |
@@ -630,7 +631,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | owl-bough | 34×10 | 1 | frames | Bell Wood | **by hand**  |
 | page | 416×72 | 1 | frames | every area |  |
 | palm-wall | 48×256 | 1 | frames | Under the Mountain |  |
-| panel | 24×24 | 1 | size | First Frost, Glass Hollow, Long Drip, Cold Works, 10 more, the pause page, the settings page, the workshop page |  |
+| panel | 56×56 | 1 | size | First Frost, Glass Hollow, Long Drip, Cold Works, 10 more, the pause page, the settings page, the workshop page | **by hand**  |
 | pine | 41×76 | 1 | frames | The Crossing, Icebound Mill | **by hand**  |
 | plate | 16×16 | 1 | size | every area |  |
 | print | 8×8 | 1 | frames | every area | **by hand**  |
@@ -865,6 +866,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | the-white | 96×176 | 1 | frames | Under the Mountain |  |
 | thin-ice | 48×12 | 1 | size | First Frost, Glass Hollow, Long Drip, The Last Hearth, 4 more | **by hand**  |
 | tip | 48×36 | 1 | frames | Cold Works | **by hand**  |
+| title-valley | 864×360 | 1 | frames | the title page | **by hand**  |
 | toadstool | 24×16 | 1 | frames | Icebound Mill, Where It Lay | **by hand**  |
 | vine-2 | 24×32 | 1 | frames | Buried Wood | **by hand**  |
 | vine-3 | 24×48 | 1 | frames | Buried Wood | **by hand**  |

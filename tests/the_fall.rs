@@ -55,6 +55,20 @@ fn the_end_of_the_lookout_goes_from_under_it_and_it_is_let_go_in_the_air() {
         assert!(run.shared("grounded") > 0.5 && run.shared("hurts") < 0.5);
         assert!((run.hare()[1] - 36.0).abs() < 2.0, "{:?}", run.hare());
         assert!(run.shared("mist") < 0.01);
+        // Up again, by the way in the west: the fog it went down into and came up
+        // out of does not lie over everything there.
+        let hare = run.find("hare").unwrap();
+        let data = run.world.get_mut(hare).unwrap();
+        let place = data.transform_3d.as_mut().unwrap();
+        place.position[0] = 24.0;
+        place.position[1] = 61.0;
+        run.until_in("watch.scene");
+        run.wait(0.5);
+        for sheet in 0..4 {
+            let sheet = run.find(&format!("fog-{sheet}")).unwrap();
+            let at = run.world.get(sheet).unwrap().transform_3d.unwrap().position;
+            assert!(at[1] < -300.0, "{at:?}");
+        }
     }
 }
 
