@@ -118,7 +118,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | dead-coal | 20×20 | 2 × 1: dead, lit | frames | Cold Works | **by hand**  |
 | digger | 96×80 | 6 × 1: out-0 to 1, burst, daze, sits-0 to 1 | frames | Buried Wood | **by hand**  |
 | dog | 64×48 | 24 × 3: 72 of them, named in assets/textures | frames | Icebound Mill, The Last Hearth, Hearthwick, the last-night page | **by hand**  |
-| dog-torn | 96×80 | 5 × 1: gag-0 to 1, wide-0 to 2 | frames | Icebound Mill |  |
+| dog-torn | 96×80 | 5 × 1: gag-0 to 1, wide-0 to 2 | frames | Icebound Mill | **by hand**  |
 | drop | 12×40 | 3 × 1: swell-0, fall-0, stand-0 | frames | Long Drip, Lamp Road, The Harbour | **by hand**  |
 | embers | 56×24 | 7 × 1: cold, lit-0 to 2, blue-0 to 2 | frames | Cold Works | **by hand**  |
 | eye-lids | 96×64 | 6 × 1: lid-0 to 5 | size | The Crossing, The Last Hearth, The Long Watch, Still Water, the ending page, the ending-all page, the ending-some page | six frames, from shut to open, of the left one: the other is it turned round |
@@ -149,9 +149,9 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | hearth | 64×64 | 5 × 1: cold, lit-0 to 3 | frames | The Crossing, Glass Hollow, Long Drip, Cold Works, 5 more, the ending page, the ending-all page, the ending-some page | **by hand**  |
 | hill | 48×34 | 9 × 1: lie-0, wake-0 to 1, walk-0 to 3, curl-0 to 1 | frames | Where It Lay | **by hand**  |
 | house-fire | 48×40 | 4 × 1: lit-0 to 3 | frames | Cold Works, Keeper's House, Hearthwick, Undercroft, 1 more | **by hand**  |
-| husk-body | 104×72 | 9 × 1: go-0 to 3, low-0 to 1, high-0 to 1, limp-0 | frames | Icebound Mill |  |
-| husk-hand | 36×28 | 3 × 1: plant-0, reach-0, grip-0 | frames | Icebound Mill |  |
-| husk-head | 64×64 | 7 × 1: shut-0, split-0 to 2, scream-0 to 2 | frames | Icebound Mill |  |
+| husk-body | 104×72 | 13 × 1: go-0 to 7, low-0 to 1, high-0 to 1, limp-0 | frames | Icebound Mill | **by hand**  |
+| husk-hand | 36×28 | 9 × 1: plant-0 to 2, reach-0 to 2, grip-0 to 2 | frames | Icebound Mill | **by hand**  |
+| husk-head | 64×64 | 7 × 1: shut-0, split-0 to 2, scream-0 to 2 | frames | Icebound Mill | **by hand**  |
 | husk-stain | 64×18 | 6 × 1: boil-0 to 5 | frames | Icebound Mill |  |
 | lamp | 112×110 | 2 × 1: dead, lit | frames | Keeper's House, Lamp Road, Hearthwick, The Harbour, 1 more, the ending page, the ending-all page, the ending-some page | **by hand**  |
 | leaf | 80×48 | 4 × 1: shut, stir, half, open | frames | Buried Wood | **by hand**  |
@@ -528,11 +528,11 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | hook-claw | 12×14 | 1 | frames | every area | **by hand**  |
 | hook-pole | 16×3 | 1 | frames | every area | **by hand**  |
 | hud-cinder | 12×14 | 1 | shape | every area | **by hand**  |
-| husk-far-lower | 64×12 | 1 | frames | Icebound Mill |  |
-| husk-far-upper | 56×14 | 1 | frames | Icebound Mill |  |
-| husk-lower | 64×12 | 1 | frames | Icebound Mill |  |
+| husk-far-lower | 64×12 | 1 | frames | Icebound Mill | **by hand**  |
+| husk-far-upper | 56×14 | 1 | frames | Icebound Mill | **by hand**  |
+| husk-lower | 64×12 | 1 | frames | Icebound Mill | **by hand**  |
 | husk-strand | 48×8 | 1 | frames | Icebound Mill |  |
-| husk-upper | 56×14 | 1 | frames | Icebound Mill |  |
+| husk-upper | 56×14 | 1 | frames | Icebound Mill | **by hand**  |
 | ice | 32×32 | 1 | size | First Frost, The Crossing, Glass Hollow, Cold Works, 10 more | **by hand**  |
 | keepsake-boot | 24×24 | 1 | shape | Where It Lay | **by hand**  |
 | keepsake-candle | 24×24 | 1 | shape | Undercroft | **by hand**  |

@@ -283,13 +283,13 @@ def torn(doing, k):
 
 
 SHEETS = {
-    "husk-body": (dict(go=4, low=2, high=2, limp=1), body),
+    "husk-body": (dict(go=8, low=2, high=2, limp=1), body),
     "husk-head": (dict(shut=1, split=3, scream=3), head),
-    "husk-hand": (dict(plant=1, reach=1, grip=1), hand),
+    "husk-hand": (dict(plant=3, reach=3, grip=3), hand),
     "husk-stain": (dict(boil=6), lambda _, k: stain(k)),
     "dog-torn": (dict(gag=2, wide=3), torn),
 }
-PACE = {"go": 0.08, "low": 0.1, "high": 0.12, "scream": 0.05, "boil": 0.07}
+PACE = {"go": 0.06, "plant": 0.095, "reach": 0.075, "grip": 0.12, "low": 0.1, "high": 0.12, "scream": 0.05, "boil": 0.07}
 
 
 def names(kind):
