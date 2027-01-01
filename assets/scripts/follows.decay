@@ -25,6 +25,8 @@ script Follows {
             for i in 0..2 { World.find("mark-ahead-" + i.fixed(0)).sprite.tint.a = 1.0; }
         }
         this.wait -= dt;
+        // Whoever that is, it has been seen first, and is behind it now.
+        if !Save.flag("tall_passed", false) { return; }
         if this.over || this.next >= this.many || this.wait > 0.0 { return; }
         // Not while it is looked at.
         if Run.facing < 0.0 || Run.out || Small.asleep || Ashes.flame { return; }
@@ -99,5 +101,175 @@ script Peeks {
         if seen { Audio.play("audio/indrawn.wav", 0.3); }
         this.up = max(0.0, this.up - dt / 0.16);
         put();
+    }
+}
+
+// The one whose feet they are, before that. It cannot leave a light alone. It is seen to
+// put out a lamp, from the other side of a brook; and then it stands in the way, with
+// nothing to fight it with yet. Whoever goes up to it is reached for. But by then it is
+// known what it wants more than that.
+const TALL_REACHES: number = 20.0;
+const TALL_NEAR: number = 4.6;
+// How high up in a lamp its light is, and in itself the arm it reaches with.
+const WICK_UP: number = 3.4;
+const ARM_UP: number = 0.9;
+const TALL_NOWHERE: number = -400.0;
+
+script Tall {
+    @export let first: String = "";
+    @export let second: String = "";
+    @export let home: number = 0.0;
+    @export let floor_y: number = 0.0;
+    var doing: String = "away";
+    var since: number = 0.0;
+    var x: number = 0.0;
+    var y: number = 0.0;
+    var way: number = -1.0;
+    var here: number = 0.0;
+    var means: number = 0.0;
+    var over: bool = false;
+    // Which lamp it is at, or none, when it is the hare.
+    var lamp: String = "";
+    var burns: number = 0.0;
+    var goes_to: number = 0.0;
+
+    fn start() { this.over = Save.flag("tall_passed", false) || Save.flag("found_flare", false); }
+
+    fn begin(doing: String, clip: String) {
+        this.doing = doing;
+        this.since = 0.0;
+        Animation.play(this.entity, clip);
+    }
+
+    fn update(dt: number) {
+        this.since += dt;
+        if Small.asleep || Ashes.flame || Run.out { this.doing = "away"; }
+        if this.doing == "away" {
+            this.here = max(0.0, this.here - dt * 2.6);
+            this.means = max(0.0, this.means - dt * 2.0);
+            if this.here <= 0.0 && !this.over && !Small.asleep && !Ashes.flame && !Run.out { looks_about(dt); }
+        } else {
+            goes_on(dt);
+        }
+        this.transform.position.x = this.x;
+        this.transform.position.y = this.y;
+        if this.here <= 0.0 { this.transform.position.y = TALL_NOWHERE; }
+        this.transform.scale.x = this.way;
+        this.sprite.shader_params.x = this.here;
+        this.sprite.shader_params.y = this.means;
+    }
+
+    fn lit(name: String) -> bool { return Lamp.on(World.find(name)).lit; }
+
+    fn looks_about(dt: number) {
+        if !Save.flag("tall_seen", false) {
+            let off = Run.x - World.find(this.first).transform.position.x;
+            // Once the hare has somewhere to stand and see it from, or is by far enough.
+            if lit(this.first) && Run.grounded && (off > 11.0 || (off > 5.0 && Run.y > World.find(this.first).transform.position.y + 1.0)) { comes_to(this.first); }
+            return;
+        }
+        if Run.x < this.home - 24.0 { return; }
+        if lit(this.second) && Run.x < this.home {
+            comes_to(this.second);
+            return;
+        }
+        this.x = this.home;
+        this.y = this.floor_y;
+        this.way = -1.0;
+        this.lamp = "";
+        begin("stands", "stand");
+    }
+
+    // Up out of the snow beside it, on the side the hare is not.
+    fn comes_to(name: String) {
+        let at = World.find(name).transform.position;
+        this.lamp = name;
+        this.way = sign(Run.x - at.x + 0.01);
+        this.x = at.x - this.way * 2.4;
+        this.y = at.y;
+        begin("stands", "stand");
+        Audio.play("audio/hollow.wav", 0.34);
+    }
+
+    fn goes_on(dt: number) {
+        let t = this.since;
+        if this.doing == "stands" {
+            this.here = min(0.9, this.here + dt * 1.5);
+            this.means = 0.15;
+            if this.lamp != "" {
+                if t > 1.0 { draws(); }
+                return;
+            }
+            waits(dt);
+        } else if this.doing == "draws" {
+            this.here = 1.0;
+            this.means = min(1.0, t * 2.6);
+            this.x -= this.way * dt * 0.9;
+            if t > 0.75 {
+                Audio.play("audio/whump.wav", 0.3);
+                begin("reaches", "reach");
+            }
+        } else if this.doing == "reaches" {
+            this.x += this.way * TALL_REACHES * dt;
+            hurts(this.x + this.way * 0.9, this.y + 0.75, 0.95, 0.42);
+            if (this.goes_to - this.x) * this.way <= 0.0 {
+                if this.lamp != "" && lit(this.lamp) { Lamp.on(World.find(this.lamp)).put_out(); }
+                if this.lamp == this.first { Save.set_flag("tall_seen", true); }
+                begin("spent", "spent");
+            }
+        } else if this.doing == "spent" {
+            var floor_y: number = this.floor_y;
+            if this.lamp != "" { floor_y = World.find(this.lamp).transform.position.y; }
+            this.y = lerp(this.y, floor_y, 1.0 - exp(-7.0 * dt));
+            this.means = max(0.05, 0.6 - t);
+            // That was all there was in it. Then it looks who that was.
+            if t > 1.5 {
+                this.way = sign(Run.x - this.x + 0.01);
+                begin("looks", "stand");
+            }
+        } else if this.doing == "looks" {
+            this.means = 1.0;
+            if t > 0.9 { begin("away", "stand"); }
+        }
+    }
+
+    // In the way.
+    fn waits(dt: number) {
+        if Run.x > this.home + 3.2 {
+            this.over = true;
+            Save.set_flag("tall_passed", true);
+            begin("away", "stand");
+            return;
+        }
+        if lit(this.second) && this.since > 0.5 {
+            this.means = 1.0;
+            begin("away", "stand");
+            return;
+        }
+        if Run.x < this.home - 26.0 {
+            begin("away", "stand");
+            return;
+        }
+        hurts(this.x, this.y + 1.3, 0.35, 1.2);
+        this.way = sign(Run.x - this.x + 0.01);
+        if abs(Run.x - this.x) < TALL_NEAR && Run.y < this.y + 4.0 && this.here > 0.6 { draws(); }
+    }
+
+    fn draws() {
+        begin("draws", "draw");
+        Audio.play("audio/hollow.wav", 0.42);
+        if this.lamp != "" {
+            let at = World.find(this.lamp).transform.position;
+            this.y = at.y + WICK_UP - ARM_UP;
+            this.goes_to = at.x - this.way * 2.2;
+            return;
+        }
+        this.y = clamp(Run.y - 0.75, this.floor_y, this.floor_y + 3.0);
+        this.goes_to = clamp(Run.x + this.way * 2.4, this.home - 9.0, this.home + 2.0);
+    }
+
+    fn hurts(x: number, y: number, half_w: number, half_h: number) {
+        if Run.spared || Run.blue || Run.home || this.here < 0.6 || !hare_within(x, y, half_w, half_h) { return; }
+        Hare.on(World.find("hare")).knocked(this.x);
     }
 }

@@ -509,7 +509,7 @@ fn what_it_made_goes_home_ahead_of_the_hare() {
     go(&mut run, 1, 2.6);
     run.wait(0.1);
     assert!((step(&run) - 2.0).abs() < 0.01, "{}", step(&run));
-    let mut run = Run::open_area("road", [46.0, 13.43, 0.0, 0.0], Found::default()).unwrap();
+    let mut run = Run::open_area("road", [26.3, 15.43, 0.0, 0.0], Found::default()).unwrap();
     run.saved_before(&[("snow_hare", SaveValue::Number(4.0))]);
     run.wait(0.1);
     let at = place(&run, "snow-hare-4");

@@ -2,7 +2,8 @@
 
 What has been decided and is not built yet, and the rules it is held to. **It gives
 the whole game away.** What is built is in [the-game.md](the-game.md); how areas are to
-be made deeper is in [bigger.md](bigger.md), and how fighting is to be made better in [fighting.md](fighting.md). Take a thing out of here once it is built.
+be made deeper is in [bigger.md](bigger.md), how fighting is to be made better in [fighting.md](fighting.md), and who
+is to be fought in [enemies.md](enemies.md). Take a thing out of here once it is built.
 
 ## What it is held to
 
@@ -53,7 +54,8 @@ be made deeper is in [bigger.md](bigger.md), and how fighting is to be made bett
   warm, the small one goes to the house by itself, ahead of whoever is going that way, and
   in the end stands by the cradle. It is never seen to go, and it is never said why.
 - Who comes along behind the hare on the Lamp Road is one of those nobody remembers. They
-  only want to be where the light is. It is never said, and they are never met there.
+  only want to be where the light is. It is never said.
+- Where one of them has been there is black left, and nothing has black on it for no reason.
 - The lamplighter and the ringer are each "he".
 
 ## Next

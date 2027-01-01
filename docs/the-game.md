@@ -147,8 +147,12 @@ What stands behind them when they have gone is somebody nobody remembers. A flar
 is enough to know one of them again, once it has reached and has nothing left. The
 tall one wants the last of the coals, and bends down to them to get it.
 
-Somebody comes along the Lamp Road behind the hare, the first time. There are only their feet
-in the snow, one after the other, and they stop when it turns round; if it stands still, they
+The first stretch of the Lamp Road is what was put down by whoever went along it: a clock by the gate, a
+chair, a cradle, a trunk where the small bridge broke, a bundle, the toys, and by the great bridge one mitten.
+Somebody puts out the lamps. It is seen from the other side of the brook: it stands up out of the snow by the lamp the hare has
+just lit, reaches over, and it is dark, and black runs down over the glass. Further on it stands in the way, and there is nothing to
+fight it with yet. It reaches for whoever comes up to it; but light the lamp, and it is at the lamp. Once it is got by there are only its feet
+in the snow behind the hare, one after the other, and they stop when it turns round; if it stands still, they
 come closer. They go as far as a lamp, and when the hare has its back to it that lamp goes out.
 Then the next one is lit, and nobody has been there, but for two feet in the snow. Later, past
 the bridge, one of them stands and looks after the hare over the edge it has just climbed.

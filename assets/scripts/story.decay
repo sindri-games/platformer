@@ -43,12 +43,18 @@ script Lamp {
     @export let key: String = "";
     @export let fails: bool = false;
     @export let ahead: bool = false;
+    // Black has run down over it. That is how it is left by who puts one out.
+    @export var fouled: bool = false;
     var due: number = 0.5;
     var lit: bool = false;
     var flare: number = 0.0;
+    // For a while after it has been put out it does not take.
+    var cold: number = 0.0;
 
     fn start() {
+        if Save.flag("black_" + this.key, false) { this.fouled = true; }
         if !Save.flag(this.key, false) { return; }
+        this.fouled = false;
         this.lit = true;
         Animation.play(this.entity, "lit");
     }
@@ -61,6 +67,8 @@ script Lamp {
             if this.fails && !Save.flag("lamp_failed", false) { goes_out(); }
             return;
         }
+        this.cold = max(0.0, this.cold - dt);
+        if this.cold > 0.0 { return; }
         // By going by, or by a flare from a good way off.
         let by = !Run.out && abs(Run.x - p.x) < 1.2 && abs(Run.y - p.y - 1.0) < 2.6;
         if !by && this.ahead && Save.flag("lamp_failed", false) && !Save.flag("lamp_ahead", false) && Run.x < p.x && p.x - Run.x < 14.0 && !Small.asleep {
@@ -81,6 +89,8 @@ script Lamp {
     fn catches() {
         this.lit = true;
         this.flare = 1.0;
+        if this.fouled { Save.set_flag("black_" + this.key, false); }
+        this.fouled = false;
         Save.set_flag(this.key, true);
         Animation.play(this.entity, "lit");
         Effects.emit(this.entity, 9.0);
@@ -90,8 +100,15 @@ script Lamp {
         let off = Run.x - this.transform.position.x;
         if off * Run.facing < 0.0 || abs(off) < 6.5 || abs(off) > 13.0 || Run.out || Small.asleep { return; }
         Save.set_flag("lamp_failed", true);
+        put_out();
+    }
+
+    fn put_out() {
         Save.set_flag(this.key, false);
+        Save.set_flag("black_" + this.key, true);
+        this.fouled = true;
         this.lit = false;
+        this.cold = 1.6;
         this.light2d.intensity = 0.0;
         Animation.play(this.entity, "dead");
         Audio.play("audio/indrawn.wav", 0.3);

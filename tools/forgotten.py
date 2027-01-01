@@ -111,6 +111,56 @@ def footprint():
     return out
 
 
+WET, SHINE = (38, 44, 74), (150, 168, 206)
+
+
+def wet(inside, seed):
+    """What they leave: black, with a little light lying on it where it bulges."""
+    image = blank(inside.shape[1], inside.shape[0])
+    near = np.pad(inside, 1)
+    up, left, right = near[:-2, 1:-1], near[1:-1, :-2], near[1:-1, 2:]
+    image[inside] = (*DARK, 255)
+    image[inside & (~left | ~right)] = (*DEEP, 255)
+    image[inside & ~up] = (*WET, 255)
+    rng = np.random.default_rng(seed)
+    image[inside & ~up & (rng.random(inside.shape) < 0.3)] = (*SHINE, 255)
+    return image
+
+
+PHASES = 6
+
+
+def pool(k):
+    """Lying on the ground, and not quite still: now and then a finger of it comes up, and feels about."""
+    wide, tall = 48, 16
+    v, u = np.mgrid[0:tall, 0:wide]
+    x, y = u + 0.5 - wide / 2, tall - v - 0.5
+    turn = k / PHASES * 2 * np.pi
+    high = 5.2 * np.sqrt(np.clip(1 - (x / 23) ** 2, 0, 1)) + 0.8 * np.sin(x * 0.7 + turn) * (np.abs(x) < 20)
+    inside = y < high
+    for at, lean, phase in ((-9, 1.5, 0), (6, -2, 2.4), (13, 1, 4.1)):
+        long_ = 3 + 8 * max(0, np.sin(turn + phase))
+        inside |= (np.abs(x - at - lean * y / 8 * np.sin(turn + phase)) < 3.2 - y / (long_ + 3) * 2.6) & (y < long_ + 3)
+    return wet(inside, 3)
+
+
+def drips(k, wide=32, tall=30, seed=5):
+    """Hung over whatever it is on, by the top of it, and running down."""
+    rng = np.random.default_rng(seed)
+    v, u = np.mgrid[0:tall, 0:wide]
+    x = u + 0.5 - wide / 2
+    over = 1 - (x / (wide / 2)) ** 2
+    top = 4 - 4 * np.clip(over, 0, 1) ** 0.5 + 0.7 * np.sin(x * 0.8 + 1)
+    inside = (v >= top) & (v < top + 4 + 4 * np.clip(over, 0, 1)) & (over > 0.03)
+    for i in range(wide // 6):
+        at = (i + 0.5) * 6 - wide / 2 + rng.uniform(-1, 1)
+        long_ = rng.uniform(0.3, 0.9) * tall * (1 - (at / (wide / 2)) ** 2 * 0.5)
+        now = long_ * (0.82 + 0.18 * np.sin(k / PHASES * 2 * np.pi + i * 1.9))
+        bulb = np.hypot(x - at, v - now) < 1.9
+        inside |= ((np.abs(x - at) < 0.8 + 3.4 * np.exp(-np.clip(v - 5, 0, 99) / 3.5)) & (v > 5) & (v < now)) | bulb
+    return wet(inside, seed)
+
+
 def row(made):
     out = blank(sum(i.shape[1] for i in made), made[0].shape[0])
     x = 0
@@ -124,7 +174,11 @@ NAMES = ["stand-0", "stand-1", "stand-2", "draw-0", "draw-1", "reach-0", "reach-
 BIG_NAMES = ["loom-0", "loom-1", "bow-0", "bow-1", "blow-0", "hurt-0"]
 
 
+BLACK = {"pool": pool, "drips": drips, "lamp": lambda k: drips(k, 24, 34, 9)}
+
+
 def pictures():
     small = [standing(-1.5, 1), standing(0, 2), standing(1.5, 3), drawing(0, 4), drawing(4, 5), reaching(41, 6), reaching(46, 7), bent(0, 8), bent(3, 9), falling(10)]
     big = [looming(-2, 11), looming(2, 12), bowing(0, 0, 13), bowing(-3, 1, 14), bowing(-6, 4, 15), looming(9, 16)]
-    return {"footprint": footprint(), "over-the-edge": over_the_edge()}, {"forgotten": (row(small), NAMES), "forgotten-tall": (row(big), BIG_NAMES), "forgotten-arm": (row([arm(0, 17), arm(4, 18)]), ["over-0", "down-0"])}
+    return {"footprint": footprint(), "over-the-edge": over_the_edge()}, {"forgotten": (row(small), NAMES), "forgotten-tall": (row(big), BIG_NAMES), "forgotten-arm": (row([arm(0, 17), arm(4, 18)]), ["over-0", "down-0"]),
+           **{f"black-{kind}": (row([make(k) for k in range(PHASES)]), [f"still-{k}" for k in range(PHASES)]) for kind, make in BLACK.items()}}

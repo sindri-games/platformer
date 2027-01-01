@@ -457,6 +457,66 @@ def cradle():
 # --- Out of doors ---------------------------------------------------------
 
 
+def left_out(make):
+    """A thing of a house that has been out in it since: with snow on whatever it can lie on, and over its feet."""
+    image = make()
+    if Pen.bare:
+        return image
+    solid = image[..., 3] > 0
+    for x in range(solid.shape[1]):
+        ys = np.nonzero(solid[:, x])[0]
+        if not len(ys):
+            continue
+        top = ys[0]
+        deep = 2 + (x * 7 % 11 < 4)
+        image[top : top + deep, x] = (*WHITE, 255)
+        if top + deep < solid.shape[0] and solid[top + deep, x]:
+            image[top + deep, x] = (*BLUE, 255)
+        up = 1 + (x * 5 % 9 < 4)
+        image[-up:, x] = (*WHITE, 255)
+    return image
+
+
+def rocker():
+    """A chair to rock in, facing the way they went."""
+    p = Pen(34, 42)
+    p.arc(16, 14, 15, 13, 35, 145, WOOD_["h"], 2)
+    for x in (9, 23):
+        p.line(x, 2, x, 15, WOOD_["m"], 2)
+    p.beam(6, 15, 21, 3)
+    p.line(8, 17, 3, 39, WOOD_["l"], 3)
+    p.line(12, 18, 7, 39, WOOD_["d"], 1)
+    p.line(3, 39, 9, 40, WOOD_["h"], 2)
+    p.line(24, 17, 24, 25, WOOD_["m"], 2)
+    p.line(8, 25, 26, 25, WOOD_["h"], 2)
+    p.poly([(8, 18), (24, 18), (23, 20), (9, 20)], CLOTH[0])
+    return p.done()
+
+
+def bundle_out():
+    """What could be tied up in a cloth, come open."""
+    p = Pen(38, 20)
+    p.poly([(2, 0), (5, 9), (12, 13), (20, 12), (25, 5), (27, 0)], CLOTH[1])
+    p.poly([(5, 9), (12, 13), (17, 13), (10, 7)], rgb("5a7898"))
+    p.line(12, 13, 9, 18, CLOTH[1], 2)
+    p.line(13, 13, 18, 17, rgb("5a7898"), 2)
+    p.line(25, 1, 34, 2, IRON["h"], 1)  # a spoon
+    p.oval(35, 2, 1, 1, IRON["h"])
+    p.oval(29, 4, 3, 3, BRASS["l"])  # and a cup
+    p.rect(28, 3, 2, 2, BRASS["d"])
+    return p.done()
+
+
+def mitten():
+    """One, and a small one."""
+    p = Pen(14, 9)
+    p.poly([(4, 1), (4, 5), (7, 7), (10, 6), (11, 3), (9, 1)], rgb("d8434e"))
+    p.line(5, 5, 3, 7, rgb("d8434e"), 2)
+    p.rect(2, 1, 3, 3, rgb("f0e6dc"))
+    p.line(7, 2, 10, 3, rgb("a02c40"), 1)
+    return p.done()
+
+
 def fence():
     p = Pen(88, 24)
     for x in range(3, 88, 14):
@@ -1761,6 +1821,8 @@ SCENERY = {  # what it is drawn by, and the layer it stands on unless told other
     "glass-furnace": (glass_furnace, -5), "barrel": (barrel, -3), "lamp-glasses": (lamp_glasses, -3),
     "lantern": (lantern_lit, -1), "ice-lamp": (ice_lamp, 1), "flowers": (flowers, -1), "tree-green": (lambda: green_tree(np.random.default_rng(62), 104), -5),
 }
+SCENERY.update({"rocker": (lambda: left_out(rocker), -2), "clock-out": (lambda: left_out(clock), -2), "cradle-out": (lambda: left_out(cradle), -2),
+                "trunk-out": (lambda: left_out(trunk), -2), "bundle": (lambda: left_out(bundle_out), -1), "toys-out": (lambda: left_out(toys), -2), "mitten": (mitten, -1)})
 SCENERY["dog-bowl"] = (dog.bowl, -1)
 SCENERY["dog-claws"] = (dog.clawed, -1)
 SCENERY.update(school.SCENERY)

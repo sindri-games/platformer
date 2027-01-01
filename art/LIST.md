@@ -95,6 +95,9 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | ash-22 | 28×352 | 4 × 1: fall-0 to 3 | frames | Cold Works | **by hand**  |
 | bellows | 38×26 | 5 × 1: rest-0, draw-0 to 1, blow-0 to 1 | frames | Cold Works | **by hand**  |
 | belt | 64×10 | 4 × 1: go-0 to 3 | frames | Cold Works | **by hand**  |
+| black-drips | 32×30 | 6 × 1: still-0 to 5 | frames | Lamp Road |  |
+| black-lamp | 24×34 | 6 × 1: still-0 to 5 | frames | Lamp Road |  |
+| black-pool | 48×16 | 6 × 1: still-0 to 5 | frames | Lamp Road |  |
 | blow | 80×80 | 25 × 1: small-0 to 4, big-0 to 4, last-0 to 4, cold-0 to 4, dull-0 to 4 | frames | every area |  |
 | blue-flame | 48×28 | 3 × 1: burn-0 to 2 | frames | every area | **by hand**  |
 | bolt | 16×22 | 2 × 1: dead, lit | frames | Schoolhouse |  |
@@ -118,7 +121,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | eye-lids | 96×64 | 6 × 1: lid-0 to 5 | size | The Crossing, The Last Hearth, The Long Watch, Still Water, the ending page, the ending-all page, the ending-some page | six frames, from shut to open, of the left one: the other is it turned round |
 | finch | 26×22 | 7 × 1: sit, peck, doze, fly-0 to 3 | frames | The Crossing, Glass Hollow, Long Drip, Icebound Mill, 4 more | **by hand**  |
 | flare | 40×40 | 4 × 1: burn-0 to 3 | frames | every area | **by hand**  |
-| forgotten | 96×96 | 10 × 1: stand-0 to 2, draw-0 to 1, reach-0 to 1, spent-0 to 1, fall-0 | frames | The Crossing, Glass Hollow, Long Drip, Cold Works, 2 more |  |
+| forgotten | 96×96 | 10 × 1: stand-0 to 2, draw-0 to 1, reach-0 to 1, spent-0 to 1, fall-0 | frames | The Crossing, Glass Hollow, Long Drip, Cold Works, 3 more |  |
 | forgotten-arm | 48×192 | 2 × 1: over-0, down-0 | frames | The Crossing, Glass Hollow, Long Drip, Cold Works, 2 more |  |
 | forgotten-tall | 192×176 | 6 × 1: loom-0 to 1, bow-0 to 1, blow-0, hurt-0 | frames | The Crossing, Glass Hollow, Long Drip, Cold Works, 2 more |  |
 | frostling | 22×20 | 4 × 1: walk-0 to 3 | frames | First Frost, The Crossing, Glass Hollow, Cold Works, 2 more | **by hand**  |
@@ -210,6 +213,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-broken-jetty | 52×41 | 1 | frames | Lake Bed | **by hand**  |
 | prop-buckets | 64×26 | 1 | frames | Cold Works |  |
 | prop-buckets-bare | 64×26 | 1 | frames | Undercroft | **by hand**  |
+| prop-bundle | 38×20 | 1 | frames | Lamp Road |  |
 | prop-cards | 54×46 | 1 | frames | Cold Works | **by hand**  |
 | prop-cart | 74×46 | 1 | frames | First Frost, Glass Hollow, Icebound Mill, Lamp Road, 3 more | **by hand**  |
 | prop-cart-bare | 74×46 | 1 | frames | Where It Lay, Lake Bed | **by hand**  |
@@ -217,6 +221,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-chimney | 34×44 | 1 | frames | Keeper's House, Hearthwick | **by hand**  |
 | prop-clock | 22×78 | 1 | frames | Cold Works, The Last Hearth, Keeper's House, Hearthwick, 2 more | **by hand**  |
 | prop-clock-bare | 22×78 | 1 | frames | Where It Lay | **by hand**  |
+| prop-clock-out | 22×78 | 1 | frames | Lamp Road |  |
 | prop-clocks | 66×40 | 1 | frames | Hearthwick |  |
 | prop-coal-heap | 76×30 | 1 | frames | First Frost, Long Drip, Cold Works, The Harbour | **by hand**  |
 | prop-coal-wagon | 96×45 | 1 | frames | Cold Works | **by hand**  |
@@ -228,6 +233,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-counter | 76×26 | 1 | frames | Hearthwick | **by hand**  |
 | prop-cradle | 34×24 | 1 | frames | The Last Hearth, Keeper's House, Hearthwick, The Harbour | **by hand**  |
 | prop-cradle-bare | 34×24 | 1 | frames | Where It Lay | **by hand**  |
+| prop-cradle-out | 34×24 | 1 | frames | Lamp Road |  |
 | prop-den-cups | 40×12 | 1 | frames | Lamp Road |  |
 | prop-den-drawing | 52×30 | 1 | frames | Lamp Road |  |
 | prop-desk | 34×24 | 1 | frames | Hearthwick, The Long Watch, Schoolhouse, Under the Mountain | **by hand**  |
@@ -273,6 +279,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-loom | 56×56 | 1 | shape |  |  |
 | prop-milestone | 20×24 | 1 | frames | First Frost, Lamp Road | **by hand**  |
 | prop-milestone-bare | 20×24 | 1 | frames | Where It Lay | **by hand**  |
+| prop-mitten | 14×9 | 1 | frames | Lamp Road |  |
 | prop-old-nets | 48×20 | 1 | frames | Icebound Mill, Lake Bed, The Harbour | **by hand**  |
 | prop-oven | 76×76 | 1 | frames | Hearthwick | **by hand** the fire is put in its mouth |
 | prop-own-ember | 44×44 | 1 | frames | The Core | **by hand**  |
@@ -292,6 +299,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-register | 26×34 | 1 | frames | Cold Works, Schoolhouse, The Harbour |  |
 | prop-road-fir | 161×240 | 1 | frames | Lamp Road | **by hand**  |
 | prop-road-sapling | 65×98 | 1 | frames | Lamp Road | **by hand**  |
+| prop-rocker | 34×42 | 1 | frames | Lamp Road |  |
 | prop-roof-low | 124×40 | 1 | frames | Hearthwick | **by hand**  |
 | prop-roots-0 | 71×60 | 1 | frames | First Frost, Buried Wood | **by hand**  |
 | prop-roots-1 | 98×84 | 1 | frames | First Frost, Buried Wood | **by hand**  |
@@ -323,12 +331,14 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-tied-oars | 29×58 | 1 | frames | Lake Bed | **by hand**  |
 | prop-tower-hut | 150×156 | 1 | frames | The Long Watch | **by hand**  |
 | prop-toys | 64×34 | 1 | frames | Hearthwick |  |
+| prop-toys-out | 64×34 | 1 | frames | Lamp Road |  |
 | prop-tree-green | 236×106 | 1 | shape |  |  |
 | prop-tree-green-bare | 236×106 | 1 | frames | Where It Lay | **by hand**  |
 | prop-trunk | 36×22 | 1 | frames | First Frost, Cold Works, Icebound Mill, Keeper's House, 6 more | **by hand**  |
 | prop-trunk-bare | 36×22 | 1 | frames | Undercroft, Where It Lay | **by hand**  |
 | prop-trunk-great | 112×1184 | 1 | frames | Bell Wood | **by hand**  |
-| prop-walkway-remains | 116×84 | 1 | frames | Bell Wood | **by hand**  |
+| prop-trunk-out | 36×22 | 1 | frames | Lamp Road |  |
+| prop-walkway-remains | 116×84 | 1 | frames | Lamp Road, Bell Wood | **by hand**  |
 | prop-washing | 84×30 | 1 | frames | Cold Works, Keeper's House | **by hand**  |
 | prop-washing-bare | 84×30 | 1 | frames | Where It Lay | **by hand**  |
 | prop-well | 50×58 | 1 | shape |  | **by hand**  |

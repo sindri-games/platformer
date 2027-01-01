@@ -1,0 +1,41 @@
+// What they leave behind, wherever one of those nobody remembers has been, or still is:
+// black, that is not quite still. It lies on the ground, and it runs down over things.
+// It does nothing to anybody. But nothing has it on it for no reason.
+
+script Black {
+    // The lamp it has run down over, if it is one. It burns off once that is lit.
+    @export let lamp: String = "";
+    @export let tall: number = 1.0;
+    var here: number = 1.0;
+    var burnt: bool = false;
+
+    fn start() {
+        if this.lamp != "" && !Lamp.on(World.find(this.lamp)).fouled { this.here = 0.0; }
+        show();
+    }
+
+    fn show() {
+        this.sprite.shader_params.x = this.here;
+        this.sprite.shader_params.y = 0.0;
+    }
+
+    fn update(dt: number) {
+        let p = this.transform.position;
+        var there: bool = !this.burnt;
+        if this.lamp != "" { there = Lamp.on(World.find(this.lamp)).fouled; } else if there && flared(p.x, p.y + 0.5, 1.2, 1.0) {
+            this.burnt = true;
+            there = false;
+            Audio.play("audio/melt.wav", 0.12);
+        }
+        if there {
+            this.here = min(1.0, this.here + dt * 1.4);
+        } else if this.here > 0.0 {
+            if this.here == 1.0 { Effects.emit(this.entity, 14.0); }
+            this.here = max(0.0, this.here - dt * 1.8);
+        }
+        // It feels that there is something warm by.
+        let near = clamp(1.0 - abs(Run.x - p.x) / 5.0, 0.0, 1.0) * clamp(1.0 - abs(Run.y - p.y) / 4.0, 0.0, 1.0);
+        this.transform.scale.y = lerp(this.transform.scale.y, 1.0 + near * this.tall * 0.5, 1.0 - exp(-3.0 * dt));
+        show();
+    }
+}

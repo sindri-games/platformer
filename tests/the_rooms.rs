@@ -84,8 +84,6 @@ fn a_room_is_known_of_once_it_has_been_in() {
 /// Up on the road, there is one lamp that waits until it is not looked at.
 #[test]
 fn one_lamp_goes_out_behind_it_and_only_once() {
-    let mut run = road(54.0, 12.43);
-    run.wait(0.2);
     let lamp = "lamp_9_3";
     let go = |run: &mut Run, x: i8, to: f32| {
         while f32::from(x) * (to - run.hare()[0]) > 0.0 {
@@ -98,16 +96,18 @@ fn one_lamp_goes_out_behind_it_and_only_once() {
         run.hold(Pad::default());
         run.wait(0.3);
     };
-    go(&mut run, 1, 60.0);
+    let mut run = road(59.5, 14.43);
+    run.wait(0.3);
     assert!(run.flag(lamp));
     // Looked at from as far off, it burns.
-    go(&mut run, 1, 61.3);
-    go(&mut run, -1, 61.0);
+    go(&mut run, 1, 64.5);
+    go(&mut run, -1, 64.4);
     assert!(run.flag(lamp));
-    go(&mut run, 1, 66.0);
+    go(&mut run, 1, 68.0);
     assert!(!run.flag(lamp) && run.flag("lamp_failed"));
-    go(&mut run, -1, 55.0);
-    assert!(run.flag(lamp));
-    go(&mut run, 1, 67.0);
+    let mut run = road(59.5, 14.43);
+    run.saved_before(&[("lamp_failed", sindri_core::SaveValue::Flag(true))]);
+    run.wait(0.3);
+    go(&mut run, 1, 68.0);
     assert!(run.flag(lamp), "twice");
 }
