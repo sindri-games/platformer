@@ -294,6 +294,70 @@ def music():
             parts.append((at * 4 * beat, struck(scale(step + 7), 3.4, 0.4)))
         return round_again(hall(mix(192 * beat + 4, *parts), 4.4, 0.5, 3000), 4.0) + wind(192 * beat, 1.7, 1300)
 
+    def torn():
+        # Nobody's tune. Something with too many feet is running, and it is not going to stop.
+        beat = 60 / 184
+        low = noise(0.34, 38, 130, 4.2, 0.003) + mix(0.34, (0, tone(95, 38, 0.3, 2.2) * 0.9))
+        knock = noise(0.12, 300, 1500, 3.2, 0.002)
+        tick = noise(0.05, 2200, 7000, 3, 0.001)
+
+        def strings(hz, seconds, loud, bite=1.0):
+            # Bowed short, close to the bridge, by people who are in a hurry.
+            t = span(seconds)
+            out = np.zeros(len(t))
+            for detune in (0.994, 1.0, 1.007):
+                phase = 2 * np.pi * hz * detune * t
+                out += sum(np.sin(phase * k + k) / k ** (1.25 / bite) for k in range(1, 11))
+            return out * np.minimum(1, t / 0.008) * np.clip((seconds - t) / 0.05, 0, 1) * np.exp(-t * 3.2) * 0.07 * loud
+
+        def shriek(hz, to, seconds, loud):
+            # A great many of them, each on a note of its own, and all going the same way.
+            t = span(seconds)
+            rng = np.random.default_rng(int(hz))
+            out = np.zeros(len(t))
+            for _ in range(11):
+                at = hz * rng.uniform(0.94, 1.07)
+                way = at * (to / hz) ** ((t / seconds) ** 1.4) * (1 + 0.012 * np.sin(2 * np.pi * rng.uniform(5.5, 8) * t + rng.uniform(0, 6)))
+                phase = 2 * np.pi * np.cumsum(way) / RATE
+                out += np.sin(phase) + 0.5 * np.sin(2 * phase) + 0.33 * np.sin(3 * phase)
+            return out * (t / seconds) ** 1.6 * np.clip((seconds - t) / 0.06, 0, 1) * 0.035 * loud
+
+        d = 73.42
+        half = lambda n: d * 2 ** (n / 12)  # noqa: E731
+        # Eight to the bar, leaning on the wrong ones: three, three and two.
+        figure = (0, 0, 1, 0, 0, 6, 0, 1)
+        bars = 48
+        parts = []
+        for bar in range(bars):
+            at = bar * 4 * beat
+            part = bar // 8
+            up = (0, 0, 1, 0, 3, 1)[part]
+            for k, step in enumerate(figure):
+                accent = k in (0, 3, 6)
+                when = at + k * beat / 2
+                if part or accent or bar > 3:
+                    parts.append((when, strings(half(step + up), 0.2, 1.5 if accent else 0.85)))
+                    parts.append((when, strings(half(step + up + 12), 0.14, 0.8 if accent else 0.4, 1.15)))
+                if accent:
+                    parts.append((when, low * (1.0 if k == 0 else 0.72)))
+                if part:
+                    parts.append((when, tick * (0.34 if accent else 0.17)))
+                    parts.append((when + beat / 4, tick * 0.1))
+            if part in (1, 3, 5) and bar % 2:  # they come down on it all together
+                for k in (3, 6):
+                    parts += [(at + k * beat / 2, strings(half(n + up), 0.3, 1.25, 1.2)) for n in (12, 13, 18, 19)]
+                    parts.append((at + k * beat / 2, knock * 0.8))
+            if part >= 2 and bar % 4 == 2:
+                parts.append((at, shriek(half(36 + up), half(43 + up), 8 * beat, 1.25 if part > 3 else 0.9)))
+            if part in (2, 4, 5):  # and what is behind it, going down by the least there is
+                down = (24, 23, 22, 21, 20, 19, 18, 17)[bar % 8]
+                parts += [(at, bowed(half(down), 4 * beat + 0.3, 3.0)), (at, bowed(half(down + 6), 4 * beat + 0.3, 1.9))]
+            if bar % 8 == 7:  # one breath, and round again
+                parts += [(at + (4 + i) * beat / 2, low * (0.7 + i * 0.12)) for i in range(4)]
+                parts.append((at + 2 * beat, noise(2 * beat, 400, 5200, 0.2, 0.9 * 2 * beat) * 0.5))
+        whole = bars * 4 * beat
+        return np.tanh(round_again(hall(mix(whole + 3, *parts), 1.7, 0.24, 4600), 3.0) * 1.15) + wind(whole, 0.35, 1300)
+
     def covers(beat=0.3, drum=0.8):
         # Somebody turning a music box too fast, in a room full of people asleep.
         sigh = noise(0.7, 200, 1500, 1.2, 0.3)
@@ -482,7 +546,7 @@ def music():
             parts += [(at + i * 0.055, tone(hz, hz * 1.02, 0.03, 1.0, 1.0) * 0.022) for i in range(int(rng.integers(4, 11)))]
         return round_again(hall(mix(48 * beat + 7, *parts), 4.4, 0.55, 4200), 7.0) + wind(48 * beat, 0.16, 420)
 
-    return dict(buried=buried, gorge=gorge, strung=strung, holds=holds, across=across, lesson=lesson, company=company, seen=lambda: company(0.27, True), forgotten=forgotten, house=house, road=road, wood=wood, wick=wick, warm=warm, wind=windy, north=north, caves=caves, works=works, peak=peak, under=under, green=green, lake=lake, yard=yard, tied=tied, whiteout=whiteout, covers=covers, seams=lambda: covers(0.225, 1.6), shift=shift, ashes=ashes)
+    return dict(buried=buried, torn=torn, gorge=gorge, strung=strung, holds=holds, across=across, lesson=lesson, company=company, seen=lambda: company(0.27, True), forgotten=forgotten, house=house, road=road, wood=wood, wick=wick, warm=warm, wind=windy, north=north, caves=caves, works=works, peak=peak, under=under, green=green, lake=lake, yard=yard, tied=tied, whiteout=whiteout, covers=covers, seams=lambda: covers(0.225, 1.6), shift=shift, ashes=ashes)
 
 
 def airs():
@@ -603,6 +667,7 @@ def effects():
     # Snow, stepped on by something heavy that is taking care.
     for i, (low, at) in enumerate(((420, 0.09), (360, 0.11))):
         out[f"crunch-{i}"] = lambda low=low, at=at: mix(0.42, (0, noise(0.2, low, low * 6, 1.4, 0.02)), (at, noise(0.24, low * 0.7, low * 5, 1.8, 0.03) * 0.8), (0, tone(80, 52, 0.16, 1.6) * 0.35))
+
     out["shh"], out["blown"], out["hollow"], out["indrawn"] = shh, blown, hollow, indrawn
     # Oh: it was you.
     out["known"] = lambda: hall(mix(3.0, (0, felt(scale(4), 2.4, 0.8)), (0.19, felt(scale(7), 2.6, 0.9)), (0.19, struck(scale(14), 2.2, 0.16))), 2.6, 0.5)

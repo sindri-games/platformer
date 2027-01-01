@@ -15,6 +15,10 @@ state Opening {
     var song: number = 0.0;
     var roars: number = 0.0;
     var ends: number = 0.0;
+    // It is somebody, and not only something.
+    var named: bool = true;
+    // How much is seen meanwhile, if not as much as ever.
+    var view: number = 0.0;
     // All of it, and not only the roar.
     var whole: bool = false;
 }
@@ -31,6 +35,8 @@ shared fn opens(x: number, y: number, song: number, roars: number, met: String) 
     Opening.x = x;
     Opening.y = y;
     Opening.song = song;
+    Opening.named = true;
+    Opening.view = 0.0;
     Opening.whole = !Save.flag(met, false);
     Save.set_flag(met, true);
     Opening.roars = SHORT_ROAR;
@@ -85,7 +91,7 @@ script Opens {
         if before < Opening.roars && Opening.since >= Opening.roars {
             play_song(Opening.song);
             Run.shake = max(Run.shake, 1.0);
-            Hud.on(World.find("hud")).name_it();
+            if Opening.named { Hud.on(World.find("hud")).name_it(); }
         }
         if Opening.since >= Opening.roars && Opening.since < Opening.roars + BLOWS { blows(); }
         if Opening.since >= Opening.ends { over(); }

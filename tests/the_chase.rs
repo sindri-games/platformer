@@ -1,155 +1,204 @@
-//! With the yard awake, the way from Still Water to the Long Watch.
+//! What comes up out of the miller's dog, and after the hare, as far as the end of the trough.
 use sindri_core::SaveValue::Flag;
+use tinderfoot::Run;
 use tinderfoot::sim::{Found, Pad};
-use tinderfoot::{Run, area, solver};
 
-fn mill(x: f64) -> Run {
-    Run::open_area(
-        "mill",
-        [x, 32.43, 0.0, 0.0],
-        Found {
-            flare: true,
-            ..Found::default()
-        },
-    )
-    .unwrap()
+/// The ledges of the shaft, by the middle and the top.
+const LEDGES: [[f32; 2]; 8] = [
+    [9.5, 8.0],
+    [4.5, 11.0],
+    [9.5, 14.0],
+    [4.5, 17.0],
+    [9.5, 20.0],
+    [4.5, 23.0],
+    [9.5, 26.0],
+    [4.5, 29.0],
+];
+/// Where the trough steps up, and how high it is from there.
+const STEPS: [[f32; 2]; 8] = [
+    [20.0, 33.0],
+    [24.0, 34.0],
+    [34.0, 34.0],
+    [44.0, 33.0],
+    [60.0, 33.0],
+    [89.0, 33.0],
+    [112.0, 34.0],
+    [115.0, 35.0],
+];
+
+fn mill(x: f64, y: f64, before: &[&'static str]) -> Run {
+    let found = Found {
+        flare: true,
+        ..Found::default()
+    };
+    let mut run = Run::open_area("mill", [x, y + 0.43, 0.0, 0.0], found).unwrap();
+    run.saved_before(&before.iter().map(|n| (*n, Flag(true))).collect::<Vec<_>>());
+    run
 }
 
-fn dog(run: &Run) -> [f32; 2] {
-    run.position(run.find("dog").unwrap())
+/// Somebody who keeps going, and looks where.
+#[derive(Default)]
+struct Hands {
+    jump: u32,
+    held: Pad,
+}
+
+impl Hands {
+    fn step(&mut self, run: &mut Run, x: i8, jump: bool) {
+        let down = run.shared("grounded") > 0.5;
+        if down && jump && self.jump == 0 {
+            self.jump = 30;
+        }
+        // One finger at a time.
+        let jump = self.jump > 1;
+        if jump != self.held.jump {
+            self.held.jump = jump;
+        } else if self.held.x != x {
+            self.held.x = if self.held.x == 0 { x } else { 0 };
+        }
+        self.jump = self.jump.saturating_sub(1);
+        run.hold(self.held);
+        run.advance();
+    }
+
+    /// Up the ladder, a ledge at a time, and over the top of it.
+    fn climbs(&mut self, run: &mut Run) {
+        for [x, top] in LEDGES.into_iter().chain([[13.5, 32.0]]) {
+            let mut steps = 0;
+            while run.hare()[1] < top + 0.3 || run.shared("grounded") < 0.5 {
+                let off = x - run.hare()[0];
+                let to = if off.abs() > 0.4 {
+                    if off > 0.0 { 1 } else { -1 }
+                } else {
+                    0
+                };
+                // Not before it is under the edge of it.
+                let near = off.abs() < if top > 31.0 { 6.4 } else { 5.3 };
+                self.step(run, to, near);
+                steps += 1;
+                assert!(steps < 400, "stuck at {:?} under {top}", run.hare());
+            }
+        }
+    }
+
+    /// Along the top as far as `to`, over whatever is in the way.
+    fn runs(&mut self, run: &mut Run, to: f32) {
+        let mut steps = 0;
+        while run.hare()[0] < to {
+            let [x, y] = run.hare();
+            let up = STEPS
+                .iter()
+                .any(|[at, top]| (0.0..1.9).contains(&(at - x)) && *top > y);
+            let black = run.board("Husk.marked") > 0.5
+                && (0.3..2.7).contains(&(run.board("Husk.mark") - x));
+            self.step(run, 1, up || black);
+            steps += 1;
+            assert!(steps < 2400, "stuck at {:?}", run.hare());
+        }
+    }
 }
 
 #[test]
-fn a_jump_is_enough_and_the_post_comes_up_short() {
-    let visit = solver::Visit::read("mill from still with flare: exit:watch", &area);
-    let mut run = Run::open_area("mill", visit.arrive, visit.found).unwrap();
-    let mut started = None;
-    // Use the ordinary ladder, with the real dog and the small enemies awake.
-    'climb: for (steps, pad) in solver::read(include_str!("routes/visit-7.txt")) {
-        assert!(!pad.dash && !pad.flare && !pad.hook);
-        run.hold(pad);
-        for _ in 0..steps {
-            run.advance();
-            if run.board("Yard.riding") > 0.5 {
-                started.get_or_insert(run.shared("clock"));
-            }
-            if run.hare()[0] > 12.5 && run.hare()[1] > 32.0 {
-                break 'climb;
-            }
-        }
+fn it_comes_out_while_the_hare_looks_on_and_whoever_keeps_going_gets_away() {
+    let mut run = mill(3.0, 5.0, &[]);
+    run.wait(0.6);
+    assert!(run.board("Husk.after") < 0.5 && !run.flag("met_husk"));
+    let mut hands = Hands::default();
+    while run.board("Opening.since") < 0.0 {
+        hands.step(&mut run, 1, false);
+        assert!(run.hare()[0] < 9.0, "nothing set it off");
     }
-    assert!(
-        run.hare()[1] > 32.0,
-        "missed the ladder at {:?}",
-        run.hare()
-    );
-    let mut jump = 0;
-    let mut wheels = 0;
-    let mut passed = false;
-    for _ in 0..1200 {
-        let [x, y] = run.hare();
-        let [stone, high] = run.position(run.find("millstone").unwrap());
-        let [nose, up] = dog(&run);
-        if run.shared("grounded") > 0.5 && jump == 0 {
-            if (0.0..4.9).contains(&(stone - x)) && (32.0..34.0).contains(&high) {
-                wheels += 1;
-                jump = 28;
-            } else if x > 75.0 && (0.0..5.5).contains(&(nose - x)) && up < 32.1 {
-                passed = true;
-                jump = 28;
-            }
-        }
-        run.hold(Pad {
-            x: 1,
-            jump: jump > 0,
-            ..Pad::default()
-        });
-        jump = (jump - 1).max(0);
-        run.advance();
-        assert!(
-            run.shared("hurts") < 0.5,
-            "caught at {x} {y}, dog {nose} {up}, stone {stone} {high}"
-        );
-        if run.flag("escaped_dog") {
-            break;
-        }
+    // The hare stands there, whatever is held, and nobody has said a name.
+    let stood = run.hare()[0];
+    let mut looked = 0;
+    while run.board("Opening.since") >= 0.0 {
+        hands.step(&mut run, -1, false);
+        looked += 1;
     }
-    assert!(passed && wheels == 6);
-    assert!(run.flag("escaped_dog"));
-    assert!(!run.flag("dog_loose") && !run.flag("warmed_dog"));
-    let time = run.shared("clock") - started.unwrap();
-    assert!((20.0..40.0).contains(&time), "took {time}s");
+    assert!((run.hare()[0] - stood).abs() < 0.6);
+    assert!((300..480).contains(&looked), "{looked} steps");
+    assert!(run.flag("met_husk") && !run.flag("escaped_dog"));
+    hands.climbs(&mut run);
+    hands.runs(&mut run, 148.0);
+    assert!(run.shared("hurts") < 0.5, "caught {}", run.shared("hurts"));
     run.hold(Pad::default());
-    run.wait(0.2); // The chain is taut at the end of the last pull.
-    assert!((run.board("Yard.post_x") - 135.0).abs() < 0.1);
-    assert!((dog(&run)[0] - 142.5).abs() < 0.1);
-    run.wait(2.0);
-    assert!(dog(&run)[0] < 140.0);
-    // Turn straight round and go back past it.
+    run.wait(1.0);
+    assert!(run.flag("escaped_dog") && run.board("Husk.after") < 0.5);
+    run.wait(8.0);
+    assert!(run.board("Husk.y") < -100.0 && run.board("Husk.near") < 0.01);
+    // It was not the dog, and the dog is where it was.
+    assert!(!run.flag("dog_loose") && !run.flag("warmed_dog"));
+    assert!((run.board("Yard.post_x") - 29.5).abs() < 0.01);
+    // What it went through will carry nobody, but there is a beam left for a hare.
     run.hold(Pad {
         x: -1,
         ..Pad::default()
     });
-    run.wait(6.0);
-    assert!(run.hare()[0] < 100.0 && run.shared("hurts") < 0.5);
+    run.wait(3.0);
+    assert!(
+        run.hare()[0] < 134.0 && run.hare()[1] > 31.0,
+        "{:?}",
+        run.hare()
+    );
 }
 
 #[test]
-fn a_stone_hangs_in_sight_before_it_rolls_and_leaves_a_run_up_on_retry() {
-    let mut run = mill(20.0);
-    let stone = run.find("millstone").unwrap();
-    run.hold(Pad {
-        x: 1,
-        ..Pad::default()
-    });
-    run.wait(0.25);
-    let [at, high] = run.position(stone);
-    assert!(at > run.hare()[0] + 8.0 && high > 36.0);
-    run.wait(0.55);
-    let [rolling, low] = run.position(stone);
-    assert!(rolling < at && low < 33.1 && run.shared("hurts") < 0.5);
-    run.wait(0.5);
+fn standing_still_costs_warmth_but_never_the_last_of_it() {
+    for (x, y) in [(6.5, 5.0), (40.0, 32.0), (66.0, 32.0), (80.0, 32.0)] {
+        let mut run = mill(x, y, &["met_husk"]);
+        run.wait(0.1);
+        let warmth = run.shared("warmth");
+        run.wait(0.8);
+        assert!(run.shared("hurts") < 0.5, "time to see it first, at {x}");
+        run.wait(28.0);
+        assert!(run.shared("hurts") >= 2.0, "left alone at {x}");
+        let left = run.shared("warmth");
+        assert!(left < warmth && left >= 1.0, "{left} of {warmth} at {x}");
+        assert!(!run.flag("escaped_dog"));
+        assert!(
+            (f64::from(run.hare()[0]) - x).abs() < 9.0,
+            "{:?}",
+            run.hare()
+        );
+    }
+}
+
+#[test]
+fn a_flare_makes_it_draw_back() {
+    let mut run = mill(30.0, 32.0, &["met_husk"]);
+    run.wait(0.6);
+    while run.hare()[0] - run.board("Husk.x") > 3.6 {
+        run.advance();
+    }
+    for flare in [false, true] {
+        run.hold(Pad {
+            x: -1,
+            flare,
+            ..Pad::default()
+        });
+        run.wait(0.08);
+    }
     run.hold(Pad::default());
+    let at = run.board("Husk.x");
     run.wait(0.5);
-    assert!((run.shared("hurts") - 1.0).abs() < 0.01);
-    assert!((run.hare()[0] - 20.0).abs() < 0.5);
-    assert!(run.position(stone)[0] > run.hare()[0] + 9.0);
+    let on = run.board("Husk.x") - at;
+    assert!(on.abs() < 0.6, "{on}");
+    assert!(run.shared("hurts") < 0.5);
 }
 
 #[test]
-fn standing_still_costs_warmth_but_only_a_few_steps() {
-    let mut run = mill(68.0);
-    run.hold(Pad {
-        x: 1,
-        ..Pad::default()
-    });
-    run.wait(0.48);
-    run.hold(Pad::default());
-    let before = run.hare()[0];
-    let warmth = run.shared("warmth");
-    run.wait(0.5);
-    assert!(run.shared("hurts") < 0.5, "time to hear it first");
-    run.wait(2.4);
-    assert!(run.shared("warmth") < warmth);
-    assert!((2.0..10.0).contains(&(before - run.hare()[0])));
-    assert!(run.hare()[1] > 32.0 && !run.flag("escaped_dog"));
-    run.wait(8.0);
-    assert!(run.shared("hurts") >= 3.0 && run.shared("warmth") >= 1.0);
-    assert!(run.hare()[1] > 32.0 && run.shared("falls") < 0.5);
-}
-
-#[test]
-fn no_second_run_and_no_chase_for_an_old_save_or_a_recorded_walk() {
+fn it_is_over_for_whoever_got_away_and_does_not_come_on_a_recorded_walk() {
     for flag in ["escaped_dog", "woken", "warmed_dog", "dog_loose", "asleep"] {
-        let mut run = mill(29.0);
-        if flag == "asleep" {
+        let mut run = if flag == "asleep" {
+            let mut run = mill(30.0, 32.0, &[]);
             run.set_board("Small.asleep", 1.0);
+            run
         } else {
-            run.saved_before(&[(flag, Flag(true))]);
-        }
+            mill(30.0, 32.0, &[flag])
+        };
         run.wait(3.0);
         assert!(
-            run.board("Yard.riding") < 0.5 && run.shared("hurts") < 0.5,
+            run.board("Husk.after") < 0.5 && run.shared("hurts") < 0.5,
             "{flag}"
         );
     }
@@ -157,19 +206,15 @@ fn no_second_run_and_no_chase_for_an_old_save_or_a_recorded_walk() {
 
 #[test]
 fn the_fight_down_below_still_starts_tied() {
-    let mut run = Run::open_area(
-        "mill",
-        [25.0, 5.43, 0.0, 0.0],
-        Found {
-            flare: true,
-            dash: true,
-            ..Found::default()
-        },
-    )
-    .unwrap();
+    let found = Found {
+        flare: true,
+        dash: true,
+        ..Found::default()
+    };
+    let mut run = Run::open_area("mill", [25.0, 5.43, 0.0, 0.0], found).unwrap();
     run.saved_before(&[("escaped_dog", Flag(true)), ("woken", Flag(true))]);
     run.wait(2.0);
-    assert!(run.shared("fought") > 0.5 && run.board("Yard.riding") < 0.5);
+    assert!(run.shared("fought") > 0.5 && run.board("Husk.after") < 0.5);
     assert!(run.board("Yard.broken") < 0.5 && !run.flag("dog_loose"));
     assert!((run.board("Yard.part") - 1.0).abs() < 0.01);
     assert!((run.board("Yard.post_x") - 29.5).abs() < 0.01);

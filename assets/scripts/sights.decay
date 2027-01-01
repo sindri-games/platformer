@@ -66,6 +66,11 @@ script Eye {
             if is_breaking() { Run.view = 11.0; } else { Run.view = 16.0; }
             pace = 1.7;
         }
+        if is_opening() && Opening.view > 0.0 {
+            Run.view = Opening.view;
+            Run.view_up_to = 0.0;
+            pace = 2.6;
+        }
         if Run.home { pace = 0.35; }
         // In step with the dark lifting, not after it.
         if Run.clock < 0.3 && Run.clock > 0.05 { pace = 60.0; }

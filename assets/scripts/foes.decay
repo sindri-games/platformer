@@ -761,12 +761,13 @@ script Hill {
 }
 
 // Some are not about until something else has been found: nobody flies in the
-// wood the first time through it.
+// wood the first time through it. And some make room, then, for somebody else.
 script Later {
     @export let of: String = "";
     @export let after: String = "";
+    @export let until: bool = false;
 
-    fn start() { if !Save.flag(this.after, false) { World.set_active(World.find(this.of), false); } }
+    fn start() { if Save.flag(this.after, false) == this.until { World.set_active(World.find(this.of), false); } }
 }
 
 // Water that gets as far as the floor, and no further.

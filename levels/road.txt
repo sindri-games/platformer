@@ -66,13 +66,13 @@ at: 128,628
 ##############################################################################    ###            ###             ###    ################################################################################################################################################################################################################################
 ---
 // The way they went, and what they put down: the heavy things first. And who goes
-// after the lamps: seen to do it, then stood in the way of, and then only heard.
+// after the lamps: seen to have been there, and then only heard.
 lamp 12 12
 lamp 24 15
 lamp 49 12
 lamp 59 14 fails
 lamp 73 12 ahead
-tall 1 2 55.5
+fouls 1
 follows 49.6 59 73
 scenery clock-out 8.5 12
 look 8.5 12 IT WAS THE FIRST THING/THEY PUT DOWN.
@@ -236,12 +236,14 @@ mended 85 12 12
 mended 97 12 16
 mended 116 12 4
 shade lamplighter 215 8 -1
-foe crawler 212 19 196 222
+foe crawler 212 19 196 222 met_husk
+black drips 212 19
 foe drop 260 15 2 0.3
-// the first of them that is on the ground: under the lamp it has put out, and a step down from where the fire is
-foe ooze 254 24 247.4 256.6
+// under the lamp that has gone black, and a step down from where the fire is
+foe ooze 254 24 247.4 256.6 met_husk
+foe heap 254 24 3 until_met_husk
 shade child-sit 203 2 -1
-foe ooze 310 12 303 317
+foe ooze 310 12 303 317 met_husk
 foe drop 315 10 2 0.8
 // what the three of them dug, under where it stands
 hollow 211 20 16 3

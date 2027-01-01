@@ -83,8 +83,7 @@ mountain has stood, each FROM TO Y, trodden down to ice.
     lamp X Y [fails|ahead|black]            a dead street lamp, lit in passing; a `black` one has it run down over it; one that `fails` goes out again once, behind the hare,
                                             and then the one `ahead` is lit, by nobody
     follows FROM TO LAMP                    somebody's feet in the snow, behind the hare, as far as the lamp at TO; and then by the one at LAMP
-    tall LAMP LAMP X                        somebody puts out the first lamp, by its number, once the hare is past it, and then stands at X
-                                            until the second is lit
+    fouls LAMP                              that lamp, by its number, goes black once the hare is past it, and nobody is by it
     peeks X Y                               somebody looks over the edge at X, from the ground at Y, once the hare has its back to it
     shade KIND X Y FACING [HOUSE] [then:KIND]
                                             one of those who were here, seen only by firelight; and what it does once it has seen a flame
@@ -119,8 +118,8 @@ mountain has stood, each FROM TO Y, trodden down to ice.
     leveret LEFT RIGHT FLOOR TOP            the hare when it was very small, going up between two walls, over and over
     snow_hare STEP X Y [waits=FLAG]         a small one that the snowman is making: at each of its steps in turn it is somewhere
                                             else, and does not go on from this one before FLAG
-    foe KIND X Y [MORE] [found_X]            one of those that belong to a place, by its feet, from the start or once found_X
-                                            has been saved; `foes.decay` has what they do:
+    foe KIND X Y [MORE] [found_X]            one of those that belong to a place, by its feet, from the start, or once found_X
+                                            has been saved, or, with until_found_X, until then; `foes.decay` has what they do:
                                             heap X Y RANGE, as far as it goes either way; and drift, which is one with somebody in under it
                                             hill X Y RANGE, the same, and it comes along to whatever is warm
                                             hanger X Y FLOOR, by what it hangs from, over that floor
@@ -159,6 +158,7 @@ mountain has stood, each FROM TO Y, trodden down to ice.
     lands KIND X Y AFTER                    scenery that came down with the hare, so many seconds behind
     bird X Y [FLAG]                         a bird, until something comes near; with a FLAG, one that has come to that fire
     smoke X Y FLAG                          from a chimney's top, once FLAG has been saved
+    flume X TO WEAK TO_WEAK                 the trough that stands on the timber from X to TO, and where it only holds a hare
     wheel X Y FLAG HX HY                    the mill's wheel, by its middle, and its house; it goes round again after FLAG
     kiln X Y                                a charcoal burners' stack, still going under its earth
     knock X Y                               a wall with somebody behind it, by the foot of it; as near as that, and three times
@@ -266,7 +266,7 @@ class Level:
     fails: list = field(default_factory=list)
     ahead: list = field(default_factory=list)
     follows: tuple = None
-    tall: tuple = None
+    fouls: int = None
     black: list = field(default_factory=list)
     fouled: list = field(default_factory=list)
     peeks: tuple = None
@@ -297,6 +297,7 @@ class Level:
     birds: list = field(default_factory=list)
     smokes: list = field(default_factory=list)
     wheels: list = field(default_factory=list)
+    flume: list = field(default_factory=list)
     rests: tuple = None
     kilns: list = field(default_factory=list)
     sifts: list = field(default_factory=list)
@@ -632,8 +633,8 @@ def standing(level, words):
         level.scenery.append(dict(kind=rest[0], x=float(rest[1]), y=float(rest[2]), layer=int(rest[3]) if len(rest) > 3 else None))
     elif kind == "black":
         level.black.append((rest[0], *num(1, 2)))
-    elif kind == "tall":
-        level.tall = num(0, 1, 2)
+    elif kind == "fouls":
+        level.fouls = int(rest[0])
     elif kind == "lamp":
         level.lamps.append(num(0, 1))
         if "black" in rest:
@@ -768,6 +769,8 @@ def standing(level, words):
         level.birds.append(dict(x=float(rest[0]), y=float(rest[1]), when=rest[2] if len(rest) > 2 else ""))
     elif kind == "smoke":
         level.smokes.append(dict(x=float(rest[0]), y=float(rest[1]), when=rest[2]))
+    elif kind == "flume":
+        level.flume = [int(n) for n in rest]
     elif kind == "wheel":
         level.wheels.append(dict(at=num(0, 1), when=rest[2], house=num(3, 4)))
     elif kind == "kiln":

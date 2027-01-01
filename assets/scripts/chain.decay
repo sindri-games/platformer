@@ -20,8 +20,8 @@ state Yard {
     var way: number = 1.0;
     // What the dog can be seen to be about, for whoever plays it in the tests.
     var stance: number = 0.0;
-    var riding: bool = false;
-    var deck: number = 0.0;
+    // Something is coming up out of the dog: `chase.decay` has it meanwhile.
+    var torn: bool = false;
     var broken: bool = false;
     // It has been let go of.
     var dropped: bool = false;
@@ -61,18 +61,6 @@ script Chain {
     }
 
     fn update(dt: number) {
-        if Yard.riding {
-            // The same fourteen links, paying out as the skid comes up short.
-            let slack = clamp(8.3 - abs(Yard.hold_x - Yard.post_x), 0.0, 6.0);
-            for i in 0..POINTS {
-                let u = i / (POINTS - 1.0);
-                let bow = sin(u * PI);
-                put(i, lerp(Yard.post_x, Yard.hold_x, u) - sin(u * 2.0 * PI) * slack * 0.22,
-                    max(Yard.deck, lerp(Yard.deck + 0.62, Yard.hold_y, u) - bow * slack * 0.34));
-            }
-            draw();
-            return;
-        }
         this.clinked = max(0.0, this.clinked - dt);
         Yard.swing_for += dt;
         if Yard.swing == HANGS { hang(dt); } else { swung(); }
