@@ -204,7 +204,10 @@ fn a_frostling_is_a_way_over_and_not_gone_for_being_landed_on() {
             break;
         }
     }
-    assert!(bounced == 2 && !gone(&run, &foe) && !hurt(&run), "{bounced}");
+    assert!(
+        bounced == 2 && !gone(&run, &foe) && !hurt(&run),
+        "{bounced}"
+    );
 }
 
 #[test]
