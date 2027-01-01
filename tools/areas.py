@@ -258,7 +258,7 @@ def small_one(i, f, level):
         return [thing(f"mirrored-{i}", {**look, **script("foes", "Mirrored", middle=x, range=more[0]), **flecks("speck-shard", max=80, speed=6, offset=[0, 0.8], gravity=[0, -12], size=0.34, colors=FROST)}, x, y)]
     if kind in buried.CREATURES:
         return buried.small_one(i, f)
-    if kind in nobody.LOOK:
+    if kind in nobody.KINDS:
         return nobody.one(i, f, level)
     (w, h), doing = foes.LOOK[kind]
     first = next(iter(doing))
@@ -298,10 +298,6 @@ def small_one(i, f, level):
     if kind == "satchel":
         ink = flecks("speck-puff", max=60, speed=5, lifetime=0.7, offset=[0, 0.5], gravity=[0, -8], size=0.26, size_end=0.1, colors=[[0.96, 0.92, 0.84, 1], [0.6, 0.45, 0.35, 0]])
         return [thing(name, {**look, **ink, **script("foes", "Satchel", range=more[0])}, x, y)]
-    if kind == "paper":
-        look["sindri.sprite"].update({"offset": [0, 0], "layer": 5})
-        bits = flecks("speck-puff", max=50, speed=3, lifetime=0.9, gravity=[0, -2], drag=2, size=0.24, size_end=0.14, colors=[[0.96, 0.92, 0.84, 1], [0.96, 0.92, 0.84, 0]])
-        return [thing(name, {**look, **bits, **script("foes", "Paper", range=more[0])}, x, y)]
     if kind == "cat":
         return [thing(name, {**look, **shards, **script("foes", "Cat", left=more[0], right=more[1])}, x, y)]
     if kind == "hill":
@@ -310,13 +306,6 @@ def small_one(i, f, level):
     if kind == "goat":
         snow = flecks("speck-puff", max=60, speed=4, lifetime=0.6, direction=90, spread=130, offset=[0, 0.3], gravity=[0, -5], size=0.3, size_end=0.1, colors=DUST)
         return [thing(name, {**look, **snow, **script("foes", "Goat", left=more[0], right=more[1])}, x, y)]
-    if kind == "kite":
-        look["sindri.sprite"]["offset"][1] = -0.6
-        return [thing(f"{name}-string", sprite("white.png", 1, PX, 3, tint=[0.8, 0.85, 1, 0.55]), x, y),
-                thing(name, {**look, **shards, **script("foes", "Kite", range=more[0], string=f"{name}-string")}, x, y)]
-    if kind == "coat":
-        look["sindri.sprite"].update({"offset": [0, -h / 2 * PX], "layer": -1})
-        return [thing(name, {**look, **flecks("speck-puff", max=40, speed=2.4, lifetime=0.8, offset=[0, -1.2], size=0.24, colors=DUST), **script("foes", "Coat")}, x, y)]
     look["sindri.sprite"]["layer"] = 3
     look["sindri.sprite"]["offset"][1] = 0
     return [thing(name, {**look, **script("foes", "Pike", left=more[0], right=more[1], ice=f"{name}-ice")}, x, y),

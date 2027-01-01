@@ -65,10 +65,11 @@ can be *seen*: each flare thaws some of it.
 
    | | Thaws at | Plain | Kindled |
    |---|---|---|---|
-   | What only falls or flies by: drop, paper, hanger, snapper | 2 | 1 | 1 |
-   | Frostling, wisp, heap, cat, kite | 4 | 2 | 2 |
-   | Coat, curl, snuffer, skates, owl | 6 | 3 | 2 |
+   | What only falls or flies by: drop, hanger, snapper, crow | 2 | 1 | 1 |
+   | Frostling, wisp, heap, cat, hands | 4 | 2 | 2 |
+   | Curl, snuffer, skates, owl, shreds | 6 | 3 | 2 |
    | Satchel, clinker, bellows | 8 | 4 | 3 |
+   | Stag | 10 | 5 | 4 |
    | Goat, pike | 12 | 6 | 4 |
 
    The sack goes up at the first spark, as ever, and the hill and the mirrored one are not fought.

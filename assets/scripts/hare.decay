@@ -477,6 +477,13 @@ script Hare {
             this.dash_buffer = 0.0;
             this.flare_buffer = 0.0;
         }
+        if is_gripped() && !this.under {
+            // By the feet. It can try to get up, and it can burn.
+            x = 0.0;
+            if this.jump_buffer > 0.0 { tugs(); }
+            this.jump_buffer = 0.0;
+            this.dash_buffer = 0.0;
+        }
         this.look = y;
         if this.under {
             dig(x, y, holding, dt);

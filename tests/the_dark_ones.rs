@@ -272,3 +272,219 @@ fn a_wolf_that_has_been_let_go_of_stays_so() {
     run.wait(4.0);
     assert!(!hurt(&run) && ["sit", "howl"].contains(&doing(&run, &wolf).as_str()));
 }
+
+/// How much of the hare is left where it was, after so long of trying to go.
+fn goes_nowhere(run: &mut Run, steps: u32) -> bool {
+    let was = run.hare()[0];
+    for _ in 0..steps {
+        step(run, Pad { x: 1, ..STILL });
+    }
+    (run.hare()[0] - was).abs() < 0.2
+}
+
+#[test]
+fn hands_hold_on_and_do_no_more_than_that() {
+    let mut run = there("undercroft", 49.6, 8.0);
+    let hands = nearest(&run, "hands");
+    until(&mut run, &hands, "reach");
+    until(&mut run, &hands, "hold");
+    run.wait(0.1);
+    assert!(goes_nowhere(&mut run, 40));
+    // A flare, whichever way, and it is loose; and another, and they are gone.
+    flare(&mut run, 0, 1);
+    run.wait(0.2);
+    assert!(!goes_nowhere(&mut run, 20) && !gone(&run, &hands));
+    until(&mut run, &hands, "wait");
+    up_to_and_flare(&mut run, &hands, 1.6);
+    run.wait(0.3);
+    assert!(gone(&run, &hands) && !hurt(&run));
+}
+
+#[test]
+fn hands_can_be_got_loose_from_by_trying_and_gone_by_in_time() {
+    let mut run = there("undercroft", 49.6, 8.0);
+    let hands = nearest(&run, "hands");
+    until(&mut run, &hands, "hold");
+    let mut steps = 0;
+    while doing(&run, &hands) == "hold" {
+        steps += 1;
+        step(
+            &mut run,
+            Pad {
+                jump: steps % 10 < 5,
+                ..STILL
+            },
+        );
+    }
+    assert!((20..70).contains(&steps), "{steps}");
+    // Whoever does not stop is not held.
+    let mut run = there("undercroft", 46.5, 8.0);
+    assert!(!goes_nowhere(&mut run, 50) && run.hare()[0] > 51.5 && !hurt(&run));
+}
+
+fn flare(run: &mut Run, x: i8, y: i8) {
+    for _ in 0..2 {
+        run.hold(Pad {
+            x,
+            y,
+            flare: true,
+            ..STILL
+        });
+        run.advance();
+    }
+    run.hold(STILL);
+}
+
+#[test]
+fn the_shreds_gather_and_go_through_whoever_stands_there() {
+    let mut run = there("school", 64.0, 46.0);
+    let shreds = nearest(&run, "shreds");
+    for _ in 0..400 {
+        run.advance();
+        if hurt(&run) {
+            break;
+        }
+    }
+    assert!(hurt(&run));
+    let [x, y] = at(&run, &shreds);
+    assert!((x - run.hare()[0]).hypot(y - run.hare()[1]) < 2.5);
+    // A flare when they are near, and they are somewhere else; the third is the last.
+    let mut run = there("school", 64.0, 46.0);
+    let mut hits = 0;
+    for _ in 0..60 * 40 {
+        if gone(&run, &shreds) {
+            break;
+        }
+        let [x, y] = at(&run, &shreds);
+        let [hare_x, hare_y] = run.hare();
+        let (off, up) = (x - hare_x, y - hare_y);
+        if off.hypot(up) < 2.2 && run.shared("flaring") < 0.5 {
+            let way = |much: f32| {
+                if much.abs() < 0.7 {
+                    0
+                } else if much > 0.0 {
+                    1
+                } else {
+                    -1
+                }
+            };
+            flare(&mut run, way(off), way(up));
+            run.wait(0.3);
+            hits += 1;
+            continue;
+        }
+        step(&mut run, STILL);
+    }
+    assert!(gone(&run, &shreds), "{hits}");
+    assert!(hits >= 3);
+}
+
+/// On the Long Watch, where there are no crows before the dash has been found.
+fn up_there() -> Run {
+    let mut run = Run::open_area("watch", [70.5, 96.43, 0.0, 0.0], FOUND).unwrap();
+    run.saved_before(&[("found_dash", SaveValue::Flag(true))]);
+    run.wait(0.1);
+    run
+}
+
+#[test]
+fn they_are_only_crows_until_one_of_them_is_not_and_they_come_by_turns() {
+    let mut run = up_there();
+    let first = nearest(&run, "crows").replace("crows", "crow") + "-0";
+    assert!(!hurt(&run));
+    until(&mut run, &first, "fly");
+    // Standing there, one of them gets there.
+    let crows: Vec<String> = (0..5)
+        .map(|k| format!("{}{k}", first.strip_suffix('0').unwrap()))
+        .collect();
+    let mut most = 0;
+    for _ in 0..600 {
+        run.advance();
+        let down = crows
+            .iter()
+            .filter(|c| doing(&run, &format!("{c}-in")) == "dive")
+            .count();
+        most = most.max(down);
+        if run.shared("hurts") > 1.5 {
+            break;
+        }
+    }
+    assert!(hurt(&run) && most == 1, "{most}");
+    // Going along, with a flare for whoever comes down, nobody does, and they go one by one.
+    let mut run = up_there();
+    let mut left = 5;
+    for _ in 0..60 * 60 {
+        left = crows.iter().filter(|c| !gone(&run, c)).count();
+        if left == 0 {
+            break;
+        }
+        let [hare_x, hare_y] = run.hare();
+        let near = crows
+            .iter()
+            .map(|c| (doing(&run, &format!("{c}-in")), at(&run, c)))
+            .find(|(does, [x, y])| does == "dive" && (x - hare_x).hypot(y + 0.9 - hare_y) < 2.6);
+        if let Some((_, [x, y])) = near {
+            let way = |much: f32| i8::from(much > 0.8) - i8::from(much < -0.8);
+            flare(&mut run, way(x - hare_x), way(y + 0.9 - hare_y));
+        } else {
+            run.advance();
+        }
+    }
+    assert_eq!(left, 0);
+}
+
+#[test]
+fn the_stag_runs_till_the_wall_stops_it_and_that_is_when_to_get_at_it() {
+    let mut run = there("still", 146.0, 4.0);
+    let stag = nearest(&run, "stag");
+    until(&mut run, &stag, "scrape");
+    assert!(!hurt(&run));
+    until(&mut run, &stag, "stuck");
+    assert!(hurt(&run));
+
+    let mut run = there("still", 146.0, 4.0);
+    let mut told = Vec::new();
+    for steps in 0..60 * 90 {
+        if run.flag("stag_still") {
+            break;
+        }
+        let does = doing(&run, &stag);
+        if told.last() != Some(&does) {
+            told.push(does.clone());
+        }
+        let off = at(&run, &stag)[0] - run.hare()[0];
+        let to = toward(&run, &stag);
+        let mid = Pad {
+            // Some way off from it, and not up against the wall.
+            x: i8::from(off > 6.5) - i8::from(off < -6.5),
+            ..STILL
+        };
+        let pad = match does.as_str() {
+            "walk" | "stand" | "scrape" | "open-stand" | "open-scrape" => mid,
+            // Up as it comes, and over its back.
+            "charge" | "open-charge" => Pad {
+                x: to,
+                jump: off.abs() < 4.6,
+                ..STILL
+            },
+            // Those arms are to be let come down first: what is open is got at when it backs out.
+            "open-stuck" if off.abs() < 4.5 => Pad { x: -to, ..STILL },
+            "stuck" | "open-walk" if off.abs() > 2.6 => Pad { x: to, ..STILL },
+            "stuck" | "open-walk" | "reel" | "open-reel" => Pad {
+                x: to,
+                flare: steps % 24 < 2,
+                ..STILL
+            },
+            _ => STILL,
+        };
+        step(&mut run, pad);
+    }
+    assert!(run.flag("stag_still"), "{told:?}");
+    assert!(told.iter().any(|does| does == "open-charge"), "{told:?}");
+    for (i, does) in told.iter().enumerate() {
+        if does == "charge" {
+            assert_eq!(told[i - 1], "scrape");
+        }
+    }
+    assert!(!gone(&run, &stag));
+}

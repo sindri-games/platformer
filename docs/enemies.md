@@ -7,7 +7,7 @@ There were 22 kinds, and nine of them are things that have come to life: skates,
 sacks of flour, kites, snuffers and lumps of iron. They have nothing to do with each other. They go, one by one, as those below
 come in their place, and so does the hare that goes the other way.
 
-**The goal is 30 kinds**: 16 are here, and 14 are still to come. They are of three sorts.
+**The goal is 30 kinds**: 20 are here, and 10 are still to come. They are of three sorts.
 
 ## What holds them together
 
@@ -44,8 +44,8 @@ takes two hits or more; it is met by itself first, where nothing can go wrong; a
 | The ooze *(built)* | A pool on the ground, with fingers | Slides in under the hare, holds still, and comes up as spikes |
 | The bulge | A swelling in the roof, on a thread | Lets go when something warm is under it, and is an ooze after that |
 | The crawler *(built)* | Long arms, on all fours, and its head the wrong way | Runs along floors, walls and roofs, and drops |
-| The shreds | Forty bits of black, like burnt paper | One flock. Fly apart from a flare, and come together again somewhere else |
-| The hands | Only hands, out of a wall or a floor | Hold on. Nothing hurts until something else comes |
+| The shreds *(built)* | Bits of black, like burnt paper | One flock. Come together, go through whoever is there, and apart. From a flare they fly, and come together somewhere else |
+| The hands *(built)* | A stain, and then only hands, out of the floor | Hold on. Nothing hurts until something else comes |
 | The stilts | Two legs, too long, and not much on top | Steps over things. Where the foot will come down is seen first |
 | The veil | A sheet, with somebody's shape under it | Comes down over the hare, and it is dark until it is shaken off |
 | The swollen one | Round, and too full | Slow. Bursts, and leaves pools where it stood |
@@ -58,8 +58,8 @@ takes two hits or more; it is met by itself first, where nothing can go wrong; a
 | | What it does | And after |
 |---|---|---|
 | A wolf *(built)* | Goes round, shows its teeth, and springs. At half, its back bursts open, and then there are arms to be hit by as well | Runs ahead a bit, and looks back |
-| A stag | Scrapes, and charges; stuck in what it runs into | Stands very still, and can be gone by |
-| Crows | One sits and looks. Then all of them | Fly off, and show where |
+| A stag *(built)* | Scrapes, and charges; stuck in the wall by its antlers. At half, its back bursts open | Stands very still, and can be gone by |
+| Crows *(built)* | Sit and peck like any others, and go up like any others. But they stay; and one at a time is not a bird for as long as it takes to come down | Crows, and off |
 | An owl | As it is now, with no sound | Goes back to its tree |
 | A bear | Fills a doorway. Two blows, and a roar. Six hits | Lies down and sleeps across it, warm |
 | A mountain goat | As it is now: butts, by an edge | Climbs up to where there is something |
@@ -77,6 +77,8 @@ curl of the Buried Wood. They are built.
 
 1. *Built:* the ooze by the lamp past the brazier, and again in the lamplighter's bunks; the crawler over his lamps; the wolf at the far end
    of the Bell Wood.
-2. The shreds, the hands, the stag and the crows; and what they take the place of goes.
+2. *Built:* the hands in the Undercroft, by themselves, then with a crawler over them, then past the spikes, and last with
+   the shreds; the shreds in the schoolhouse first; the stag in Still Water, between two walls; the crows on the Long Watch. The
+   coats, the pages of sums, the kites and the skates of Still Water are gone.
 3. The rest, by where they are met.
 4. Codex draws them all, once all of them play right: what is there until then is only to play with.

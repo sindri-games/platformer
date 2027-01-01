@@ -79,15 +79,16 @@ FUR = [rgb(c) for c in ("2c3557", "5a6890", "93a4c4", "c6d3e4", "f1f6fb")]
 WOLF_W, WOLF_H = 132, 72
 
 
-def furred(limbs, far=False, seed=0):
+def furred(limbs, far=False, seed=0, size=(WOLF_W, WOLF_H), coat=FUR):
     """A beast out of limbs, as `shape` has them, with the moon on its back."""
-    v, u = np.mgrid[0:WOLF_H, 0:WOLF_W]
-    x, y = u + 0.5 - WOLF_W / 2, WOLF_H - v - 0.5
+    wide, tall = size
+    v, u = np.mgrid[0:tall, 0:wide]
+    x, y = u + 0.5 - wide / 2, tall - v - 0.5
     rng = np.random.default_rng(seed + 9)
-    tuft = np.repeat(rng.random((WOLF_H, WOLF_W // 2 + 1)), 2, axis=1)[:, :WOLF_W]
-    image = blank(WOLF_W, WOLF_H)
-    best = np.full((WOLF_H, WOLF_W), -99.0)
-    tone = np.zeros((WOLF_H, WOLF_W), int)
+    tuft = np.repeat(rng.random((tall, wide // 2 + 1)), 2, axis=1)[:, :wide]
+    image = blank(wide, tall)
+    best = np.full((tall, wide), -99.0)
+    tone = np.zeros((tall, wide), int)
     for ax, ay, bx, by, ra, rb in limbs:
         dx, dy = bx - ax, by - ay
         along = np.clip(((x - ax) * dx + (y - ay) * dy) / max(dx * dx + dy * dy, 1e-6), 0, 1)
@@ -101,7 +102,7 @@ def furred(limbs, far=False, seed=0):
     there = best > 0
     if far:
         tone = np.minimum(tone, 1)
-    image[there] = np.array([(*c, 255) for c in FUR], np.uint8)[tone[there]]
+    image[there] = np.array([(*c, 255) for c in coat], np.uint8)[tone[there]]
     grown = np.pad(there, 1)
     rim = ~there & (grown[:-2, 1:-1] | grown[2:, 1:-1] | grown[1:-1, :-2] | grown[1:-1, 2:])
     image[rim] = (*rgb("0d1120"), 255)
@@ -162,24 +163,30 @@ def wolf(doing, k):
 RIM = (62, 72, 112)  # only so much that there is an edge to them at night
 
 
-def tendrils(each, seed=0):
+def inked(inside):
+    """Smooth, and black all through."""
+    image = blank(inside.shape[1], inside.shape[0])
+    image[inside] = (5, 6, 14, 255)
+    grown = np.pad(inside, 1)
+    lit = ~inside & (grown[2:, 1:-1] | grown[1:-1, 2:])  # from over its shoulder, as the moon is
+    image[lit] = (*RIM, 255)
+    return image
+
+
+def tendrils(each, seed=0, size=(WOLF_W, WOLF_H)):
     """What has come out of it: (x, y, which way it starts, how far round it bends, how much it wavers, how long, how thick).
     Smooth, and black all through, and drawn out to nothing at the end."""
-    v, u = np.mgrid[0:WOLF_H, 0:WOLF_W]
-    px, py = u + 0.5 - WOLF_W / 2, WOLF_H - v - 0.5
-    inside = np.zeros((WOLF_H, WOLF_W), bool)
+    wide, tall = size
+    v, u = np.mgrid[0:tall, 0:wide]
+    px, py = u + 0.5 - wide / 2, tall - v - 0.5
+    inside = np.zeros((tall, wide), bool)
     for i, (x, y, way, bend, waver, long, thick) in enumerate(each):
         for j in range(110):
             s = j / 110
             now = way + bend * s * s + waver * np.sin(s * 5.2 + i * 1.7 + seed) * s
             inside |= np.hypot(px - x, py - y) < max(0.55, thick * (1 - s) ** 0.75)
             x, y = x + np.cos(now) * long / 110, y + np.sin(now) * long / 110
-    image = blank(WOLF_W, WOLF_H)
-    image[inside] = (5, 6, 14, 255)
-    grown = np.pad(inside, 1)
-    lit = ~inside & (grown[2:, 1:-1] | grown[1:-1, 2:])  # from over its shoulder, as the moon is
-    image[lit] = (*RIM, 255)
-    return image
+    return inked(inside)
 
 
 # What each of them does, by what the wolf does: which way it starts, how far round it bends, how much it wavers, and how long it is.
@@ -214,16 +221,183 @@ def opened(doing, k):
     return image
 
 
+HANDS_W, HANDS_H = 96, 60
+
+
+def finger_hand(x, y, way, open_, size=1.0):
+    """One hand on the end of something: where the wrist is, which way it goes, and how far its fingers are apart."""
+    out = [(x, y, x + np.cos(way) * 3 * size, y + np.sin(way) * 3 * size, 2 * size, 2.3 * size)]
+    for i in range(4):
+        to = way + (i - 1.5) * open_
+        k = (x + np.cos(way) * 3 * size + np.cos(to) * 3.4 * size, y + np.sin(way) * 3 * size + np.sin(to) * 3.4 * size)
+        out += [(x + np.cos(way) * 2 * size, y + np.sin(way) * 2 * size, *k, 1.1, 0.95), (*k, k[0] + np.cos(to - 0.25) * 3.4 * size, k[1] + np.sin(to - 0.25) * 3.4 * size, 0.95, 0.6)]
+    return out
+
+
+def hands(doing, k):
+    """Only those. There is a stain on the floor, and they come out of it."""
+    limbs = [(-30, 0.4, 30, 0.4, 2, 2)]
+    if doing == "wait":
+        for i, x in enumerate((-23, -9, 7, 20)):  # the ends of some fingers
+            up = 5 if (k + i) % 4 == 0 else 2.6
+            limbs += [(x + j * 3, 0, x + j * 3 + 0.8, up + (j in (1, 2)) * 1.6, 1.4, 1.0) for j in range(4)]
+    elif doing == "reach":
+        for i, x in enumerate((-26, -13, 3, 17, 28)):
+            high, lean = (14, 27, 20, 30, 12)[i] * (0.55 + 0.45 * k), (4, -3, 2, -4, -5)[i]
+            limbs += [(x, 0, x + lean * 0.3, high * 0.5, 3, 2.2), (x + lean * 0.3, high * 0.5, x + lean, high, 2.2, 1.9), *finger_hand(x + lean, high, np.pi / 2 - lean * 0.03, 0.42, 1.7)]
+    elif doing == "hold":  # all of them, in on whoever it is
+        for i, x in enumerate((-31, -21, 20, 32, -12, 13)):
+            side, high = (1 if x < 0 else -1), (24, 37, 34, 21, 10, 11)[i] + (k + i) % 2
+            elbow = (x - side * 5, high * 0.62)
+            wrist = (x + side * (13, 8, 8, 14, 3, 3)[i], high)
+            limbs += [(x, 0, *elbow, 3.4, 2.4), (*elbow, *wrist, 2.4, 1.9), *finger_hand(*wrist, (0 if side > 0 else np.pi) - side * 0.45, 0.36, 1.7)]
+    else:  # gone slack, all over the floor
+        for i, x in enumerate((-20, -8, 7, 19)):
+            side = -1 if i < 2 else 1
+            limbs += [(x, 0, x + side * 7, 7 - k * 2, 2.8, 2.1), (x + side * 7, 7 - k * 2, x + side * 13, 2.4, 2.1, 1.7), *finger_hand(x + side * 13, 2.4, (0 if side > 0 else np.pi) - side * 0.1, 0.25, 1.3)]
+    v, u = np.mgrid[0:HANDS_H, 0:HANDS_W]
+    x, y = u + 0.5 - HANDS_W / 2, HANDS_H - v - 0.5
+    inside = np.zeros((HANDS_H, HANDS_W), bool)
+    for ax, ay, bx, by, ra, rb in limbs:
+        dx, dy = bx - ax, by - ay
+        along = np.clip(((x - ax) * dx + (y - ay) * dy) / max(dx * dx + dy * dy, 1e-6), 0, 1)
+        inside |= np.hypot(x - ax - along * dx, y - ay - along * dy) < ra + (rb - ra) * along
+    return inked(inside)
+
+
+def shred(doing, k):
+    """A bit of somebody, as of burnt paper: ragged, and turning over as it goes."""
+    inside = np.zeros((18, 18), bool)
+    v, u = np.mgrid[0:18, 0:18]
+    x, y = u + 0.5 - 9, 9 - v - 0.5
+    lean = 0.5 + k * 0.55
+    along, over = x * np.cos(lean) + y * np.sin(lean), (y * np.cos(lean) - x * np.sin(lean)) / (1.0, 0.62, 0.3, 0.7)[k]
+    way, off = np.arctan2(over, along), np.hypot(along, over)
+    edge = 4.6 + 1.7 * np.sin(way * 3 + 0.6) + 1.5 * np.sin(way * 5 + 2.1) + 0.9 * np.sin(way * 9)
+    inside |= off < np.maximum(edge, 1.6)
+    image = blank(18, 18)
+    image[inside] = (5, 6, 14, 255)
+    shine = inside & ~np.roll(inside, 1, 0)  # only the top of it, and dimly: it is ash
+    image[shine] = (78, 86, 138, 255)
+    return image
+
+
+TURNED = (80, 64)  # by the middle of it
+
+
+def turned(doing, k):
+    """What a crow is for as long as it comes at somebody. There is not much bird in it."""
+    wide, tall = TURNED
+    def at(limbs):
+        v, u = np.mgrid[0:tall, 0:wide]
+        x, y = u + 0.5 - wide / 2, tall / 2 - v - 0.5
+        inside = np.zeros((tall, wide), bool)
+        for ax, ay, bx, by, ra, rb in limbs:
+            dx, dy = bx - ax, by - ay
+            along = np.clip(((x - ax) * dx + (y - ay) * dy) / max(dx * dx + dy * dy, 1e-6), 0, 1)
+            inside |= np.hypot(x - ax - along * dx, y - ay - along * dy) < ra + (rb - ra) * along
+        return inked(inside)
+
+    half = tall / 2
+    if doing == "turn":  # it swells, and comes out of itself, and hangs there on that
+        grown = (0.3, 0.7, 1.0)[k]
+        image = tendrils([(-3 + i * 1.6, half + 1, way, bend, 0.5, long * grown, 2.6 + grown) for i, (way, bend, long) in enumerate(
+            ((3.5, -1.2, 30), (2.9, -1.3, 36), (2.3, 1.1, 38), (1.7, -0.9, 34), (1.2, -1.4, 30), (4.2, 1.0, 26), (5.0, -0.8, 24)))], k, TURNED)
+        paste(image, at([(-5, 0, 7, 2, 5 + 2 * grown, 4.6 + grown), (7, 3, 12, 4, 4.4 + grown, 3.4), (12, 6, 12 + 9 * grown, 8 + 2 * grown, 1.8, 0.5), (12, 2, 12 + 8 * grown, -2 - 3 * grown, 1.8, 0.5)]), 0, 0)
+        face = (9, 5)
+    else:  # down, along its own beak, with everything else after it
+        image = tendrils([(-2, half + 2, way + (k - 0.5) * 0.12, bend, 0.7, long, 3.4) for way, bend, long in ((2.9, 0.5, 36), (2.6, -0.5, 42), (2.35, 0.6, 46), (2.1, -0.6, 42), (1.8, 0.5, 34))], k * 1.5, TURNED)
+        paste(image, at([(-4, 4, 8, -7, 5.4, 5.2), (8, -7, 22, -20, 3.6, 0.6), (4, -8, 9, -21, 1.9, 0.6), (11, -3, 24, -9, 1.9, 0.6)]), 0, 0)
+        face = (6, -4)
+    x, y = wide // 2 + int(face[0]), tall // 2 - int(face[1])
+    image[y - 2 : y + 2, x - 1 : x + 2] = (*PLATE, 255)
+    image[y + 2, x] = (*PLATE_LOW, 255)
+    return image
+
+
+HIDE = [rgb(c) for c in ("2e2740", "54425c", "82666c", "b0928a", "dcc8b4")]
+HORN = [rgb(c) for c in ("4a4058", "857a90", "c9c2cc", "f2eee6", "ffffff")]
+STAG = (152, 110)
+SMALLER = 0.8  # than it is measured out below
+STAG_ARMS = {"charge": ((3.0, 0.3, 0.5, 60), (2.8, 0.4, 0.6, 70), (2.6, 0.6, 0.6, 74), (2.4, 0.9, 0.5, 62), (2.2, 1.2, 0.5, 50)),
+             "stuck": ((2.9, 1.9, 0.7, 50), (2.3, -2.0, 0.7, 60), (1.7, 1.8, 0.8, 66), (1.1, -2.2, 0.7, 58), (0.5, -1.6, 0.6, 46))}
+
+
+def stag(doing, k):
+    """Very large, and facing right. What it has on its head it cannot lay back."""
+    opened_ = doing.startswith("open-")
+    doing = doing.removeprefix("open-")
+    feet = [(-22, 0), (20, 0), (-29, 0), (27, 0)]
+    hip, chest, head, up = (-24, 42), (20, 46), (46, 74), 0.0
+    if doing == "walk":
+        d = [(8, -7, -8, 7), (0, 0, 0, 0), (-8, 7, 8, -7), (0, 0, 0, 0)][k]
+        high = [(0, 3, 0, 0), (3, 0, 0, 3), (0, 0, 3, 0), (0, 3, 3, 0)][k]
+        feet = [(x + a, b) for (x, _), a, b in zip(feet, d, high)]
+        head = (46, 73 + k % 2)
+    elif doing == "scrape":  # one foot going, and the head down
+        feet[3] = ((36, 7), (24, 2))[k]
+        chest, head, up = (20, 42), (47, 42), -0.5
+    elif doing == "charge":
+        feet = [[(-44, 6), (40, 10), (-52, 12), (48, 4)], [(-10, 2), (6, 6), (-18, 8), (14, 0)], [(-30, 10), (30, 0), (-36, 4), (22, 8)]][k]
+        hip, chest, head, up = (-24, 44 + k), (20, 42 + k), (50, 40 + k), -0.6
+    elif doing == "stuck":
+        feet = [(-24, 0), (14, 0), (-32, 0 if k else 3), (21, 0)]
+        hip, chest, head, up = (-24, 40), (18, 44), (46, 48 + k * 2), -0.7
+    elif doing == "reel":
+        feet = [(-22, 0), (14, 0), (-29, 0), (24, 8)]
+        hip, chest, head = (-26, 36), (16, 48), (34, 80)
+    (hx, hy), (cx, cy), (x, y) = hip, chest, head
+
+    def leg(top, foot, back):
+        knee = ((top[0] + foot[0]) / 2 + (-7 if back else 3), (top[1] + foot[1]) / 2 - 2)
+        return [(*top, *knee, 8 if back else 6.5, 3.2), (*knee, foot[0], foot[1] + 5, 2.8, 2), (foot[0], foot[1] + 4, foot[0] + 1.5, foot[1] + 2, 2.3, 2.7)]
+
+    def less(limbs):
+        return [[one * SMALLER for one in limb] for limb in limbs]
+
+    image = furred(less(leg((hx + 4, hy - 4), feet[0], True) + leg((cx - 2, cy - 6), feet[1], False)), True, 1, STAG, HIDE)
+
+    def branches(side):  # up from the brow, and back, and a point of it forward for each
+        base = (x - 4 + side * 2, y + 7)
+        out, at, way = [], base, 1.9 + up + side * 0.22
+        for i in range(5):
+            to = (at[0] + np.cos(way) * 8.5, at[1] + np.sin(way) * 8.5)
+            out.append((*at, *to, 2.3 - i * 0.28, 2.0 - i * 0.28))
+            point = way - 1.0 - i * 0.05
+            out.append((*to, to[0] + np.cos(point) * (11 - i), to[1] + np.sin(point) * (11 - i), 1.6, 0.7))
+            at, way = to, way - 0.2
+        return out
+
+    paste(image, furred(less(branches(-1)), True, 5, STAG, HORN), 0, 0)
+    body = [(hx, hy, cx, cy, 13, 15.5), (hx - 5, hy + 4, hx - 15, hy + 1, 4, 1.5), (cx + 4, cy + 5, x - 6, y - 2, 12, 6.5), (cx + 6, cy - 2, x - 7, y - 7, 9, 4),
+            (x - 4, y, x + 4, y - 2, 6.4, 5.4), (x + 4, y - 3, x + 16, y - 8 - up * 2, 4.8, 3), (x - 7, y + 4, x - 15, y + 7, 2.4, 1)]
+    paste(image, furred(less(body + leg((hx, hy - 2), feet[2], True) + leg((cx + 2, cy - 5), feet[3], False)), False, 2 + k, STAG, HIDE), 0, 0)
+    paste(image, furred(less(branches(1)), False, 6, STAG, HORN), 0, 0)
+    at = (STAG[1] - int((y + 1) * SMALLER), STAG[0] // 2 + int((x + 3) * SMALLER))
+    image[at[0] - 1 : at[0] + 2, at[1] - 1 : at[1] + 2] = (*EYE, 255)
+    if opened_:
+        turn = k * np.pi / 2
+        sways = [(2.6 - i * 0.48 + np.sin(turn + i * 1.3) * 0.1, (1.7, 1.5, -1.3, -1.6, -1.9)[i] + np.sin(turn + i * 1.9) * 0.5, 0.7, (48, 60, 66, 60, 46)[i]) for i in range(5)]
+        each = [(-5 + (i - 2) * 3.4, 42, *one, 4.4) for i, one in enumerate(STAG_ARMS.get(doing, sways))]
+        each += [(-5, 41, way, 0, 0, 17, 4.8) for way in (0.0, np.pi)]
+        paste(image, tendrils(each, turn, STAG), 0, 0)
+    return image
+
+
 LOOK = {  # one frame's size, and how many of each
     "ooze": ((OOZE_W, OOZE_H), dict(lie=6, slide=4, gather=4, rise=3, spent=2), ooze),
     "crawler": ((CRAWL_W, CRAWL_H), dict(crawl=4, stare=2, fall=1, down=2), crawler),
     "wolf": ((WOLF_W, WOLF_H), {"sit": 2, "prowl": 4, "crouch": 2, "spring": 1, "skid": 1, "reel": 1, "shake": 2, "tear": 3, "open-prowl": 4, "open-crouch": 2, "open-spring": 1, "open-skid": 1, "open-reel": 1, "lash-back": 2, "lash": 2, "slack": 2, "howl": 1},
              lambda doing, k: opened(doing, k) if doing in UNDER or doing == "open-prowl" else wolf(doing, k)),
+    "hands": ((HANDS_W, HANDS_H), {"wait": 4, "reach": 2, "hold": 2, "spent": 2}, hands),
+    "shred": ((18, 18), {"turn": 4}, shred),
+    "stag": (STAG, {"stand": 1, "walk": 4, "scrape": 2, "charge": 3, "stuck": 2, "reel": 1, "open-walk": 4, "open-scrape": 2, "open-charge": 3, "open-stuck": 2, "open-reel": 1, "open-stand": 2}, stag),
+    "turned": (TURNED, {"turn": 3, "dive": 2}, turned),
 }
-PACE = {"lie": 0.2, "slide": 0.09, "gather": 0.07, "rise": 0.05, "spent": 0.4, "crawl": 0.07, "stare": 0.2, "down": 0.3, "sit": 0.9, "prowl": 0.14, "crouch": 0.16, "shake": 0.07, "tear": 0.16, "open-prowl": 0.14, "open-crouch": 0.16, "lash-back": 0.12, "lash": 0.08, "slack": 0.3}
+PACE = {"dive": 0.06, "wait": 0.28, "reach": 0.16, "hold": 0.1, "turn": 0.11, "lie": 0.2, "slide": 0.09, "gather": 0.07, "rise": 0.05, "spent": 0.4, "crawl": 0.07, "stare": 0.2, "down": 0.3, "sit": 0.9, "prowl": 0.14, "crouch": 0.16, "shake": 0.07, "tear": 0.16, "open-prowl": 0.14, "open-crouch": 0.16, "lash-back": 0.12, "lash": 0.08, "slack": 0.3}
 
 
-DOWN = {"wolf": 4}  # so many rows, for a sheet that would be too wide
+DOWN = {"wolf": 4, "stag": 3}  # so many rows, for a sheet that would be too wide
 
 
 def names(kind):

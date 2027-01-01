@@ -14,8 +14,6 @@ LOOK = {  # kind: one frame's size, and its frames, by what it is doing
     "sack": ((24, 26), dict(slump=1, hop=1, lit=2)),
     "owl": ((34, 26), dict(sit=1, hark=1, alert=1, fly=4)),
     "cat": ((30, 22), dict(wash=2, creep=2, crouch=1, pounce=1)),
-    "kite": ((24, 44), dict(fly=2)),
-    "coat": ((44, 44), dict(hang=1, stir=2, hug=1, warm=1)),
     "goat": ((40, 34), dict(stand=1, paw=2, charge=2, skid=1)),
     "hill": ((48, 34), dict(lie=1, wake=2, walk=4, curl=2)),
     "skates": ((26, 20), dict(glide=2, dip=1, leap=1)),
@@ -23,7 +21,6 @@ LOOK = {  # kind: one frame's size, and its frames, by what it is doing
     "snuffer": ((26, 44), dict(hang=1, aim=1, clap=1, down=1)),
     "bellows": ((38, 26), dict(rest=1, draw=2, blow=2)),
     "satchel": ((30, 24), dict(shut=1, rattle=2, snap=1, gape=2)),
-    "paper": ((26, 22), dict(hang=2, crackle=1, dive=1, up=2)),
     "pike": ((28, 52), dict(swim=2, leap=1)),
 }
 PACE = dict(rattle=0.07, gape=0.16, hang=0.4, up=0.09, curl=1.1, wake=0.09, pant=0.22, walk=0.13, rush=0.06, over=0.18, lit=0.08, fly=0.09, swim=0.3, wash=0.35, creep=0.12, stir=0.1, paw=0.14, charge=0.1, glide=0.28, draw=0.4, blow=0.2)
@@ -296,56 +293,6 @@ def cat(doing, i):
     return outline(image, rgb("23305e"))
 
 
-def kite(doing, i):
-    image = blank(24, 44)
-    red, pale = rgb("c9546a"), rgb("f3dcc0")
-    for y in range(2, 24):
-        half = (y - 1) * 1.0 if y < 11 else (24 - y) * 0.75
-        for x in range(math.floor(12 - half), math.ceil(12 + half)):
-            put(image, x, y, (red if (x < 12) == (y < 11) else pale))
-    line(image, 12, 2, 12, 23, rgb("7a4a3c"), 1)
-    line(image, 3, 11, 21, 11, rgb("7a4a3c"), 1)
-    for x in (8, 15):
-        rect(image, x, 7, 2, 2, INK)
-    for y in range(24, 43):  # its tail, tied with rags
-        x = 12 + math.sin(y * 0.42 + i * math.pi) * 3
-        put(image, round(x), y, pale)
-        if y % 5 == 0:
-            rect(image, round(x) - 2, y, 5, 2, red if y % 2 else L)
-    return outline(image, rgb("33263a"))
-
-
-def coat(doing, i):
-    image = blank(44, 44)
-    cloth, light_, dark = (rgb(c) for c in ("4f5b80", "7380a8", "343c5c"))
-    if doing == "warm":
-        cloth, light_, dark = (rgb(c) for c in ("8a5648", "b67a5c", "5e3a3a"))
-    rect(image, 21, 0, 2, 4, rgb("8d7460"))
-    out_ = dict(hang=0, stir=2, hug=1, warm=0)[doing]
-    for y in range(4, 41):
-        half = 5 + (y - 4) * 0.16 + (out_ if y > 26 else 0)
-        for x in range(math.floor(22 - half), math.ceil(22 + half)):
-            u = (x - 22) / half
-            fold = math.sin(x * 1.3) * 0.2
-            put(image, x, y, light_ if u + fold < -0.45 else cloth if u + fold < 0.45 else dark)
-    line(image, 22, 8, 22, 40, dark, 1)
-    for y in (12, 18, 24):
-        put(image, 24, y, rgb("d9c08a"))
-    rect(image, 17, 4, 10, 3, dark)
-    for side in (-1, 1):
-        if doing == "hug":
-            line(image, 22 + side * 5, 9, 22 + side * 18, 16, cloth, 6)
-            rect(image, 22 + side * 18 - 2, 14, 4, 6, light_)
-        elif doing == "stir":
-            line(image, 22 + side * 6, 9, 22 + side * 12, 20 - i * 2, cloth, 5)
-        else:
-            line(image, 22 + side * 6, 9, 22 + side * 8, 27, dark if side > 0 else light_, 4)
-    if doing in ("stir", "hug"):
-        rect(image, 18, 8, 3, 2, W)
-        rect(image, 24, 8, 3, 2, W)
-    return outline(image, rgb("17172b"))
-
-
 def goat(doing, i):
     image = blank(40, 34)
     wool, shade, pale = rgb("dfe8f6"), rgb("93a4cb"), rgb("ffffff")
@@ -496,31 +443,7 @@ def satchel(doing, i):
     return outline(image, INK)
 
 
-def paper(doing, i):
-    """A page of sums, folded. It was thrown a long time ago and has not come down."""
-    image = blank(26, 22)
-    p, q, r = rgb("f4ecd8"), rgb("cfc6b4"), rgb("9a93a0")
-    if doing in ("hang", "up"):
-        rise = (i * 4) if doing == "hang" else (6 - i * 9)
-        line(image, 4, 13, 22, 11, q, 4)
-        line(image, 12, 12, 4, 9 - rise, p, 4)
-        line(image, 13, 12, 19, 7 - rise, q, 4)
-    elif doing == "crackle":
-        ellipse(image, 13, 12, 6, 5, q)
-        line(image, 8, 14, 18, 8, p, 3)
-        line(image, 9, 8, 17, 15, r, 1)
-    else:
-        line(image, 3, 6, 21, 15, p, 5)
-        line(image, 4, 12, 20, 16, q, 3)
-        line(image, 6, 5, 22, 16, r, 1)
-    for k in range(3):
-        put(image, 9 + k * 3, 12, rgb("6d74b0"))
-    if doing != "crackle":  # a beak
-        rect(image, 22, 11 if doing != "dive" else 16, 2, 1, rgb("e0843c"))
-    return outline(image, INK)
-
-
-DRAWN = dict(satchel=satchel, paper=paper, hill=hill, skates=skates, drop=drop, snuffer=snuffer, bellows=bellows, cat=cat, kite=kite, coat=coat, goat=goat, heap=heap, hanger=hanger, clinker=clinker, sack=sack, owl=owl, pike=pike)
+DRAWN = dict(satchel=satchel, hill=hill, skates=skates, drop=drop, snuffer=snuffer, bellows=bellows, cat=cat, goat=goat, heap=heap, hanger=hanger, clinker=clinker, sack=sack, owl=owl, pike=pike)
 
 
 def names(kind):
