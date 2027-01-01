@@ -67,10 +67,13 @@ script Stoker {
     var next_coal: number = 0.0;
     var near: number = 0.0;
     var on_the_bar: bool = false;
+    var on_the_beat: bool = false;
     // It does not lose its feet twice running.
     var steady_until: number = 0.0;
     // What it has in front of its shovel.
     var load: number = 0.0;
+    // Where what it handed over is lying.
+    var share_x: number = 0.0;
     // Where its door is, for what goes in at it, and whether it is holding it.
     var door_x: number = 0.0;
     var door_y: number = 0.0;
@@ -149,6 +152,7 @@ script Stoker {
         let was = floor(Shift.clock / BAR);
         Shift.clock += dt;
         this.on_the_bar = floor(Shift.clock / BAR) != was;
+        this.on_the_beat = floor(Shift.clock / BEAT) != floor((Shift.clock - dt) / BEAT);
         if !done() {
             keep_watch(dt);
             felt_a_flare();
@@ -201,7 +205,14 @@ script Stoker {
             wait_for_it();
         } else if this.doing == "look" {
             face_the_hare();
-            if after(5.0) { begin("stand"); }
+            // The whistle goes; and the song, and all it does, is counted from there.
+            if this.before < Opening.roars && this.since >= Opening.roars {
+                Shift.clock = 0.0;
+                Audio.play("audio/wheeze.wav", 0.9);
+                Audio.play("audio/roar.wav", 0.5);
+                Effects.emit(World.find("stoker-dust"), 40.0);
+            }
+            if this.since >= Opening.roars && Opening.since < 0.0 && this.on_the_beat { begin("stand"); }
         } else if this.doing == "stand" {
             face_the_hare();
             if abs(Run.x - this.x) > 9.0 { this.vx = this.facing * 3.2; }
@@ -296,6 +307,7 @@ script Stoker {
         Audio.play("audio/dash.wav", 0.25);
         let from_x = this.x + this.facing * 2.0;
         let there = from_x + clamp(Run.x - from_x - this.facing * 3.0, -13.0, 13.0);
+        this.share_x = clamp(there, this.left + 0.6, this.right - 0.6);
         coal_to(there, this.floor_y + 0.5, from_x, this.floor_y + 3.6, 1.0);
         begin("wait");
     }
@@ -307,7 +319,8 @@ script Stoker {
             if at(6.0 + i * 4.0) { Audio.play("audio/tread.wav", 0.18 + i * 0.1); }
         }
         if at(20.0) { Audio.play("audio/wheeze.wav", 0.4); }
-        if after(26.0) || abs(Run.x - this.x) < 3.4 { wake(); }
+        // They have taken it; or it has waited long enough.
+        if after(5.0) && Run.grounded && abs(Run.x - this.share_x) < 1.1 || after(26.0) || abs(Run.x - this.x) < 3.4 { wake(); }
     }
 
     fn walk_to(x: number, speed: number, then: String, dt: number) {
@@ -352,9 +365,8 @@ script Stoker {
     // The whistle goes.
     fn wake() {
         face_the_hare();
+        opens(this.x, this.floor_y + 1.6, 16.0, 1.7, "met_stoker");
         Audio.play("audio/clang.wav", 0.7);
-        play_song(16.0);
-        Run.shake = max(Run.shake, 0.4);
         Rime.on(World.find("rime-0")).up = true;
         this.flare_seen = Run.flares;
         this.gone_for = 0.0;
@@ -690,6 +702,7 @@ script Stoker {
         if this.doing == "hand" { return "scoop"; }
         if this.doing == "wait" || this.doing == "full" { return "stand"; }
         if this.doing == "gape" { return "open"; }
+        if this.doing == "look" && this.since >= Opening.roars && this.since < Opening.roars + 1.2 { return "open"; }
         if this.doing == "swallow" { return "draw"; }
         if this.doing == "pull" {
             if after(3.0) { return "stuck"; }

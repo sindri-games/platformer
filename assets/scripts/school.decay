@@ -270,11 +270,22 @@ script SchoolBell {
             // They all stand up, as they were taught to.
             goes_to(height(), 6.0, dt);
             sways();
-            if before < 0.4 && t >= 0.4 { doors(true); }
-            if t >= 1.9 {
-                play_song(25.0);
-                rest_of(0.0);
+            var one: number = 0.04;
+            var first: number = 0.05;
+            if Opening.whole {
+                one = 0.14;
+                first = 0.4;
             }
+            if before < 1.35 && t >= 1.35 { Opening.y = height(); }
+            for i in 0..ALL_OF_THEM {
+                let at = first + i * one;
+                if before < at && t >= at { pupil(i).stands_up(); }
+            }
+            if before < Opening.roars && t >= Opening.roars {
+                doors(true);
+                rings(1.6);
+            }
+            if t >= Opening.ends { rest_of(0.0); }
         } else if this.doing == "rest" {
             hangs(dt);
             if t >= 0.0 { gives_order(); }
@@ -345,10 +356,9 @@ script SchoolBell {
         this.last_order = 0.0;
         this.gone_for = 0.0;
         this.flare_seen = Run.flares;
-        hush();
-        rings(1.3);
-        Hud.on(World.find("hud")).name_it();
-        for i in 0..ALL_OF_THEM { pupil(i).stands_up(); }
+        // At them first, as they get up, and then at what they do it for.
+        opens(this.hung_x, this.floor_y + 2.4, 25.0, 2.2, "met_school");
+        if Opening.whole { doors(true); }
         begin("opens");
     }
 

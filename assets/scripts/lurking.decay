@@ -126,11 +126,15 @@ script Swollen {
                     Audio.play("audio/hollow.wav", 0.4);
                     begin("heave");
                 }
+            } else {
+                goes_about(x, dt);
             }
         } else if this.doing == "heave" {
             if t >= 0.6 {
                 Audio.play("audio/whump.wav", 0.35);
-                spits(clamp(Run.x + Run.vx * 0.3, this.left - 2.0, this.right + 2.0), 2.6);
+                var to: number = x + this.transform.scale.x * 2.0;
+                if there() { to = clamp(Run.x + Run.vx * 0.3, this.left - 2.0, this.right + 2.0); }
+                spits(to, 2.6);
                 begin("spit");
             }
         } else if t >= 0.35 {
@@ -140,6 +144,15 @@ script Swollen {
         let y = this.home.y + 1.4;
         let how = meets(x, y, 0.95, 1.2, this.by, false);
         if how == WARMED || how == TRODDEN { hit(how, x, y); }
+    }
+
+    // From one end to the other, and some of it comes up there. It is too full whoever is looking.
+    fn goes_about(x: number, dt: number) {
+        let way = sign(this.transform.scale.x);
+        this.transform.position.x = clamp(x + way * 1.1 * dt, this.left, this.right);
+        if way > 0.0 && x < this.right - 0.01 || way < 0.0 && x > this.left + 0.01 { return; }
+        this.transform.scale.x = -way;
+        begin("heave");
     }
 
     fn spits(to: number, lasts: number) {

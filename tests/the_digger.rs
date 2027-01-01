@@ -41,9 +41,9 @@ fn go(run: &mut Run, x: i8, seconds: f32) {
 
 /// To where the spade is, until it is not there any more.
 fn wake(run: &mut Run) {
-    go(run, 1, 0.65);
+    go(run, 1, 0.95);
     assert!(digger(run, "on") > 0.5, "at {:?}", run.hare());
-    run.wait(1.0);
+    run.through_the_opening();
 }
 
 /// What there is to do about it as it is now.

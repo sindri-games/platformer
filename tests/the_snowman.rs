@@ -286,11 +286,21 @@ fn over_the_den_it_goes_where_they_go_and_is_at_the_door_first() {
 /// Back, with the dash; and it has turned round.
 fn come_back() -> Run {
     let mut run = on_the_road(214.0, true, &["snow_came_along", "woken"]);
+    // It is not where it was. And then it is, where nobody was looking.
+    assert!(place(&run, "snowman")[1] < 0.0);
     look(&mut run, -1);
     assert!(company(&run, "part") < 0.5);
     look(&mut run, 1);
-    run.wait(0.3);
+    for _ in 0..4 * 60 {
+        run.advance();
+        if company(&run, "part") > 0.5 {
+            break;
+        }
+    }
     assert!(company(&run, "part") > 0.5, "it let them go by");
+    let behind = (place(&run, "snowman")[0] - run.hare()[0]).abs();
+    assert!((1.0..3.4).contains(&behind), "{behind} off");
+    run.through_the_opening();
     run
 }
 
@@ -435,7 +445,7 @@ fn it_has_the_better_of_whoever_stands_there() {
 #[test]
 fn it_does_nothing_about_being_stared_at_but_does_not_stay() {
     let mut run = come_back();
-    run.wait(1.6);
+    run.wait(0.4);
     let way = toward(run.hare()[0], company(&run, "x"));
     look(&mut run, way);
     let (at, hurts) = (company(&run, "x"), run.shared("hurts"));

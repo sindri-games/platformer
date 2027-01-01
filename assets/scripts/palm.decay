@@ -15,6 +15,8 @@ const LONG: number = 10.2;
 const FINGERS_LOST: number = 4.0;
 // So warm a finger has to be, by which it is.
 const WARM_ENOUGH: number = 8.0;
+// How long it takes before there is a hand.
+const IT_IS_THERE: number = 5.4;
 // And no more than this of it before it takes its hand away.
 const STANDS: number = 4.0;
 const RESTS: number = 2.5;
@@ -209,12 +211,14 @@ script TheHand {
     }
 
     fn comes(before: number, dt: number) {
+        // Whoever has seen it come before does not have to see all of it.
+        if Opening.since < 0.0 && Save.flag("met_hand", false) { this.since += dt * 1.6; }
         let t = this.since;
         if hare_is_out() { return; }
         if before < 1.4 && t >= 1.4 {
             // They were warm for a moment.
             Palm.on = true;
-            hush();
+            if !Save.flag("met_hand", false) { opens(this.fire_x, this.floor_y + 3.0, 22.0, IT_IS_THERE - 1.4, "met_hand"); } else { hush(); }
             Run.fought = true;
             Audio.play("audio/hollow.wav", 0.8);
             Run.shake = max(Run.shake, 0.2);
@@ -223,13 +227,12 @@ script TheHand {
         if before < 4.4 && t >= 4.4 { Audio.play("audio/indrawn.wav", 0.8); }
         this.made = clamp((t - 1.8) / 3.4, 0.0, 1.0);
         holds_itself(1.0, 1.0, 1.0, 0.05, 1.4, dt);
-        if before < 5.4 && t >= 5.4 {
-            Hud.on(World.find("hud")).name_it();
-            play_song(22.0);
+        if before < IT_IS_THERE - 0.45 && t >= IT_IS_THERE - 0.45 && Opening.since < 0.0 { opens(this.fire_x, this.floor_y + 3.0, 22.0, 0.45, "met_hand"); }
+        if before < IT_IS_THERE && t >= IT_IS_THERE {
             Run.shake = max(Run.shake, 0.5);
             Audio.play("audio/stomp.wav", 0.6);
         }
-        if t < 7.0 { return; }
+        if t < IT_IS_THERE + 2.1 { return; }
         this.flare_seen = Run.flares;
         begin("takes");
     }

@@ -418,7 +418,8 @@ fn whoever_slides_down_a_wall_is_caught_as_well() {
         (62.8, 70.43, 1, 0.7),
     ] {
         let mut run = in_the_drip(knee, floor, &FIRES);
-        run.wait(4.5);
+        run.wait(0.6);
+        run.through_the_opening();
         let push = |x| Pad {
             x,
             ..Pad::default()

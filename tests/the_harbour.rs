@@ -139,7 +139,9 @@ impl Climbs {
 #[test]
 fn it_stops_and_looks_and_can_be_fed() {
     let mut run = by_the_lamp(false);
-    run.wait(3.8);
+    run.wait(1.0);
+    run.through_the_opening();
+    run.wait(0.6);
     assert_eq!(light(&run, "looks").to_string(), "1");
     let mut climbs = Climbs {
         jumping: 0,
@@ -171,7 +173,9 @@ fn it_stops_and_looks_and_can_be_fed() {
 #[test]
 fn whoever_stays_in_the_light_pays_for_it_and_who_goes_down_is_let_go() {
     let mut run = by_the_lamp(false);
-    run.wait(9.0);
+    run.wait(1.0);
+    run.through_the_opening();
+    run.wait(5.0);
     assert!(run.shared("fire") < 1.0);
     assert!(run.shared("warmth") < run.shared("warmth_most"));
     run.hold(Pad {
@@ -183,11 +187,19 @@ fn whoever_stays_in_the_light_pays_for_it_and_who_goes_down_is_let_go() {
     run.hold(STILL);
     run.wait(1.0);
     // Down through the floor, and down the ledges after that.
-    for _ in 0..12 {
+    for _ in 0..14 {
+        let [x, y] = run.hare();
+        let to = if (x - 31.0).abs() < 1.0 {
+            0
+        } else if x < 31.0 {
+            1
+        } else {
+            -1
+        };
         run.hold(Pad {
             y: -1,
             jump: true,
-            x: 1,
+            x: if y > 107.0 { to } else { 1 },
             ..STILL
         });
         run.wait(0.2);
