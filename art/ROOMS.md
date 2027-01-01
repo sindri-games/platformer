@@ -1,6 +1,6 @@
 # What to paint
 
-**Everything here is painted.** What comes next will be put at the top, with boxes that are not ticked.
+**The first group below is what comes next. Stop after it, and show it, before you go on to the second.**
 
 This is the only list there is, and what is to be done is at the top of it. Whatever was said in an
 earlier brief is in here, or is done.
@@ -9,6 +9,60 @@ earlier brief is in here, or is done.
 below with boxes that are not ticked. Paint it, look at it, tick it here, push, and go on to the next
 for as long as there is time. Then say which ones are painted. The full test suite and the pull request
 are Claude's.
+
+## To do: the screens, 1. The title, and what the rest is made of
+
+The world is painted, and what is put over it is not: flat blue boxes with orange ones among them, as in
+a first draft. It is to look as if it came out of the same valley. **This job is yours all the way:
+the pictures, and also where things are put, how large they are, and how they move.** You have a free
+hand in what it should look like. Branch: `codex/screens`.
+
+Now the title is two dead lamps, a hare and two boxes in the middle. It is the first thing anyone
+sees of the game, and it should be one picture that one would want to stay in for a while: large, cold and
+quiet, with one small warm thing in it. How, is up to you.
+
+- [ ] **The title screen**, all of it: what it is a picture of, the name, the line under it, and the buttons
+- [ ] **The name itself**, `logo.png`: snow on the letters, and fire in them, is right. Do it as well as it can be done
+- [ ] **A button**: at rest, chosen, and pressed. Chosen has to be seen at once, from a sofa, with no pointer on the screen
+- [ ] **A panel**, for everything that has to have something behind it
+
+Then stop, push, and show a picture of the title and of the settings screen with the new panel in it, both wide and
+as on a phone. That is where it is decided whether the rest is to be made this way.
+
+## To do: the screens, 2. All the rest of them
+
+- [ ] **Settings**: the two sliders with a knob that can be seen, and a switch for what is only on or off
+- [ ] **Pause**: the game is right behind it, and it is a rest
+- [ ] **The map's surroundings**: heading, tally, what the hare can do, the buttons. Not the map's own rooms and colours
+- [ ] **What is over the game**: warmth, the lantern, the two small buttons in the corner, and the name of a place when one comes to it
+- [ ] **What is found**: the panel for a gift and the one for a keepsake. These are moments, not messages
+- [ ] **The thumb buttons** on a phone: they have to be seen over snow and over the dark, and hide as little as they can
+
+Where it all is:
+
+| What | Where |
+|---|---|
+| The title, settings, pause, the map | `title`, `settings`, `pause`, `map_page` in `tools/pages.py` |
+| Buttons, panels, sliders, words, thumb buttons | the second half of `tools/scenes.py` |
+| What is over the game, gifts and keepsakes | `hud`, `gift_panel`, `keep_panel` in `tools/areas.py` |
+| What they do | `Button`, `Title`, `Settings`, `Pause` in `assets/scripts/shell.decay`, `map.decay`, `hud.decay` |
+| The pictures | `art/pictures/`, as ever. Which ones can be cut in nine and stretched: `BORDERS` in `tools/build.py` |
+
+The rules:
+
+- Scenes are made by the tools: change those, and never a `.scene` by hand.
+- Every `id` stays what it is, since the scripts and the tests ask for them by it. New ones may be added.
+- Words are written by the game, with its fonts, and not painted: a button is a button without its word.
+  Only the name of the game is a picture. What the words say stays as it is.
+- It has to work on a wide screen, on 16:10, and on a phone on its side (about 1000x461), with fingers: nothing that is to be
+  pressed gets smaller than it is today. And with only a stick or the arrow keys, where one always sees which is chosen.
+- Fire colours mean warmth here. What is warm is what can be chosen or what has been found. The rest is cold.
+- Movement is slow and small, and stops when "screen shake" is off.
+- Nothing in it may give away the end: no face in the mountain, no giant, no hand.
+- Leave the last page, `ending`, `go_home` in `hud.decay`, and "The Workshop" alone: Claude is working in the
+  first two now. They get the new buttons and panels by themselves.
+
+To see one: `python3 tools/build.py --area road`, then `sindri play run . --scene title.scene --shots DIR`.
 
 ## Done: the people in the hand
 
