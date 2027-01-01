@@ -25,6 +25,8 @@ fn sprite_shader(input: SpriteShaderInput) -> vec4<f32> {
     if bright < 0.06 { return input.color; }
     // Smooth, and wet: what light there is on it goes along with whoever is under it.
     var paint = mix(vec3<f32>(0.014, 0.016, 0.036), vec3<f32>(0.05, 0.06, 0.12), smoothstep(0.25, 0.8, bright));
+    // What was pale on it still is, as far as that goes: horns and a neck, against a dark wall.
+    paint = mix(paint, vec3<f32>(0.20, 0.25, 0.42), smoothstep(0.24, 0.48, bright));
     let wet = step(0.975, worn_dot(cell + vec2<f32>(floor(input.time * 1.5), 0.0))) * step(0.6, bright);
     let sheen = step(0.9, bright) * step(0.45, worn_dot(floor(cell / 2.0)));
     paint = mix(paint, vec3<f32>(0.42, 0.50, 0.68), max(wet, sheen * 0.6));

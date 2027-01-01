@@ -17,8 +17,8 @@ the miller's dog, by the mouth, and comes after the hare up a shaft and along a 
 again, in the fight with the dog. All of that plays as it should. But it is drawn by a program: flat black, and arms like pipes.
 **This job is yours all the way: what it looks like, how it moves, how many pictures it takes.** Branch: `codex/the-one-in-the-dog`.
 
-**What it is.** What it says under "those who are out there" further down holds for this one more than for any of them, and the ones you painted
-on `codex/enemies` are its relatives: `folded`, `turned` and the plates are right. This is the worst of them. It has been folded up inside a dog. It is starved
+**What it is.** What it says under "those who are out there" further down holds for this one more than for any of them, and the ones you have
+painted are its relatives: `folded`, `turned` and the plates are right. This is the worst of them. It has been folded up inside a dog. It is starved
 and long, wet from where it has been, and it has more arms than it knows what to do with. It has a smooth white face that is shut, and
 that is the frightening part, until it opens down the middle and there are teeth along both edges, and nothing behind them. From twenty tiles away it has to be seen
 at once what it is and which way it is looking. It is never funny, and not a spider: it is somebody.
@@ -98,7 +98,7 @@ Then stop, push, and show a picture of each of them in the game, where it is met
 
 ## Done: those who are out there, 2. The rest of them
 
-Painted, on `codex/enemies`. Claude is putting them in.
+Painted, and in the game.
 
 - [x] `hands`, `shred`, `swollen`, `goo`, `bulge`, `folded`, `veil`, `mouths`, and the tall one, `forgotten`, if what was found out above asks for it
 - [x] `turned`: what a crow is for as long as it dives. The crow itself is as it should be

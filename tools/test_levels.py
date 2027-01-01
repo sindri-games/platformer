@@ -229,6 +229,13 @@ class ThingsStandOnSomething(unittest.TestCase):
             for bird in level.birds:
                 self.stands(level, bird["x"], bird["y"], "bird")
 
+    def test_what_waits_on_the_floor_is_on_it(self):
+        """And not in under it. Those who fly, or hang from something, are not asked."""
+        for level in LEVELS.values():
+            for f in level.small:
+                if f["kind"] not in {"owl", "hanger", "drop", "veil", "crawler", "shreds", "bulge", "pike"}:
+                    self.stands(level, *f["at"], f["kind"])
+
     def test_a_look_has_something_to_say(self):
         for level in LEVELS.values():
             for look in level.looks:
