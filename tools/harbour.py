@@ -159,7 +159,7 @@ def the_light(level, name):
         return []
     x, y, _ = level.beacon
     out = [thing("harbour-light", {**sprite("white.png", 40, 40, 7, unlit=True, shader="shaders/looks.wgsl", shader_params=[0, 0, 0, 0]), **script("light", "HarbourLight")}, x, y),
-           thing("harbour-eye", sprite("harbour-eye.png", 1.8, 1.8, 9, unlit=True, tint=[1, 1, 1, 0]), x, y), name]
+           thing("harbour-eye", sprite("harbour-eye.png", 1.8, 1.8, 9, unlit=True, tint=[1, 1, 1, 0]), x, y), *name]
     for i in range(3):
         out.append(thing(f"harbour-pane-{i}", {**sprite("harbour-pane.png", 4.5, 1.75, 8),
                                                **flecks("speck-shard", max=90, speed=9, lifetime=1, shape="box", shape_size=[3.5, 0.6], gravity=[0, -20], size=0.45, size_end=0.15, colors=[[0.85, 0.96, 1, 1], [0.4, 0.45, 0.6, 1], [0.2, 0.2, 0.35, 0]])}, x, y - 5.5))

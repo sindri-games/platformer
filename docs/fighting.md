@@ -52,6 +52,11 @@ hit, get away.
 **What its critics say**, for us to do better: there are many that are the same one in other clothes, and few of them do more than
 one thing.
 
+**Each of the big ones begins in its own way, and all of them in the same.** One drops through the roof, one is asleep in its
+chair, one only turns round. But then nobody can move, it roars, there is its name, and the song begins. Ours go by
+that (`opening.decay`): something sets it off, it goes quiet and the way out shuts, the hare stands and cannot be hurt, whoever it is
+gets up in its own way, and roars. Whoever has met it before gets the roar and no more.
+
 What could not be found is how long its stops and pushes are, to the frame. Nobody gives a source for it. Those of ours have
 to be found by trying them.
 

@@ -150,5 +150,5 @@ def the_digger(level, name):
     earth = flecks("speck-puff", max=160, direction=90, spread=130, speed=6.5, lifetime=0.8, shape="box", shape_size=[1.8, 0.5], offset=[0, 0.4], gravity=[0, -13], drag=0.4, size=0.32, size_end=0.14, colors=LOAM)
     out = [thing("digger", {**sprite("digger.png#out-0", 6, 5, -1, oy=2.5 - PX), **clips("out-0", **{n: ([n], 1) for n in NAMES}), **light(WARM, 0, 6, 1.8), **script("digger", "DiggerBody", left=left, right=right)}, x, y),
            thing("digger-earth", earth, x, y),
-           thing("digger-mound", sprite("digger-mound.png", 3, 1, 5, oy=0.5 - PX, tint=[1, 1, 1, 0]), x, y - 0.1), name]
+           thing("digger-mound", sprite("digger-mound.png", 3, 1, 5, oy=0.5 - PX, tint=[1, 1, 1, 0]), x, y - 0.1), *name]
     return out + [thing(f"heard-{i}", {**sprite("digger-ring.png", 2, 2, 7, unlit=True, tint=[1, 1, 1, 0]), **script("digger", "Heard")}, x, y) for i in range(4)]

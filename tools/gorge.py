@@ -8,7 +8,7 @@ import numpy as np
 from art import NIGHT
 from pixels import blank, ellipse, outline, paste, rect, rgb
 from levels import LEDGE_THICK
-from scenes import DUST, FROST, LEDGE_BIT, PALE, PX, WARM, box, clips, flecks, light, one_way, script, sprite, thing, words
+from scenes import DUST, FROST, LEDGE_BIT, PALE, PX, WARM, box, clips, flecks, light, named, one_way, script, sprite, thing, words
 
 LAMP = (28, 34)
 
@@ -319,7 +319,7 @@ def bridge(level):
             thing("bridge-knot", {**sprite("bridge-knot.png", 2.6, 2.6, 8, unlit=True, tint=[1, 1, 1, 0]), **light(cold, 0, 5.5), **flecks(glow=True, max=90, speed=6, lifetime=0.9, gravity=[0, -3], size=0.26), **script("bridge", "BridgeKnot")}, left, y),
             thing("bridge-knot-ropes", sprite("bridge-knot-ropes.png", 10, 18, -4, tint=[1, 1, 1, 0]), left, y),
             thing("bridge-grab", {**sprite("bridge-grab.png", 3, 16, 5, oy=-8), **light(cold, 0, 5), **flecks("speck-shard", max=40, speed=4, lifetime=0.5, gravity=[0, -9], size=0.24, colors=FROST), **script("bridge", "BridgeGrab")}, middle, -400),
-            words("foe-name", "WHAT THEY CUT LOOSE", 0.09, 0, 0.46, PALE, off=True)]
+            *named("WHAT THEY/CUT LOOSE")]
     return out
 
 

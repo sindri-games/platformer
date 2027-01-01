@@ -204,20 +204,27 @@ script Hud {
         }
     }
 
+    // Where this is can wait.
+    fn no_title() {
+        this.title_in = -1.0;
+        this.title_left = 0.0;
+    }
+
     // Whoever it is that has just stood up.
     fn name_it() {
         Run.fought = true;
-        this.title_in = -1.0;
-        this.title_left = 0.0;
-        this.foe_left = 3.4;
+        no_title();
+        this.foe_left = 2.6;
     }
 
     fn titles(dt: number) {
         if this.foe_left > 0.0 {
             this.foe_left = max(0.0, this.foe_left - dt);
-            let seen = this.foe_left > 0.0 && this.foe_left < 2.6;
-            World.set_active(World.find("foe-name"), seen && Viewport.aspect >= 1.0);
-            World.set_active(World.find("foe-name-narrow"), seen && Viewport.aspect < 1.0);
+            let seen = this.foe_left > 0.0;
+            for line in ["foe-over", "foe-name"] {
+                World.set_active(World.find(line), seen && Viewport.aspect >= 1.0);
+                World.set_active(World.find(line + "-narrow"), seen && Viewport.aspect < 1.0);
+            }
         }
         if !this.named && this.title_in < 0.0 && Run.x > 62.0 && !Save.flag("been_8", false) {
             Save.set_flag("been_8", true);

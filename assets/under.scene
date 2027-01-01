@@ -20612,12 +20612,62 @@
    }
   },
   {
+   "id": "foe-over",
+   "name": "foe-over",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.62,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "anchor": "center",
+     "font": "fonts/Jersey10.ttf",
+     "font_size": 0.0976,
+     "line_height": 0.1,
+     "layer": 100,
+     "text": "EVERYBODY",
+     "color": [
+      0.72,
+      0.77,
+      0.95,
+      1
+     ],
+     "bold": false,
+     "line_align": "center",
+     "outline": {
+      "color": [
+       0.08,
+       0.075,
+       0.16,
+       1
+      ],
+      "width": 0.0072
+     }
+    }
+   },
+   "disabled": true
+  },
+  {
    "id": "foe-name",
    "name": "foe-name",
    "transform_3d": {
     "position": [
      0.0,
-     0.46,
+     0.44,
      0.0
     ],
     "rotation": [
@@ -20636,10 +20686,10 @@
     "sindri.ui.text": {
      "anchor": "center",
      "font": "fonts/PixelifySans.ttf",
-     "font_size": 0.1,
-     "line_height": 0.125,
+     "font_size": 0.25,
+     "line_height": 0.3125,
      "layer": 100,
-     "text": "EVERYBODY NOBODY REMEMBERS",
+     "text": "NOBODY REMEMBERS",
      "color": [
       0.72,
       0.77,
@@ -20655,7 +20705,7 @@
        0.16,
        1
       ],
-      "width": 0.009
+      "width": 0.0225
      }
     }
    },
@@ -22625,6 +22675,241 @@
      "source": "scripts/hud.decay",
      "script": "Thumbs",
      "properties": {}
+    }
+   }
+  },
+  {
+   "id": "opening",
+   "name": "opening",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/opening.decay",
+     "script": "Opens",
+     "properties": {}
+    }
+   }
+  },
+  {
+   "id": "opening-top",
+   "name": "opening-top",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.13,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     8.0,
+     0.24,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.image": {
+     "texture": "textures/white.png",
+     "anchor": "top",
+     "layer": 59,
+     "tint": [
+      0.008,
+      0.008,
+      0.028,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "opening-foot",
+   "name": "opening-foot",
+   "transform_3d": {
+    "position": [
+     0.0,
+     -0.13,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     8.0,
+     0.24,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.image": {
+     "texture": "textures/white.png",
+     "anchor": "bottom",
+     "layer": 59,
+     "tint": [
+      0.008,
+      0.008,
+      0.028,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "roar-right",
+   "name": "roar-right",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.particles": {
+     "size_spread": 0.5,
+     "turbulence": 0.3,
+     "turbulence_scale": 3,
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 420,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 34,
+     "speed_spread": 0.6,
+     "direction": 0,
+     "spread": 5,
+     "shape": "box",
+     "shape_size": [
+      10,
+      15
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.16,
+     "size_end": 0.5,
+     "space": "world",
+     "layer": 11,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "trail": 0.05
+    }
+   }
+  },
+  {
+   "id": "roar-left",
+   "name": "roar-left",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.particles": {
+     "size_spread": 0.5,
+     "turbulence": 0.3,
+     "turbulence_scale": 3,
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 420,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 34,
+     "speed_spread": 0.6,
+     "direction": 180,
+     "spread": 5,
+     "shape": "box",
+     "shape_size": [
+      10,
+      15
+     ],
+     "gravity": [
+      0,
+      -4
+     ],
+     "drag": 1.5,
+     "size": 0.16,
+     "size_end": 0.5,
+     "space": "world",
+     "layer": 11,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "trail": 0.05
     }
    }
   },
@@ -25857,12 +26142,62 @@
    "disabled": true
   },
   {
+   "id": "foe-over-narrow",
+   "name": "foe-over-narrow",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.62,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "anchor": "center",
+     "font": "fonts/Jersey10.ttf",
+     "font_size": 0.0976,
+     "line_height": 0.122,
+     "layer": 100,
+     "text": "EVERYBODY",
+     "color": [
+      0.72,
+      0.77,
+      0.95,
+      1
+     ],
+     "bold": false,
+     "line_align": "center",
+     "outline": {
+      "color": [
+       0.08,
+       0.075,
+       0.16,
+       1
+      ],
+      "width": 0.0088
+     }
+    }
+   },
+   "disabled": true
+  },
+  {
    "id": "foe-name-narrow",
    "name": "foe-name-narrow",
    "transform_3d": {
     "position": [
      0.0,
-     0.46,
+     0.44,
      0.0
     ],
     "rotation": [
@@ -25881,10 +26216,10 @@
     "sindri.ui.text": {
      "anchor": "center",
      "font": "fonts/PixelifySans.ttf",
-     "font_size": 0.0596,
-     "line_height": 0.0745,
+     "font_size": 0.0969,
+     "line_height": 0.1211,
      "layer": 100,
-     "text": "EVERYBODY NOBODY REMEMBERS",
+     "text": "NOBODY REMEMBERS",
      "color": [
       0.72,
       0.77,
@@ -25900,7 +26235,7 @@
        0.16,
        1
       ],
-      "width": 0.0054
+      "width": 0.0087
      }
     }
    },

@@ -356,7 +356,7 @@ def the_giant(level, name):
            thing("giant-heart", {**sprite("giant-heart.png", 3, 3, -8, unlit=True, tint=[1, 1, 1, 0]), **light(WARM, 0, 13, 0.5)}, 51, 98.6),
            thing("giant-head", {**sprite("giant-head.png#shut", 14, 13, -7, tint=[0.24, 0.3, 0.46, 0.5]), **clips("shut", **still(FACES))}, 51, 89),
            thing("giant-dust", flecks("speck-puff", max=220, direction=-90, spread=30, speed=3, lifetime=2.4, shape="box", shape_size=[40, 1], gravity=[0, -9], drag=0.4, size=0.4, size_end=0.15, layer=6, colors=[[0.75, 0.85, 1, 0.9], [0.4, 0.55, 0.8, 0]]), 52, 103),
-           thing("giant-drip", flecks("speck-shard", max=60, direction=-90, spread=20, speed=7, lifetime=0.9, shape_size=[0.4, 0.2], gravity=[0, -16], drag=0, size=0.3, size_end=0.2, layer=7, **ice), 52, 103), name]
+           thing("giant-drip", flecks("speck-shard", max=60, direction=-90, spread=20, speed=7, lifetime=0.9, shape_size=[0.4, 0.2], gravity=[0, -16], drag=0, size=0.3, size_end=0.2, layer=7, **ice), 52, 103), *name]
     for i, (x, y) in enumerate(((39.5, 76.9), (62.8, 69.9))):
         out.append(thing(f"giant-knee-{i}", {**sprite("giant-knee.png", 8.4, 3, 3, oy=-0.6, tint=[1, 1, 1, 0]), **light(WARM, 0, 8, 0.6),
                                              **flecks("speck-spark", max=120, direction=90, spread=50, speed=3.2, speed_spread=0.6, lifetime=1.3, shape="box", shape_size=[6, 0.2], offset=[0, -0.2], gravity=[0, 1.5], drag=0.6, size=0.4, size_end=0.12, layer=7,
