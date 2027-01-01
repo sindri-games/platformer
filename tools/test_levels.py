@@ -273,5 +273,33 @@ class Trees(unittest.TestCase):
                     self.assertNotIn(level.at(int(x), level.height - round(s["y"])), " .", f"nothing under it at {x:.1f}")
 
 
+class WhatTheyLeave(unittest.TestCase):
+    ON_THE_WAY = ("bells", "school", "wick", "still", "mill")  # as the hare comes, the first time
+
+    def test_it_is_nearer_the_nearer_it_is(self):
+        """From the wood to the miller's dog there is less and less time since it was by."""
+        before = 0
+        for slug in self.ON_THE_WAY:
+            wet = [b["wet"] for b in LEVELS[slug].black if b["kind"] in ("hand", "tracks")]
+            with self.subTest(area=slug):
+                self.assertTrue(wet)
+                self.assertGreaterEqual(min(wet), before)
+            before = max(wet)
+        self.assertEqual(before, 1)
+
+    def test_tracks_are_on_the_ground(self):
+        for slug, level in LEVELS.items():
+            solid = lambda x, y: level.rows[level.height - 1 - int(y)][int(x)] in "#%="  # noqa: E731
+            for b in level.black:
+                with self.subTest(area=slug, x=b["x"], kind=b["kind"]):
+                    if b["kind"] == "tracks":
+                        for x in np.arange(b["x"] - 2.9, b["x"] + 3, 0.5):
+                            self.assertTrue(solid(x, b["y"] - 1) and not solid(x, b["y"]), x)
+
+    def test_there_is_none_up_where_it_comes_through_the_boards(self):
+        """In the trough the black says where to get away from. It may not be anywhere there before that."""
+        self.assertFalse([b for b in LEVELS["mill"].black if b["y"] > 12])
+
+
 if __name__ == "__main__":
     unittest.main()

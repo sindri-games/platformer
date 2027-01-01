@@ -10,6 +10,7 @@ import dog
 import eyes
 import flume
 import foes
+import forgotten
 import gates
 import buried
 import cellars
@@ -892,16 +893,22 @@ def lights(level):
         # By the top of its roof.
         if i in level.fouled + level.fails or i == level.fouls:
             out.append(thing(f"black-lamp-{i}", black("lamp", 3, lamp=f"lamp-{i}", tall=0), x, y + 4.6))
-    for i, (kind, x, y) in enumerate(level.black):
-        out.append(thing(f"black-{i}", black(kind, 5 if kind == "pool" else 3, tall=1 if kind == "pool" else 0.3), x, y))
+    for i, b in enumerate(level.black):
+        kind, x, y = b["kind"], b["x"], b["y"]
+        on = next((f"door-{k}" for k, d in enumerate(level.doors) if kind == "hand" and d["box"][0] <= x < d["box"][0] + d["box"][2] and d["box"][1] <= y < d["box"][1] + d["box"][3]), "")
+        out.append(thing(f"black-{i}", black(kind, 5 if kind == "pool" else 3, tall={"pool": 1, "drips": 0.3}.get(kind, 0), wet=b["wet"], until=b["until"], on=on, dries=kind in forgotten.DRIES), x, y))
+        half = b["turn"] * math.pi / 360
+        out[-1]["transform_3d"]["rotation"] = [0, 0, round(math.sin(half), 6), round(math.cos(half), 6)]
     return out
 
 
 def black(kind, layer, **more):
     """Some of what they leave: on the ground, by the middle of it, or hung over something, by the top."""
-    w, h = {"pool": (3, 1), "drips": (2, 1.875), "lamp": (1.5, 2.125)}[kind]
-    return {**sprite(f"black-{kind}.png#still-0", w, h, layer, oy=h / 2 - 2 * PX if kind == "pool" else -h / 2, unlit=True, shader="shaders/forgotten.wgsl", shader_params=[1, 0, 0, 0]),
-            **clips("still", still=([f"still-{k}" for k in range(6)], 0.22)), **flecks("speck-puff", glow=True, speed=2.4, lifetime=0.7, gravity=[0, 3], colors=DUST, max=30), **script("black", "Black", **more)}
+    w, h = {"pool": (3, 1), "drips": (2, 1.875), "lamp": (1.5, 2.125), "hand": (2.25, 3.25), "tracks": (6, 0.9375)}[kind]
+    oy = {"pool": h / 2 - 2 * PX, "hand": 0, "tracks": -0.3}.get(kind, -h / 2)
+    dried = {"dry": (["dry"], 1)} if kind in forgotten.DRIES else {}
+    return {**sprite(f"black-{kind}.png#still-0", w, h, layer, oy=oy, unlit=True, shader="shaders/forgotten.wgsl", shader_params=[1, 0, 0, 0]),
+            **clips("still", still=([f"still-{k}" for k in range(6)], 0.22), **dried), **flecks("speck-puff", glow=True, speed=2.4, lifetime=0.7, gravity=[0, 3], colors=DUST, max=30), **script("black", "Black", **more)}
 
 
 def top_at(level, x):

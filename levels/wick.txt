@@ -200,6 +200,18 @@ scenery stump 14 34
 foe folded 122.6 17 met_husk
 foe bulge 112 38 29 92 121 met_husk
 black drips 112 38
+// At every door there was a fire behind. They had put them out by then
+black hand 87.1 31.2 wet=0.4 turn=8
+black hand 145.2 35.5 wet=0.4 turn=-12
+black hand 145.1 37 wet=0.4 turn=4
+black hand 184.9 35.3 wet=0.5 turn=-10
+black hand 185.1 36.8 wet=0.5 turn=12
+black hand 185 38.1 wet=0.5 turn=-4
+// and down this one, head first
+black hand 50.2 40.6 wet=0.4 turn=172 until=fire_1
+black hand 51 37.2 wet=0.4 turn=190 until=fire_1
+black tracks 238 34 wet=0.5
+black tracks 246 34 wet=0.5
 foe heap 108 29 5 until_met_husk
 foe cat 212 59 200 221.5 woken
 foe cat 240 34 222 252

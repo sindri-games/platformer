@@ -79,7 +79,10 @@ mountain has stood, each FROM TO Y, trodden down to ice.
                                             the warmth from; and the water, every `w` with its top there, is ice for a while after
     bole X Y WIDTH HEIGHT                   a tree so big that there is room in it: the ground in there is bark, and what is hollow is wood
     scenery KIND X Y [LAYER]                a picture standing at X, Y
-    black KIND X Y                          what they leave, where one has been: a `pool` of it on the ground, or `drips`, by the top of what they hang over
+    black KIND X Y [wet=W] [turn=DEGREES] [until=FLAG]
+                                            what they leave, where one has been: a `pool` of it on the ground; `drips`, by the top of what they hang over;
+                                            a `hand`, by the middle of it, where one has leant on something; `tracks` of hands, by the middle of six tiles
+                                            of them. W is from 0, dried in long ago, to 1, just now. On a door, it is gone when the door is
     lamp X Y [fails|ahead|black]            a dead street lamp, lit in passing; a `black` one has it run down over it; one that `fails` goes out again once, behind the hare,
                                             and then the one `ahead` is lit, by nobody
     follows FROM TO LAMP                    somebody's feet in the snow, behind the hare, as far as the lamp at TO; and then by the one at LAMP
@@ -195,6 +198,7 @@ KEEPSAKES = ["mittens", "pole", "tongue", "recipe", "drawing", "rope", "lantern"
 HEARTHS = ["wick", "crossing", "hollow", "drip", "works", "mill", "lakebed"]  # the seven that bring the mountain down; `things.decay` knows them too
 GIFTS = ["dash", "claws", "spark", "coat", "blue", "throw", "great", "hook", "burrow"]
 BARS = ["grate", "window", "stove"]
+BLACKS = ["pool", "drips", "hand", "tracks"]
 CRACKS = ["flue", "crack", "roots"]
 OPPOSITE = {"left": "right", "right": "left", "top": "bottom", "bottom": "top"}
 
@@ -632,7 +636,10 @@ def standing(level, words):
     elif kind == "scenery":
         level.scenery.append(dict(kind=rest[0], x=float(rest[1]), y=float(rest[2]), layer=int(rest[3]) if len(rest) > 3 else None))
     elif kind == "black":
-        level.black.append((rest[0], *num(1, 2)))
+        more = dict(part.split("=") for part in rest[3:])
+        if rest[0] not in BLACKS or set(more) - {"wet", "turn", "until"}:
+            return False
+        level.black.append(dict(kind=rest[0], x=float(rest[1]), y=float(rest[2]), wet=float(more.get("wet", 1)), turn=float(more.get("turn", 0)), until=more.get("until", "")))
     elif kind == "fouls":
         level.fouls = int(rest[0])
     elif kind == "lamp":
