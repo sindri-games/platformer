@@ -51,12 +51,28 @@ clings too hard to the piano, lower the audio influence. If it loses the tune, r
   65 MB of memory. A fight's song is asked for as its area is come into, with `song_soon` in
   the boss's script, so that it starts on the beat.
 
+## When Codex makes them
+
+Codex reaches Suno itself. Then it goes like this:
+
+- Work on the branch `codex/music`, from the latest `main`. Touch only `assets/audio/`, `RECORDED`
+  in `tools/story_sounds.py`, and this page.
+- Go by the numbers here, from the first one without a ✅. One track is two versions to choose
+  from. **Whoever owns the game listens and chooses**: a prompt cannot hear.
+- **Ask before every download.** There are only so many in a month, and nothing is downloaded that has not
+  been chosen. Do not buy more, and do not change the plan.
+- Then put it in as it says above, and set its ✅ and the count. Measure how loud it is
+  with `ffmpeg -i out.ogg -af ebur128 -f null -`, and keep the WAV out of the repository.
+- Do not run the game's tests for a song. Push, say which numbers are in, and stop there.
+
 ## For every track
 
 - Turn on *Instrumental*. Two to three minutes.
 - In the box for what to leave out: `vocals, choir, electric guitar, synth, EDM, pop drum kit, epic trailer hits, fade out`
 - It has to go round and round, so no big ending. The trailer and the ending are the
   exceptions. Cutting it to a loop is done here, not in Suno.
+- A fight's song starts on the roar of who is fought: everything else has gone quiet by then. So it
+  comes in at once, at full strength, with no quiet beginning. That goes for 14, 15, 16, 17, 25 and 26.
 - Take the plainest good version, not the most impressive one. It will be heard for an hour.
 - Name the file after its number (`03 lamp road.wav`). WAV if there is a choice.
 
@@ -144,7 +160,7 @@ Replaces `story-gorge`. Upload: slow.
 ### 14. The Miller's Dog
 Replaces `story-yard`. A quiet cut of it replaces `story-tied`. Upload: fast. The dog, and the chase on the road.
 
-> Instrumental. A chase through snow with a huge dog behind you. Running piano bass line, fast low strings, tight hand drums and wooden clicks, a rattling chain. It begins tense and pacing, then breaks loose. A lullaby melody on cello and tubular bells over it at half speed. Urgent, wild, playful and frightening. No big ending. 166 bpm, in three, minor key.
+> Instrumental. A chase through snow with a huge dog behind you. Running piano bass line, fast low strings, tight hand drums and wooden clicks, a rattling chain. At full speed from the first beat, tense and pacing under it, and wilder as it goes. A lullaby melody on cello and tubular bells over it at half speed. Urgent, wild, playful and frightening. No big ending. 166 bpm, in three, minor key.
 
 ### 15. The Quilt
 Replaces `story-covers`. Upload: fast. Every blanket in the room gets up at once.
