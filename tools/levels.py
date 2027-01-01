@@ -132,6 +132,8 @@ mountain has stood, each FROM TO Y, trodden down to ice.
                                             bellows X Y WAY REACH, 1 to the right or -1, and how far it blows
                                             snapper X Y, by the foot of its stalk
                                             curl X Y RANGE, as far as it rolls either way
+                                            ooze, wolf X Y LEFT RIGHT, and as far as they go, all of it level
+                                            crawler X Y LEFT RIGHT, by the roof it hangs under, and how far along roofs and walls it goes
     howl X Y WIDTH HEIGHT LOUD              where the miller's dog is heard, for as long as it is left out there
     quilt LEFT RIGHT X Y                    the quilt, as far as it goes, and the beds it belongs on
     stoker LEFT RIGHT X Y                   the stoker, as far as it goes, and where it stood its shift

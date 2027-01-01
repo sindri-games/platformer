@@ -23,6 +23,7 @@ import areas
 import art
 import buried
 import cellars
+import dark
 import colossus
 import digger
 import dog
@@ -50,7 +51,7 @@ BORDERS = {"panel": [26, 26, 26, 26], "menu-button": [16, 10, 16, 10], "ice": [6
 
 def grid(name, names):
     """How many frames across, and down."""
-    rows = 3 if name in ("hare", "dog", "snowman", "palm") else 4 if name == "wearer" else 6 if name in ("quilt", "stoker", "school-coat", "school-reach") else len(names) // 16 if name == "map" else 1
+    rows = dark.DOWN[name] if name in dark.DOWN else 3 if name in ("hare", "dog", "snowman", "palm") else 4 if name == "wearer" else 6 if name in ("quilt", "stoker", "school-coat", "school-reach") else len(names) // 16 if name == "map" else 1
     return len(names) // rows, rows
 
 

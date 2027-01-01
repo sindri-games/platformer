@@ -22094,8 +22094,384 @@
    }
   },
   {
-   "id": "heap-4",
-   "name": "heap-4",
+   "id": "wolf-4",
+   "name": "wolf-4",
+   "transform_3d": {
+    "position": [
+     193.0,
+     21.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/wolf.png#sit-0",
+     "size": [
+      8.25,
+      4.5
+     ],
+     "offset": [
+      0.0,
+      2.25
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "shader": "shaders/worn.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "sit": {
+       "frames": [
+        "sit-0",
+        "sit-1"
+       ],
+       "seconds_per_frame": 0.9,
+       "looping": true
+      },
+      "prowl": {
+       "frames": [
+        "prowl-0",
+        "prowl-1",
+        "prowl-2",
+        "prowl-3"
+       ],
+       "seconds_per_frame": 0.14,
+       "looping": true
+      },
+      "crouch": {
+       "frames": [
+        "crouch-0",
+        "crouch-1"
+       ],
+       "seconds_per_frame": 0.16,
+       "looping": true
+      },
+      "spring": {
+       "frames": [
+        "spring-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "skid": {
+       "frames": [
+        "skid-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "reel": {
+       "frames": [
+        "reel-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "shake": {
+       "frames": [
+        "shake-0",
+        "shake-1"
+       ],
+       "seconds_per_frame": 0.07,
+       "looping": true
+      },
+      "tear": {
+       "frames": [
+        "tear-0",
+        "tear-1",
+        "tear-2"
+       ],
+       "seconds_per_frame": 0.16,
+       "looping": true
+      },
+      "open-prowl": {
+       "frames": [
+        "open-prowl-0",
+        "open-prowl-1",
+        "open-prowl-2",
+        "open-prowl-3"
+       ],
+       "seconds_per_frame": 0.14,
+       "looping": true
+      },
+      "open-crouch": {
+       "frames": [
+        "open-crouch-0",
+        "open-crouch-1"
+       ],
+       "seconds_per_frame": 0.16,
+       "looping": true
+      },
+      "open-spring": {
+       "frames": [
+        "open-spring-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "open-skid": {
+       "frames": [
+        "open-skid-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "open-reel": {
+       "frames": [
+        "open-reel-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "lash-back": {
+       "frames": [
+        "lash-back-0",
+        "lash-back-1"
+       ],
+       "seconds_per_frame": 0.12,
+       "looping": true
+      },
+      "lash": {
+       "frames": [
+        "lash-0",
+        "lash-1"
+       ],
+       "seconds_per_frame": 0.08,
+       "looping": true
+      },
+      "slack": {
+       "frames": [
+        "slack-0",
+        "slack-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "howl": {
+       "frames": [
+        "howl-0"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      }
+     },
+     "playing": "sit",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "frames": [
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
+     ],
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
+     "playing": false,
+     "texture": "textures/speck-crumb.png",
+     "rate": 0,
+     "max": 140,
+     "lifetime": 1.0,
+     "lifetime_spread": 0.4,
+     "speed": 6,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -9
+     ],
+     "drag": 1.5,
+     "size": 0.408,
+     "size_end": 0.12,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.03,
+       0.035,
+       0.08,
+       1
+      ],
+      [
+       0.1,
+       0.12,
+       0.22,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      0.7
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/dark.decay",
+     "script": "Wolf",
+     "properties": {
+      "left": 185.4,
+      "right": 199.4,
+      "key": "wolf_bells",
+      "stray": "wolf-4-stray"
+     }
+    }
+   }
+  },
+  {
+   "id": "wolf-4-stray",
+   "name": "wolf-4-stray",
+   "transform_3d": {
+    "position": [
+     193.0,
+     -379.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/ooze.png#slide-0",
+     "size": [
+      3.5,
+      2.75
+     ],
+     "offset": [
+      0.0,
+      1.375
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "slide": {
+       "frames": [
+        "slide-0",
+        "slide-1",
+        "slide-2",
+        "slide-3"
+       ],
+       "seconds_per_frame": 0.06,
+       "looping": true
+      }
+     },
+     "playing": "slide",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "size_spread": 0.5,
+     "turbulence": 0.3,
+     "turbulence_scale": 3,
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.6,
+     "lifetime_spread": 0.4,
+     "speed": 2,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      -3
+     ],
+     "drag": 1.5,
+     "size": 0.24,
+     "size_end": 0.1,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.03,
+       0.035,
+       0.08,
+       1
+      ],
+      [
+       0.1,
+       0.12,
+       0.22,
+       0
+      ]
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/dark.decay",
+     "script": "Stray",
+     "properties": {}
+    }
+   }
+  },
+  {
+   "id": "heap-5",
+   "name": "heap-5",
    "transform_3d": {
     "position": [
      137.0,

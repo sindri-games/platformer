@@ -158,6 +158,12 @@ Then the next one is lit, and nobody has been there, but for two feet in the sno
 the bridge, one of them stands and looks after the hare over the edge it has just climbed.
 Turned round to, there is nobody.
 
+They have other shapes. One is a pool, that slides in under whoever is warm, draws itself in, and comes up as spikes; it cannot get up even one
+step, and is soft when it has done that. One goes along the lamplighter's roof on its hands. It gets to be overhead, its head comes round, and it lets go;
+then it lies there flat, for a moment. And they get into others. At the far end of the Bell Wood it is a wolf, with black run down over it: it goes round,
+crouches, and springs. Halfway through its back bursts open, and then there are arms as well. When the last of it is off, something small runs, and the wolf
+is a wolf, from then on. All of them are in [enemies.md](enemies.md), with those that are still to come.
+
 Before it gets up the mountain comes nearer. On the Lamp Road and in Hearthwick, three
 times each, there is one step that is felt and shakes down what is loose, and then
 there is more of it than there was. It is not to be seen from Still Water, where
