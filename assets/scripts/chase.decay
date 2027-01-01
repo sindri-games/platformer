@@ -8,6 +8,9 @@
 // foot stays where it was put until the rest has gone too far from it. What a
 // flare does is to make it flinch. It is got rid of at the far end, where there
 // is no more under the boards than will carry a hare.
+//
+// It falls a long way, and goes back to where it was. So it comes out once more, in the
+// yard, when the dog has been warmed a third of the way; and there it is fought.
 state Husk {
     // For the tests, and for what is on the screen: how near it is, out of 1.
     var near: number = 0.0;
@@ -18,6 +21,8 @@ state Husk {
     // Where something of it is about to come down, or up, and whether it has.
     var mark: number = 0.0;
     var marked: number = 0.0;
+    // What it can be seen to be about in the yard: an arm, standing up, down flat, a run.
+    var does: number = 0.0;
 }
 
 const ARMS: number = 8.0;
@@ -42,6 +47,8 @@ const SURPRISE: number = 95.5;
 const AHEAD: number = 10.5;
 const SCREAMS: number = 5.8;
 const TORN: number = 31.0;
+// In the yard: so many flares, and it has had enough of being played with.
+const STUNG: number = 6.0;
 
 script CameOut {
     @export let dog_x: number = 0.0;
@@ -96,6 +103,14 @@ script CameOut {
     var here_for: number = 0.0;
     var gone_for: number = 0.0;
     var boards: List<number> = [];
+    // It is the second time, and in the yard; and where that ends.
+    var yard: bool = false;
+    var left: number = 0.0;
+    var right: number = 0.0;
+    var dog_at: number = 0.0;
+    var dog_way: number = -1.0;
+    var stung: number = 0.0;
+    var turn: number = 0.0;
 
     fn start() {
         for i in 0..ARMS {
@@ -120,6 +135,7 @@ script CameOut {
         Husk.marked = 0.0;
         Yard.torn = false;
         this.heard = Run.flares;
+        this.dog_at = this.dog_x;
         if Save.flag("escaped_dog", false) { boards_go(99.0); } else { song_soon(TORN); }
     }
 
@@ -132,6 +148,7 @@ script CameOut {
     }
 
     fn top_at(x: number) -> number {
+        if this.on == FLOOR { return this.dog_y; }
         var top: number = this.deck_y[0];
         for i in 0..this.decks { if x >= this.deck_x[i] { top = this.deck_y[i]; } }
         return top;
@@ -148,12 +165,18 @@ script CameOut {
     fn update(dt: number) {
         if this.doing == "away" {
             this.here_for += dt;
+            if Yard.calls { sets_out_again(); }
             if this.here_for > 0.4 && it_is_time() { sets_out(); }
             closes_in(dt);
             return;
         }
         if Run.leaving {
             Yard.torn = false;
+            return;
+        }
+        if this.yard && !Yard.out {
+            // There is nobody left to be after.
+            is_gone();
             return;
         }
         if Blow.hold > 0.0 || Run.reading || Run.home { return; }
@@ -195,6 +218,9 @@ script CameOut {
         this.squash = 1.0;
         this.head_size = 1.0;
         this.been_under = false;
+        this.yard = false;
+        this.dog_at = this.dog_x;
+        this.dog_way = -1.0;
         Husk.after = true;
         if Run.x < 11.6 && Run.y < 9.0 {
             opens(this.dog_x - 2.0, this.dog_y + 2.6, TORN, SCREAMS, "met_husk");
@@ -311,6 +337,8 @@ script CameOut {
             if Run.x >= SURPRISE && Run.y > UNDERSIDE { comes_up(); }
         } else if this.doing == "rises" || this.doing == "high" || this.doing == "slams" || this.doing == "flat" {
             stands_over(t, dt);
+        } else if this.yard {
+            in_the_yard(t, dt);
         } else if this.doing == "breaks" {
             breaks(t, dt);
         } else if this.doing == "falls" {
@@ -320,24 +348,30 @@ script CameOut {
 
     // --- Out of the dog ------------------------------------------------------------
 
-    fn mouth_x() -> number { return this.dog_x - 1.1; }
+    fn mouth_x() -> number { return this.dog_at + this.dog_way * 1.1; }
     fn mouth_y() -> number { return this.dog_y + 2.6; }
 
     fn comes_out(since: number) {
         // Whoever has seen it knows what is in there. It is out already, and it has heard them.
         var t: number = since;
         var was: number = this.before;
-        if !Opening.whole && Opening.since >= 0.0 || this.gone_for > 0.0 {
+        if this.yard {
+            // It does not take its time, and nobody has to stand and look.
+            t = 1.9 + since * 1.45;
+            was = 1.9 + was * 1.45;
+        } else if !Opening.whole && Opening.since >= 0.0 || this.gone_for > 0.0 {
             this.gone_for = 1.0;
             t += SCREAMS - Opening.roars;
             was += SCREAMS - Opening.roars;
         }
         the_dog(t, was);
         // Near, as long as it is only the dog.
-        Opening.view = 9.0;
-        Opening.x = this.dog_x - 0.8;
-        Opening.y = this.dog_y + 1.9;
-        if t > 2.6 {
+        if !this.yard {
+            Opening.view = 9.0;
+            Opening.x = this.dog_x - 0.8;
+            Opening.y = this.dog_y + 1.9;
+        }
+        if t > 2.6 && !this.yard {
             Opening.view = 13.5;
             Opening.x = this.dog_x - 3.6;
             Opening.y = this.dog_y + 3.4;
@@ -347,13 +381,13 @@ script CameOut {
             let begins = [2.55, 3.0, 3.35, 3.5, 3.62, 3.74, 3.84, 3.94][i];
             let u = clamp((t - begins) / 0.36, 0.0, 1.0);
             let arm = [1.0, 0.0, 3.0, 2.0, 5.0, 4.0, 7.0, 6.0][i];
-            let out = this.dog_x + [-4.0, 2.7, -6.4, 4.8, -2.0, 1.4, 6.0, -8.0][i];
+            let out = within(this.dog_at - this.dog_way * [-4.0, 2.7, -6.4, 4.8, -2.0, 1.4, 6.0, -8.0][i]);
             if u <= 0.0 {
                 this.foot_y[arm] = -400.0;
                 continue;
             }
             this.hand[arm] = "reach";
-            this.turned[arm] = 1.5708 + (out - this.dog_x) * -0.16 * u;
+            this.turned[arm] = 1.5708 + (out - this.dog_at) * -0.16 * u;
             // Straight up, and feeling about, and then down.
             this.foot_x[arm] = lerp(mouth_x(), out, u * u);
             this.foot_y[arm] = lerp(mouth_y(), this.dog_y, u * u) + sin(u * 3.14159) * 4.2;
@@ -371,9 +405,9 @@ script CameOut {
         let eased = k * k * (3.0 - 2.0 * k);
         this.size = 0.2 + 0.8 * eased;
         this.head_size = clamp((t - 2.85) / 0.9, 0.0, 1.0);
-        this.x = lerp(mouth_x(), this.dog_x - 3.6, eased);
+        this.x = lerp(mouth_x(), this.dog_at + this.dog_way * 3.6, eased);
         this.y = lerp(mouth_y() - 0.4, this.dog_y + 5.6, eased) + sin(t * 31.0) * 0.06 * (1.0 - k);
-        this.tilt = (1.0 - eased) * -1.1;
+        this.tilt = (1.0 - eased) * 1.1 * this.dog_way;
         this.pose = "go";
         hangs_by(t, k);
         // It has not seen anybody yet. It looks at what it came out of; and then it turns round.
@@ -383,6 +417,7 @@ script CameOut {
         if was < SCREAMS && t >= SCREAMS {
             Audio.play("audio/shriek.wav", 0.8);
             this.screams = 1.5;
+            if this.yard { play_song(TORN); }
         }
         if t < SCREAMS + 0.62 { return; }
         this.gone_for = 0.0;
@@ -390,7 +425,12 @@ script CameOut {
         World.find("dog-torn").transform.position.y = -400.0;
         for i in 0..ARMS { this.busy[i] = 0.0; }
         this.tilt = 0.0;
-        begin("comes");
+        if this.yard {
+            this.wait = 0.5;
+            begin("stalks");
+        } else {
+            begin("comes");
+        }
     }
 
     // What becomes of the dog meanwhile.
@@ -414,9 +454,9 @@ script CameOut {
         Animation.play(torn, clip);
         var shiver: number = 0.03;
         if t >= 1.95 { shiver = 0.05; }
-        torn.transform.position.x = this.dog_x + sin(t * 73.0) * shiver;
+        torn.transform.position.x = this.dog_at + sin(t * 73.0) * shiver;
         torn.transform.position.y = this.dog_y;
-        torn.transform.scale.x = -1.0;
+        torn.transform.scale.x = this.dog_way;
         for at in [1.0, 1.55] { if was < at && t >= at { Effects.emit(torn, 10.0); } }
         if was < 0.95 && t >= 0.95 { Audio.play("audio/gag-0.wav", 0.7); }
         if was < 1.5 && t >= 1.5 { Audio.play("audio/gag-1.wav", 0.8); }
@@ -761,6 +801,8 @@ script CameOut {
             settles(ground + 5.2 + sin(t * 40.0) * 0.05 * max(0.0, t - 0.7) * 4.0, dt);
             // It steps over to where they are, if they will not come.
             if abs(Run.x - this.x) > 4.0 { this.vx = this.face * 2.6; }
+            // In the yard it means to be right over them.
+            if this.yard && t < 0.8 { this.vx = clamp((Run.x - this.x) * 5.0, -11.0, 11.0); }
             if t < 1.15 { return; }
             Audio.play("audio/swoop.wav", 0.6);
             begin("slams");
@@ -775,11 +817,17 @@ script CameOut {
             meets_it(2.2, 1.6);
         } else {
             this.y = ground + 1.5;
+            if this.yard {
+                // There it lies, for a moment.
+                stings();
+                if this.doing == "flat" && t >= 1.35 { goes_back_to_it(0.45); }
+                return;
+            }
             meets_it(1.5, 1.0);
             if this.doing != "flat" || t < 0.85 { return; }
             begin("high");
         }
-        if this.doing == "had" || Run.x < this.x + 3.4 || this.doing == "slams" { return; }
+        if this.yard || this.doing == "had" || Run.x < this.x + 3.4 || this.doing == "slams" { return; }
         // They have got by.
         this.rested = 0.3;
         this.wait = 1.0;
@@ -888,6 +936,342 @@ script CameOut {
         }
     }
 
+    // --- In the yard, once more --------------------------------------------------------------------
+
+    // Not in the ice at the ends of it.
+    fn within(x: number) -> number { if this.yard { return clamp(x, this.left + 0.9, this.right - 0.9); } else { return x; } }
+
+    fn how_loud() -> number { if this.yard { return 0.42; } else { return 0.2 + 0.45 * Husk.near; } }
+
+    fn sets_out_again() {
+        Yard.calls = false;
+        let dog = Dog.on(World.find("dog"));
+        this.left = dog.left;
+        this.right = dog.right;
+        this.yard = true;
+        this.stung = 0.0;
+        this.turn = 0.0;
+        this.dog_at = Yard.dog_x;
+        this.dog_way = Yard.dog_way;
+        this.face = this.dog_way;
+        this.size = 1.0;
+        this.squash = 1.0;
+        this.head_size = 1.0;
+        this.gone_for = 0.0;
+        this.slam = -1.0;
+        this.rested = 0.0;
+        this.on = FLOOR;
+        this.x = mouth_x();
+        this.y = mouth_y();
+        this.head_x = this.x;
+        this.head_y = this.y;
+        this.heard = Run.flares;
+        for i in 0..ARMS {
+            this.busy[i] = 1.0;
+            this.step[i] = -1.0;
+        }
+        begin("comes out");
+    }
+
+    fn in_the_yard(t: number, dt: number) {
+        if this.doing == "stalks" {
+            stalks(dt);
+        } else if this.doing == "backs" {
+            // It draws itself in, and it is seen which way.
+            this.pose = "low";
+            this.vx = -this.face * 3.2 * max(0.0, 1.0 - t * 2.0);
+            settles(this.dog_y + 1.7 + sin(t * 50.0) * 0.05, dt);
+            stings();
+            if this.doing != "backs" || t < 0.62 { return; }
+            Audio.play("audio/shriek-short.wav", 0.4);
+            this.screams = 0.6;
+            begin("rushes");
+        } else if this.doing == "rushes" {
+            // Low, and the whole yard of it. It is to be gone over.
+            this.pose = "low";
+            this.vx = this.face * 17.0;
+            settles(this.dog_y + 1.7, dt);
+            meets_it(1.3, 0.5);
+            let on = this.x + this.vx * dt;
+            if on < this.left + 3.0 || on > this.right - 3.0 || (Run.x - this.x) * this.face < -6.5 {
+                this.vx = 0.0;
+                goes_back_to_it(0.7);
+            }
+        } else if this.doing == "takes" {
+            takes(t, dt);
+        } else if this.doing == "holds" {
+            holds(t, dt);
+        } else if this.doing == "is bitten" {
+            is_bitten(t, dt);
+        } else if this.doing == "goes in" {
+            goes_in(t);
+        }
+        this.x = clamp(this.x, this.left + 2.2, this.right - 2.2);
+    }
+
+    fn goes_back_to_it(wait: number) {
+        this.wait = wait;
+        Husk.does = 0.0;
+        begin("stalks");
+    }
+
+    // As far off as its arms are long, and never still. None of that hurts: what does is said first.
+    fn stalks(dt: number) {
+        this.pose = "go";
+        this.tilt = 0.0;
+        this.face = sign(Run.x - this.x + 0.01);
+        settles(this.dog_y + ABOVE + sin(this.since * 9.0) * 0.14, dt);
+        let gap = abs(Run.x - this.x);
+        if this.rested > 0.0 {
+            this.rested -= dt;
+            this.vx = -this.face * 5.0 * this.rested;
+        } else {
+            if gap > 7.4 { this.vx = this.face * 4.2; }
+            if gap > 10.5 { this.vx = this.face * 9.0; }
+            if gap < 6.2 && this.slam < 0.0 { this.vx = -this.face * 4.6; }
+        }
+        stings();
+        if this.doing != "stalks" { return; }
+        if this.slam >= 0.0 {
+            over_its_head(dt, gap);
+            return;
+        }
+        Husk.does = 0.0;
+        this.wait -= dt;
+        if this.wait > 0.0 { return; }
+        if this.stung >= STUNG && Run.grounded && !Run.spared && !Ashes.flame {
+            takes_hold();
+            return;
+        }
+        let next = ["arm", "arm", "high", "arm", "backs", "high", "backs"][this.turn % 7.0];
+        this.turn += 1.0;
+        if next == "arm" {
+            Husk.does = 1.0;
+            this.at_x = within(Run.x + Run.vx * 0.4);
+            this.at_y = this.dog_y;
+            this.slam = 0.0;
+            this.busy[1] = 1.0;
+            stain(1.0, this.at_x, this.at_y);
+            Audio.play("audio/seethes.wav", 0.7);
+        } else if next == "high" {
+            Husk.does = 2.0;
+            Audio.play("audio/looms.wav", 0.7);
+            this.screams = 0.9;
+            begin("high");
+        } else {
+            Husk.does = 3.0;
+            Audio.play("audio/rattles.wav", 0.8);
+            begin("backs");
+        }
+    }
+
+    // What a flare does to it here: it can be driven off, and it does not get any warmer.
+    fn stings() {
+        if Run.flares == this.heard { return; }
+        let arm = this.slam >= 0.5 && flared(this.foot_x[1], this.foot_y[1] + 0.8, 0.6, 1.0);
+        if !arm && !flared(this.x + this.face * 0.6, this.y - 1.4, 2.4, 3.0) { return; }
+        this.heard = Run.flares;
+        this.glow = 1.0;
+        this.stung += 1.0;
+        this.rested = 0.3;
+        gives_back(this.x, this.y, OF_A_BLOW);
+        var away: number = 5.0;
+        if Run.x < this.x { away = -5.0; }
+        Hare.on(World.find("hare")).off_the_flare(away);
+        Run.shake = max(Run.shake, 0.25);
+        Effects.emit(this.entity, 14.0);
+        Audio.play("audio/strands.wav", 0.5);
+        if this.stung % 3.0 == 0.0 { Audio.play("audio/shriek-short.wav", 0.35); }
+        // It is heard, over there.
+        if this.stung == 3.0 || this.stung == 5.0 { Audio.play("audio/whine.wav", 0.3); }
+    }
+
+    // Enough of that. The hare can do nothing, and it is only this once: what remembers it is the chain.
+    fn takes_hold() {
+        opens(this.x, this.dog_y + 2.4, 14.0, 99.0, "had_by_it");
+        Save.set_flag("had_by_it", false);
+        Opening.named = false;
+        puts_stains_by();
+        Husk.marked = 0.0;
+        Husk.does = 0.0;
+        this.at_x = Run.x;
+        this.at_y = Run.y;
+        // To whichever end is further from the dog.
+        this.turn = this.left + 2.0;
+        if this.dog_at < (this.left + this.right) * 0.5 { this.turn = this.right - 2.0; }
+        Audio.play("audio/shriek-short.wav", 0.6);
+        this.screams = 0.8;
+        begin("takes");
+    }
+
+    fn holds_the_hare(dt: number) {
+        for i in 0..2 {
+            this.busy[i] = 1.0;
+            this.hand[i] = "grip";
+            this.turned[i] = (0.5 - i) * 1.4;
+            follows(i, Run.x + (i - 0.5) * 0.9, Run.y - 0.1, 60.0 * dt);
+        }
+    }
+
+    fn takes(t: number, dt: number) {
+        this.pose = "low";
+        let way = sign(this.turn - this.at_x + 0.01);
+        Opening.view = 13.0;
+        Opening.x = Run.x;
+        Opening.y = this.dog_y + 2.8;
+        holds_the_hare(dt);
+        settles(this.dog_y + ABOVE, dt);
+        if t < 0.35 {
+            this.face = sign(Run.x - this.x + 0.01);
+            return;
+        }
+        if this.before < 0.35 {
+            Audio.play("audio/hand-1.wav", 0.8);
+            Run.shake = max(Run.shake, 0.5);
+        }
+        // And off with it.
+        let u = clamp((t - 0.35) / max(0.3, abs(this.turn - this.at_x) / 17.0), 0.0, 1.0);
+        let eased = u * u * (3.0 - 2.0 * u);
+        let x = lerp(this.at_x, this.turn, eased);
+        Hare.on(World.find("hare")).held_at(x, lerp(this.at_y, this.dog_y + 0.43, u) + sin(u * 3.14159) * 1.3);
+        this.face = way;
+        this.vx = (x - way * 1.9 - this.x) * 9.0;
+        if u < 1.0 { return; }
+        Yard.has_it = true;
+        Run.shake = max(Run.shake, 0.4);
+        Audio.play("audio/hand-0.wav", 0.9);
+        begin("holds");
+    }
+
+    // It has all the time there is. It opens its face.
+    fn holds(t: number, dt: number) {
+        this.pose = "high";
+        this.vx = (Run.x - this.face * 1.9 - this.x) * 9.0;
+        settles(this.dog_y + 4.6 - 1.5 * clamp(t / 2.6, 0.0, 1.0), dt);
+        holds_the_hare(dt);
+        this.gapes = clamp((t - 0.3) / 0.7, 0.0, 1.0);
+        if this.before < 0.3 && t >= 0.3 { Audio.play("audio/splits.wav", 0.7); }
+        if this.before < 1.0 && t >= 1.0 { Audio.play("audio/rattles.wav", 0.8); }
+        if this.before < 2.2 && t >= 2.2 { Audio.play("audio/rattles.wav", 0.9); }
+        // It; and what it has not thought of.
+        Opening.view = 13.0;
+        Opening.x = lerp(this.x, Yard.dog_x, 0.5 * clamp((t - 0.5) / 0.6, 0.0, 1.0));
+        Opening.y = this.dog_y + 2.8;
+        if !Yard.bit { return; }
+        Yard.bit = false;
+        Audio.play("audio/shriek.wav", 0.7);
+        Audio.play("audio/bursts.wav", 0.6);
+        this.screams = 1.4;
+        this.glow = 1.0;
+        Run.shake = max(Run.shake, 1.0);
+        Effects.emit(this.entity, 60.0);
+        begin("is bitten");
+    }
+
+    fn is_bitten(t: number, dt: number) {
+        this.pose = "go";
+        this.face = Yard.dog_way;
+        this.x = Yard.dog_x + Yard.dog_way * 2.2;
+        this.y = this.dog_y + 2.3 + sin(t * 19.0) * 0.7;
+        this.tilt = sin(t * 19.0 + 0.6) * 0.5;
+        Opening.view = 11.5;
+        Opening.x = this.x;
+        Opening.y = this.dog_y + 2.8;
+        // At everything, and it gets hold of nothing.
+        for i in 0..ARMS {
+            this.busy[i] = 1.0;
+            this.hand[i] = "reach";
+            this.turned[i] = t * 5.0 + i * 1.7;
+            follows(i, this.x + cos(t * 8.0 + i * 2.1) * 4.4, max(this.dog_y, this.y + sin(t * 11.0 + i * 1.3) * 3.4), 40.0 * dt);
+        }
+        for at in [0.35, 0.7, 1.05] {
+            if this.before < at && t >= at {
+                Effects.emit(this.entity, 30.0);
+                Run.shake = max(Run.shake, 0.45);
+                this.glow = 0.7;
+                Audio.play("audio/strands.wav", 0.7);
+            }
+        }
+        if t < 1.3 { return; }
+        // There is one place left to go.
+        this.dog_at = Yard.dog_x;
+        this.dog_way = Yard.dog_way;
+        this.glow = 0.0;
+        for i in 0..ARMS {
+            this.from_x[i] = this.foot_x[i];
+            this.from_y[i] = this.foot_y[i];
+        }
+        this.at_x = this.x;
+        this.at_y = this.y;
+        Audio.play("audio/pours.wav", 0.9);
+        begin("goes in");
+    }
+
+    // Down the way it came, all of it, and it is not quick enough to be stopped or slow enough to be looked at.
+    fn goes_in(t: number) {
+        let torn = World.find("dog-torn");
+        Yard.torn = true;
+        var clip: String = "wide-2";
+        if t > 1.5 { clip = "wide-1"; }
+        if t > 1.62 { clip = "wide-0"; }
+        if t > 1.78 { clip = "gag-1"; }
+        Animation.play(torn, clip);
+        torn.transform.position.x = this.dog_at + sin(t * 73.0) * 0.06;
+        torn.transform.position.y = this.dog_y;
+        torn.transform.scale.x = this.dog_way;
+        Opening.view = 9.5;
+        Opening.x = this.dog_at + this.dog_way;
+        Opening.y = this.dog_y + 2.2;
+        let u = clamp(t / 0.8, 0.0, 1.0);
+        let eased = u * u;
+        this.size = 1.0 - 0.85 * eased;
+        this.head_size = 1.0 - clamp((t - 0.3) / 0.5, 0.0, 1.0);
+        this.x = lerp(this.at_x, mouth_x(), eased);
+        this.y = lerp(this.at_y, mouth_y() - 0.4, eased);
+        this.tilt = -1.1 * this.dog_way * eased;
+        // Its arms are the last of it, and they have hold of the ground.
+        for i in 0..ARMS {
+            let k = clamp((t - 0.5 - i * 0.09) / 0.34, 0.0, 1.0);
+            this.busy[i] = 1.0;
+            this.hand[i] = "reach";
+            this.turned[i] = 1.5708;
+            this.foot_x[i] = lerp(this.from_x[i], mouth_x(), k * k);
+            this.foot_y[i] = lerp(max(this.dog_y, this.from_y[i] - t * 9.0), mouth_y(), k * k);
+            if k >= 1.0 { this.foot_y[i] = -400.0; }
+        }
+        if this.before < 0.5 && t >= 0.5 { Audio.play("audio/squeezes.wav", 0.7); }
+        if this.before < 1.5 && t >= 1.5 {
+            Audio.play("audio/jaw.wav", 0.8);
+            Run.shake = max(Run.shake, 0.3);
+            Effects.emit(torn, 30.0);
+        }
+        if t < 1.95 { return; }
+        torn.transform.position.y = -400.0;
+        Yard.torn = false;
+        Yard.swallowed = true;
+        Yard.out = false;
+        is_gone();
+    }
+
+    fn is_gone() {
+        Yard.torn = false;
+        World.find("dog-torn").transform.position.y = -400.0;
+        puts_stains_by();
+        for i in 0..4 { World.find("husk-strand-" + i.fixed(0)).transform.position.y = -400.0; }
+        this.yard = false;
+        this.y = -400.0;
+        this.slam = -1.0;
+        for i in 0..ARMS {
+            this.foot_y[i] = -400.0;
+            this.busy[i] = 0.0;
+        }
+        draws_itself();
+        Husk.y = -400.0;
+        Husk.marked = 0.0;
+        Husk.does = 0.0;
+        this.doing = "away";
+    }
+
     // --- It, and the hare ------------------------------------------------------------------------
 
     fn flinches() {
@@ -912,6 +1296,10 @@ script CameOut {
 
     fn caught() {
         if Run.spared || Run.out || Run.home { return; }
+        if this.yard {
+            Hare.on(World.find("hare")).knocked(this.x);
+            return;
+        }
         // To where there is room to run from. The very last coal it leaves alight.
         var x: number = 5.5;
         var y: number = this.dog_y;
@@ -984,6 +1372,7 @@ script CameOut {
             return;
         }
         this.gx = this.x + reach * this.face + this.vx * 0.11;
+        if this.yard { this.gx = within(this.gx); }
         this.turned[i] = 0.0;
         if this.on == FLOOR { this.gy = this.dog_y; }
         if this.on == DECK {
@@ -1045,7 +1434,7 @@ script CameOut {
                 this.steps = (this.steps + 1.0) % 12.0;
                 var under: String = "claws-" + (this.steps % 4.0).fixed(0);
                 if this.on == BENEATH { under = "under-" + (this.steps % 3.0).fixed(0); }
-                Audio.play("audio/" + under + ".wav", 0.2 + 0.45 * Husk.near);
+                Audio.play("audio/" + under + ".wav", how_loud());
             }
         }
     }
@@ -1133,7 +1522,7 @@ script CameOut {
         let ny = this.y + along * s + 0.1 * flip;
         var to_x: number = Run.x - nx;
         var to_y: number = Run.y + 0.3 - ny;
-        if this.doing == "comes out" && this.since < 5.0 && Opening.whole {
+        if this.doing == "comes out" && this.since < 5.0 && Opening.whole && !this.yard {
             to_x = 0.4;
             to_y = -1.0;
         }
@@ -1155,7 +1544,11 @@ script CameOut {
         lies(neck, nx, ny, this.head_x, this.head_y, 3.5, 1.3 * max(0.35, this.size));
         // Shut when it is a long way off.
         var wide: number = this.gapes;
-        if this.doing != "comes out" && this.doing != "draws" && this.doing != "slips" { wide = Husk.near; }
+        if this.yard {
+            wide = max(wide, clamp(1.4 - abs(Run.x - this.x) / 9.0, 0.0, 1.0));
+        } else if this.doing != "comes out" && this.doing != "draws" && this.doing != "slips" {
+            wide = Husk.near;
+        }
         var clip: String = "shut";
         if wide > 0.15 { clip = "split-0"; }
         if wide > 0.45 { clip = "split-1"; }

@@ -77,7 +77,14 @@ under it until it comes down. And the last stretch of the trough carries a hare.
 it is a good while before it can be heard to land.
 
 Nobody is fought there. A flare makes it flinch. Caught, the hare loses warmth and a few steps, but keeps the
-last coal. The dog is left lying in the yard, tied. Only later, down there, can the chain break.
+last coal. The dog is left lying in the yard, tied. And what fell has gone back to where it was.
+
+So when the dog is fought, and has been warmed a third of the way, it backs off, and gags. Out comes the same again, and the
+dog lies there, and is only a dog. There in the yard the thing can be driven off, and no more: it does not get warm. When it has had enough of
+that, it takes hold of the hare, and carries it to where the chain does not go, and opens its face. And the dog sees. It gets as far as
+the chain lets it, and is pulled over backwards, and tries again, and the post goes. It has the thing by the neck, and drags it off,
+and that goes back in the only way there is. For a moment the dog is itself, and takes a few steps towards the hare. Then its eyes
+go, and it is loose.
 
 The second is the quilt, under Hearthwick, where they all slept in one
 room the last winter: it never did go round, and it is still trying to. Being
