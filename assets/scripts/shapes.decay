@@ -234,7 +234,13 @@ script Shred {
     fn update(dt: number) {
         if Small.asleep || Blow.hold > 0.0 { return; }
         this.clock += dt;
-        let all = Shreds.on(World.find(this.of));
+        let whole = World.find(this.of);
+        // Not one of them is about before the one in the dog has been met.
+        if !World.is_active(whole) {
+            World.set_active(this.entity, false);
+            return;
+        }
+        let all = Shreds.on(whole);
         var want: number = 0.0;
         if this.k < ceil(this.many * all.cold / SHREDS_COLD) && all.doing != "gone" { want = 1.0; }
         this.size += clamp(want - this.size, -4.0 * dt, 4.0 * dt);

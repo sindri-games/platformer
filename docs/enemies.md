@@ -29,8 +29,26 @@ Who it has got into is not always found out in the same way. From the least to t
 3. **It bursts open.** At half its life, and what comes out is arms, as many as it wants, and no face. The wolf, the stag and the bear.
 4. **Somebody pulls themselves out of it**, and stands there with what is left of it on. That is for the bosses, and for nobody else.
 
+**The one in the miller's dog comes first.** Before it there is only what they leave: black on a lamp, a pool on the ground, black down the
+back of an animal. Nobody in any shape of their own, and nothing that bursts open. Those that stand in a place the hare comes through before it
+wait for `met_husk`, and something of the winter stands there until then (`until_met_husk`).
+
 A new kind is built only when what it asks of the player is unlike all the others. It is told what it is about to do; it
 takes two hits or more; it is met by itself first, where nothing can go wrong; and it has a test of its own.
+
+## How they are heard
+
+What came out of the miller's dog is the measure for the others. Its sounds are made by
+`tools/black_sounds.py`, and the next one of them starts there.
+
+- **It is always the same four things**: goo, joints, a throat, and what it is standing on. Never a growl from a wolf,
+  never a monster.
+- **Everything it is seen to do is heard, and nothing else is.** An arm comes out: it slithers, and then a hand is put down.
+- **What is coming is heard before it is seen**: the black seethes exactly as long as there is to get away.
+- **What is heard often comes in several**, so that it is never twice the same: its hands, its claws.
+- **Where it is can be heard.** Louder when nearer; dull from under the boards.
+- **The great scream is kept for once.** After that it is short, or it is going away.
+- **Then nothing.** When it is over the music stops, and there is time to hear how far down it was.
 
 ## 12 of themselves
 

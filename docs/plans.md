@@ -154,4 +154,4 @@ is to be fought in [enemies.md](enemies.md). Take a thing out of here once it is
 ## Drawing still wanted
 
 - The hearth on the loading screen, the giant's bare leg (`giant-shin`), the frost at
-  the edge of the screen, and the skid, rail and millstones of the chase.
+  the edge of the screen, and a makeover of what comes out of the dog (`husk.py`, `flume.py`).

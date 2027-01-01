@@ -8,6 +8,7 @@ import numpy as np
 import alive
 import dog
 import eyes
+import flume
 import foes
 import gates
 import buried
@@ -18,6 +19,7 @@ import digger
 import giant
 import gorge
 import harbour
+import husk
 import under
 import land
 import nobody
@@ -228,7 +230,7 @@ def area_scene(level, areas):
     out.append(thing("ground", {"sindri.physics2d.collider": {"pieces": [box(x + a / 2, y + b / 2, a, b) for x, y, a, b in level.firm]}}))
     out += workings(level, LEDGE.get(region, "frostwood"))
     out += scenery(level) + people(level) + lights(level) + followed(level) + under.pieces(level) + cellars.painted(level) + cellars.doors(level) + gorge.swings(level) + gorge.pieces(level) + gorge.bridge(level) + buried.loose(level) + buried.grows(level) + buried.leaves(level) + buried.the_bell(level) + digger.the_digger(level, named("SOMEBODY/LISTENING")) + giant.the_giant(level, named("WHAT HOLDS UP/THE LAKE")) + harbour.the_light(level, named("WHAT IS LEFT OF/THE LIGHT")) + ([*named("EVERYBODY/NOBODY REMEMBERS")] if level.company else []) + bells(level) + homes(level) + left_behind(level) + alive.about(level)
-    out += met(level) + the_dog(level) + the_snowman(level) + the_quilt(level) + the_stoker(level) + the_school(level) + undercroft(level) + on_the_mountain(level) + meetings(level) + braziers(level) + beacons(level) + lines(level) + ways_out(level, areas) + zones(level)
+    out += met(level) + the_dog(level) + the_flume(level) + the_snowman(level) + the_quilt(level) + the_stoker(level) + the_school(level) + undercroft(level) + on_the_mountain(level) + meetings(level) + braziers(level) + beacons(level) + lines(level) + ways_out(level, areas) + zones(level)
     signs = [dict(s, when="") for s in level.signs]
     if level.hearth and level.slug != LAST:
         out.append(thing("travel", script("things", "Travel", key=f"hearth_{n}"), *level.hearth))
@@ -318,7 +320,7 @@ def met(level):
     for i, f in enumerate(level.small):
         out += small_one(i, f, level)
         if f["after"]:
-            out.append(thing(f"later-{i}", script("foes", "Later", of=f"{f['kind']}-{i}", after=f["after"])))
+            out.append(thing(f"later-{i}", script("foes", "Later", of=f"{f['kind']}-{i}", after=f["after"].removeprefix("until_"), until=f["after"].startswith("until_"))))
     for i, (x, y, a, b) in enumerate(level.draughts):
         out.append(thing(f"draught-{i}", {**sprite("white.png", a, b, 3, unlit=True, shader="shaders/draught.wgsl", shader_params=[a, b, 0, 0]), **script("things", "Draught", half_w=a / 2, half_h=b / 2)}, x + a / 2, y + b / 2))
     for i, (x, y) in enumerate(level.cinders):
@@ -404,6 +406,59 @@ def beacons(level):
     return [thing(f"beacon-{i}", {**sprite("halo.png", 6, 6, 16, unlit=True, tint=[1, 0.72, 0.36, 0]), "sindri.tags": {"tags": ["beacon"]}, **script("flame", "Beacon", key=key)}, x, y) for i, (x, y, key) in enumerate(at)]
 
 
+INK_DROPS = [[0.05, 0.05, 0.11, 1], [0.03, 0.03, 0.08, 1], [0.02, 0.02, 0.06, 0]]
+
+
+def the_flume(level):
+    """The trough along the top of the mill, and what comes along it after the hare: `chase.decay`."""
+    if not level.flume:
+        return []
+    left, right, weak, strong = level.flume
+    tall = len(level.rows)
+    full = lambda x, y: level.rows[tall - 1 - y][x : x + 1] in ("#", "%")  # noqa: E731
+    top = [next(y for y in range(tall - 1, 0, -1) if full(x, y)) + 1 for x in range(left, right)]
+    out = []
+    for i in range(0, right - left - 1, 2):
+        if top[i] == top[i + 1]:
+            k = (0, 1, 0, 2, 1, 0, 3, 1, 0, 1, 2)[i // 2 % 11]
+            weakly = weak <= left + i < strong
+            out.append(thing(f"weak-side-{(left + i - weak) // 2}" if weakly else f"flume-{i // 2}", sprite(f"flume.png#side-{0 if weakly else k}", 2, 1.5, -1, oy=0.72, tint=[0.72, 0.74, 0.86, 1]), left + i + 1, top[i]))
+    under = [y for y in range(tall) if full(left + 40, y) and y > 20][0]
+    for x in range(left + 8, right - 3, 13):
+        if any(abs(x - w["at"][0]) < 7 for w in level.wheels) or weak - 3 < x < strong + 2:
+            continue
+        foot = next(y for y in range(under - 1, 0, -1) if full(x, y)) + 1
+        for k in range(-(-(under - foot) // 4)):
+            out.append(thing(f"trestle-{x}-{k}", sprite("flume-trestle.png", 3, 4, -3, tint=[0.42, 0.45, 0.62, 1]), x, under - 2 - k * 4))
+    out += [thing(f"weak-board-{k}", {**sprite(f"flume-piece-{k}.png", 2, 2, 1), **flecks("speck-shard", max=40, direction=90, spread=140, speed=6, lifetime=0.9, shape="box", shape_size=[1.8, 0.4], gravity=[0, -16], size=0.28, colors=[[0.85, 0.72, 0.55, 1], [0.42, 0.29, 0.27, 0]])}, weak + 1 + 2 * k, top[weak - left] - 1) for k in range((strong - weak) // 2)]
+    out.append(thing("weak-pole", sprite("flume-pole.png", strong - weak + 1, 9 * PX, -1, oy=-3.5 * PX), (weak + strong) / 2, top[weak - left]))
+    # How high it is, from where on: the thing has a great many feet to put somewhere.
+    steps = [i for i in range(len(top)) if i == 0 or top[i] != top[i - 1]]
+    out += [thing(f"deck-{k}", {}, left + i, top[i]) for k, i in enumerate(steps)]
+    return out + what_was_in_it(level, len(steps))
+
+
+def what_was_in_it(level, steps):
+    """What came up out of the dog: it is put together from these, every frame."""
+    (x, y), away = level.dog["at"], -400
+    drips = dict(shape="box", shape_size=[3.6, 0.8], direction=-90, spread=60, speed=2.5, lifetime=0.8, gravity=[0, -16], size=0.26, size_end=0.1, colors=INK_DROPS)
+    parts = {name: [f"{name}-{k}" for k in range(many)] for name, many in husk.SHEETS["husk-body"][0].items()}
+    faces = {name: ([f"{name}-{k}" for k in range(many)], husk.PACE.get(name, 1)) for name, many in husk.SHEETS["husk-head"][0].items()}
+    out = [thing("husk", {**sprite("husk-body.png#go-0", 6.5, 4.5, 7, color_transform={"multiply": [1, 1, 1, 1], "offset": [0, 0, 0, 0]}), **clips("go", **{name: (frames, husk.PACE.get(name, 1)) for name, frames in parts.items()}),
+                          **flecks("speck-puff", max=160, **drips), **script("chase", "CameOut", dog_x=x, dog_y=y, decks=steps, weak=level.flume[2], strong=level.flume[3])}, x, away),
+           thing("husk-head", {**sprite("husk-head.png#shut-0", 4, 4, 9, unlit=True, color_transform={"multiply": [1, 1, 1, 1], "offset": [0, 0, 0, 0]}), **clips("shut", **faces, **{f"split-{k}": ([f"split-{k}"], 1) for k in range(3)}), **light((0.8, 0.86, 1), 0.5, 4.5)}, x, away),
+           thing("husk-neck", sprite("husk-lower.png", 4, 0.75, 8), x, away)]
+    for i in range(8):
+        far = i % 2 == 0
+        over = 4 if far else 8
+        out += [thing(f"husk-upper-{i}", sprite(f"husk-{'far-' if far else ''}upper.png", 3.5, 0.875, over), x, away), thing(f"husk-lower-{i}", sprite(f"husk-{'far-' if far else ''}lower.png", 4, 0.75, over), x, away),
+                thing(f"husk-hand-{i}", {**sprite("husk-hand.png#plant-0", 2.25, 1.75, over, oy=0.875 - PX), **clips("plant", **{name: ([f"{name}-0"], 1) for name in ("plant", "reach", "grip")})}, x, away)]
+    out += [thing(f"husk-strand-{i}", sprite("husk-strand.png", 3, 0.5, 6), x, away) for i in range(4)]
+    out += [thing(f"husk-stain-{i}", {**sprite("husk-stain.png#boil-0", 4, 1.125, 7, oy=0.5), **clips("boil", boil=([f"boil-{k}" for k in range(6)], husk.PACE["boil"])), **flecks("speck-puff", max=80, direction=90, spread=70, speed=6, lifetime=0.6, shape="box", shape_size=[1.2, 0.2], gravity=[0, -16], size=0.26, size_end=0.1, colors=INK_DROPS)}, x, away) for i in range(2)]
+    out.append(thing("dog-torn", {**sprite("dog-torn.png#gag-0", 6, 5, 5, oy=2.5 - PX), **clips("gag-0", **{name: ([name], 1) for name in husk.names("dog-torn")}), **flecks("speck-puff", max=80, direction=150, spread=60, speed=5, lifetime=0.7, offset=[1, 2.4], gravity=[0, -14], size=0.24, size_end=0.08, colors=INK_DROPS)}, x, away))
+    return out + [picture(f"husk-closing-{side}", f"husk-closing-{side}", 1.2, 2.02, anchor=side, layer=58, tint=[1, 1, 1, 0]) for side in ("left", "right")]
+
+
 def the_dog(level):
     """The miller's dog: in the yard it was told to keep, or by the fire it went home to."""
     if not level.dog:
@@ -442,12 +497,6 @@ def the_dog(level):
         # Down, it is in the ground, and behind it.
         out.append(thing(f"rime-{i}", {**nine("ice", wide, tall, -1), "sindri.physics2d.collider": {"pieces": [box(0, 0, wide, tall)]}, **script("dog", "Rime", tall=tall),
                                        **flecks("speck-shard", shape="box", shape_size=[wide, 1], offset=[0, tall / 2 - 0.5], speed=3, gravity=[0, -12], size=0.3, colors=FROST)}, at, y - tall / 2 - 0.02))
-    # The yard post rides the skid. The rail and its stop stay after the run.
-    out += [thing(f"yard-rail-{i}", sprite("yard-rail.png", 8, 1, 2), 16 + i * 8, 31.5) for i in range(16)]
-    out += [thing("yard-stop", sprite("yard-stop.png", 2, 4, 3), 138, 34),
-            thing("skid", {**sprite("yard-skid.png", 5, 1, 4, oy=-0.44), **script("chase", "Haul", yard=post, floor_y=y), **dust}, post, y),
-            thing("millstone", {**sprite("millstone.png", 2, 2, 5, unlit=True), **light((0.55, 0.8, 1), 0.7, 3), **splinters}, 0, -400),
-            thing("stone-chain", sprite("lamp-chain-4.0.png", 0.25, 4, 4), 0, -400)]
     return out
 
 
@@ -841,7 +890,7 @@ def lights(level):
         out.append(thing(f"lamp-{i}", {**sprite("lamp.png#dead", 1.75, 4.75, 2, oy=2.375 - PX), **clips("dead", dead=(["dead"], 1), lit=(["lit"], 1)), **light(WARM, 0, 6.2, 3.6, 1.8),
                                        **script("story", "Lamp", key=f"lamp_{level.number}_{i}", fails=i in level.fails, ahead=i in level.ahead, fouled=i in level.fouled), **flecks(glow=True, speed=2.4, offset=[0, 3.6], lifetime=0.9, gravity=[0, -2])}, x, y))
         # By the top of its roof.
-        if i in level.fouled + level.fails or (level.tall and i in level.tall[:2]):
+        if i in level.fouled + level.fails or i == level.fouls:
             out.append(thing(f"black-lamp-{i}", black("lamp", 3, lamp=f"lamp-{i}", tall=0), x, y + 4.6))
     for i, (kind, x, y) in enumerate(level.black):
         out.append(thing(f"black-{i}", black(kind, 5 if kind == "pool" else 3, tall=1 if kind == "pool" else 0.3), x, y))
@@ -873,13 +922,8 @@ def followed(level):
         at = [x for x in at if top_at(level, x - 0.5) == top_at(level, x + 0.5)]
         out += [mark(str(i), x, top_at(level, x)) for i, x in enumerate(at)] + [mark(f"ahead-{i}", x, top_at(level, x)) for i, x in enumerate((ahead - 1.1, ahead - 0.3))]
         out.append(thing("follows", script("follows", "Follows", many=len(at)), first, 0))
-    if level.tall:
-        first, second, x = level.tall
-        still = lambda *names: {n.rsplit("-", 1)[0]: ([n], 1) for n in names}  # noqa: E731
-        out.append(thing("tall", {**sprite("forgotten.png#stand-0", 6, 6, 6, oy=3, unlit=True, shader="shaders/forgotten.wgsl", shader_params=[0, 0, 0, 0]),
-                                  **clips("stand", stand=(["stand-0", "stand-1", "stand-2", "stand-1"], 0.34), draw=(["draw-0", "draw-1"], 0.2), reach=(["reach-0", "reach-1"], 0.06), spent=(["spent-0", "spent-1"], 0.3)),
-                                  **flecks("speck-puff", glow=True, max=80, speed=4, offset=[0, 1.6], lifetime=0.9, gravity=[0, -2], colors=DUST),
-                                  **script("follows", "Tall", first=f"lamp-{int(first)}", second=f"lamp-{int(second)}", home=x, floor_y=top_at(level, x))}, x, -400))
+    if level.fouls is not None:
+        out.append(thing("fouls", script("follows", "Fouls", lamp=f"lamp-{level.fouls}"), *level.lamps[level.fouls]))
     if level.peeks:
         x, y = level.peeks
         high = top_at(level, x)

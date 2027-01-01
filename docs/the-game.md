@@ -62,15 +62,22 @@ of that kind is killed: it is warmed through, and afterwards it is somewhere in
 the world, changed. The first is the miller's dog, in the yard of the Icebound
 Mill, still tied to the post he tied it to.
 
-The first time, coming up from Still Water, the post comes too. It rides the
-mill skid up beside the ladder and along the high yard. There is no standing
-to fight it here. The grinding stones shake on their hooks, fall and roll
-back. Jump them. By the fire the dog goes clean over the hare and comes the
-other way. Jump it too. A flare makes it draw back for a breath. Caught, the
-hare loses warmth and a few steps, but keeps the last coal. At the striped
-stop the skid can go no further. The dog sits and watches the hare go on to
-the Long Watch. It never runs that way again. Only later, down in the yard,
-can the chain break.
+The first time, coming up from Still Water, there is something the matter with it. It lies there, and
+it gets up and gags; its head goes back, and its jaws go further apart than they can. An arm comes out of it,
+as long as the dog is, and then more of them, and then whoever they belong to. It is the first
+time that any of those nobody remembers is seen at all: until then there has only been what they leave, black
+on a lamp, on the ground, down the back of some animal. What was in the dog has no face, until it opens it.
+
+Then it runs. The dog is on a chain, and this is not. It goes in under the gate, and up the shaft after the hare
+on both walls at once. It is slow when it is near, and never lets anybody get far; now and then two of its arms are drawn in, and then they are out.
+On the top is the old trough that took the water to the wheel. It comes along behind there, and lets itself
+through the boards like something poured, and runs along under them, and where the wood goes black, two arms are on their
+way up. By the fire there is nothing to be heard at all. Further on it is in front, and stands up over the way, and there is room
+under it until it comes down. And the last stretch of the trough carries a hare. It hangs there, screams, and goes down, and
+it is a good while before it can be heard to land.
+
+Nobody is fought there. A flare makes it flinch. Caught, the hare loses warmth and a few steps, but keeps the
+last coal. The dog is left lying in the yard, tied. Only later, down there, can the chain break.
 
 The second is the quilt, under Hearthwick, where they all slept in one
 room the last winter: it never did go round, and it is still trying to. Being
@@ -153,16 +160,15 @@ tall one wants the last of the coals, and bends down to them to get it.
 
 The first stretch of the Lamp Road is what was put down by whoever went along it: a clock by the gate, a
 chair, a cradle, a trunk where the small bridge broke, a bundle, the toys, and by the great bridge one mitten.
-Somebody puts out the lamps. It is seen from the other side of the brook: it stands up out of the snow by the lamp the hare has
-just lit, reaches over, and it is dark, and black runs down over the glass. Further on it stands in the way, and there is nothing to
-fight it with yet. It reaches for whoever comes up to it; but light the lamp, and it is at the lamp. Once it is got by there are only its feet
-in the snow behind the hare, one after the other, and they stop when it turns round; if it stands still, they
+Somebody puts out the lamps, and who it is is not seen. From the other side of the brook the lamp the hare has
+just lit begins to fail, and black runs down over the glass, and it is dark. Further on there is black on the ground, and after that there are
+feet in the snow behind the hare, one after the other, and they stop when it turns round; if it stands still, they
 come closer. They go as far as a lamp, and when the hare has its back to it that lamp goes out.
-Then the next one is lit, and nobody has been there, but for two feet in the snow. Later, past
-the bridge, one of them stands and looks after the hare over the edge it has just climbed.
+Then the next one is lit, and nobody has been there, but for two feet in the snow. Much later, when
+it is known what they are, and the hare comes by the bridge again, one of them stands and looks after it over the edge it has just climbed.
 Turned round to, there is nobody.
 
-They have other shapes. One is a pool, that slides in under whoever is warm, draws itself in, and comes up as spikes; it cannot get up even one
+They have other shapes, and none of them is about before the one in the dog; where they will be, there is a heap of snow until then, and some black. One is a pool, that slides in under whoever is warm, draws itself in, and comes up as spikes; it cannot get up even one
 step, and is soft when it has done that. One goes along the lamplighter's roof on its hands. It gets to be overhead, its head comes round, and it lets go;
 then it lies there flat, for a moment. And they get into others. At the far end of the Bell Wood it is a wolf, with black run down over it: it goes round,
 crouches, and springs. Halfway through its back bursts open, and then there are arms as well. When the last of it is off, something small runs, and the wolf

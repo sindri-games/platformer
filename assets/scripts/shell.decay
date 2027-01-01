@@ -14,7 +14,7 @@
 //                                 the hare is out, and only its fire is about, or it
 //                                 got up with half of it: where it was left, and what it did last
 //   ashes_way                     the way it came from the last fire
-//   escaped_dog                   ran beyond the end of the mill rail
+//   met_husk, escaped_dog         what came out of the dog has been seen, and has gone through the boards
 //   warmed_dog, dog_loose         the miller's dog; and it has broken its chain
 //   met_*                         it has got up in front of the hare once, and need not do all of that again
 //   warmed_quilt, quilt_apart     the quilt under Hearthwick; and it has come apart
@@ -25,7 +25,7 @@
 //   warmed_digger                 what listens under the Buried Wood
 //   whole_*, places_whole         the places under the mountain that are there again, and all four
 //   company_lit, known_white      the fire they are all at has been lit; and everybody is somebody
-//   tall_seen, tall_passed        somebody has put out a lamp; and has been got past
+//   lamp_blackened                a lamp has gone black with nobody by it
 //   lamp_failed                   the lamp that goes out behind the hare has done so
 //   lamp_ahead, looked_after      the next one has been lit by nobody; and somebody has looked over the edge
 //   snow_came_along               it has walked behind the hare, or over it, and knows it now
@@ -163,6 +163,7 @@ shared fn play_song(song: number) {
     var loud: number = 0.6;
     if song == 11.0 { loud = 0.4; }
     if song == 20.0 || song == 30.0 { loud = 0.7; }
+    if song == 31.0 { loud = 0.62; }
     if song == 21.0 || song == 24.0 || song == 28.0 { loud = 0.65; }
     Audio.loop("audio/story-" + song_named(song) + ".ogg", loud);
 }
@@ -178,7 +179,7 @@ fn song_named(song: number) -> String {
         "", "north", "caves", "works", "peak", "house", "road", "wood",
         "wick", "warm", "wind", "under", "green", "lake", "yard", "covers",
         "shift", "", "ashes", "tied", "whiteout", "seams", "forgotten", "company",
-        "seen", "lesson", "gorge", "strung", "across", "buried", "holds"
+        "seen", "lesson", "gorge", "strung", "across", "buried", "holds", "torn"
     ];
     return songs[song];
 }

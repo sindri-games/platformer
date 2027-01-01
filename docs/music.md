@@ -5,8 +5,8 @@ Today's songs are placeholders, made by `tools/story_sounds.py`. A finished trac
 the place of the file named after it, in `assets/audio/`, its name goes into `RECORDED`
 in `story_sounds.py`, so that the placeholder is never written over it, and it gets its ✅ here.
 
-**Done so far:** 7 of 32, marked ✅ below. 1 is in the trailer and 2 through 7 are in the game.
-3 is to be made again, with a tune of its own; the one there is plays until then.
+**Done so far:** 7 of 33, marked ✅ below. 1 is in the trailer and 2 through 7 are in the game.
+3 is to be made again, with a tune of its own; the one there is plays until then. **33 is wanted first.**
 
 ## Before the first one
 
@@ -16,7 +16,7 @@ in `story_sounds.py`, so that the placeholder is never written over it, and it g
   2026) tie commercial use to a download within the plan's allowance. What was downloaded
   that way stays usable after the subscription ends.
 - **Pro has 20 downloads a month.** Listen as much as you like, and download only the ones
-  to keep. That is why the list is cut at 5, at 20 and at 32. More can be bought.
+  to keep. That is why the list is cut at 5, at 20 and at 33. More can be bought.
 - **Do not build on other people's songs in Suno.** Remixes of those are non-commercial.
 - **Steam wants to be told** about AI-made music that is in a game, and shows it on the page.
 - Suno does not promise that there is any copyright in what it makes.
@@ -82,7 +82,7 @@ Codex reaches Suno itself. Then it goes like this:
 - It has to go round and round, so no big ending. The trailer and the ending are the
   exceptions. Cutting it to a loop is done here, not in Suno.
 - A fight's song starts on the roar of who is fought: everything else has gone quiet by then. So it
-  comes in at once, at full strength, with no quiet beginning. That goes for 14, 15, 16, 17, 25 and 26.
+  comes in at once, at full strength, with no quiet beginning. That goes for 14, 15, 16, 17, 25, 26 and 33.
 - Take the plainest good version, not the most impressive one. It will be heard for an hour.
 - Name the file after its number (`03 lamp road.wav`). WAV if there is a choice.
 
@@ -177,10 +177,10 @@ Replaces `story-gorge`.
 > Instrumental. A deep gorge with one strip of sky above it. A solo viola plays short, high, original calls, a wide leap up and a slow slide down, and each one comes back from far off on a distant horn, a little changed. Long low cello notes slide slowly downwards. Lonely, high, windy, brave. No drums, no build-up, no ending. Free slow tempo, minor key.
 
 ### 14. The Miller's Dog
-Replaces `story-yard`. A quiet cut of it replaces `story-tied`. The dog, and the chase on the road.
+Replaces `story-yard`. A quiet cut of it replaces `story-tied`. The fight with the dog, in its yard.
 *Its tune:* the same five notes at its heels, over and over, and a howl on top.
 
-> Instrumental. A chase through snow with a huge dog behind you. Running piano bass line, fast low strings on a snapping original five-note figure that never lets go, tight hand drums and wooden clicks, a rattling chain. Over it a long howling melody that slides up and falls, on cello and low horn. At full speed from the first beat, and wilder as it goes. Urgent, wild, playful and frightening. Acoustic instruments. No big ending. 166 bpm, in three, minor key.
+> Instrumental. A fight in the snow with a huge chained dog. Running piano bass line, fast low strings on a snapping original five-note figure that never lets go, tight hand drums and wooden clicks, a rattling chain. Over it a long howling melody that slides up and falls, on cello and low horn. At full speed from the first beat, and wilder as it goes. Urgent, wild, playful and frightening. Acoustic instruments. No big ending. 166 bpm, in three, minor key.
 
 ### 15. The Quilt
 Replaces `story-covers`. Every blanket in the room gets up at once.
@@ -220,7 +220,7 @@ New: it borrows other songs today. Upload: fast. The hidden last boss, made of e
 
 ---
 
-## Up to thirty-two: the next month
+## Up to thirty-three: the next month
 
 ### 21. Lake Bed
 Replaces `story-lake`.
@@ -271,10 +271,10 @@ New: today there is only the air there. A white place, drawn from other people's
 > Instrumental ambient. A completely white, empty place where memories are fading. Single felt piano notes, very far apart, each dissolving into soft white noise and high, thin violin tones. Almost nothing there. Gentle, blank, sad, frighteningly calm. No melody to hold on to, no bass, no drums, no build-up, no ending. Very slow, no clear key.
 
 ### 29. White-out
-Replaces `story-whiteout`. The end of the chase and of the dog, in the middle of a storm.
+Replaces `story-whiteout`. The end of the dog, in the middle of a storm.
 *Its tune:* the dog's. **Make it as a cover of number 14.**
 
-> Instrumental. The last stretch of the same chase, inside a blizzard. Everything stripped away but a galloping deep drum, roaring wind, huge low strings, and the long howling melody, far away and very slow above it. Blinding, immense, desperate, almost there. Acoustic instruments. No big ending. 166 bpm, in three, minor key.
+> Instrumental. The last stretch of the same fight, inside a blizzard. Everything stripped away but a galloping deep drum, roaring wind, huge low strings, and the long howling melody, far away and very slow above it. Blinding, immense, desperate, almost there. Acoustic instruments. No big ending. 166 bpm, in three, minor key.
 
 ### 30. The Quilt comes apart
 Replaces `story-seams`. Goes straight on from number 15.
@@ -291,6 +291,12 @@ Replaces `story-peak`. Upload: slow. When it stirs, and when it dreams under you
 New: it plays number 4 today. Upload: slow. **This one does have an ending.**
 
 > Instrumental. The end of a long winter. The lullaby is played whole one last time. Solo felt piano at first, then music box, cello and warm strings, every instrument heard before, one after the other, as people gather round the fire. It opens into a major key like the first light of morning, and ends softly on a single piano note. Peaceful, complete, happy tears. 60 bpm, 3 minutes.
+
+### 33. What was in the dog
+Replaces `story-torn`. Something black has pulled itself out of the dog's mouth, and is after the hare on eight arms. **Panic**, from the first beat to the last.
+*Its tune:* hardly one: three notes that climb and never arrive, faster than it is possible to breathe, and a shriek on top.
+
+> Instrumental. Pure panic: something with too many arms is right behind you and gaining. Starts at full speed on the first beat. Frantic low strings in a limping, uneven ostinato, three short notes climbing by half steps and never arriving. Scraping col legno, skittering like claws on wood. A pounding heartbeat on a deep drum, hits that come a moment too early. Shrieking violin clusters and glissandi, growling low brass, detuned prepared piano stabs, gasping breaths between phrases. Every eight bars tighter and higher. Terrifying, relentless, claustrophobic, raw. Acoustic orchestra recorded close. No melody to hum, no heroic theme, no calm part, no ending. 184 bpm, minor key, dissonant.
 
 ---
 

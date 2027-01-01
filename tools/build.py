@@ -30,9 +30,11 @@ import dog
 import giant
 import endings
 import eyes
+import flume
 import forgotten
 import gorge
 import harbour
+import husk
 import hand
 import land
 import levels
@@ -81,6 +83,8 @@ def area_pictures(hands, all_levels, only=None):
     for made in lips:
         out.update(made.result())
     for level, ((ground, bumps), rooms, sky) in zip(all_levels, drawn):
+        if level.flume:
+            out.update(flume.goes(ground, level))
         whole = {f"ground-{level.number}": ground, f"rooms-{level.number}": rooms}
         for name, image in whole.items():
             if image is None:
@@ -105,7 +109,7 @@ def make(only=None):
         everything = hands.submit(art.everything, all_levels, ASSETS / "fonts")
         of_areas = area_pictures(hands, all_levels, only)
         pictures, sheets = everything.result()
-    for made in (of_areas, alive.pictures(), eyes.pictures(), forgotten.pictures(), snowman.pictures(), wearer.pictures(), digger.pictures(), colossus.pictures(), under.pictures(all_levels), cellars.pictures(all_levels), giant.pictures(), gorge.pictures(all_levels), harbour.pictures(all_levels), buried.pictures(all_levels), school.pictures(), endings.pictures(), hand.awake(areas.AWAKE), props.everything({s["kind"] for level in all_levels if level.region in areas.BARE for s in level.scenery})):
+    for made in (of_areas, alive.pictures(), eyes.pictures(), forgotten.pictures(), snowman.pictures(), wearer.pictures(), digger.pictures(), colossus.pictures(), under.pictures(all_levels), cellars.pictures(all_levels), giant.pictures(), gorge.pictures(all_levels), husk.pictures(), flume.pictures(), harbour.pictures(all_levels), buried.pictures(all_levels), school.pictures(), endings.pictures(), hand.awake(areas.AWAKE), props.everything({s["kind"] for level in all_levels if level.region in areas.BARE for s in level.scenery})):
         pictures.update(made[0])
         for name, (image, names) in made[1].items():
             pictures[name], sheets[name] = image, names
@@ -114,7 +118,6 @@ def make(only=None):
     documents = {**pages.all_pages(all_levels), **{level.slug: areas.area_scene(level, all_levels) for level in all_levels}}
     grids = {name: grid(name, names) for name, names in sheets.items()}
     pictures["hud-cinder"] = pictures["cinder"][:, :12]
-    pictures.update(dog.timber())
     taken = hand.take(pictures, sheets, grids, documents, BORDERS, partly=only is not None)
     if "cinder" in taken and "hud-cinder" not in taken:
         pictures["hud-cinder"] = pictures["cinder"][:, : pictures["cinder"].shape[1] // grids["cinder"][0]]

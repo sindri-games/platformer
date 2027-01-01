@@ -95,9 +95,9 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | ash-22 | 28×352 | 4 × 1: fall-0 to 3 | frames | Cold Works | **by hand**  |
 | bear | 184×132 | 11 × 2: sleep-0 to 1, walk-0 to 3, rear-0, swipe-0 to 1, roar-0 to 1, reel-0, open-walk-0 to 3, open-rear-0, open-swipe-0 to 1, open-roar-0 to 1, open-reel-0 | frames | The Last Hearth |  |
 | belt | 64×10 | 4 × 1: go-0 to 3 | frames | Cold Works | **by hand**  |
-| black-drips | 32×30 | 6 × 1: still-0 to 5 | frames | Lamp Road |  |
+| black-drips | 32×30 | 6 × 1: still-0 to 5 | frames | Lamp Road, Hearthwick |  |
 | black-lamp | 24×34 | 6 × 1: still-0 to 5 | frames | Lamp Road |  |
-| black-pool | 48×16 | 6 × 1: still-0 to 5 | frames | Lamp Road |  |
+| black-pool | 48×16 | 6 × 1: still-0 to 5 | frames | Lamp Road, Schoolhouse |  |
 | blow | 80×80 | 25 × 1: small-0 to 4, big-0 to 4, last-0 to 4, cold-0 to 4, dull-0 to 4 | frames | every area |  |
 | blue-flame | 48×28 | 3 × 1: burn-0 to 2 | frames | every area | **by hand**  |
 | bolt | 16×22 | 2 × 1: dead, lit | frames | Schoolhouse |  |
@@ -116,13 +116,15 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | dead-coal | 20×20 | 2 × 1: dead, lit | frames | Cold Works | **by hand**  |
 | digger | 96×80 | 6 × 1: out-0 to 1, burst, daze, sits-0 to 1 | frames | Buried Wood | **by hand**  |
 | dog | 64×48 | 24 × 3: 72 of them, named in assets/textures | frames | Icebound Mill, The Last Hearth, Hearthwick, the last-night page | **by hand**  |
+| dog-torn | 96×80 | 5 × 1: gag-0 to 1, wide-0 to 2 | frames | Icebound Mill |  |
 | drop | 12×40 | 3 × 1: swell-0, fall-0, stand-0 | frames | Long Drip, Lamp Road, The Harbour | **by hand**  |
 | embers | 56×24 | 7 × 1: cold, lit-0 to 2, blue-0 to 2 | frames | Cold Works | **by hand**  |
 | eye-lids | 96×64 | 6 × 1: lid-0 to 5 | size | The Crossing, The Last Hearth, The Long Watch, Still Water, the ending page, the ending-all page, the ending-some page | six frames, from shut to open, of the left one: the other is it turned round |
 | finch | 26×22 | 7 × 1: sit, peck, doze, fly-0 to 3 | frames | The Crossing, Glass Hollow, Long Drip, Icebound Mill, 4 more | **by hand**  |
 | flare | 40×40 | 4 × 1: burn-0 to 3 | frames | every area | **by hand**  |
+| flume | 32×24 | 4 × 1: side-0 to 3 | frames | Icebound Mill |  |
 | folded | 128×112 | 9 × 1: lean-0 to 1, unfold-0 to 2, slash-0 to 1, stuck-0 to 1 | frames | Cold Works, Hearthwick, Schoolhouse, The Core, 1 more |  |
-| forgotten | 96×96 | 10 × 1: stand-0 to 2, draw-0 to 1, reach-0 to 1, spent-0 to 1, fall-0 | frames | The Crossing, Glass Hollow, Long Drip, Cold Works, 3 more |  |
+| forgotten | 96×96 | 10 × 1: stand-0 to 2, draw-0 to 1, reach-0 to 1, spent-0 to 1, fall-0 | frames | The Crossing, Glass Hollow, Long Drip, Cold Works, 2 more |  |
 | forgotten-arm | 48×192 | 2 × 1: over-0, down-0 | frames | The Crossing, Glass Hollow, Long Drip, Cold Works, 2 more |  |
 | forgotten-tall | 192×176 | 6 × 1: loom-0 to 1, bow-0 to 1, blow-0, hurt-0 | frames | The Crossing, Glass Hollow, Long Drip, Cold Works, 2 more |  |
 | fox | 80×52 | 12 × 1: trot-0 to 3, crouch-0 to 1, leap-0, tail-0 to 1, burst-0, sit-0 to 1 | frames | First Frost |  |
@@ -141,10 +143,14 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | hanger | 16×26 | 2 × 1: hang-0, wake-0 | frames | Glass Hollow, Long Drip | **by hand**  |
 | harbour-lamp | 64×64 | 5 × 1: cold, warm-0 to 3 | frames | The Harbour | **by hand**  |
 | hare | 32×32 | 23 × 3: 69 of them, named in assets/textures | size | every area | **by hand** the hare: everything about how it moves is timed to it |
-| heap | 30×26 | 6 × 1: heap-0, wake-0 to 1, leap-0, pant-0 to 1 | frames | First Frost, The Crossing, The Last Hearth, Bell Wood | **by hand**  |
+| heap | 30×26 | 6 × 1: heap-0, wake-0 to 1, leap-0, pant-0 to 1 | frames | First Frost, The Crossing, The Last Hearth, Lamp Road, 3 more | **by hand**  |
 | hearth | 64×64 | 5 × 1: cold, lit-0 to 3 | frames | The Crossing, Glass Hollow, Long Drip, Cold Works, 5 more, the ending page, the ending-all page, the ending-some page | **by hand**  |
 | hill | 48×34 | 9 × 1: lie-0, wake-0 to 1, walk-0 to 3, curl-0 to 1 | frames | Where It Lay | **by hand**  |
 | house-fire | 48×40 | 4 × 1: lit-0 to 3 | frames | Cold Works, Keeper's House, Hearthwick, Undercroft, 1 more | **by hand**  |
+| husk-body | 104×72 | 9 × 1: go-0 to 3, low-0 to 1, high-0 to 1, limp-0 | frames | Icebound Mill |  |
+| husk-hand | 36×28 | 3 × 1: plant-0, reach-0, grip-0 | frames | Icebound Mill |  |
+| husk-head | 64×64 | 7 × 1: shut-0, split-0 to 2, scream-0 to 2 | frames | Icebound Mill |  |
+| husk-stain | 64×18 | 6 × 1: boil-0 to 5 | frames | Icebound Mill |  |
 | lamp | 112×110 | 2 × 1: dead, lit | frames | Keeper's House, Lamp Road, Hearthwick, The Harbour, 1 more, the ending page, the ending-all page, the ending-some page | **by hand**  |
 | leaf | 80×48 | 4 × 1: shut, stir, half, open | frames | Buried Wood | **by hand**  |
 | line-basket | 24×28 | 2 × 1: shut, open | frames | Bell Wood, The Long Watch | **by hand**  |
@@ -281,7 +287,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-lantern | 16×24 | 1 | frames | Long Drip, Lamp Road, Hearthwick, The Long Watch | **by hand**  |
 | prop-lantern-bare | 16×24 | 1 | frames | Lake Bed | **by hand**  |
 | prop-last-drift | 172×31 | 1 | frames | The Core | **by hand**  |
-| prop-logs | 70×40 | 1 | frames | First Frost, Icebound Mill, Hearthwick, The Long Watch, 1 more | **by hand**  |
+| prop-logs | 70×40 | 1 | frames | First Frost, Hearthwick, The Long Watch, Schoolhouse | **by hand**  |
 | prop-long-table | 132×26 | 1 | frames | Cold Works, Hearthwick, the last-night page | **by hand**  |
 | prop-long-table-bare | 132×26 | 1 | frames | Undercroft | **by hand**  |
 | prop-lookout-down | 121×86 | 1 | shape |  | **by hand**  |
@@ -290,7 +296,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-milestone | 20×24 | 1 | frames | First Frost, Lamp Road | **by hand**  |
 | prop-milestone-bare | 20×24 | 1 | frames | Where It Lay | **by hand**  |
 | prop-mitten | 14×9 | 1 | frames | Lamp Road |  |
-| prop-old-nets | 48×20 | 1 | frames | Icebound Mill, Lake Bed, The Harbour | **by hand**  |
+| prop-old-nets | 48×20 | 1 | frames | Lake Bed, The Harbour | **by hand**  |
 | prop-oven | 76×76 | 1 | frames | Hearthwick | **by hand** the fire is put in its mouth |
 | prop-own-ember | 44×44 | 1 | frames | The Core | **by hand**  |
 | prop-pegs | 72×14 | 1 | frames | Cold Works |  |
@@ -372,6 +378,8 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | gift-spark | 24×24 | 1 | shape | First Frost, Glass Hollow, Long Drip, Cold Works, 4 more, the map page | **by hand**  |
 | heart-empty | 16×16 | 1 | shape | every area | **by hand**  |
 | hud-lantern | 12×16 | 1 | shape | every area | **by hand**  |
+| husk-closing-left | 160×270 | 1 | shape | Icebound Mill |  |
+| husk-closing-right | 160×270 | 1 | shape | Icebound Mill |  |
 | icon-dash | 24×24 | 1 | shape | every area | white: it is tinted |
 | icon-flare | 24×24 | 1 | shape | every area | white: it is tinted |
 | icon-hook | 24×24 | 1 | shape | every area | white: it is tinted |
@@ -463,6 +471,13 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | faint-table | 56×26 | 1 | frames | Under the Mountain | **by hand**  |
 | faint-well-square | 108×88 | 1 | frames | Under the Mountain | **by hand**  |
 | floe | 32×16 | 1 | frames | The Harbour | **by hand**  |
+| flume-piece-0 | 32×32 | 1 | frames | Icebound Mill |  |
+| flume-piece-1 | 32×32 | 1 | frames | Icebound Mill |  |
+| flume-piece-2 | 32×32 | 1 | frames | Icebound Mill |  |
+| flume-piece-3 | 32×32 | 1 | frames | Icebound Mill |  |
+| flume-piece-4 | 32×32 | 1 | frames | Icebound Mill |  |
+| flume-pole | 176×9 | 1 | frames | Icebound Mill |  |
+| flume-trestle | 48×64 | 1 | frames | Icebound Mill |  |
 | footprint | 12×5 | 1 | frames | Lamp Road |  |
 | frost-run | 28×20 | 1 | frames | Cold Works, Icebound Mill |  |
 | gate-bar | 44×12 | 1 | frames | Hearthwick | **by hand**  |
@@ -511,6 +526,11 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | hook-claw | 12×14 | 1 | frames | every area | **by hand**  |
 | hook-pole | 16×3 | 1 | frames | every area | **by hand**  |
 | hud-cinder | 12×14 | 1 | shape | every area | **by hand**  |
+| husk-far-lower | 64×12 | 1 | frames | Icebound Mill |  |
+| husk-far-upper | 56×14 | 1 | frames | Icebound Mill |  |
+| husk-lower | 64×12 | 1 | frames | Icebound Mill |  |
+| husk-strand | 48×8 | 1 | frames | Icebound Mill |  |
+| husk-upper | 56×14 | 1 | frames | Icebound Mill |  |
 | ice | 32×32 | 1 | size | First Frost, The Crossing, Glass Hollow, Cold Works, 10 more | **by hand**  |
 | keepsake-boot | 24×24 | 1 | shape | Where It Lay | **by hand**  |
 | keepsake-candle | 24×24 | 1 | shape | Undercroft | **by hand**  |
@@ -542,7 +562,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | lamp-chain-15.0 | 8×240 | 1 | frames | Bell Wood |  |
 | lamp-chain-16.0 | 8×256 | 1 | frames | Long Drip, Bell Wood |  |
 | lamp-chain-18.0 | 8×288 | 1 | frames | The Gorge |  |
-| lamp-chain-4.0 | 8×64 | 1 | frames | Long Drip, Icebound Mill |  |
+| lamp-chain-4.0 | 8×64 | 1 | frames | Long Drip |  |
 | lamp-chain-6.0 | 8×96 | 1 | frames | The Gorge |  |
 | ledge-buried | 48×12 | 1 | size | Buried Wood | **by hand**  |
 | ledge-caves | 48×12 | 1 | size | Glass Hollow, Long Drip, Undercroft, Still Water, 1 more | **by hand**  |
@@ -636,7 +656,6 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | mill-alight | 176×216 | 1 | frames | Icebound Mill | **by hand** comes with mill-house |
 | mill-house | 176×216 | 1 | frames | Icebound Mill | **by hand** comes with mill-alight |
 | mill-wheel | 152×152 | 1 | frames | Icebound Mill | **by hand** comes with wheel-ice |
-| millstone | 32×32 | 1 | frames | Icebound Mill |  |
 | mountain | 736×432 | 1 | size | Keeper's House, Lamp Road, Hearthwick, The Long Watch, the map page, the pause page, the settings page | **by hand** its eyes open at 438,200 and 464,200 |
 | mountain-body | 420×296 | 1 | size | First Frost, The Crossing, Icebound Mill, The Long Watch | **by hand** its neck is at 49,180 and its hips at 64,231, 293,231, 145,213 and 369,213 |
 | mountain-head | 200×208 | 1 | size | First Frost, The Crossing, Icebound Mill, The Long Watch | **by hand** its neck is at 155,110, and its eyes open at 53,126 and 121,126 |
@@ -894,9 +913,6 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | vine-3 | 24×48 | 1 | frames | Buried Wood | **by hand**  |
 | vine-5 | 24×80 | 1 | frames | Buried Wood | **by hand**  |
 | wheel-ice | 152×152 | 1 | frames | Icebound Mill | **by hand** comes with mill-wheel |
-| yard-rail | 128×16 | 1 | frames | Icebound Mill |  |
-| yard-skid | 80×16 | 1 | frames | Icebound Mill |  |
-| yard-stop | 32×64 | 1 | frames | Icebound Mill |  |
 
 ## The ground
 

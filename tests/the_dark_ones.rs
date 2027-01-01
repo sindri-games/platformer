@@ -35,6 +35,8 @@ const STILL: Pad = Pad {
 
 fn there(area: &str, x: f64, floor: f64) -> Run {
     let mut run = Run::open_area(area, [x, floor + 0.43, 0.0, 0.0], FOUND).unwrap();
+    // None of them is about before the one in the miller's dog.
+    run.saved_before(&[("met_husk", SaveValue::Flag(true))]);
     run.wait(0.1);
     run
 }
@@ -266,7 +268,10 @@ fn a_wolf_comes_down_on_whoever_stands_still() {
 fn a_wolf_that_has_been_let_go_of_stays_so() {
     // Over the brook, and freed before it has as much as looked up.
     let mut run = Run::open_area("bells", [183.5, 22.43, 0.0, 0.0], FOUND).unwrap();
-    run.saved_before(&[("wolf_bells", SaveValue::Flag(true))]);
+    run.saved_before(&[
+        ("wolf_bells", SaveValue::Flag(true)),
+        ("met_husk", SaveValue::Flag(true)),
+    ]);
     run.wait(0.1);
     let wolf = nearest(&run, "wolf");
     for _ in 0..600 {
@@ -498,4 +503,28 @@ fn the_stag_runs_till_the_wall_stops_it_and_that_is_when_to_get_at_it() {
         }
     }
     assert!(!gone(&run, &stag));
+}
+
+#[test]
+fn none_of_them_is_about_before_the_one_in_the_dog() {
+    let places = [
+        ("road", 251.0, 24.0, "ooze", Some("heap")),
+        ("road", 206.0, 8.0, "crawler", None),
+        ("bells", 186.5, 21.0, "wolf", Some("heap")),
+        ("school", 64.0, 46.0, "shreds", None),
+        ("wick", 108.0, 29.0, "bulge", Some("heap")),
+        ("still", 146.0, 4.0, "stag", Some("heap")),
+    ];
+    for (area, x, floor, who, instead) in places {
+        for met in [false, true] {
+            let mut run = Run::open_area(area, [x, floor + 0.43, 0.0, 0.0], FOUND).unwrap();
+            run.saved_before(&[("met_husk", SaveValue::Flag(met))]);
+            run.wait(0.3);
+            let is_about = |name: &str| run.world.is_active(run.find(name).unwrap());
+            assert_eq!(is_about(&nearest(&run, who)), met, "{who} in {area}");
+            if let Some(heap) = instead {
+                assert_eq!(is_about(&nearest(&run, heap)), !met, "{heap} in {area}");
+            }
+        }
+    }
 }
