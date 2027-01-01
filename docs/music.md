@@ -5,7 +5,7 @@ Today's songs are placeholders, made by `tools/story_sounds.py`. A finished trac
 the place of the file named after it, in `assets/audio/`, its name goes into `RECORDED`
 in `story_sounds.py`, so that the placeholder is never written over it, and it gets its ✅ here.
 
-**Done so far:** 4 of 32, marked ✅ below. 1 is in the trailer; 2, 3 and 5 are in the game.
+**Done so far:** 7 of 32, marked ✅ below. 1 is in the trailer and 2 through 7 are in the game.
 3 is to be made again, with a tune of its own; the one there is plays until then.
 
 ## Before the first one
@@ -108,7 +108,7 @@ Replaces `story-road`. The first long walk of the game.
 
 > Instrumental ambient. A wide empty road in snow at night, with the lamps out. An original slow melody on solo cello: long single notes that climb, one step at a time, and hang in the air. Sparse felt piano chords far apart beneath it, like lamp posts going by. Distant wind. Lonely, beautiful, curious, not sad all the way through. No drums, no build-up, no ending. Major and minor mixed, very slow, about 55 bpm.
 
-### 4. A fire is lit
+### 4. A fire is lit ✅
 Replaces `story-warm`. Upload: slow. Hearthwick once its fire burns, and after most bosses.
 
 > Instrumental. The complete lullaby at last, played warmly by felt piano, music box, solo cello and a small string quartet, like people coming in from the cold and sitting down together by a fire. Tender, relieved, glowing, a little tearful. Gentle waltz in three. No drums, no triumph, no big ending. 66 bpm, minor key with warm major moments.
@@ -128,13 +128,13 @@ word "boss" out; the prompts for the other fights may need the same.
 
 ## Up to twenty: what is met most
 
-### 6. Bell Wood
+### 6. Bell Wood ✅
 Replaces `story-wood`.
 *Its tune:* three bells, high, low, middle, and the answer comes from further in among the trees.
 
 > Instrumental ambient. A frozen forest full of hanging bells. An original motif of three bell notes, high, low, middle, and a deeper bell that answers it from far away, old and slightly out of tune. Deep, soft bowed double bass drones. Mysterious, still, enchanted, slightly uneasy. Long echoes. No drums, no build-up, no ending. Very slow, minor key.
 
-### 7. Hearthwick, cold
+### 7. Hearthwick, cold ✅
 Replaces `story-wick`. Also Still Water and outside the school.
 *Its tune:* a dance from when there were people here, and the one who played it has stopped halfway.
 

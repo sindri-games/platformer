@@ -17,7 +17,7 @@ rules for changing it, and [the-game.md](the-game.md) what it is meant to do.
 - `art/` is for pictures drawn by hand, which go over the drawn ones, and for
   ground laid from pieces: see [art/README.md](../art/README.md).
 - `tools/sounds.py` makes the hare's sounds, and `tools/story_sounds.py` the
-  world's, and its music: one lullaby, and what each place has left of it.
+  world's, and the music where nothing is recorded yet: see [music.md](music.md).
 - `src/sim.rs` is the hare's rules a second time, fast enough to search.
   `cargo run --release --bin solve` finds a way through the whole game with it,
   as `tests/routes/journey.txt` lays it out, checking every step against the

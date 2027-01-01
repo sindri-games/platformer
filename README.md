@@ -65,7 +65,7 @@ music and its own reason. You have to work out what it wants before you can give
 - **Sixty-nine hearts, sixteen keepsakes** and more hidden rooms than anyone will tell you about
 - **Dying is not the end of it.** When the hare goes out, you are the fire
 - **A story with no cutscenes to sit through**, told by what was left behind
-- **Its own music**: one lullaby, and what each place still remembers of it
+- **Its own music**: a tune for every place, and a lullaby that comes back where it matters
 - **Keyboard, controller or touch**, on a computer, a handheld or a phone
 
 <table>
