@@ -20,6 +20,7 @@ import gorge
 import harbour
 import under
 import land
+import nobody
 import quilt
 import school
 import snowman
@@ -249,7 +250,7 @@ def narrow(name):
 THAWS = dict(shader="shaders/thawed.wgsl", shader_params=[0, 0, 0, 0])
 
 
-def small_one(i, f):
+def small_one(i, f, level):
     """One of those that belong to a place."""
     kind, (x, y), more = f["kind"], f["at"], f["more"]
     if kind == "mirrored":  # the hare, in the ice
@@ -257,6 +258,8 @@ def small_one(i, f):
         return [thing(f"mirrored-{i}", {**look, **script("foes", "Mirrored", middle=x, range=more[0]), **flecks("speck-shard", max=80, speed=6, offset=[0, 0.8], gravity=[0, -12], size=0.34, colors=FROST)}, x, y)]
     if kind in buried.CREATURES:
         return buried.small_one(i, f)
+    if kind in nobody.LOOK:
+        return nobody.one(i, f, level)
     (w, h), doing = foes.LOOK[kind]
     first = next(iter(doing))
     look = {**sprite(f"{kind}.png#{first}-0", w * PX, h * PX, 4, oy=(h / 2 - 1) * PX, color_transform={"multiply": [1, 1, 1, 1], "offset": [0, 0, 0, 0]}, **(THAWS if kind == "heap" else {})),
@@ -338,7 +341,7 @@ def met(level):
                                          **script("things", "Foe", to_x=f["dx"], to_y=f["dy"], period=round(f["period"], 5), phase=f["phase"], walks=f["walks"]),
                                          **flecks("speck-shard", speed=5, gravity=[0, -12], size=0.34, colors=FROST)}, f["x"], f["y"]))
     for i, f in enumerate(level.small):
-        out += small_one(i, f)
+        out += small_one(i, f, level)
         if f["after"]:
             out.append(thing(f"later-{i}", script("foes", "Later", of=f"{f['kind']}-{i}", after=f["after"])))
     for i, (x, y, a, b) in enumerate(level.draughts):

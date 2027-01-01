@@ -10,6 +10,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 import dog
+import dark
 import foes
 import gates
 import quilt
@@ -1216,6 +1217,8 @@ def everything(levels, fonts):
     sheet("coal", coal(), [f"burn-{i}" for i in range(4)])
     sheet("frostling", frostling(), [f"walk-{i}" for i in range(4)])
     for kind, (image, named) in foes.pictures().items():
+        sheet(kind, image, named)
+    for kind, (image, named) in dark.pictures().items():
         sheet(kind, image, named)
     out["owl-bough"] = foes.bough()
     out["page"] = page()

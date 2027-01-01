@@ -7,7 +7,7 @@ There were 22 kinds, and nine of them are things that have come to life: skates,
 sacks of flour, kites, snuffers and lumps of iron. They have nothing to do with each other. They go, one by one, as those below
 come in their place, and so does the hare that goes the other way.
 
-**The goal is 30 kinds**: 13 that are here already, and 17 new ones. They are of three sorts.
+**The goal is 30 kinds**: 16 are here, and 14 are still to come. They are of three sorts.
 
 ## What holds them together
 
@@ -17,9 +17,21 @@ been there is black left: on the ground, run down over a lamp, on the cradle by 
 - **They go about by themselves**, each in a shape of its own.
 - **They get into whoever is there.** Then that one has black on it, and does what it always did, only wrong. Each hit takes some of the black
   off. When the last is off it comes out, small, and may get away into somebody else. Who it was in is left, and is glad.
+- **It is disgusting.** Wet, and alive, and never still. Smooth and black all through, drawn out to points that curl. It drips, and swells, and
+  something moves in under it. A wolf with black on it is not a wolf with a pattern: somebody is in there, and it is not well.
 - A flare burns it, and light holds it. But it is light that it comes for.
 
-And some are only the winter, and nobody is in them.
+And some are only the winter, and nobody is in them. They are the third part that makes the rest worth being afraid of: if everything
+is black, nothing is.
+
+## How much of it is seen
+
+Who it has got into is not always found out in the same way. From the least to the most:
+
+1. **Only on them.** It has run down over the back of it, and the eyes are white. Most of the worn ones.
+2. **It spits, or it splits.** Goo that lies where it lands for a while; or there are two of it, smaller.
+3. **It bursts open.** At half its life, and what comes out is arms, as many as it wants, and no face. The wolf, the stag and the bear.
+4. **Somebody pulls themselves out of it**, and stands there with what is left of it on. That is for the bosses, and for nobody else.
 
 A new kind is built only when what it asks of the player is unlike all the others. It is told what it is about to do; it
 takes two hits or more; it is met by itself first, where nothing can go wrong; and it has a test of its own.
@@ -29,9 +41,9 @@ takes two hits or more; it is met by itself first, where nothing can go wrong; a
 | | What it looks like | What it does |
 |---|---|---|
 | The tall one *(built)* | Somebody, thin, with a white plate for a face | Stands in the way, and reaches. Puts out lamps |
-| The seep | A pool on the ground, with fingers | Slides in under the hare, holds still, and comes up as spikes |
-| The bulge | A swelling in the roof, on a thread | Lets go when something warm is under it, and is a seep after that |
-| The crawler | Long arms, on all fours, and its head the wrong way | Runs along floors, walls and roofs, and drops |
+| The ooze *(built)* | A pool on the ground, with fingers | Slides in under the hare, holds still, and comes up as spikes |
+| The bulge | A swelling in the roof, on a thread | Lets go when something warm is under it, and is an ooze after that |
+| The crawler *(built)* | Long arms, on all fours, and its head the wrong way | Runs along floors, walls and roofs, and drops |
 | The shreds | Forty bits of black, like burnt paper | One flock. Fly apart from a flare, and come together again somewhere else |
 | The hands | Only hands, out of a wall or a floor | Hold on. Nothing hurts until something else comes |
 | The stilts | Two legs, too long, and not much on top | Steps over things. Where the foot will come down is seen first |
@@ -45,7 +57,7 @@ takes two hits or more; it is met by itself first, where nothing can go wrong; a
 
 | | What it does | And after |
 |---|---|---|
-| A wolf | Goes round, shows its teeth, and springs. In twos | Runs ahead a bit, and looks back |
+| A wolf *(built)* | Goes round, shows its teeth, and springs. At half, its back bursts open, and then there are arms to be hit by as well | Runs ahead a bit, and looks back |
 | A stag | Scrapes, and charges; stuck in what it runs into | Stands very still, and can be gone by |
 | Crows | One sits and looks. Then all of them | Fly off, and show where |
 | An owl | As it is now, with no sound | Goes back to its tree |
@@ -63,8 +75,8 @@ curl of the Buried Wood. They are built.
 
 ## In what order
 
-1. **The seep, the crawler and the wolf.** One that is under you, one that is over you, and one that is worn.
-   All three in the Lamp Road and the Bell Wood, so that they can be tried early. Simple drawings, until they feel right.
+1. *Built:* the ooze by the lamp past the brazier, and again in the lamplighter's bunks; the crawler over his lamps; the wolf at the far end
+   of the Bell Wood.
 2. The shreds, the hands, the stag and the crows; and what they take the place of goes.
 3. The rest, by where they are met.
-4. Codex draws them, once they play right.
+4. Codex draws them all, once all of them play right: what is there until then is only to play with.
