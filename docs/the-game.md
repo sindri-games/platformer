@@ -162,7 +162,11 @@ They have other shapes. One is a pool, that slides in under whoever is warm, dra
 step, and is soft when it has done that. One goes along the lamplighter's roof on its hands. It gets to be overhead, its head comes round, and it lets go;
 then it lies there flat, for a moment. And they get into others. At the far end of the Bell Wood it is a wolf, with black run down over it: it goes round,
 crouches, and springs. Halfway through its back bursts open, and then there are arms as well. When the last of it is off, something small runs, and the wolf
-is a wolf, from then on. All of them are in [enemies.md](enemies.md), with those that are still to come.
+is a wolf, from then on. In the Undercroft there are stains on the floor with the ends of some fingers in them, and whoever stops there is held by the feet;
+that is all they do, but there is somebody in the roof over the second of them. Any flare is enough to get loose, and so is jumping, in the end. In the
+schoolhouse it is only bits, as of burnt paper, that come together, and go through whoever is there, and apart. In Still Water it is a stag, that does not stop
+before there is a wall to stop it, and then its antlers sit fast in that. And on the Long Watch there are crows that sit and peck, as they do everywhere; only,
+when they get up these do not leave, and one of them at a time is not a bird for as long as it takes to get down here. All of them are in [enemies.md](enemies.md), with those that are still to come.
 
 Before it gets up the mountain comes nearer. On the Lamp Road and in Hearthwick, three
 times each, there is one step that is felt and shakes down what is loose, and then

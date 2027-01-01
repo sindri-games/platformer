@@ -1,0 +1,245 @@
+// More of those nobody remembers, by themselves: only hands, and only bits.
+// See dark.decay for the first of them.
+
+// Whoever is held by the feet, for so long yet. Each time it jumps at it there is less of
+// that, and it does not get off the ground.
+state Grip {
+    var left: number = 0.0;
+}
+
+const TUG: number = 0.55;
+
+shared fn is_gripped() -> bool { return Grip.left > 0.0 && !Run.out && !Run.home && !Ashes.flame; }
+shared fn tugs() {
+    Grip.left = max(0.0, Grip.left - TUG);
+    Run.shake = max(Run.shake, 0.12);
+    Audio.play("audio/rustle.wav", 0.4);
+}
+
+const HANDS_COLD: number = 4.0;
+const GRIPS: number = 2.4;
+
+// A stain on the floor, with the ends of some fingers in it. Whoever stands there is held.
+// That is all they do; it is somebody else that comes then.
+script Hands {
+    var doing: String = "wait";
+    var since: number = 0.0;
+    var cold: number = HANDS_COLD;
+    var by: number = -1.0;
+    var glow: number = 0.0;
+
+    fn begin(doing: String) {
+        this.doing = doing;
+        this.since = 0.0;
+        Animation.play(this.entity, doing);
+    }
+
+    fn over(much: number) -> bool {
+        let x = this.transform.position.x;
+        let y = this.transform.position.y;
+        return !Run.out && !Ashes.flame && !Run.spared && !Run.blue && abs(Run.x - x) < much && Run.y > y - 0.2 && Run.y < y + 1.3;
+    }
+
+    fn update(dt: number) {
+        if Small.asleep || this.doing == "gone" { return; }
+        this.glow = max(0.0, this.glow - dt * 5.0);
+        this.sprite.color_offset = struck_white(this.glow);
+        if Blow.hold > 0.0 { return; }
+        this.since += dt;
+        let t = this.since;
+        if this.doing == "wait" {
+            if t > 0.5 && over(1.0) {
+                Audio.play("audio/hollow.wav", 0.35);
+                begin("reach");
+            }
+        } else if this.doing == "reach" {
+            if t >= 0.42 {
+                if over(1.3) {
+                    Grip.left = GRIPS;
+                    Audio.play("audio/thud.wav", 0.4);
+                    begin("hold");
+                } else {
+                    begin("spent");
+                }
+            }
+        } else if this.doing == "hold" {
+            Grip.left = max(0.0, Grip.left - dt);
+            if Grip.left <= 0.0 || Run.out { begin("spent"); }
+        } else if t >= 1.5 {
+            begin("wait");
+        }
+        meets_it();
+    }
+
+    fn meets_it() {
+        if !Run.flaring || this.by == Run.flares { return; }
+        let x = this.transform.position.x;
+        let y = this.transform.position.y + 0.8;
+        // Held, it need only flare, whichever way.
+        let held = this.doing == "hold" && Grip.left > 0.0;
+        if !held && !flared(x, y, 1.5, 0.8) { return; }
+        this.by = Run.flares;
+        Grip.left = 0.0;
+        this.cold = thawed_by(WARMED, this.cold, x, y);
+        Effects.emit(this.entity, 14.0);
+        if this.cold <= 0.0 {
+            Audio.play("audio/known.wav", 0.35);
+            Effects.emit(this.entity, 24.0);
+            Blows.on(World.find("blow")).takes(this.entity);
+            this.doing = "gone";
+            return;
+        }
+        this.glow = 1.0;
+        begin("spent");
+    }
+
+    on Rekindled() {
+        if this.doing == "gone" { this.transform.position.y = this.home_y; }
+        this.cold = HANDS_COLD;
+        begin("wait");
+    }
+    var home_y: number = 0.0;
+    fn start() {
+        this.home_y = this.transform.position.y;
+        Grip.left = 0.0;
+    }
+}
+
+const SHREDS_COLD: number = 6.0;
+
+// Bits of it, as of burnt paper. They are one. They come together, and go through whoever is
+// there, and apart again; and from a flare they fly, and are somewhere else.
+script Shreds {
+    @export let range: number = 6.0;
+    var doing: String = "drifts";
+    var since: number = 0.0;
+    var home: Vec2 = Vec2(0.0, 0.0);
+    // The middle of them, and how far they are from that.
+    var x: number = 0.0;
+    var y: number = 0.0;
+    var wide: number = 1.5;
+    var from: Vec2 = Vec2(0.0, 0.0);
+    var to: Vec2 = Vec2(0.0, 0.0);
+    var cold: number = SHREDS_COLD;
+    var by: number = -1.0;
+
+    fn start() {
+        this.home = Vec2(this.transform.position.x, this.transform.position.y);
+        this.x = this.home.x;
+        this.y = this.home.y;
+    }
+
+    fn begin(doing: String) {
+        this.doing = doing;
+        this.since = 0.0;
+    }
+
+    fn there() -> bool { return !Run.out && !Ashes.flame && abs(Run.x - this.home.x) < this.range + 3.0 && abs(Run.y - this.home.y) < 6.0; }
+
+    fn update(dt: number) {
+        if Small.asleep || this.doing == "gone" || Blow.hold > 0.0 { return; }
+        this.since += dt;
+        let t = this.since;
+        if this.doing == "drifts" {
+            this.wide = lerp(this.wide, 1.5, min(1.0, dt * 3.0));
+            if there() {
+                let side = sign(this.x - Run.x + 0.01);
+                this.x += clamp(Run.x + side * 4.5 - this.x, -2.6 * dt, 2.6 * dt);
+                this.y += clamp(Run.y + 2.2 - this.y, -2.2 * dt, 2.2 * dt);
+                if t > 1.1 && abs(Run.x - this.x) < 6.5 {
+                    Audio.play("audio/rustle.wav", 0.5);
+                    begin("gathers");
+                }
+            }
+        } else if this.doing == "gathers" {
+            // Close, and shaking: that is where they will come from.
+            this.wide = lerp(this.wide, 0.6, min(1.0, dt * 9.0));
+            if t >= 0.62 { goes(); }
+        } else if this.doing == "goes" {
+            let u = min(1.0, t / 0.5);
+            this.x = lerp(this.from.x, this.to.x, u);
+            this.y = lerp(this.from.y, this.to.y, u);
+            if u >= 1.0 { begin("apart"); }
+        } else if this.doing == "apart" {
+            this.wide = lerp(this.wide, 1.9, min(1.0, dt * 5.0));
+            if t >= 0.9 { begin("drifts"); }
+        } else {
+            // All over the place, and then together again over there.
+            let u = min(1.0, t / 0.8);
+            this.wide = 1.0 + sin(u * 3.14159) * 3.2;
+            this.x = lerp(this.from.x, this.to.x, u * u);
+            this.y = lerp(this.from.y, this.to.y, u);
+            if u >= 1.0 { begin("drifts"); }
+        }
+        this.transform.position.x = this.x;
+        this.transform.position.y = this.y;
+        meets_it();
+    }
+
+    fn goes() {
+        Audio.play("audio/swoop.wav", 0.45);
+        this.from = Vec2(this.x, this.y);
+        let dx = Run.x - this.x;
+        let dy = Run.y - this.y;
+        let far = max(0.5, sqrt(dx * dx + dy * dy));
+        this.to = Vec2(clamp(Run.x + dx / far * 3.4, this.home.x - this.range, this.home.x + this.range), max(Run.y + 0.5, Run.y + dy / far * 3.4));
+        begin("goes");
+    }
+
+    fn meets_it() {
+        if this.doing == "flies" { return; }
+        if this.doing == "goes" && hare_within(this.x, this.y, 0.55, 0.5) && !Run.home && !Run.spared && !Run.blue && !flared(this.x, this.y, 0.9, 0.9) { Hare.on(World.find("hare")).knocked(this.x); }
+        let much = min(1.2, this.wide * 0.7 + 0.3);
+        if !Run.flaring || this.by == Run.flares || !flared(this.x, this.y, much, much) { return; }
+        Hare.on(World.find("hare")).off_the_flare(0.0);
+        this.by = Run.flares;
+        this.cold = thawed_by(WARMED, this.cold, this.x, this.y);
+        Effects.emit(this.entity, 20.0);
+        if this.cold <= 0.0 {
+            Audio.play("audio/known.wav", 0.35);
+            Effects.emit(this.entity, 30.0);
+            this.doing = "gone";
+            this.transform.position.y = this.home.y - 400.0;
+            return;
+        }
+        Audio.play("audio/wings.wav", 0.5);
+        // Over to the other side of whoever did that.
+        this.from = Vec2(this.x, this.y);
+        var side: number = sign(Run.x - this.x + 0.01);
+        if Run.x + side * 5.0 > this.home.x + this.range || Run.x + side * 5.0 < this.home.x - this.range { side = -side; }
+        this.to = Vec2(clamp(Run.x + side * 5.0, this.home.x - this.range, this.home.x + this.range), this.home.y);
+        begin("flies");
+    }
+
+    on Rekindled() {
+        this.cold = SHREDS_COLD;
+        this.x = this.home.x;
+        this.y = this.home.y;
+        begin("drifts");
+    }
+}
+
+// One of them. It is always a little behind.
+script Shred {
+    @export let of: String = "";
+    @export let k: number = 0.0;
+    @export let many: number = 14.0;
+    var size: number = 1.0;
+    var clock: number = 0.0;
+
+    fn update(dt: number) {
+        if Small.asleep || Blow.hold > 0.0 { return; }
+        this.clock += dt;
+        let all = Shreds.on(World.find(this.of));
+        var want: number = 0.0;
+        if this.k < ceil(this.many * all.cold / SHREDS_COLD) && all.doing != "gone" { want = 1.0; }
+        this.size += clamp(want - this.size, -4.0 * dt, 4.0 * dt);
+        this.transform.scale.x = this.size;
+        this.transform.scale.y = this.size;
+        let turn = this.clock * (1.7 + sin(this.k * 3.7) * 0.9) + this.k * 2.4;
+        let far = all.wide * (0.35 + 0.65 * abs(sin(this.k * 5.3)));
+        let quick = min(1.0, dt * (9.0 + 9.0 * abs(cos(this.k * 2.9))));
+        this.transform.position.x = lerp(this.transform.position.x, all.x + cos(turn) * far, quick);
+        this.transform.position.y = lerp(this.transform.position.y, all.y + sin(turn * 1.3) * far * 0.8, quick);
+    }
+}

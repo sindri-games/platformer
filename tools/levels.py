@@ -123,16 +123,16 @@ mountain has stood, each FROM TO Y, trodden down to ice.
                                             owl X Y RANGE, where it sits, and how far it hears
                                             pike, cat, goat, skates X Y LEFT RIGHT, and as far as they go; a pike is under the ice at Y
                                             mirrored X Y RANGE, where the two hares meet, and how far off the other is seen
-                                            kite X Y RANGE, by the foot of its string
-                                            coat X Y, by its peg
                                             satchel X Y RANGE, as far as it goes either way
-                                            paper X Y RANGE, by its middle, in the air, and as far as it goes
                                             drop X Y FLOOR PHASE, by what it hangs from, over that floor
                                             snuffer X Y RANGE, where it hangs, and how far it goes after a light
                                             bellows X Y WAY REACH, 1 to the right or -1, and how far it blows
                                             snapper X Y, by the foot of its stalk
                                             curl X Y RANGE, as far as it rolls either way
-                                            ooze, wolf X Y LEFT RIGHT, and as far as they go, all of it level
+                                            ooze, wolf, stag X Y LEFT RIGHT, and as far as they go, all of it level; a stag wants a wall a bit past each
+                                            crows X Y LEFT RIGHT, by the one that looks, the others to the right of it
+                                            shreds X Y RANGE, by the middle of them, in the air
+                                            hands X Y, in the middle of where they hold
                                             crawler X Y LEFT RIGHT, by the roof it hangs under, and how far along roofs and walls it goes
     howl X Y WIDTH HEIGHT LOUD              where the miller's dog is heard, for as long as it is left out there
     quilt LEFT RIGHT X Y                    the quilt, as far as it goes, and the beds it belongs on

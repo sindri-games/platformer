@@ -404,28 +404,6 @@ fn the_other_hare_goes_the_other_way_and_breaks() {
 }
 
 #[test]
-fn a_kite_can_be_let_go() {
-    let mut run = later("watch", 67.6, 96.0);
-    let (kite, _) = nearest(&run, "kite");
-    let mut low: f32 = 999.0;
-    for _ in 0..60 * 12 {
-        let [x, y] = at(&run, &kite);
-        low = low.min(y);
-        let near = (x - run.hare()[0]).abs() < 1.3 && y < 97.9;
-        run.hold(Pad {
-            y: i8::from(near),
-            flare: near,
-            ..STILL
-        });
-        run.advance();
-        if y > 104.0 {
-            return;
-        }
-    }
-    panic!("still on its string, no lower than {low}");
-}
-
-#[test]
 fn a_coat_stirs_first_and_only_hugs_who_stays() {
     let mut run = there("undercroft", 101.0, 8.0);
     run.hold(Pad { x: 1, ..STILL });
@@ -664,52 +642,4 @@ fn a_satchel_is_only_open_when_it_has_bitten() {
         steps += 1;
         assert!(steps < 60 * 10, "never warmed");
     }
-}
-
-#[test]
-fn a_paper_bird_crackles_and_comes_down_where_somebody_was() {
-    // Where the satchel does not get to.
-    let mut run = there("school", 67.4, 46.0);
-    let (bird, home) = nearest(&run, "paper");
-    let mut told = 0;
-    while home[1] - at(&run, &bird)[1] < 0.8 {
-        run.advance();
-        told += 1;
-        assert!(told < 240, "it only hangs there");
-    }
-    assert!(told > 24, "it did not say so first: {told}");
-    // It has made up its mind by then, and goes on past: in under it.
-    let mut run = there("school", 67.4, 46.0);
-    let mut low = home[1];
-    for step in 0..told + 40 {
-        run.hold(Pad {
-            x: -i8::from(step + 5 > told && step < told + 12),
-            ..STILL
-        });
-        run.advance();
-        low = low.min(at(&run, &bird)[1]);
-    }
-    assert!(low < 47.6, "it never came down: {low}");
-    assert!(!hurt(&run));
-    // Whoever has not, is; or warms it as it comes.
-    let mut run = there("school", 67.4, 46.0);
-    run.wait(3.0);
-    assert!(hurt(&run));
-    let mut run = there("school", 67.4, 46.0);
-    for _ in 0..240 {
-        let [x, y] = at(&run, &bird);
-        let [hare_x, hare_y] = run.hare();
-        if (x - hare_x).hypot(y - hare_y) < 2.4 {
-            flare(&mut run, if x > hare_x { 1 } else { -1 }, 1);
-            run.wait(0.2);
-            break;
-        }
-        run.advance();
-    }
-    assert!(
-        gone(&run, &bird) && !hurt(&run),
-        "{:?} {:?}",
-        at(&run, &bird),
-        run.hare()
-    );
 }
