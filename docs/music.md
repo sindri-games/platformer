@@ -6,6 +6,7 @@ the place of the file named after it, in `assets/audio/`, its name goes into `RE
 in `story_sounds.py`, so that the placeholder is never written over it, and it gets its ✅ here.
 
 **Done so far:** 4 of 32, marked ✅ below. 1 is in the trailer; 2, 3 and 5 are in the game.
+3 is to be made again, with a tune of its own; the one there is plays until then.
 
 ## Before the first one
 
@@ -23,23 +24,31 @@ in `story_sounds.py`, so that the placeholder is never written over it, and it g
   [pricing](https://suno.com/pricing), [terms](https://suno.com/terms),
   [songs made before subscribing](https://help.suno.com/en/articles/2425729).
 
-## One melody
+## One lullaby, and where it is heard
 
-The whole game is one lullaby, and what each place still remembers of it. It belongs to the
-game, so it can be uploaded to Suno and built on:
+There is one lullaby in this game, and it is only heard where it means something: 1, 2, 4, 5,
+20, 31 and 32. Everywhere else has **a melody of its own**, so that it is not worn out by the time it
+matters. What makes them one game is what they are played on and how they are recorded:
+felt piano, cello, strings, music box, bells; close, cold and quiet, with room around it.
+
+Each of the others has a line that says what its tune is like. Two of them should never be
+mistaken for each other, and it should be possible to hum one after an hour in the place.
+
+**Those with the lullaby** are made from a file. Upload the one that the track names, choose
+*Cover*, and paste the prompt as the style:
 
 | File | What it is | For |
 |---|---|---|
-| [lullaby-slow.mp3](music/lullaby-slow.mp3) | the whole tune, slowly | places and quiet moments |
-| [lullaby-fast.mp3](music/lullaby-fast.mp3) | the same, running | bosses |
-| [lullaby-summer.mp3](music/lullaby-summer.mp3) | the same, in the major | the two green places |
-| [lullaby-giant.mp3](music/lullaby-giant.mp3) | six times through, 2:50, with the build-up in it | the giant |
+| [lullaby-slow.mp3](music/lullaby-slow.mp3) | the whole tune, slowly | 1, 2, 4, 31, 32 |
+| [lullaby-giant.mp3](music/lullaby-giant.mp3) | six times through, 2:50, with the build-up in it | 5 |
+| [lullaby-fast.mp3](music/lullaby-fast.mp3) | the same, running | 20 |
 
 A *Cover* comes out about as long as what it is made from: where one is too short to build up,
-it needs a longer file, as the giant did.
+it needs a longer file, as the giant did. If it clings too hard to the piano, lower the audio
+influence. If it loses the tune, raise it.
 
-Upload the file the track names, choose *Cover*, and paste the prompt as the style. If it
-clings too hard to the piano, lower the audio influence. If it loses the tune, raise it.
+**All the others** start from the prompt alone: nothing is uploaded, and the word "lullaby" is
+not used. Three go on from another one of them, and say which: 27, 29 and 30.
 
 ## Putting one in
 
@@ -57,7 +66,8 @@ Codex reaches Suno itself. Then it goes like this:
 
 - Work on the branch `codex/music`, from the latest `main`. Touch only `assets/audio/`, `RECORDED`
   in `tools/story_sounds.py`, and this page.
-- Go by the numbers here, from the first one without a ✅. One track is two versions to choose
+- A song made before this page said so, with the lullaby in it, is only to be kept if it is one of the seven.
+- Go by the numbers here, from the first one without a ✅, and then 3 again. One track is two versions to choose
   from. **Whoever owns the game listens and chooses**: a prompt cannot hear.
 - **Ask before every download.** There are only so many in a month, and nothing is downloaded that has not
   been chosen. Do not buy more, and do not change the plan.
@@ -92,10 +102,11 @@ Replaces `story-house`. Upload: slow.
 
 > Instrumental. Slow, sparse felt piano and a worn music box, low solo cello, soft wind. A simple lullaby melody of few notes, warm but lonely, a winter night by a dying fire. Intimate, close, lots of silence. No drums, no build-up, no big ending. 60 bpm, minor key.
 
-### 3. Lamp Road ✅
-Replaces `story-road`. Upload: slow. The first long walk of the game.
+### 3. Lamp Road ✅, and to be made again
+Replaces `story-road`. The first long walk of the game.
+*Its tune:* long notes that rise slowly and do not come down again, like looking along a road.
 
-> Instrumental ambient. A wide empty road in snow at night. Fragments of a lullaby on felt piano, only a few notes at a time, with long pauses between them. Very low held cello notes underneath, distant wind. Lonely, beautiful, curious, not sad all the way through. No drums, no build-up, no ending. Minor key, very slow, about 55 bpm.
+> Instrumental ambient. A wide empty road in snow at night, with the lamps out. An original slow melody on solo cello: long single notes that climb, one step at a time, and hang in the air. Sparse felt piano chords far apart beneath it, like lamp posts going by. Distant wind. Lonely, beautiful, curious, not sad all the way through. No drums, no build-up, no ending. Major and minor mixed, very slow, about 55 bpm.
 
 ### 4. A fire is lit
 Replaces `story-warm`. Upload: slow. Hearthwick once its fire burns, and after most bosses.
@@ -118,75 +129,89 @@ word "boss" out; the prompts for the other fights may need the same.
 ## Up to twenty: what is met most
 
 ### 6. Bell Wood
-Replaces `story-wood`. Upload: slow.
+Replaces `story-wood`.
+*Its tune:* three bells, high, low, middle, and the answer comes from further in among the trees.
 
-> Instrumental ambient. A frozen forest full of hanging bells. Small and large old bells ring now and then, far apart and slightly out of tune, picking out notes of a lullaby. Deep, soft bowed double bass drones. Mysterious, still, enchanted, slightly uneasy. Long echoes. No drums, no build-up, no ending. Very slow, minor key.
+> Instrumental ambient. A frozen forest full of hanging bells. An original motif of three bell notes, high, low, middle, and a deeper bell that answers it from far away, old and slightly out of tune. Deep, soft bowed double bass drones. Mysterious, still, enchanted, slightly uneasy. Long echoes. No drums, no build-up, no ending. Very slow, minor key.
 
 ### 7. Hearthwick, cold
-Replaces `story-wick`. Upload: slow. Also Still Water and outside the school.
+Replaces `story-wick`. Also Still Water and outside the school.
+*Its tune:* a dance from when there were people here, and the one who played it has stopped halfway.
 
-> Instrumental. An abandoned village at night in snow. A lullaby on a lone felt piano with some of the notes missing, as if somebody has stopped playing halfway. No bass notes under it, only a thin held cello. Empty rooms, long reverb, wind. Nostalgic, hushed, heartbreaking but simple. No drums, no build-up, no ending. 50 bpm, minor key.
+> Instrumental. An abandoned village at night in snow. An old village dance tune, original and simple, played slowly on a lone out-of-tune upright piano, and breaking off halfway through each phrase, as if somebody has got up and left. Only a thin held violin note goes on through the gaps. Empty rooms, long reverb, wind. Nostalgic, hushed, heartbreaking but simple. No drums, no build-up, no ending. 50 bpm, in three, minor key.
 
 ### 8. First Frost
-Replaces `story-north`. Upload: slow. Also the Crossing and Icebound Mill.
+Replaces `story-north`. Also the Crossing and Icebound Mill.
+*Its tune:* a walking tune, even steps, with a little lift at the end of every other one.
 
-> Instrumental. Walking north through deep frost. A steady, slow left hand on felt piano like footsteps, plucked cello, and now and then a high, distant music box with a bit of a lullaby. Cold, determined, wide open. Gentle forward motion, no drums, no build-up, no ending. 65 bpm, in three, minor key.
+> Instrumental. Walking north through deep frost. Plucked cello and low felt piano in steady even steps, and over them an original folk-like walking tune on solo nyckelharpa, plain and stubborn, with a small lift at the end of each phrase. Cold, determined, wide open. Gentle forward motion, no drums, no build-up, no ending. 72 bpm, in four, minor key.
 
 ### 9. Long Drip and Glass Hollow
-Replaces `story-caves`. Upload: slow.
+Replaces `story-caves`.
+*Its tune:* no tune to begin with: drops. In time it is heard that they fall in the same order.
 
-> Instrumental ambient. An immense ice cavern. Water drops that ring like glass, glass harmonica, very low bowed double bass, and a few single piano notes of a lullaby with long gaps. Deep echo, dark, vast, beautiful, a sense of something huge asleep. No drums, no build-up, no ending. Extremely slow, minor key.
+> Instrumental ambient. An immense ice cavern. Water drops that ring like glass fall in a slow repeating pattern of seven notes, glass harmonica glowing around it, very low bowed double bass far below. Deep echo, dark, vast, beautiful, a sense of something huge asleep. No drums, no build-up, no ending. Extremely slow, no clear key.
 
 ### 10. Cold Works
-Replaces `story-works`. Upload: slow.
+Replaces `story-works`.
+*Its tune:* low down and heavy, four notes going down, the way a wheel goes round.
 
-> Instrumental. A dead factory where something still turns very slowly. Soft dull machine thuds and faint metal clanks make a slow, tired rhythm in three. Low prepared piano and cello play a lullaby deep down in the bass. Heavy, rusty, melancholic, hypnotic. No drum kit, no build-up, no ending. 70 bpm, minor key.
+> Instrumental. A dead factory where something still turns very slowly. Soft dull machine thuds and faint metal clanks make a slow, tired, limping rhythm in five. An original bass melody of four falling notes on prepared piano and bass clarinet, round and round like a wheel. Heavy, rusty, melancholic, hypnotic. No drum kit, no build-up, no ending. 70 bpm, 5/4, minor key.
 
 ### 11. Undercroft
-Replaces `story-under`. Upload: slow.
+Replaces `story-under`.
+*Its tune:* two notes, in and out, like somebody asleep.
 
-> Instrumental. Cellars where a whole village once slept close together through a winter. A lullaby hummed very low by muted cellos and violas, soft and close, like breathing in the dark. Dull, warm, muffled, safe and eerie at once. No drums, no build-up, no ending. 46 bpm, minor key.
+> Instrumental. Cellars where a whole village once slept close together through a winter. Muted violas and cellos breathe slowly in and out on two soft chords, and a single low clarinet wanders over them with an original drowsy tune that never goes far from where it began. Dull, warm, muffled, safe and eerie at once. No drums, no build-up, no ending. 46 bpm, minor key.
 
 ### 12. Where It Lay
-Replaces `story-green`. Upload: summer. The hollow where the mountain slept, still warm.
+Replaces `story-green`. The hollow where the mountain slept, still warm.
+*Its tune:* skips, and is the only one of them that does.
 
-> Instrumental. Sudden spring in the middle of winter. A lullaby in a major key on felt piano, with light plucked harp, warm cello and a soft wooden flute. Green grass, warm air, small birds far away. Gentle wonder, relief, innocence, a hint that it cannot last. No drums, no build-up, no ending. 70 bpm, in three, major key.
+> Instrumental. Sudden spring in the middle of winter. An original bright, skipping melody on soft wooden flute, with light plucked harp, warm cello and felt piano around it. Green grass, warm air, small birds far away. Gentle wonder, relief, innocence, a hint that it cannot last. No drums, no build-up, no ending. 76 bpm, in six, major key.
 
 ### 13. The Gorge
-Replaces `story-gorge`. Upload: slow.
+Replaces `story-gorge`.
+*Its tune:* a call, and what comes back is not quite the same.
 
-> Instrumental. A deep gorge with one strip of sky above it. A solo viola plays short phrases of a lullaby, and each one is answered from far off by a faint echo on a small bell. Long low cello notes slide slowly downwards. Lonely, high, windy, brave. No drums, no build-up, no ending. 60 bpm, minor key.
+> Instrumental. A deep gorge with one strip of sky above it. A solo viola plays short, high, original calls, a wide leap up and a slow slide down, and each one comes back from far off on a distant horn, a little changed. Long low cello notes slide slowly downwards. Lonely, high, windy, brave. No drums, no build-up, no ending. Free slow tempo, minor key.
 
 ### 14. The Miller's Dog
-Replaces `story-yard`. A quiet cut of it replaces `story-tied`. Upload: fast. The dog, and the chase on the road.
+Replaces `story-yard`. A quiet cut of it replaces `story-tied`. The dog, and the chase on the road.
+*Its tune:* the same five notes at its heels, over and over, and a howl on top.
 
-> Instrumental. A chase through snow with a huge dog behind you. Running piano bass line, fast low strings, tight hand drums and wooden clicks, a rattling chain. At full speed from the first beat, tense and pacing under it, and wilder as it goes. A lullaby melody on cello and tubular bells over it at half speed. Urgent, wild, playful and frightening. No big ending. 166 bpm, in three, minor key.
+> Instrumental. A chase through snow with a huge dog behind you. Running piano bass line, fast low strings on a snapping original five-note figure that never lets go, tight hand drums and wooden clicks, a rattling chain. Over it a long howling melody that slides up and falls, on cello and low horn. At full speed from the first beat, and wilder as it goes. Urgent, wild, playful and frightening. Acoustic instruments. No big ending. 166 bpm, in three, minor key.
 
 ### 15. The Quilt
-Replaces `story-covers`. Upload: fast. Every blanket in the room gets up at once.
+Replaces `story-covers`. Every blanket in the room gets up at once.
+*Its tune:* a fairground waltz that turns too fast to dance to.
 
-> Instrumental. A dark, frantic waltz. A music box wound far too fast plays a lullaby, with plucked strings, bouncing double bass, soft thumping drums and breathy sighs. Like a nursery at night where the bedclothes are alive. Creepy, whimsical, dizzy, smothering, more intense as it goes. No big ending. 200 bpm, in three, minor key.
+> Instrumental. A dark, frantic waltz. An original dizzy spinning melody on accordion and plucked strings, with bouncing double bass, soft thumping drums, flapping cloth and breathy sighs. Like a nursery at night where the bedclothes are alive. At full strength from the first beat. Creepy, whimsical, smothering, more intense as it goes. Acoustic instruments. No big ending. 200 bpm, in three, minor key.
 
 ### 16. The Stoker
-Replaces `story-shift`. Upload: fast. **It works in time with its song, so the beat matters:
+Replaces `story-shift`. **It works in time with its song, so the beat matters:
 exactly 111 bpm, in four, with no intro and no change of tempo.**
+*Its tune:* a work song: one line, and the hammers answer it.
 
-> Instrumental. A heavy work song for a furnace that will not stop. Hammer on anvil and huge low drum on a strict beat, shovels scraping, stamping low strings and brass, bass piano. A lullaby melody hammered out over it by bells and cello. Grim, muscular, relentless, proud. Steady tempo from the first second, no intro, no tempo changes, no breaks, no big ending. 111 bpm, 4/4, minor key.
+> Instrumental. A heavy work song for a furnace that will not stop. Hammer on anvil and huge low drum on a strict beat, shovels scraping, stamping low strings and brass, bass piano. An original, blunt work-song melody in low brass, one line at a time, each answered by the hammers. Grim, muscular, relentless, proud. Steady tempo from the first second, no intro, no tempo changes, no breaks, no big ending. 111 bpm, 4/4, minor key.
 
 ### 17. The bridge
-Replaces `story-strung`. Upload: fast.
+Replaces `story-strung`.
+*Its tune:* a fiddle tune that always slides up into the right note a moment late.
 
-> Instrumental. A rope bridge that has come alive and is thrashing to reach the other side. Fast rattling wooden percussion like loose planks, creaking rope, running piano bass, scraping fiddle that always slides up into the right note a moment late. A lullaby melody fights to get through. Breathless, precarious, desperate. No big ending. 200 bpm, in three, minor key.
+> Instrumental. A rope bridge that has come alive and is thrashing to reach the other side. Fast rattling wooden percussion like loose planks, creaking rope, running piano bass, and an original wild hardanger fiddle tune that keeps sliding up into the right note a moment late. At full strength from the first beat. Breathless, precarious, desperate. Acoustic instruments. No big ending. 200 bpm, in three, minor key.
 
 ### 18. Being the flame
-Replaces `story-ashes`. Upload: slow. When the hare is out, and only its flame flies on.
+Replaces `story-ashes`. When the hare is out, and only its flame flies on.
+*Its tune:* hardly there; and if somebody listens for it, its last three notes are the lullaby's first. Do not worry about that in Suno: it is put in here.
 
-> Instrumental ambient. You are a small flame drifting alone in the dark. High, soft, single notes of a lullaby on celesta and glass, floating strings played very quietly, a faint breath of air. Weightless, tender, free, between life and death. No bass drum, no rhythm, no build-up, no ending. 40 bpm, minor key.
+> Instrumental ambient. You are a small flame drifting alone in the dark. High, soft, single notes on celesta and glass that float upward and go out one after another, strings played very quietly, a faint breath of air. Weightless, tender, free, between life and death. No bass drum, no rhythm, no build-up, no ending. 40 bpm, minor key.
 
 ### 19. Those nobody remembers
-Replaces `story-forgotten`. Upload: slow. When they blow the fire out.
+Replaces `story-forgotten`. When they blow the fire out.
+*Its tune:* none. That is what is the matter with them.
 
-> Instrumental horror ambient. A lullaby played backwards by low bowed strings, most of its notes missing. An uneven, deep heartbeat underneath. Two very low notes grinding against each other. A cracked bell, now and then. Something faceless standing right behind you. Quiet, cold, dreadful, no jump scares. No build-up, no ending. 58 bpm, minor key.
+> Instrumental horror ambient. Something faceless standing right behind you. Low bowed strings that begin a melody and lose it after two notes, again and again. An uneven, deep heartbeat underneath. Two very low notes grinding against each other. A cracked bell, now and then. Quiet, cold, dreadful, no jump scares. No melody, no build-up, no ending. 58 bpm, minor key.
 
 ### 20. The hand
 New: it borrows other songs today. Upload: fast. The hidden last boss, made of everybody nobody remembers.
@@ -198,54 +223,64 @@ New: it borrows other songs today. Upload: fast. The hidden last boss, made of e
 ## Up to thirty-two: the next month
 
 ### 21. Lake Bed
-Replaces `story-lake`. Upload: slow.
+Replaces `story-lake`.
+*Its tune:* sinks: each time it starts a little lower.
 
-> Instrumental ambient. On the bottom of a drained lake, under a roof of ice. A lullaby on a very distant, watery piano, soft glass tones like lights far above, slow deep cello. Blue, weightless, silent, ancient. Very long reverb. No drums, no build-up, no ending. 52 bpm, minor key.
+> Instrumental ambient. On the bottom of a drained lake, under a roof of ice. An original slow sinking melody on a very distant, watery piano, each phrase beginning lower than the last, soft glass tones like lights far above, slow deep cello. Blue, weightless, silent, ancient. Very long reverb. No drums, no build-up, no ending. 52 bpm, minor key.
 
 ### 22. Buried Wood
-Replaces `story-buried`. Upload: summer. A wood that has not been told that summer is over.
+Replaces `story-buried`. A wood that has not been told that summer is over.
+*Its tune:* a summer song that only remembers its first line.
 
-> Instrumental. An underground forest where it is still August. The first half of a lullaby in a major key on felt piano, again and again, never finishing. Crickets, warm strings, and a low cello that follows it slightly out of tune. Beautiful, drowsy, sweet, and something is wrong. No drums, no build-up, no ending. 63 bpm, in three, major key.
+> Instrumental. An underground forest where it is still August. The first line of an original, sunny summer song on clarinet and acoustic guitar, again and again, never getting to the second. Crickets, warm strings, and a low cello that follows it slightly out of tune. Beautiful, drowsy, sweet, and something is wrong. No drums, no build-up, no ending. 63 bpm, in three, major key.
 
 ### 23. The Harbour
-Replaces `story-peak` there. Upload: slow. Everybody left this way.
+Replaces `story-peak` there. Everybody left this way.
+*Its tune:* a sea song, rolling, for many voices, with none left to sing it.
 
-> Instrumental. A frozen harbour that everyone sailed away from a hundred years ago. A lullaby like an old sea song on a worn concertina and felt piano, slow swaying cello, a distant fog bell, creaking ships in ice. Longing, salt, farewell. No drums, no build-up, no ending. 60 bpm, slow waltz, minor key.
+> Instrumental. A frozen harbour that everyone sailed away from a hundred years ago. An original old rolling sea song on a worn concertina, slow swaying cello, a distant fog bell, creaking ships in ice. Longing, salt, farewell. No drums, no build-up, no ending. 60 bpm, in six, minor key.
 
 ### 24. The Core
-New: it shares the Cold Works' song today. Upload: slow.
+New: it shares the Cold Works' song today.
+*Its tune:* three long notes, and they glow rather than sound.
 
-> Instrumental. Deep under the earth, glowing heat after endless cold. Low, warm pulsing strings, bass clarinet, soft deep drum like a sleeping heart, bronze bowls that ring, a lullaby melody slowly in the cellos. Hypnotic, red, enormous, holy and dangerous. No build-up, no ending. 60 bpm, minor key.
+> Instrumental. Deep under the earth, glowing heat after endless cold. Low, warm pulsing strings, soft deep drum like a sleeping heart, bronze bowls that ring, and an original chant of three long notes in bass clarinet and low horns. Hypnotic, red, enormous, holy and dangerous. No build-up, no ending. 60 bpm, minor key.
 
 ### 25. The coats in the school
-Replaces `story-lesson`. Upload: fast.
+Replaces `story-lesson`.
+*Its tune:* a counting rhyme.
 
-> Instrumental. A playground counting game gone wrong, in an empty schoolhouse. A lullaby as a brisk children's round on toy piano and glockenspiel, knuckles tapping on desks, bouncing piano bass, and a school bell. Each time round another instrument comes in a little late. Mischievous, eerie, quick, precise. No children's voices, no big ending. 180 bpm, in three, minor key.
+> Instrumental. A playground counting game gone wrong, in an empty schoolhouse. An original brisk counting-rhyme tune as a round on toy piano and glockenspiel, knuckles tapping on desks, bouncing bassoon, and a school bell. Each time round another instrument comes in a little late. At full strength from the first beat. Mischievous, eerie, quick, precise. No children's voices, no big ending. 180 bpm, in four, minor key.
 
 ### 26. The snowman
-Replaces `story-company`. Upload: fast. It only moves when you are not looking.
+Replaces `story-company`. It only moves when you are not looking.
+*Its tune:* what children sing when they want to be let in; and one note of it is missing.
 
-> Instrumental. An old, damaged music box left out in the snow plays a lullaby, slightly out of tune with one note missing. Under it a low drone and soft, uneven footsteps in snow. Childish and very unsettling, somebody is following you. Quiet and tense throughout. No drums, no build-up, no ending. 166 bpm feel, in three, minor key.
+> Instrumental. Somebody is following you. An original teasing children's sing-song of four notes on an old, damaged toy piano left out in the snow, slightly out of tune with one note missing. Under it a low drone and soft, uneven footsteps in snow. Starts at once, no intro. Childish and very unsettling, quiet and tense throughout. No drums, no build-up, no ending. 166 bpm feel, in three, minor key.
 
 ### 27. It has seen you
-Replaces `story-seen`. Upload: fast. What was inside the snowman, and the lamp of the lighthouse.
+Replaces `story-seen`. What was inside the snowman, and the lamp of the lighthouse.
+*Its tune:* the snowman's. **Make it as a cover of number 26.**
 
-> Instrumental. Fast, threatening boss fight. A cracked music box spins a lullaby much too quickly over pounding low drums, stabbing low strings a half step apart, and sharp ticking percussion. Being hunted by something that has just turned round. Sharp, dark, dizzying. No big ending. 220 bpm, in three, minor key.
+> Instrumental. Fast and threatening. The same children's sing-song, spun much too quickly on cracked toy piano over pounding low drums, stabbing low strings a half step apart, and sharp ticking percussion. Being hunted by something that has just turned round. Sharp, dark, dizzying. Acoustic instruments. No big ending. 220 bpm, in three, minor key.
 
 ### 28. Under the Mountain
-New: today there is only the air there. Upload: slow. A white place, drawn from other people's memories.
+New: today there is only the air there. A white place, drawn from other people's memories.
+*Its tune:* one note at a time, and there is time to forget it before the next.
 
-> Instrumental ambient. A completely white, empty place where memories are fading. One note at a time of a lullaby on felt piano, each dissolving into soft white noise and high, thin violin tones. Almost nothing there. Gentle, blank, sad, frighteningly calm. No bass, no drums, no build-up, no ending. Very slow, minor key.
+> Instrumental ambient. A completely white, empty place where memories are fading. Single felt piano notes, very far apart, each dissolving into soft white noise and high, thin violin tones. Almost nothing there. Gentle, blank, sad, frighteningly calm. No melody to hold on to, no bass, no drums, no build-up, no ending. Very slow, no clear key.
 
 ### 29. White-out
-Replaces `story-whiteout`. Upload: fast. The end of the chase and of the dog, in the middle of a storm.
+Replaces `story-whiteout`. The end of the chase and of the dog, in the middle of a storm.
+*Its tune:* the dog's. **Make it as a cover of number 14.**
 
-> Instrumental. The last stretch of a chase inside a blizzard. Everything stripped away but a galloping deep drum, roaring wind, huge low strings, and a lullaby on bells very far away and very slow above it. Blinding, immense, desperate, almost there. No big ending. 166 bpm, in three, minor key.
+> Instrumental. The last stretch of the same chase, inside a blizzard. Everything stripped away but a galloping deep drum, roaring wind, huge low strings, and the long howling melody, far away and very slow above it. Blinding, immense, desperate, almost there. Acoustic instruments. No big ending. 166 bpm, in three, minor key.
 
 ### 30. The Quilt comes apart
-Replaces `story-seams`. Upload: fast. Goes straight on from number 15, so make it as an *Extend* or cover of that one.
+Replaces `story-seams`. Goes straight on from number 15.
+*Its tune:* that one's. **Make it as an *Extend* or a cover of number 15.**
 
-> Instrumental. The same frantic music-box waltz, coming apart at the seams. Tearing strings, bow noise, bigger drums, faster runs, the music box skipping. The lullaby is louder and more desperate. Peak of the fight. No big ending. 208 bpm, in three, minor key.
+> Instrumental. The same frantic waltz, coming apart at the seams. Tearing strings, bow noise, bigger drums, faster runs, the accordion gasping. The melody is louder and more desperate. Peak of the fight. No big ending. 208 bpm, in three, minor key.
 
 ### 31. The mountain
 Replaces `story-peak`. Upload: slow. When it stirs, and when it dreams under your feet.
