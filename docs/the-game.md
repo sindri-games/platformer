@@ -211,6 +211,21 @@ along: the dog goes ahead in the snow and barks, the quilt lies over the ice,
 the stoker blows warm up the cliff. Whoever was not, has not, and the way up is
 harder. Round the last fire stand the ones whose things were found.
 
+Then it is the hall in Hearthwick once more, and the same people come out of the dark, with the same
+finger to the same lips, and bend down to the fire. It sinks. And nobody blows it out.
+
+It can end in three ways, and the game does not say so:
+
+1. **The last fire is lit.** They go, one by one, and the child waves. The hare and the dog are left by the fire, and
+   it goes on snowing.
+2. **Everybody in the hand has been somebody again.** Then the door opens, and those twenty-one come in out of the
+   snow and stay.
+3. **And all sixteen keepsakes have been found.** Then nobody goes, the others come in as well, and it gets light in
+   the windows. It has stopped snowing.
+
+Each has a last page of its own. Whoever has seen one and found more since can go up to the last hearth again, and it goes on
+from there. "The Workshop" has a way to each: "Near the last hearth" and the two after it.
+
 What the feet do, for the curious: a jump is higher the longer it is held; it
 still counts a moment after the edge, and is remembered if pressed a moment
 before landing; the hare rounds corners it only just clips; falls are softer at
