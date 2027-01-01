@@ -393,6 +393,8 @@ script Finale {
 
     fn start() {
         for i in 0..GLINTS { hide("glint-" + i.fixed(0)); }
+        // What it came up out of has long since lain down, for whoever comes back.
+        Fog.since = -1.0;
     }
 
     fn at(when: number, dt: number) -> bool { return this.since >= when && this.since - dt < when; }

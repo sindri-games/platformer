@@ -611,7 +611,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | memory-lesson | 62×38 | 1 | frames | Hearthwick | **by hand** greys only: a shader makes it light |
 | memory-quilt | 50×14 | 1 | frames | Keeper's House | **by hand** greys only: a shader makes it light |
 | memory-supper | 56×24 | 1 | frames | Keeper's House | **by hand** greys only: a shader makes it light |
-| menu-button | 36×24 | 1 | size | First Frost, Glass Hollow, Long Drip, Cold Works, 10 more, the ending page, the map page, the pause page | **by hand**  |
+| menu-button | 36×24 | 1 | size | First Frost, Glass Hollow, Long Drip, Cold Works, 10 more, the ending page, the ending-all page, the ending-some page | **by hand**  |
 | mill-alight | 176×216 | 1 | frames | Icebound Mill | **by hand** comes with mill-house |
 | mill-house | 176×216 | 1 | frames | Icebound Mill | **by hand** comes with mill-alight |
 | mill-wheel | 152×152 | 1 | frames | Icebound Mill | **by hand** comes with wheel-ice |
