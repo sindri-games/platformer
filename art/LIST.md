@@ -129,7 +129,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | frostling | 22×20 | 4 × 1: walk-0 to 3 | frames | First Frost, The Crossing, Glass Hollow, Cold Works, 2 more | **by hand**  |
 | giant-hand | 128×96 | 4 × 1: feels, fist, flat, open | frames | Long Drip | **by hand**  |
 | giant-head | 224×208 | 6 × 1: shut, looks-0 to 2, winces, sleeps | frames | Long Drip | **by hand**  |
-| gifts | 24×24 | 4 × 1: dash, claws, spark, coat | frames | First Frost, Long Drip, Cold Works, Undercroft | **by hand**  |
+| gifts | 24×24 | 4 × 1: dash, claws, spark, coat | frames | Long Drip, Cold Works, Bell Wood, Undercroft | **by hand**  |
 | goat | 40×34 | 6 × 1: stand-0, paw-0 to 1, charge-0 to 1, skid-0 | frames | The Last Hearth | **by hand**  |
 | goo | 36×22 | 8 × 1: fly-0 to 1, lie-0 to 3, dry-0 to 1 | frames | The Crossing, Cold Works, Icebound Mill, The Last Hearth |  |
 | great-bloom | 96×96 | 5 × 1: look-0 to 4 | frames | Buried Wood | **by hand**  |
@@ -466,9 +466,10 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | footprint | 12×5 | 1 | frames | Lamp Road |  |
 | frost-run | 28×20 | 1 | frames | Cold Works, Icebound Mill |  |
 | gate-bar | 44×12 | 1 | frames | Hearthwick | **by hand**  |
-| gate-door | 32×48 | 1 | size | First Frost, Cold Works, Bell Wood, Hearthwick, 5 more | **by hand**  |
+| gate-door | 32×48 | 1 | size | First Frost, Cold Works, Icebound Mill, Bell Wood, 6 more | **by hand**  |
 | gate-grate | 80×14 | 1 | frames | Undercroft | **by hand**  |
 | gate-hatch | 32×32 | 1 | size | Cold Works | **by hand**  |
+| gate-lid | 64×24 | 1 | frames | Hearthwick |  |
 | gate-stone | 64×136 | 1 | frames | The Crossing | **by hand**  |
 | gauge | 18×18 | 1 | frames | Cold Works, Undercroft | **by hand**  |
 | giant | 640×608 | 1 | frames | Long Drip | **by hand**  |
@@ -631,7 +632,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | memory-lesson | 62×38 | 1 | frames | Hearthwick | **by hand** greys only: a shader makes it light |
 | memory-quilt | 50×14 | 1 | frames | Keeper's House | **by hand** greys only: a shader makes it light |
 | memory-supper | 56×24 | 1 | frames | Keeper's House | **by hand** greys only: a shader makes it light |
-| menu-button | 36×24 | 1 | size | First Frost, Glass Hollow, Long Drip, Cold Works, 10 more, the ending page, the ending-all page, the ending-some page | **by hand**  |
+| menu-button | 36×24 | 1 | size | First Frost, Glass Hollow, Long Drip, Cold Works, 9 more, the ending page, the ending-all page, the ending-some page | **by hand**  |
 | mill-alight | 176×216 | 1 | frames | Icebound Mill | **by hand** comes with mill-house |
 | mill-house | 176×216 | 1 | frames | Icebound Mill | **by hand** comes with mill-alight |
 | mill-wheel | 152×152 | 1 | frames | Icebound Mill | **by hand** comes with wheel-ice |
@@ -645,13 +646,13 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | needle | 10×24 | 1 | frames | Undercroft | **by hand**  |
 | needle-big | 14×100 | 1 | frames | Undercroft | **by hand**  |
 | needle-dent | 28×10 | 1 | frames | Undercroft | **by hand**  |
-| oil | 16×20 | 1 | frames | Long Drip, Lamp Road, Hearthwick, Still Water, 1 more | **by hand**  |
+| oil | 16×20 | 1 | frames | Long Drip, Lamp Road, Hearthwick, The Long Watch, 2 more | **by hand**  |
 | old-ice | 48×48 | 1 | size | First Frost, The Crossing, Glass Hollow, Long Drip, 4 more | **by hand** what is in it is seen through it, so all but the edge lets some of that by |
 | over-the-edge | 64×80 | 1 | frames | Lamp Road |  |
 | owl-bough | 34×10 | 1 | frames | Bell Wood | **by hand**  |
 | page | 416×72 | 1 | frames | every area |  |
 | palm-wall | 48×256 | 1 | frames | Under the Mountain |  |
-| panel | 56×56 | 1 | size | First Frost, Glass Hollow, Long Drip, Cold Works, 10 more, the pause page, the settings page, the workshop page | **by hand**  |
+| panel | 56×56 | 1 | size | First Frost, Glass Hollow, Long Drip, Cold Works, 9 more, the pause page, the settings page, the workshop page | **by hand**  |
 | pine | 41×76 | 1 | frames | The Crossing, Icebound Mill | **by hand**  |
 | plate | 16×16 | 1 | size | every area |  |
 | print | 8×8 | 1 | frames | every area | **by hand**  |

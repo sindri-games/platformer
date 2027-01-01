@@ -133,6 +133,7 @@ impl Run {
             wicks: (1..=AREAS.len()).any(|n| self.flag(&format!("wick_{n}_0"))),
             fires: self.shared("called") > 0.5,
             lit: false,
+            woken: self.flag("woken"),
             friends: false,
         }
     }

@@ -9,6 +9,8 @@ const HATCH: number = 0.0;
 const GRATE: number = 1.0;
 const DOOR: number = 2.0;
 const STONE: number = 3.0;
+// Planks over a well. It falls in when the ground shakes, and hangs there.
+const LID: number = 4.0;
 // Seconds from the fire to the first of it moving, and from there to open.
 const STEAM: number = 1.1;
 const OPENS: number = 0.9;
@@ -20,7 +22,7 @@ script Gate {
     // Nought for the three houses, one for the hall, two for all seven hearths,
     // three for the stove under the village, four for the furnace.
     @export let by: number = 0.0;
-    // Or five, for a lamp on the inside, and what it is saved as.
+    // Or five, for anything else that is saved: a lamp on the inside, as a rule.
     @export let key: String = "";
     @export let number: number = 0.0;
     @export let parts: number = 1.0;
@@ -92,7 +94,7 @@ script Gate {
         if before < STEAM && this.going >= STEAM {
             Effects.emit(this.entity, 60.0);
             if this.kind == HATCH { Audio.play("audio/scrape.wav", 0.6 * near()); }
-            if this.kind == GRATE { Audio.play("audio/hinge.wav", 0.6 * near()); }
+            if this.kind == GRATE || this.kind == LID { Audio.play("audio/hinge.wav", 0.6 * near()); }
             if this.kind == DOOR { Audio.play("audio/creak.wav", 0.7 * near()); }
             if this.kind == STONE { Audio.play("audio/thaw.wav", 0.7 * near()); }
             get_out_of_the_way();
@@ -131,6 +133,7 @@ script Gate {
                 if gone > 0.45 { fall = 1.0 - sin((gone - 0.45) / 0.55 * PI) * 0.12; }
                 leaf.transform.rotation_z = -way * fall * PI / 2.0;
             }
+            if this.kind == LID { leaf.transform.rotation_z = -gone * gone * 1.46; }
             if this.kind == DOOR { leaf.transform.scale.x = 1.0 - 0.84 * smooth(gone); }
             if this.kind == STONE { leaf.sprite.tint.a = 1.0 - gone; }
         }

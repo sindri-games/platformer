@@ -85,9 +85,9 @@ def pause():
 # in the order `workshop.decay` has them.
 STARTS = (
     ("THE LAMP ROAD", "road", 0, 0, 1, 0, 0),
-    ("THE GREAT BELL", "bells", (106.0, 46, "road", 0), 0, 1, 0, 0),
-    ("SOMETHING GOES BY", "bells", (150.5, 24, "bells", 0), 0, 1, 0, 0),
-    ("THE LOOKOUT", "watch", 1, 0, 6, 1, 0),
+    ("THE GREAT BELL", "bells", (106.0, 46, "road", 0), 1, 1, 0, 0),
+    ("SOMETHING GOES BY", "bells", (150.5, 24, "bells", 0), 1, 1, 0, 0),
+    ("THE LOOKOUT", "watch", 1, 1, 6, 1, 0),
     ("THE MILLER'S DOG", "mill", 0, 1, 6, 1, 0),
     ("THE QUILT", "undercroft", 2, 1, 6, 1, 1),
     ("THE SNOWMAN", "road", 1, 1, 6, 1, 3),
@@ -130,7 +130,7 @@ def workshop(levels):
         b = button(f"start-{i}", name, 0.76, 0.092, -0.82 + 0.8 * (i // 13), 0.53 - 0.107 * (i % 13), 0.042, first=i == 0)
         ground = lambda y: round(int(y) + 0.43, 2)  # noqa: E731
         b[0]["components"].update(script("workshop", "StartFrom", area=area.number, x=x, y=ground(y), rest_area=rest.number, rest_x=there[0], rest_y=ground(there[1]),
-                                         gifts=gifts, hearts=hearts, hearths=hearths, warmed=warmed, woken=gifts > 0, whole=name == "THE WHITE", home={"SOME": 1, "ALL": 2}.get(name.split()[2], 0) if name.startswith("THERE") else 0, answered=name == "SOMETHING GOES BY"))
+                                         gifts=gifts, hearts=hearts, hearths=hearths, warmed=warmed, woken=i >= 4, whole=name == "THE WHITE", home={"SOME": 1, "ALL": 2}.get(name.split()[2], 0) if name.startswith("THERE") else 0, answered=name == "SOMETHING GOES BY"))
         out.append(b)
     for i, kind in enumerate(GIFTS):
         out.append(button(f"gift-{i}", kind.upper(), 0.36, 0.12, 0.61 + 0.4 * (i % 2), 0.5 - 0.145 * (i // 2), 0.045))

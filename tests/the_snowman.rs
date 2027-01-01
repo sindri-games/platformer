@@ -285,7 +285,7 @@ fn over_the_den_it_goes_where_they_go_and_is_at_the_door_first() {
 
 /// Back, with the dash; and it has turned round.
 fn come_back() -> Run {
-    let mut run = on_the_road(214.0, true, &["snow_came_along"]);
+    let mut run = on_the_road(214.0, true, &["snow_came_along", "woken"]);
     look(&mut run, -1);
     assert!(company(&run, "part") < 0.5);
     look(&mut run, 1);
@@ -475,7 +475,7 @@ fn it_goes_looking_for_whoever_went_by() {
         };
         let mut run = Run::open_area("wick", [18.5, 34.43, 0.0, 0.0], found).unwrap();
         if dash {
-            run.saved_before(&[("found_dash", SaveValue::Flag(true))]);
+            run.saved_before(&[("woken", SaveValue::Flag(true))]);
         }
         run.wait(0.2);
         assert_eq!(place(&run, "strayed-0")[1] > 0.0, met);
@@ -494,7 +494,7 @@ fn it_goes_looking_for_whoever_went_by() {
 /// The small one it made. It is only somewhere else once nobody can have seen it go.
 #[test]
 fn what_it_made_goes_home_ahead_of_the_hare() {
-    let warm = ["snow_came_along", "warmed_snowman"];
+    let warm = ["snow_came_along", "woken", "warmed_snowman"];
     let step = |run: &Run| run.number("snow_hare");
     let stands = |run: &Run, step: i32| place(run, &format!("snow-hare-{step}"))[1] > 0.0;
 

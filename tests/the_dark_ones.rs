@@ -21,6 +21,7 @@ const FOUND: Found = Found {
     fires: false,
     lit: false,
     friends: false,
+    woken: false,
 };
 const STILL: Pad = Pad {
     x: 0,
@@ -263,12 +264,22 @@ fn a_wolf_comes_down_on_whoever_stands_still() {
 
 #[test]
 fn a_wolf_that_has_been_let_go_of_stays_so() {
-    let mut run = there("bells", 172.0, 22.0);
+    // Over the brook, and freed before it has as much as looked up.
+    let mut run = Run::open_area("bells", [183.5, 22.43, 0.0, 0.0], FOUND).unwrap();
     run.saved_before(&[("wolf_bells", SaveValue::Flag(true))]);
+    run.wait(0.1);
     let wolf = nearest(&run, "wolf");
-    while at(&run, &wolf)[0] - run.hare()[0] > 1.0 {
+    for _ in 0..600 {
+        if at(&run, &wolf)[0] - run.hare()[0] <= 1.0 {
+            break;
+        }
         step(&mut run, Pad { x: 1, ..STILL });
     }
+    assert!(
+        at(&run, &wolf)[0] - run.hare()[0] <= 1.0,
+        "{:?}",
+        run.hare()
+    );
     run.wait(4.0);
     assert!(!hurt(&run) && ["sit", "howl"].contains(&doing(&run, &wolf).as_str()));
 }
@@ -379,10 +390,10 @@ fn the_shreds_gather_and_go_through_whoever_stands_there() {
     assert!(hits >= 3);
 }
 
-/// On the Long Watch, where there are no crows before the dash has been found.
+/// On the Long Watch, where there are no crows before the mountain has walked.
 fn up_there() -> Run {
     let mut run = Run::open_area("watch", [70.5, 96.43, 0.0, 0.0], FOUND).unwrap();
-    run.saved_before(&[("found_dash", SaveValue::Flag(true))]);
+    run.saved_before(&[("woken", SaveValue::Flag(true))]);
     run.wait(0.1);
     run
 }

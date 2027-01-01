@@ -201,6 +201,8 @@ class ThingsStandOnSomething(unittest.TestCase):
             foot = round(y)
             # Under the mountain it may be drawn, and only be there by light.
             drawn = any(a <= x <= a + w and b + h == foot for a, b, w, h in level.drawn)
+            # Or a lid, which has solid ice right under it once it has gone.
+            drawn = drawn or any(d["by"] == "woken" and d["box"][0] <= x <= d["box"][0] + d["box"][2] and d["box"][1] + d["box"][3] == foot and at(foot - 2) == "=" for d in level.doors)
             self.assertTrue(drawn or at(foot - 1) in set(levels.SOLID) | set("-=%~w"), "nothing under it")
             self.assertNotIn(at(foot), levels.SOLID, "in the ground")
 

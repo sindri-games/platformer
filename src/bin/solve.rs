@@ -125,6 +125,7 @@ fn tops(only: &[String]) {
         wicks: false,
         fires: true,
         lit: true,
+        woken: true,
         friends: true,
     };
     let mut tries = Vec::new();

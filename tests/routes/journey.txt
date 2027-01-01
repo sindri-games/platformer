@@ -1,9 +1,9 @@
 // The whole game, every heart and every hearth, one visit to a line.
 // See `Visit` in src/solver.rs; the numbers are tiles.
-// From waking to the watch, with nothing but a jump. The gifts here are keepsakes.
+// From waking to the watch. The dash is in the wood; the other gifts here are keepsakes.
 keeper from start: 47,16 12,27 gift 51,38 87,41 exit:road
 road from keeper: 60,14 98,11 124,12 gift 205,8 235,8 238,25 278,31 306,39 338,47 exit:bells
-bells from road: gift 70,38 96,14 116,22 114,29 110,46 155,24 exit:school
+bells from road: gift:1 70,38 96,14 gift 114,29 110,46 155,24 exit:school
 school from bells: 38,30 exit:wick
 wick from school: 61,20 gift:0 48,11 66,11 72,3 100,3 90,18 gift:1 120,18 98,29 126,29 131,18 137,21 148,24 gift:2 154,66 164,34 207,34 exit:still
 still from wick: 8,10 60,10 68,19 86,4 137,13 188,14 exit:mill
@@ -15,11 +15,11 @@ frost from lay: 50,20 gift 41,31 50,20 71,31 88,25 100,21 124,28 exit:crossing
 crossing from frost with dash: hearth 40,6 8,6 exit:frost
 frost from crossing with dash: 50,20 0,20 exit:lay
 lay from frost with dash: 294,36 78,36 31,36 14,36 exit:watch#2
-watch from lay#2 with dash: 22,9 exit:mill
-mill from watch with dash: 86,32 8,5 24,5 59,6 exit:still
+watch from lay#2 with dash throw: 22,9 exit:mill
+mill from watch with dash woken: 86,32 8,5 24,5 59,6 exit:still
 still from mill with dash: 8,10 exit:wick
 // What the opening kept back, now there is something to melt it with.
-wick from still with dash lit: 163,28 164,34 exit:undercroft
+wick from still with dash lit woken: 163,28 164,34 exit:undercroft
 keeper from road with dash: 71,34
 road from keeper with dash: 133,6
 // Down the well, where the Quilt has what gets the hare out again.
@@ -32,7 +32,7 @@ drip from works with dash claws: 38,77 14,27 hearth exit:hollow
 hollow from drip with dash claws: 99,22 110,3 85,30 71,23 54,21 49,33 31,31 hearth gift:1 exit:drip
 drip from hollow with dash claws: 38,77 92,80 exit:works
 works from drip with dash claws: 38,27 24,24 14,17 5,10 14,17 24,24 63,24 74,24 86,24 90,8 98,4 49,4 42,30 58,75 gift hearth 131,76 121,92 101,97 97,105 73,102 45,97 28,97 45,97 45,113 50,120 94,128 98,120 110,118 exit:mill
-mill from works with dash claws spark: hearth 119,14 91,3 100,3 59,6 49,13 exit:still
+mill from works with dash claws spark woken: hearth 119,14 91,3 100,3 59,6 49,13 exit:still
 // The well over the coat, and the cold it is good against.
 drip from works with dash claws spark: 87,33 gift
 drip from works with dash claws spark coat: 91,100 13,94 9,107
@@ -44,8 +44,8 @@ lakebed from still with dash: 88,15 hearth exit:still
 lakebed from still with dash claws spark coat: 88,15 hearth exit:drip
 still from lakebed with dash claws spark coat: 86,4 exit:mill
 // Up everything that was looked at from below.
-wick from undercroft with dash claws: gift:6 164,34
-bells from road with dash claws spark coat: 70,38 96,14 104,8 131,8 143,11 155,24 152,46 110,46 104,64
+wick from undercroft with dash claws woken: gift:6 164,34
+bells from road with dash claws spark coat: 70,38 96,14 gift 131,8 143,11 155,24 152,46 110,46 104,64
 lay from frost with dash claws spark: 186,28
 watch from mill with dash claws: 20,40 63,96
 crossing from hearth with dash claws spark coat: 45,58
@@ -62,11 +62,11 @@ hollow from drip with dash claws spark blue: 37,12 18,5 exit:drip
 keeper from road with dash claws spark coat blue: 68,7 exit:road
 road from keeper with dash claws spark blue: 280,27 exit:bells
 bells from road with dash claws spark blue: 10,11 exit:road
-wick from school with dash claws spark blue: 70,22 gift:3 exit:school
+wick from school with dash claws spark blue woken: 70,22 gift:3 exit:school
 watch from mill with dash claws spark blue: 36,36 50,49 48,68 21,79 63,96 101,60 86,61 exit:lay
 frost from lay with dash claws spark blue: gift:0 22,7 exit:crossing
 crossing from frost with dash claws spark blue: 49,28 exit:frost
-mill from hearth with dash claws spark blue: 119,14 140,5 119,4
+mill from hearth with dash claws spark blue woken: 119,14 140,5 119,4
 lakebed from still with dash claws spark coat blue: 8,10 hearth
 undercroft from wick with dash claws spark blue: 26,52 47,57 gift:2 gift:1 91,46 73,46 exit:wick
 // Across the shaft, and up the face of it to the other half of the watch.
@@ -81,12 +81,12 @@ under from crossing with dash claws great: 121,74 exit:crossing
 drip from hollow with dash claws spark great: 4,61
 // Oil: in the hut, down the well, and under the boat.
 road from keeper with dash claws spark blue: 280,27 gift:1 280,27 exit:bells
-wick from school with dash claws great lit: 104,29 gift:5 164,34
+wick from school with dash claws great lit woken: 104,29 gift:5 164,34
 still from wick with dash: gift:0 exit:wick
 // Where a flame has been in, and lit the lamp behind the door.
-wick from school with dash claws wicks: gift:0 gift:4 50,42 81,29
+wick from school with dash claws wicks woken: gift:0 gift:4 50,42 81,29
 frost from lay with dash claws wicks: gift:1 50,20
-bells from road with dash claws wicks: 70,38 96,14 116,22 114,29 110,46 155,24 gift:1 155,24
+bells from road with dash claws wicks: 70,38 96,14 116,22 114,29 110,46 155,24 gift:2 155,24
 // Nor is anybody ever kept in where it lay for want of a dash: it is a walk up to the shelf from either end.
 lay from frost: 216,17 78,36
 // And the schoolhouse, once the bolt has been burnt through: the class, what she wrote, and up to the bell and down again.
@@ -105,7 +105,7 @@ gorge from 10,5 with dash claws hook: gift:1
 road from gorge#2 with dash claws hook: 98,11 124,12
 // Then everything else he ever hung a lamp from: the treetops, the roofs, and the last one of them all.
 bells from road with dash claws spark hook: 70,38 96,14 116,22 114,29 110,46 104,53 98,54 79,55 60,55 39,57 39,58
-wick from school with dash claws spark hook: 104,44 78,49 59,49 40,50 24,54 14,34
+wick from school with dash claws spark hook woken: 104,44 78,49 59,49 40,50 24,54 14,34
 drip from works with dash claws spark hook: 60,95 gift:1
 // Through the roots, into the wood that is still in summer, and up out of it by way of the earth.
 gorge from 51,60 with dash claws hook: exit:buried
@@ -125,7 +125,7 @@ road from keeper with dash: 198,2 226,2 235,8 317,13 308,2 339,9 339,21 339,30
 // And up on the hill at last, with something to hold on by.
 road from keeper with dash claws: 124,12 168,24 177,40 205,24 gift:2 224,24
 // The cellars of Hearthwick, for whatever is not on the way; and up under the roof of the school.
-wick from school with dash claws: 61,20 gift:0 48,11 37,11 13,14 22,4 46,3 72,3 84,29 101,43 107,39
+wick from school with dash claws woken: 61,20 gift:0 48,11 37,11 13,14 22,4 46,3 72,3 84,29 101,43 107,39
 // What the mountain slept round: down through the old ice, and up on the wind.
 lay from frost with dash claws spark coat blue throw great: 191,3 exit:core
 core from lay#2 with dash claws spark coat blue throw great: 92,84 122,80 134,69 148,59 142,38 170,25 166,14 132,38 102,20 82,15

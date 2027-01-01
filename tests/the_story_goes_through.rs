@@ -34,7 +34,8 @@ fn the_opening_goes_from_waking_to_the_bottom_of_the_well() {
             for keepsake in 0..6 {
                 assert!(run.flag(&format!("keep_{keepsake}")), "{keepsake}");
             }
-            assert!(run.flag("hearth_11") && !run.found().dash);
+            assert!(run.flag("hearth_11") && run.found().dash);
+            assert!(!run.found().throw, "that is on the way round");
             assert!(!run.flag("woken"), "not until it has been seen");
             // The mountain gets up and comes over, which is only watched, and
             // then it is a long way down.
@@ -82,6 +83,7 @@ fn the_last_of_seven_fires_brings_the_mountain_down_to_the_crossing() {
         fires: false,
         lit: false,
         friends: false,
+        woken: false,
     };
     let mut run = Run::open_area("crossing", [30.5, 40.44, 0.0, 0.0], all).unwrap();
     let lit = ["hearth_11", "hearth_3", "hearth_4", "hearth_5", "hearth_6"];

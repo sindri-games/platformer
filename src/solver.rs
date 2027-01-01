@@ -412,6 +412,7 @@ impl Visit {
                 "wicks" => found.wicks = true,
                 "fires" => found.fires = true,
                 "lit" => found.lit = true,
+                "woken" => found.woken = true,
                 "friends" => found.friends = true,
                 _ => panic!("{word} is not something the hare finds"),
             }
@@ -497,7 +498,7 @@ impl Visit {
             );
         }
         // Whoever burns blue saw the mountain get up long ago.
-        if self.found.blue {
+        if self.found.blue || self.found.woken {
             run.saved_before(&[("woken", SaveValue::Flag(true))]);
         }
         // And whoever has the great flare has been here with it.
@@ -552,7 +553,7 @@ pub fn solve(level: &Level, visit: &Visit, most: usize) -> Result<Route, String>
             if follow(level, &mut run, &mut state, &plan, &mut route)? {
                 // Something else to read, and it presses the rest of the way into nothing.
                 let [x, y] = run.hare().map(f64::from);
-                let meant = matches!(goal, Goal::Gift(at) if (x - at[0]).hypot(y - at[1]) < 1.5);
+                let meant = matches!(goal, Goal::Gift(at) if (x - at[0]).hypot(y - at[1]) < 2.2);
                 if run.shared("reading") > 0.5 && !meant {
                     return Err(format!(
                         "there is a gift in the way at {x:.1}, {y:.1}: take it first"
@@ -569,6 +570,7 @@ pub fn solve(level: &Level, visit: &Visit, most: usize) -> Result<Route, String>
             }
         }
         if matches!(goal, Goal::Gift(_)) {
+            uncovered(level, goal, most, &mut run, &mut state, &mut route)?;
             read_the_gift(&mut run, &mut state, &mut route)?;
         }
     }
@@ -577,6 +579,34 @@ pub fn solve(level: &Level, visit: &Visit, most: usize) -> Result<Route, String>
         route.push((6, Pad::default()));
     }
     Ok(route)
+}
+
+/// There may be something that has to get off a gift before it can be taken:
+/// waits for that, and then goes the last of the way again.
+#[allow(clippy::cast_possible_truncation)]
+fn uncovered(
+    level: &Level,
+    goal: &Goal,
+    most: usize,
+    run: &mut Run,
+    state: &mut State,
+    route: &mut Route,
+) -> Result<(), String> {
+    for _ in 0..4 {
+        for _ in 0..120 {
+            if run.shared("reading") > 0.5 {
+                return Ok(());
+            }
+            run.hold(Pad::default());
+            run.advance();
+            route.push((1, Pad::default()));
+        }
+        let [x, y] = run.hare().map(f64::from);
+        state.stand(x, y, route.len() as u32);
+        let (plan, _) = reach(level, state, goal, most)?;
+        follow(level, run, state, &plan, route)?;
+    }
+    Ok(())
 }
 
 /// Stands and reads, then puts the words away, as anyone would.

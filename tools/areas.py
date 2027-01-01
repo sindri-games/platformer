@@ -891,6 +891,12 @@ def bells(level):
         out.append(thing(f"toll-cord-{i}", sprite("white.png", 0.4, 24, -3, oy=12, tint=[0.13, 0.12, 0.2, 1]), x, y + 11.5))
         out.append(thing(f"toll-{i}", {**sprite("bell-great.png", 6, 6.5, -2, oy=-3.2), **light(WARM, 0.55, 7, -3), **script("story", "Toll"),
                                        **flecks("speck-puff", shape="circle", shape_size=[3, 3], offset=[0, -2.6], direction=270, spread=70, speed=1.5, lifetime=1.6, gravity=[0, -2], size=0.2, colors=DUST, max=90)}, x, y + 11.5))
+    if level.fell:
+        x, y = level.fell
+        out += [thing("bell-fallen", {**sprite("bell-great.png", 4.8, 5.2, 6, oy=2.3), **script("bellfell", "Fallen"),
+                                      **flecks("speck-puff", shape="box", shape_size=[4.4, 0.3], offset=[0, 0.2], direction=90, spread=150, speed=3.4, lifetime=1.2, gravity=[0, -3], size=0.34, size_end=0.1, colors=DUST, max=90)}, x, y),
+                thing("bell-lies", sprite("prop-fallen-bell.png", 6.2, 4.2, 1, tint=[1, 1, 1, 0]), x + 3.1, y + 2.04),
+                thing("bell-kept", {**sprite("halo.png", 5, 2.4, 2, unlit=True, tint=[1, 0.62, 0.28, 0]), **light(WARM, 0.5, 5), **flecks(glow=True, max=120, speed=6, lifetime=1.2, shape="box", shape_size=[3, 0.3], gravity=[0, 2])}, x, y + 0.2)]
     for x, y in level.goes_by:
         out += colossus.going_by(x, y)
     return out
@@ -1026,6 +1032,8 @@ def shut(level):
             wicks += 1
         if d["by"] == "bowls":
             by, key = 5, {"key": f"bowls_{level.number}"}
+        if d["by"] == "woken":
+            by, key, kind = 5, {"key": "woken"}, gates.DOOR if b > a else gates.LID
         if d["by"] == "light":
             by, key = 5, {"key": "fed_the_light"}
         if d["by"] == "places":
@@ -1044,8 +1052,11 @@ def shut(level):
             said = gates.SAID[gates.GRATE]
             for k, (at, way) in enumerate(((x, 1), (x + a, -1))):
                 out.append(thing(f"{name}-{k}", sprite("gate-grate.png", a / 2, 0.875, 2, ox=a / 4), at, y + b - 0.44, sx=way))
+        elif kind == gates.LID:  # hung by its left end, which is where it holds
+            said = gates.SAID["lid"]
+            out.append(thing(f"{name}-0", sprite("gate-lid.png", a, a * 24 / 64, 3, ox=a / 2, oy=a * 3 / 64), x, y + b / 2))
         elif kind == gates.DOOR:
-            said = gates.SAID["frozen"] if by > 10 else gates.SAID["bolt"] if d["by"] == "stove" else gates.SAID["bar"] if d["by"] == "hearth" else gates.SAID["keyhole"] if d.get("keyhole") else gates.SAID[d["by"]] if d["by"] in ("bowls", "light", "places") else gates.SAID["wick"] if key else ()
+            said = gates.SAID["yard"] if d["by"] == "woken" else gates.SAID["frozen"] if by > 10 else gates.SAID["bolt"] if d["by"] == "stove" else gates.SAID["bar"] if d["by"] == "hearth" else gates.SAID["keyhole"] if d.get("keyhole") else gates.SAID[d["by"]] if d["by"] in ("bowls", "light", "places") else gates.SAID["wick"] if key else ()
             out.append(thing(f"{name}-0", nine("gate-door", a, b, 2, ox=a / 2), x, y + b / 2))
             if d["by"] == "hearth":
                 out.append(thing(f"{name}-bar", sprite("gate-bar.png", 2.75, 0.75, 3), x + a / 2, y + b * 0.45))
@@ -1252,8 +1263,8 @@ def hud(level):
         picture("frost-edge", "frost-edge", 5, 2.02, layer=61, tint=[1, 1, 1, 0]),
         picture("hud-dark", "white", 6, 2.4, layer=120, tint=[0.008, 0.008, 0.028, 1]),
         picture("lantern", "hud-lantern", 0.075, 0.1, 0.09, -0.2, off=True, **left),
-        *(picture(f"lantern-back-{i}", "white", 0.1, 0.034, 0.19 + i * 0.108, -0.205, off=True, **left, tint=[0.03, 0.03, 0.1, 0.9]) for i in range(6)),
-        *(picture(f"lantern-bar-{i}", "white", 0.092, 0.024, 0.19 + i * 0.108, -0.205, layer=100, off=True, **left) for i in range(6)),
+        *(picture(f"lantern-back-{i}", "white", 0.1, 0.034, 0.19 + i % 6 * 0.108, -0.205 - i // 6 * 0.046, off=True, **left, tint=[0.03, 0.03, 0.1, 0.9]) for i in range(12)),
+        *(picture(f"lantern-bar-{i}", "white", 0.092, 0.024, 0.19 + i % 6 * 0.108, -0.205 - i // 6 * 0.046, layer=100, off=True, **left) for i in range(12)),
         picture("pieces-back", "heart-empty", 0.24, 0.24, 0, 0.62, off=True),
         picture("pieces", "heart", 0.24, 0.24, 0, 0.62, layer=100, off=True),
         words("hud-note", "", 0.062, 0, 0.8, EMBER_TEXT, off=True),

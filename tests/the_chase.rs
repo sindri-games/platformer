@@ -140,13 +140,7 @@ fn standing_still_costs_warmth_but_only_a_few_steps() {
 
 #[test]
 fn no_second_run_and_no_chase_for_an_old_save_or_a_recorded_walk() {
-    for flag in [
-        "escaped_dog",
-        "found_dash",
-        "warmed_dog",
-        "dog_loose",
-        "asleep",
-    ] {
+    for flag in ["escaped_dog", "woken", "warmed_dog", "dog_loose", "asleep"] {
         let mut run = mill(29.0);
         if flag == "asleep" {
             run.set_board("Small.asleep", 1.0);
@@ -173,7 +167,7 @@ fn the_fight_down_below_still_starts_tied() {
         },
     )
     .unwrap();
-    run.saved_before(&[("escaped_dog", Flag(true)), ("found_dash", Flag(true))]);
+    run.saved_before(&[("escaped_dog", Flag(true)), ("woken", Flag(true))]);
     run.wait(2.0);
     assert!(run.shared("fought") > 0.5 && run.board("Yard.riding") < 0.5);
     assert!(run.board("Yard.broken") < 0.5 && !run.flag("dog_loose"));

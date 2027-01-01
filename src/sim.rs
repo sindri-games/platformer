@@ -216,6 +216,8 @@ pub struct Found {
     pub fires: bool,
     /// Nor is this: the area's household hearths, and what they open to, were lit before.
     pub lit: bool,
+    /// The mountain has got up, and what it shook loose is open.
+    pub woken: bool,
     /// Nor these: the dog, the quilt, the stoker and the bridge were warmed.
     pub friends: bool,
 }
@@ -309,6 +311,9 @@ pub struct Level {
     /// Doors with a lamp on the inside, where only a flame gets to.
     #[serde(default)]
     pub within: Vec<Rect>,
+    /// What holds until the mountain has walked, and is shaken loose then.
+    #[serde(default)]
+    pub lids: Vec<Rect>,
     #[serde(default)]
     pub streams: Vec<Stream>,
     #[serde(default)]
@@ -658,6 +663,7 @@ impl Level {
             .chain(self.loose.iter().filter(|_| !s.under))
             .chain(self.old.iter().filter(|_| !s.found.great))
             .chain(self.within.iter().filter(|_| !s.found.wicks))
+            .chain(self.lids.iter().filter(|_| !s.found.woken))
             .chain(self.held_boxes(s))
     }
 

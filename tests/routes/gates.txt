@@ -1,17 +1,22 @@
 // What must not be reachable yet: `cargo run --bin solve -- gates`.
-// Before the dash.
-still from wick with flare: exit:lakebed
-mill from still with flare: 24,5
-lay from 70,36 with flare: exit:watch
-wick from 164,34 with flare: exit:undercroft
-frost from lay with flare: 100,21
-crossing from frost with flare: 8,6
+// Before the dash: up through the hole the bell came down by, and over the brook.
+bells from 96,14 with flare: 114,29
+bells from 108,8 with flare: 114,29
+bells from 155,24 with flare: exit:school
+// With it, and nothing else. Out of the foot of the tree there is no way round the great bell.
+bells from 129,8 with dash flare: exit:school
+// Before the mountain has walked: the lid on the well, and the gate of the yard.
+wick from school with dash flare: exit:undercroft
+wick from 164,34 with dash flare: exit:undercroft
+mill from still with dash flare: 24,5
+mill from still with dash flare: exit:works
+lay from 70,36 with dash flare: exit:watch
+crossing from frost with dash flare: exit:under
 road from keeper with flare: 252,2
 road from 168,24 with dash flare: 177,40
 road from 236,25 with dash flare: 228,40
 road from 184,12 with dash flare: 188,24
-lay from watch with flare: 20,36
-watch from mill with flare: 96,61
+watch from mill with dash flare: 96,61
 // Before the claws: down the well there is no way out but through the Quilt.
 undercroft from 24,8 with dash flare: exit:wick
 undercroft from wick with dash flare: 52,26
@@ -50,8 +55,6 @@ watch from 60,50 with dash claws spark coat blue flare: 80,50
 // Nor across from tree to tree, nor from the top of the far one.
 bells from 103,64 with dash claws spark coat blue flare: 132,60
 bells from 103,64 with dash claws spark coat blue flare: 135,65
-// The other half of the watch, on the first way down past it.
-watch from 120,58 with flare: 134,52
 // Old ice, for whoever has everything but the great flare; and the door of the furnace that is in the way of that.
 hollow from drip with dash claws spark coat flare: 63,33
 frost from lay with dash claws spark coat blue flare: 89,6
