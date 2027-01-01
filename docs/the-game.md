@@ -175,6 +175,12 @@ Then the next one is lit, and nobody has been there, but for two feet in the sno
 it is known what they are, and the hare comes by the bridge again, one of them stands and looks after it over the edge it has just climbed.
 Turned round to, there is nobody.
 
+Another has been by everywhere before the hare, and has gone to whatever was warm. In the Bell Wood it is long ago: there are
+hands up the tree, dried in, as far as the hut with the lantern in it, and they are too long, and too far apart. In the schoolhouse it
+has come out of the stove. In Hearthwick it has leant on every door that had a fire behind it, and gone down the baker's chimney with its head first; the hands go off a door
+when the fire behind it is lit. Then over the ice of Still Water, hands one after the other and no feet, and up the rocks. By now it is wet, and it runs.
+At the mill the tracks go in under the gate, and up to the dog, and none go on from there. Once the dog is well, all of it dries.
+
 They have other shapes, and none of them is about before the one in the dog; where they will be, there is a heap of snow until then, and some black. One is a pool, that slides in under whoever is warm, draws itself in, and comes up as spikes; it cannot get up even one
 step, and is soft when it has done that. One goes along the lamplighter's roof on its hands. It gets to be overhead, its head comes round, and it lets go;
 then it lies there flat, for a moment. And they get into others. At the far end of the Bell Wood it is a wolf, with black run down over it: it goes round,

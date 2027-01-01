@@ -7,6 +7,7 @@ grow. The tall one is the same, and is what all of them come from.
 
 import numpy as np
 
+from ink import drawn
 from pixels import blank, paste, rgb
 
 WIDE, TALL = 96, 96  # six tiles either way
@@ -112,16 +113,17 @@ def footprint():
 
 
 WET, SHINE = (38, 44, 74), (150, 168, 206)
+THIN = (88, 100, 148)  # where there is so little of it that it has to be seen on bark as well
 
 
-def wet(inside, seed):
+def wet(inside, seed, rim=WET):
     """What they leave: black, with a little light lying on it where it bulges."""
     image = blank(inside.shape[1], inside.shape[0])
     near = np.pad(inside, 1)
     up, left, right = near[:-2, 1:-1], near[1:-1, :-2], near[1:-1, 2:]
     image[inside] = (*DARK, 255)
     image[inside & (~left | ~right)] = (*DEEP, 255)
-    image[inside & ~up] = (*WET, 255)
+    image[inside & ~up] = (*rim, 255)
     rng = np.random.default_rng(seed)
     image[inside & ~up & (rng.random(inside.shape) < 0.3)] = (*SHINE, 255)
     return image
@@ -161,6 +163,69 @@ def drips(k, wide=32, tall=30, seed=5):
     return wet(inside, seed)
 
 
+HAND = (36, 52)
+
+
+def fingers(k=0):
+    """A hand laid flat against something, as it is seen from the side that is not there. What has touched is the heel of it,
+    the pad under each finger, and every joint by itself; and there is a joint more in each than there ought to be."""
+    limbs = [(-3.2, 15, 1.5, 13.5, 2.6, 3.4), (-3.8, 19.5, 3.8, 20.5, 2.3, 2.5), (-1, 16, 2, 19, 2.6, 2.6)]
+    for i, (sx, sy, way, long_) in enumerate(((-5.8, 15.5, 2.5, 4.3), (-4.8, 23.6, 1.9, 5.6), (-1.5, 24.9, 1.65, 6.4), (1.9, 24.8, 1.42, 6.1), (5, 23.2, 1.08, 5.0))):
+        x, y, to = sx, sy, way
+        for j, thick in enumerate((1.5, 1.35, 1.2, 1.05)[: 3 if i == 0 else 4]):
+            limbs.append((x, y, x + np.cos(to) * (long_ - 2.9), y + np.sin(to) * (long_ - 2.9), thick, thick * 0.85))
+            x, y = x + np.cos(to) * long_, y + np.sin(to) * long_
+            to += (0.1 if way > 1.6 else -0.1) + (0.12 * np.sin(k / PHASES * 2 * np.pi + i * 1.3) if j else 0)
+        # And what it has at the end of it has scratched.
+        limbs.append((x - np.cos(to) * 1.6, y - np.sin(to) * 1.6, x + np.cos(to) * 1.4, y + np.sin(to) * 1.4, 0.6, 0.5))
+    return limbs
+
+
+def hand_print(k, dry=False):
+    """Where it has leant on something: it still runs, or it has dried in."""
+    wide, tall = HAND
+    v, u = np.mgrid[0:tall, 0:wide]
+    x, y = u + 0.5 - wide / 2, tall - v - 0.5
+    inside = drawn(fingers(0 if dry else k), HAND)
+    for i, (at, top, long_) in enumerate(((-4.5, 13, 5), (-0.5, 12, 11), (3.5, 12, 7), (-4.9, 24, 2), (5, 23, 3))):
+        long_ *= 0.45 if dry else 0.82 + 0.18 * np.sin(k / PHASES * 2 * np.pi + i * 1.7)
+        end = top - long_
+        inside |= (np.abs(x - at) < 0.9) & (y > end) & (y < top)
+        inside |= np.hypot(x - at, y - end) < (0.6 if dry or i > 2 else 1.4)
+    return left_dry(inside, 6) if dry else wet(inside, 6, THIN)
+
+
+def left_dry(inside, seed):
+    """Long ago: it has sunk in and come off in places, and there is no light on it."""
+    image = blank(inside.shape[1], inside.shape[0])
+    near = np.pad(inside, 1)
+    edge = inside & ~(near[:-2, 1:-1] & near[2:, 1:-1] & near[1:-1, :-2] & near[1:-1, 2:])
+    image[inside] = (*DEEP, 255)
+    image[edge] = (*DARK, 255)
+    image[inside & ~near[:-2, 1:-1]] = (*THIN, 255)
+    gone = np.random.default_rng(seed).random(inside.shape)
+    image[inside & (gone < np.where(edge, 0.22, 0.1))] = 0
+    return image
+
+
+TRACKS = (96, 15)
+
+
+def tracks(k, dry=False):
+    """Over the ground, three of them to a stretch: hands, one after the other, going to the right, and nothing between them that could be a foot."""
+    wide, tall = TRACKS
+    v, u = np.mgrid[0:tall, 0:wide]
+    inside = np.zeros((tall, wide), bool)
+    for i, (at, low, way) in enumerate(((14, 5.5, 1), (46, 9.5, -1), (78, 6, 1))):
+        x, y = u + 0.5 - at, tall - v - 0.5 - low
+        for across, along, across1, along1, ra, rb in fingers(0 if dry else k + i * 2):
+            ax, ay, bx, by = (along - 27) * 0.74, across * 0.38 * way, (along1 - 27) * 0.74, across1 * 0.38 * way
+            dx, dy = bx - ax, by - ay
+            part = np.clip(((x - ax) * dx + (y - ay) * dy) / max(dx * dx + dy * dy, 1e-6), 0, 1)
+            inside |= np.hypot((x - ax - part * dx) * 0.95, (y - ay - part * dy) * 1.55) < (ra + (rb - ra) * part) * 0.82
+    return left_dry(inside, 7) if dry else wet(inside, 7 + k)
+
+
 def row(made):
     out = blank(sum(i.shape[1] for i in made), made[0].shape[0])
     x = 0
@@ -174,11 +239,13 @@ NAMES = ["stand-0", "stand-1", "stand-2", "draw-0", "draw-1", "reach-0", "reach-
 BIG_NAMES = ["loom-0", "loom-1", "bow-0", "bow-1", "blow-0", "hurt-0"]
 
 
-BLACK = {"pool": pool, "drips": drips, "lamp": lambda k: drips(k, 24, 34, 9)}
+BLACK = {"hand": hand_print, "tracks": tracks, "pool": pool, "drips": drips, "lamp": lambda k: drips(k, 24, 34, 9)}
+
+DRIES = ("hand", "tracks")  # those that are somewhere it was a long time ago as well
 
 
 def pictures():
     small = [standing(-1.5, 1), standing(0, 2), standing(1.5, 3), drawing(0, 4), drawing(4, 5), reaching(41, 6), reaching(46, 7), bent(0, 8), bent(3, 9), falling(10)]
     big = [looming(-2, 11), looming(2, 12), bowing(0, 0, 13), bowing(-3, 1, 14), bowing(-6, 4, 15), looming(9, 16)]
     return {"footprint": footprint(), "over-the-edge": over_the_edge()}, {"forgotten": (row(small), NAMES), "forgotten-tall": (row(big), BIG_NAMES), "forgotten-arm": (row([arm(0, 17), arm(4, 18)]), ["over-0", "down-0"]),
-           **{f"black-{kind}": (row([make(k) for k in range(PHASES)]), [f"still-{k}" for k in range(PHASES)]) for kind, make in BLACK.items()}}
+           **{f"black-{kind}": (row([make(k) for k in range(PHASES)] + ([make(0, dry=True)] if kind in DRIES else [])), [f"still-{k}" for k in range(PHASES)] + (["dry"] if kind in DRIES else [])) for kind, make in BLACK.items()}}

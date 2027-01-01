@@ -11070,6 +11070,2925 @@
    }
   },
   {
+   "id": "black-0",
+   "name": "black-0",
+   "transform_3d": {
+    "position": [
+     27.0,
+     4.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/black-tracks.png#still-0",
+     "size": [
+      6,
+      0.9375
+     ],
+     "offset": [
+      0.0,
+      -0.3
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "still": {
+       "frames": [
+        "still-0",
+        "still-1",
+        "still-2",
+        "still-3",
+        "still-4",
+        "still-5"
+       ],
+       "seconds_per_frame": 0.22,
+       "looping": true
+      },
+      "dry": {
+       "frames": [
+        "dry"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "still",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "frames": [
+      "at-0",
+      "at-1",
+      "at-2",
+      "at-3",
+      "at-4",
+      "at-5",
+      "at-6"
+     ],
+     "size_spread": 0.45,
+     "turbulence": 0.6,
+     "turbulence_scale": 1.6,
+     "playing": false,
+     "texture": "textures/speck-cloud.png",
+     "rate": 0,
+     "max": 30,
+     "lifetime": 1.05,
+     "lifetime_spread": 0.4,
+     "speed": 2.4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      0.75
+     ],
+     "drag": 2.2,
+     "size": 0.6,
+     "size_end": 0.81,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "glow": true
+    },
+    "sindri.script": {
+     "source": "scripts/black.decay",
+     "script": "Black",
+     "properties": {
+      "tall": 0,
+      "wet": 0.6,
+      "until": "",
+      "on": "",
+      "dries": true
+     }
+    }
+   }
+  },
+  {
+   "id": "black-1",
+   "name": "black-1",
+   "transform_3d": {
+    "position": [
+     33.6,
+     4.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/black-tracks.png#still-0",
+     "size": [
+      6,
+      0.9375
+     ],
+     "offset": [
+      0.0,
+      -0.3
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "still": {
+       "frames": [
+        "still-0",
+        "still-1",
+        "still-2",
+        "still-3",
+        "still-4",
+        "still-5"
+       ],
+       "seconds_per_frame": 0.22,
+       "looping": true
+      },
+      "dry": {
+       "frames": [
+        "dry"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "still",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "frames": [
+      "at-0",
+      "at-1",
+      "at-2",
+      "at-3",
+      "at-4",
+      "at-5",
+      "at-6"
+     ],
+     "size_spread": 0.45,
+     "turbulence": 0.6,
+     "turbulence_scale": 1.6,
+     "playing": false,
+     "texture": "textures/speck-cloud.png",
+     "rate": 0,
+     "max": 30,
+     "lifetime": 1.05,
+     "lifetime_spread": 0.4,
+     "speed": 2.4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      0.75
+     ],
+     "drag": 2.2,
+     "size": 0.6,
+     "size_end": 0.81,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "glow": true
+    },
+    "sindri.script": {
+     "source": "scripts/black.decay",
+     "script": "Black",
+     "properties": {
+      "tall": 0,
+      "wet": 0.6,
+      "until": "",
+      "on": "",
+      "dries": true
+     }
+    }
+   }
+  },
+  {
+   "id": "black-2",
+   "name": "black-2",
+   "transform_3d": {
+    "position": [
+     45.0,
+     4.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/black-tracks.png#still-0",
+     "size": [
+      6,
+      0.9375
+     ],
+     "offset": [
+      0.0,
+      -0.3
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "still": {
+       "frames": [
+        "still-0",
+        "still-1",
+        "still-2",
+        "still-3",
+        "still-4",
+        "still-5"
+       ],
+       "seconds_per_frame": 0.22,
+       "looping": true
+      },
+      "dry": {
+       "frames": [
+        "dry"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "still",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "frames": [
+      "at-0",
+      "at-1",
+      "at-2",
+      "at-3",
+      "at-4",
+      "at-5",
+      "at-6"
+     ],
+     "size_spread": 0.45,
+     "turbulence": 0.6,
+     "turbulence_scale": 1.6,
+     "playing": false,
+     "texture": "textures/speck-cloud.png",
+     "rate": 0,
+     "max": 30,
+     "lifetime": 1.05,
+     "lifetime_spread": 0.4,
+     "speed": 2.4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      0.75
+     ],
+     "drag": 2.2,
+     "size": 0.6,
+     "size_end": 0.81,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "glow": true
+    },
+    "sindri.script": {
+     "source": "scripts/black.decay",
+     "script": "Black",
+     "properties": {
+      "tall": 0,
+      "wet": 0.6,
+      "until": "",
+      "on": "",
+      "dries": true
+     }
+    }
+   }
+  },
+  {
+   "id": "black-3",
+   "name": "black-3",
+   "transform_3d": {
+    "position": [
+     51.4,
+     4.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/black-tracks.png#still-0",
+     "size": [
+      6,
+      0.9375
+     ],
+     "offset": [
+      0.0,
+      -0.3
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "still": {
+       "frames": [
+        "still-0",
+        "still-1",
+        "still-2",
+        "still-3",
+        "still-4",
+        "still-5"
+       ],
+       "seconds_per_frame": 0.22,
+       "looping": true
+      },
+      "dry": {
+       "frames": [
+        "dry"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "still",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "frames": [
+      "at-0",
+      "at-1",
+      "at-2",
+      "at-3",
+      "at-4",
+      "at-5",
+      "at-6"
+     ],
+     "size_spread": 0.45,
+     "turbulence": 0.6,
+     "turbulence_scale": 1.6,
+     "playing": false,
+     "texture": "textures/speck-cloud.png",
+     "rate": 0,
+     "max": 30,
+     "lifetime": 1.05,
+     "lifetime_spread": 0.4,
+     "speed": 2.4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      0.75
+     ],
+     "drag": 2.2,
+     "size": 0.6,
+     "size_end": 0.81,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "glow": true
+    },
+    "sindri.script": {
+     "source": "scripts/black.decay",
+     "script": "Black",
+     "properties": {
+      "tall": 0,
+      "wet": 0.6,
+      "until": "",
+      "on": "",
+      "dries": true
+     }
+    }
+   }
+  },
+  {
+   "id": "black-4",
+   "name": "black-4",
+   "transform_3d": {
+    "position": [
+     65.0,
+     4.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/black-tracks.png#still-0",
+     "size": [
+      6,
+      0.9375
+     ],
+     "offset": [
+      0.0,
+      -0.3
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "still": {
+       "frames": [
+        "still-0",
+        "still-1",
+        "still-2",
+        "still-3",
+        "still-4",
+        "still-5"
+       ],
+       "seconds_per_frame": 0.22,
+       "looping": true
+      },
+      "dry": {
+       "frames": [
+        "dry"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "still",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "frames": [
+      "at-0",
+      "at-1",
+      "at-2",
+      "at-3",
+      "at-4",
+      "at-5",
+      "at-6"
+     ],
+     "size_spread": 0.45,
+     "turbulence": 0.6,
+     "turbulence_scale": 1.6,
+     "playing": false,
+     "texture": "textures/speck-cloud.png",
+     "rate": 0,
+     "max": 30,
+     "lifetime": 1.05,
+     "lifetime_spread": 0.4,
+     "speed": 2.4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      0.75
+     ],
+     "drag": 2.2,
+     "size": 0.6,
+     "size_end": 0.81,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "glow": true
+    },
+    "sindri.script": {
+     "source": "scripts/black.decay",
+     "script": "Black",
+     "properties": {
+      "tall": 0,
+      "wet": 0.6,
+      "until": "",
+      "on": "",
+      "dries": true
+     }
+    }
+   }
+  },
+  {
+   "id": "black-5",
+   "name": "black-5",
+   "transform_3d": {
+    "position": [
+     71.6,
+     4.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/black-tracks.png#still-0",
+     "size": [
+      6,
+      0.9375
+     ],
+     "offset": [
+      0.0,
+      -0.3
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "still": {
+       "frames": [
+        "still-0",
+        "still-1",
+        "still-2",
+        "still-3",
+        "still-4",
+        "still-5"
+       ],
+       "seconds_per_frame": 0.22,
+       "looping": true
+      },
+      "dry": {
+       "frames": [
+        "dry"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "still",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "frames": [
+      "at-0",
+      "at-1",
+      "at-2",
+      "at-3",
+      "at-4",
+      "at-5",
+      "at-6"
+     ],
+     "size_spread": 0.45,
+     "turbulence": 0.6,
+     "turbulence_scale": 1.6,
+     "playing": false,
+     "texture": "textures/speck-cloud.png",
+     "rate": 0,
+     "max": 30,
+     "lifetime": 1.05,
+     "lifetime_spread": 0.4,
+     "speed": 2.4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      0.75
+     ],
+     "drag": 2.2,
+     "size": 0.6,
+     "size_end": 0.81,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "glow": true
+    },
+    "sindri.script": {
+     "source": "scripts/black.decay",
+     "script": "Black",
+     "properties": {
+      "tall": 0,
+      "wet": 0.6,
+      "until": "",
+      "on": "",
+      "dries": true
+     }
+    }
+   }
+  },
+  {
+   "id": "black-6",
+   "name": "black-6",
+   "transform_3d": {
+    "position": [
+     92.0,
+     4.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/black-tracks.png#still-0",
+     "size": [
+      6,
+      0.9375
+     ],
+     "offset": [
+      0.0,
+      -0.3
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "still": {
+       "frames": [
+        "still-0",
+        "still-1",
+        "still-2",
+        "still-3",
+        "still-4",
+        "still-5"
+       ],
+       "seconds_per_frame": 0.22,
+       "looping": true
+      },
+      "dry": {
+       "frames": [
+        "dry"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "still",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "frames": [
+      "at-0",
+      "at-1",
+      "at-2",
+      "at-3",
+      "at-4",
+      "at-5",
+      "at-6"
+     ],
+     "size_spread": 0.45,
+     "turbulence": 0.6,
+     "turbulence_scale": 1.6,
+     "playing": false,
+     "texture": "textures/speck-cloud.png",
+     "rate": 0,
+     "max": 30,
+     "lifetime": 1.05,
+     "lifetime_spread": 0.4,
+     "speed": 2.4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      0.75
+     ],
+     "drag": 2.2,
+     "size": 0.6,
+     "size_end": 0.81,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "glow": true
+    },
+    "sindri.script": {
+     "source": "scripts/black.decay",
+     "script": "Black",
+     "properties": {
+      "tall": 0,
+      "wet": 0.6,
+      "until": "",
+      "on": "",
+      "dries": true
+     }
+    }
+   }
+  },
+  {
+   "id": "black-7",
+   "name": "black-7",
+   "transform_3d": {
+    "position": [
+     98.6,
+     4.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/black-tracks.png#still-0",
+     "size": [
+      6,
+      0.9375
+     ],
+     "offset": [
+      0.0,
+      -0.3
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "still": {
+       "frames": [
+        "still-0",
+        "still-1",
+        "still-2",
+        "still-3",
+        "still-4",
+        "still-5"
+       ],
+       "seconds_per_frame": 0.22,
+       "looping": true
+      },
+      "dry": {
+       "frames": [
+        "dry"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "still",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "frames": [
+      "at-0",
+      "at-1",
+      "at-2",
+      "at-3",
+      "at-4",
+      "at-5",
+      "at-6"
+     ],
+     "size_spread": 0.45,
+     "turbulence": 0.6,
+     "turbulence_scale": 1.6,
+     "playing": false,
+     "texture": "textures/speck-cloud.png",
+     "rate": 0,
+     "max": 30,
+     "lifetime": 1.05,
+     "lifetime_spread": 0.4,
+     "speed": 2.4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      0.75
+     ],
+     "drag": 2.2,
+     "size": 0.6,
+     "size_end": 0.81,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "glow": true
+    },
+    "sindri.script": {
+     "source": "scripts/black.decay",
+     "script": "Black",
+     "properties": {
+      "tall": 0,
+      "wet": 0.6,
+      "until": "",
+      "on": "",
+      "dries": true
+     }
+    }
+   }
+  },
+  {
+   "id": "black-8",
+   "name": "black-8",
+   "transform_3d": {
+    "position": [
+     112.4,
+     4.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/black-tracks.png#still-0",
+     "size": [
+      6,
+      0.9375
+     ],
+     "offset": [
+      0.0,
+      -0.3
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "still": {
+       "frames": [
+        "still-0",
+        "still-1",
+        "still-2",
+        "still-3",
+        "still-4",
+        "still-5"
+       ],
+       "seconds_per_frame": 0.22,
+       "looping": true
+      },
+      "dry": {
+       "frames": [
+        "dry"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "still",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "frames": [
+      "at-0",
+      "at-1",
+      "at-2",
+      "at-3",
+      "at-4",
+      "at-5",
+      "at-6"
+     ],
+     "size_spread": 0.45,
+     "turbulence": 0.6,
+     "turbulence_scale": 1.6,
+     "playing": false,
+     "texture": "textures/speck-cloud.png",
+     "rate": 0,
+     "max": 30,
+     "lifetime": 1.05,
+     "lifetime_spread": 0.4,
+     "speed": 2.4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      0.75
+     ],
+     "drag": 2.2,
+     "size": 0.6,
+     "size_end": 0.81,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "glow": true
+    },
+    "sindri.script": {
+     "source": "scripts/black.decay",
+     "script": "Black",
+     "properties": {
+      "tall": 0,
+      "wet": 0.6,
+      "until": "",
+      "on": "",
+      "dries": true
+     }
+    }
+   }
+  },
+  {
+   "id": "black-9",
+   "name": "black-9",
+   "transform_3d": {
+    "position": [
+     119.0,
+     4.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/black-tracks.png#still-0",
+     "size": [
+      6,
+      0.9375
+     ],
+     "offset": [
+      0.0,
+      -0.3
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "still": {
+       "frames": [
+        "still-0",
+        "still-1",
+        "still-2",
+        "still-3",
+        "still-4",
+        "still-5"
+       ],
+       "seconds_per_frame": 0.22,
+       "looping": true
+      },
+      "dry": {
+       "frames": [
+        "dry"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "still",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "frames": [
+      "at-0",
+      "at-1",
+      "at-2",
+      "at-3",
+      "at-4",
+      "at-5",
+      "at-6"
+     ],
+     "size_spread": 0.45,
+     "turbulence": 0.6,
+     "turbulence_scale": 1.6,
+     "playing": false,
+     "texture": "textures/speck-cloud.png",
+     "rate": 0,
+     "max": 30,
+     "lifetime": 1.05,
+     "lifetime_spread": 0.4,
+     "speed": 2.4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      0.75
+     ],
+     "drag": 2.2,
+     "size": 0.6,
+     "size_end": 0.81,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "glow": true
+    },
+    "sindri.script": {
+     "source": "scripts/black.decay",
+     "script": "Black",
+     "properties": {
+      "tall": 0,
+      "wet": 0.6,
+      "until": "",
+      "on": "",
+      "dries": true
+     }
+    }
+   }
+  },
+  {
+   "id": "black-10",
+   "name": "black-10",
+   "transform_3d": {
+    "position": [
+     125.6,
+     4.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/black-tracks.png#still-0",
+     "size": [
+      6,
+      0.9375
+     ],
+     "offset": [
+      0.0,
+      -0.3
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "still": {
+       "frames": [
+        "still-0",
+        "still-1",
+        "still-2",
+        "still-3",
+        "still-4",
+        "still-5"
+       ],
+       "seconds_per_frame": 0.22,
+       "looping": true
+      },
+      "dry": {
+       "frames": [
+        "dry"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "still",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "frames": [
+      "at-0",
+      "at-1",
+      "at-2",
+      "at-3",
+      "at-4",
+      "at-5",
+      "at-6"
+     ],
+     "size_spread": 0.45,
+     "turbulence": 0.6,
+     "turbulence_scale": 1.6,
+     "playing": false,
+     "texture": "textures/speck-cloud.png",
+     "rate": 0,
+     "max": 30,
+     "lifetime": 1.05,
+     "lifetime_spread": 0.4,
+     "speed": 2.4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      0.75
+     ],
+     "drag": 2.2,
+     "size": 0.6,
+     "size_end": 0.81,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "glow": true
+    },
+    "sindri.script": {
+     "source": "scripts/black.decay",
+     "script": "Black",
+     "properties": {
+      "tall": 0,
+      "wet": 0.6,
+      "until": "",
+      "on": "",
+      "dries": true
+     }
+    }
+   }
+  },
+  {
+   "id": "black-11",
+   "name": "black-11",
+   "transform_3d": {
+    "position": [
+     133.2,
+     5.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     -0.052336,
+     0.99863
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/black-hand.png#still-0",
+     "size": [
+      2.25,
+      3.25
+     ],
+     "offset": [
+      0.0,
+      0
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "still": {
+       "frames": [
+        "still-0",
+        "still-1",
+        "still-2",
+        "still-3",
+        "still-4",
+        "still-5"
+       ],
+       "seconds_per_frame": 0.22,
+       "looping": true
+      },
+      "dry": {
+       "frames": [
+        "dry"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "still",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "frames": [
+      "at-0",
+      "at-1",
+      "at-2",
+      "at-3",
+      "at-4",
+      "at-5",
+      "at-6"
+     ],
+     "size_spread": 0.45,
+     "turbulence": 0.6,
+     "turbulence_scale": 1.6,
+     "playing": false,
+     "texture": "textures/speck-cloud.png",
+     "rate": 0,
+     "max": 30,
+     "lifetime": 1.05,
+     "lifetime_spread": 0.4,
+     "speed": 2.4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      0.75
+     ],
+     "drag": 2.2,
+     "size": 0.6,
+     "size_end": 0.81,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "glow": true
+    },
+    "sindri.script": {
+     "source": "scripts/black.decay",
+     "script": "Black",
+     "properties": {
+      "tall": 0,
+      "wet": 0.7,
+      "until": "",
+      "on": "",
+      "dries": true
+     }
+    }
+   }
+  },
+  {
+   "id": "black-12",
+   "name": "black-12",
+   "transform_3d": {
+    "position": [
+     135.4,
+     8.2,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0.087156,
+     0.996195
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/black-hand.png#still-0",
+     "size": [
+      2.25,
+      3.25
+     ],
+     "offset": [
+      0.0,
+      0
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "still": {
+       "frames": [
+        "still-0",
+        "still-1",
+        "still-2",
+        "still-3",
+        "still-4",
+        "still-5"
+       ],
+       "seconds_per_frame": 0.22,
+       "looping": true
+      },
+      "dry": {
+       "frames": [
+        "dry"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "still",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "frames": [
+      "at-0",
+      "at-1",
+      "at-2",
+      "at-3",
+      "at-4",
+      "at-5",
+      "at-6"
+     ],
+     "size_spread": 0.45,
+     "turbulence": 0.6,
+     "turbulence_scale": 1.6,
+     "playing": false,
+     "texture": "textures/speck-cloud.png",
+     "rate": 0,
+     "max": 30,
+     "lifetime": 1.05,
+     "lifetime_spread": 0.4,
+     "speed": 2.4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      0.75
+     ],
+     "drag": 2.2,
+     "size": 0.6,
+     "size_end": 0.81,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "glow": true
+    },
+    "sindri.script": {
+     "source": "scripts/black.decay",
+     "script": "Black",
+     "properties": {
+      "tall": 0,
+      "wet": 0.7,
+      "until": "",
+      "on": "",
+      "dries": true
+     }
+    }
+   }
+  },
+  {
+   "id": "black-13",
+   "name": "black-13",
+   "transform_3d": {
+    "position": [
+     137.0,
+     11.2,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     -0.104528,
+     0.994522
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/black-hand.png#still-0",
+     "size": [
+      2.25,
+      3.25
+     ],
+     "offset": [
+      0.0,
+      0
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "still": {
+       "frames": [
+        "still-0",
+        "still-1",
+        "still-2",
+        "still-3",
+        "still-4",
+        "still-5"
+       ],
+       "seconds_per_frame": 0.22,
+       "looping": true
+      },
+      "dry": {
+       "frames": [
+        "dry"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "still",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "frames": [
+      "at-0",
+      "at-1",
+      "at-2",
+      "at-3",
+      "at-4",
+      "at-5",
+      "at-6"
+     ],
+     "size_spread": 0.45,
+     "turbulence": 0.6,
+     "turbulence_scale": 1.6,
+     "playing": false,
+     "texture": "textures/speck-cloud.png",
+     "rate": 0,
+     "max": 30,
+     "lifetime": 1.05,
+     "lifetime_spread": 0.4,
+     "speed": 2.4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      0.75
+     ],
+     "drag": 2.2,
+     "size": 0.6,
+     "size_end": 0.81,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "glow": true
+    },
+    "sindri.script": {
+     "source": "scripts/black.decay",
+     "script": "Black",
+     "properties": {
+      "tall": 0,
+      "wet": 0.7,
+      "until": "",
+      "on": "",
+      "dries": true
+     }
+    }
+   }
+  },
+  {
+   "id": "black-14",
+   "name": "black-14",
+   "transform_3d": {
+    "position": [
+     144.2,
+     4.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/black-tracks.png#still-0",
+     "size": [
+      6,
+      0.9375
+     ],
+     "offset": [
+      0.0,
+      -0.3
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "still": {
+       "frames": [
+        "still-0",
+        "still-1",
+        "still-2",
+        "still-3",
+        "still-4",
+        "still-5"
+       ],
+       "seconds_per_frame": 0.22,
+       "looping": true
+      },
+      "dry": {
+       "frames": [
+        "dry"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "still",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "frames": [
+      "at-0",
+      "at-1",
+      "at-2",
+      "at-3",
+      "at-4",
+      "at-5",
+      "at-6"
+     ],
+     "size_spread": 0.45,
+     "turbulence": 0.6,
+     "turbulence_scale": 1.6,
+     "playing": false,
+     "texture": "textures/speck-cloud.png",
+     "rate": 0,
+     "max": 30,
+     "lifetime": 1.05,
+     "lifetime_spread": 0.4,
+     "speed": 2.4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      0.75
+     ],
+     "drag": 2.2,
+     "size": 0.6,
+     "size_end": 0.81,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "glow": true
+    },
+    "sindri.script": {
+     "source": "scripts/black.decay",
+     "script": "Black",
+     "properties": {
+      "tall": 0,
+      "wet": 0.7,
+      "until": "",
+      "on": "",
+      "dries": true
+     }
+    }
+   }
+  },
+  {
+   "id": "black-15",
+   "name": "black-15",
+   "transform_3d": {
+    "position": [
+     150.8,
+     4.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/black-tracks.png#still-0",
+     "size": [
+      6,
+      0.9375
+     ],
+     "offset": [
+      0.0,
+      -0.3
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "still": {
+       "frames": [
+        "still-0",
+        "still-1",
+        "still-2",
+        "still-3",
+        "still-4",
+        "still-5"
+       ],
+       "seconds_per_frame": 0.22,
+       "looping": true
+      },
+      "dry": {
+       "frames": [
+        "dry"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "still",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "frames": [
+      "at-0",
+      "at-1",
+      "at-2",
+      "at-3",
+      "at-4",
+      "at-5",
+      "at-6"
+     ],
+     "size_spread": 0.45,
+     "turbulence": 0.6,
+     "turbulence_scale": 1.6,
+     "playing": false,
+     "texture": "textures/speck-cloud.png",
+     "rate": 0,
+     "max": 30,
+     "lifetime": 1.05,
+     "lifetime_spread": 0.4,
+     "speed": 2.4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      0.75
+     ],
+     "drag": 2.2,
+     "size": 0.6,
+     "size_end": 0.81,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "glow": true
+    },
+    "sindri.script": {
+     "source": "scripts/black.decay",
+     "script": "Black",
+     "properties": {
+      "tall": 0,
+      "wet": 0.7,
+      "until": "",
+      "on": "",
+      "dries": true
+     }
+    }
+   }
+  },
+  {
+   "id": "black-16",
+   "name": "black-16",
+   "transform_3d": {
+    "position": [
+     159.6,
+     4.4,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     -0.087156,
+     0.996195
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/black-hand.png#still-0",
+     "size": [
+      2.25,
+      3.25
+     ],
+     "offset": [
+      0.0,
+      0
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "still": {
+       "frames": [
+        "still-0",
+        "still-1",
+        "still-2",
+        "still-3",
+        "still-4",
+        "still-5"
+       ],
+       "seconds_per_frame": 0.22,
+       "looping": true
+      },
+      "dry": {
+       "frames": [
+        "dry"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "still",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "frames": [
+      "at-0",
+      "at-1",
+      "at-2",
+      "at-3",
+      "at-4",
+      "at-5",
+      "at-6"
+     ],
+     "size_spread": 0.45,
+     "turbulence": 0.6,
+     "turbulence_scale": 1.6,
+     "playing": false,
+     "texture": "textures/speck-cloud.png",
+     "rate": 0,
+     "max": 30,
+     "lifetime": 1.05,
+     "lifetime_spread": 0.4,
+     "speed": 2.4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      0.75
+     ],
+     "drag": 2.2,
+     "size": 0.6,
+     "size_end": 0.81,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "glow": true
+    },
+    "sindri.script": {
+     "source": "scripts/black.decay",
+     "script": "Black",
+     "properties": {
+      "tall": 0,
+      "wet": 0.8,
+      "until": "",
+      "on": "",
+      "dries": true
+     }
+    }
+   }
+  },
+  {
+   "id": "black-17",
+   "name": "black-17",
+   "transform_3d": {
+    "position": [
+     164.8,
+     7.2,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0.069756,
+     0.997564
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/black-hand.png#still-0",
+     "size": [
+      2.25,
+      3.25
+     ],
+     "offset": [
+      0.0,
+      0
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "still": {
+       "frames": [
+        "still-0",
+        "still-1",
+        "still-2",
+        "still-3",
+        "still-4",
+        "still-5"
+       ],
+       "seconds_per_frame": 0.22,
+       "looping": true
+      },
+      "dry": {
+       "frames": [
+        "dry"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "still",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "frames": [
+      "at-0",
+      "at-1",
+      "at-2",
+      "at-3",
+      "at-4",
+      "at-5",
+      "at-6"
+     ],
+     "size_spread": 0.45,
+     "turbulence": 0.6,
+     "turbulence_scale": 1.6,
+     "playing": false,
+     "texture": "textures/speck-cloud.png",
+     "rate": 0,
+     "max": 30,
+     "lifetime": 1.05,
+     "lifetime_spread": 0.4,
+     "speed": 2.4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      0.75
+     ],
+     "drag": 2.2,
+     "size": 0.6,
+     "size_end": 0.81,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "glow": true
+    },
+    "sindri.script": {
+     "source": "scripts/black.decay",
+     "script": "Black",
+     "properties": {
+      "tall": 0,
+      "wet": 0.8,
+      "until": "",
+      "on": "",
+      "dries": true
+     }
+    }
+   }
+  },
+  {
+   "id": "black-18",
+   "name": "black-18",
+   "transform_3d": {
+    "position": [
+     172.8,
+     10.1,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     -0.069756,
+     0.997564
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/black-hand.png#still-0",
+     "size": [
+      2.25,
+      3.25
+     ],
+     "offset": [
+      0.0,
+      0
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "still": {
+       "frames": [
+        "still-0",
+        "still-1",
+        "still-2",
+        "still-3",
+        "still-4",
+        "still-5"
+       ],
+       "seconds_per_frame": 0.22,
+       "looping": true
+      },
+      "dry": {
+       "frames": [
+        "dry"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "still",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "frames": [
+      "at-0",
+      "at-1",
+      "at-2",
+      "at-3",
+      "at-4",
+      "at-5",
+      "at-6"
+     ],
+     "size_spread": 0.45,
+     "turbulence": 0.6,
+     "turbulence_scale": 1.6,
+     "playing": false,
+     "texture": "textures/speck-cloud.png",
+     "rate": 0,
+     "max": 30,
+     "lifetime": 1.05,
+     "lifetime_spread": 0.4,
+     "speed": 2.4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      0.75
+     ],
+     "drag": 2.2,
+     "size": 0.6,
+     "size_end": 0.81,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "glow": true
+    },
+    "sindri.script": {
+     "source": "scripts/black.decay",
+     "script": "Black",
+     "properties": {
+      "tall": 0,
+      "wet": 0.8,
+      "until": "",
+      "on": "",
+      "dries": true
+     }
+    }
+   }
+  },
+  {
+   "id": "black-19",
+   "name": "black-19",
+   "transform_3d": {
+    "position": [
+     180.6,
+     12.2,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0.052336,
+     0.99863
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/black-hand.png#still-0",
+     "size": [
+      2.25,
+      3.25
+     ],
+     "offset": [
+      0.0,
+      0
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "still": {
+       "frames": [
+        "still-0",
+        "still-1",
+        "still-2",
+        "still-3",
+        "still-4",
+        "still-5"
+       ],
+       "seconds_per_frame": 0.22,
+       "looping": true
+      },
+      "dry": {
+       "frames": [
+        "dry"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "still",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "frames": [
+      "at-0",
+      "at-1",
+      "at-2",
+      "at-3",
+      "at-4",
+      "at-5",
+      "at-6"
+     ],
+     "size_spread": 0.45,
+     "turbulence": 0.6,
+     "turbulence_scale": 1.6,
+     "playing": false,
+     "texture": "textures/speck-cloud.png",
+     "rate": 0,
+     "max": 30,
+     "lifetime": 1.05,
+     "lifetime_spread": 0.4,
+     "speed": 2.4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      0.75
+     ],
+     "drag": 2.2,
+     "size": 0.6,
+     "size_end": 0.81,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "glow": true
+    },
+    "sindri.script": {
+     "source": "scripts/black.decay",
+     "script": "Black",
+     "properties": {
+      "tall": 0,
+      "wet": 0.8,
+      "until": "",
+      "on": "",
+      "dries": true
+     }
+    }
+   }
+  },
+  {
+   "id": "black-20",
+   "name": "black-20",
+   "transform_3d": {
+    "position": [
+     185.0,
+     14.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/black-tracks.png#still-0",
+     "size": [
+      6,
+      0.9375
+     ],
+     "offset": [
+      0.0,
+      -0.3
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "still": {
+       "frames": [
+        "still-0",
+        "still-1",
+        "still-2",
+        "still-3",
+        "still-4",
+        "still-5"
+       ],
+       "seconds_per_frame": 0.22,
+       "looping": true
+      },
+      "dry": {
+       "frames": [
+        "dry"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "still",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "frames": [
+      "at-0",
+      "at-1",
+      "at-2",
+      "at-3",
+      "at-4",
+      "at-5",
+      "at-6"
+     ],
+     "size_spread": 0.45,
+     "turbulence": 0.6,
+     "turbulence_scale": 1.6,
+     "playing": false,
+     "texture": "textures/speck-cloud.png",
+     "rate": 0,
+     "max": 30,
+     "lifetime": 1.05,
+     "lifetime_spread": 0.4,
+     "speed": 2.4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      0.75
+     ],
+     "drag": 2.2,
+     "size": 0.6,
+     "size_end": 0.81,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "glow": true
+    },
+    "sindri.script": {
+     "source": "scripts/black.decay",
+     "script": "Black",
+     "properties": {
+      "tall": 0,
+      "wet": 0.8,
+      "until": "",
+      "on": "",
+      "dries": true
+     }
+    }
+   }
+  },
+  {
    "id": "bird-0",
    "name": "bird-0",
    "transform_3d": {

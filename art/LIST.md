@@ -95,9 +95,11 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | ash-22 | 28×352 | 4 × 1: fall-0 to 3 | frames | Cold Works | **by hand**  |
 | bear | 184×132 | 11 × 2: sleep-0 to 1, walk-0 to 3, rear-0, swipe-0 to 1, roar-0 to 1, reel-0, open-walk-0 to 3, open-rear-0, open-swipe-0 to 1, open-roar-0 to 1, open-reel-0 | frames | The Last Hearth |  |
 | belt | 64×10 | 4 × 1: go-0 to 3 | frames | Cold Works | **by hand**  |
-| black-drips | 32×30 | 6 × 1: still-0 to 5 | frames | Lamp Road, Hearthwick |  |
+| black-drips | 32×30 | 6 × 1: still-0 to 5 | frames | Lamp Road, Bell Wood, Hearthwick, Schoolhouse |  |
+| black-hand | 36×52 | 7 × 1: still-0 to 5, dry | frames | Icebound Mill, Bell Wood, Hearthwick, Still Water, 1 more |  |
 | black-lamp | 24×34 | 6 × 1: still-0 to 5 | frames | Lamp Road |  |
-| black-pool | 48×16 | 6 × 1: still-0 to 5 | frames | Lamp Road, Schoolhouse |  |
+| black-pool | 48×16 | 6 × 1: still-0 to 5 | frames | Lamp Road, Bell Wood, Schoolhouse |  |
+| black-tracks | 96×15 | 7 × 1: still-0 to 5, dry | frames | Icebound Mill, Hearthwick, Still Water |  |
 | blow | 80×80 | 25 × 1: small-0 to 4, big-0 to 4, last-0 to 4, cold-0 to 4, dull-0 to 4 | frames | every area |  |
 | blue-flame | 48×28 | 3 × 1: burn-0 to 2 | frames | every area | **by hand**  |
 | bolt | 16×22 | 2 × 1: dead, lit | frames | Schoolhouse |  |

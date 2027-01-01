@@ -29,8 +29,8 @@ Who it has got into is not always found out in the same way. From the least to t
 3. **It bursts open.** At half its life, and what comes out is arms, as many as it wants, and no face. The wolf, the stag and the bear.
 4. **Somebody pulls themselves out of it**, and stands there with what is left of it on. That is for the bosses, and for nobody else.
 
-**The one in the miller's dog comes first.** Before it there is only what they leave: black on a lamp, a pool on the ground, black down the
-back of an animal. Nobody in any shape of their own, and nothing that bursts open. Those that stand in a place the hare comes through before it
+**The one in the miller's dog comes first.** Before it there is only what they leave: black on a lamp, a pool on the ground, and hands, where
+it has been on its way there. They are nearer in time the nearer the mill is, and `wet=` in the levels says how near. Nobody in any shape of their own, and nothing that bursts open. Those that stand in a place the hare comes through before it
 wait for `met_husk`, and something of the winter stands there until then (`until_met_husk`).
 
 A new kind is built only when what it asks of the player is unlike all the others. It is told what it is about to do; it

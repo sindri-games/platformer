@@ -59,6 +59,7 @@ is to be fought in [enemies.md](enemies.md). Take a thing out of here once it is
 - Who comes along behind the hare on the Lamp Road is one of those nobody remembers. They
   only want to be where the light is. It is never said.
 - Where one of them has been there is black left, and nothing has black on it for no reason.
+- What was in the dog went from one warm thing to the next, and they had all been put out, and the dog was the last. It is never said.
 - The lamplighter and the ringer are each "he".
 
 ## Next

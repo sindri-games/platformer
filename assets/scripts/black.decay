@@ -1,17 +1,36 @@
 // What they leave behind, wherever one of those nobody remembers has been, or still is:
-// black, that is not quite still. It lies on the ground, and it runs down over things.
-// It does nothing to anybody. But nothing has it on it for no reason.
+// black, that is not quite still. It lies on the ground, and it runs down over things, and
+// where one has leant on something there is a hand. It does nothing to anybody. But nothing
+// has it on it for no reason: it is always something that was warm, or that it took to be.
+
+// From here on it is so long ago that it has dried in.
+const DRY: number = 0.35;
 
 script Black {
     // The lamp it has run down over, if it is one. It burns off once that is lit.
     @export let lamp: String = "";
+    // The door it is on, if it is one. It is gone when that is.
+    @export let on: String = "";
+    // What has to have been done for it to be gone for good.
+    @export let until: String = "";
     @export let tall: number = 1.0;
+    // How long ago it was, from nought, which is long, to one.
+    @export let wet: number = 1.0;
+    @export let dries: bool = false;
     var here: number = 1.0;
     var burnt: bool = false;
 
     fn start() {
         if this.lamp != "" && !Lamp.on(World.find(this.lamp)).fouled { this.here = 0.0; }
+        if is_over() { this.here = 0.0; }
+        // Since the dog was warmed there is nobody left who could have been by.
+        if this.dries && (this.wet < DRY || Save.flag("warmed_dog", false)) { Animation.play(this.entity, "dry"); }
         show();
+    }
+
+    fn is_over() -> bool {
+        if this.until != "" && Save.flag(this.until, false) { return true; }
+        return this.on != "" && Gate.on(World.find(this.on)).clear;
     }
 
     fn show() {
@@ -21,7 +40,7 @@ script Black {
 
     fn update(dt: number) {
         let p = this.transform.position;
-        var there: bool = !this.burnt;
+        var there: bool = !this.burnt && !is_over();
         if this.lamp != "" { there = Lamp.on(World.find(this.lamp)).fouled; } else if there && flared(p.x, p.y + 0.5, 1.2, 1.0) {
             this.burnt = true;
             there = false;
@@ -35,7 +54,7 @@ script Black {
         }
         // It feels that there is something warm by.
         let near = clamp(1.0 - abs(Run.x - p.x) / 5.0, 0.0, 1.0) * clamp(1.0 - abs(Run.y - p.y) / 4.0, 0.0, 1.0);
-        this.transform.scale.y = lerp(this.transform.scale.y, 1.0 + near * this.tall * 0.5, 1.0 - exp(-3.0 * dt));
+        this.transform.scale.y = lerp(this.transform.scale.y, 1.0 + near * this.tall * this.wet * 0.5, 1.0 - exp(-3.0 * dt));
         show();
     }
 }
