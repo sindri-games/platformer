@@ -346,6 +346,8 @@ fn the_shreds_gather_and_go_through_whoever_stands_there() {
         }
     }
     assert!(hurt(&run));
+    let [x, y] = at(&run, &shreds);
+    assert!((x - run.hare()[0]).hypot(y - run.hare()[1]) < 2.5);
     // A flare when they are near, and they are somewhere else; the third is the last.
     let mut run = there("school", 64.0, 46.0);
     let mut hits = 0;
@@ -465,16 +467,10 @@ fn the_stag_runs_till_the_wall_stops_it_and_that_is_when_to_get_at_it() {
                 jump: off.abs() < 4.6,
                 ..STILL
             },
-            "stuck" if off.abs() > 2.6 => Pad { x: to, ..STILL },
-            "stuck" | "reel" | "open-reel" => Pad {
-                x: to,
-                flare: steps % 24 < 2,
-                ..STILL
-            },
             // Those arms are to be let come down first: what is open is got at when it backs out.
             "open-stuck" if off.abs() < 4.5 => Pad { x: -to, ..STILL },
-            "open-walk" if off.abs() > 2.6 => Pad { x: to, ..STILL },
-            "open-walk" => Pad {
+            "stuck" | "open-walk" if off.abs() > 2.6 => Pad { x: to, ..STILL },
+            "stuck" | "open-walk" | "reel" | "open-reel" => Pad {
                 x: to,
                 flare: steps % 24 < 2,
                 ..STILL

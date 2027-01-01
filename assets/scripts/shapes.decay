@@ -120,6 +120,8 @@ script Shreds {
     var wide: number = 1.5;
     var from: Vec2 = Vec2(0.0, 0.0);
     var to: Vec2 = Vec2(0.0, 0.0);
+    // How far along whoever it is for is.
+    var there_at: number = 0.5;
     var cold: number = SHREDS_COLD;
     var by: number = -1.0;
 
@@ -158,7 +160,8 @@ script Shreds {
         } else if this.doing == "goes" {
             let u = min(1.0, t / 0.5);
             this.x = lerp(this.from.x, this.to.x, u);
-            this.y = lerp(this.from.y, this.to.y, u);
+            // Down, through there, and up again on the other side.
+            if u < this.there_at { this.y = lerp(this.from.y, this.to.y, u / this.there_at); } else { this.y = this.to.y + (u - this.there_at) / (1.0 - this.there_at) * 1.6; }
             if u >= 1.0 { begin("apart"); }
         } else if this.doing == "apart" {
             this.wide = lerp(this.wide, 1.9, min(1.0, dt * 5.0));
@@ -182,7 +185,8 @@ script Shreds {
         let dx = Run.x - this.x;
         let dy = Run.y - this.y;
         let far = max(0.5, sqrt(dx * dx + dy * dy));
-        this.to = Vec2(clamp(Run.x + dx / far * 3.4, this.home.x - this.range, this.home.x + this.range), max(Run.y + 0.5, Run.y + dy / far * 3.4));
+        this.to = Vec2(clamp(Run.x + sign(dx + 0.01) * 3.4, this.home.x - this.range, this.home.x + this.range), Run.y);
+        this.there_at = clamp(far / (far + 3.4), 0.2, 0.8);
         begin("goes");
     }
 
