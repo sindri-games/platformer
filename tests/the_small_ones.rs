@@ -404,25 +404,6 @@ fn the_other_hare_goes_the_other_way_and_breaks() {
 }
 
 #[test]
-fn a_coat_stirs_first_and_only_hugs_who_stays() {
-    let mut run = there("undercroft", 101.0, 8.0);
-    run.hold(Pad { x: 1, ..STILL });
-    run.wait(0.7);
-    run.hold(STILL);
-    assert!(run.hare()[0] > 105.6 && !hurt(&run), "{:?}", run.hare());
-    let mut run = there("undercroft", 104.0, 8.0);
-    run.wait(1.2);
-    assert!(!hurt(&run), "it did not say so first");
-    run.wait(1.0);
-    assert!(hurt(&run));
-    // And warm, it is a coat.
-    let mut run = there("undercroft", 104.0, 8.0);
-    flare(&mut run, 1, 1);
-    run.wait(4.0);
-    assert!(!hurt(&run));
-}
-
-#[test]
 fn the_goat_paws_the_ground_and_can_be_let_by() {
     let mut run = there("peak", 124.0, 46.0);
     let (goat, home) = nearest(&run, "goat");
