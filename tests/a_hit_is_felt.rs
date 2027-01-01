@@ -37,6 +37,15 @@ fn holds(run: &Run) -> bool {
     run.board("Blow.hold") > 0.0
 }
 
+/// Less cold than there is in one that has been hit once.
+fn half_warm(run: &mut Run, name: &str) {
+    let foe = run.find(name).expect("a frostling");
+    flare_a_frostling(run);
+    run.hold(PAD);
+    run.wait(0.6);
+    assert!(run.position(foe)[1] > 0.0, "one was enough");
+}
+
 /// Up to a frostling, facing it, and a flare as soon as it is near enough.
 fn flare_a_frostling(run: &mut Run) -> [f32; 2] {
     let foe = run.find("frostling-1").expect("a frostling");
@@ -64,6 +73,7 @@ fn flare_a_frostling(run: &mut Run) -> [f32; 2] {
 fn a_small_one_is_seen_to_be_hit_before_it_is_gone() {
     let mut run = in_the_mill(80.4, 16.0);
     let foe = run.find("frostling-1").expect("a frostling");
+    half_warm(&mut run, "frostling-1");
     flare_a_frostling(&mut run);
     assert!(holds(&run), "nothing stopped");
     assert!(run.position(foe)[1] > 0.0, "gone at once");

@@ -16,6 +16,10 @@ frost, lights lamps and braziers from a way off, and, aimed below at something,
 throws the hare back up. Ice only steams at it: that is
 for the dash, which goes straight through, and does nothing at all to what is alive.
 
+It can go up between two walls by jumping from one to the other. That is shown in the house it
+begins in, and not said: the hare as it was when it was very small does it there, over and over, until
+it has been done.
+
 Touching ice spikes, cold water or a foe costs warmth. Every three hearts is one
 more warmth.
 

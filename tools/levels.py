@@ -109,6 +109,7 @@ mountain has stood, each FROM TO Y, trodden down to ice.
                                             desk that is nobody's; and how high the bell is tied. Whoever is there sits at the desks
     class older X Y EVERY                   the first of the five seats of the three oldest, and how far apart they are
     strayed X Y TO                          where it stands looking for whoever went by, and which way it goes when nobody looks
+    leveret LEFT RIGHT FLOOR TOP            the hare when it was very small, going up between two walls, over and over
     snow_hare STEP X Y [waits=FLAG]         a small one that the snowman is making: at each of its steps in turn it is somewhere
                                             else, and does not go on from this one before FLAG
     foe KIND X Y [MORE] [found_X]            one of those that belong to a place, by its feet, from the start or once found_X
@@ -292,6 +293,7 @@ class Level:
     older: tuple = None
     strayed: list = field(default_factory=list)
     snow_hares: list = field(default_factory=list)
+    leverets: list = field(default_factory=list)
     quilt: dict = None
     stoker: dict = None
     hall: dict = field(default_factory=lambda: dict(belts=None, lift=[], tip=[], furnace=None, embers=[], ashfall=[]))
@@ -703,6 +705,8 @@ def standing(level, words):
         level.older = num(1, 2, 3)
     elif kind == "strayed":
         level.strayed.append(num(0, 1, 2))
+    elif kind == "leveret":
+        level.leverets.append(num(0, 1, 2, 3))
     elif kind == "snow_hare":
         level.snow_hares.append((*num(0, 1, 2), rest[3].split("=")[1] if len(rest) > 3 else ""))
     elif kind == "quilt":

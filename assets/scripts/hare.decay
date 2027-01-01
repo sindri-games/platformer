@@ -1223,6 +1223,16 @@ script Hare {
         queue_move();
     }
 
+    // A step back from what its flare has met, if it stands, and there is floor for it.
+    fn gives_ground(push: number) {
+        off_the_flare(0.0);
+        if Small.asleep || !Run.flaring || !this.grounded || this.dash_left > 0.0 { return; }
+        if !touches(this.solid, sign(push) * 0.8, -0.2, 0.0, 0.0) { return; }
+        this.vx = push;
+        publish();
+        queue_move();
+    }
+
     // Blown along. A dash goes through it.
     fn blown(speed: number) {
         if Run.out || Run.home || this.dash_left > 0.0 { return; }

@@ -114,14 +114,97 @@ fn a_heap_shakes_before_it_leaps_and_is_warmed_when_it_lands() {
         }
         hold(&mut run, 1, Pad { x: -1, ..STILL });
     }
+    let before = at(&run, &heap)[0];
     flare(&mut run, -1, 0);
-    run.wait(0.2);
+    run.wait(0.4);
+    // Thrown back, half of the cold off it, and no danger to anybody for a moment.
+    assert!(!gone(&run, &heap) && at(&run, &heap)[0] < before - 0.8);
+    assert!((thawed(&run, &heap) - 0.5).abs() < 0.01 && !hurt(&run));
+    // And then it is off again, at whoever did it.
+    up_to_and_flare(&mut run, &heap);
+    run.wait(0.3);
     assert!(
         gone(&run, &heap),
         "{:?} and {:?}",
         at(&run, &heap),
         run.hare()
     );
+}
+
+/// How much of the cold is off it, as it is drawn.
+fn thawed(run: &Run, name: &str) -> f64 {
+    let foe = run.world.get(run.find(name).expect(name)).unwrap();
+    let sprite = &foe.components["sindri.sprite"];
+    sprite["shader_params"][0].as_f64().unwrap()
+}
+
+/// Goes at it until it is near enough, and flares once.
+fn up_to_and_flare(run: &mut Run, name: &str) {
+    for _ in 0..240 {
+        let off = at(run, name)[0] - run.hare()[0];
+        let way = if off < 0.0 { -1 } else { 1 };
+        if off.abs() < 1.9 {
+            flare(run, way, 0);
+            return;
+        }
+        hold(run, 1, Pad { x: way, ..STILL });
+    }
+    panic!("never near {name}");
+}
+
+#[test]
+fn a_frostling_takes_two_and_a_kindled_flare_is_no_slower() {
+    for kindled in [false, true] {
+        let mut run = Run::open_area("mill", [80.4, 16.43, 0.0, 0.0], FOUND).unwrap();
+        run.saved_before(&[("kindled_flare", SaveValue::Flag(kindled))]);
+        run.wait(0.1);
+        let (foe, _) = nearest(&run, "frostling");
+        up_to_and_flare(&mut run, &foe);
+        run.wait(0.15);
+        let off = if kindled { 0.75 } else { 0.5 };
+        assert!((thawed(&run, &foe) - off).abs() < 0.01, "{kindled}");
+        // One flare is one hit, for as long as it burns; and it was pushed.
+        let back = (at(&run, &foe)[0] - run.hare()[0]).abs();
+        assert!(back > 2.0 && !gone(&run, &foe), "{back}");
+        run.wait(0.3);
+        up_to_and_flare(&mut run, &foe);
+        run.wait(0.3);
+        assert!(gone(&run, &foe) && !hurt(&run));
+    }
+}
+
+#[test]
+fn a_frostling_is_a_way_over_and_not_gone_for_being_landed_on() {
+    let mut run = there("mill", 80.4, 16.0);
+    let (foe, _) = nearest(&run, "frostling");
+    let mut bounced = 0;
+    let mut was: f64 = 0.0;
+    for _ in 0..400 {
+        // Over it, whichever way it goes, and down.
+        let off = at(&run, &foe)[0] - run.hare()[0];
+        let x = if off.abs() < 0.15 {
+            0
+        } else {
+            i8::from(off > 0.0) * 2 - 1
+        };
+        run.hold(Pad {
+            x,
+            jump: run.shared("vy") > 0.0 || run.shared("grounded") > 0.5,
+            ..STILL
+        });
+        run.advance();
+        let thawed = thawed(&run, &foe);
+        if thawed > was {
+            bounced += 1;
+            assert!((thawed - was - 0.25).abs() < 0.01, "{thawed}");
+            assert!(run.shared("vy") > 5.0);
+            was = thawed;
+        }
+        if bounced == 2 {
+            break;
+        }
+    }
+    assert!(bounced == 2 && !gone(&run, &foe) && !hurt(&run), "{bounced}");
 }
 
 #[test]

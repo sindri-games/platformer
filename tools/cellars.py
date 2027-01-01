@@ -1529,6 +1529,28 @@ def carried_on(image, hard):
     return out
 
 
+def put_up_since(image, hard):
+    """A wall that is not in the picture yet, out of what is: for each tile of it, and each that it changes the edge of,
+    the nearest in the picture that has room on the same sides."""
+    now = hard[::TILE, ::TILE]
+    was = (image[..., 3] > 0).reshape(now.shape[0], TILE, now.shape[1], TILE).any(axis=(1, 3))
+    if (now == was).all():
+        return image
+    round_it = [(a, b) for a in (-1, 0, 1) for b in (-1, 0, 1) if a or b]
+    sides = lambda there: np.stack([np.pad(there, 1, mode="edge")[1 + a : 1 + a + there.shape[0], 1 + b : 1 + b + there.shape[1]] for a, b in round_it])  # noqa: E731
+    before, after = sides(was), sides(now)
+    out = image.copy()
+    rows, cols = np.nonzero(was)
+    whole = (rows % (was.shape[0] - 1) > 0) & (cols % (was.shape[1] - 1) > 0)  # of the others it is not seen what is beside them
+    rows, cols = rows[whole], cols[whole]
+    for r, c in zip(*np.nonzero(now & (~was | (before != after).any(axis=0)))):
+        # That it is open right beside or over it matters most, and then the corners.
+        off = [sum((4 if a == 0 or b == 0 else 1) for k, (a, b) in enumerate(round_it) if before[k, i, j] != after[k, r, c]) * 1000 + abs(i - r) + abs(j - c) for i, j in zip(rows, cols)]
+        i, j = rows[int(np.argmin(off))], cols[int(np.argmin(off))]
+        out[r * TILE : (r + 1) * TILE, c * TILE : (c + 1) * TILE] = image[i * TILE : (i + 1) * TILE, j * TILE : (j + 1) * TILE]
+    return out
+
+
 def fits(name, mine, level, room, part):
     """One by hand, if it is as large as it has to be, and solid where the room is."""
     x, y, w, h = extent(room, part)
@@ -1536,6 +1558,7 @@ def fits(name, mine, level, room, part):
     if part == "back":
         return mine
     hard = mask(level, (x, y, w, h))
+    mine = put_up_since(mine, hard)
     assert not (mine[..., 3] > 0)[~hard].mean() > 0.01, f"art/rooms/{name}.png has something where one can be"
     assert (mine[..., 3] > 0)[hard & (reach(~hard, 8) < 8)].mean() > 0.97, f"art/rooms/{name}.png has holes along its edges"
     return carried_on(mine, hard)

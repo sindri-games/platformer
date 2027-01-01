@@ -116,7 +116,8 @@ fn a_foe_that_is_warmed_gives_some_back() {
         run.advance();
     }
     assert!(run.position(heap)[1] < 0.0, "it was never warmed");
-    assert!(is(&run, "fire", 2.0), "{}", run.shared("fire"));
+    // A little for each hit, and a little more for the one that lets it out.
+    assert!(is(&run, "fire", 3.0), "{}", run.shared("fire"));
 }
 
 /// Over the ember on the stair at the Crossing, on the way down past it.
@@ -267,12 +268,16 @@ fn an_ember_warms_a_foe_and_nothing_comes_back() {
             off(*a).total_cmp(&off(*b))
         })
         .expect("a heap");
-    let way = i8::from(run.position(heap)[0] > 74.0) * 2 - 1;
-    run.hold(Pad { x: way, ..STILL });
-    run.advance();
-    run.hold(STILL);
-    run.advance();
-    for _ in 0..3 {
+    for _ in 0..4 {
+        if run.position(heap)[1] < 0.0 {
+            break;
+        }
+        // It comes back at whoever threw it, and over them.
+        let way = i8::from(run.position(heap)[0] > run.hare()[0]) * 2 - 1;
+        run.hold(Pad { x: way, ..STILL });
+        run.advance();
+        run.hold(STILL);
+        run.advance();
         tap(&mut run);
         run.wait(1.2);
     }
