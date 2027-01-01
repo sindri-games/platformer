@@ -204,14 +204,18 @@ shared fn chosen(name: String) -> bool {
 script Button {
     fn update(dt: number) {
         let on = Ui.is_hovered(this.entity) || Ui.is_focused(this.entity);
-        var tint: Color = Color(0.045, 0.045, 0.16, 0.96);
-        if on { tint = Color(0.85, 0.15, 0.04, 1.0); }
+        var tint: Color = Color(0.11, 0.20, 0.40, 1.0);
+        if on { tint = Color(1.45, 0.32, 0.045, 1.0); }
+        if Ui.is_held(this.entity) || Ui.is_pressed(this.entity) {
+            tint = Color(0.73, 0.13, 0.035, 1.0);
+        }
         this.ui_image.tint = tint;
     }
 }
 
 script Title {
     var sure: bool = false;
+    var aspect: number = 0.0;
 
     fn start() {
         join_saves();
@@ -225,16 +229,40 @@ script Title {
         World.set_active(World.find("new"), going);
         World.set_active(World.find("new-label"), going);
         if going { Ui.set_text(World.find("play-label"), "CONTINUE"); }
-        no_mountain();
+        if !going {
+            World.find("quit").transform.position.y = -0.40;
+            World.find("quit-label").transform.position.y = -0.40;
+        }
+        if Save.flag("reduced_motion", false) {
+            World.set_active(World.find("weather"), false);
+            Animation.stop(World.find("page-hare"));
+        }
+    }
+
+    fn column(name: String, x: number) {
+        World.find(name).transform.position.x = x;
+        World.find(name + "-label").transform.position.x = x;
+    }
+
+    fn layout() {
+        this.aspect = Viewport.aspect;
+        // Keep the valley clear on the right. Centre the column in portrait.
+        let x = max(-0.68, min(0.0, 0.89 - Viewport.aspect));
+        let wide = min(1.62, Viewport.aspect * 1.86);
+        World.find("logo").transform.scale = Vec3(wide, wide * 50.0 / 307.0, 1.0);
+        World.find("logo").transform.position.x = x;
+        World.find("tagline").transform.position.x = x;
         World.set_active(World.find("tagline"), Viewport.aspect >= 1.0);
         World.set_active(World.find("tagline-tall"), Viewport.aspect < 1.0);
+        column("play", x);
+        column("settings", x);
+        column("new", x);
+        column("quit", x);
     }
 
     fn update(dt: number) {
         frame_page();
-        // All of the name, on a phone held upright too.
-        let wide = min(1.62, Viewport.aspect * 1.86);
-        World.find("logo").transform.scale = Vec3(wide, wide * 0.1445, 1.0);
+        if this.aspect != Viewport.aspect { layout(); }
         if Touch.count > 0.0 { Run.touch = true; }
         if asks_for_the_workshop(dt) {
             Workshop.from_pause = false;
