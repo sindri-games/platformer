@@ -5,7 +5,7 @@ Today's songs are placeholders, made by `tools/story_sounds.py`. A finished trac
 the place of the file named after it, in `assets/audio/`, its name goes into `RECORDED`
 in `story_sounds.py`, so that the placeholder is never written over it, and it gets its ✅ here.
 
-**Done so far:** 6 of 32, marked ✅ below. 1 is in the trailer and 2 through 6 are in the game.
+**Done so far:** 7 of 32, marked ✅ below. 1 is in the trailer and 2 through 7 are in the game.
 3 is to be made again, with a tune of its own; the one there is plays until then.
 
 ## Before the first one
@@ -134,7 +134,7 @@ Replaces `story-wood`.
 
 > Instrumental ambient. A frozen forest full of hanging bells. An original motif of three bell notes, high, low, middle, and a deeper bell that answers it from far away, old and slightly out of tune. Deep, soft bowed double bass drones. Mysterious, still, enchanted, slightly uneasy. Long echoes. No drums, no build-up, no ending. Very slow, minor key.
 
-### 7. Hearthwick, cold
+### 7. Hearthwick, cold ✅
 Replaces `story-wick`. Also Still Water and outside the school.
 *Its tune:* a dance from when there were people here, and the one who played it has stopped halfway.
 
