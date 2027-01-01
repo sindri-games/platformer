@@ -31,7 +31,7 @@ hold the lantern, and a bar of it goes for one warmth. An ember thrown from it, 
 that is found, costs a bar as well, and goes a long way: far enough to light what no
 flare can get near, and there are baskets still tied up over fire bowls to be let go.
 A great flare costs two bars and burns all round, and is the only thing that opens
-old ice, which is blue all through. Three flasks of lamp oil are hidden in the
+old ice, which is blue all through. Eight flasks of lamp oil are hidden in the
 world, and each is a bar more for the lantern to hold. Every fire rested at
 fills it, a flare that warms something gives a little back, and there are embers
 still alight in the snow, a few to a place, that are back after a rest. Going out
@@ -77,7 +77,7 @@ to the room; what a flare has warmed can be stood on, and threads burn through.
 There is one that nobody has to meet. Beside the lamp road stands what three
 children made while the grown ones talked about the cart. It only moves when it
 is not looked at, and the first time that is all there is to it: it comes along
-behind. But whoever comes back that way with the dash is not let go again. It
+behind. But whoever comes back that way once the mountain has walked is not let go again. It
 gets behind them; then it makes some company, and there are only two ways to
 look; and then it takes them back, and the next flare cracks it.
 
@@ -259,6 +259,19 @@ still counts a moment after the edge, and is remembered if pressed a moment
 before landing; the hare rounds corners it only just clips; falls are softer at
 the top of a held jump; and a spent dash comes back with the ground,
 or with a wall once the hare has claws.
+
+The dash is in the Bell Wood. A bell that was too heavy for its rope came down inside the
+ringer's tree, broke what there was to climb by, and landed over the fire at the foot of it.
+Ice has closed the hole it made. Whoever comes in drops down onto it, and it bears a hare, as
+all the bells do; but then it goes over, and there is what it kept. There is no way out of
+there but the new one. After that there is a brook, a little too wide to jump.
+
+What the dash would open too soon is shut for a reason, and the mountain opens it: when it
+gets up and walks, the lid on Hearthwick's well falls in, and the gate of the miller's yard
+gives way. What belongs to the way back is about from then on as well: the owls, the cats, the
+crows that are not crows, and the snowman. The ember to throw is in First Frost, under the
+roots.
+
 `tests/the_hare_handles_well.rs` measures these.
 
 ## How it lies

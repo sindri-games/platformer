@@ -33,7 +33,7 @@ fn every_visit_goes_as_planned_and_between_them_they_find_everything() {
                         .chain((0..16).map(|k| format!("keep_{k}")))
                         .chain([1, 2, 3, 4, 6, 7].map(|h| format!("fire_{h}")))
                         .chain(
-                            ["dash", "claws", "spark", "coat", "great", "burrow"]
+                            ["dash", "claws", "spark", "coat", "throw", "great", "burrow"]
                                 .map(|g| format!("found_{g}")),
                         )
                         .chain([0, 1].map(|o| format!("oil_{area}_{o}")))
@@ -52,9 +52,9 @@ fn every_visit_goes_as_planned_and_between_them_they_find_everything() {
         assert_eq!(count("heart_"), 66, "{kept:?}");
         // The seven, and the last.
         assert_eq!(count("hearth_"), 8, "{kept:?}");
-        assert_eq!(count("found_"), 6, "{kept:?}");
+        assert_eq!(count("found_"), 7, "{kept:?}");
         assert_eq!(count("keep_"), 16, "{kept:?}");
-        assert_eq!(count("oil_"), 7, "{kept:?}");
+        assert_eq!(count("oil_"), 8, "{kept:?}");
         // Hearthwick's, the stove under it, and the furnace of the works.
         assert_eq!(count("fire_"), 6, "{kept:?}");
     });

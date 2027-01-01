@@ -13,7 +13,7 @@ import numpy as np
 from pixels import blank, ellipse, line, outline, put, ramp, rect, rgb
 from stoker import IRON
 
-HATCH, GRATE, DOOR, STONE = range(4)
+HATCH, GRATE, DOOR, STONE, LID = range(5)
 BY = ["fires", "hearth", "seven", "stove"]
 TIMBER = ramp("2a1720", "43242a", "5f3632", "7c4b3c", "9a6549")
 RUST = ramp("3a1f26", "5e3230", "8a4c38")
@@ -26,6 +26,8 @@ ROCK = ramp("1b2140", "272f58", "38426f", "4d5a88", "6d7ca6")
 SAID = {
     HATCH: ("THE NEEDLE IS AT NOTHING.", "THE FURNACE MUST BE OUT."),
     GRATE: ("THE NEEDLE IS AT NOTHING.", "THE STOVE MUST BE OUT."),
+    "lid": ("NAILED DOWN, AND STONES ON IT.", "SO THAT NOBODY WOULD FALL IN.", "", ""),
+    "yard": ("SHUT WELL, SO THAT IT STAYS IN.", "", "", ""),
     "damper": ("SHUT, FOR THE NIGHT.", "THE LAMP BY IT HAS GONE OUT."),
     "light": ("ICE, FROM THE SEA SIDE.", "", "", ""),
     "places": ("FOUR HAVE TO COME HOME FIRST.", "", "", ""),
@@ -105,6 +107,24 @@ def bar():
     for x in (8, 32):
         rect(image, x, 1, 4, 10, iron[3])
         rect(image, x, 1, 4, 1, iron[5])
+    return outline(image, TIMBER[0])
+
+
+def lid():
+    """Over a well: planks the long way, two across them, and what was put on top to hold it."""
+    image, iron = blank(64, 24), IRON["cold"]
+    for k in range(3):
+        rect(image, 0, 8 + k * 5, 64, 5, TIMBER[3 - k])
+        rect(image, 0, 12 + k * 5, 64, 1, TIMBER[0])
+    for x in (7, 50):
+        rect(image, x, 8, 7, 16, TIMBER[2])
+        rect(image, x, 8, 1, 16, TIMBER[4])
+        for y in (11, 19):
+            put(image, x + 3, y, iron[5])
+    for x, y, a, b, tone in ((20, 5, 6, 4, 2), (31, 4, 7, 5, 1), (42, 6, 5, 3, 2)):
+        ellipse(image, x, y, a, b, ROCK[tone])
+        ellipse(image, x - 1, y - 1, a - 2, b - 2, ROCK[tone + 1])
+        rect(image, x - a + 2, y - b, 2 * a - 3, 2, rgb("dbe7f8"))
     return outline(image, TIMBER[0])
 
 
@@ -255,4 +275,4 @@ def cracked(kind, wide, tall):
 
 
 def pictures():
-    return {"gate-hatch": hatch(), "gate-grate": grate(), "gate-door": door(), "gate-bar": bar(), "gauge": gauge(), "gate-stone": stone()}
+    return {"gate-hatch": hatch(), "gate-grate": grate(), "gate-door": door(), "gate-bar": bar(), "gauge": gauge(), "gate-stone": stone(), "gate-lid": lid()}

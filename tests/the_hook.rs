@@ -28,6 +28,7 @@ const HOOKED: Found = Found {
     fires: false,
     lit: false,
     friends: false,
+    woken: false,
 };
 
 /// What is held at every step: which way, and whether jump and the hook are.

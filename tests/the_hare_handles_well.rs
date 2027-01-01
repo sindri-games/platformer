@@ -35,6 +35,7 @@ fn all() -> Found {
         fires: true,
         lit: true,
         friends: false,
+        woken: false,
     }
 }
 

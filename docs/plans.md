@@ -22,6 +22,9 @@ is to be fought in [enemies.md](enemies.md). Take a thing out of here once it is
 - A boss is an experience: unlike the others, fair, hard, told by how it stands. It
   must be plain when a part of it is done, and when all of it is. It is warmed, never
   killed. Simple drawings until it plays right; the good ones after that.
+- A boss does not stand about and wait to be fought. It is busy with something, or it cannot
+  get away, or it was asleep, or something the hare did set it off, or it comes after the
+  hare. Which of them it is can be seen before the fight begins. The same goes for the small ones.
 - Attacks must be seen to hit.
 - No money and no shop. Old saves need not be kept working.
 - The mountain's eyes stay as they are.

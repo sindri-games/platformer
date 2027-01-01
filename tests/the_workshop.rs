@@ -62,9 +62,9 @@ fn five_quick_taps_on_the_name_and_no_fewer() {
 /// Where each leaves the hare, how many gifts it has there and how many hearts.
 const STARTS: [(&str, usize, usize); 24] = [
     ("road", 0, 1),
-    ("bells", 0, 1),
-    ("bells", 0, 1),
-    ("watch", 0, 6),
+    ("bells", 1, 1),
+    ("bells", 1, 1),
+    ("watch", 1, 6),
     ("mill", 1, 6),
     ("undercroft", 1, 6),
     ("road", 1, 6),
@@ -117,7 +117,9 @@ fn starts(range: std::ops::Range<usize>) {
             found.burrow,
         ];
         for (n, can) in can.into_iter().enumerate() {
-            assert_eq!(can, n < gifts, "{i}: {n}");
+            // The throw is come by on the way round, once the mountain has walked.
+            let too = n == 7 && i >= 4;
+            assert_eq!(can, n < gifts || too, "{i}: {n}");
         }
         // Hearts there are, and as many as it says.
         let there = AREAS
@@ -214,11 +216,11 @@ fn from_the_pause_screen_it_gives_and_takes_and_nothing_hurts() {
         assert_eq!(run.scene(), "gorge.scene");
     };
     pause(&mut run);
-    run.press("gift-5");
+    run.press("gift-3");
     run.press("gift-0");
     run.press("safe");
     back(&mut run);
-    assert!(run.found().throw && !run.found().dash);
+    assert!(run.found().coat && !run.found().dash);
     // Out on the bridge, which minds.
     let warmth = run.shared("warmth");
     for _ in 0..60 * 60 {

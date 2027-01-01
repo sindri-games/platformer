@@ -20,6 +20,7 @@ const ALL: Found = Found {
     fires: false,
     lit: false,
     friends: false,
+    woken: false,
 };
 const SEVEN: [&str; 7] = [
     "hearth_2",

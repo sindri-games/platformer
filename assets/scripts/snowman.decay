@@ -245,7 +245,7 @@ script Snowman {
         if Run.out || !in_the_yard() && (Run.x < this.left - 9.0 || Run.x > this.right + 9.0 || abs(Run.y - this.floor_y) > 8.0) { return; }
         if looked_at(this.x) { return; }
         // Somebody came back.
-        if met && Run.can_dash && Run.can_flare && Run.grounded && Run.x > this.left + 4.0 && Run.x < this.right - 3.0 && abs(Run.x - this.x) < 9.0 {
+        if met && Save.flag("woken", false) && Run.can_dash && Run.can_flare && Run.grounded && Run.x > this.left + 4.0 && Run.x < this.right - 3.0 && abs(Run.x - this.x) < 9.0 {
             wakes();
             return;
         }
@@ -888,7 +888,7 @@ script Strayed {
     var crunched: number = 0.0;
 
     fn start() {
-        this.here = Save.flag("found_dash", false) && !Save.flag("warmed_snowman", false) && !Save.flag("called", false);
+        this.here = Save.flag("woken", false) && !Save.flag("warmed_snowman", false) && !Save.flag("called", false);
         if !this.here { this.transform.position.y -= 400.0; }
     }
 

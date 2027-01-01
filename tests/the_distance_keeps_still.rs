@@ -98,6 +98,7 @@ fn what_comes_in_from_beyond_is_what_is_there() {
         fires: true,
         lit: true,
         friends: true,
+        woken: true,
     };
     // From, where, which of its borders; to, and which of its.
     for (from, at, i, to, j) in [

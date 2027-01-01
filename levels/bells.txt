@@ -45,27 +45,27 @@ at: 472,638
 |||||||                                             %%%%%%                                         %%%                 %%%                     %%%%%
 |||||||                                                                                            %%%                 %%%
 |||||||                                        ---                                                 %%%                 %%%
-|||||||                                                                                            %%%%%%%%%%    %%%%%%%%%
-||||||                                                                                             %%%%%%%%%%    %%%%%%%%%                            ---
+|||||||                                                                                            %%%%%%%%%%====%%%%%%%%%
+||||||                                                                                             %%%%%%%%%%====%%%%%%%%%                            ---
 ||||                                                                                               %%%%%%%%%      %%%%%%%%
                                                                                                    %%%%%%%          %%%%%%
                                                                                                    %%%%%              %%%%                                 B
                                    %%%%%                                                           %%%%%              %%%%                            ##########
                                                                                                    %%%%%              %%%%                            ##########
-                              ---                                                                  %%%%%           %%%%%%%                            ##################################
-                                                                                                   %%%%                %%%                            ######################################################
-##################  B                                                                              %%%%                %%%                        --- ######################################################
+                              ---                                                                  %%%%%           %%%%%%%                            ######################wwwwwwwwww##
+                                                                                                   %%%%                %%%                            ######################wwwwwwwwww######################
+##################  B                                                                              %%%%                %%%                            ######################################################
 ######################   ###                                                                       %%%%                %%%                            ####           #######################################
 ######################   ###                                                                       %%%%      ----      %%%                            ##               #####################################
-#############    ###     ###                                                                                           %%%                      ---                     ####################################
+#############    ###     ###                                                                                           %%%                                              ####################################
 ##########               ###                                                                                           %%%                                              ####################################
 #########                ###                                                                                          %%%%                                              ####################################
-#########           ---- ###                                                                  %%%%%%%%%%%%  ----      %%%%                        ----########:::::#########################################
+#########           ---- ###                                                                  %%%%%%%%%%%%            %%%%                            ########:::::#########################################
 ########                 ###                                                                       %%%               %%%%%                            ########:::::#########################################
 ########  *              ###                                                                       %%%               %%%%%                     *      ########:::::#########################################
 ########                 ###                                                                       %%%           ----  ===                ########    ########:::::#########################################
 ########       ###       ###                                                                       %%%                 ===                ########    ########:::::#########################################
-############################                                                                      %%%% *  ^^^^^^       ===%               ########    ########:::::#########################################
+############################                                                                      %%%%                 ===%        *      ########    ########:::::#########################################
 ############################                                                                      %%%%%%%%%%%%%%%%%%%%%%%%%%######################    ########:::::#########################################
 ############################                                                                     %%%%%%%%%%%%%%%%%%%%%%%%%########################    ########:::::#########################################
 ############################wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww%%%%%%%%%%%%%%%%%%%%%%%%%########################wwww########:::::#########################################
@@ -115,7 +115,6 @@ scenery cold-lantern 68.9 39.45
 scenery snapped-ladder 53 27.1
 scenery walkway-remains 70.5 32
 scenery stump 12 20
-scenery stump 176 22
 shade child-shush 25 19 1
 shade listen 72.4 38 1
 shade tie-bell 55 32 1
@@ -123,8 +122,8 @@ shade ringer 107.4 46 1
 shade shush 164 22 1
 shade look-up 169 22 1
 shade child-stand 171 22 1
-shade look-up 176 22 -1
-shade shush 181 22 1
+shade look-up 166 22 1
+shade shush 183 22 -1
 shade couple 191 21 1
 keepsake 41 37 tongue
 sign 43.5 29.5 none THE BELLS WILL BEAR A HARE
@@ -134,15 +133,15 @@ view 156 20 48 20 16
 exit left 20 26 road
 exit right 21 27 school
 bird 15 20
-bird 173.5 22
-bird 178 22
+bird 167.5 22
+bird 170 22
 meets snowfield road 26
 meets village school 26
 scenery fence 199.5 21
-foe owl 71 44.6 13 found_dash
+foe owl 71 44.6 13 woken
 foe owl 104 53 13
-foe owl 163 28 12 found_dash
-foe owl 190 27 12 found_dash
+foe owl 163 28 12 woken
+foe owl 190 27 12 woken
 // it was all they had learned to listen for, and by now it is only a wolf that somebody has got into
 foe wolf 193 21 185.4 199.4
 // for whoever stops to look
@@ -200,17 +199,20 @@ chamber 102 8 17 19 13 ropes
 chamber 102 27 17 18 13 ringer
 look 116.4 22 EVERY ROPE IN THE WOOD/COMES IN HERE,|SO THAT ONE MAN COULD ANSWER/FOR ALL OF THEM.
 look 104 33 HE SLEPT UNDER IT./HE SAID YOU STOP HEARING IT.|HE SAID THAT WAS/WHAT FRIGHTENED HIM.
-look 114.6 8 THEY ASKED THE TREE FIRST./IT IS CUT INTO THE DOOR.
+look 117.4 8 THEY ASKED THE TREE FIRST./IT IS CUT INTO THE DOOR.
 scenery ropes-0 105 17.6
 scenery ropes-1 106 35.6
 scenery cot 103.8 33
 scenery stool 113.6 29
 scenery stove 106.6 29
 scenery lamps-hung 113 42.8
-// its foot
-look 129.4 8 THIS ONE WAS TOO HEAVY/FOR ITS BOUGH.|IT RANG ONCE.
+// what fell down in there, and what it came down over
+bellfell 108.5 8
+gift 108 8 dash
+sign 104 9.2 dash THROUGH THE ICE
+look 103 8 THIS ONE WAS TOO HEAVY/FOR ITS ROPE.|IT RANG ONCE.
+// its foot, and a wall to come back to
 foe heap 137 8 3
-scenery fallen-bell 131 8
 scenery stump 125 8
 // where the owls were fed
 room 143 46 11 7

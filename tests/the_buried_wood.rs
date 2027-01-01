@@ -29,6 +29,7 @@ const DIGS: Found = Found {
     fires: false,
     lit: false,
     friends: false,
+    woken: false,
 };
 
 struct Both {

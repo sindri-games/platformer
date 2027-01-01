@@ -92,10 +92,11 @@ mountain has stood, each FROM TO Y, trodden down to ice.
     bell X Y NOTE                           a hanging bell that throws whatever lands on it
     chime X Y NOTE                          a small one, that rings in passing
     toll X Y                                the great bell, and what answers it
+    bellfell X Y                            a bell that came down in a tree, over a fire, and has kept it: by the middle of its rim
     goesby X Y                              where the hare is, and the ground there, when what answered it goes over
     fire X Y HOUSE                          a household's hearth, to be lit
     door X Y WIDTH HEIGHT BY                a gate that opens when the `fires` of the village are lit, or its
-                                            `hearth`, or all `seven` great ones, or all `places` under the mountain are whole, or the area's `stove`, or a `wick`, or for `house1` that
+                                            `hearth`, or all `seven` great ones, or all `places` under the mountain are whole, or the area's `stove`, or a `wick`, or the mountain has `woken`, or for `house1` that
                                             household's fire, which its door was frozen for the want of; what
                                             it is made of, and why it opens, is in tools/gates.py. One with a `keyhole` lets a flame by
     bars X Y WIDTH HEIGHT KIND              iron that never opens, and that a dash goes through once it is only flame: a `grate`, across a way or
@@ -278,6 +279,7 @@ class Level:
     chimes: list = field(default_factory=list)
     tolls: list = field(default_factory=list)
     goes_by: list = field(default_factory=list)
+    fell: tuple | None = None
     fires: list = field(default_factory=list)
     doors: list = field(default_factory=list)
     bars: list = field(default_factory=list)
@@ -671,6 +673,8 @@ def standing(level, words):
         level.chimes.append(dict(x=float(rest[0]), y=float(rest[1]), note=int(rest[2])))
     elif kind == "toll":
         level.tolls.append(num(0, 1))
+    elif kind == "bellfell":
+        level.fell = num(0, 1)
     elif kind == "goesby":
         level.goes_by.append(num(0, 1))
     elif kind == "fire":
@@ -774,7 +778,7 @@ def standing(level, words):
     elif kind == "storm":
         level.storms.append(num(0, 1, 2, 3))
     elif kind == "foe":
-        level.small.append(dict(kind=rest[0], at=num(1, 2), more=[float(n) for n in rest[3:] if n[0] != "f"], after=rest[-1] if rest[-1][0] == "f" else ""))
+        level.small.append(dict(kind=rest[0], at=num(1, 2), more=[float(n) for n in rest[3:] if not n[0].isalpha()], after=rest[-1] if rest[-1][0].isalpha() else ""))
     elif kind == "howl":
         level.howls.append(num(0, 1, 2, 3, 4))
     elif kind == "guide":
@@ -896,6 +900,6 @@ def for_the_solver(level):
         slabs=level.slabs, springs=level.springs[len(level.bells):], **({"bells": [(b["x"], b["y"]) for b in level.bells]} if level.bells else {}), coals=level.coals, hooks=[(x, y) for x, y, _ in level.swings], mended=level.mended, foes=level.foes, lamps=level.moth_lamps, draughts=level.draughts, breaths=level.breaths,
         exits=[dict(side=e["side"], low=e["low"], high=e["high"], to=e["to"], arrive=arrival(level, e)) for e in level.exits],
         gifts=[(g["x"], g["y"]) for g in level.gifts] + [(k["x"], k["y"] + 0.5) for k in level.keepsakes] + [(x, y + 0.5) for x, y in level.oils],
-        fires=[(f["x"], f["y"]) for f in level.fires], doors=[(d["box"], 2 + int(d["by"][5:]) if d["by"].startswith("house") else ["fires", "hearth", "seven"].index("fires" if d["by"] == "stove" else d["by"])) for d in level.doors if d["by"] not in ("wick", "bowls", "light", "places")],
-        within=[d["box"] for d in level.doors if d["by"] in ("wick", "bowls", "light", "places")], bars=[b["box"] for b in level.bars], old=[o["box"] for o in level.old], sighs=level.sighs, streams=level.streams, dreams=[dict(zip(("from", "to", "speed"), d)) for d in level.dreams], quilted=level.quilted, stoked=[(x - w / 2, y, w, h) for x, y, w, h in level.stoked],
+        fires=[(f["x"], f["y"]) for f in level.fires], doors=[(d["box"], 2 + int(d["by"][5:]) if d["by"].startswith("house") else ["fires", "hearth", "seven"].index("fires" if d["by"] == "stove" else d["by"])) for d in level.doors if d["by"] not in ("wick", "bowls", "light", "places", "woken")],
+        lids=[d["box"] for d in level.doors if d["by"] == "woken"], within=[d["box"] for d in level.doors if d["by"] in ("wick", "bowls", "light", "places")], bars=[b["box"] for b in level.bars], old=[o["box"] for o in level.old], sighs=level.sighs, streams=level.streams, dreams=[dict(zip(("from", "to", "speed"), d)) for d in level.dreams], quilted=level.quilted, stoked=[(x - w / 2, y, w, h) for x, y, w, h in level.stoked],
     )

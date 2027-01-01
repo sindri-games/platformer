@@ -20,6 +20,7 @@ const FOUND: Found = Found {
     fires: false,
     lit: false,
     friends: false,
+    woken: false,
 };
 const STILL: Pad = Pad {
     x: 0,
@@ -265,10 +266,10 @@ fn the_shadow_under_the_ice_comes_up_where_somebody_stands() {
     assert!(!hurt(&run), "{out}");
 }
 
-/// Somewhere found after the dash, so that those who wait for that are about.
+/// Somewhere after the mountain has walked, so that those who wait for that are about.
 fn later(area: &str, x: f64, floor: f64) -> Run {
     let mut run = Run::open_area(area, [x, floor + 0.43, 0.0, 0.0], FOUND).unwrap();
-    run.saved_before(&[("found_dash", SaveValue::Flag(true))]);
+    run.saved_before(&[("woken", SaveValue::Flag(true))]);
     run.wait(0.1);
     run
 }
@@ -333,7 +334,7 @@ fn the_owl_goes_for_where_it_heard_somebody() {
     let mut flew = false;
     for step in 0..60 * 8 {
         run.hold(Pad {
-            x: if step / 70 % 2 == 0 { 1 } else { -1 },
+            x: if step / 70 % 2 == 0 { -1 } else { 1 },
             ..STILL
         });
         run.advance();

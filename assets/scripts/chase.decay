@@ -31,8 +31,8 @@ script Haul {
     fn pursue(dt: number) {
         if this.doing == "below" {
             // Only the climb from Still Water, or a restart at the top fire.
-            if Small.asleep || Run.can_dash || Run.out || Run.y < 8.0 || (Run.x > 12.0 && Run.y < DECK) || Run.x > 90.0 { return; }
-            if Save.flag("escaped_dog", false) || Save.flag("found_dash", false) || Save.flag("warmed_dog", false) || Save.flag("dog_loose", false) { return; }
+            if Small.asleep || Run.out || Run.y < 8.0 || (Run.x > 12.0 && Run.y < DECK) || Run.x > 90.0 { return; }
+            if Save.flag("escaped_dog", false) || Save.flag("woken", false) || Save.flag("warmed_dog", false) || Save.flag("dog_loose", false) { return; }
             begin("lift");
             Yard.riding = true;
             Yard.deck = this.floor_y;

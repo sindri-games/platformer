@@ -21,6 +21,7 @@ const FOUND: Found = Found {
     fires: false,
     lit: false,
     friends: false,
+    woken: false,
 };
 const STILL: Pad = Pad {
     x: 0,
@@ -379,10 +380,10 @@ fn the_shreds_gather_and_go_through_whoever_stands_there() {
     assert!(hits >= 3);
 }
 
-/// On the Long Watch, where there are no crows before the dash has been found.
+/// On the Long Watch, where there are no crows before the mountain has walked.
 fn up_there() -> Run {
     let mut run = Run::open_area("watch", [70.5, 96.43, 0.0, 0.0], FOUND).unwrap();
-    run.saved_before(&[("found_dash", SaveValue::Flag(true))]);
+    run.saved_before(&[("woken", SaveValue::Flag(true))]);
     run.wait(0.1);
     run
 }

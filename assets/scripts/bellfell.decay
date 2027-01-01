@@ -1,0 +1,85 @@
+// The bell that was too heavy for its rope. It came down through the ringer's
+// tree, and over the fire he had at the foot of it; and it has kept the snow and
+// the wind off that ever since. It bears a hare, as all the bells do, once: then
+// it goes over, and there is what it kept.
+const STANDS: number = 2.3;
+// How long it takes to make up its mind, and to lie down.
+const ROCKS: number = 0.35;
+const TIPS: number = 0.75;
+
+script Fallen {
+    var since: number = -1.0;
+    var at_x: number = 0.0;
+    var at_y: number = 0.0;
+
+    fn start() {
+        this.at_x = this.transform.position.x;
+        this.at_y = this.transform.position.y;
+        if Save.flag("found_dash", false) { this.since = 60.0; }
+        show();
+    }
+
+    fn update(dt: number) {
+        if this.since < 0.0 {
+            kept().sunk = 0.06;
+            // What is under it can be seen to be warm, from far up.
+            let under = World.find("bell-kept");
+            under.light2d.intensity = 0.9 + sin(Run.clock * 2.3) * 0.25;
+            under.sprite.tint.a = 0.42 + sin(Run.clock * 2.3) * 0.12;
+            if Run.out || !hare_within(this.at_x, this.at_y + STANDS - 0.1, 1.9, STANDS) { return; }
+            goes_over();
+            return;
+        }
+        if this.since >= 60.0 { return; }
+        let before = this.since;
+        this.since += dt;
+        if before < ROCKS + TIPS && this.since >= ROCKS + TIPS {
+            Run.shake = max(Run.shake, 0.7);
+            Audio.play("audio/whump.wav", 0.7);
+            Audio.play("audio/bell-0.wav", 0.5);
+            Effects.emit(this.entity, 70.0);
+            this.since = 60.0;
+            kept().sunk = 0.0;
+        }
+        show();
+    }
+
+    // Nobody gets at it before the bell is off it.
+    fn kept() -> Gift { return Gift.on(World.find("gift-0")); }
+
+    // Whoever comes down on it is thrown, and it is heard all over the wood.
+    fn goes_over() {
+        this.since = 0.0;
+        Audio.play("audio/great-bell.wav", 0.7);
+        Run.shake = max(Run.shake, 0.45);
+        Effects.emit(this.entity, 20.0);
+        Effects.emit(World.find("bell-kept"), 60.0);
+        if Run.vy <= 0.5 && Run.y > this.at_y + 1.6 { Hare.on(World.find("hare")).thrown(13.0, 13.0); }
+    }
+
+    fn show() {
+        let lies = World.find("bell-lies");
+        let under = World.find("bell-kept");
+        if this.since >= 60.0 {
+            this.sprite.tint.a = 0.0;
+            lies.sprite.tint.a = 1.0;
+            under.light2d.intensity = 1.5;
+            under.sprite.tint.a = 0.5;
+            return;
+        }
+        if this.since < 0.0 { return; }
+        // To the one side first, and then over the other edge of its rim.
+        var turned: number = sin(min(1.0, this.since / ROCKS) * PI) * 0.13;
+        if this.since > ROCKS {
+            let u = min(1.0, (this.since - ROCKS) / TIPS);
+            turned = -1.08 * u * u;
+        }
+        var edge: number = 2.2;
+        if turned > 0.0 { edge = -2.2; }
+        this.transform.rotation_z = turned;
+        this.transform.position.x = this.at_x + edge - edge * cos(turned);
+        this.transform.position.y = this.at_y - edge * sin(turned);
+        under.light2d.intensity = 1.5 + this.since;
+        under.sprite.tint.a = 0.6;
+    }
+}
