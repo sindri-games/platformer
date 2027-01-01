@@ -5,7 +5,7 @@ Today's songs are placeholders, made by `tools/story_sounds.py`. A finished trac
 the place of the file named after it, in `assets/audio/`, its name goes into `RECORDED`
 in `story_sounds.py`, so that the placeholder is never written over it, and it gets its ✅ here.
 
-**Done so far:** 5 of 32, marked ✅ below. 1 is in the trailer and 2 through 5 are in the game.
+**Done so far:** 6 of 32, marked ✅ below. 1 is in the trailer and 2 through 6 are in the game.
 3 is to be made again, with a tune of its own; the one there is plays until then.
 
 ## Before the first one
@@ -128,7 +128,7 @@ word "boss" out; the prompts for the other fights may need the same.
 
 ## Up to twenty: what is met most
 
-### 6. Bell Wood
+### 6. Bell Wood ✅
 Replaces `story-wood`.
 *Its tune:* three bells, high, low, middle, and the answer comes from further in among the trees.
 
