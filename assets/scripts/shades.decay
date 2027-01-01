@@ -122,3 +122,109 @@ script Shade {
         if house == this.house && !this.gone { this.warmed = 0.0; }
     }
 }
+
+// The hare itself, when it was very small, and the house was warm: it goes up
+// between two walls, from one to the other, and sits up there, and does it again.
+// It is never said how. Once the hare has been up there too it is not needed.
+const LEVERET_HOP: number = 0.36;
+const LEVERET_CLINGS: number = 0.3;
+const LEVERET_RISES: number = 2.1;
+// How far from a wall the middle of it is when it holds on.
+const LEVERET_SIDE: number = 0.42;
+
+script Leveret {
+    @export let left: number = 0.0;
+    @export let right: number = 0.0;
+    @export let floor_y: number = 0.0;
+    @export let top: number = 0.0;
+    var since: number = 0.0;
+    var hops: number = 0.0;
+    var x: number = 0.0;
+    var y: number = 0.0;
+    var from_x: number = 0.0;
+    var from_y: number = 0.0;
+    var side: number = -1.0;
+    var doing: String = "sit";
+    var plain: number = 0.0;
+    var done: bool = false;
+
+    fn start() {
+        this.done = Save.flag("up_the_wall", false) || Run.can_dash;
+        begins();
+    }
+
+    fn begins() {
+        this.x = (this.left + this.right) * 0.5;
+        this.y = this.floor_y;
+        this.side = -1.0;
+        this.hops = 0.0;
+        begin("sit");
+    }
+
+    fn begin(doing: String) {
+        this.doing = doing;
+        this.since = 0.0;
+        this.from_x = this.x;
+        this.from_y = this.y;
+        if doing == "up" || doing == "out" { Animation.play(this.entity, "jump"); } else { Animation.play(this.entity, doing); }
+    }
+
+    fn wall() -> number {
+        if this.side < 0.0 { return this.left + LEVERET_SIDE; }
+        return this.right - LEVERET_SIDE;
+    }
+
+    fn update(dt: number) {
+        var wanted: number = 0.0;
+        if !this.done && !Ashes.flame && abs(Run.x - this.right) < 15.0 && Run.y > this.floor_y - 0.5 && Run.y < this.top + 4.0 { wanted = 0.8; }
+        if !this.done && Run.grounded && Run.y > this.top - 0.2 && Run.y < this.top + 2.0 {
+            this.done = true;
+            Save.set_flag("up_the_wall", true);
+        }
+        this.since += dt;
+        goes();
+        // It comes apart up there, and is down here again.
+        if this.doing == "sit" && this.hops > 0.0 { wanted *= clamp((1.5 - this.since) * 2.0, 0.0, 1.0); }
+        this.plain = lerp(this.plain, wanted, 1.0 - exp(-5.0 * dt));
+        this.transform.position.x = this.x;
+        this.transform.position.y = this.y;
+        this.sprite.shader_params.x = Run.x;
+        this.sprite.shader_params.y = Run.y;
+        this.sprite.shader_params.z = 0.0;
+        this.sprite.shader_params.w = this.plain;
+    }
+
+    fn goes() {
+        let t = this.since;
+        if this.doing == "sit" {
+            if this.hops > 0.0 {
+                if t > 1.9 { begins(); }
+            } else if t > 0.9 {
+                this.transform.scale.x = this.side;
+                begin("up");
+            }
+        } else if this.doing == "up" {
+            let k = min(1.0, t / LEVERET_HOP);
+            this.x = lerp(this.from_x, wall(), k);
+            // Quick at first, as a jump is.
+            this.y = this.from_y + LEVERET_RISES * (2.0 * k - k * k);
+            if k >= 1.0 {
+                this.hops += 1.0;
+                begin("cling");
+                this.transform.scale.x = this.side;
+            }
+        } else if this.doing == "cling" {
+            // It slides a little before it goes on.
+            this.y = this.from_y - t * 0.7;
+            if t < LEVERET_CLINGS { return; }
+            this.side = -this.side;
+            this.transform.scale.x = this.side;
+            if this.y + LEVERET_RISES > this.top { begin("out"); } else { begin("up"); }
+        } else if this.doing == "out" {
+            let k = min(1.0, t / 0.5);
+            this.x = lerp(this.from_x, this.right + 1.0, k);
+            this.y = lerp(this.from_y, this.top, k) + 4.0 * k * (1.0 - k) * 1.3;
+            if k >= 1.0 { begin("sit"); }
+        }
+    }
+}

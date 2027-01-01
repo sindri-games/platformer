@@ -6456,12 +6456,12 @@
         "shape": "box",
         "half_extents": [
          0.5,
-         1.0
+         4.0
         ]
        },
        "offset": [
         10.5,
-        26.0
+        23.0
        ],
        "rotation": 0,
        "sensor": false,
@@ -6525,6 +6525,27 @@
        "offset": [
         45.0,
         26.0
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 1,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      },
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
+         1.0,
+         3.0
+        ]
+       },
+       "offset": [
+        16.0,
+        22.0
        ],
        "rotation": 0,
        "sensor": false,
@@ -7383,8 +7404,8 @@
    "name": "ledge-5",
    "transform_3d": {
     "position": [
-     16.5,
-     23.85,
+     48.0,
+     15.85,
      0.0
     ],
     "rotation": [
@@ -7403,7 +7424,7 @@
     "sindri.sprite": {
      "texture": "textures/ledge-frostwood.png",
      "size": [
-      3,
+      4,
       0.75
      ],
      "offset": [
@@ -7431,7 +7452,7 @@
        "shape": {
         "shape": "box",
         "half_extents": [
-         1.5,
+         2.0,
          0.15
         ]
        },
@@ -7464,8 +7485,8 @@
    "name": "ledge-6",
    "transform_3d": {
     "position": [
-     11.5,
-     21.85,
+     44.5,
+     12.85,
      0.0
     ],
     "rotation": [
@@ -7545,8 +7566,8 @@
    "name": "ledge-7",
    "transform_3d": {
     "position": [
-     17.0,
-     18.85,
+     50.0,
+     10.85,
      0.0
     ],
     "rotation": [
@@ -7626,8 +7647,8 @@
    "name": "ledge-8",
    "transform_3d": {
     "position": [
-     48.0,
-     15.85,
+     44.5,
+     8.85,
      0.0
     ],
     "rotation": [
@@ -7646,7 +7667,7 @@
     "sindri.sprite": {
      "texture": "textures/ledge-frostwood.png",
      "size": [
-      4,
+      3,
       0.75
      ],
      "offset": [
@@ -7674,7 +7695,7 @@
        "shape": {
         "shape": "box",
         "half_extents": [
-         2.0,
+         1.5,
          0.15
         ]
        },
@@ -7707,170 +7728,8 @@
    "name": "ledge-9",
    "transform_3d": {
     "position": [
-     50.5,
-     12.85,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/ledge-frostwood.png",
-     "size": [
-      3,
-      0.75
-     ],
-     "offset": [
-      0.0,
-      -0.13125
-     ],
-     "layer": 1,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.0625
-    },
-    "sindri.tags": {
-     "tags": [
-      "ledge"
-     ]
-    },
-    "sindri.physics2d.collider": {
-     "pieces": [
-      {
-       "shape": {
-        "shape": "box",
-        "half_extents": [
-         1.5,
-         0.15
-        ]
-       },
-       "offset": [
-        0,
-        0
-       ],
-       "rotation": 0,
-       "sensor": false,
-       "layers": {
-        "memberships": 16,
-        "filter": 2
-       },
-       "friction": 0,
-       "restitution": 0
-      }
-     ]
-    },
-    "sindri.physics2d.one_way": {
-     "normal": [
-      0,
-      1
-     ],
-     "angle": 0.7853982
-    }
-   }
-  },
-  {
-   "id": "ledge-10",
-   "name": "ledge-10",
-   "transform_3d": {
-    "position": [
-     45.5,
-     10.85,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/ledge-frostwood.png",
-     "size": [
-      3,
-      0.75
-     ],
-     "offset": [
-      0.0,
-      -0.13125
-     ],
-     "layer": 1,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.0625
-    },
-    "sindri.tags": {
-     "tags": [
-      "ledge"
-     ]
-    },
-    "sindri.physics2d.collider": {
-     "pieces": [
-      {
-       "shape": {
-        "shape": "box",
-        "half_extents": [
-         1.5,
-         0.15
-        ]
-       },
-       "offset": [
-        0,
-        0
-       ],
-       "rotation": 0,
-       "sensor": false,
-       "layers": {
-        "memberships": 16,
-        "filter": 2
-       },
-       "friction": 0,
-       "restitution": 0
-      }
-     ]
-    },
-    "sindri.physics2d.one_way": {
-     "normal": [
-      0,
-      1
-     ],
-     "angle": 0.7853982
-    }
-   }
-  },
-  {
-   "id": "ledge-11",
-   "name": "ledge-11",
-   "transform_3d": {
-    "position": [
-     41.0,
-     7.85,
+     40.0,
+     6.85,
      0.0
     ],
     "rotation": [
@@ -9628,6 +9487,117 @@
      "script": "Shade",
      "properties": {
       "house": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "leveret-0",
+   "name": "leveret-0",
+   "transform_3d": {
+    "position": [
+     13.0,
+     16.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/hare.png#idle-0",
+     "size": [
+      1.5,
+      1.5
+     ],
+     "offset": [
+      0.0,
+      0.6875
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/shade.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "sit": {
+       "frames": [
+        "idle-0",
+        "idle-1",
+        "idle-2",
+        "idle-3"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "run": {
+       "frames": [
+        "run-0",
+        "run-1",
+        "run-2",
+        "run-3",
+        "run-4",
+        "run-5",
+        "run-6",
+        "run-7"
+       ],
+       "seconds_per_frame": 0.05,
+       "looping": true
+      },
+      "jump": {
+       "frames": [
+        "jump"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "hang": {
+       "frames": [
+        "hang"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "cling": {
+       "frames": [
+        "cling"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      }
+     },
+     "playing": "sit",
+     "speed": 1
+    },
+    "sindri.script": {
+     "source": "scripts/shades.decay",
+     "script": "Leveret",
+     "properties": {
+      "left": 11.0,
+      "right": 15.0,
+      "floor_y": 16.0,
+      "top": 27.0
      }
     }
    }
@@ -14336,8 +14306,8 @@
    "name": "hint-2",
    "transform_3d": {
     "position": [
-     38.0,
-     11.0,
+     36.5,
+     9.6,
      0.0
     ],
     "rotation": [

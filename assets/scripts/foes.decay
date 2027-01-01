@@ -39,6 +39,68 @@ shared fn met_with(x: number, y: number, half_w: number, half_h: number) -> numb
     return KNOCKED;
 }
 
+// How much of the cold a plain flare takes off whoever it meets, one that is
+// kindled, and a landing. A great one leaves none.
+const PLAIN_THAWS: number = 2.0;
+const KINDLED_THAWS: number = 3.0;
+const LANDING_THAWS: number = 1.0;
+// Whoever was hit is out of it for so long, and hurts nobody meanwhile.
+shared const REELS: number = 0.34;
+// How fast it is pushed off, at first; and the hare, if it stands.
+shared const SKIDS: number = 11.0;
+const GIVES_GROUND: number = 5.0;
+
+// The same for those who do not go at the first hit: which of the hare's flares
+// it was that hit them last is `by`, for one flare is one hit however long it
+// burns. What has come of it is for `thawed_by`.
+shared fn meets(x: number, y: number, half_w: number, half_h: number, by: number, reels: bool) -> number {
+    let hare = Hare.on(World.find("hare"));
+    if flared(x, y, half_w, half_h) {
+        if by == Run.flares { return NOTHING; }
+        var back: number = -GIVES_GROUND;
+        if x < Run.x { back = GIVES_GROUND; }
+        hare.gives_ground(back);
+        return WARMED;
+    }
+    if reels || !hare_within(x, y, half_w, half_h) || Run.home || Run.spared || Run.blue { return NOTHING; }
+    if Run.vy < 0.5 && Run.y > y + half_h * 0.6 {
+        hare.thrown(12.0, 16.0);
+        return TRODDEN;
+    }
+    hare.knocked(x);
+    return KNOCKED;
+}
+
+// How much cold there is left of `cold`, after that. Each hit gives a little
+// fire back, and the one that lets it out a little more.
+shared fn thawed_by(how: number, cold: number, x: number, y: number) -> number {
+    var off: number = LANDING_THAWS;
+    if how == WARMED {
+        off = PLAIN_THAWS;
+        if Run.flare_half > PLAIN_HALF { off = KINDLED_THAWS; }
+        if great_burns() { off = cold; }
+    }
+    // The recorded ways are walked as if there were nobody.
+    if Small.asleep { off = cold; }
+    let left = max(0.0, cold - off);
+    struck_small(x, y);
+    if how == WARMED {
+        var much: number = 1.0;
+        if left <= 0.0 { much = 2.0; }
+        if Run.flaring { FireBack.emit(x, y, much); }
+    }
+    return left;
+}
+
+// Which way, and how hard, it is pushed by what has met it.
+shared fn pushed_off(how: number, x: number) -> number {
+    if how == TRODDEN { return 0.0; }
+    if Blow.dx < -0.1 || (Blow.dx < 0.1 && x < Run.x) { return -SKIDS; }
+    return SKIDS;
+}
+
+const HEAP_COLD: number = 4.0;
+
 // A heap of snow, until somebody comes past it.
 script Heap {
     // How far it will go from where it lies.
@@ -49,6 +111,12 @@ script Heap {
     var from: number = 0.0;
     var to: number = 0.0;
     var leaps: number = 0.0;
+    // What there is left of the cold, which flare it was last, and what that did.
+    var cold: number = HEAP_COLD;
+    var by: number = -1.0;
+    var back: number = 0.0;
+    var high: number = 0.0;
+    var glow: number = 0.0;
 
     fn start() { this.home = Vec2(this.transform.position.x, this.transform.position.y); }
 
@@ -65,6 +133,9 @@ script Heap {
     fn update(dt: number) {
         if Small.asleep { return; }
         if this.doing == "gone" { return; }
+        this.glow = max(0.0, this.glow - dt * 5.0);
+        this.sprite.color_offset = struck_white(this.glow);
+        if Blow.hold > 0.0 { return; }
         this.since += dt;
         let t = this.since;
         var up: number = 0.0;
@@ -87,22 +158,45 @@ script Heap {
                 Effects.emit(this.entity, 8.0);
                 begin("pant");
             }
+        } else if this.doing == "reel" {
+            // Back along the floor, and up again at once: now it knows who did it.
+            let left = max(0.0, 1.0 - t / REELS);
+            let x = this.transform.position.x + this.back * left * dt;
+            this.transform.position.x = clamp(x, this.home.x - this.range, this.home.x + this.range);
+            this.high = max(0.0, this.high - 14.0 * dt);
+            up = this.high;
+            if t >= REELS + 0.1 && this.high <= 0.0 { begin("wake"); }
         } else if t >= 0.95 {
             // Pleased with itself. Again, if there is somebody to do it for.
             if near(5.5) && this.leaps < 3.0 { begin("wake"); } else { begin("heap"); }
         }
         this.transform.position.y = this.home.y + up;
         let x = this.transform.position.x;
+        var how: number = NOTHING;
         if this.doing == "heap" {
-            if flared(x, this.home.y + 0.4, 0.5, 0.4) {
-                gives_back(x, this.home.y + 0.4, OF_A_FOE);
-                burst("audio/melt.wav");
-            }
+            // Lying there, it is in nobody's way.
+            if flared(x, this.home.y + 0.4, 0.5, 0.4) { how = meets(x, this.home.y + 0.4, 0.5, 0.4, this.by, true); }
+        } else {
+            how = meets(x + shake, this.home.y + up + 0.55, 0.42, 0.42, this.by, this.doing == "reel");
+        }
+        if how == WARMED || how == TRODDEN { hit(how, x, up); }
+    }
+
+    fn hit(how: number, x: number, up: number) {
+        this.by = Run.flares;
+        this.cold = thawed_by(how, this.cold, x, this.home.y + up + 0.5);
+        this.sprite.shader_params.x = 1.0 - this.cold / HEAP_COLD;
+        if this.cold <= 0.0 {
+            burst("audio/melt.wav");
             return;
         }
-        let how = met_with(x + shake, this.home.y + up + 0.55, 0.42, 0.42);
-        if how == WARMED { burst("audio/melt.wav"); }
-        if how == TRODDEN { burst("audio/stomp.wav"); }
+        this.glow = 1.0;
+        this.high = up;
+        this.back = pushed_off(how, x);
+        this.leaps = 0.0;
+        Effects.emit(this.entity, 9.0);
+        begin("reel");
+        Animation.play(this.entity, "pant");
     }
 
     fn leap() {
@@ -125,6 +219,8 @@ script Heap {
     on Rekindled() {
         this.transform.position.x = this.home.x;
         this.transform.position.y = this.home.y;
+        this.cold = HEAP_COLD;
+        this.sprite.shader_params.x = 0.0;
         begin("heap");
     }
 }

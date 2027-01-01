@@ -1,7 +1,8 @@
 # Fighting: what Hollow Knight does, and what we could
 
-A study, and a plan that has come out of it. **Nothing of the plan is built yet.** What is built is taken out of
-here and goes into [the-game.md](the-game.md).
+A study, and a plan that has come out of it. **Points 1, 2, 3, 5 and 6 are built for the heap, the frostling and the wisp
+only**, to be played and felt before the rest get them: `meets` and `thawed_by` in `foes.decay`, and `thawed.wgsl`.
+What is built for everybody is taken out of here and goes into [the-game.md](the-game.md).
 
 ## How it is with us today
 
@@ -84,7 +85,7 @@ can be *seen*: each flare thaws some of it.
    That is what a dead body does in the other game: it says *this was you*.
 9. **Two together.** One that walks and one that flies is a fight, where one of either is an errand. Thirty or so of the 85 get company.
 
-**In this order:** first 1, 2, 3 and 5 for the heap and the frostling only, to be played and felt. Then all of them. Then 4, 6 and 7. Then
+**In this order:** first the heap, the frostling and the wisp, to be played and felt. Then all of them. Then 4 and 7. Then
 8, which wants a few drawings. Then 9, place by place.
 
 **What to look out for:** the recorded ways have them asleep, so they still go through; the tests in

@@ -305,9 +305,11 @@ script Coal {
     on Rekindled() { glow(); }
 }
 
-// Frostlings walk a ledge from end to end; chillwisps hang and bob. Both melt
-// under a dash or in a flare and burst under a stamp, and both put a hare out
-// otherwise.
+const FOE_COLD: number = 4.0;
+
+// Frostlings walk a ledge from end to end; chillwisps hang and bob. A flare takes
+// some of the cold off either, and it is pushed back; landed on, it is a way over.
+// Whoever walks into one is hurt.
 script Foe {
     @export let to_x: number = 0.0;
     @export let to_y: number = 0.0;
@@ -319,6 +321,14 @@ script Foe {
     var home: Vec2 = Vec2(0.0, 0.0);
     // Its own time, so that it is the same whichever script goes first.
     var clock: number = 0.0;
+    // What there is left of the cold, which flare it was last, and what that did:
+    // along the ledge for the one that walks, and off its place for the other.
+    var cold: number = FOE_COLD;
+    var by: number = -1.0;
+    var reels: number = 0.0;
+    var back: Vec2 = Vec2(0.0, 0.0);
+    var off: Vec2 = Vec2(0.0, 0.0);
+    var glow: number = 0.0;
 
     fn start() { this.home = Vec2(this.transform.position.x, this.transform.position.y); }
 
@@ -333,35 +343,67 @@ script Foe {
 
     fn update(dt: number) {
         if this.gone { return; }
+        this.glow = max(0.0, this.glow - dt * 5.0);
+        this.sprite.color_offset = struck_white(this.glow);
+        if Blow.hold > 0.0 { return; }
+        if this.reels > 0.0 && this.walks { skid(dt); } else { go(dt); }
+        let x = this.transform.position.x;
+        let y = this.transform.position.y;
+        // A flare is let be a little nearer to it than a hare is.
+        var half: number = 0.3;
+        if flared(x, y, 0.35, 0.35) { half = 0.35; }
+        let how = meets(x, y, half, half, this.by, this.reels > 0.0);
+        if how != WARMED && how != TRODDEN { return; }
+        this.by = Run.flares;
+        this.cold = thawed_by(how, this.cold, x, y);
+        this.sprite.shader_params.x = 1.0 - this.cold / FOE_COLD;
+        if this.cold <= 0.0 {
+            burst("audio/melt.wav");
+            return;
+        }
+        this.glow = 1.0;
+        this.reels = REELS;
+        this.back = Vec2(pushed_off(how, x), 0.0);
+        if how == TRODDEN { this.back.y = -6.0; }
+        Effects.emit(this.entity, 9.0);
+    }
+
+    fn go(dt: number) {
         this.clock += dt;
+        this.reels = max(0.0, this.reels - dt);
         let at = along(this.clock);
         let ahead = along(this.clock + dt) - at;
-        let x = this.home.x + this.to_x * at;
-        let y = this.home.y + this.to_y * at;
-        this.transform.position.x = x;
-        this.transform.position.y = y;
+        if !this.walks {
+            // Off a good way at once, and slowly back to where it hangs.
+            let left = this.reels / REELS;
+            this.off.x = (this.off.x + this.back.x * left * dt) * exp(-1.4 * dt);
+            this.off.y = (this.off.y + this.back.y * left * dt) * exp(-1.4 * dt);
+        }
+        this.transform.position.x = this.home.x + this.to_x * at + this.off.x;
+        this.transform.position.y = this.home.y + this.to_y * at + this.off.y;
         if this.walks {
             if ahead * this.to_x > 0.0 { this.transform.scale.x = 1.0; } else { this.transform.scale.x = -1.0; }
-        } else if Run.x > x {
+        } else if Run.x > this.transform.position.x {
             this.transform.scale.x = 1.0;
         } else {
             this.transform.scale.x = -1.0;
         }
-        if flared(x, y, 0.35, 0.35) {
-            Hare.on(World.find("hare")).off_the_flare(0.0);
-            gives_back(x, y, OF_A_FOE);
-            burst("audio/melt.wav");
-            return;
-        }
-        if !hare_within(x, y, 0.3, 0.3) || Run.home || Run.spared || Run.blue { return; }
-        let hare = Hare.on(World.find("hare"));
-        if Run.vy < 0.5 && Run.y > y + 0.2 {
-            hare.thrown(12.0, 16.0);
-            struck_small(x, y);
-            burst("audio/stomp.wav");
-        } else {
-            hare.knocked(x);
-        }
+    }
+
+    // Back along its ledge, and no further than that goes. Then it is off again, at
+    // whoever did it.
+    fn skid(dt: number) {
+        let left = this.reels / REELS;
+        let low = min(this.home.x, this.home.x + this.to_x);
+        let x = clamp(this.transform.position.x + this.back.x * left * dt, low, low + abs(this.to_x));
+        this.transform.position.x = x;
+        this.reels -= dt;
+        if this.reels > 0.0 { return; }
+        this.reels = 0.0;
+        let at = (x - this.home.x) / this.to_x;
+        var turn: number = at * 0.5;
+        if (Run.x - x) * this.to_x < 0.0 { turn = 1.0 - turn; }
+        this.clock = (turn - this.phase) * this.period;
     }
 
     fn burst(sound: String) {

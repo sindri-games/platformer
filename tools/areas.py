@@ -245,6 +245,10 @@ def narrow(name):
     return {**name, "id": "foe-name-narrow", "name": "foe-name-narrow", "components": {"sindri.ui.text": small}}
 
 
+# Of whom it is seen how much of the cold is off.
+THAWS = dict(shader="shaders/thawed.wgsl", shader_params=[0, 0, 0, 0])
+
+
 def small_one(i, f):
     """One of those that belong to a place."""
     kind, (x, y), more = f["kind"], f["at"], f["more"]
@@ -255,7 +259,7 @@ def small_one(i, f):
         return buried.small_one(i, f)
     (w, h), doing = foes.LOOK[kind]
     first = next(iter(doing))
-    look = {**sprite(f"{kind}.png#{first}-0", w * PX, h * PX, 4, oy=(h / 2 - 1) * PX, color_transform={"multiply": [1, 1, 1, 1], "offset": [0, 0, 0, 0]}),
+    look = {**sprite(f"{kind}.png#{first}-0", w * PX, h * PX, 4, oy=(h / 2 - 1) * PX, color_transform={"multiply": [1, 1, 1, 1], "offset": [0, 0, 0, 0]}, **(THAWS if kind == "heap" else {})),
             **clips(first, **{d: ([f"{d}-{k}" for k in range(many)], foes.PACE.get(d, 0.2)) for d, many in doing.items()})}
     shards = flecks("speck-shard", max=60, speed=5, offset=[0, 0.6], gravity=[0, -12], size=0.3, colors=FROST)
     name = f"{kind}-{i}"
@@ -330,7 +334,7 @@ def met(level):
         frames = [f"walk-{k}" for k in range(4)] if f["walks"] else [f"drift-{k}" for k in range(4)]
         size, lift = ((22 * PX, 20 * PX), 0.22) if f["walks"] else ((22 * PX, 24 * PX), 0.0)
         extra = {} if f["walks"] else light((0.55, 0.8, 1.0), 0.6, 2.6)
-        out.append(thing(f"{kind}-{i}", {**sprite(f"{kind}.png#{frames[0]}", *size, 4, oy=lift, color_transform={"multiply": [1, 1, 1, 1], "offset": [0, 0, 0, 0]}), **clips("go", go=(frames, 0.13)), **extra,
+        out.append(thing(f"{kind}-{i}", {**sprite(f"{kind}.png#{frames[0]}", *size, 4, oy=lift, color_transform={"multiply": [1, 1, 1, 1], "offset": [0, 0, 0, 0]}, **THAWS), **clips("go", go=(frames, 0.13)), **extra,
                                          **script("things", "Foe", to_x=f["dx"], to_y=f["dy"], period=round(f["period"], 5), phase=f["phase"], walks=f["walks"]),
                                          **flecks("speck-shard", speed=5, gravity=[0, -12], size=0.34, colors=FROST)}, f["x"], f["y"]))
     for i, f in enumerate(level.small):
@@ -830,6 +834,10 @@ def people(level):
     for i, m in enumerate(level.memories):
         w, h = size_of(MEMORIES[m["kind"]]())
         out.append(thing(f"memory-{i}", {**sprite(f"memory-{m['kind']}.png", w, h, -1, oy=h / 2 - PX, **shader), **script("shades", "Shade", house=m["house"])}, m["x"], m["y"]))
+    for i, (left, right, floor, top) in enumerate(level.leverets):
+        out.append(thing(f"leveret-{i}", {**sprite("hare.png#idle-0", 1.5, 1.5, 4, oy=0.75 - PX, **shader),
+                                          **clips("sit", sit=([f"idle-{k}" for k in range(4)], 0.2), run=([f"run-{k}" for k in range(8)], 0.05), jump=(["jump"], 1), hang=(["hang"], 1), cling=(["cling"], 1)),
+                                          **script("shades", "Leveret", left=left, right=right, floor_y=floor, top=top)}, (left + right) / 2, floor))
     for i, s in enumerate(level.shades):
         walks = s["facing"] if s["kind"].startswith("walk") and level.slug in ("road", LAST) else 0
         for turn, kind in enumerate([s["kind"], s["then"]] if s["then"] else [s["kind"]]):
