@@ -5,8 +5,8 @@ Today's songs are placeholders, made by `tools/story_sounds.py`. A finished trac
 the place of the file named after it, in `assets/audio/`, its name goes into `RECORDED`
 in `story_sounds.py`, so that the placeholder is never written over it, and it gets its ✅ here.
 
-**Done so far:** 7 of 33, marked ✅ below. 1 is in the trailer and 2 through 7 are in the game.
-3 is to be made again, with a tune of its own; the one there is plays until then. **33 is wanted first.**
+**Done so far:** 8 of 33, marked ✅ below. The trailer uses 1. The game uses 2 through 7 and 33.
+3 is to be made again, with a tune of its own; the one there is plays until then.
 
 ## Before the first one
 
@@ -292,7 +292,7 @@ New: it plays number 4 today. Upload: slow. **This one does have an ending.**
 
 > Instrumental. The end of a long winter. The lullaby is played whole one last time. Solo felt piano at first, then music box, cello and warm strings, every instrument heard before, one after the other, as people gather round the fire. It opens into a major key like the first light of morning, and ends softly on a single piano note. Peaceful, complete, happy tears. 60 bpm, 3 minutes.
 
-### 33. What was in the dog
+### 33. What was in the dog ✅
 Replaces `story-torn`. Something black has pulled itself out of the dog's mouth, and is after the hare on eight arms. **Panic**, from the first beat to the last.
 *Its tune:* hardly one: three notes that climb and never arrive, faster than it is possible to breathe, and a shriek on top.
 
