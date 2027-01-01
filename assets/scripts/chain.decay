@@ -22,6 +22,17 @@ state Yard {
     var stance: number = 0.0;
     // Something is coming up out of the dog: `chase.decay` has it meanwhile.
     var torn: bool = false;
+    // And is about in the yard, while the dog lies there with nothing in it.
+    var out: bool = false;
+    // Said by one of them to the other, and taken back once it has been heard: it is on its way up;
+    // it has got the hare to where the chain does not go; the dog has its teeth in it; it is down again.
+    var calls: bool = false;
+    var has_it: bool = false;
+    var bit: bool = false;
+    var swallowed: bool = false;
+    // Where the dog is meanwhile, and which way.
+    var dog_x: number = 0.0;
+    var dog_way: number = -1.0;
     var broken: bool = false;
     // It has been let go of.
     var dropped: bool = false;

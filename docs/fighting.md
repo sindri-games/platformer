@@ -61,6 +61,7 @@ gets up in its own way, and roars. Whoever has met it before gets the roar and n
 |---|---|
 | The dog | Somebody is within reach of its chain |
 | What is in it | The hare comes by the gate, the first time. It is not fought, only run from, and has no name |
+| And again | The dog has been warmed a third of the way. There it is fought, until it has enough of it, and the dog breaks its chain |
 | The Quilt | It hung among the washing, and then it does not. It comes along the roof behind the hare, and what was lit goes out. At the last lamp it comes down |
 | The snowman | There is a track where it stood. It comes along behind, only when nobody looks, and gets as far as the hare |
 | The bell | It has been rung, and fell through two floors. They all stand up for it |

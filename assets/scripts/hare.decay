@@ -1487,6 +1487,22 @@ script Hare {
         queue_move();
     }
 
+    // Held, and taken along by whoever has hold of it.
+    fn held_at(x: number, y: number) {
+        this.hooked = false;
+        this.under = false;
+        this.transform.position.x = x;
+        this.transform.position.y = y;
+        Run.x = x;
+        Run.y = y;
+        this.vx = 0.0;
+        this.vy = 0.0;
+        this.dash_left = 0.0;
+        this.jumping = false;
+        publish();
+        queue_move();
+    }
+
     fn lose_warmth() {
         if !Workshop.safe { Run.warmth -= 1.0; }
         Run.hurts += 1.0;

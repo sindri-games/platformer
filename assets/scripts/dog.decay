@@ -3,9 +3,11 @@
 // when it is warm through it stops.
 //
 // Everything it does is told first by how it stands, and by a sound. There are
-// three parts to it. Tied, it can only go as far as the chain: whoever stands
+// four parts to it. Tied, it can only go as far as the chain: whoever stands
 // where the snow is not trodden is run at, and it is pulled over by its own
-// neck. Loose, it has the whole yard, and the ice at both ends to spring from.
+// neck. Then what is in it comes out (`chase.decay` has that), and the dog lies
+// there, and is only a dog; and when it sees what that does to the hare, it breaks
+// the chain. Loose, it has the whole yard, and the ice at both ends to spring from.
 // Then it calls the storm up, and there are only its eyes.
 const FREE_AT: number = 9.0;
 const STORM_AT: number = 18.0;
@@ -83,6 +85,7 @@ script Dog {
         Yard.swing = HANGS;
         Yard.broken = false;
         Yard.dropped = false;
+        nobody_is_out();
         if Save.flag("warmed_dog", false) {
             begin("gone");
             Yard.broken = true;
@@ -98,6 +101,14 @@ script Dog {
             song_soon(19.0);
         }
         show();
+    }
+
+    fn nobody_is_out() {
+        Yard.out = false;
+        Yard.calls = false;
+        Yard.has_it = false;
+        Yard.bit = false;
+        Yard.swallowed = false;
     }
 
     fn begin(doing: String) {
@@ -123,10 +134,18 @@ script Dog {
 
     // Whether to touch it is to be hurt.
     fn fierce() -> bool {
-        for calm in ["lie", "dazed", "pulled", "free", "thaw", "friend", "gone", "back", "skip", "into", "circle", "edge", "aloft"] {
+        for calm in ["lie", "dazed", "pulled", "thaw", "friend", "gone", "back", "skip", "into", "circle", "edge", "aloft"] {
             if this.doing == calm { return false; }
         }
-        return true;
+        return !is_only_a_dog();
+    }
+
+    // It has nothing in it, or is about to have: for as long as that, it means nobody any harm.
+    fn is_only_a_dog() -> bool {
+        for what in ["reels", "empty", "hears", "goes for it", "held back", "at it", "has it", "itself", "is had"] {
+            if this.doing == what { return true; }
+        }
+        return false;
     }
 
     // Out in the white, where nothing can be done about it.
@@ -134,6 +153,8 @@ script Dog {
 
     fn update(dt: number) {
         if this.doing == "gone" || Run.leaving { return; }
+        Yard.dog_x = this.x;
+        Yard.dog_way = this.facing;
         if Yard.torn {
             this.transform.position.y = -400.0;
             return;
@@ -171,6 +192,7 @@ script Dog {
         wall_up(false);
         play_song(1.0);
         if Yard.part == 3.0 { Yard.part = 2.0; }
+        nobody_is_out();
         this.turns = 0.0;
         begin("back");
     }
@@ -240,8 +262,8 @@ script Dog {
                 this.pressed = 0.0;
                 if Yard.part == 3.0 { into_the_storm(); } else { begin("stand"); }
             }
-        } else if this.doing == "free" {
-            free(t);
+        } else if is_only_a_dog() {
+            without_it(t, dt);
         } else if this.doing == "coil" {
             face_the_hare();
             if t >= 0.56 * pace() { leap(); }
@@ -431,8 +453,12 @@ script Dog {
         var next: String = "coil";
         this.turns += 1.0;
         if Yard.warm >= FREE_AT && this.turns > 3.0 {
-            // It has had enough of it.
-            next = "crouch";
+            // There is something the matter with it.
+            hush();
+            Audio.play("audio/whine.wav", 0.5);
+            song_soon(31.0);
+            begin("reels");
+            return;
         } else if this.turns == 2.0 {
             next = "wind";
         } else if out_of_reach {
@@ -500,10 +526,6 @@ script Dog {
         // The end of the chain.
         Audio.play("audio/clang.wav", 0.7);
         Run.shake = max(Run.shake, 0.8);
-        if Yard.warm >= FREE_AT && this.turns > 3.0 {
-            break_loose();
-            return;
-        }
         Post.on(World.find("dog-post")).pulled(this.facing, 0.07);
         this.from_x = this.x;
         this.to_x = this.x - this.facing * 1.9;
@@ -527,9 +549,91 @@ script Dog {
         begin("over");
     }
 
-    // The post gives before it does; and it goes on, into the ice.
-    fn break_loose() {
-        hush();
+    // --- With nothing in it ----------------------------------------------------
+
+    fn without_it(t: number, dt: number) {
+        if this.doing == "reels" {
+            // Away from whoever it is, with its head down; and up it comes.
+            face_the_hare();
+            if t < 1.0 { this.vx = -this.facing * 2.2; }
+            if this.before < 0.3 && t >= 0.3 { Audio.play("audio/gag-0.wav", 0.7); }
+            if this.before < 0.85 && t >= 0.85 { Audio.play("audio/gag-1.wav", 0.8); }
+            if t < 1.35 { return; }
+            Yard.out = true;
+            Yard.calls = true;
+            begin("empty");
+        } else if this.doing == "empty" {
+            if Yard.has_it {
+                Yard.has_it = false;
+                begin("hears");
+            }
+        } else if this.doing == "hears" {
+            // An ear; and its head; and then it is on its feet.
+            this.facing = sign(Husk.x - this.x + 0.01);
+            if this.before < 0.5 && t >= 0.5 { Audio.play("audio/growl.wav", 0.8); }
+            if this.before < 0.9 && t >= 0.9 { Audio.play("audio/chain.wav", 0.6); }
+            if t < 1.3 { return; }
+            Audio.play("audio/bark.wav", 0.7);
+            this.more = 1.0;
+            begin("goes for it");
+        } else if this.doing == "goes for it" {
+            this.vx = this.facing * CHARGE * 1.1;
+            kick_snow(dt);
+            if !at_the_end() { return; }
+            Audio.play("audio/clang.wav", 0.8);
+            if this.more > 0.0 {
+                // As far as it goes, and it is not far enough.
+                this.more = 0.0;
+                Run.shake = max(Run.shake, 0.8);
+                Post.on(World.find("dog-post")).pulled(this.facing, 0.16);
+                this.from_x = this.x;
+                this.to_x = this.x - this.facing * 2.6;
+                begin("held back");
+                return;
+            }
+            breaks_the_chain();
+        } else if this.doing == "held back" {
+            let u = min(1.0, t / 0.42);
+            this.x = lerp(this.from_x, this.to_x, u);
+            this.up = 1.2 * 4.0 * u * (1.0 - u);
+            if this.before < 0.42 && t >= 0.42 { come_down(0.3); }
+            if this.before < 0.6 && t >= 0.6 { Audio.play("audio/growl.wav", 0.9); }
+            if t < 0.95 { return; }
+            this.up = 0.0;
+            begin("goes for it");
+        } else if this.doing == "at it" {
+            let u = min(1.0, t / 0.2);
+            this.x = lerp(this.from_x, Husk.x - this.facing * 1.9, u);
+            this.up = sin(u * PI) * 0.9;
+            if u < 1.0 { return; }
+            this.up = 0.0;
+            Yard.bit = true;
+            this.from_x = this.x;
+            begin("has it");
+        } else if this.doing == "has it" {
+            // By the neck, and away with it, and it does not let go.
+            let u = clamp(t / 1.3, 0.0, 1.0);
+            this.x = lerp(this.from_x, (this.left + this.right) * 0.5, u * u * (3.0 - 2.0 * u));
+            this.tilt = sin(t * 19.0) * 0.16;
+            kick_snow(dt);
+            if Yard.swallowed {
+                Yard.swallowed = false;
+                begin("itself");
+            }
+        } else if this.doing == "itself" {
+            itself(t, dt);
+        } else if this.doing == "is had" {
+            this.eyes = 1.0;
+            put_eyes(this.x, 0.0);
+            if t < 1.2 { return; }
+            this.last = "";
+            this.turns = 0.0;
+            begin("stand");
+        }
+    }
+
+    // The post gives before it does.
+    fn breaks_the_chain() {
         Audio.play("audio/snap.wav", 0.9);
         Run.shake = max(Run.shake, 1.0);
         Yard.broken = true;
@@ -537,33 +641,49 @@ script Dog {
         Save.set_flag("dog_loose", true);
         Post.on(World.find("dog-post")).snapped();
         this.from_x = this.x;
-        begin("free");
+        begin("at it");
     }
 
-    fn free(t: number) {
-        if t < 0.34 {
-            this.vx = this.facing * CHARGE * 1.2;
-            this.up = sin(min(1.0, t / 0.34) * PI) * 0.8;
-            return;
+    // It knows who that is over there, and goes up to them. It does not get that far.
+    fn itself(t: number, dt: number) {
+        this.facing = sign(Run.x - this.x + 0.01);
+        Opening.x = this.x + this.facing * 1.5;
+        Opening.y = this.floor_y + 2.2;
+        Opening.view = 10.0;
+        if this.before < 0.55 && t >= 0.55 { Audio.play("audio/whine.wav", 0.4); }
+        if t > 0.9 && t < 1.75 { this.vx = this.facing * 2.4; }
+        if this.before < 2.0 && t >= 2.0 { Audio.play("audio/gag-0.wav", 0.5); }
+        if t >= 2.0 { this.tilt = sin(t * 60.0) * 0.05; }
+        if t < 2.7 { return; }
+        Opening.roars = Opening.since;
+        Opening.since -= 0.001;
+        Opening.ends = Opening.roars + 1.2;
+        Audio.play("audio/howl.wav", 0.9);
+        Effects.emit(World.find("dog-breath"), 30.0);
+        begin("is had");
+    }
+
+    // Whether its eyes are to be seen without a storm: for a moment, as they go.
+    fn only_now() -> number { if this.doing == "is had" { return 1.0; } else { return 0.0; } }
+
+    fn pose_without_it(t: number) -> String {
+        if this.doing == "reels" { if t > 0.3 && t < 0.55 || t > 0.85 { return "rear"; } else { return "crouch"; } }
+        if this.doing == "hears" {
+            if t < 0.5 { return "dazed"; }
+            if t < 0.9 { return "wake"; }
+            return "stand";
         }
-        this.up = 0.0;
-        if this.before < 0.34 {
-            Audio.play("audio/bump.wav", 0.8);
-            come_down(0.9);
+        if this.doing == "goes for it" { return "run"; }
+        if this.doing == "held back" { if t < 0.5 { return "rear"; } else { return "crouch"; } }
+        if this.doing == "at it" { return "leap"; }
+        if this.doing == "has it" { return "crouch"; }
+        if this.doing == "itself" {
+            if this.vx != 0.0 { return "run"; }
+            if t >= 2.0 { return "crouch"; }
+            return "stand";
         }
-        // It has not been past there before. It looks round at what is left of it.
-        if t < 1.7 { return; }
-        if this.before < 1.7 {
-            this.facing = -this.facing;
-            Audio.play("audio/chain.wav", 0.5);
-        }
-        if t < 2.5 { return; }
-        face_the_hare();
-        Audio.play("audio/howl.wav", 0.7);
-        play_song(14.0);
-        this.last = "";
-        this.turns = 0.0;
-        begin("bark");
+        if this.doing == "is had" { return "rear"; }
+        return "dazed";
     }
 
     // --- Loose -------------------------------------------------------------
@@ -758,14 +878,13 @@ script Dog {
 
     // Each flare warms it once, and it gives a little of that back.
     fn felt_a_flare() {
-        if Run.flares == this.flare_seen || hidden() || !flared(middle_x(), middle(), 1.35, 0.85) { return; }
+        if Run.flares == this.flare_seen || hidden() || is_only_a_dog() || !flared(middle_x(), middle(), 1.35, 0.85) { return; }
         this.flare_seen = Run.flares;
         let hare = Hare.on(World.find("hare"));
         var away: number = 5.0;
         if Run.x < this.x { away = -5.0; }
         hare.off_the_flare(away);
         if this.doing == "lie" { wake(); }
-        if this.doing == "free" { return; }
         Yard.warm += how_warm();
         this.glow = 1.0;
         Run.shake = max(Run.shake, 0.3);
@@ -902,7 +1021,7 @@ script Dog {
         }
         var shake: number = 0.0;
         if this.doing == "thaw" && this.since > 0.4 && this.since < 1.9 { shake = sin(this.since * 75.0) * 0.09; }
-        if this.doing == "crouch" || this.doing == "free" && this.since > 0.34 && this.since < 1.0 { shake = sin(this.since * 60.0) * 0.03; }
+        if this.doing == "crouch" || this.doing == "reels" { shake = sin(this.since * 60.0) * 0.03; }
         // Up the wall, its feet are on it.
         if on_the_wall() { shake = this.facing * 1.6; }
         this.transform.position.x = this.x + shake + gives_way(this.glow);
@@ -911,7 +1030,7 @@ script Dog {
         this.transform.scale.x = this.facing;
         Yard.hold_x = this.x + this.facing * COLLAR;
         Yard.hold_y = this.floor_y + this.up + 1.35;
-        if this.doing == "lie" || this.doing == "wake" || this.doing == "dazed" { Yard.hold_y = this.floor_y + 0.7; }
+        if this.doing == "lie" || this.doing == "wake" || this.doing == "dazed" || this.doing == "empty" { Yard.hold_y = this.floor_y + 0.7; }
         if on_the_wall() {
             Yard.hold_x = this.x + this.facing * 0.3;
             Yard.hold_y = this.floor_y + this.up + COLLAR;
@@ -930,8 +1049,8 @@ script Dog {
         eyes.transform.position.x = this.eyes_x + this.facing * 1.15;
         eyes.transform.position.y = this.floor_y + this.eyes_up + 1.75;
         eyes.transform.scale.x = this.facing;
-        eyes.sprite.tint.a = this.eyes * Yard.storm;
-        eyes.light2d.intensity = this.eyes * Yard.storm * 0.9;
+        eyes.sprite.tint.a = this.eyes * max(Yard.storm, only_now());
+        eyes.light2d.intensity = this.eyes * max(Yard.storm, only_now()) * 0.9;
         Yard.stance = stance();
         var stage: String = "cold-";
         if Yard.warm >= STORM_AT { stage = "half-"; }
@@ -969,7 +1088,7 @@ script Dog {
         if this.doing == "shake" || this.doing == "round" { return "crouch"; }
         if this.doing == "skip" || this.doing == "over" || this.doing == "cling" || this.doing == "dive" || this.doing == "drop" || this.doing == "aloft" { return "leap"; }
         if this.doing == "pulled" { return "rear"; }
-        if this.doing == "free" { if t < 0.34 { return "leap"; } else if t < 1.7 { return "dazed"; } else { return "stand"; } }
+        if is_only_a_dog() { return pose_without_it(t); }
         if this.doing == "slides" { return "crouch"; }
         if this.doing == "thaw" { if t < 1.9 { return "stand"; } else { return "sit"; } }
         if this.doing == "friend" {

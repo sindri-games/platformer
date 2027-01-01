@@ -82,6 +82,11 @@ fn play_part_of_it(run: &mut Run, seconds: u32, hands: Hands, part: f32) -> bool
             was = dog(run);
             continue;
         }
+        if yard(run, "out") > 0.5 {
+            stand_up_to_what_is_out(run, hands, &mut jump_for, step, &mut flared);
+            was = dog(run);
+            continue;
+        }
         let [x, y] = run.hare();
         let [dog_x, dog_y] = dog(run);
         let speed = (dog_x - was[0]) * 60.0;
@@ -172,6 +177,65 @@ fn play_part_of_it(run: &mut Run, seconds: u32, hands: Hands, part: f32) -> bool
     false
 }
 
+/// What comes out of it in between: out of the black, out from under it when it stands up, over it
+/// when it runs, and a flare into it when it is down or in reach.
+fn stand_up_to_what_is_out(
+    run: &mut Run,
+    hands: Hands,
+    jump_for: &mut u32,
+    step: u32,
+    flared: &mut u32,
+) {
+    let [x, y] = run.hare();
+    let (it_x, it_y) = (run.board("Husk.x"), run.board("Husk.y"));
+    let off = it_x - x;
+    let to_it = towards(x, it_x);
+    let mut pad = Pad::default();
+    let mut jump = 0;
+    match run.board("Husk.does").to_string().as_str() {
+        "1" if run.board("Husk.marked") > 0.5 => {
+            let mark = run.board("Husk.mark") - x;
+            if mark.abs() < 1.6 {
+                pad.x = -towards(0.0, mark);
+                if !(YARD[0] + 1.5..=YARD[1] - 1.5).contains(&x) {
+                    pad.x = -pad.x;
+                }
+            }
+        }
+        // Up it goes: and out from under it, and back to it once it is down.
+        "2" if it_y > 7.0 && off.abs() < 4.2 => {
+            pad.x = if x > 38.0 {
+                -1
+            } else if x < 21.0 {
+                1
+            } else {
+                -to_it
+            }
+        }
+        "2" if it_y < 7.0 && off.abs() > 3.0 => pad.x = to_it,
+        "3" if it_y < 7.2 && off.abs() < 5.2 => {
+            jump = 22;
+            pad.x = to_it;
+        }
+        "0" if off.abs() > 4.0 => pad.x = to_it,
+        _ => {}
+    }
+    if *jump_for == 0 && run.shared("grounded") > 0.5 {
+        *jump_for = jump;
+    }
+    if *jump_for > 0 {
+        *jump_for -= 1;
+        pad.jump = true;
+    }
+    if off.abs() < 4.4 && (it_y - y).abs() < 5.0 && step >= *flared + hands.pause {
+        *flared = step;
+        pad.flare = true;
+        pad.x = to_it;
+    }
+    run.hold(pad);
+    run.advance();
+}
+
 #[test]
 fn it_can_be_warmed_through_and_then_the_yard_is_open() {
     let mut run = come_to_the_yard(19.0, 6.0);
@@ -238,8 +302,21 @@ fn crowding_it_is_quicker_and_hurts_more() {
         hurt / quick > safe / slow,
         "{hurt} in {quick} and {safe} in {slow}"
     );
-    let (_, _, mut run) = until_the_storm(close, 3.0);
-    assert!(!play_the_yard(&mut run, 60, close), "and got away with it");
+    // And with no more warmth than anybody has, hardly once. The chain is broken already.
+    let lost = std::thread::scope(|all| {
+        let each = [26, 30, 34, 40, 46].map(|pause| {
+            all.spawn(move || {
+                let mut run = at_the_yard(19.0);
+                run.saved_before(&[("dog_loose", SaveValue::Flag(true))]);
+                run.wait(0.3);
+                !play_the_yard(&mut run, 90, Hands { pause, ..close }) || run.shared("falls") > 0.5
+            })
+        });
+        each.into_iter()
+            .map(|one| u32::from(one.join().unwrap()))
+            .sum::<u32>()
+    });
+    assert!(lost >= 4, "{lost} of 5");
 }
 
 #[test]
@@ -365,4 +442,67 @@ fn it_breaks_open_before_it_is_warm() {
     run.wait(2.5);
     assert!(run.position(wall)[1] < 1.0 && run.flag("warmed_dog"));
     assert!((run.shared("hurts") - hurts).abs() < 0.1);
+}
+
+/// Warmed a third of the way, the dog is not what one is up against.
+fn until_it_is_out(run: &mut Run) {
+    while yard(run, "out") < 0.5 {
+        assert!(!play_part_of_it(run, 1, CAREFUL, 1.0), "never came out");
+        assert!(run.shared("clock") < 90.0, "never came out");
+    }
+}
+
+#[test]
+fn the_dog_breaks_its_chain_to_get_it_off_the_hare() {
+    let mut run = come_to_the_yard(19.0, 6.0);
+    until_it_is_out(&mut run);
+    assert!((yard(&run, "part") - 1.0).abs() < 0.1 && yard(&run, "broken") < 0.5);
+    while run.board("Opening.since") < 0.0 {
+        assert!(!play_part_of_it(&mut run, 1, CAREFUL, 1.0));
+        assert!(run.shared("clock") < 150.0, "it never had enough");
+    }
+    // The hare is taken to where the chain does not go; nothing is done to it meanwhile.
+    let hurts = run.shared("hurts");
+    run.hold(Pad {
+        x: 1,
+        jump: true,
+        ..Pad::default()
+    });
+    run.wait(2.2);
+    let post = yard(&run, "post_x");
+    assert!((run.hare()[0] - post).abs() > 9.0, "{:?}", run.hare());
+    assert!(yard(&run, "broken") < 0.5 && yard(&run, "out") > 0.5);
+    let mut held_back = false;
+    while yard(&run, "broken") < 0.5 {
+        held_back |= (dog(&run)[0] - post).abs() > 7.5;
+        run.advance();
+        assert!(run.board("Opening.since") < 20.0, "it is left to it");
+    }
+    assert!(held_back && run.flag("dog_loose"));
+    while run.board("Opening.since") > -0.5 {
+        run.advance();
+        assert!(run.shared("hurts") <= hurts);
+    }
+    // It is down the dog again, and that is nobody's friend.
+    assert!(yard(&run, "out") < 0.5 && run.board("Husk.y") < 0.0);
+    assert!(dog(&run)[1] > 4.0 && (yard(&run, "part") - 2.0).abs() < 0.1);
+    assert!(run.shared("rapt") < 0.5);
+}
+
+#[test]
+fn what_is_out_has_the_better_of_whoever_stands_still() {
+    let mut run = come_to_the_yard(19.0, 6.0);
+    until_it_is_out(&mut run);
+    run.hold(Pad::default());
+    // Coming out, it has no time for anybody.
+    let hurts = run.shared("hurts");
+    run.wait(3.0);
+    assert!(run.shared("hurts") <= hurts);
+    run.wait(12.0);
+    assert!(
+        run.shared("hurts") > hurts + 2.5,
+        "{}",
+        run.shared("hurts") - hurts
+    );
+    assert!(yard(&run, "part") < 1.5);
 }
