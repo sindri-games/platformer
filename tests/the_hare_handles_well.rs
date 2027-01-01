@@ -568,3 +568,19 @@ fn a_stick_goes_the_way_it_is_pushed() {
     let left = dashed(-1.0, 0.0);
     assert!(left[0] < -1.0, "left went {left:?}");
 }
+
+/// A bell throws whoever comes down on any of it, but not whoever goes by.
+#[test]
+fn a_bell_is_hit_by_its_edge_as_well() {
+    let thrown = |off: f64| {
+        let mut run = Run::open_area("bells", [61.5 + off, 36.0, 0.0, 0.0], all()).unwrap();
+        (0..60).any(|_| {
+            hold(&mut run, REST, 1);
+            run.shared("vy") > 10.0
+        })
+    };
+    for off in [-1.0, -0.8, 0.0, 0.8, 1.0] {
+        assert!(thrown(off), "{off}");
+    }
+    assert!(!thrown(-1.5) && !thrown(1.5));
+}

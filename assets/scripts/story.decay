@@ -122,6 +122,10 @@ script Chime {
     on Answered() { this.since = 0.0; }
 }
 
+// All of it throws, out to the lip: whoever comes down on the edge of one has hit
+// it. `src/sim.rs` has the same.
+const BELL_HALF: number = 0.8;
+
 // A bell big enough to stand on, which does not care to be stood on. It
 // throws as a toadstool does.
 script Bell {
@@ -140,7 +144,7 @@ script Bell {
         this.transform.position.y = this.home_y - this.sunk * cos(this.sunk * 11.0) * 0.4;
         this.transform.rotation_z = swing(this.since, 0.2);
         let p = this.transform.position;
-        if this.rest <= 0.0 && Run.vy <= 0.5 && hare_within(p.x, this.home_y + 0.3, 0.38, 0.22) {
+        if this.rest <= 0.0 && Run.vy <= 0.5 && hare_within(p.x, this.home_y + 0.3, BELL_HALF, 0.35) {
             this.rest = 0.245;
             this.since = 0.0;
             this.sunk = 1.0;

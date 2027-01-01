@@ -2,7 +2,7 @@
 
 What has been decided and is not built yet, and the rules it is held to. **It gives
 the whole game away.** What is built is in [the-game.md](the-game.md); how areas are to
-be made deeper is in [bigger.md](bigger.md). Take a thing out of here once it is built.
+be made deeper is in [bigger.md](bigger.md), and how fighting is to be made better in [fighting.md](fighting.md). Take a thing out of here once it is built.
 
 ## What it is held to
 
