@@ -850,8 +850,20 @@ def lights(level):
     out = []
     for i, (x, y) in enumerate(level.lamps):
         out.append(thing(f"lamp-{i}", {**sprite("lamp.png#dead", 1.75, 4.75, 2, oy=2.375 - PX), **clips("dead", dead=(["dead"], 1), lit=(["lit"], 1)), **light(WARM, 0, 6.2, 3.6, 1.8),
-                                       **script("story", "Lamp", key=f"lamp_{level.number}_{i}", fails=i in level.fails, ahead=i in level.ahead), **flecks(glow=True, speed=2.4, offset=[0, 3.6], lifetime=0.9, gravity=[0, -2])}, x, y))
+                                       **script("story", "Lamp", key=f"lamp_{level.number}_{i}", fails=i in level.fails, ahead=i in level.ahead, fouled=i in level.fouled), **flecks(glow=True, speed=2.4, offset=[0, 3.6], lifetime=0.9, gravity=[0, -2])}, x, y))
+        # By the top of its roof.
+        if i in level.fouled + level.fails or (level.tall and i in level.tall[:2]):
+            out.append(thing(f"black-lamp-{i}", black("lamp", 3, lamp=f"lamp-{i}", tall=0), x, y + 4.6))
+    for i, (kind, x, y) in enumerate(level.black):
+        out.append(thing(f"black-{i}", black(kind, 5 if kind == "pool" else 3, tall=1 if kind == "pool" else 0.3), x, y))
     return out
+
+
+def black(kind, layer, **more):
+    """Some of what they leave: on the ground, by the middle of it, or hung over something, by the top."""
+    w, h = {"pool": (3, 1), "drips": (2, 1.875), "lamp": (1.5, 2.125)}[kind]
+    return {**sprite(f"black-{kind}.png#still-0", w, h, layer, oy=h / 2 - 2 * PX if kind == "pool" else -h / 2, unlit=True, shader="shaders/forgotten.wgsl", shader_params=[1, 0, 0, 0]),
+            **clips("still", still=([f"still-{k}" for k in range(6)], 0.22)), **flecks("speck-puff", glow=True, speed=2.4, lifetime=0.7, gravity=[0, 3], colors=DUST, max=30), **script("black", "Black", **more)}
 
 
 def top_at(level, x):
@@ -872,6 +884,13 @@ def followed(level):
         at = [x for x in at if top_at(level, x - 0.5) == top_at(level, x + 0.5)]
         out += [mark(str(i), x, top_at(level, x)) for i, x in enumerate(at)] + [mark(f"ahead-{i}", x, top_at(level, x)) for i, x in enumerate((ahead - 1.1, ahead - 0.3))]
         out.append(thing("follows", script("follows", "Follows", many=len(at)), first, 0))
+    if level.tall:
+        first, second, x = level.tall
+        still = lambda *names: {n.rsplit("-", 1)[0]: ([n], 1) for n in names}  # noqa: E731
+        out.append(thing("tall", {**sprite("forgotten.png#stand-0", 6, 6, 6, oy=3, unlit=True, shader="shaders/forgotten.wgsl", shader_params=[0, 0, 0, 0]),
+                                  **clips("stand", stand=(["stand-0", "stand-1", "stand-2", "stand-1"], 0.34), draw=(["draw-0", "draw-1"], 0.2), reach=(["reach-0", "reach-1"], 0.06), spent=(["spent-0", "spent-1"], 0.3)),
+                                  **flecks("speck-puff", glow=True, max=80, speed=4, offset=[0, 1.6], lifetime=0.9, gravity=[0, -2], colors=DUST),
+                                  **script("follows", "Tall", first=f"lamp-{int(first)}", second=f"lamp-{int(second)}", home=x, floor_y=top_at(level, x))}, x, -400))
     if level.peeks:
         x, y = level.peeks
         high = top_at(level, x)

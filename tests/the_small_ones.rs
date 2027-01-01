@@ -533,14 +533,14 @@ fn a_drop_swells_then_stands_where_it_fell_and_goes() {
 
 #[test]
 fn the_snuffer_claps_where_the_light_was() {
-    let mut run = later("road", 60.0, 12.0);
+    let mut run = later("road", 52.0, 12.0);
     let (snuffer, _) = nearest(&run, "snuffer");
     run.wait(1.15);
     assert!(!hurt(&run), "it did not aim first");
     run.wait(1.0);
     assert!(hurt(&run));
     // Told, and out from under it: then it is down, and can be warmed.
-    let mut run = later("road", 60.0, 12.0);
+    let mut run = later("road", 52.0, 12.0);
     let mut aimed = false;
     for step in 0..60 * 6 {
         let [x, y] = at(&run, &snuffer);

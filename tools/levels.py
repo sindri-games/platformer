@@ -79,9 +79,12 @@ mountain has stood, each FROM TO Y, trodden down to ice.
                                             the warmth from; and the water, every `w` with its top there, is ice for a while after
     bole X Y WIDTH HEIGHT                   a tree so big that there is room in it: the ground in there is bark, and what is hollow is wood
     scenery KIND X Y [LAYER]                a picture standing at X, Y
-    lamp X Y [fails|ahead]                  a dead street lamp, lit in passing; one that `fails` goes out again once, behind the hare,
+    black KIND X Y                          what they leave, where one has been: a `pool` of it on the ground, or `drips`, by the top of what they hang over
+    lamp X Y [fails|ahead|black]            a dead street lamp, lit in passing; a `black` one has it run down over it; one that `fails` goes out again once, behind the hare,
                                             and then the one `ahead` is lit, by nobody
     follows FROM TO LAMP                    somebody's feet in the snow, behind the hare, as far as the lamp at TO; and then by the one at LAMP
+    tall LAMP LAMP X                        somebody puts out the first lamp, by its number, once the hare is past it, and then stands at X
+                                            until the second is lit
     peeks X Y                               somebody looks over the edge at X, from the ground at Y, once the hare has its back to it
     shade KIND X Y FACING [HOUSE] [then:KIND]
                                             one of those who were here, seen only by firelight; and what it does once it has seen a flame
@@ -254,6 +257,9 @@ class Level:
     fails: list = field(default_factory=list)
     ahead: list = field(default_factory=list)
     follows: tuple = None
+    tall: tuple = None
+    black: list = field(default_factory=list)
+    fouled: list = field(default_factory=list)
     peeks: tuple = None
     swings: list = field(default_factory=list)
     strung: list = field(default_factory=list)
@@ -611,8 +617,14 @@ def standing(level, words):
         level.boles.append(tuple(map(int, rest)))
     elif kind == "scenery":
         level.scenery.append(dict(kind=rest[0], x=float(rest[1]), y=float(rest[2]), layer=int(rest[3]) if len(rest) > 3 else None))
+    elif kind == "black":
+        level.black.append((rest[0], *num(1, 2)))
+    elif kind == "tall":
+        level.tall = num(0, 1, 2)
     elif kind == "lamp":
         level.lamps.append(num(0, 1))
+        if "black" in rest:
+            level.fouled.append(len(level.lamps) - 1)
         if "fails" in rest:
             level.fails.append(len(level.lamps) - 1)
         if "ahead" in rest:

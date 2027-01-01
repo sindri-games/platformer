@@ -45,14 +45,14 @@ at: 128,628
                                                                                                                                                                 |#####################|   |########################               --###    #######################                ########################################################           ###
                                                                                                                                                                 |#####################|   |########################                 ##                  ##########^^^^^^^^^^^^^^^^########################################################   --   ---###
                                                                                                                                                 ##########      |#####################|   |########################################### ----             ##################################################################################           ###
-                                                                                                                                                ##########      |#####################|   |#########        ######         ###########       o    ###########################################                            ####################        ###
-                                                                                                                                         #################      |#####################|   |#######           ####              #######              ######################################                                  ##############       ----###
-                                                                                                                                         #################      ######################|   |####                                #######      ----      #################################                         o              ###########           ###
-                                                                                                                                         #################                        vv      |####                                #######                #################################                                        ###########           ###
-                                                                                                                                  #####################                                                        o               #######                  ######                 ########                        ---      ---    #############---      ###
-                                                                                                                                  #####################                                                             ---     o  #######            ----  ####                     ######            ###                       * ###########           ###
-                              ######################                                                                        B     #####################               ^^^ ### ^^                                               #######                  ##                         ####            ###    ^^^                  ###########           ###
-##############################################################################    ###                            ###    #########===##############################################################           ----        #############                  ##                         #######----#######################---##################---     ---###
+                                      ####                                                                                                      ##########      |#####################|   |#########        ######         ###########       o    ###########################################                            ####################        ###
+                                      ####                                                                                               #################      |#####################|   |#######           ####              #######              ######################################                                  ##############       ----###
+                               ---    ######                                                                                             #################      ######################|   |####                                #######      ----      #################################                         o              ###########           ###
+                                      ######                                                                                             #################                        vv      |####                                #######                #################################                                        ###########           ###
+                  #########           ######                                                                                      #####################                                                        o               #######                  ######                 ########                        ---      ---    #############---      ###
+                  #########        ---########            #####                                                                   #####################                                                             ---     o  #######            ----  ####                     ######            ###                       * ###########           ###
+               ############--         ########            #####                                                             B     #####################               ^^^ ### ^^                                               #######                  ##                         ####            ###    ^^^                  ###########           ###
+###########################           ########################################    ###                            ###    #########===##############################################################           ----        #############                  ##                         #######----#######################---##################---     ---###
 ##############################################################################    ###            ###             ###    ######         #############################################################                                        ----        ##                         ####                    ##########   ##################           ###
 ##############################################################################    ###       ~~~  ###             ###    ######         ###############################################################                                             o    ##                         ####   --                 ###                #########            ###
 ##############################################################################    ###  ~~~       ###             ###    ######         #################################################################                                                ##                         ####             c        ###                ######       ---     ###
@@ -65,15 +65,48 @@ at: 128,628
 ##############################################################################    ###            ###             ###    ################################################################################################################################################################################################################################
 ##############################################################################    ###            ###             ###    ################################################################################################################################################################################################################################
 ---
+// The way they went, and what they put down: the heavy things first. And who goes
+// after the lamps: seen to do it, then stood in the way of, and then only heard.
 lamp 12 12
-lamp 26 12
-lamp 40 13
-lamp 56 12 fails
+lamp 24 15
+lamp 49 12
+lamp 59 14 fails
 lamp 73 12 ahead
+tall 1 2 55.5
+follows 49.6 59 73
+scenery clock-out 8.5 12
+look 8.5 12 IT WAS THE FIRST THING/THEY PUT DOWN.
+scenery rocker 16.5 13
+scenery cradle-out 20.6 15
+shade walk-bundle 22 15 -1
+black drips 20.6 16.5
+black pool 30.8 11
+black pool 55.5 12
+scenery trunk-out 30 11
+scenery walkway-remains 32.5 11
+shade walk-stick 34 11 -1
+scenery milestone 39 19
+look 39 19 HEARTHWICK, ONE MILE.|AND ON THE OTHER SIDE, SCRATCHED IN/WITH SOMETHING SMALL AND SHARP:/THE SEA, ELEVEN DAYS.
+bird 40.6 19
+shade walk-hand 42.9 17 -1
+look 42.9 17 THEY CAME PAST THE HOUSE ALL NIGHT./NOBODY SANG.|THE SMALL ONE ASKS IF IT IS FAR./THE TALL ONE SAYS THAT IT IS NOT.
+scenery bundle 52.5 12
+scenery toys-out 61 14
+shade walk-bundle 65 12 -1
+shade child-wave 71.2 12 1
+scenery mitten 71.9 12
+look 71.5 12 HE THOUGHT IT WAS A HOLIDAY.
+foe snuffer 52 15 10 found_dash
+snow_hare 4 25.2 15
+scenery road-fir 2 12 -15
+scenery road-sapling 22 15 -15
+scenery road-fir 36 11 -15
+scenery road-sapling 47 12 -15
+scenery road-fir 69 12 -15
 lamp 126 12
 lamp 150 20
 lamp 198 24
-lamp 212 24
+lamp 212 24 black
 lamp 228.5 40
 lamp 242 25
 lamp 254 24
@@ -81,18 +114,12 @@ lamp 296 39
 lamp 313 39
 lamp 336 30
 
-// somebody comes along behind
-follows 31.6 56 73
 peeks 130 12
 
 slab 102 11 4 6 0 5
 hollow 150 12 38 12
 hollow 126 6 9 5
 scenery fence 4 12
-scenery pine-dead 19 12
-scenery milestone 33 13
-scenery fence 60 12
-scenery pine-dead 63 12
 scenery bridge-end 76 12
 scenery bridge-end 122 12
 scenery cart 220 24
@@ -104,11 +131,6 @@ scenery bench-out 306 39
 scenery pine-dead 299 39
 scenery signpost 332 30
 scenery stump 134 15
-shade walk-bundle 28 12 -1
-shade walk-stick 32 13 -1
-shade walk-hand 45 13 -1
-shade child-wave 58 12 1
-shade walk-bundle 72 12 -1
 shade lamplighter 170 13 1
 shade cart-push 224.4 24 -1
 shade cart-pull 214.6 24 -1
@@ -126,9 +148,6 @@ exit bottom 85 97 gorge
 exit bottom 100 113 gorge
 exit bottom 116 120 gorge
 exit right 30 36 bells
-bird 37 13
-bird 38.8 13
-bird 64.5 12
 bird 130 15
 bird 201 24
 bird 203.4 24
@@ -136,17 +155,8 @@ bird 246 24
 bird 303 39
 bird 316 39
 
-scenery road-fir 0 12 -15
-scenery road-sapling 4 12 -15
-scenery road-sapling 23 12 -15
-scenery road-fir 30 13 -15
-scenery road-sapling 45 13 -15
-scenery road-fir 49 13 -15
-scenery road-sapling 66 12 -15
-scenery road-fir 75 12 -15
 meets bellwood bells 26
 meets gorge gorge 8
-foe snuffer 60 15 12 found_dash
 foe snuffer 170 27 11
 // three children made it, and nobody told it that they were going
 snowman 204 24 192 227
@@ -154,13 +164,9 @@ snowman 204 24 192 227
 snow_hare 1 195.6 24 waits=snow_came_along
 snow_hare 2 195.6 24 waits=warmed_snowman
 snow_hare 3 124.4 12
-snow_hare 4 35 13
 look 204 24 until=warmed_snowman THEY MADE IT WHILE THE GROWN ONES/TALKED ABOUT THE CART.|SO THAT THERE WOULD BE SOMEBODY/TO WAIT WITH.
 foe snuffer 306 42.4 12
 // for whoever stops to look
-look 33 13 HEARTHWICK, ONE MILE.|AND ON THE OTHER SIDE, SCRATCHED IN/WITH SOMETHING SMALL AND SHARP:/THE SEA, ELEVEN DAYS.
-look 45 13 THEY CAME PAST THE HOUSE ALL NIGHT./NOBODY SANG.|THE SMALL ONE ASKS IF IT IS FAR./THE TALL ONE SAYS THAT IT IS NOT.
-look 58 12 HE THOUGHT IT WAS A HOLIDAY.
 look 122 12 until=warmed_bridge THE BRIDGE WENT FIRST.|THE ROPES ARE NOT FRAYED./THEY WERE CUT, AND FROM THIS SIDE.
 look 122 12 after=warmed_bridge THE ROPES ARE MADE FAST AGAIN.|NOBODY HERE KNOWS THAT KNOT.
 look 170 13 TWENTY YEARS HE CAME BY AT DUSK/TO LIGHT THEM.|THE LAST TIME, HE CAME BY AT DUSK/TO PUT THEM OUT.

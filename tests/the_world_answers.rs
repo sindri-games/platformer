@@ -355,7 +355,7 @@ fn the_ice_on_the_hall_says_which_houses_are_cold() {
 
 #[test]
 fn birds_go_when_they_are_come_near_and_stay_by_a_fire() {
-    let mut run = Run::open_area("road", [45.0, 13.44, 0.0, 0.0], ALL).unwrap();
+    let mut run = Run::open_area("road", [41.7, 19.44, 0.0, 0.0], ALL).unwrap();
     run.wait(1.0);
     let sat = place(&run, "bird-0");
     walk(&mut run, -1, 0.9);
@@ -424,7 +424,7 @@ fn what_there_is_to_know_is_only_for_whoever_looks() {
         let line = run.find("read-0").unwrap();
         run.world.get(line).unwrap().components["sindri.text"]["text"].clone()
     };
-    let mut run = Run::open_area("road", [47.5, 13.44, 0.0, 0.0], ALL).unwrap();
+    let mut run = Run::open_area("road", [43.7, 17.44, 0.0, 0.0], ALL).unwrap();
     run.wait(0.3);
     walk(&mut run, -1, 0.3);
     run.wait(1.5);
