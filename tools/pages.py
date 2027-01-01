@@ -41,15 +41,31 @@ def shaded(id_, text, size, y, parent):
 
 
 def title():
-    return page("Tinderfoot", "Title", picture("logo", "logo", 1.62, 1.62 * 0.1445, 0, 0.56),
-                thing("tagline", {}), shaded("tagline-all", "ONE WARM HARE. A WINTER THAT GOT UP.", 0.068, 0.34, "tagline"),
-                # On a phone held upright.
-                thing("tagline-tall", {}, off=True), shaded("tagline-one", "ONE WARM HARE.", 0.074, 0.375, "tagline-tall"), shaded("tagline-two", "A WINTER THAT GOT UP.", 0.074, 0.29, "tagline-tall"),
-                button("play", "PLAY", 0.66, 0.16, 0, 0.1, 0.09, first=True),
-                button("settings", "SETTINGS", 0.66, 0.13, 0, -0.08, 0.066),
-                button("new", "NEW GAME", 0.9, 0.13, 0, -0.235, 0.066),
-                button("quit", "QUIT", 0.66, 0.13, 0, -0.39, 0.066),
-                lamp_at(3.0, False), lamp_at(17.5, False), little_hare(5.6))
+    # One continuous view. The hare stands on the rise at pixel (530, 267).
+    unit = 13 / 360
+    hare = little_hare(10 + (530 - 432) * unit)
+    hare["transform_3d"]["position"][1] = (360 - 267 + 18) * unit
+    hare["components"] = {**sprite("hare.png#idle-0", 48 * unit, 48 * unit, 6, unlit=True),
+                          "sindri.animation.sprite": hare["components"]["sindri.animation.sprite"]}
+    out = page("Tinderfoot", "Title", picture("logo", "logo", 1.62, 1.62 * 50 / 307, 0, 0.52),
+               thing("tagline", {}), shaded("tagline-all", "ONE WARM HARE. A WINTER THAT GOT UP.", 0.068, 0.265, "tagline"),
+               thing("tagline-tall", {}, off=True), shaded("tagline-one", "ONE WARM HARE.", 0.074, 0.32, "tagline-tall"),
+               shaded("tagline-two", "A WINTER THAT GOT UP.", 0.074, 0.23, "tagline-tall"),
+               button("play", "PLAY", 0.96, 0.18, 0, 0.015, 0.09, first=True),
+               button("settings", "SETTINGS", 0.96, 0.155, 0, -0.20, 0.066),
+               button("new", "NEW GAME", 0.96, 0.155, 0, -0.40, 0.066),
+               button("quit", "QUIT", 0.96, 0.155, 0, -0.60, 0.066),
+               lamp_at(3.0, False), lamp_at(17.5, False), hare)
+    for entity in out["entities"]:
+        name = entity["id"]
+        if name == "snow":
+            entity["components"] = sprite("title-valley.png", 864 * unit, 13, 0, unlit=True)
+            entity["transform_3d"]["position"][1] = 6.5
+        elif name in ("far", "mid", "near", "mountain", "mountain-foot", "page-lamp-3.0", "page-lamp-17.5"):
+            entity["disabled"] = True
+        elif name == "weather":
+            entity["components"]["sindri.particles"].update(rate=19, speed=0.52, size=0.10, size_end=0.07)
+    return out
 
 
 def settings():

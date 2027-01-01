@@ -43,7 +43,7 @@ import wearer
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
-BORDERS = {"panel": [6, 6, 6, 6], "ice": [6, 6, 6, 6], "old-ice": [6, 6, 6, 6], "thin-ice": [6, 0, 6, 0], "slab": [8, 0, 8, 0], "plate": [4, 4, 4, 4], "gate-hatch": [6, 6, 6, 6], "gate-door": [3, 11, 3, 11],
+BORDERS = {"panel": [26, 26, 26, 26], "menu-button": [16, 10, 16, 10], "ice": [6, 6, 6, 6], "old-ice": [6, 6, 6, 6], "thin-ice": [6, 0, 6, 0], "slab": [8, 0, 8, 0], "plate": [4, 4, 4, 4], "gate-hatch": [6, 6, 6, 6], "gate-door": [3, 11, 3, 11],
            **{f"ledge-{r}": [8, 0, 8, 0] for r in art.LEDGES}}
 
 

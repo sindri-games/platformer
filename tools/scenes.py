@@ -318,7 +318,7 @@ def picture(id_, texture, w, h, x=0.0, y=0.0, anchor="center", layer=99, parent=
 
 
 def panel(id_, w, h, x=0.0, y=0.0, layer=90, parent=None, off=False):
-    return picture(id_, "panel", w, h, x, y, layer=layer, parent=parent, off=off, draw="sliced", border_scale=0.008)
+    return picture(id_, "panel", w, h, x, y, layer=layer, parent=parent, off=off, draw="sliced", border_scale=0.005)
 
 
 def plate(anchor, layer):
@@ -326,9 +326,12 @@ def plate(anchor, layer):
 
 
 def button(id_, label, w, h, x=0.0, y=0.0, size=0.075, first=False, parent=None, layer=95, name=None):
+    frame = picture(id_, "menu-button", w, h, x, y, layer=layer, parent=parent, draw="sliced",
+                    border_scale=min(0.006, h / 24), tint=[0.22, 0.36, 0.62, 1])
+    frame["components"].update({
+        "sindri.ui.button": {"label": name or label, "autofocus": first, "disabled": False}, **script("shell", "Button")})
     return [
-        thing(id_, {**plate("center", layer),
-                    "sindri.ui.button": {"label": name or label, "autofocus": first, "disabled": False}, **script("shell", "Button")}, x, y, w, h, parent=parent),
+        frame,
         words(f"{id_}-label", label, size, x, y, layer=layer + 2, parent=parent),
     ]
 

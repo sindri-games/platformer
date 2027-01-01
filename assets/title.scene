@@ -309,7 +309,8 @@
      1
     ]
    },
-   "components": {}
+   "components": {},
+   "disabled": true
   },
   {
    "id": "far-0",
@@ -464,7 +465,8 @@
      1
     ]
    },
-   "components": {}
+   "components": {},
+   "disabled": true
   },
   {
    "id": "mid-0",
@@ -619,7 +621,8 @@
      1
     ]
    },
-   "components": {}
+   "components": {},
+   "disabled": true
   },
   {
    "id": "near-0",
@@ -781,11 +784,11 @@
      "turbulence_scale": 3,
      "playing": true,
      "texture": "textures/speck-puff.png",
-     "rate": 34,
+     "rate": 19,
      "max": 400,
      "lifetime": 11,
      "lifetime_spread": 0.3,
-     "speed": 0.9,
+     "speed": 0.52,
      "speed_spread": 0.6,
      "direction": 250,
      "spread": 30,
@@ -799,8 +802,8 @@
       -0.06
      ],
      "drag": 0,
-     "size": 0.14,
-     "size_end": 0.12,
+     "size": 0.1,
+     "size_end": 0.07,
      "space": "world",
      "layer": 12,
      "colors": [
@@ -878,7 +881,8 @@
      ],
      "unlit": true
     }
-   }
+   },
+   "disabled": true
   },
   {
    "id": "mountain-foot",
@@ -922,7 +926,8 @@
      "unlit": true
     }
    },
-   "parent": "mountain"
+   "parent": "mountain",
+   "disabled": true
   },
   {
    "id": "snow",
@@ -930,7 +935,7 @@
    "transform_3d": {
     "position": [
      10.0,
-     0.0,
+     6.5,
      0.0
     ],
     "rotation": [
@@ -947,10 +952,10 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/white.png",
+     "texture": "textures/title-valley.png",
      "size": [
-      60,
-      4
+      31.2,
+      13
      ],
      "offset": [
       0.0,
@@ -958,11 +963,12 @@
      ],
      "layer": 0,
      "tint": [
-      0.62,
-      0.72,
-      0.95,
+      1,
+      1,
+      1,
       1
-     ]
+     ],
+     "unlit": true
     }
    }
   },
@@ -1036,7 +1042,7 @@
    "transform_3d": {
     "position": [
      0.0,
-     0.56,
+     0.52,
      0.0
     ],
     "rotation": [
@@ -1047,7 +1053,7 @@
     ],
     "scale": [
      1.62,
-     0.23409,
+     0.26384,
      1
     ]
    },
@@ -1094,7 +1100,7 @@
    "transform_3d": {
     "position": [
      0.007,
-     0.332,
+     0.257,
      0.0
     ],
     "rotation": [
@@ -1144,7 +1150,7 @@
    "transform_3d": {
     "position": [
      0.0,
-     0.34,
+     0.265,
      0.0
     ],
     "rotation": [
@@ -1218,7 +1224,7 @@
    "transform_3d": {
     "position": [
      0.007,
-     0.367,
+     0.312,
      0.0
     ],
     "rotation": [
@@ -1268,7 +1274,7 @@
    "transform_3d": {
     "position": [
      0.0,
-     0.375,
+     0.32,
      0.0
     ],
     "rotation": [
@@ -1318,7 +1324,7 @@
    "transform_3d": {
     "position": [
      0.007,
-     0.282,
+     0.222,
      0.0
     ],
     "rotation": [
@@ -1368,7 +1374,7 @@
    "transform_3d": {
     "position": [
      0.0,
-     0.29,
+     0.23,
      0.0
     ],
     "rotation": [
@@ -1418,7 +1424,7 @@
    "transform_3d": {
     "position": [
      0.0,
-     0.1,
+     0.015,
      0.0
     ],
     "rotation": [
@@ -1428,24 +1434,24 @@
      1
     ],
     "scale": [
-     0.66,
-     0.16,
+     0.96,
+     0.18,
      1
     ]
    },
    "components": {
     "sindri.ui.image": {
-     "texture": "textures/plate.png",
+     "texture": "textures/menu-button.png",
      "anchor": "center",
      "layer": 95,
-     "draw": "sliced",
-     "border_scale": 0.006,
      "tint": [
-      0.045,
-      0.045,
-      0.16,
-      0.96
-     ]
+      0.22,
+      0.36,
+      0.62,
+      1
+     ],
+     "draw": "sliced",
+     "border_scale": 0.006
     },
     "sindri.ui.button": {
      "label": "PLAY",
@@ -1465,7 +1471,7 @@
    "transform_3d": {
     "position": [
      0.0,
-     0.1,
+     0.015,
      0.0
     ],
     "rotation": [
@@ -1514,7 +1520,7 @@
    "transform_3d": {
     "position": [
      0.0,
-     -0.08,
+     -0.2,
      0.0
     ],
     "rotation": [
@@ -1524,24 +1530,24 @@
      1
     ],
     "scale": [
-     0.66,
-     0.13,
+     0.96,
+     0.155,
      1
     ]
    },
    "components": {
     "sindri.ui.image": {
-     "texture": "textures/plate.png",
+     "texture": "textures/menu-button.png",
      "anchor": "center",
      "layer": 95,
-     "draw": "sliced",
-     "border_scale": 0.006,
      "tint": [
-      0.045,
-      0.045,
-      0.16,
-      0.96
-     ]
+      0.22,
+      0.36,
+      0.62,
+      1
+     ],
+     "draw": "sliced",
+     "border_scale": 0.006
     },
     "sindri.ui.button": {
      "label": "SETTINGS",
@@ -1561,7 +1567,7 @@
    "transform_3d": {
     "position": [
      0.0,
-     -0.08,
+     -0.2,
      0.0
     ],
     "rotation": [
@@ -1610,7 +1616,7 @@
    "transform_3d": {
     "position": [
      0.0,
-     -0.235,
+     -0.4,
      0.0
     ],
     "rotation": [
@@ -1620,24 +1626,24 @@
      1
     ],
     "scale": [
-     0.9,
-     0.13,
+     0.96,
+     0.155,
      1
     ]
    },
    "components": {
     "sindri.ui.image": {
-     "texture": "textures/plate.png",
+     "texture": "textures/menu-button.png",
      "anchor": "center",
      "layer": 95,
-     "draw": "sliced",
-     "border_scale": 0.006,
      "tint": [
-      0.045,
-      0.045,
-      0.16,
-      0.96
-     ]
+      0.22,
+      0.36,
+      0.62,
+      1
+     ],
+     "draw": "sliced",
+     "border_scale": 0.006
     },
     "sindri.ui.button": {
      "label": "NEW GAME",
@@ -1657,7 +1663,7 @@
    "transform_3d": {
     "position": [
      0.0,
-     -0.235,
+     -0.4,
      0.0
     ],
     "rotation": [
@@ -1706,7 +1712,7 @@
    "transform_3d": {
     "position": [
      0.0,
-     -0.39,
+     -0.6,
      0.0
     ],
     "rotation": [
@@ -1716,24 +1722,24 @@
      1
     ],
     "scale": [
-     0.66,
-     0.13,
+     0.96,
+     0.155,
      1
     ]
    },
    "components": {
     "sindri.ui.image": {
-     "texture": "textures/plate.png",
+     "texture": "textures/menu-button.png",
      "anchor": "center",
      "layer": 95,
-     "draw": "sliced",
-     "border_scale": 0.006,
      "tint": [
-      0.045,
-      0.045,
-      0.16,
-      0.96
-     ]
+      0.22,
+      0.36,
+      0.62,
+      1
+     ],
+     "draw": "sliced",
+     "border_scale": 0.006
     },
     "sindri.ui.button": {
      "label": "QUIT",
@@ -1753,7 +1759,7 @@
    "transform_3d": {
     "position": [
      0.0,
-     -0.39,
+     -0.6,
      0.0
     ],
     "rotation": [
@@ -1836,7 +1842,8 @@
       1
      ]
     }
-   }
+   },
+   "disabled": true
   },
   {
    "id": "page-lamp-17.5",
@@ -1878,15 +1885,16 @@
       1
      ]
     }
-   }
+   },
+   "disabled": true
   },
   {
    "id": "page-hare",
    "name": "page-hare",
    "transform_3d": {
     "position": [
-     5.6,
-     2.8375,
+     13.53889,
+     4.008333333333333,
      0.0
     ],
     "rotation": [
@@ -1905,8 +1913,8 @@
     "sindri.sprite": {
      "texture": "textures/hare.png#idle-0",
      "size": [
-      1.875,
-      1.875
+      1.73333,
+      1.73333
      ],
      "offset": [
       0.0,
@@ -1918,7 +1926,8 @@
       1,
       1,
       1
-     ]
+     ],
+     "unlit": true
     },
     "sindri.animation.sprite": {
      "clips": {
@@ -1937,24 +1946,6 @@
      },
      "playing": "idle",
      "speed": 1
-    },
-    "sindri.light2d": {
-     "color": [
-      1.0,
-      0.68,
-      0.36,
-      1
-     ],
-     "intensity": 1.3,
-     "radius": 6.5,
-     "falloff": 1.4,
-     "height": 1.6,
-     "offset": [
-      0,
-      0.0
-     ],
-     "flicker": 0.0,
-     "shadows": false
     }
    }
   }
