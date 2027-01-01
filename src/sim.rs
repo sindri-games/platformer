@@ -278,6 +278,9 @@ pub struct Level {
     #[serde(default)]
     pub floes: Vec<Floe>,
     pub springs: Vec<[f64; 2]>,
+    /// What throws as they do, and is wider.
+    #[serde(default)]
+    pub bells: Vec<[f64; 2]>,
     pub coals: Vec<[f64; 2]>,
     /// What there is to swing from.
     #[serde(default)]
@@ -1493,9 +1496,10 @@ impl Level {
         if let (false, Some(p)) = (self.doors.is_empty(), self.hearth) {
             s.hearth |= within(s, p[0], p[1], 0.7, 0.9);
         }
-        for (i, p) in self.springs.iter().enumerate() {
-            if s.spring_rest[i] <= s.step && s.vy <= 0.5 && within(s, p[0], p[1] + 0.3, 0.38, 0.22)
-            {
+        let bells = self.bells.iter().map(|p| (p, 0.8, 0.35));
+        let springs = self.springs.iter().map(|p| (p, 0.38, 0.22));
+        for (i, (p, w, h)) in bells.chain(springs).enumerate() {
+            if s.spring_rest[i] <= s.step && s.vy <= 0.5 && within(s, p[0], p[1] + 0.3, w, h) {
                 s.spring_rest[i] = s.step + 15;
                 thrown(s, 21.0);
             }
