@@ -44,7 +44,7 @@ takes two hits or more; it is met by itself first, where nothing can go wrong; a
 | The hands *(built)* | A stain, and then only hands, out of the floor | Hold on. Nothing hurts until something else comes |
 | The stilts *(built)* | Two legs, too long, and not much on top | Steps over things. Where the foot will come down is seen first |
 | The veil *(built)* | A sheet, with somebody's shape under it | Comes down over the hare, and it is dark until it is shaken off |
-| The swollen one *(built)* | Round, and too full | Slow. Bursts, and leaves pools where it stood |
+| The swollen one *(built)* | Round, and too full | Slow. Goes to and fro, and some of it has to come up whoever is there. Bursts, and leaves pools where it stood |
 | The one like you *(built)* | The hare, in black | Does what the hare did, a second later |
 | The folded one *(built)* | A black stick, leant on a wall | Unfolds when it is gone by |
 | The mouths *(built)* | A heap of plates with a hole in each | Does nothing but call, and then the others come |

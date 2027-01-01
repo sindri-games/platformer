@@ -21,6 +21,11 @@ const FALLS: number = 21.0;
 const ROLLS: number = 12.5;
 const NEEDLES: number = 8.0;
 const SEAMS: number = 6.0;
+// How high the roof is, how far behind the hare it keeps, up there, and how quick it is.
+const ROOF: number = 13.5;
+const KEEPS_BEHIND: number = 6.5;
+const ALONG_THE_ROOF: number = 9.5;
+const LAMPS: number = 3.0;
 // How long it is only dark, under there, before it is cold.
 const COLD_AFTER: number = 9.0;
 
@@ -58,6 +63,9 @@ script Quilt {
     var bites: number = 0.0;
     // It has been about long enough since it was last cold.
     var more: number = 0.0;
+    // For how long it goes on, up there, after the hare has stopped; and how much of it can be seen.
+    var creeps: number = 0.0;
+    var dim: number = 0.0;
 
     fn start() {
         this.x = this.transform.position.x;
@@ -138,7 +146,7 @@ script Quilt {
 
     // The hare may always go. It does not leave the room after it.
     fn keep_watch(dt: number) {
-        if this.doing == "heap" || this.doing == "listen" || this.doing == "back" { return; }
+        if this.doing == "heap" || this.doing == "hunts" || this.doing == "back" { return; }
         would_keep(this.home_x - 1.4, this.floor_y + 0.43);
         if in_the_room() && !Run.home && !Ashes.flame {
             this.gone_for = 0.0;
@@ -153,6 +161,8 @@ script Quilt {
     fn lie_down() {
         Rime.on(World.find("rime-0")).up = false;
         play_song(11.0);
+        Bed.lamps_off = false;
+        Bed.on_roof_x = -999.0;
         let_go_of_everything();
         Bed.part = min(2.0, Bed.part);
         if Bed.part == 1.0 { Bed.warm = 0.0; } else { Bed.warm = APART_AT; }
@@ -188,7 +198,7 @@ script Quilt {
         Bed.lined = clamp(Bed.lined + clamp(lined - Bed.lined, -dt * 0.6, dt * 0.45), 0.0, 1.0);
         if this.doing != "swell" { Bed.swell = max(0.0, Bed.swell - dt * 1.5); }
         var here: number = 0.0;
-        if whole() && this.doing != "heap" && this.doing != "listen" && this.doing != "gathers" && this.doing != "under" && this.doing != "thaw" && this.doing != "back" { here = 1.0; }
+        if whole() && this.doing != "heap" && this.doing != "gathers" && this.doing != "under" && this.doing != "thaw" && this.doing != "back" { here = 1.0; }
         if this.doing == "round" { here = 0.0; }
         this.shown = lerp(this.shown, here, 1.0 - exp(-8.0 * dt));
     }
@@ -200,13 +210,19 @@ script Quilt {
             Bed.stance = 0.0;
             this.x = this.home_x;
             this.up = 0.0;
-            // Whatever was going from bed to bed has stopped.
-            if in_the_room() && Run.x < this.right - 2.2 && abs(Run.x - this.home_x) < 6.0 && !Run.out && !Ashes.flame {
-                hush();
-                begin("listen");
+            if !in_the_room() || Run.x > this.right - 3.0 || Run.out || Ashes.flame { return; }
+            if Bed.part == 1.0 && !Save.flag("met_quilt", false) {
+                // In behind whoever it is, and not from where it was last seen.
+                this.x = clamp(Run.x + sign(Run.x - this.home_x) * 11.0, this.left + 2.0, this.right - 2.0);
+                this.creeps = 0.0;
+                begin("hunts");
+            } else if abs(Run.x - this.home_x) < 6.0 {
+                wake();
             }
-        } else if this.doing == "listen" {
-            if Bed.part > 1.0 || t >= 1.3 { wake(); }
+        } else if this.doing == "hunts" {
+            hunts(dt);
+        } else if this.doing == "drops" {
+            drops();
         } else if this.doing == "gathers" {
             gathers();
         } else if this.doing == "under" {
@@ -226,15 +242,82 @@ script Quilt {
         }
     }
 
-    // Every blanket in the room gets up at once.
+    // It is not on its line any more. It is on the roof, and comes along: as long as
+    // they go, it goes; and when they stop, it is a little late in stopping. What is
+    // lit behind them goes out.
+    fn hunts(dt: number) {
+        if !in_the_room() || Run.out || Ashes.flame {
+            Bed.on_roof_x = -999.0;
+            begin("heap");
+            return;
+        }
+        if abs(Run.vx) > 1.0 { this.creeps = 0.55; } else { this.creeps = max(0.0, this.creeps - dt); }
+        let side = sign(Run.x - this.home_x);
+        let off = Run.x + side * KEEPS_BEHIND - this.x;
+        if this.creeps > 0.0 && off * side < 0.0 {
+            let before = floor(this.x / 1.7);
+            this.vx = -side * min(ALONG_THE_ROOF, abs(off) * 3.0);
+            if floor((this.x + this.vx * dt) / 1.7) != before { Audio.play("audio/rustle.wav", 0.16); }
+        }
+        Bed.on_roof_x = this.x;
+        this.up = under_the_roof();
+        for i in 0..LAMPS {
+            let lamp = World.find("night-lamp-" + i.fixed(0));
+            if (lamp.transform.position.x - this.x) * side > 0.0 { NightLamp.on(lamp).goes_out(); }
+        }
+        // And then there is the last of them.
+        if abs(Run.x - this.home_x) < 8.0 && Run.grounded { wake(); }
+    }
+
+    // It comes down where the walls do.
+    fn under_the_roof() -> number { return ROOF - max(0.0, max(this.x - this.right + 7.0, this.left + 5.0 - this.x)) * 0.5; }
+
+    // Over them, and on; and down it comes, among the beds.
+    fn drops() {
+        let r = Opening.roars;
+        let t = this.since;
+        if t < r * 0.5 {
+            let u = t / (r * 0.5);
+            this.x = lerp(this.from_x, this.home_x, u * u * (3.0 - 2.0 * u));
+            this.up = lerp(under_the_roof(), ROOF, u);
+        } else {
+            let u = min(1.0, (t - r * 0.5) / (r * 0.22));
+            this.up = lerp(ROOF, 0.35, u * u);
+        }
+        Bed.on_roof_x = this.x;
+        if at(r * 0.5) { Audio.play("audio/swoop.wav", 0.7); }
+        if at(r * 0.72) {
+            Audio.play("audio/whump.wav", 0.8);
+            Run.shake = max(Run.shake, 0.6);
+            Effects.emit(World.find("quilt-dust"), 50.0);
+        }
+        if at(r) {
+            Audio.play("audio/flap.wav", 1.0);
+            Audio.play("audio/roar.wav", 0.45);
+            Effects.emit(this.entity, 50.0);
+        }
+        if t < Opening.ends { return; }
+        Bed.on_roof_x = -999.0;
+        begin("stand");
+    }
+
+    // What had come apart already gets up off the beds.
     fn wake() {
-        play_song(15.0);
+        opens(this.home_x, this.floor_y + 2.6, 15.0, 2.2, "met_quilt");
+        Bed.lamps_off = true;
+        for i in 0..LAMPS { NightLamp.on(World.find("night-lamp-" + i.fixed(0))).goes_out(); }
+        this.from_x = this.x;
         Rime.on(World.find("rime-0")).up = true;
         this.flare_seen = Run.flares;
         this.burnt = Bed.burnt;
         this.gone_for = 0.0;
-        this.x = this.home_x;
         Bed.stance = 1.0;
+        if Bed.part == 1.0 {
+            Bed.seen = 0.0;
+            begin("drops");
+            return;
+        }
+        this.x = this.home_x;
         Bed.x = this.home_x;
         Bed.y = this.floor_y + 2.4;
         Bed.seen = 1.0;
@@ -247,20 +330,11 @@ script Quilt {
     fn gathers() {
         Bed.x = this.home_x;
         if at(0.5) {
-            Hud.on(World.find("hud")).name_it();
             Audio.play("audio/wings.wav", 0.6);
-            if Bed.part == 1.0 { make(TOGETHER); } else { make(SWIRL); }
+            make(SWIRL);
         }
-        if Bed.part > 1.0 {
-            Bed.y = this.floor_y + 6.6;
-            if this.since > 1.3 { begin("swirl"); }
-            return;
-        }
-        if at(1.35) { Audio.play("audio/whump.wav", 0.5); }
-        if this.since < 1.5 { return; }
-        Bed.seen = 0.0;
-        this.shown = 1.0;
-        begin("rise");
+        Bed.y = this.floor_y + 6.6;
+        if this.since > 1.3 && this.since >= Opening.ends { begin("swirl"); }
     }
 
     // ---- In one piece.
@@ -757,7 +831,7 @@ script Quilt {
     fn lies_low() -> bool { return this.doing == "flat" || this.doing == "dazed"; }
 
     fn what_was_warmed() {
-        if this.doing == "heap" || this.doing == "listen" || this.doing == "gathers" || this.doing == "back" || this.doing == "under" { return; }
+        if this.doing == "heap" || this.doing == "hunts" || this.doing == "drops" || this.doing == "gathers" || this.doing == "back" || this.doing == "under" { return; }
         if Bed.part == 1.0 {
             if Run.flares == this.flare_seen || !flared(this.x, middle(), half_wide(), half_tall()) { return; }
             this.flare_seen = Run.flares;
@@ -819,7 +893,7 @@ script Quilt {
     fn meet_the_hare() {
         // Lying down it is only a quilt; and coming down, it is over the hare
         // before it is on it.
-        if lies_low() || done() || this.doing == "heap" || this.doing == "listen" || this.doing == "gathers" || this.doing == "rise" || this.doing == "back" || this.doing == "drift" || this.doing == "curl" || over_the_hare() { return; }
+        if lies_low() || done() || this.doing == "heap" || this.doing == "hunts" || this.doing == "drops" || this.doing == "gathers" || this.doing == "rise" || this.doing == "back" || this.doing == "drift" || this.doing == "curl" || over_the_hare() { return; }
         let half_w = half_wide() - 0.35;
         if !hare_within(this.x, middle(), half_w, half_tall() - 0.3) || Run.home || Run.spared || Run.blue { return; }
         let hare = Hare.on(World.find("hare"));
@@ -870,6 +944,7 @@ script Quilt {
         if this.since < 2.4 { return; }
         Audio.play("audio/heart.wav", 0.5);
         Save.set_flag("warmed_quilt", true);
+        Bed.lamps_off = false;
         Bed.seen = 0.0;
         begin("tuck_in");
     }
@@ -943,11 +1018,23 @@ script Quilt {
         var way: number = 1.0;
         if this.doing == "curl" || this.doing == "roll" { way = this.facing; }
         this.transform.scale.x = way;
+        // On the roof it is the wrong way up, and there is not much of it to be seen.
+        let on_the_roof = this.doing == "hunts" || this.doing == "drops" && this.since < Opening.roars * 0.5;
+        var upright: number = 1.0;
+        var dim: number = 0.0;
+        if on_the_roof {
+            upright = -1.0;
+            dim = 1.0;
+        }
+        this.transform.scale.y = upright;
+        this.dim = lerp(this.dim, dim, 0.12);
+        if this.dim < 0.01 { this.dim = 0.0; }
+        this.sprite.color_multiply = Color(1.0 - this.dim * 0.62, 1.0 - this.dim * 0.6, 1.0 - this.dim * 0.42, 1.0);
         this.sprite.tint.a = this.shown;
         this.sprite.color_offset = struck_white(this.glow);
         var warmth = Bed.warm / DRY;
         if done() { warmth = 1.0; }
-        this.light2d.intensity = (0.5 + warmth * 0.7 + this.glow * 1.4) * this.shown;
+        this.light2d.intensity = (0.5 + warmth * 0.7 + this.glow * 1.4) * this.shown * (1.0 - this.dim);
         this.light2d.color = Color(lerp(0.55, 1.0, warmth), lerp(0.8, 0.68, warmth), lerp(1.0, 0.36, warmth), 1.0);
         var stage: String = "cold-";
         if Bed.warm >= APART_AT * 0.5 { stage = "half-"; }
@@ -971,6 +1058,15 @@ script Quilt {
 
     fn pose() -> String {
         if this.doing == "rise" { return "stand"; }
+        if this.doing == "hunts" { if this.vx != 0.0 { return "tuck"; } else { return "heap"; } }
+        if this.doing == "drops" {
+            let u = this.since / Opening.roars;
+            if u < 0.5 { return "tuck"; }
+            if u < 0.72 { return "spread"; }
+            if u < 0.86 { return "low"; }
+            if u < 1.0 { return "rise"; }
+            return "up";
+        }
         if this.doing == "gather" { return "up"; }
         if over_the_hare() || this.doing == "thaw" { return "spread"; }
         if this.doing == "twist" || this.doing == "shake" { return "shake"; }

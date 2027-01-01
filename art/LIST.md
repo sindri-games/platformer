@@ -862,6 +862,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | shovel-hung | 14×56 | 1 | frames | Cold Works | **by hand**  |
 | slab | 48×14 | 1 | size | Cold Works, Lamp Road, Hearthwick, Undercroft | **by hand**  |
 | snow-lump | 32×32 | 1 | frames | Lamp Road |  |
+| snow-track | 96×18 | 1 | frames | Lamp Road |  |
 | snow-wall | 32×112 | 1 | frames | Lamp Road |  |
 | speck-puff | 8×8 | 1 | shape | every area | tinted by what lets it go |
 | speck-spark | 12×12 | 1 | shape | every area | tinted by what lets it go |

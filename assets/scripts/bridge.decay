@@ -200,13 +200,14 @@ script Bridge {
             if in_the_gorge() && Hare.on(World.find("hare")).decked && abs(Run.x - middle()) < 10.0 && Run.can_flare && Run.can_hook && !Run.out && !Ashes.flame { wakes(); }
         } else if this.doing == "wakes" {
             Run.shake = max(Run.shake, 0.12);
-            if before < 0.5 && t >= 0.5 { Audio.play("audio/creak.wav", 0.8); }
-            if before < 1.2 && t >= 1.2 { Audio.play("audio/creak.wav", 1.0); }
-            if before < 1.9 && t >= 1.9 { Audio.play("audio/boards.wav", 0.7); }
-            if t >= 2.5 {
-                play_song(27.0);
-                tears();
+            for at in [0.25, 0.65] { if before < Opening.roars * at && t >= Opening.roars * at { Audio.play("audio/creak.wav", 0.9); } }
+            if before < Opening.roars && t >= Opening.roars {
+                Audio.play("audio/boards.wav", 1.0);
+                Audio.play("audio/roar.wav", 0.4);
             }
+            // Whoever stands on it can move again before it goes.
+            if before < Opening.ends && t >= Opening.ends { Audio.play("audio/creak.wav", 1.0); }
+            if t >= Opening.ends + 1.5 { tears(); }
         } else if this.doing == "gives" {
             // A moment to get off it, for whoever it was that warmed it.
             if t < 0.5 { return; }
@@ -287,8 +288,7 @@ script Bridge {
         this.flare_seen = Run.flares;
         this.next_wave = 99.0;
         this.next_grab = 99.0;
-        hush();
-        Hud.on(World.find("hud")).name_it();
+        opens(middle(), this.floor_y + 1.0, 27.0, 1.9, "met_bridge");
         begin("wakes");
     }
 

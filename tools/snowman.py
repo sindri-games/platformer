@@ -282,8 +282,26 @@ def small_hare(made):
     return image
 
 
+def track(wide=6):
+    """Where something wide and heavy has gone along: one scoop after the other, less deep the further it got, with what it pushed up between them."""
+    image = blank(wide * 16, 18)
+    shade = rgb("3d5590")
+    for n in range(wide * 2 // 3):
+        k = 1 - 0.55 * n * 24 / (wide * 16)
+        middle, half, deep = 12 + n * 24, 10, round(9 * k)
+        for x in range(middle - half, middle + half + 1):
+            down = round(deep * math.sqrt(1 - ((x - middle) / (half + 1)) ** 2))
+            for y in range(6, 6 + down):
+                put(image, x, y, SNOW[1] if y == 5 + down else shade if y < 6 + down * 0.45 else SNOW[4])
+        for x in range(-4, 5):
+            high = round(5 * k * (1 - abs(x) / 5))
+            for y in range(6 - high, 7):
+                put(image, middle + half + 2 + x, y, SNOW[0] if x < 1 else SNOW[2])
+    return image
+
+
 def pictures():
     others = [snowman(0.7, **{**POSES[name], "own": False}) for name in OTHERS[:-2]] + [fallen(0.7, own=False), mound(0.7, False)]
     k = 0.4
     small = [snowman(k, near=(11, -6), far=(-11, -6)), snowman(k, near=(11, -8), far=(-11, -4), bob=1), snowman(k, near=(11, -17), far=(-11, -2), tilt=0.1), snowman(k, near=(15, -14), far=(-11, -2), tilt=0.1), snowman(k, near=(15, 0), far=(9, 0), turn=0.8, lean=0.9)]
-    return {"snow-wall": wall(), "kindling": kindling()}, {"snowman": (np.concatenate([of_size(k) for k in SIZES.values()]), NAMES), "snow-folk": (strip(others), OTHERS), "snow-small": (strip(small), SMALL), "snow-hare": (strip([small_hare(False), small_hare(True)]), ["begun-0", "made-0"])}
+    return {"snow-wall": wall(), "snow-track": track(), "kindling": kindling()}, {"snowman": (np.concatenate([of_size(k) for k in SIZES.values()]), NAMES), "snow-folk": (strip(others), OTHERS), "snow-small": (strip(small), SMALL), "snow-hare": (strip([small_hare(False), small_hare(True)]), ["begun-0", "made-0"])}

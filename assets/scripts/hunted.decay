@@ -1,0 +1,73 @@
+// What goes before the two that come after the hare by themselves: the lamps under
+// Hearthwick that go out behind it, and the line that the quilt hung on.
+const NEAR_IT: number = 2.4;
+
+// Anybody warm who goes by sets it alight; and then somebody else goes by.
+script NightLamp {
+    @export let number: number = 0.0;
+    var lit: bool = false;
+    var flare: number = 0.0;
+
+    fn update(dt: number) {
+        let p = this.transform.position;
+        this.flare = max(0.0, this.flare - dt * 0.8);
+        if !this.lit {
+            this.light2d.intensity = max(0.0, this.light2d.intensity - dt * 4.0);
+            if !Bed.lamps_off && abs(Bed.on_roof_x - p.x) > 4.0 && hare_within(p.x, p.y, NEAR_IT, 4.0) { catches(); }
+            return;
+        }
+        // Not the steadiest, when there is something on the roof.
+        var gutters: number = 0.06;
+        if abs(Bed.on_roof_x - p.x) < 5.0 { gutters = 0.5; }
+        this.light2d.intensity = 1.2 + this.flare * 1.5 + sin(Run.clock * 17.0 + p.x) * gutters;
+    }
+
+    fn catches() {
+        this.lit = true;
+        this.flare = 1.0;
+        Animation.play(this.entity, "lit");
+        Audio.play("audio/lamp.wav", 0.4);
+        Effects.emit(this.entity, 10.0);
+    }
+
+    fn goes_out() {
+        if !this.lit { return; }
+        this.lit = false;
+        Animation.play(this.entity, "dead");
+        Audio.play("audio/shh.wav", 0.5);
+    }
+}
+
+// It is only a quilt, on a line, among the sheets. Whoever comes back this way finds
+// the line, and the pegs.
+script HungOut {
+    var seen: bool = false;
+    var stirred: bool = false;
+    var gone: bool = false;
+
+    fn start() {
+        this.gone = Save.flag("quilt_off_the_line", false) || Save.flag("met_quilt", false) || Save.flag("quilt_apart", false) || Save.flag("warmed_quilt", false);
+        if this.gone { this.transform.position.y -= 400.0; }
+    }
+
+    fn update(dt: number) {
+        if this.gone || Small.asleep { return; }
+        let p = this.transform.position;
+        let off = abs(Run.x - p.x);
+        let in_here = abs(Run.y - p.y) < 16.0;
+        if off < 9.0 && in_here { this.seen = true; }
+        // There is no wind down here.
+        if off < 1.2 && in_here && !this.stirred {
+            this.stirred = true;
+            Audio.play("audio/flap.wav", 0.22);
+        }
+        var turn: number = 0.0;
+        if this.stirred { turn = clamp((Run.x - p.x) * 0.012, -0.07, 0.07); }
+        this.transform.rotation_z = lerp(this.transform.rotation_z, turn, 1.0 - exp(-1.5 * dt));
+        // Not for as long as anybody can see it go.
+        if !this.seen || off < 21.0 && in_here { return; }
+        this.gone = true;
+        Save.set_flag("quilt_off_the_line", true);
+        this.transform.position.y -= 400.0;
+    }
+}

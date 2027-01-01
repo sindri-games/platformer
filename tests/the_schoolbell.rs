@@ -332,7 +332,7 @@ fn until_the_bell_does_they_only_sit_there() {
 #[test]
 fn whoever_goes_away_finds_them_all_sitting_again() {
     // Out of the door again, before it is shut.
-    let mut run = at_school(58.7, 32.0, &["wick_17_0", "bell_let_down"]);
+    let mut run = at_school(58.7, 32.0, &["wick_17_0", "bell_let_down", "met_school"]);
     while class(&run, "on") < 0.5 {
         run.advance();
     }

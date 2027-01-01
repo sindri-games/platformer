@@ -87,6 +87,22 @@ fn pools(run: &Run, whose: &str) -> usize {
         .count()
 }
 
+/// It is too full whoever is there, and can be seen to be.
+#[test]
+fn a_swollen_one_has_enough_to_do_by_itself() {
+    let mut run = there("mill", 102.5, 10.0);
+    let it = nearest(&run, "swollen");
+    let (mut least, mut most, mut pool) = (at(&run, &it)[0], 0.0f32, 0);
+    for _ in 0..16 * 60 {
+        run.advance();
+        let [x, _] = at(&run, &it);
+        (least, most) = (least.min(x), most.max(x));
+        pool = pool.max(pools(&run, &it));
+    }
+    assert!(most - least > 3.0, "{least} to {most}");
+    assert!(pool > 0 && !hurt(&run));
+}
+
 #[test]
 fn a_swollen_one_throws_up_where_somebody_stood_and_bursts_when_it_is_over() {
     // Told, and then there is a pool there, and it is not to be stood in.

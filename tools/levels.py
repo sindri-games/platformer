@@ -112,6 +112,9 @@ mountain has stood, each FROM TO Y, trodden down to ice.
     school LEFT RIGHT X Y FREE TIED         the classroom, wall to wall, and its floor; by the middle, where the bell comes down into it; the
                                             desk that is nobody's; and how high the bell is tied. Whoever is there sits at the desks
     class older X Y EVERY                   the first of the five seats of the three oldest, and how far apart they are
+    night_lamp X Y                          hangs there, and burns from when the hare goes by until something else does
+    hung_quilt X Y                          the quilt on its line, by the top of it, until somebody has been by
+    snow_track X Y WIDE                     what it left in the snow when it went, once it has gone
     strayed X Y TO                          where it stands looking for whoever went by, and which way it goes when nobody looks
     leveret LEFT RIGHT FLOOR TOP            the hare when it was very small, going up between two walls, over and over
     snow_hare STEP X Y [waits=FLAG]         a small one that the snowman is making: at each of its steps in turn it is somewhere
@@ -305,6 +308,9 @@ class Level:
     school: dict = None
     older: tuple = None
     strayed: list = field(default_factory=list)
+    night_lamps: list = field(default_factory=list)
+    hung_quilts: list = field(default_factory=list)
+    snow_tracks: list = field(default_factory=list)
     snow_hares: list = field(default_factory=list)
     leverets: list = field(default_factory=list)
     quilt: dict = None
@@ -724,6 +730,10 @@ def standing(level, words):
         level.school = dict(ends=num(0, 1), at=num(2, 3), free=num(4)[0], tied=num(5)[0])
     elif kind == "class":
         level.older = num(1, 2, 3)
+    elif kind in ("night_lamp", "hung_quilt"):
+        getattr(level, kind + "s").append(num(0, 1))
+    elif kind == "snow_track":
+        level.snow_tracks.append(num(0, 1, 2))
     elif kind == "strayed":
         level.strayed.append(num(0, 1, 2))
     elif kind == "leveret":

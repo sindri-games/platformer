@@ -95,6 +95,9 @@ script Snowman {
     var crunched: number = 0.0;
     var came_along: number = 0.0;
     var over_it: number = 0.0;
+    // How long the hare has been on its bit of road, and how long it has been found out for.
+    var there: number = 0.0;
+    var found: number = 0.0;
 
     fn start() {
         this.x = this.transform.position.x;
@@ -113,7 +116,19 @@ script Snowman {
             this.transform.position.y -= 400.0;
         } else {
             song_soon(23.0);
+            if is_after_somebody() { goes_off(); }
         }
+    }
+
+    // The mountain has walked, and whoever it came along with went with it. It has
+    // got tired of waiting.
+    fn is_after_somebody() -> bool { return Save.flag("snow_came_along", false) && Save.flag("woken", false); }
+
+    // Nowhere to be seen, until it is behind them.
+    fn goes_off() {
+        this.up = -400.0;
+        this.there = 0.0;
+        begin("off");
     }
 
     fn begin(doing: String) {
@@ -168,8 +183,7 @@ script Snowman {
         Wearer.on(World.find("wearer")).put_by();
         SnowSmall.on(World.find("snow-small")).is_put_on();
         Hud.on(World.find("hud")).own_song();
-        this.up = 0.0;
-        begin("waits");
+        goes_off();
     }
 
     fn wall_up(up: bool) { for name in ["rime-0", "rime-1"] { Rime.on(World.find(name)).up = up; } }
@@ -178,13 +192,24 @@ script Snowman {
         let t = this.since;
         if this.doing == "waits" {
             waits(dt);
+        } else if this.doing == "off" {
+            comes_after(dt);
+        } else if this.doing == "turns up" {
+            if t >= 0.5 { begin("follows"); }
+        } else if this.doing == "follows" {
+            follows(dt);
         } else if this.doing == "wakes" {
             // It is only that it is so near.
-            if before < 0.5 && t >= 0.5 { wall_up(true); }
-            if t >= 1.5 {
-                play_song(23.0);
-                begin("still");
+            if before < Opening.roars * 0.6 && t >= Opening.roars * 0.6 {
+                Hare.on(World.find("hare")).looks_round(this.x);
+                crunch(1.0);
             }
+            if before < Opening.roars && t >= Opening.roars {
+                Audio.play("audio/hollow.wav", 0.9);
+                Audio.play("audio/roar.wav", 0.35);
+                Effects.emit(this.entity, 50.0);
+            }
+            if t >= Opening.ends { begin("still"); }
         } else if this.doing == "still" {
             still(dt);
         } else if this.doing == "reach" {
@@ -244,14 +269,44 @@ script Snowman {
         if !met && this.came_along > MET_AFTER && (Run.x < this.left || Run.x > this.right) { Save.set_flag("snow_came_along", true); }
         if Run.out || !in_the_yard() && (Run.x < this.left - 9.0 || Run.x > this.right + 9.0 || abs(Run.y - this.floor_y) > 8.0) { return; }
         if looked_at(this.x) { return; }
-        // Somebody came back.
-        if met && Save.flag("woken", false) && Run.can_dash && Run.can_flare && Run.grounded && Run.x > this.left + 4.0 && Run.x < this.right - 3.0 && abs(Run.x - this.x) < 9.0 {
-            wakes();
-            return;
-        }
         let was = this.x;
         creep(4.4, 2.4, dt);
         this.came_along += abs(this.x - was);
+    }
+
+    // Whoever comes by now has it behind them: up out of the snow, and only where
+    // they are not looking.
+    fn comes_after(dt: number) {
+        this.up = -400.0;
+        if Run.out || Ashes.flame || !Run.can_dash || !Run.can_flare || !Run.grounded || !in_the_yard() || Run.y < this.floor_y || Run.x < this.left + 1.0 || Run.x > this.right - 1.0 {
+            this.there = 0.0;
+            return;
+        }
+        this.there += dt;
+        let at = clamp(Run.x - Run.facing * 9.0, this.left + 1.6, this.right - 1.6);
+        if this.there < 0.35 || abs(at - Run.x) < 5.5 { return; }
+        this.x = at;
+        this.up = 0.0;
+        this.found = 0.0;
+        face_the_hare();
+        Audio.play("audio/rustle.wav", 0.35);
+        Effects.emit(this.entity, 16.0);
+        begin("turns up");
+    }
+
+    fn follows(dt: number) {
+        if Run.out || !in_the_yard() {
+            goes_off();
+            return;
+        }
+        // Looked at, it is a snowman. But it was not there just now.
+        if looked_at(this.x) {
+            this.found += dt;
+            if this.found > 0.8 && Run.grounded { wakes(); }
+            return;
+        }
+        creep(12.0, 2.6, dt);
+        if abs(Run.x - this.x) < 3.0 && Run.grounded { wakes(); }
     }
 
     fn in_the_den() -> bool { return Cell.now >= 0.0 && Run.x > this.left && Run.x < this.right + 2.0 && Run.y < this.floor_y && Run.y > this.floor_y - 4.2; }
@@ -299,9 +354,8 @@ script Snowman {
 
     fn wakes() {
         face_the_hare();
-        hush();
-        Audio.play("audio/hollow.wav", 0.6);
-        Hud.on(World.find("hud")).name_it();
+        opens(this.x, this.floor_y + 2.0, 23.0, 1.7, "met_snowman");
+        wall_up(true);
         Company.on = true;
         Company.part = 1.0;
         Company.warm = 0.0;
@@ -551,7 +605,9 @@ script Snowman {
 
     fn pose() -> String {
         let t = this.since;
-        if this.doing == "waits" || this.doing == "still" || this.doing == "wakes" { return "stand-" + this.stood.fixed(0); }
+        if this.doing == "turns up" { if t < 0.24 { return "sink-1"; } else { return "sink-0"; } }
+        if this.doing == "wakes" && t >= Opening.roars && t < Opening.roars + 1.3 { return "reach-0"; }
+        if this.doing == "waits" || this.doing == "still" || this.doing == "wakes" || this.doing == "follows" || this.doing == "off" { return "stand-" + this.stood.fixed(0); }
         if this.doing == "full" { if sin(t * 8.0) > 0.0 { return "stand-3"; } else { return "stand-2"; } }
         if this.doing == "reach" || this.doing == "calls" { return "reach-0"; }
         if this.doing == "hug" { return "reach-1"; }
@@ -887,14 +943,22 @@ script Strayed {
     var seen: bool = false;
     var crunched: number = 0.0;
 
+    // It has nobody to look for any more, or there is nobody to look for.
+    fn is_found() -> bool { return Save.flag("warmed_snowman", false) || Save.flag("called", false); }
+
     fn start() {
-        this.here = Save.flag("woken", false) && !Save.flag("warmed_snowman", false) && !Save.flag("called", false);
+        this.here = Save.flag("woken", false) && !is_found();
         if !this.here { this.transform.position.y -= 400.0; }
     }
 
     fn update(dt: number) {
         if !this.here || Small.asleep { return; }
         let p = this.transform.position;
+        if Company.on || is_found() {
+            this.here = false;
+            this.transform.position.y -= 400.0;
+            return;
+        }
         if !this.seen && abs(Run.x - p.x) > 15.0 || abs(Run.y - p.y) > 8.0 { return; }
         if looked_at(p.x) {
             // It has to have been noticed, or there is nothing to notice after.
@@ -915,6 +979,17 @@ script Strayed {
         if abs(this.to - p.x) > 0.1 { return; }
         this.here = false;
         this.transform.position.y -= 400.0;
+    }
+}
+
+// Where it stood, and the way it went.
+script SnowTrack {
+    fn start() { shows(); }
+    fn update(dt: number) { shows(); }
+    fn shows() {
+        var seen: number = 0.0;
+        if Save.flag("woken", false) && Save.flag("snow_came_along", false) && !Save.flag("warmed_snowman", false) { seen = 1.0; }
+        this.sprite.tint.a = seen;
     }
 }
 

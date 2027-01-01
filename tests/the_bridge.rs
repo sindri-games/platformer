@@ -237,6 +237,7 @@ fn plays(run: &mut Run, seconds: usize, slow: usize, until: f32) -> bool {
 fn wakes(run: &mut Run) {
     walk(run, 42.5);
     assert!(span(run, "on") > 0.5, "nothing woke");
+    run.through_the_opening();
     walk(run, 52.0);
 }
 
@@ -334,6 +335,7 @@ fn whoever_only_stands_there_is_taken_hold_of() {
 fn whoever_goes_away_leaves_a_bridge_behind() {
     let mut run = at_the_bridge(14.0, true);
     walk(&mut run, 24.0);
+    run.through_the_opening();
     walk(&mut run, 14.0);
     run.wait(1.5);
     assert!(span(&run, "across") < 0.5);

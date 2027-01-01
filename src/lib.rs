@@ -157,6 +157,21 @@ impl Run {
             .keep_saves_in(Box::new(MemorySaves::holding(document)));
     }
 
+    /// Stands still until whoever has just got up is done with getting up.
+    ///
+    /// # Panics
+    /// If that goes on for ever.
+    pub fn through_the_opening(&mut self) {
+        self.hold(Pad::default());
+        for _ in 0..10 * 60 {
+            if self.board("Opening.since") < 0.0 {
+                return;
+            }
+            self.advance();
+        }
+        panic!("it goes on getting up");
+    }
+
     /// Plays a visit's route, as `cargo run --bin solve` wrote it down, from
     /// wherever the run has just arrived. It is played blind, so those that
     /// look up at the hare are asleep for it.

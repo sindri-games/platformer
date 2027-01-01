@@ -57,6 +57,19 @@ chair, one only turns round. But then nobody can move, it roars, there is its na
 that (`opening.decay`): something sets it off, it goes quiet and the way out shuts, the hare stands and cannot be hurt, whoever it is
 gets up in its own way, and roars. Whoever has met it before gets the roar and no more.
 
+| Who | What sets it off |
+|---|---|
+| The dog | Somebody is within reach of its chain |
+| The Quilt | It hung among the washing, and then it does not. It comes along the roof behind the hare, and what was lit goes out. At the last lamp it comes down |
+| The snowman | There is a track where it stood. It comes along behind, only when nobody looks, and gets as far as the hare |
+| The bell | It has been rung, and fell through two floors. They all stand up for it |
+| The bridge | The hare is out over the middle |
+| The stoker | It hands over a shovelful, as it does to everybody, and the hare takes it |
+| The digger | The hare has hold of its spade |
+| The light | It goes round, and stops, and stays on the hare |
+| The giant | The hare is on its knee, and it opens its eyes |
+| The hand | The fire goes out, and everything is white |
+
 What could not be found is how long its stops and pushes are, to the frame. Nobody gives a source for it. Those of ours have
 to be found by trying them.
 

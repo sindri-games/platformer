@@ -454,6 +454,8 @@ def the_dog(level):
 def the_snowman(level):
     """What three children made by the lamp road; whom it made; and what is left when it is warm."""
     out = [thing(f"strayed-{i}", {**sprite("snowman.png#whole-stand-0", 6, 6, 4, oy=3 - PX), **script("snowman", "Strayed", to=to)}, x, y) for i, (x, y, to) in enumerate(level.strayed)]
+    for i, (x, y, wide) in enumerate(level.snow_tracks):
+        out.append(thing(f"snow-track-{i}", {**sprite("snow-track.png", wide, 1.125, 3, oy=-0.19), **script("snowman", "SnowTrack")}, x + wide / 2, y))
     for step, x, y, waits in level.snow_hares:
         frame = "made-0" if step > 1 else "begun-0"
         out.append(thing(f"snow-hare-{step:.0f}", {**sprite(f"snow-hare.png#{frame}", 6, 6, 4, oy=3 - PX), **script("snowman", "SnowHare", step=step, waits=waits)}, x, y))
@@ -617,6 +619,7 @@ def the_stoker(level):
     for name in stoker.NAMES:
         kinds.setdefault(name.rsplit("-", 1)[0], []).append(name)
     pace = {"shovel": 0.7, "stand": 0.4, "walk": 0.13, "scoop": 0.36, "throw": 0.16, "raise": 0.3, "stuck": 0.3, "open": 0.4, "draw": 0.09, "bend": 0.12, "cough": 0.12, "home": 0.8, "plough": 0.1, "sit": 1.1}
+    out += named("STILL ON/ITS SHIFT")
     out += [thing("stoker", {**sprite("stoker.png#cold-shovel-0", 8, 6, 5, ox=0.5, oy=3 - PX, color_transform={"multiply": [1, 1, 1, 1], "offset": [0, 0, 0, 0]}),
                              **clips("cold-shovel", **{kind: (frames, pace[kind.split("-")[1]]) for kind, frames in kinds.items()}), **light((0.55, 0.8, 1.0), 0.5, 7, 2.2), **script("stoker", "Stoker", left=left, right=right)}, x, y),
             thing("stoker-warmth", flecks(glow=True, max=120, speed=6, lifetime=0.9, shape_size=[0.6, 0.6], offset=[0, 2.3]), parent="stoker"),
@@ -680,6 +683,14 @@ def undercroft(level):
                                             **script("undercroft", "MothLamp"), **flecks(glow=True, speed=3, lifetime=0.8)}, x, y))
         roof = next(k for k in range(1, 40) if level.at(int(x), level.height - 1 - int(y) - k) == "#") + int(y) - y
         out.append(thing(f"moth-lamp-chain-{i}", sprite("white.png", 0.08, roof - 1.9, -3, oy=1.9 + (roof - 1.9) / 2, tint=[0.13, 0.13, 0.2, 1]), x, y))
+    for i, (x, y) in enumerate(level.night_lamps):
+        out.append(thing(f"night-lamp-{i}", {**sprite("moth-lamp.png#dead", 1, 2.5, 2, oy=0.72), **clips("dead", dead=(["dead"], 1), lit=(["lit"], 1)), **light(WARM, 0, 8),
+                                             **script("hunted", "NightLamp", number=i), **flecks(glow=True, speed=3, lifetime=0.8)}, x, y))
+        roof = next(k for k in range(1, 40) if level.at(int(x), level.height - 1 - int(y) - k) == "#") + int(y) - y
+        out.append(thing(f"night-lamp-chain-{i}", sprite("white.png", 0.08, roof - 1.9, -3, oy=1.9 + (roof - 1.9) / 2, tint=[0.13, 0.13, 0.2, 1]), x, y))
+    for i, (x, y) in enumerate(level.hung_quilts):
+        # By its upper edge, so that it swings from there.
+        out.append(thing(f"hung-quilt-{i}", {**sprite("quilt.png#cold-up-0", 8, 6, -2, oy=-3, tint=[0.5, 0.52, 0.7, 1]), **clips("hangs", hangs=(["cold-up-0", "cold-up-1"], 1.7)), **script("hunted", "HungOut")}, x, y))
     for i, f in enumerate(level.foes):
         if "lamp" in f:
             out.append(thing(f"moth-{i}", {**sprite("moth.png#cold-0", 0.94, 0.94, 5), **clips("cold", **{stage: ([f"{stage}-{k}" for k in (0, 1, 2, 1)], 0.05) for stage in ("cold", "warm")}),

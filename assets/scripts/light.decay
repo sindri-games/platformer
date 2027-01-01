@@ -106,7 +106,7 @@ script HarbourLight {
         Light.turned += dt * 0.3;
         if Small.asleep || !Run.can_flare || Ashes.flame || Run.out || !Run.grounded { return; }
         if Run.y < FLOOR || Run.y > FLOOR + 1.0 || abs(Run.x - LAMP_X) > 9.0 { return; }
-        hush();
+        opens(LAMP_X, FLOOR + 10.6, 24.0, 2.0, "met_light");
         Light.looks = true;
         this.gone_for = 0.0;
         Audio.play("audio/creak.wav", 0.8);
@@ -118,17 +118,16 @@ script HarbourLight {
         let t = this.since;
         Light.turned += dt * 0.3 * clamp(1.0 - t, 0.0, 1.0);
         Light.aim = lerp(Light.aim, way_to(Run.x, Run.y), 1.0 - exp(-2.0 * dt));
-        if before < 0.9 && t >= 0.9 {
+        if before < Opening.roars * 0.45 && t >= Opening.roars * 0.45 {
             Audio.play("audio/indrawn.wav", 0.9);
             Run.shake = max(Run.shake, 0.3);
             for i in 0..2 { Effects.emit(World.find("harbour-wall-" + i.fixed(0)), 60.0); }
         }
-        if before < 2.0 && t >= 2.0 {
+        if before < Opening.roars && t >= Opening.roars {
             Audio.play("audio/hollow.wav", 0.8);
-            Hud.on(World.find("hud")).name_it();
-            play_song(24.0);
+            Audio.play("audio/roar.wav", 0.5);
         }
-        if t < 3.2 { return; }
+        if t < Opening.ends { return; }
         this.flare_seen = Run.flares;
         this.clock = 0.0;
         this.next = 6.0;

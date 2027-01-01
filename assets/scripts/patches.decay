@@ -45,6 +45,9 @@ state Bed {
     var swell_0: number = 0.0;
     var swell_1: number = 0.0;
     var swell: number = 0.0;
+    // Where it is on the roof, before; and whether there may be a lamp lit in here.
+    var on_roof_x: number = -999.0;
+    var lamps_off: bool = false;
     // It goes over every bed there is.
     var round: number = 0.0;
     // What it can be seen to be about, for whoever plays it in the tests.

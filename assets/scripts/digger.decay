@@ -22,6 +22,7 @@ state Digger {
     var heard_at: number = -99.0;
 }
 
+const REACHES: number = 1.5;
 const ROOF_AT: number = 3.0;
 const RUNS_AT: number = 6.0;
 const WOKEN_AT: number = 10.0;
@@ -53,6 +54,8 @@ script DiggerBody {
     var held: bool = false;
     var glow: number = 0.0;
     var sunk: number = 0.0;
+    // Where it gets up with it.
+    var comes_up: number = 0.0;
     var clip: String = "";
     var dug: number = 0.0;
     var hit: bool = false;
@@ -247,9 +250,11 @@ script DiggerBody {
 
     fn waits() {
         this.up = 0.0;
-        if Run.out || !Run.grounded || abs(Run.x - this.home_x) > 4.2 || abs(Run.y - this.floor_y) > 3.0 { return; }
-        hush();
-        Hud.on(World.find("hud")).name_it();
+        // Whoever puts out a hand for it finds that somebody has the other end.
+        if Run.out || !Run.grounded || abs(Run.x - this.home_x) > REACHES || abs(Run.y - this.floor_y) > 3.0 { return; }
+        // Nothing is played to this one: there is only what the two of them can hear.
+        opens(this.home_x, this.floor_y + 1.0, 0.0, 1.7, "met_digger");
+        this.comes_up = clamp(this.home_x + Run.facing * 4.2, this.left + 1.6, this.right - 1.6);
         Digger.on = true;
         Digger.part = 1.0;
         Digger.warm = 0.0;
@@ -263,9 +268,20 @@ script DiggerBody {
     fn takes(before: number, t: number) {
         Run.shake = max(Run.shake, 0.2);
         throws(1.0);
-        this.sunk = clamp((t - 0.35) / 0.75, 0.0, 1.0) * 3.0;
-        if before < 0.35 && t >= 0.35 { Audio.play("audio/dug.wav", 0.7); }
-        if t < 1.9 { return; }
+        // It gives a little first.
+        let pulled = Opening.roars * 0.4;
+        this.sunk = clamp(t / pulled, 0.0, 1.0) * 0.4 + clamp((t - pulled) / (Opening.roars - pulled), 0.0, 1.0) * 2.6;
+        if before < pulled && t >= pulled { Audio.play("audio/dug.wav", 0.7); }
+        // And up with it, over there.
+        if before < Opening.roars && t >= Opening.roars {
+            this.x = this.comes_up;
+            throws(40.0);
+            Audio.play("audio/swoop.wav", 0.6);
+            Audio.play("audio/roar.wav", 0.35);
+        }
+        if t >= Opening.roars { this.up = clamp(min((t - Opening.roars) / 0.16, (Opening.ends - 0.1 - t) / 0.3), 0.0, 1.0); }
+        if t < Opening.ends { return; }
+        this.up = 0.0;
         Digger.heard_x = this.x;
         this.rests = 0.6;
         begin("listens");

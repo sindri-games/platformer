@@ -147,10 +147,11 @@ script GiantBody {
     // --- Before --------------------------------------------------------------------
 
     fn waits() {
-        if Small.asleep || great_fires() < FIRES || !Run.can_spark || Run.out || !Run.grounded { return; }
+        if this.since < 0.4 || Small.asleep || great_fires() < FIRES || !Run.can_spark || Run.out || !Run.grounded { return; }
         let on_a_knee = Run.x > 36.0 && Run.x < 43.0 && abs(Run.y - 77.4) < 0.6 || Run.x > 60.0 && Run.x < 66.0 && abs(Run.y - 70.4) < 0.6;
         if !on_a_knee { return; }
-        hush();
+        let head = World.find("giant-head").transform.position;
+        opens(head.x, head.y - 3.0, 30.0, 2.6, "met_giant");
         Giant.on = true;
         Giant.part = 1.0;
         this.gone_for = 0.0;
@@ -163,18 +164,17 @@ script GiantBody {
     fn wakes(before: number) {
         let t = this.since;
         Run.shake = max(Run.shake, 0.25 + 0.2 * min(1.0, t / 2.0));
-        Giant.woken = clamp((t - 0.8) / 2.2, 0.0, 1.0);
-        if before < 0.8 && t >= 0.8 {
+        let stirs = Opening.roars / 3.0;
+        Giant.woken = clamp((t - stirs) / (Opening.roars - stirs), 0.0, 1.0);
+        if before < stirs && t >= stirs {
             Audio.play("audio/hollow.wav", 0.9);
             dust(40.0);
         }
-        if before < 2.4 && t >= 2.4 {
-            Audio.play("audio/roar.wav", 0.7);
-            Hud.on(World.find("hud")).name_it();
-            play_song(30.0);
+        if before < Opening.roars && t >= Opening.roars {
+            Audio.play("audio/roar.wav", 0.9);
             dust(60.0);
         }
-        if t < 4.0 { return; }
+        if t < Opening.ends { return; }
         this.next = 1.0;
         this.flare_seen = Run.flares;
         begin("holds");

@@ -279,21 +279,76 @@ fn steps(run: &Run) -> usize {
         .count()
 }
 
+/// It is behind whoever comes, on the roof, and goes as long as they go; and what
+/// they have lit goes out behind them. The last of it, and it is down.
 #[test]
-fn it_can_be_warmed_and_goes_round_everybody() {
-    let mut run = in_the_dormitory(100.0);
-    // Nothing gets up until whoever comes is by the last bed.
-    run.wait(3.0);
-    assert!(bed(&run, "stance") < 0.5);
-    let lump = place(&run, "lump")[0];
-    assert!(lump < 100.0, "the lump is at {lump}");
+fn it_comes_after_them_along_the_roof_and_then_down() {
+    let mut run = in_the_dormitory(118.0);
+    let lit = |run: &Run, i: usize| {
+        let lamp = run.find(&format!("night-lamp-{i}")).unwrap();
+        let parts = &run.world.get(lamp).unwrap().components;
+        parts["sindri.animation.sprite"]["playing"] == "lit"
+    };
+    let goes = |run: &mut Run, to: f32| {
+        while run.hare()[0] > to {
+            run.hold(Pad {
+                x: -1,
+                ..Pad::default()
+            });
+            run.advance();
+        }
+        run.hold(Pad::default());
+    };
+    run.wait(0.2);
+    goes(&mut run, 110.0);
+    run.wait(1.0);
+    let at = bed(&run, "on_roof_x");
+    assert!((4.0..12.0).contains(&(at - run.hare()[0])), "{at}");
+    // It is as quiet as they are.
+    run.wait(2.0);
+    assert!((bed(&run, "on_roof_x") - at).abs() < 0.1);
+    assert!(place(&run, "quilt")[1] > FLOOR + 6.0);
+    assert!(lit(&run, 1));
+    goes(&mut run, 102.0);
+    run.wait(1.0);
+    assert!(bed(&run, "on_roof_x") < at - 3.0);
+    assert!(!lit(&run, 0) && run.shared("hurts") < 0.5);
+    assert!(run.board("Opening.since") < 0.0);
     run.hold(Pad {
         x: -1,
         ..Pad::default()
     });
-    run.wait(0.4);
-    run.hold(Pad::default());
-    run.wait(1.6);
+    for _ in 0..60 {
+        run.advance();
+        if run.board("Opening.since") >= 0.0 {
+            break;
+        }
+    }
+    assert!(run.board("Opening.since") >= 0.0, "{:?}", run.hare());
+    run.through_the_opening();
+    assert!((0..3).all(|i| !lit(&run, i)));
+    assert!(place(&run, "quilt")[1] < FLOOR + 6.0);
+    assert!(run.flag("met_quilt") && run.shared("hurts") < 0.5);
+}
+
+/// The first anybody sees of it is the washing; and then there is only the line.
+#[test]
+fn it_is_on_the_line_only_until_nobody_looks() {
+    let mut run = Run::open_area("undercroft", [80.3, 10.43, 0.0, 0.0], found()).unwrap();
+    run.wait(1.0);
+    assert!(place(&run, "hung-quilt-0")[1] > 0.0, "{:?}", run.hare());
+    assert!(!run.flag("quilt_off_the_line"));
+    let mut run = Run::open_area("undercroft", [80.3, 10.43, 0.0, 0.0], found()).unwrap();
+    run.saved_before(&[("quilt_off_the_line", SaveValue::Flag(true))]);
+    run.wait(1.0);
+    assert!(place(&run, "hung-quilt-0")[1] < 0.0);
+}
+
+#[test]
+fn it_can_be_warmed_and_goes_round_everybody() {
+    let mut run = in_the_dormitory(97.0);
+    run.wait(0.3);
+    run.through_the_opening();
     assert!(play_the_room(&mut run, 60, 2.0, CAREFUL), "still whole");
     assert!(place(&run, "rime-0")[1] > FLOOR);
     assert!(play_the_room(&mut run, 120, 3.0, CAREFUL), "in pieces");

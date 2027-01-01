@@ -1177,6 +1177,11 @@ script Hare {
         return -900.0;
     }
 
+    // Somebody has come up behind it.
+    fn looks_round(x: number) {
+        if x < Run.x { this.facing = -1.0; } else { this.facing = 1.0; }
+    }
+
     fn publish() {
         Run.vx = this.vx;
         Run.vy = this.vy;
