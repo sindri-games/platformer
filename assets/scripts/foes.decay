@@ -92,6 +92,27 @@ shared fn thawed_by(how: number, cold: number, x: number, y: number) -> number {
     return left;
 }
 
+// It is warm, and that hurts: each of those nobody remembers says so when it is hit, and never twice
+// running the same way.
+shared fn it_stings() { Audio.play("audio/stung-" + (Run.flares % 3.0).fixed(0) + ".wav", 0.4); }
+
+// And then there is somebody there again, and the black runs out.
+shared fn is_remembered(loud: number) {
+    Audio.play("audio/known.wav", loud);
+    Audio.play("audio/drains.wav", loud * 0.8);
+}
+
+// What goes on there, and how much is heard of it here: all of it close by, and nothing from a room away.
+shared fn is_heard(sound: String, loud: number, x: number, y: number) {
+    let dx = Run.x - x;
+    let dy = (Run.y - y) * 1.4;
+    let much = clamp(1.15 - sqrt(dx * dx + dy * dy) / 13.0, 0.0, 1.0);
+    if much > 0.03 { Audio.play("audio/" + sound + ".wav", loud * much); }
+}
+
+// Whether it is time for the next of something that is heard EVERY so many seconds.
+shared fn time_for(since: number, dt: number, every: number) -> bool { return floor(since / every) != floor((since - dt) / every); }
+
 // Which way, and how hard, it is pushed by what has met it.
 shared fn pushed_off(how: number, x: number) -> number {
     if how == TRODDEN { return 0.0; }
@@ -344,7 +365,7 @@ script Owl {
                 this.way = 1.0;
                 if this.at.x < this.home.x { this.way = -1.0; }
                 this.transform.scale.x = this.way;
-                Audio.play("audio/caw.wav", 0.4);
+                Audio.play("audio/worn-caw.wav", 0.45);
                 begin("alert");
             }
         } else if this.doing == "alert" {
@@ -541,7 +562,7 @@ script Cat {
             if !there || looked_at {
                 begin("wash");
             } else if abs(off) < 2.4 {
-                Audio.play("audio/growl.wav", 0.2);
+                Audio.play("audio/worn-hiss.wav", 0.35);
                 begin("crouch");
             } else {
                 walk(side(off) * 5.4 * dt);

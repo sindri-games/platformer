@@ -351,6 +351,14 @@ script CameOut {
     fn mouth_x() -> number { return this.dog_at + this.dog_way * 1.1; }
     fn mouth_y() -> number { return this.dog_y + 2.6; }
 
+    // Out of the mouth of it, whichever way it is turned.
+    fn dribbles(ahead: number, up: number, many: number) {
+        let from = World.find("dog-drool");
+        from.transform.position.x = this.dog_at + this.dog_way * ahead;
+        from.transform.position.y = this.dog_y + up;
+        Effects.emit(from, many);
+    }
+
     fn comes_out(since: number) {
         // Whoever has seen it knows what is in there. It is out already, and it has heard them.
         var t: number = since;
@@ -407,6 +415,8 @@ script CameOut {
         this.head_size = clamp((t - 2.85) / 0.9, 0.0, 1.0);
         this.x = lerp(mouth_x(), this.dog_at + this.dog_way * 3.6, eased);
         this.y = lerp(mouth_y() - 0.4, this.dog_y + 5.6, eased) + sin(t * 31.0) * 0.06 * (1.0 - k);
+        // Nothing of it, before there is somewhere for it to come out of.
+        if t < 2.48 { this.y = -400.0; }
         this.tilt = (1.0 - eased) * 1.1 * this.dog_way;
         this.pose = "go";
         hangs_by(t, k);
@@ -442,7 +452,7 @@ script CameOut {
             if was < 4.75 && t >= 4.75 {
                 Audio.play("audio/whine.wav", 0.5);
                 Run.shake = max(Run.shake, 0.3);
-                Effects.emit(torn, 60.0);
+                dribbles(1.1, 2.4, 60.0);
             }
             return;
         }
@@ -457,14 +467,14 @@ script CameOut {
         torn.transform.position.x = this.dog_at + sin(t * 73.0) * shiver;
         torn.transform.position.y = this.dog_y;
         torn.transform.scale.x = this.dog_way;
-        for at in [1.0, 1.55] { if was < at && t >= at { Effects.emit(torn, 10.0); } }
+        for at in [1.0, 1.55] { if was < at && t >= at { dribbles(1.5, 1.1, 14.0); } }
         if was < 0.95 && t >= 0.95 { Audio.play("audio/gag-0.wav", 0.7); }
         if was < 1.5 && t >= 1.5 { Audio.play("audio/gag-1.wav", 0.8); }
         if was < 1.95 && t >= 1.95 { Audio.play("audio/jaw.wav", 0.9); }
         if was < 2.48 && t >= 2.48 {
             Audio.play("audio/slithers.wav", 0.7);
             Run.shake = max(Run.shake, 0.3);
-            Effects.emit(torn, 30.0);
+            dribbles(1.1, 2.4, 30.0);
         }
         // What it does is over before anything is seen to: the head is out at 3.75.
         if was < 2.63 && t >= 2.63 { Audio.play("audio/squeezes.wav", 0.8); }
@@ -1243,7 +1253,7 @@ script CameOut {
         if this.before < 1.5 && t >= 1.5 {
             Audio.play("audio/jaw.wav", 0.8);
             Run.shake = max(Run.shake, 0.3);
-            Effects.emit(torn, 30.0);
+            dribbles(1.1, 2.4, 30.0);
         }
         if t < 1.95 { return; }
         torn.transform.position.y = -400.0;

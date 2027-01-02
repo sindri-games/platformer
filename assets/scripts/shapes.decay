@@ -13,7 +13,7 @@ shared fn is_gripped() -> bool { return Grip.left > 0.0 && !Run.out && !Run.home
 shared fn tugs() {
     Grip.left = max(0.0, Grip.left - TUG);
     Run.shake = max(Run.shake, 0.12);
-    Audio.play("audio/rustle.wav", 0.4);
+    Audio.play("audio/strands.wav", 0.4);
 }
 
 const HANDS_COLD: number = 4.0;
@@ -49,14 +49,14 @@ script Hands {
         let t = this.since;
         if this.doing == "wait" {
             if t > 0.5 && over(1.0) {
-                Audio.play("audio/hollow.wav", 0.35);
+                Audio.play("audio/gropes.wav", 0.55);
                 begin("reach");
             }
         } else if this.doing == "reach" {
             if t >= 0.42 {
                 if over(1.3) {
                     Grip.left = GRIPS;
-                    Audio.play("audio/thud.wav", 0.4);
+                    Audio.play("audio/grips.wav", 0.7);
                     begin("hold");
                 } else {
                     begin("spent");
@@ -83,13 +83,14 @@ script Hands {
         this.cold = thawed_by(WARMED, this.cold, x, y);
         Effects.emit(this.entity, 14.0);
         if this.cold <= 0.0 {
-            Audio.play("audio/known.wav", 0.35);
+            is_remembered(0.35);
             Effects.emit(this.entity, 24.0);
             Blows.on(World.find("blow")).takes(this.entity);
             this.doing = "gone";
             return;
         }
         this.glow = 1.0;
+        it_stings();
         begin("spent");
     }
 
@@ -149,7 +150,7 @@ script Shreds {
                 this.x += clamp(Run.x + side * 4.5 - this.x, -2.6 * dt, 2.6 * dt);
                 this.y += clamp(Run.y + 2.2 - this.y, -2.2 * dt, 2.2 * dt);
                 if t > 1.1 && abs(Run.x - this.x) < 6.5 {
-                    Audio.play("audio/rustle.wav", 0.5);
+                    Audio.play("audio/flutters-0.wav", 0.6);
                     begin("gathers");
                 }
             }
@@ -180,7 +181,7 @@ script Shreds {
     }
 
     fn goes() {
-        Audio.play("audio/swoop.wav", 0.45);
+        Audio.play("audio/flocks.wav", 0.7);
         this.from = Vec2(this.x, this.y);
         let dx = Run.x - this.x;
         let dy = Run.y - this.y;
@@ -200,13 +201,14 @@ script Shreds {
         this.cold = thawed_by(WARMED, this.cold, this.x, this.y);
         Effects.emit(this.entity, 20.0);
         if this.cold <= 0.0 {
-            Audio.play("audio/known.wav", 0.35);
+            is_remembered(0.35);
             Effects.emit(this.entity, 30.0);
             this.doing = "gone";
             this.transform.position.y = this.home.y - 400.0;
             return;
         }
-        Audio.play("audio/wings.wav", 0.5);
+        Audio.play("audio/flutters-1.wav", 0.6);
+        it_stings();
         // Over to the other side of whoever did that.
         this.from = Vec2(this.x, this.y);
         var side: number = sign(Run.x - this.x + 0.01);

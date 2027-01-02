@@ -115,7 +115,7 @@ script Stilts {
             this.up = 4.0 * sin(u * 1.5708);
             this.feet[this.lifted] = lerp(this.from, this.to, u * u * (3.0 - 2.0 * u));
             if t >= LIFTS + HOVERS {
-                Audio.play("audio/swoop.wav", 0.4);
+                Audio.play("audio/reaches.wav", 0.45);
                 begin("stamps", "looks");
             }
         } else if this.doing == "stamps" {
@@ -124,7 +124,7 @@ script Stilts {
         } else if this.doing == "falls" {
             this.high = max(LOW, HIGH - 30.0 * t * t);
             if this.high <= LOW {
-                Audio.play("audio/stomp.wav", 0.6);
+                Audio.play("audio/stamps.wav", 0.9);
                 Run.shake = max(Run.shake, 0.5);
                 Effects.emit(this.entity, 30.0);
                 if hare_within(this.transform.position.x, this.home.y + 0.9, 1.0, 0.9) { harms(this.transform.position.x); }
@@ -132,7 +132,7 @@ script Stilts {
             }
         } else if this.doing == "down" {
             if t >= 2.4 {
-                Audio.play("audio/creak.wav", 0.5);
+                Audio.play("audio/strides.wav", 0.7);
                 begin("rises", "stride");
             }
         } else {
@@ -150,7 +150,7 @@ script Stilts {
         let other = this.feet[1.0 - this.lifted];
         this.from = this.feet[this.lifted];
         this.to = clamp(clamp(after, other - 8.0, other + 8.0), this.left, this.right);
-        Audio.play("audio/creak.wav", 0.4);
+        Audio.play("audio/strides.wav", 0.6);
         begin("steps", "looks");
     }
 
@@ -164,7 +164,7 @@ script Stilts {
             this.feet[1] = over;
         }
         this.lifted = -1.0;
-        Audio.play("audio/stomp.wav", 0.5);
+        Audio.play("audio/stamps.wav", 0.7);
         Run.shake = max(Run.shake, 0.3);
         if hare_within(x, this.home.y + 0.7, 0.8, 0.7) { harms(x); }
         begin("stands", "stride");
@@ -193,18 +193,19 @@ script Stilts {
         this.cold = thawed_by(WARMED, this.cold, x, y);
         Effects.emit(this.entity, 10.0);
         if this.cold <= 0.0 {
-            Audio.play("audio/known.wav", 0.5);
+            is_remembered(0.5);
             Run.shake = max(Run.shake, 0.5);
             Effects.emit(this.entity, 70.0);
             is_gone();
             return;
         }
         this.glow = 1.0;
+        it_stings();
         if this.unsteady >= 2.0 {
             this.unsteady = 0.0;
             this.lifted = -1.0;
             this.up = 0.0;
-            Audio.play("audio/crack.wav", 0.6);
+            Audio.play("audio/topples.wav", 0.85);
             begin("falls", "down");
         }
     }
@@ -287,7 +288,7 @@ script Veil {
         let y = this.transform.position.y;
         if this.doing == "hang" {
             if t > 0.6 && !Run.out && !Ashes.flame && abs(Run.x + Run.vx * 0.15 - x) < 1.7 && Run.y < this.home.y + 0.6 && Run.y > this.floor_y - 0.5 {
-                Audio.play("audio/rustle.wav", 0.6);
+                Audio.play("audio/stirs.wav", 0.65);
                 begin("stirs", "hang");
             }
             meets_it(x, y + 2.6, 1.2, 1.6);
@@ -309,13 +310,13 @@ script Veil {
                 this.turns = 0.0;
                 this.way = Run.facing;
                 this.flares = Run.flares;
-                Audio.play("audio/hollow.wav", 0.5);
+                Audio.play("audio/smothers.wav", 0.8);
                 begin("on", "on");
                 return;
             }
             if y <= this.floor_y {
                 this.transform.position.y = this.floor_y;
-                Audio.play("audio/rustle.wav", 0.4);
+                Audio.play("audio/stirs.wav", 0.35);
                 begin("lies", "on");
             }
         } else if this.doing == "on" {
@@ -339,6 +340,7 @@ script Veil {
             goes_up();
             return;
         }
+        if this.since - dt < 1.35 && this.since >= 1.35 { Audio.play("audio/smothers.wav", 0.8); }
         if Run.facing * this.way < 0.0 {
             this.way = Run.facing;
             this.turns += 1.0;
@@ -376,8 +378,11 @@ script Veil {
         this.cold = thawed_by(WARMED, this.cold, x, y);
         Effects.emit(this.entity, 20.0);
         this.glow = 1.0;
-        if this.cold > 0.0 { return false; }
-        Audio.play("audio/known.wav", 0.4);
+        if this.cold > 0.0 {
+            it_stings();
+            return false;
+        }
+        is_remembered(0.4);
         Effects.emit(this.entity, 40.0);
         Blows.on(World.find("blow")).takes(this.entity);
         this.doing = "gone";
@@ -430,8 +435,7 @@ script Mouths {
         if this.doing == "still" {
             if there() { this.rest -= dt; } else { this.rest = max(this.rest, 0.4); }
             if this.rest <= 0.0 && somebody() >= 0.0 {
-                Audio.play("audio/hollow.wav", 0.6);
-                Audio.play("audio/indrawn.wav", 0.4);
+                Audio.play("audio/calls.wav", 0.8);
                 begin("call");
             }
         } else if this.doing == "call" {
@@ -465,7 +469,7 @@ script Mouths {
         this.cold = thawed_by(WARMED, this.cold, this.home.x, y);
         Effects.emit(this.entity, 20.0);
         if this.cold <= 0.0 {
-            Audio.play("audio/known.wav", 0.5);
+            is_remembered(0.5);
             Effects.emit(this.entity, 50.0);
             // Nobody has called them, then.
             for i in 0..this.many {
@@ -479,6 +483,7 @@ script Mouths {
             return;
         }
         this.glow = 1.0;
+        it_stings();
         begin("hush");
     }
 

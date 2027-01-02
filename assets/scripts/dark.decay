@@ -64,14 +64,14 @@ script Ooze {
             this.reels = max(0.0, this.reels - dt);
         } else if this.doing == "lie" {
             if t > 0.5 && there() && abs(Run.x - this.transform.position.x) < 12.0 {
-                Audio.play("audio/hollow.wav", 0.2);
+                Audio.play("audio/oozes-0.wav", 0.3);
                 begin("slide");
             }
         } else if this.doing == "slide" {
             slides(dt);
         } else if this.doing == "gather" {
             if t >= 0.55 {
-                Audio.play("audio/whump.wav", 0.34);
+                Audio.play("audio/spikes.wav", 0.55);
                 Run.shake = max(Run.shake, 0.14);
                 Effects.emit(this.entity, 8.0);
                 begin("rise");
@@ -100,9 +100,12 @@ script Ooze {
             return;
         }
         if abs(off) < 0.35 {
-            Audio.play("audio/rustle.wav", 0.3);
+            Audio.play("audio/gathers.wav", 0.5);
             begin("gather");
             return;
+        }
+        if time_for(this.since, dt, 0.55) {
+            is_heard("oozes-" + (floor(this.since / 0.55) % 2.0).fixed(0), 0.34, this.transform.position.x, this.home.y);
         }
         this.transform.scale.x = sign(off);
         this.transform.position.x = clamp(this.transform.position.x + sign(off) * OOZE_SLIDES * dt, this.left, this.right);
@@ -112,13 +115,14 @@ script Ooze {
         this.by = Run.flares;
         this.cold = thawed_by(how, this.cold, x, y);
         if this.cold <= 0.0 {
-            Audio.play("audio/known.wav", 0.35);
+            is_remembered(0.35);
             Effects.emit(this.entity, 30.0);
             Blows.on(World.find("blow")).takes(this.entity);
             this.doing = "gone";
             return;
         }
         this.glow = 1.0;
+        it_stings();
         this.reels = REELS;
         this.back = pushed_off(how, x);
         Effects.emit(this.entity, 12.0);
@@ -233,7 +237,7 @@ script Crawler {
         let t = this.since;
         if this.doing == "waits" {
             if t > 0.4 && there() {
-                Audio.play("audio/creak.wav", 0.35);
+                Audio.play("audio/cricks.wav", 0.25);
                 begin("crawls", "crawl");
             }
         } else if this.doing == "crawls" {
@@ -245,7 +249,8 @@ script Crawler {
             this.transform.position.y -= this.vy * dt;
             if this.transform.position.y > this.under { return; }
             this.transform.position.y = this.under;
-            Audio.play("audio/thud.wav", 0.4);
+            Audio.play("audio/hand-1.wav", 0.6);
+            Audio.play("audio/splats-0.wav", 0.4);
             Run.shake = max(Run.shake, 0.18);
             Effects.emit(this.entity, 14.0);
             begin("down", "down");
@@ -254,7 +259,7 @@ script Crawler {
             if t >= 1.3 {
                 chooses();
                 this.from = Vec2(this.transform.position.x, this.transform.position.y);
-                Audio.play("audio/swoop.wav", 0.3);
+                Audio.play("audio/claws-3.wav", 0.5);
                 begin("climbs", "crawl");
             }
         } else if this.doing == "climbs" {
@@ -281,18 +286,23 @@ script Crawler {
         let off = this.to - this.at;
         if abs(off) > 0.05 {
             this.at = clamp(this.at + sign(off) * min(abs(off), CRAWLS * dt), 0.0, this.many - 1.0);
+            if time_for(this.since, dt, 0.17) {
+                let here = this.transform.position;
+                is_heard("claws-" + (floor(this.since / 0.17) % 4.0).fixed(0), 0.4, here.x, here.y);
+            }
             // Its head goes first.
             this.transform.scale.x = sign(off);
             holds_on();
             return;
         }
         if this.since > 0.5 && abs(this.transform.position.x - Run.x) < 1.6 {
-            Audio.play("audio/indrawn.wav", 0.35);
+            Audio.play("audio/cricks.wav", 0.7);
             begin("stares", "stare");
         }
     }
 
     fn lets_go() {
+        Audio.play("audio/drops.wav", 0.5);
         this.under = Hold.on(hold(floor(this.at + 0.5))).under;
         this.from = Vec2(this.transform.position.x, this.transform.position.y);
         this.vy = 0.0;
@@ -320,13 +330,14 @@ script Crawler {
         this.cold = thawed_by(how, this.cold, x, y + 0.6);
         Effects.emit(this.entity, 12.0);
         if this.cold <= 0.0 {
-            Audio.play("audio/known.wav", 0.4);
+            is_remembered(0.4);
             Effects.emit(this.entity, 30.0);
             Blows.on(World.find("blow")).takes(this.entity);
             this.doing = "gone";
             return;
         }
         this.glow = 1.0;
+        it_stings();
         this.reels = REELS;
         this.back = pushed_off(how, x);
         // Out of the roof, whatever it was about to do.
@@ -430,7 +441,7 @@ script Wolf {
                 return;
             }
             if there() && abs(Run.x - this.transform.position.x) < 11.0 {
-                Audio.play("audio/growl.wav", 0.6);
+                Audio.play("audio/worn-growl.wav", 0.6);
                 faces();
                 this.paces = 1.1;
                 begin("prowl");
@@ -482,11 +493,11 @@ script Wolf {
         // One and then the other, once there are two to choose from.
         if this.opened && !this.lashed && off < 7.0 {
             this.lashed = true;
-            Audio.play("audio/hollow.wav", 0.45);
+            Audio.play("audio/reaches.wav", 0.55);
             begin("lash-back");
         } else {
             this.lashed = false;
-            Audio.play("audio/growl.wav", 0.35);
+            Audio.play("audio/worn-growl.wav", 0.4);
             begin("crouch");
         }
     }
@@ -496,7 +507,7 @@ script Wolf {
         this.from = this.transform.position.x;
         // Down on where the hare is, and a little on. Whoever goes in under it is gone by then.
         this.to = clamp(Run.x + this.way * 0.5, max(this.left, this.from - 9.0), min(this.right, this.from + 9.0));
-        Audio.play("audio/bark.wav", 0.4);
+        Audio.play("audio/worn-bark.wav", 0.5);
         begin("spring");
     }
 
@@ -508,7 +519,7 @@ script Wolf {
         } else if this.doing == "lash-back" {
             if t < 0.4 { faces(); }
             if t >= 0.6 {
-                Audio.play("audio/whump.wav", 0.45);
+                Audio.play("audio/lashes.wav", 0.6);
                 Run.shake = max(Run.shake, 0.25);
                 begin("lash");
             }
@@ -550,15 +561,15 @@ script Wolf {
         if !this.opened && this.cold <= WOLF_COLD * 0.5 {
             this.opened = true;
             this.lashed = false;
-            Audio.play("audio/shatter.wav", 0.35);
-            Audio.play("audio/whine.wav", 0.4);
+            Audio.play("audio/opens.wav", 0.7);
+            Audio.play("audio/worn-hurts.wav", 0.45);
             Effects.emit(this.entity, 50.0);
             begin("tear");
             return;
         }
         // What it has begun on it does; it is not to be kept from that.
         if this.doing == "spring" || this.doing == "lash" || this.doing == "lash-back" || this.doing == "slack" { return; }
-        Audio.play("audio/whine.wav", 0.3);
+        Audio.play("audio/worn-hurts.wav", 0.4);
         begin("reel");
     }
 
@@ -569,7 +580,7 @@ script Wolf {
         Save.set_flag(this.key, true);
         this.up = 0.0;
         this.transform.position.y = this.home.y;
-        Audio.play("audio/known.wav", 0.6);
+        is_remembered(0.6);
         Effects.emit(this.entity, 70.0);
         Run.shake = max(Run.shake, 0.5);
         Stray.on(World.find(this.stray)).is_out(this.transform.position.x, this.home.y, -sign(Run.x - this.transform.position.x + 0.01));

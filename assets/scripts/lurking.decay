@@ -48,7 +48,7 @@ script Goo {
             if hare_within(x, y + 0.6, 0.2, 0.2) { harms(x); }
             if this.vy < 0.0 && y <= this.floor_y {
                 this.transform.position.y = this.floor_y;
-                Audio.play("audio/melt.wav", 0.4);
+                Audio.play("audio/splats-" + (floor(abs(x)) % 2.0).fixed(0) + ".wav", 0.5);
                 Effects.emit(this.entity, 6.0);
                 begin("lie");
             }
@@ -117,13 +117,15 @@ script Swollen {
             this.transform.position.x = clamp(x + this.back * (this.reels / REELS) * dt, this.left, this.right);
             this.reels = max(0.0, this.reels - dt);
         } else if this.doing == "waddle" {
+            // A step is half of what it does with its feet.
+            if time_for(t, dt, 0.32) { is_heard("wallows-" + (floor(t / 0.32) % 2.0).fixed(0), 0.4, x, this.home.y); }
             if there() {
                 this.next -= dt;
                 let off = Run.x - x;
                 this.transform.scale.x = sign(off + 0.01);
                 if abs(off) > 2.2 { this.transform.position.x = clamp(x + sign(off) * 1.5 * dt, this.left, this.right); }
                 if this.next <= 0.0 {
-                    Audio.play("audio/hollow.wav", 0.4);
+                    Audio.play("audio/heaves.wav", 0.6);
                     begin("heave");
                 }
             } else {
@@ -131,7 +133,7 @@ script Swollen {
             }
         } else if this.doing == "heave" {
             if t >= 0.6 {
-                Audio.play("audio/whump.wav", 0.35);
+                is_heard("spews", 0.55, x, this.home.y);
                 var to: number = x + this.transform.scale.x * 2.0;
                 if there() { to = clamp(Run.x + Run.vx * 0.3, this.left - 2.0, this.right + 2.0); }
                 spits(to, 2.6);
@@ -152,6 +154,7 @@ script Swollen {
         this.transform.position.x = clamp(x + way * 1.1 * dt, this.left, this.right);
         if way > 0.0 && x < this.right - 0.01 || way < 0.0 && x > this.left + 0.01 { return; }
         this.transform.scale.x = -way;
+        is_heard("heaves", 0.5, x, this.home.y);
         begin("heave");
     }
 
@@ -166,10 +169,11 @@ script Swollen {
         Effects.emit(this.entity, 14.0);
         if this.cold <= 0.0 {
             // There is time to get away from it.
-            Audio.play("audio/hollow.wav", 0.6);
+            Audio.play("audio/fills.wav", 0.75);
             begin("full");
             return;
         }
+        it_stings();
         this.glow = 1.0;
         this.reels = REELS;
         this.back = pushed_off(how, x);
@@ -177,7 +181,7 @@ script Swollen {
 
     fn bursts() {
         let x = this.transform.position.x;
-        Audio.play("audio/whump.wav", 0.7);
+        Audio.play("audio/pops.wav", 0.85);
         Audio.play("audio/known.wav", 0.35);
         Run.shake = max(Run.shake, 0.6);
         Effects.emit(this.entity, 70.0);
@@ -223,14 +227,14 @@ script Bulge {
         if this.doing == "hang" {
             let under = Run.y < this.home.y - 1.5 && Run.y > this.floor_y - 0.5;
             if (under && !Run.out && !Ashes.flame && abs(Run.x + Run.vx * 0.2 - this.home.x) < 1.6) || flared(this.home.x, this.home.y - 1.8, 0.5, 0.8) {
-                Audio.play("audio/hollow.wav", 0.4);
+                Audio.play("audio/gathers.wav", 0.55);
                 begin("swell");
             }
         } else if this.doing == "swell" {
             this.transform.position.x = this.home.x + sin(t * 50.0) * 0.05;
             if t >= 0.55 {
                 this.falls = 0.0;
-                Audio.play("audio/rustle.wav", 0.5);
+                Audio.play("audio/strands.wav", 0.6);
                 begin("fall");
             }
         } else {
@@ -239,7 +243,8 @@ script Bulge {
             let low = this.transform.position.y - 4.5;
             if hare_within(this.home.x, low + 0.9, 0.55, 0.6) { harms(this.home.x); }
             if low <= this.floor_y {
-                Audio.play("audio/whump.wav", 0.5);
+                Audio.play("audio/splats-0.wav", 0.8);
+                Audio.play("audio/whump.wav", 0.3);
                 Run.shake = max(Run.shake, 0.3);
                 Ooze.on(World.find(this.ooze)).arrives(this.home.x);
                 this.doing = "gone";
@@ -290,13 +295,13 @@ script Folded {
             if level && abs(off) < 3.0 { this.near = true; } else if abs(off) > 9.0 { this.near = false; }
             if t > 0.9 && this.near && level && abs(off) > 1.3 && abs(off) < 4.6 && Run.facing * off > 0.0 {
                 this.transform.scale.x = sign(off);
-                Audio.play("audio/crack.wav", 0.5);
+                Audio.play("audio/unfolds.wav", 0.7);
                 begin("unfold");
             }
         } else if this.doing == "unfold" {
             if t >= 0.5 {
                 this.struck = false;
-                Audio.play("audio/swoop.wav", 0.6);
+                Audio.play("audio/slashes.wav", 0.7);
                 begin("slash");
             }
         } else if this.doing == "slash" {
@@ -306,7 +311,7 @@ script Folded {
                 harms(this.home.x);
             }
             if t >= 0.2 {
-                Audio.play("audio/thud.wav", 0.5);
+                Audio.play("audio/hand-1.wav", 0.5);
                 Run.shake = max(Run.shake, 0.25);
                 begin("stuck");
             }
@@ -327,17 +332,18 @@ script Folded {
         this.cold = thawed_by(how, this.cold, x, this.home.y + 1.5);
         Effects.emit(this.entity, 14.0);
         if this.cold <= 0.0 {
-            Audio.play("audio/known.wav", 0.35);
+            is_remembered(0.35);
             Effects.emit(this.entity, 30.0);
             Blows.on(World.find("blow")).takes(this.entity);
             this.doing = "gone";
             return;
         }
         this.glow = 1.0;
+        it_stings();
         if this.doing == "lean" {
             // That was no stick, then.
             this.transform.scale.x = sign(off + 0.01);
-            Audio.play("audio/crack.wav", 0.5);
+            Audio.play("audio/unfolds.wav", 0.7);
             begin("unfold");
         }
     }
@@ -411,6 +417,9 @@ script LikeYou {
 
     fn plays(clip: String) {
         if clip == this.clip { return; }
+        let here = this.transform.position;
+        if clip == "jump" { is_heard("like-jump", 0.45, here.x, here.y); }
+        if this.clip == "jump" { is_heard("like-lands", 0.45, here.x, here.y); }
         this.clip = clip;
         Animation.play(this.entity, clip);
     }
@@ -426,7 +435,7 @@ script LikeYou {
             this.transform.position.y = this.home.y;
             this.many = 0.0;
             if there() && abs(Run.x - this.home.x) < 6.0 {
-                Audio.play("audio/hollow.wav", 0.5);
+                Audio.play("audio/turns-round.wav", 0.65);
                 begin("sinks");
             } else {
                 this.transform.scale.x = sign(this.home.x - Run.x + 0.01);
@@ -465,14 +474,14 @@ script LikeYou {
         this.cold = thawed_by(how, this.cold, x, y);
         Effects.emit(this.entity, 24.0);
         if this.cold <= 0.0 {
-            Audio.play("audio/known.wav", 0.5);
+            is_remembered(0.5);
             Run.shake = max(Run.shake, 0.4);
             Effects.emit(this.entity, 30.0);
             this.doing = "gone";
             this.transform.position.y = this.home.y - 400.0;
             return;
         }
-        Audio.play("audio/whump.wav", 0.4);
+        it_stings();
         this.many = 0.0;
         begin("sinks");
     }
