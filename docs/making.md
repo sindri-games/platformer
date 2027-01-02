@@ -54,15 +54,19 @@ only puts them together and deploys (`tools/already_checked.py`).
 ## The workshop
 
 A hidden page for whoever makes the game, behind the title and the pause screen.
-It starts at any of the fights and the late places, with what the hare would
-have by then, gives and takes each gift, and can stop anything from hurting.
+It starts at any place and any fight, with what the hare would have by then, gives and takes each gift, and can stop anything from hurting.
 There are three ways in:
 
 - five quick taps or clicks on the name at the top of the screen
 - both triggers of a controller, held for a second and a half
 - typing `HARE`
 
-A start begins a new save, and asks first if there is a real one to lose. The
-places are `STARTS` in `tools/pages.py`, the rest is `workshop.decay`, and
-`tests/the_workshop.rs` starts at every one. A new fight or a new late area gets
-a place there.
+The first page leads to the others: the places in the snow, the places down
+below, the bosses, what else happens, and what the hare can do. On each of them
+there is a picture of every one, in the order they are come to. A start begins a
+new save, and asks first if there is a real one to lose.
+
+They are `PAGES` in `tools/pages.py`, the rest is `workshop.decay`, and
+`tests/the_workshop.rs` starts at every one and sees to it that each fight begins
+there by itself. A new fight or a new area gets a place there, and
+`python3 tools/workshop.py bosses-3` takes its picture out of the game.

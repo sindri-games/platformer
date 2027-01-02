@@ -135,7 +135,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | frostling | 22×20 | 4 × 1: walk-0 to 3 | frames | First Frost, The Crossing, Glass Hollow, Cold Works, 2 more | **by hand**  |
 | giant-hand | 128×96 | 4 × 1: feels, fist, flat, open | frames | Long Drip | **by hand**  |
 | giant-head | 224×208 | 6 × 1: shut, looks-0 to 2, winces, sleeps | frames | Long Drip | **by hand**  |
-| gifts | 24×24 | 4 × 1: dash, claws, spark, coat | frames | Long Drip, Cold Works, Bell Wood, Undercroft | **by hand**  |
+| gifts | 24×24 | 4 × 1: dash, claws, spark, coat | shape | Long Drip, Cold Works, Bell Wood, Undercroft, the workshop page, the workshop-gifts page | **by hand**  |
 | goat | 40×34 | 6 × 1: stand-0, paw-0 to 1, charge-0 to 1, skid-0 | frames | The Last Hearth | **by hand**  |
 | goo | 36×22 | 8 × 1: fly-0 to 1, lie-0 to 3, dry-0 to 1 | frames | The Crossing, Cold Works, Icebound Mill, The Last Hearth | **by hand**  |
 | great-bloom | 96×96 | 5 × 1: look-0 to 4 | frames | Buried Wood | **by hand**  |
@@ -207,6 +207,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | wick | 16×22 | 2 × 1: dead, lit | frames | First Frost, Cold Works, Bell Wood, Hearthwick | **by hand**  |
 | wisp | 22×24 | 4 × 1: drift-0 to 3 | frames | Glass Hollow, Cold Works | **by hand**  |
 | wolf | 132×72 | 8 × 4: sit-0 to 1, prowl-0 to 3, crouch-0 to 1, spring-0, skid-0, reel-0, shake-0 to 1, tear-0 to 2, open-prowl-0 to 3, open-crouch-0 to 1, open-spring-0, open-skid-0, open-reel-0, lash-back-0 to 1, lash-0 to 1, slack-0 to 1, howl-0 | frames | Bell Wood | **by hand**  |
+| workshop | 240×135 | 8 × 6: above-0 to 11, below-0 to 9, bosses-0 to 11, moments-0 to 6, none-0 to 6 | shape | the workshop page, the workshop-above page, the workshop-below page |  |
 
 ## What stands about
 
@@ -396,6 +397,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | knob | 20×20 | 1 | shape | every area |  |
 | logo | 307×50 | 1 | shape | Keeper's House, the title page | **by hand**  |
 | vignette | 320×180 | 1 | size | every area |  |
+| workshop | 240×135 | 8 × 6: above-0 to 11, below-0 to 9, bosses-0 to 11, moments-0 to 6, none-0 to 6 | shape | the workshop page, the workshop-above page, the workshop-below page |  |
 
 ## Everything else
 
@@ -510,11 +512,11 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | giant-slab-7 | 105×32 | 1 | frames | Long Drip |  |
 | giant-slab-8 | 153×32 | 1 | frames | Long Drip |  |
 | giant-slab-9 | 416×64 | 1 | frames | Long Drip |  |
-| gift-blue | 24×24 | 1 | shape | First Frost, Glass Hollow, Long Drip, Cold Works, 4 more, the map page | **by hand**  |
-| gift-burrow | 24×24 | 1 | shape | First Frost, Glass Hollow, Long Drip, Cold Works, 4 more, the map page |  |
-| gift-great | 24×24 | 1 | shape | First Frost, Glass Hollow, Long Drip, Cold Works, 4 more, the map page | **by hand**  |
-| gift-hook | 24×24 | 1 | shape | First Frost, Glass Hollow, Long Drip, Cold Works, 4 more, the map page | **by hand**  |
-| gift-throw | 24×24 | 1 | shape | First Frost, Glass Hollow, Long Drip, Cold Works, 4 more, the map page | **by hand**  |
+| gift-blue | 24×24 | 1 | shape | First Frost, Glass Hollow, Long Drip, Cold Works, 4 more, the map page, the workshop-gifts page | **by hand**  |
+| gift-burrow | 24×24 | 1 | shape | First Frost, Glass Hollow, Long Drip, Cold Works, 4 more, the map page, the workshop-gifts page |  |
+| gift-great | 24×24 | 1 | shape | First Frost, Glass Hollow, Long Drip, Cold Works, 4 more, the map page, the workshop-gifts page | **by hand**  |
+| gift-hook | 24×24 | 1 | shape | First Frost, Glass Hollow, Long Drip, Cold Works, 4 more, the map page, the workshop-gifts page | **by hand**  |
+| gift-throw | 24×24 | 1 | shape | First Frost, Glass Hollow, Long Drip, Cold Works, 4 more, the map page, the workshop-gifts page | **by hand**  |
 | grasp | 48×80 | 1 | frames | Lamp Road |  |
 | grating | 64×10 | 1 | frames | Cold Works | **by hand**  |
 | halo | 112×112 | 1 | frames | every area | white: it is tinted |

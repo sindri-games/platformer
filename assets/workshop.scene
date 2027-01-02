@@ -992,7 +992,8 @@
      "source": "scripts/workshop.decay",
      "script": "Bench",
      "properties": {
-      "starts": 26
+      "which": "first",
+      "starts": 0
      }
     }
    }
@@ -1048,8 +1049,8 @@
      1
     ],
     "scale": [
-     2.7,
-     1.8,
+     2.8,
+     1.96,
      1
     ]
    },
@@ -1075,7 +1076,7 @@
    "transform_3d": {
     "position": [
      0.0,
-     0.78,
+     0.84,
      0.0
     ],
     "rotation": [
@@ -1124,7 +1125,7 @@
    "transform_3d": {
     "position": [
      0.0,
-     0.67,
+     0.73,
      0.0
     ],
     "rotation": [
@@ -1146,7 +1147,7 @@
      "font_size": 0.0549,
      "line_height": 0.0562,
      "layer": 100,
-     "text": "START FROM ANYWHERE. IT BEGINS A NEW SAVE.",
+     "text": "WHERE TO?",
      "color": [
       0.72,
       0.77,
@@ -1168,12 +1169,12 @@
    }
   },
   {
-   "id": "start-0",
-   "name": "start-0",
+   "id": "to-above",
+   "name": "to-above",
    "transform_3d": {
     "position": [
-     -0.82,
-     0.53,
+     -0.898,
+     0.33,
      0.0
     ],
     "rotation": [
@@ -1183,8 +1184,8 @@
      1
     ],
     "scale": [
-     0.76,
-     0.092,
+     0.88,
+     0.6,
      1
     ]
    },
@@ -1200,3873 +1201,29 @@
       1
      ],
      "draw": "sliced",
-     "border_scale": 0.003833333333333333
+     "border_scale": 0.006
     },
     "sindri.ui.button": {
-     "label": "THE LAMP ROAD",
+     "label": "UP IN THE SNOW",
      "autofocus": true,
      "disabled": false
     },
     "sindri.script": {
      "source": "scripts/workshop.decay",
-     "script": "StartFrom",
+     "script": "Card",
      "properties": {
-      "area": 9,
-      "x": 124.5,
-      "y": 12.43,
-      "rest_area": 9,
-      "rest_x": 124.5,
-      "rest_y": 12.43,
-      "gifts": 0,
-      "hearts": 1,
-      "hearths": 0,
-      "warmed": 0,
-      "woken": false,
-      "whole": false,
-      "home": 0,
-      "answered": false
+      "picture": "to-above-picture"
      }
     }
    }
   },
   {
-   "id": "start-0-label",
-   "name": "start-0-label",
+   "id": "to-above-label",
+   "name": "to-above-label",
    "transform_3d": {
     "position": [
-     -0.82,
-     0.53,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "anchor": "center",
-     "font": "fonts/Jersey10.ttf",
-     "font_size": 0.0512,
-     "line_height": 0.0525,
-     "layer": 97,
-     "text": "THE LAMP ROAD",
-     "color": [
-      1.0,
-      0.95,
-      0.84,
-      1
-     ],
-     "bold": false,
-     "line_align": "center",
-     "outline": {
-      "color": [
-       0.08,
-       0.075,
-       0.16,
-       1
-      ],
-      "width": 0.0038
-     }
-    }
-   }
-  },
-  {
-   "id": "start-1",
-   "name": "start-1",
-   "transform_3d": {
-    "position": [
-     -0.82,
-     0.423,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.76,
-     0.092,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.image": {
-     "texture": "textures/menu-button.png",
-     "anchor": "center",
-     "layer": 95,
-     "tint": [
-      0.22,
-      0.36,
-      0.62,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.003833333333333333
-    },
-    "sindri.ui.button": {
-     "label": "THE GREAT BELL",
-     "autofocus": false,
-     "disabled": false
-    },
-    "sindri.script": {
-     "source": "scripts/workshop.decay",
-     "script": "StartFrom",
-     "properties": {
-      "area": 10,
-      "x": 106.0,
-      "y": 46.43,
-      "rest_area": 9,
-      "rest_x": 124.5,
-      "rest_y": 12.43,
-      "gifts": 1,
-      "hearts": 1,
-      "hearths": 0,
-      "warmed": 0,
-      "woken": false,
-      "whole": false,
-      "home": 0,
-      "answered": false
-     }
-    }
-   }
-  },
-  {
-   "id": "start-1-label",
-   "name": "start-1-label",
-   "transform_3d": {
-    "position": [
-     -0.82,
-     0.423,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "anchor": "center",
-     "font": "fonts/Jersey10.ttf",
-     "font_size": 0.0512,
-     "line_height": 0.0525,
-     "layer": 97,
-     "text": "THE GREAT BELL",
-     "color": [
-      1.0,
-      0.95,
-      0.84,
-      1
-     ],
-     "bold": false,
-     "line_align": "center",
-     "outline": {
-      "color": [
-       0.08,
-       0.075,
-       0.16,
-       1
-      ],
-      "width": 0.0038
-     }
-    }
-   }
-  },
-  {
-   "id": "start-2",
-   "name": "start-2",
-   "transform_3d": {
-    "position": [
-     -0.82,
-     0.316,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.76,
-     0.092,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.image": {
-     "texture": "textures/menu-button.png",
-     "anchor": "center",
-     "layer": 95,
-     "tint": [
-      0.22,
-      0.36,
-      0.62,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.003833333333333333
-    },
-    "sindri.ui.button": {
-     "label": "SOMETHING GOES BY",
-     "autofocus": false,
-     "disabled": false
-    },
-    "sindri.script": {
-     "source": "scripts/workshop.decay",
-     "script": "StartFrom",
-     "properties": {
-      "area": 10,
-      "x": 150.5,
-      "y": 24.43,
-      "rest_area": 10,
-      "rest_x": 20.5,
-      "rest_y": 19.43,
-      "gifts": 1,
-      "hearts": 1,
-      "hearths": 0,
-      "warmed": 0,
-      "woken": false,
-      "whole": false,
-      "home": 0,
-      "answered": true
-     }
-    }
-   }
-  },
-  {
-   "id": "start-2-label",
-   "name": "start-2-label",
-   "transform_3d": {
-    "position": [
-     -0.82,
-     0.316,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "anchor": "center",
-     "font": "fonts/Jersey10.ttf",
-     "font_size": 0.0512,
-     "line_height": 0.0525,
-     "layer": 97,
-     "text": "SOMETHING GOES BY",
-     "color": [
-      1.0,
-      0.95,
-      0.84,
-      1
-     ],
-     "bold": false,
-     "line_align": "center",
-     "outline": {
-      "color": [
-       0.08,
-       0.075,
-       0.16,
-       1
-      ],
-      "width": 0.0038
-     }
-    }
-   }
-  },
-  {
-   "id": "start-3",
-   "name": "start-3",
-   "transform_3d": {
-    "position": [
-     -0.82,
-     0.209,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.76,
-     0.092,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.image": {
-     "texture": "textures/menu-button.png",
-     "anchor": "center",
-     "layer": 95,
-     "tint": [
-      0.22,
-      0.36,
-      0.62,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.003833333333333333
-    },
-    "sindri.ui.button": {
-     "label": "THE LOOKOUT",
-     "autofocus": false,
-     "disabled": false
-    },
-    "sindri.script": {
-     "source": "scripts/workshop.decay",
-     "script": "StartFrom",
-     "properties": {
-      "area": 12,
-      "x": 63.5,
-      "y": 96.43,
-      "rest_area": 12,
-      "rest_x": 63.5,
-      "rest_y": 96.43,
-      "gifts": 1,
-      "hearts": 6,
-      "hearths": 1,
-      "warmed": 0,
-      "woken": false,
-      "whole": false,
-      "home": 0,
-      "answered": false
-     }
-    }
-   }
-  },
-  {
-   "id": "start-3-label",
-   "name": "start-3-label",
-   "transform_3d": {
-    "position": [
-     -0.82,
-     0.209,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "anchor": "center",
-     "font": "fonts/Jersey10.ttf",
-     "font_size": 0.0512,
-     "line_height": 0.0525,
-     "layer": 97,
-     "text": "THE LOOKOUT",
-     "color": [
-      1.0,
-      0.95,
-      0.84,
-      1
-     ],
-     "bold": false,
-     "line_align": "center",
-     "outline": {
-      "color": [
-       0.08,
-       0.075,
-       0.16,
-       1
-      ],
-      "width": 0.0038
-     }
-    }
-   }
-  },
-  {
-   "id": "start-4",
-   "name": "start-4",
-   "transform_3d": {
-    "position": [
-     -0.82,
-     0.102,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.76,
-     0.092,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.image": {
-     "texture": "textures/menu-button.png",
-     "anchor": "center",
-     "layer": 95,
-     "tint": [
-      0.22,
-      0.36,
-      0.62,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.003833333333333333
-    },
-    "sindri.ui.button": {
-     "label": "THE MILLER'S DOG",
-     "autofocus": false,
-     "disabled": false
-    },
-    "sindri.script": {
-     "source": "scripts/workshop.decay",
-     "script": "StartFrom",
-     "properties": {
-      "area": 6,
-      "x": 8.5,
-      "y": 5.43,
-      "rest_area": 6,
-      "rest_x": 8.5,
-      "rest_y": 5.43,
-      "gifts": 1,
-      "hearts": 6,
-      "hearths": 1,
-      "warmed": 0,
-      "woken": true,
-      "whole": false,
-      "home": 0,
-      "answered": false
-     }
-    }
-   }
-  },
-  {
-   "id": "start-4-label",
-   "name": "start-4-label",
-   "transform_3d": {
-    "position": [
-     -0.82,
-     0.102,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "anchor": "center",
-     "font": "fonts/Jersey10.ttf",
-     "font_size": 0.0512,
-     "line_height": 0.0525,
-     "layer": 97,
-     "text": "THE MILLER'S DOG",
-     "color": [
-      1.0,
-      0.95,
-      0.84,
-      1
-     ],
-     "bold": false,
-     "line_align": "center",
-     "outline": {
-      "color": [
-       0.08,
-       0.075,
-       0.16,
-       1
-      ],
-      "width": 0.0038
-     }
-    }
-   }
-  },
-  {
-   "id": "start-5",
-   "name": "start-5",
-   "transform_3d": {
-    "position": [
-     -0.82,
-     -0.005,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.76,
-     0.092,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.image": {
-     "texture": "textures/menu-button.png",
-     "anchor": "center",
-     "layer": 95,
-     "tint": [
-      0.22,
-      0.36,
-      0.62,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.003833333333333333
-    },
-    "sindri.ui.button": {
-     "label": "THE QUILT",
-     "autofocus": false,
-     "disabled": false
-    },
-    "sindri.script": {
-     "source": "scripts/workshop.decay",
-     "script": "StartFrom",
-     "properties": {
-      "area": 13,
-      "x": 125.5,
-      "y": 26.43,
-      "rest_area": 13,
-      "rest_x": 125.5,
-      "rest_y": 26.43,
-      "gifts": 1,
-      "hearts": 6,
-      "hearths": 1,
-      "warmed": 1,
-      "woken": true,
-      "whole": false,
-      "home": 0,
-      "answered": false
-     }
-    }
-   }
-  },
-  {
-   "id": "start-5-label",
-   "name": "start-5-label",
-   "transform_3d": {
-    "position": [
-     -0.82,
-     -0.005,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "anchor": "center",
-     "font": "fonts/Jersey10.ttf",
-     "font_size": 0.0512,
-     "line_height": 0.0525,
-     "layer": 97,
-     "text": "THE QUILT",
-     "color": [
-      1.0,
-      0.95,
-      0.84,
-      1
-     ],
-     "bold": false,
-     "line_align": "center",
-     "outline": {
-      "color": [
-       0.08,
-       0.075,
-       0.16,
-       1
-      ],
-      "width": 0.0038
-     }
-    }
-   }
-  },
-  {
-   "id": "start-6",
-   "name": "start-6",
-   "transform_3d": {
-    "position": [
-     -0.82,
-     -0.112,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.76,
-     0.092,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.image": {
-     "texture": "textures/menu-button.png",
-     "anchor": "center",
-     "layer": 95,
-     "tint": [
-      0.22,
-      0.36,
-      0.62,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.003833333333333333
-    },
-    "sindri.ui.button": {
-     "label": "THE SNOWMAN",
-     "autofocus": false,
-     "disabled": false
-    },
-    "sindri.script": {
-     "source": "scripts/workshop.decay",
-     "script": "StartFrom",
-     "properties": {
-      "area": 9,
-      "x": 239.5,
-      "y": 25.43,
-      "rest_area": 9,
-      "rest_x": 239.5,
-      "rest_y": 25.43,
-      "gifts": 1,
-      "hearts": 6,
-      "hearths": 1,
-      "warmed": 3,
-      "woken": true,
-      "whole": false,
-      "home": 0,
-      "answered": false
-     }
-    }
-   }
-  },
-  {
-   "id": "start-6-label",
-   "name": "start-6-label",
-   "transform_3d": {
-    "position": [
-     -0.82,
-     -0.112,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "anchor": "center",
-     "font": "fonts/Jersey10.ttf",
-     "font_size": 0.0512,
-     "line_height": 0.0525,
-     "layer": 97,
-     "text": "THE SNOWMAN",
-     "color": [
-      1.0,
-      0.95,
-      0.84,
-      1
-     ],
-     "bold": false,
-     "line_align": "center",
-     "outline": {
-      "color": [
-       0.08,
-       0.075,
-       0.16,
-       1
-      ],
-      "width": 0.0038
-     }
-    }
-   }
-  },
-  {
-   "id": "start-7",
-   "name": "start-7",
-   "transform_3d": {
-    "position": [
-     -0.82,
-     -0.219,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.76,
-     0.092,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.image": {
-     "texture": "textures/menu-button.png",
-     "anchor": "center",
-     "layer": 95,
-     "tint": [
-      0.22,
-      0.36,
-      0.62,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.003833333333333333
-    },
-    "sindri.ui.button": {
-     "label": "THE SCHOOLBELL",
-     "autofocus": false,
-     "disabled": false
-    },
-    "sindri.script": {
-     "source": "scripts/workshop.decay",
-     "script": "StartFrom",
-     "properties": {
-      "area": 17,
-      "x": 38.5,
-      "y": 30.43,
-      "rest_area": 17,
-      "rest_x": 38.5,
-      "rest_y": 30.43,
-      "gifts": 2,
-      "hearts": 9,
-      "hearths": 1,
-      "warmed": 4,
-      "woken": true,
-      "whole": false,
-      "home": 0,
-      "answered": false
-     }
-    }
-   }
-  },
-  {
-   "id": "start-7-label",
-   "name": "start-7-label",
-   "transform_3d": {
-    "position": [
-     -0.82,
-     -0.219,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "anchor": "center",
-     "font": "fonts/Jersey10.ttf",
-     "font_size": 0.0512,
-     "line_height": 0.0525,
-     "layer": 97,
-     "text": "THE SCHOOLBELL",
-     "color": [
-      1.0,
-      0.95,
-      0.84,
-      1
-     ],
-     "bold": false,
-     "line_align": "center",
-     "outline": {
-      "color": [
-       0.08,
-       0.075,
-       0.16,
-       1
-      ],
-      "width": 0.0038
-     }
-    }
-   }
-  },
-  {
-   "id": "start-8",
-   "name": "start-8",
-   "transform_3d": {
-    "position": [
-     -0.82,
-     -0.326,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.76,
-     0.092,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.image": {
-     "texture": "textures/menu-button.png",
-     "anchor": "center",
-     "layer": 95,
-     "tint": [
-      0.22,
-      0.36,
-      0.62,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.003833333333333333
-    },
-    "sindri.ui.button": {
-     "label": "THE BRIDGE",
-     "autofocus": false,
-     "disabled": false
-    },
-    "sindri.script": {
-     "source": "scripts/workshop.decay",
-     "script": "StartFrom",
-     "properties": {
-      "area": 18,
-      "x": 52.0,
-      "y": 28.43,
-      "rest_area": 18,
-      "rest_x": 57.5,
-      "rest_y": 60.43,
-      "gifts": 3,
-      "hearts": 9,
-      "hearths": 1,
-      "warmed": 4,
-      "woken": true,
-      "whole": false,
-      "home": 0,
-      "answered": false
-     }
-    }
-   }
-  },
-  {
-   "id": "start-8-label",
-   "name": "start-8-label",
-   "transform_3d": {
-    "position": [
-     -0.82,
-     -0.326,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "anchor": "center",
-     "font": "fonts/Jersey10.ttf",
-     "font_size": 0.0512,
-     "line_height": 0.0525,
-     "layer": 97,
-     "text": "THE BRIDGE",
-     "color": [
-      1.0,
-      0.95,
-      0.84,
-      1
-     ],
-     "bold": false,
-     "line_align": "center",
-     "outline": {
-      "color": [
-       0.08,
-       0.075,
-       0.16,
-       1
-      ],
-      "width": 0.0038
-     }
-    }
-   }
-  },
-  {
-   "id": "start-9",
-   "name": "start-9",
-   "transform_3d": {
-    "position": [
-     -0.82,
-     -0.433,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.76,
-     0.092,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.image": {
-     "texture": "textures/menu-button.png",
-     "anchor": "center",
-     "layer": 95,
-     "tint": [
-      0.22,
-      0.36,
-      0.62,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.003833333333333333
-    },
-    "sindri.ui.button": {
-     "label": "THE LONG DRIP",
-     "autofocus": false,
-     "disabled": false
-    },
-    "sindri.script": {
-     "source": "scripts/workshop.decay",
-     "script": "StartFrom",
-     "properties": {
-      "area": 4,
-      "x": 14.5,
-      "y": 27.43,
-      "rest_area": 4,
-      "rest_x": 14.5,
-      "rest_y": 27.43,
-      "gifts": 4,
-      "hearts": 12,
-      "hearths": 2,
-      "warmed": 4,
-      "woken": true,
-      "whole": false,
-      "home": 0,
-      "answered": false
-     }
-    }
-   }
-  },
-  {
-   "id": "start-9-label",
-   "name": "start-9-label",
-   "transform_3d": {
-    "position": [
-     -0.82,
-     -0.433,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "anchor": "center",
-     "font": "fonts/Jersey10.ttf",
-     "font_size": 0.0512,
-     "line_height": 0.0525,
-     "layer": 97,
-     "text": "THE LONG DRIP",
-     "color": [
-      1.0,
-      0.95,
-      0.84,
-      1
-     ],
-     "bold": false,
-     "line_align": "center",
-     "outline": {
-      "color": [
-       0.08,
-       0.075,
-       0.16,
-       1
-      ],
-      "width": 0.0038
-     }
-    }
-   }
-  },
-  {
-   "id": "start-10",
-   "name": "start-10",
-   "transform_3d": {
-    "position": [
-     -0.82,
-     -0.54,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.76,
-     0.092,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.image": {
-     "texture": "textures/menu-button.png",
-     "anchor": "center",
-     "layer": 95,
-     "tint": [
-      0.22,
-      0.36,
-      0.62,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.003833333333333333
-    },
-    "sindri.ui.button": {
-     "label": "THE NIGHT THEY COME",
-     "autofocus": false,
-     "disabled": false
-    },
-    "sindri.script": {
-     "source": "scripts/workshop.decay",
-     "script": "StartFrom",
-     "properties": {
-      "area": 3,
-      "x": 31.5,
-      "y": 31.43,
-      "rest_area": 3,
-      "rest_x": 31.5,
-      "rest_y": 31.43,
-      "gifts": 5,
-      "hearts": 12,
-      "hearths": 3,
-      "warmed": 4,
-      "woken": true,
-      "whole": false,
-      "home": 0,
-      "answered": false
-     }
-    }
-   }
-  },
-  {
-   "id": "start-10-label",
-   "name": "start-10-label",
-   "transform_3d": {
-    "position": [
-     -0.82,
-     -0.54,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "anchor": "center",
-     "font": "fonts/Jersey10.ttf",
-     "font_size": 0.0512,
-     "line_height": 0.0525,
-     "layer": 97,
-     "text": "THE NIGHT THEY COME",
-     "color": [
-      1.0,
-      0.95,
-      0.84,
-      1
-     ],
-     "bold": false,
-     "line_align": "center",
-     "outline": {
-      "color": [
-       0.08,
-       0.075,
-       0.16,
-       1
-      ],
-      "width": 0.0038
-     }
-    }
-   }
-  },
-  {
-   "id": "start-11",
-   "name": "start-11",
-   "transform_3d": {
-    "position": [
-     -0.82,
-     -0.647,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.76,
-     0.092,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.image": {
-     "texture": "textures/menu-button.png",
-     "anchor": "center",
-     "layer": 95,
-     "tint": [
-      0.22,
-      0.36,
-      0.62,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.003833333333333333
-    },
-    "sindri.ui.button": {
-     "label": "THE COLD WORKS",
-     "autofocus": false,
-     "disabled": false
-    },
-    "sindri.script": {
-     "source": "scripts/workshop.decay",
-     "script": "StartFrom",
-     "properties": {
-      "area": 5,
-      "x": 15.5,
-      "y": 52.43,
-      "rest_area": 5,
-      "rest_x": 15.5,
-      "rest_y": 52.43,
-      "gifts": 5,
-      "hearts": 15,
-      "hearths": 4,
-      "warmed": 4,
-      "woken": true,
-      "whole": false,
-      "home": 0,
-      "answered": false
-     }
-    }
-   }
-  },
-  {
-   "id": "start-11-label",
-   "name": "start-11-label",
-   "transform_3d": {
-    "position": [
-     -0.82,
-     -0.647,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "anchor": "center",
-     "font": "fonts/Jersey10.ttf",
-     "font_size": 0.0512,
-     "line_height": 0.0525,
-     "layer": 97,
-     "text": "THE COLD WORKS",
-     "color": [
-      1.0,
-      0.95,
-      0.84,
-      1
-     ],
-     "bold": false,
-     "line_align": "center",
-     "outline": {
-      "color": [
-       0.08,
-       0.075,
-       0.16,
-       1
-      ],
-      "width": 0.0038
-     }
-    }
-   }
-  },
-  {
-   "id": "start-12",
-   "name": "start-12",
-   "transform_3d": {
-    "position": [
-     -0.82,
-     -0.754,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.76,
-     0.092,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.image": {
-     "texture": "textures/menu-button.png",
-     "anchor": "center",
-     "layer": 95,
-     "tint": [
-      0.22,
-      0.36,
-      0.62,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.003833333333333333
-    },
-    "sindri.ui.button": {
-     "label": "THE STOKER",
-     "autofocus": false,
-     "disabled": false
-    },
-    "sindri.script": {
-     "source": "scripts/workshop.decay",
-     "script": "StartFrom",
-     "properties": {
-      "area": 5,
-      "x": 98.5,
-      "y": 4.43,
-      "rest_area": 5,
-      "rest_x": 98.5,
-      "rest_y": 4.43,
-      "gifts": 6,
-      "hearts": 15,
-      "hearths": 4,
-      "warmed": 4,
-      "woken": true,
-      "whole": false,
-      "home": 0,
-      "answered": false
-     }
-    }
-   }
-  },
-  {
-   "id": "start-12-label",
-   "name": "start-12-label",
-   "transform_3d": {
-    "position": [
-     -0.82,
-     -0.754,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "anchor": "center",
-     "font": "fonts/Jersey10.ttf",
-     "font_size": 0.0512,
-     "line_height": 0.0525,
-     "layer": 97,
-     "text": "THE STOKER",
-     "color": [
-      1.0,
-      0.95,
-      0.84,
-      1
-     ],
-     "bold": false,
-     "line_align": "center",
-     "outline": {
-      "color": [
-       0.08,
-       0.075,
-       0.16,
-       1
-      ],
-      "width": 0.0038
-     }
-    }
-   }
-  },
-  {
-   "id": "start-13",
-   "name": "start-13",
-   "transform_3d": {
-    "position": [
-     -0.02,
-     0.53,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.76,
-     0.092,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.image": {
-     "texture": "textures/menu-button.png",
-     "anchor": "center",
-     "layer": 95,
-     "tint": [
-      0.22,
-      0.36,
-      0.62,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.003833333333333333
-    },
-    "sindri.ui.button": {
-     "label": "THE TOP OF THE GORGE",
-     "autofocus": false,
-     "disabled": false
-    },
-    "sindri.script": {
-     "source": "scripts/workshop.decay",
-     "script": "StartFrom",
-     "properties": {
-      "area": 18,
-      "x": 50.5,
-      "y": 90.43,
-      "rest_area": 18,
-      "rest_x": 50.5,
-      "rest_y": 90.43,
-      "gifts": 8,
-      "hearts": 21,
-      "hearths": 6,
-      "warmed": 8,
-      "woken": true,
-      "whole": false,
-      "home": 0,
-      "answered": false
-     }
-    }
-   }
-  },
-  {
-   "id": "start-13-label",
-   "name": "start-13-label",
-   "transform_3d": {
-    "position": [
-     -0.02,
-     0.53,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "anchor": "center",
-     "font": "fonts/Jersey10.ttf",
-     "font_size": 0.0512,
-     "line_height": 0.0525,
-     "layer": 97,
-     "text": "THE TOP OF THE GORGE",
-     "color": [
-      1.0,
-      0.95,
-      0.84,
-      1
-     ],
-     "bold": false,
-     "line_align": "center",
-     "outline": {
-      "color": [
-       0.08,
-       0.075,
-       0.16,
-       1
-      ],
-      "width": 0.0038
-     }
-    }
-   }
-  },
-  {
-   "id": "start-14",
-   "name": "start-14",
-   "transform_3d": {
-    "position": [
-     -0.02,
-     0.423,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.76,
-     0.092,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.image": {
-     "texture": "textures/menu-button.png",
-     "anchor": "center",
-     "layer": 95,
-     "tint": [
-      0.22,
-      0.36,
-      0.62,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.003833333333333333
-    },
-    "sindri.ui.button": {
-     "label": "THE BURIED WOOD",
-     "autofocus": false,
-     "disabled": false
-    },
-    "sindri.script": {
-     "source": "scripts/workshop.decay",
-     "script": "StartFrom",
-     "properties": {
-      "area": 19,
-      "x": 26.5,
-      "y": 17.43,
-      "rest_area": 19,
-      "rest_x": 26.5,
-      "rest_y": 17.43,
-      "gifts": 8,
-      "hearts": 21,
-      "hearths": 6,
-      "warmed": 8,
-      "woken": true,
-      "whole": false,
-      "home": 0,
-      "answered": false
-     }
-    }
-   }
-  },
-  {
-   "id": "start-14-label",
-   "name": "start-14-label",
-   "transform_3d": {
-    "position": [
-     -0.02,
-     0.423,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "anchor": "center",
-     "font": "fonts/Jersey10.ttf",
-     "font_size": 0.0512,
-     "line_height": 0.0525,
-     "layer": 97,
-     "text": "THE BURIED WOOD",
-     "color": [
-      1.0,
-      0.95,
-      0.84,
-      1
-     ],
-     "bold": false,
-     "line_align": "center",
-     "outline": {
-      "color": [
-       0.08,
-       0.075,
-       0.16,
-       1
-      ],
-      "width": 0.0038
-     }
-    }
-   }
-  },
-  {
-   "id": "start-15",
-   "name": "start-15",
-   "transform_3d": {
-    "position": [
-     -0.02,
-     0.316,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.76,
-     0.092,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.image": {
-     "texture": "textures/menu-button.png",
-     "anchor": "center",
-     "layer": 95,
-     "tint": [
-      0.22,
-      0.36,
-      0.62,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.003833333333333333
-    },
-    "sindri.ui.button": {
-     "label": "THE DIGGER",
-     "autofocus": false,
-     "disabled": false
-    },
-    "sindri.script": {
-     "source": "scripts/workshop.decay",
-     "script": "StartFrom",
-     "properties": {
-      "area": 19,
-      "x": 152.0,
-      "y": 4.43,
-      "rest_area": 19,
-      "rest_x": 149.5,
-      "rest_y": 4.43,
-      "gifts": 8,
-      "hearts": 21,
-      "hearths": 6,
-      "warmed": 8,
-      "woken": true,
-      "whole": false,
-      "home": 0,
-      "answered": false
-     }
-    }
-   }
-  },
-  {
-   "id": "start-15-label",
-   "name": "start-15-label",
-   "transform_3d": {
-    "position": [
-     -0.02,
-     0.316,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "anchor": "center",
-     "font": "fonts/Jersey10.ttf",
-     "font_size": 0.0512,
-     "line_height": 0.0525,
-     "layer": 97,
-     "text": "THE DIGGER",
-     "color": [
-      1.0,
-      0.95,
-      0.84,
-      1
-     ],
-     "bold": false,
-     "line_align": "center",
-     "outline": {
-      "color": [
-       0.08,
-       0.075,
-       0.16,
-       1
-      ],
-      "width": 0.0038
-     }
-    }
-   }
-  },
-  {
-   "id": "start-16",
-   "name": "start-16",
-   "transform_3d": {
-    "position": [
-     -0.02,
-     0.209,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.76,
-     0.092,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.image": {
-     "texture": "textures/menu-button.png",
-     "anchor": "center",
-     "layer": 95,
-     "tint": [
-      0.22,
-      0.36,
-      0.62,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.003833333333333333
-    },
-    "sindri.ui.button": {
-     "label": "THE GIANT",
-     "autofocus": false,
-     "disabled": false
-    },
-    "sindri.script": {
-     "source": "scripts/workshop.decay",
-     "script": "StartFrom",
-     "properties": {
-      "area": 4,
-      "x": 24.0,
-      "y": 84.43,
-      "rest_area": 4,
-      "rest_x": 13.5,
-      "rest_y": 84.43,
-      "gifts": 8,
-      "hearts": 24,
-      "hearths": 6,
-      "warmed": 8,
-      "woken": true,
-      "whole": false,
-      "home": 0,
-      "answered": false
-     }
-    }
-   }
-  },
-  {
-   "id": "start-16-label",
-   "name": "start-16-label",
-   "transform_3d": {
-    "position": [
-     -0.02,
-     0.209,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "anchor": "center",
-     "font": "fonts/Jersey10.ttf",
-     "font_size": 0.0512,
-     "line_height": 0.0525,
-     "layer": 97,
-     "text": "THE GIANT",
-     "color": [
-      1.0,
-      0.95,
-      0.84,
-      1
-     ],
-     "bold": false,
-     "line_align": "center",
-     "outline": {
-      "color": [
-       0.08,
-       0.075,
-       0.16,
-       1
-      ],
-      "width": 0.0038
-     }
-    }
-   }
-  },
-  {
-   "id": "start-17",
-   "name": "start-17",
-   "transform_3d": {
-    "position": [
-     -0.02,
-     0.102,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.76,
-     0.092,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.image": {
-     "texture": "textures/menu-button.png",
-     "anchor": "center",
-     "layer": 95,
-     "tint": [
-      0.22,
-      0.36,
-      0.62,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.003833333333333333
-    },
-    "sindri.ui.button": {
-     "label": "THE CORE",
-     "autofocus": false,
-     "disabled": false
-    },
-    "sindri.script": {
-     "source": "scripts/workshop.decay",
-     "script": "StartFrom",
-     "properties": {
-      "area": 20,
-      "x": 93.5,
-      "y": 84.43,
-      "rest_area": 20,
-      "rest_x": 78.5,
-      "rest_y": 15.43,
-      "gifts": 9,
-      "hearts": 30,
-      "hearths": 7,
-      "warmed": 8,
-      "woken": true,
-      "whole": false,
-      "home": 0,
-      "answered": false
-     }
-    }
-   }
-  },
-  {
-   "id": "start-17-label",
-   "name": "start-17-label",
-   "transform_3d": {
-    "position": [
-     -0.02,
-     0.102,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "anchor": "center",
-     "font": "fonts/Jersey10.ttf",
-     "font_size": 0.0512,
-     "line_height": 0.0525,
-     "layer": 97,
-     "text": "THE CORE",
-     "color": [
-      1.0,
-      0.95,
-      0.84,
-      1
-     ],
-     "bold": false,
-     "line_align": "center",
-     "outline": {
-      "color": [
-       0.08,
-       0.075,
-       0.16,
-       1
-      ],
-      "width": 0.0038
-     }
-    }
-   }
-  },
-  {
-   "id": "start-18",
-   "name": "start-18",
-   "transform_3d": {
-    "position": [
-     -0.02,
-     -0.005,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.76,
-     0.092,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.image": {
-     "texture": "textures/menu-button.png",
-     "anchor": "center",
-     "layer": 95,
-     "tint": [
-      0.22,
-      0.36,
-      0.62,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.003833333333333333
-    },
-    "sindri.ui.button": {
-     "label": "THE HARBOUR",
-     "autofocus": false,
-     "disabled": false
-    },
-    "sindri.script": {
-     "source": "scripts/workshop.decay",
-     "script": "StartFrom",
-     "properties": {
-      "area": 21,
-      "x": 291.5,
-      "y": 171.43,
-      "rest_area": 21,
-      "rest_x": 25.5,
-      "rest_y": 75.43,
-      "gifts": 9,
-      "hearts": 30,
-      "hearths": 7,
-      "warmed": 8,
-      "woken": true,
-      "whole": false,
-      "home": 0,
-      "answered": false
-     }
-    }
-   }
-  },
-  {
-   "id": "start-18-label",
-   "name": "start-18-label",
-   "transform_3d": {
-    "position": [
-     -0.02,
-     -0.005,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "anchor": "center",
-     "font": "fonts/Jersey10.ttf",
-     "font_size": 0.0512,
-     "line_height": 0.0525,
-     "layer": 97,
-     "text": "THE HARBOUR",
-     "color": [
-      1.0,
-      0.95,
-      0.84,
-      1
-     ],
-     "bold": false,
-     "line_align": "center",
-     "outline": {
-      "color": [
-       0.08,
-       0.075,
-       0.16,
-       1
-      ],
-      "width": 0.0038
-     }
-    }
-   }
-  },
-  {
-   "id": "start-19",
-   "name": "start-19",
-   "transform_3d": {
-    "position": [
-     -0.02,
-     -0.112,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.76,
-     0.092,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.image": {
-     "texture": "textures/menu-button.png",
-     "anchor": "center",
-     "layer": 95,
-     "tint": [
-      0.22,
-      0.36,
-      0.62,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.003833333333333333
-    },
-    "sindri.ui.button": {
-     "label": "THE LIGHT AT THE HARBOUR",
-     "autofocus": false,
-     "disabled": false
-    },
-    "sindri.script": {
-     "source": "scripts/workshop.decay",
-     "script": "StartFrom",
-     "properties": {
-      "area": 21,
-      "x": 29.5,
-      "y": 96.43,
-      "rest_area": 21,
-      "rest_x": 25.5,
-      "rest_y": 75.43,
-      "gifts": 9,
-      "hearts": 30,
-      "hearths": 7,
-      "warmed": 8,
-      "woken": true,
-      "whole": false,
-      "home": 0,
-      "answered": false
-     }
-    }
-   }
-  },
-  {
-   "id": "start-19-label",
-   "name": "start-19-label",
-   "transform_3d": {
-    "position": [
-     -0.02,
-     -0.112,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "anchor": "center",
-     "font": "fonts/Jersey10.ttf",
-     "font_size": 0.0512,
-     "line_height": 0.0525,
-     "layer": 97,
-     "text": "THE LIGHT AT THE HARBOUR",
-     "color": [
-      1.0,
-      0.95,
-      0.84,
-      1
-     ],
-     "bold": false,
-     "line_align": "center",
-     "outline": {
-      "color": [
-       0.08,
-       0.075,
-       0.16,
-       1
-      ],
-      "width": 0.0038
-     }
-    }
-   }
-  },
-  {
-   "id": "start-20",
-   "name": "start-20",
-   "transform_3d": {
-    "position": [
-     -0.02,
-     -0.219,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.76,
-     0.092,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.image": {
-     "texture": "textures/menu-button.png",
-     "anchor": "center",
-     "layer": 95,
-     "tint": [
-      0.22,
-      0.36,
-      0.62,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.003833333333333333
-    },
-    "sindri.ui.button": {
-     "label": "UNDER THE MOUNTAIN",
-     "autofocus": false,
-     "disabled": false
-    },
-    "sindri.script": {
-     "source": "scripts/workshop.decay",
-     "script": "StartFrom",
-     "properties": {
-      "area": 22,
-      "x": 96.5,
-      "y": 30.43,
-      "rest_area": 22,
-      "rest_x": 96.5,
-      "rest_y": 30.43,
-      "gifts": 9,
-      "hearts": 30,
-      "hearths": 7,
-      "warmed": 8,
-      "woken": true,
-      "whole": false,
-      "home": 0,
-      "answered": false
-     }
-    }
-   }
-  },
-  {
-   "id": "start-20-label",
-   "name": "start-20-label",
-   "transform_3d": {
-    "position": [
-     -0.02,
-     -0.219,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "anchor": "center",
-     "font": "fonts/Jersey10.ttf",
-     "font_size": 0.0512,
-     "line_height": 0.0525,
-     "layer": 97,
-     "text": "UNDER THE MOUNTAIN",
-     "color": [
-      1.0,
-      0.95,
-      0.84,
-      1
-     ],
-     "bold": false,
-     "line_align": "center",
-     "outline": {
-      "color": [
-       0.08,
-       0.075,
-       0.16,
-       1
-      ],
-      "width": 0.0038
-     }
-    }
-   }
-  },
-  {
-   "id": "start-21",
-   "name": "start-21",
-   "transform_3d": {
-    "position": [
-     -0.02,
-     -0.326,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.76,
-     0.092,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.image": {
-     "texture": "textures/menu-button.png",
-     "anchor": "center",
-     "layer": 95,
-     "tint": [
-      0.22,
-      0.36,
-      0.62,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.003833333333333333
-    },
-    "sindri.ui.button": {
-     "label": "THE WHITE",
-     "autofocus": false,
-     "disabled": false
-    },
-    "sindri.script": {
-     "source": "scripts/workshop.decay",
-     "script": "StartFrom",
-     "properties": {
-      "area": 22,
-      "x": 116.0,
-      "y": 8.43,
-      "rest_area": 22,
-      "rest_x": 96.5,
-      "rest_y": 30.43,
-      "gifts": 9,
-      "hearts": 30,
-      "hearths": 7,
-      "warmed": 8,
-      "woken": true,
-      "whole": true,
-      "home": 0,
-      "answered": false
-     }
-    }
-   }
-  },
-  {
-   "id": "start-21-label",
-   "name": "start-21-label",
-   "transform_3d": {
-    "position": [
-     -0.02,
-     -0.326,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "anchor": "center",
-     "font": "fonts/Jersey10.ttf",
-     "font_size": 0.0512,
-     "line_height": 0.0525,
-     "layer": 97,
-     "text": "THE WHITE",
-     "color": [
-      1.0,
-      0.95,
-      0.84,
-      1
-     ],
-     "bold": false,
-     "line_align": "center",
-     "outline": {
-      "color": [
-       0.08,
-       0.075,
-       0.16,
-       1
-      ],
-      "width": 0.0038
-     }
-    }
-   }
-  },
-  {
-   "id": "start-22",
-   "name": "start-22",
-   "transform_3d": {
-    "position": [
-     -0.02,
-     -0.433,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.76,
-     0.092,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.image": {
-     "texture": "textures/menu-button.png",
-     "anchor": "center",
-     "layer": 95,
-     "tint": [
-      0.22,
-      0.36,
-      0.62,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.003833333333333333
-    },
-    "sindri.ui.button": {
-     "label": "THE LAST CLIMB",
-     "autofocus": false,
-     "disabled": false
-    },
-    "sindri.script": {
-     "source": "scripts/workshop.decay",
-     "script": "StartFrom",
-     "properties": {
-      "area": 7,
-      "x": 92.5,
-      "y": 25.43,
-      "rest_area": 7,
-      "rest_x": 92.5,
-      "rest_y": 25.43,
-      "gifts": 9,
-      "hearts": 30,
-      "hearths": 7,
-      "warmed": 8,
-      "woken": true,
-      "whole": false,
-      "home": 0,
-      "answered": false
-     }
-    }
-   }
-  },
-  {
-   "id": "start-22-label",
-   "name": "start-22-label",
-   "transform_3d": {
-    "position": [
-     -0.02,
-     -0.433,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "anchor": "center",
-     "font": "fonts/Jersey10.ttf",
-     "font_size": 0.0512,
-     "line_height": 0.0525,
-     "layer": 97,
-     "text": "THE LAST CLIMB",
-     "color": [
-      1.0,
-      0.95,
-      0.84,
-      1
-     ],
-     "bold": false,
-     "line_align": "center",
-     "outline": {
-      "color": [
-       0.08,
-       0.075,
-       0.16,
-       1
-      ],
-      "width": 0.0038
-     }
-    }
-   }
-  },
-  {
-   "id": "start-23",
-   "name": "start-23",
-   "transform_3d": {
-    "position": [
-     -0.02,
-     -0.54,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.76,
-     0.092,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.image": {
-     "texture": "textures/menu-button.png",
-     "anchor": "center",
-     "layer": 95,
-     "tint": [
-      0.22,
-      0.36,
-      0.62,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.003833333333333333
-    },
-    "sindri.ui.button": {
-     "label": "NEAR THE LAST HEARTH",
-     "autofocus": false,
-     "disabled": false
-    },
-    "sindri.script": {
-     "source": "scripts/workshop.decay",
-     "script": "StartFrom",
-     "properties": {
-      "area": 7,
-      "x": 110.5,
-      "y": 97.43,
-      "rest_area": 7,
-      "rest_x": 110.5,
-      "rest_y": 97.43,
-      "gifts": 9,
-      "hearts": 30,
-      "hearths": 7,
-      "warmed": 8,
-      "woken": true,
-      "whole": false,
-      "home": 0,
-      "answered": false
-     }
-    }
-   }
-  },
-  {
-   "id": "start-23-label",
-   "name": "start-23-label",
-   "transform_3d": {
-    "position": [
-     -0.02,
-     -0.54,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "anchor": "center",
-     "font": "fonts/Jersey10.ttf",
-     "font_size": 0.0512,
-     "line_height": 0.0525,
-     "layer": 97,
-     "text": "NEAR THE LAST HEARTH",
-     "color": [
-      1.0,
-      0.95,
-      0.84,
-      1
-     ],
-     "bold": false,
-     "line_align": "center",
-     "outline": {
-      "color": [
-       0.08,
-       0.075,
-       0.16,
-       1
-      ],
-      "width": 0.0038
-     }
-    }
-   }
-  },
-  {
-   "id": "start-24",
-   "name": "start-24",
-   "transform_3d": {
-    "position": [
-     -0.02,
-     -0.647,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.76,
-     0.092,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.image": {
-     "texture": "textures/menu-button.png",
-     "anchor": "center",
-     "layer": 95,
-     "tint": [
-      0.22,
-      0.36,
-      0.62,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.003833333333333333
-    },
-    "sindri.ui.button": {
-     "label": "THERE, AND SOME COME HOME",
-     "autofocus": false,
-     "disabled": false
-    },
-    "sindri.script": {
-     "source": "scripts/workshop.decay",
-     "script": "StartFrom",
-     "properties": {
-      "area": 7,
-      "x": 110.5,
-      "y": 97.43,
-      "rest_area": 7,
-      "rest_x": 110.5,
-      "rest_y": 97.43,
-      "gifts": 9,
-      "hearts": 30,
-      "hearths": 7,
-      "warmed": 8,
-      "woken": true,
-      "whole": false,
-      "home": 1,
-      "answered": false
-     }
-    }
-   }
-  },
-  {
-   "id": "start-24-label",
-   "name": "start-24-label",
-   "transform_3d": {
-    "position": [
-     -0.02,
-     -0.647,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "anchor": "center",
-     "font": "fonts/Jersey10.ttf",
-     "font_size": 0.0512,
-     "line_height": 0.0525,
-     "layer": 97,
-     "text": "THERE, AND SOME COME HOME",
-     "color": [
-      1.0,
-      0.95,
-      0.84,
-      1
-     ],
-     "bold": false,
-     "line_align": "center",
-     "outline": {
-      "color": [
-       0.08,
-       0.075,
-       0.16,
-       1
-      ],
-      "width": 0.0038
-     }
-    }
-   }
-  },
-  {
-   "id": "start-25",
-   "name": "start-25",
-   "transform_3d": {
-    "position": [
-     -0.02,
-     -0.754,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.76,
-     0.092,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.image": {
-     "texture": "textures/menu-button.png",
-     "anchor": "center",
-     "layer": 95,
-     "tint": [
-      0.22,
-      0.36,
-      0.62,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.003833333333333333
-    },
-    "sindri.ui.button": {
-     "label": "THERE, AND ALL COME HOME",
-     "autofocus": false,
-     "disabled": false
-    },
-    "sindri.script": {
-     "source": "scripts/workshop.decay",
-     "script": "StartFrom",
-     "properties": {
-      "area": 7,
-      "x": 110.5,
-      "y": 97.43,
-      "rest_area": 7,
-      "rest_x": 110.5,
-      "rest_y": 97.43,
-      "gifts": 9,
-      "hearts": 30,
-      "hearths": 7,
-      "warmed": 8,
-      "woken": true,
-      "whole": false,
-      "home": 2,
-      "answered": false
-     }
-    }
-   }
-  },
-  {
-   "id": "start-25-label",
-   "name": "start-25-label",
-   "transform_3d": {
-    "position": [
-     -0.02,
-     -0.754,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "anchor": "center",
-     "font": "fonts/Jersey10.ttf",
-     "font_size": 0.0512,
-     "line_height": 0.0525,
-     "layer": 97,
-     "text": "THERE, AND ALL COME HOME",
-     "color": [
-      1.0,
-      0.95,
-      0.84,
-      1
-     ],
-     "bold": false,
-     "line_align": "center",
-     "outline": {
-      "color": [
-       0.08,
-       0.075,
-       0.16,
-       1
-      ],
-      "width": 0.0038
-     }
-    }
-   }
-  },
-  {
-   "id": "gift-0",
-   "name": "gift-0",
-   "transform_3d": {
-    "position": [
-     0.61,
-     0.5,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.36,
-     0.12,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.image": {
-     "texture": "textures/menu-button.png",
-     "anchor": "center",
-     "layer": 95,
-     "tint": [
-      0.22,
-      0.36,
-      0.62,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.005
-    },
-    "sindri.ui.button": {
-     "label": "DASH",
-     "autofocus": false,
-     "disabled": false
-    },
-    "sindri.script": {
-     "source": "scripts/shell.decay",
-     "script": "Button",
-     "properties": {}
-    }
-   }
-  },
-  {
-   "id": "gift-0-label",
-   "name": "gift-0-label",
-   "transform_3d": {
-    "position": [
-     0.61,
-     0.5,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "anchor": "center",
-     "font": "fonts/Jersey10.ttf",
-     "font_size": 0.0549,
-     "line_height": 0.0562,
-     "layer": 97,
-     "text": "DASH",
-     "color": [
-      1.0,
-      0.95,
-      0.84,
-      1
-     ],
-     "bold": false,
-     "line_align": "center",
-     "outline": {
-      "color": [
-       0.08,
-       0.075,
-       0.16,
-       1
-      ],
-      "width": 0.004
-     }
-    }
-   }
-  },
-  {
-   "id": "gift-1",
-   "name": "gift-1",
-   "transform_3d": {
-    "position": [
-     1.01,
-     0.5,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.36,
-     0.12,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.image": {
-     "texture": "textures/menu-button.png",
-     "anchor": "center",
-     "layer": 95,
-     "tint": [
-      0.22,
-      0.36,
-      0.62,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.005
-    },
-    "sindri.ui.button": {
-     "label": "CLAWS",
-     "autofocus": false,
-     "disabled": false
-    },
-    "sindri.script": {
-     "source": "scripts/shell.decay",
-     "script": "Button",
-     "properties": {}
-    }
-   }
-  },
-  {
-   "id": "gift-1-label",
-   "name": "gift-1-label",
-   "transform_3d": {
-    "position": [
-     1.01,
-     0.5,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "anchor": "center",
-     "font": "fonts/Jersey10.ttf",
-     "font_size": 0.0549,
-     "line_height": 0.0562,
-     "layer": 97,
-     "text": "CLAWS",
-     "color": [
-      1.0,
-      0.95,
-      0.84,
-      1
-     ],
-     "bold": false,
-     "line_align": "center",
-     "outline": {
-      "color": [
-       0.08,
-       0.075,
-       0.16,
-       1
-      ],
-      "width": 0.004
-     }
-    }
-   }
-  },
-  {
-   "id": "gift-2",
-   "name": "gift-2",
-   "transform_3d": {
-    "position": [
-     0.61,
-     0.355,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.36,
-     0.12,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.image": {
-     "texture": "textures/menu-button.png",
-     "anchor": "center",
-     "layer": 95,
-     "tint": [
-      0.22,
-      0.36,
-      0.62,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.005
-    },
-    "sindri.ui.button": {
-     "label": "SPARK",
-     "autofocus": false,
-     "disabled": false
-    },
-    "sindri.script": {
-     "source": "scripts/shell.decay",
-     "script": "Button",
-     "properties": {}
-    }
-   }
-  },
-  {
-   "id": "gift-2-label",
-   "name": "gift-2-label",
-   "transform_3d": {
-    "position": [
-     0.61,
-     0.355,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "anchor": "center",
-     "font": "fonts/Jersey10.ttf",
-     "font_size": 0.0549,
-     "line_height": 0.0562,
-     "layer": 97,
-     "text": "SPARK",
-     "color": [
-      1.0,
-      0.95,
-      0.84,
-      1
-     ],
-     "bold": false,
-     "line_align": "center",
-     "outline": {
-      "color": [
-       0.08,
-       0.075,
-       0.16,
-       1
-      ],
-      "width": 0.004
-     }
-    }
-   }
-  },
-  {
-   "id": "gift-3",
-   "name": "gift-3",
-   "transform_3d": {
-    "position": [
-     1.01,
-     0.355,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.36,
-     0.12,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.image": {
-     "texture": "textures/menu-button.png",
-     "anchor": "center",
-     "layer": 95,
-     "tint": [
-      0.22,
-      0.36,
-      0.62,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.005
-    },
-    "sindri.ui.button": {
-     "label": "COAT",
-     "autofocus": false,
-     "disabled": false
-    },
-    "sindri.script": {
-     "source": "scripts/shell.decay",
-     "script": "Button",
-     "properties": {}
-    }
-   }
-  },
-  {
-   "id": "gift-3-label",
-   "name": "gift-3-label",
-   "transform_3d": {
-    "position": [
-     1.01,
-     0.355,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "anchor": "center",
-     "font": "fonts/Jersey10.ttf",
-     "font_size": 0.0549,
-     "line_height": 0.0562,
-     "layer": 97,
-     "text": "COAT",
-     "color": [
-      1.0,
-      0.95,
-      0.84,
-      1
-     ],
-     "bold": false,
-     "line_align": "center",
-     "outline": {
-      "color": [
-       0.08,
-       0.075,
-       0.16,
-       1
-      ],
-      "width": 0.004
-     }
-    }
-   }
-  },
-  {
-   "id": "gift-4",
-   "name": "gift-4",
-   "transform_3d": {
-    "position": [
-     0.61,
-     0.21,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.36,
-     0.12,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.image": {
-     "texture": "textures/menu-button.png",
-     "anchor": "center",
-     "layer": 95,
-     "tint": [
-      0.22,
-      0.36,
-      0.62,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.005
-    },
-    "sindri.ui.button": {
-     "label": "BLUE",
-     "autofocus": false,
-     "disabled": false
-    },
-    "sindri.script": {
-     "source": "scripts/shell.decay",
-     "script": "Button",
-     "properties": {}
-    }
-   }
-  },
-  {
-   "id": "gift-4-label",
-   "name": "gift-4-label",
-   "transform_3d": {
-    "position": [
-     0.61,
-     0.21,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "anchor": "center",
-     "font": "fonts/Jersey10.ttf",
-     "font_size": 0.0549,
-     "line_height": 0.0562,
-     "layer": 97,
-     "text": "BLUE",
-     "color": [
-      1.0,
-      0.95,
-      0.84,
-      1
-     ],
-     "bold": false,
-     "line_align": "center",
-     "outline": {
-      "color": [
-       0.08,
-       0.075,
-       0.16,
-       1
-      ],
-      "width": 0.004
-     }
-    }
-   }
-  },
-  {
-   "id": "gift-5",
-   "name": "gift-5",
-   "transform_3d": {
-    "position": [
-     1.01,
-     0.21,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.36,
-     0.12,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.image": {
-     "texture": "textures/menu-button.png",
-     "anchor": "center",
-     "layer": 95,
-     "tint": [
-      0.22,
-      0.36,
-      0.62,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.005
-    },
-    "sindri.ui.button": {
-     "label": "THROW",
-     "autofocus": false,
-     "disabled": false
-    },
-    "sindri.script": {
-     "source": "scripts/shell.decay",
-     "script": "Button",
-     "properties": {}
-    }
-   }
-  },
-  {
-   "id": "gift-5-label",
-   "name": "gift-5-label",
-   "transform_3d": {
-    "position": [
-     1.01,
-     0.21,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "anchor": "center",
-     "font": "fonts/Jersey10.ttf",
-     "font_size": 0.0549,
-     "line_height": 0.0562,
-     "layer": 97,
-     "text": "THROW",
-     "color": [
-      1.0,
-      0.95,
-      0.84,
-      1
-     ],
-     "bold": false,
-     "line_align": "center",
-     "outline": {
-      "color": [
-       0.08,
-       0.075,
-       0.16,
-       1
-      ],
-      "width": 0.004
-     }
-    }
-   }
-  },
-  {
-   "id": "gift-6",
-   "name": "gift-6",
-   "transform_3d": {
-    "position": [
-     0.61,
-     0.065,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.36,
-     0.12,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.image": {
-     "texture": "textures/menu-button.png",
-     "anchor": "center",
-     "layer": 95,
-     "tint": [
-      0.22,
-      0.36,
-      0.62,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.005
-    },
-    "sindri.ui.button": {
-     "label": "GREAT",
-     "autofocus": false,
-     "disabled": false
-    },
-    "sindri.script": {
-     "source": "scripts/shell.decay",
-     "script": "Button",
-     "properties": {}
-    }
-   }
-  },
-  {
-   "id": "gift-6-label",
-   "name": "gift-6-label",
-   "transform_3d": {
-    "position": [
-     0.61,
-     0.065,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "anchor": "center",
-     "font": "fonts/Jersey10.ttf",
-     "font_size": 0.0549,
-     "line_height": 0.0562,
-     "layer": 97,
-     "text": "GREAT",
-     "color": [
-      1.0,
-      0.95,
-      0.84,
-      1
-     ],
-     "bold": false,
-     "line_align": "center",
-     "outline": {
-      "color": [
-       0.08,
-       0.075,
-       0.16,
-       1
-      ],
-      "width": 0.004
-     }
-    }
-   }
-  },
-  {
-   "id": "gift-7",
-   "name": "gift-7",
-   "transform_3d": {
-    "position": [
-     1.01,
-     0.065,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.36,
-     0.12,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.image": {
-     "texture": "textures/menu-button.png",
-     "anchor": "center",
-     "layer": 95,
-     "tint": [
-      0.22,
-      0.36,
-      0.62,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.005
-    },
-    "sindri.ui.button": {
-     "label": "HOOK",
-     "autofocus": false,
-     "disabled": false
-    },
-    "sindri.script": {
-     "source": "scripts/shell.decay",
-     "script": "Button",
-     "properties": {}
-    }
-   }
-  },
-  {
-   "id": "gift-7-label",
-   "name": "gift-7-label",
-   "transform_3d": {
-    "position": [
-     1.01,
-     0.065,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "anchor": "center",
-     "font": "fonts/Jersey10.ttf",
-     "font_size": 0.0549,
-     "line_height": 0.0562,
-     "layer": 97,
-     "text": "HOOK",
-     "color": [
-      1.0,
-      0.95,
-      0.84,
-      1
-     ],
-     "bold": false,
-     "line_align": "center",
-     "outline": {
-      "color": [
-       0.08,
-       0.075,
-       0.16,
-       1
-      ],
-      "width": 0.004
-     }
-    }
-   }
-  },
-  {
-   "id": "gift-8",
-   "name": "gift-8",
-   "transform_3d": {
-    "position": [
-     0.61,
-     -0.08,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.36,
-     0.12,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.image": {
-     "texture": "textures/menu-button.png",
-     "anchor": "center",
-     "layer": 95,
-     "tint": [
-      0.22,
-      0.36,
-      0.62,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.005
-    },
-    "sindri.ui.button": {
-     "label": "BURROW",
-     "autofocus": false,
-     "disabled": false
-    },
-    "sindri.script": {
-     "source": "scripts/shell.decay",
-     "script": "Button",
-     "properties": {}
-    }
-   }
-  },
-  {
-   "id": "gift-8-label",
-   "name": "gift-8-label",
-   "transform_3d": {
-    "position": [
-     0.61,
-     -0.08,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "anchor": "center",
-     "font": "fonts/Jersey10.ttf",
-     "font_size": 0.0549,
-     "line_height": 0.0562,
-     "layer": 97,
-     "text": "BURROW",
-     "color": [
-      1.0,
-      0.95,
-      0.84,
-      1
-     ],
-     "bold": false,
-     "line_align": "center",
-     "outline": {
-      "color": [
-       0.08,
-       0.075,
-       0.16,
-       1
-      ],
-      "width": 0.004
-     }
-    }
-   }
-  },
-  {
-   "id": "safe",
-   "name": "safe",
-   "transform_3d": {
-    "position": [
-     0.81,
-     -0.225,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.76,
-     0.12,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.image": {
-     "texture": "textures/menu-button.png",
-     "anchor": "center",
-     "layer": 95,
-     "tint": [
-      0.22,
-      0.36,
-      0.62,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.005
-    },
-    "sindri.ui.button": {
-     "label": "NOTHING HURTS: OFF",
-     "autofocus": false,
-     "disabled": false
-    },
-    "sindri.script": {
-     "source": "scripts/shell.decay",
-     "script": "Button",
-     "properties": {}
-    }
-   }
-  },
-  {
-   "id": "safe-label",
-   "name": "safe-label",
-   "transform_3d": {
-    "position": [
-     0.81,
-     -0.225,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "anchor": "center",
-     "font": "fonts/Jersey10.ttf",
-     "font_size": 0.061,
-     "line_height": 0.0625,
-     "layer": 97,
-     "text": "NOTHING HURTS: OFF",
-     "color": [
-      1.0,
-      0.95,
-      0.84,
-      1
-     ],
-     "bold": false,
-     "line_align": "center",
-     "outline": {
-      "color": [
-       0.08,
-       0.075,
-       0.16,
-       1
-      ],
-      "width": 0.0045
-     }
-    }
-   }
-  },
-  {
-   "id": "back",
-   "name": "back",
-   "transform_3d": {
-    "position": [
-     0.81,
-     -0.515,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.76,
-     0.12,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.image": {
-     "texture": "textures/menu-button.png",
-     "anchor": "center",
-     "layer": 95,
-     "tint": [
-      0.22,
-      0.36,
-      0.62,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.005
-    },
-    "sindri.ui.button": {
-     "label": "BACK",
-     "autofocus": false,
-     "disabled": false
-    },
-    "sindri.script": {
-     "source": "scripts/shell.decay",
-     "script": "Button",
-     "properties": {}
-    }
-   }
-  },
-  {
-   "id": "back-label",
-   "name": "back-label",
-   "transform_3d": {
-    "position": [
-     0.81,
-     -0.515,
+     -0.898,
+     0.082,
      0.0
     ],
     "rotation": [
@@ -5088,7 +1245,7 @@
      "font_size": 0.0732,
      "line_height": 0.075,
      "layer": 97,
-     "text": "BACK",
+     "text": "UP IN THE SNOW",
      "color": [
       1.0,
       0.95,
@@ -5105,6 +1262,802 @@
        1
       ],
       "width": 0.0054
+     }
+    }
+   }
+  },
+  {
+   "id": "to-above-picture",
+   "name": "to-above-picture",
+   "transform_3d": {
+    "position": [
+     -0.898,
+     0.3675,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     0.8622,
+     0.485,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.image": {
+     "texture": "textures/workshop.png#above-1",
+     "anchor": "center",
+     "layer": 97,
+     "tint": [
+      0.75,
+      0.75,
+      0.8,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "to-below",
+   "name": "to-below",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.33,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     0.88,
+     0.6,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.image": {
+     "texture": "textures/menu-button.png",
+     "anchor": "center",
+     "layer": 95,
+     "tint": [
+      0.22,
+      0.36,
+      0.62,
+      1
+     ],
+     "draw": "sliced",
+     "border_scale": 0.006
+    },
+    "sindri.ui.button": {
+     "label": "DOWN BELOW",
+     "autofocus": false,
+     "disabled": false
+    },
+    "sindri.script": {
+     "source": "scripts/workshop.decay",
+     "script": "Card",
+     "properties": {
+      "picture": "to-below-picture"
+     }
+    }
+   }
+  },
+  {
+   "id": "to-below-label",
+   "name": "to-below-label",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.082,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "anchor": "center",
+     "font": "fonts/Jersey10.ttf",
+     "font_size": 0.0732,
+     "line_height": 0.075,
+     "layer": 97,
+     "text": "DOWN BELOW",
+     "color": [
+      1.0,
+      0.95,
+      0.84,
+      1
+     ],
+     "bold": false,
+     "line_align": "center",
+     "outline": {
+      "color": [
+       0.08,
+       0.075,
+       0.16,
+       1
+      ],
+      "width": 0.0054
+     }
+    }
+   }
+  },
+  {
+   "id": "to-below-picture",
+   "name": "to-below-picture",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.3675,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     0.8622,
+     0.485,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.image": {
+     "texture": "textures/workshop.png#below-6",
+     "anchor": "center",
+     "layer": 97,
+     "tint": [
+      0.75,
+      0.75,
+      0.8,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "to-bosses",
+   "name": "to-bosses",
+   "transform_3d": {
+    "position": [
+     0.898,
+     0.33,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     0.88,
+     0.6,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.image": {
+     "texture": "textures/menu-button.png",
+     "anchor": "center",
+     "layer": 95,
+     "tint": [
+      0.22,
+      0.36,
+      0.62,
+      1
+     ],
+     "draw": "sliced",
+     "border_scale": 0.006
+    },
+    "sindri.ui.button": {
+     "label": "BOSSES",
+     "autofocus": false,
+     "disabled": false
+    },
+    "sindri.script": {
+     "source": "scripts/workshop.decay",
+     "script": "Card",
+     "properties": {
+      "picture": "to-bosses-picture"
+     }
+    }
+   }
+  },
+  {
+   "id": "to-bosses-label",
+   "name": "to-bosses-label",
+   "transform_3d": {
+    "position": [
+     0.898,
+     0.082,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "anchor": "center",
+     "font": "fonts/Jersey10.ttf",
+     "font_size": 0.0732,
+     "line_height": 0.075,
+     "layer": 97,
+     "text": "BOSSES",
+     "color": [
+      1.0,
+      0.95,
+      0.84,
+      1
+     ],
+     "bold": false,
+     "line_align": "center",
+     "outline": {
+      "color": [
+       0.08,
+       0.075,
+       0.16,
+       1
+      ],
+      "width": 0.0054
+     }
+    }
+   }
+  },
+  {
+   "id": "to-bosses-picture",
+   "name": "to-bosses-picture",
+   "transform_3d": {
+    "position": [
+     0.898,
+     0.3675,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     0.8622,
+     0.485,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.image": {
+     "texture": "textures/workshop.png#bosses-3",
+     "anchor": "center",
+     "layer": 97,
+     "tint": [
+      0.75,
+      0.75,
+      0.8,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "to-moments",
+   "name": "to-moments",
+   "transform_3d": {
+    "position": [
+     -0.898,
+     -0.288,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     0.88,
+     0.6,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.image": {
+     "texture": "textures/menu-button.png",
+     "anchor": "center",
+     "layer": 95,
+     "tint": [
+      0.22,
+      0.36,
+      0.62,
+      1
+     ],
+     "draw": "sliced",
+     "border_scale": 0.006
+    },
+    "sindri.ui.button": {
+     "label": "MOMENTS",
+     "autofocus": false,
+     "disabled": false
+    },
+    "sindri.script": {
+     "source": "scripts/workshop.decay",
+     "script": "Card",
+     "properties": {
+      "picture": "to-moments-picture"
+     }
+    }
+   }
+  },
+  {
+   "id": "to-moments-label",
+   "name": "to-moments-label",
+   "transform_3d": {
+    "position": [
+     -0.898,
+     -0.536,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "anchor": "center",
+     "font": "fonts/Jersey10.ttf",
+     "font_size": 0.0732,
+     "line_height": 0.075,
+     "layer": 97,
+     "text": "MOMENTS",
+     "color": [
+      1.0,
+      0.95,
+      0.84,
+      1
+     ],
+     "bold": false,
+     "line_align": "center",
+     "outline": {
+      "color": [
+       0.08,
+       0.075,
+       0.16,
+       1
+      ],
+      "width": 0.0054
+     }
+    }
+   }
+  },
+  {
+   "id": "to-moments-picture",
+   "name": "to-moments-picture",
+   "transform_3d": {
+    "position": [
+     -0.898,
+     -0.2505,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     0.8622,
+     0.485,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.image": {
+     "texture": "textures/workshop.png#moments-6",
+     "anchor": "center",
+     "layer": 97,
+     "tint": [
+      0.75,
+      0.75,
+      0.8,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "to-gifts",
+   "name": "to-gifts",
+   "transform_3d": {
+    "position": [
+     0.0,
+     -0.288,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     0.88,
+     0.6,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.image": {
+     "texture": "textures/menu-button.png",
+     "anchor": "center",
+     "layer": 95,
+     "tint": [
+      0.22,
+      0.36,
+      0.62,
+      1
+     ],
+     "draw": "sliced",
+     "border_scale": 0.006
+    },
+    "sindri.ui.button": {
+     "label": "POWERS",
+     "autofocus": false,
+     "disabled": false
+    },
+    "sindri.script": {
+     "source": "scripts/workshop.decay",
+     "script": "Card",
+     "properties": {
+      "picture": "to-gifts-picture"
+     }
+    }
+   }
+  },
+  {
+   "id": "to-gifts-label",
+   "name": "to-gifts-label",
+   "transform_3d": {
+    "position": [
+     0.0,
+     -0.536,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "anchor": "center",
+     "font": "fonts/Jersey10.ttf",
+     "font_size": 0.0732,
+     "line_height": 0.075,
+     "layer": 97,
+     "text": "POWERS",
+     "color": [
+      1.0,
+      0.95,
+      0.84,
+      1
+     ],
+     "bold": false,
+     "line_align": "center",
+     "outline": {
+      "color": [
+       0.08,
+       0.075,
+       0.16,
+       1
+      ],
+      "width": 0.0054
+     }
+    }
+   }
+  },
+  {
+   "id": "to-gifts-picture",
+   "name": "to-gifts-picture",
+   "transform_3d": {
+    "position": [
+     0.0,
+     -0.2505,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     0.2,
+     0.2,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.image": {
+     "texture": "textures/gifts.png#dash",
+     "anchor": "center",
+     "layer": 97,
+     "tint": [
+      0.75,
+      0.75,
+      0.8,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "safe",
+   "name": "safe",
+   "transform_3d": {
+    "position": [
+     0.898,
+     -0.288,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     0.88,
+     0.6,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.image": {
+     "texture": "textures/menu-button.png",
+     "anchor": "center",
+     "layer": 95,
+     "tint": [
+      0.22,
+      0.36,
+      0.62,
+      1
+     ],
+     "draw": "sliced",
+     "border_scale": 0.006
+    },
+    "sindri.ui.button": {
+     "label": "NOTHING HURTS: OFF",
+     "autofocus": false,
+     "disabled": false
+    },
+    "sindri.script": {
+     "source": "scripts/workshop.decay",
+     "script": "Card",
+     "properties": {
+      "picture": "safe-picture"
+     }
+    }
+   }
+  },
+  {
+   "id": "safe-label",
+   "name": "safe-label",
+   "transform_3d": {
+    "position": [
+     0.898,
+     -0.536,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "anchor": "center",
+     "font": "fonts/Jersey10.ttf",
+     "font_size": 0.0732,
+     "line_height": 0.075,
+     "layer": 97,
+     "text": "NOTHING HURTS: OFF",
+     "color": [
+      1.0,
+      0.95,
+      0.84,
+      1
+     ],
+     "bold": false,
+     "line_align": "center",
+     "outline": {
+      "color": [
+       0.08,
+       0.075,
+       0.16,
+       1
+      ],
+      "width": 0.0054
+     }
+    }
+   }
+  },
+  {
+   "id": "safe-picture",
+   "name": "safe-picture",
+   "transform_3d": {
+    "position": [
+     0.898,
+     -0.2505,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     0.2,
+     0.2,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.image": {
+     "texture": "textures/gifts.png#coat",
+     "anchor": "center",
+     "layer": 97,
+     "tint": [
+      0.75,
+      0.75,
+      0.8,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "back",
+   "name": "back",
+   "transform_3d": {
+    "position": [
+     0.0,
+     -0.87,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     0.6,
+     0.115,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.image": {
+     "texture": "textures/menu-button.png",
+     "anchor": "center",
+     "layer": 95,
+     "tint": [
+      0.22,
+      0.36,
+      0.62,
+      1
+     ],
+     "draw": "sliced",
+     "border_scale": 0.004791666666666667
+    },
+    "sindri.ui.button": {
+     "label": "BACK",
+     "autofocus": false,
+     "disabled": false
+    },
+    "sindri.script": {
+     "source": "scripts/shell.decay",
+     "script": "Button",
+     "properties": {}
+    }
+   }
+  },
+  {
+   "id": "back-label",
+   "name": "back-label",
+   "transform_3d": {
+    "position": [
+     0.0,
+     -0.87,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "anchor": "center",
+     "font": "fonts/Jersey10.ttf",
+     "font_size": 0.0671,
+     "line_height": 0.0688,
+     "layer": 97,
+     "text": "BACK",
+     "color": [
+      1.0,
+      0.95,
+      0.84,
+      1
+     ],
+     "bold": false,
+     "line_align": "center",
+     "outline": {
+      "color": [
+       0.08,
+       0.075,
+       0.16,
+       1
+      ],
+      "width": 0.0049
      }
     }
    }

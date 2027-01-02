@@ -60,51 +60,84 @@ fn five_quick_taps_on_the_name_and_no_fewer() {
 }
 
 /// Where each leaves the hare, how many gifts it has there and how many hearts.
-const STARTS: [(&str, usize, usize); 24] = [
-    ("road", 0, 1),
-    ("bells", 1, 1),
-    ("bells", 1, 1),
-    ("watch", 1, 6),
-    ("mill", 1, 6),
-    ("undercroft", 1, 6),
-    ("road", 1, 6),
-    ("school", 2, 9),
-    ("gorge", 3, 9),
-    ("drip", 4, 12),
-    ("hollow", 5, 12),
-    ("works", 5, 15),
-    ("works", 6, 15),
-    ("gorge", 8, 21),
-    ("buried", 8, 21),
-    ("buried", 8, 21),
-    ("drip", 8, 24),
-    ("core", 9, 30),
-    ("harbour", 9, 30),
-    ("harbour", 9, 30),
-    ("under", 9, 30),
-    ("under", 9, 30),
-    ("peak", 9, 30),
-    ("peak", 9, 30),
+/// Where it is, and how many gifts and hearts there are by then.
+type Start = (&'static str, usize, usize);
+
+/// Each page, and what there is on it: where that is, and how much is found by then.
+#[rustfmt::skip]
+const PAGES: [(&str, &[Start]); 4] = [
+    ("above", &[
+        ("keeper", 0, 0),
+        ("road", 0, 1),
+        ("bells", 0, 1),
+        ("wick", 1, 3),
+        ("still", 1, 4),
+        ("mill", 1, 6),
+        ("watch", 1, 6),
+        ("lay", 1, 6),
+        ("frost", 1, 6),
+        ("crossing", 1, 6),
+        ("school", 2, 9),
+        ("peak", 9, 30),
+    ]),
+    ("below", &[
+        ("undercroft", 1, 6),
+        ("gorge", 3, 9),
+        ("drip", 4, 12),
+        ("hollow", 5, 12),
+        ("works", 5, 15),
+        ("lakebed", 8, 21),
+        ("buried", 8, 21),
+        ("core", 9, 30),
+        ("harbour", 9, 30),
+        ("under", 9, 30),
+    ]),
+    ("bosses", &[
+        ("mill", 1, 6),
+        ("mill", 1, 6),
+        ("undercroft", 1, 6),
+        ("road", 1, 6),
+        ("school", 2, 9),
+        ("gorge", 3, 9),
+        ("hollow", 5, 12),
+        ("works", 6, 15),
+        ("buried", 8, 21),
+        ("drip", 8, 24),
+        ("harbour", 9, 30),
+        ("under", 9, 30),
+    ]),
+    ("moments", &[
+        ("bells", 1, 1),
+        ("bells", 1, 1),
+        ("watch", 1, 6),
+        ("gorge", 8, 21),
+        ("peak", 9, 30),
+        ("peak", 9, 30),
+        ("peak", 9, 30),
+    ]),
 ];
 
-/// The button of the first of them that is there.
-fn start_at(place: &str) -> String {
-    let i = STARTS.iter().position(|(at, ..)| *at == place).unwrap();
-    format!("start-{i}")
+/// From the first page to one of the others, and the button that says so there.
+fn start(run: &mut Run, page: &str, i: usize) {
+    run.press(&format!("to-{page}"));
+    assert_eq!(run.scene(), format!("workshop-{page}.scene"));
+    run.wait(0.1);
+    run.press(&format!("start-{i}"));
 }
 
-fn starts(range: std::ops::Range<usize>) {
-    for i in range {
-        let (place, gifts, hearts) = STARTS[i];
+fn starts(page: &str) {
+    let (_, all) = PAGES.iter().find(|(name, _)| *name == page).unwrap();
+    for (i, (place, gifts, hearts)) in all.iter().enumerate() {
+        let (gifts, hearts) = (*gifts, *hearts);
         let mut run = workshop(&[]);
-        run.press(&format!("start-{i}"));
+        start(&mut run, page, i);
         run.until_in(&format!("{place}.scene"));
         run.wait(1.0);
         let at = run.hare();
-        assert!(run.shared("grounded") > 0.5, "{i}: {place} {at:?}");
-        assert!(run.shared("hurts") < 0.5, "{i}: {place} {at:?}");
+        assert!(run.shared("grounded") > 0.5, "{page} {i}: {place} {at:?}");
+        assert!(run.shared("hurts") < 0.5, "{page} {i}: {place} {at:?}");
         let found = run.found();
-        assert!(found.flare, "{i}");
+        assert!(found.flare, "{page} {i}");
         let can = [
             found.dash,
             found.claws,
@@ -118,8 +151,8 @@ fn starts(range: std::ops::Range<usize>) {
         ];
         for (n, can) in can.into_iter().enumerate() {
             // The throw is come by on the way round, once the mountain has walked.
-            let too = n == 7 && i >= 4;
-            assert_eq!(can, n < gifts || too, "{i}: {n}");
+            let too = n == 7 && run.flag("woken");
+            assert_eq!(can, n < gifts || too, "{page} {i}: {n}");
         }
         // Hearts there are, and as many as it says.
         let there = AREAS
@@ -134,47 +167,89 @@ fn starts(range: std::ops::Range<usize>) {
             })
             .filter(|key| run.flag(key))
             .count();
-        assert_eq!(there, hearts, "{i}");
+        assert_eq!(there, hearts, "{page} {i}");
         assert!((run.shared("hearts") - f32::from(u8::try_from(hearts).unwrap())).abs() < 0.01);
     }
 }
 
 #[test]
-fn it_starts_at_each_of_the_early_ones() {
-    starts(0..5);
+fn it_starts_at_each_of_the_places_in_the_snow() {
+    starts("above");
 }
 
 #[test]
-fn it_starts_at_each_of_the_middle_ones() {
-    starts(5..10);
+fn it_starts_at_each_of_the_places_down_below() {
+    starts("below");
 }
 
 #[test]
-fn it_starts_at_each_of_the_late_ones() {
-    starts(10..15);
+fn it_starts_at_each_of_the_fights() {
+    starts("bosses");
 }
 
 #[test]
-fn it_starts_at_each_of_the_last_ones() {
-    starts(15..STARTS.len());
+fn it_starts_at_each_of_the_moments() {
+    starts("moments");
 }
 
+/// Each of them has begun, a moment after its button was pressed.
 #[test]
-fn the_bridge_wakes_for_whoever_starts_there() {
-    let mut run = workshop(&[]);
-    run.press(&start_at("gorge"));
-    run.until_in("gorge.scene");
-    for _ in 0..10 * 60 {
-        run.hold(tinderfoot::sim::Pad {
-            x: -1,
-            ..Default::default()
-        });
-        run.advance();
-        if run.board("Span.on") > 0.5 {
-            return;
+fn every_fight_is_begun_right_where_it_begins() {
+    let begun = [
+        "met_husk",
+        "met_dog",
+        "met_quilt",
+        "met_snowman",
+        "met_school",
+        "met_bridge",
+        "",
+        "met_stoker",
+        "met_digger",
+        "met_giant",
+        "met_light",
+        "met_hand",
+    ];
+    let mut not_yet = Vec::new();
+    for (i, met) in begun.into_iter().enumerate() {
+        let mut run = workshop(&[]);
+        start(&mut run, "bosses", i);
+        run.until_in(&format!("{}.scene", PAGES[2].1[i].0));
+        run.wait(1.0);
+        // Two of them come to a fire, and somebody has to light it.
+        if i == 6 || i == 11 {
+            run.hold(tinderfoot::sim::Pad {
+                flare: true,
+                ..Default::default()
+            });
+            run.wait(0.1);
+            run.hold(tinderfoot::sim::Pad::default());
+        }
+        run.wait(7.0);
+        let on = if i == 6 {
+            run.board("Vigil.on") > 0.5
+        } else {
+            run.flag(met)
+        };
+        if !on {
+            not_yet.push((i, PAGES[2].1[i].0, run.hare()));
         }
     }
-    panic!("nothing woke: {:?}", run.hare());
+    assert!(not_yet.is_empty(), "{not_yet:?}");
+}
+
+/// And so has what else happens by itself.
+#[test]
+fn what_happens_does_where_it_is_said_to() {
+    let mut run = workshop(&[]);
+    start(&mut run, "moments", 1);
+    run.until_in("bells.scene");
+    run.wait(2.0);
+    assert!(run.board("Going.since") > 0.0, "{:?}", run.hare());
+    let mut run = workshop(&[]);
+    start(&mut run, "moments", 2);
+    run.until_in("watch.scene");
+    run.wait(36.0);
+    assert!(run.flag("woken"), "{:?}", run.hare());
 }
 
 #[test]
@@ -184,18 +259,18 @@ fn a_game_that_was_played_is_asked_about_first() {
         ("rest_area", SaveValue::Number(8.0)),
         ("heart_8_0", SaveValue::Flag(true)),
     ]);
-    run.press(&start_at("mill"));
+    start(&mut run, "above", 5);
     run.wait(0.3);
-    assert_eq!(run.scene(), "workshop.scene");
+    assert_eq!(run.scene(), "workshop-above.scene");
     assert!(run.flag("heart_8_0"));
-    run.press(&start_at("mill"));
+    run.press("start-5");
     run.until_in("mill.scene");
 }
 
 #[test]
 fn from_the_pause_screen_it_gives_and_takes_and_nothing_hurts() {
     let mut run = workshop(&[]);
-    run.press(&start_at("gorge"));
+    start(&mut run, "bosses", 5);
     run.until_in("gorge.scene");
     run.wait(0.5);
     let pause = |run: &mut Run| {
@@ -211,12 +286,20 @@ fn from_the_pause_screen_it_gives_and_takes_and_nothing_hurts() {
     let back = |run: &mut Run| {
         run.press("back");
         run.wait(0.2);
+        assert_eq!(run.scene(), "workshop.scene");
+        run.press("back");
+        run.wait(0.2);
         run.press("resume");
         run.wait(0.2);
         assert_eq!(run.scene(), "gorge.scene");
     };
     pause(&mut run);
-    run.press("gift-3");
+    run.press("to-gifts");
+    assert_eq!(run.scene(), "workshop-gifts.scene");
+    run.wait(0.1);
+    run.press("none");
+    assert!(!run.found().dash && !run.found().hook);
+    run.press("all");
     run.press("gift-0");
     run.press("safe");
     back(&mut run);
