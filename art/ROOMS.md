@@ -27,8 +27,8 @@ So the ball and the back of its head are the same shape.
 - [x] `clapper`: its head, ten of them. `ball` is a clapper, cold iron, and nothing else, and belongs with the bell. `turn` in two: what is iron comes round the one side, and white the
       other. `shut`: smooth, white and round, and its face is upside down, since it hangs by its feet. It listens. `open` in three: round, as the mouth of a bell is from under it, with teeth all
       the way round. `scream` in three, which go round and round: as far open as there is face
-- [ ] `clapper-knuckle`: one joint of its neck. Seven are laid one over the other, and drawn out long when it has far to go, so each has to go into the next
-- [ ] `clapper-upper`, `clapper-lower`: its arms, much too long, and with one joint too many in them
+- [x] `clapper-knuckle`: one joint of its neck. Seven are laid one over the other, and drawn out long when it has far to go, so each has to go into the next
+- [x] `clapper-upper`, `clapper-lower`: its arms, much too long, and with one joint too many in them
 - [ ] `school-bell`, four of them: `tied`, with her red scarf round the clapper; `cold`; `warm`, gold, and only a bell; and `empty`, as `cold`, but with nobody in it and nothing under
       it. It is old, as big as two children, and had to be heard from the last house. A child has cut a mountain in it, low down, where a child could reach
 

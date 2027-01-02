@@ -433,9 +433,9 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | bridge-knot | 32×32 | 1 | frames | The Gorge | **by hand**  |
 | bridge-knot-ropes | 160×288 | 1 | frames | The Gorge | **by hand**  |
 | chain-link | 12×7 | 1 | frames | Icebound Mill | **by hand**  |
-| clapper-knuckle | 18×16 | 1 | frames | Schoolhouse |  |
-| clapper-lower | 110×14 | 1 | frames | Schoolhouse |  |
-| clapper-upper | 100×16 | 1 | frames | Schoolhouse |  |
+| clapper-knuckle | 18×16 | 1 | frames | Schoolhouse | **by hand**  |
+| clapper-lower | 110×14 | 1 | frames | Schoolhouse | **by hand**  |
+| clapper-upper | 100×16 | 1 | frames | Schoolhouse | **by hand**  |
 | cloud | 704×224 | 1 | size | The Long Watch, Where It Lay |  |
 | crack-crack-2x3 | 32×48 | 1 | frames | First Frost | **by hand**  |
 | crack-flue-2x7 | 32×112 | 1 | frames | Hearthwick | **by hand**  |
