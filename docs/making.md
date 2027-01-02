@@ -16,10 +16,10 @@ rules for changing it, and [the-game.md](the-game.md) what it is meant to do.
   the map and the other pages.
 - `art/` is for pictures drawn by hand, which go over the drawn ones, and for
   ground laid from pieces: see [art/README.md](../art/README.md).
-- `tools/sounds.py` makes the hare's sounds, and `tools/story_sounds.py` the
-  world's, and the music where nothing is recorded yet: see [music.md](music.md).
-  `tools/black_sounds.py` is what came out of the dog, and `tools/forgotten_sounds.py`
-  the others of those nobody remembers: see [enemies.md](enemies.md).
+- `tools/recorded_sounds.py` makes what is heard out of recordings of real
+  things, and `tools/black_sounds.py` does it for those nobody remembers: see
+  [sounds.md](sounds.md) and [enemies.md](enemies.md). `tools/story_sounds.py`
+  makes the music that is not recorded yet: see [music.md](music.md).
 - `src/sim.rs` is the hare's rules a second time, fast enough to search.
   `cargo run --release --bin solve` finds a way through the whole game with it,
   as `tests/routes/journey.txt` lays it out, checking every step against the

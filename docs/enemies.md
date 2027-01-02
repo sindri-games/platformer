@@ -38,8 +38,8 @@ takes two hits or more; it is met by itself first, where nothing can go wrong; a
 
 ## How they are heard
 
-What came out of the miller's dog is the measure for the others. Its sounds are made by
-`tools/black_sounds.py`, and the next one of them starts there.
+What came out of the miller's dog is the measure for the others. All of them are made by
+`tools/black_sounds.py`, out of recordings of real things: see [sounds.md](sounds.md). The next one of them starts there.
 
 - **It is always the same four things**: goo, joints, a throat, and what it is standing on. Never a growl from a wolf,
   never a monster.
@@ -50,7 +50,7 @@ What came out of the miller's dog is the measure for the others. Its sounds are 
 - **The great scream is kept for once.** After that it is short, or it is going away.
 - **Then nothing.** When it is over the music stops, and there is time to hear how far down it was.
 
-The others are made by `tools/forgotten_sounds.py`, out of the same things, and smaller: they are close by, and there is no hill behind them.
+The others are made out of the same things, and smaller: they are close by, and there is no hill behind them.
 
 - **Each has one sound nobody else has**, and that is the one that tells of what it is about to do: the folded one is all joints, the shreds are dry,
   the swollen one gags, the stilts creak like a house, the mouths call. It is exactly as long as there is to get away.
