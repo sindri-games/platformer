@@ -3,7 +3,6 @@
 //!
 //! Most of it is tried in First Frost, in the yard of the house, by tiles 98 to 105.
 
-use sindri_core::SaveValue;
 use tinderfoot::Run;
 use tinderfoot::sim::{Found, Pad};
 
@@ -511,12 +510,10 @@ fn a_dash_down_goes_through_the_ice_it_is_stood_on() {
     for (area, x, top) in [
         ("still", 81.0, 4.0),
         ("undercroft", 52.0, 26.0),
-        ("wick", 174.0, 33.0),
+        ("wick", 174.0, 34.0),
         ("works", 90.0, 24.0),
     ] {
         let mut run = Run::open_area(area, [x, top + 0.43, 0.0, 0.0], all()).unwrap();
-        // The mountain has walked: until then there is a lid on the well.
-        run.saved_before(&[("woken", SaveValue::Flag(true))]);
         hold(&mut run, REST, 10);
         assert!(run.shared("grounded") > 0.5, "{area} {x}");
         hold(&mut run, DOWN, 20);

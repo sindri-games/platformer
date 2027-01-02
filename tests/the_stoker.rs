@@ -121,7 +121,8 @@ impl Hand {
         }
         let heap = (0..5)
             .map(|i| place(run, &format!("heap-{i}")))
-            .filter(|at| at[1] > 0.0 && (at[0] - it).abs() < 9.0)
+            // Not one that it is standing over.
+            .filter(|at| at[1] > 0.0 && (2.6..9.0).contains(&(at[0] - it).abs()))
             .map(|at| at[0] - x)
             .min_by(|a, b| a.abs().total_cmp(&b.abs()));
         if let Some(dx) = heap

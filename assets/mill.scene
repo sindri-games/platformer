@@ -12011,7 +12011,7 @@
       "tall": 0,
       "wet": 1.0,
       "until": "",
-      "on": "door-0",
+      "on": "door-1",
       "dries": true
      }
     }
@@ -12150,7 +12150,7 @@
       "tall": 0,
       "wet": 1.0,
       "until": "",
-      "on": "door-0",
+      "on": "door-1",
       "dries": true
      }
     }
@@ -16643,6 +16643,167 @@
    "name": "door-0-0",
    "transform_3d": {
     "position": [
+     147.0,
+     8.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/gate-lid.png",
+     "size": [
+      4,
+      1.5
+     ],
+     "offset": [
+      2.0,
+      0.1875
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "door-0",
+   "name": "door-0",
+   "transform_3d": {
+    "position": [
+     149.0,
+     8.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.physics2d.collider": {
+     "pieces": [
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
+         2.0,
+         0.5
+        ]
+       },
+       "offset": [
+        0,
+        0
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 8,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      }
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/gates.decay",
+     "script": "Gate",
+     "properties": {
+      "kind": 4,
+      "by": 5,
+      "number": 0,
+      "parts": 1,
+      "half_w": 2.0,
+      "half_h": 0.5,
+      "barred": false,
+      "key": "escaped_dog",
+      "words": "NAILED DOWN, AND STONES ON IT.",
+      "more": "SO THAT NOBODY WOULD FALL IN.",
+      "other": "",
+      "other_more": ""
+     }
+    },
+    "sindri.particles": {
+     "frames": [
+      "at-0",
+      "at-1",
+      "at-2",
+      "at-3",
+      "at-4",
+      "at-5",
+      "at-6"
+     ],
+     "size_spread": 0.45,
+     "turbulence": 0.6,
+     "turbulence_scale": 1.6,
+     "playing": false,
+     "texture": "textures/speck-cloud.png",
+     "rate": 0,
+     "max": 120,
+     "lifetime": 1.65,
+     "lifetime_spread": 0.4,
+     "speed": 2.5,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "box",
+     "shape_size": [
+      4,
+      1
+     ],
+     "gravity": [
+      0,
+      -2.0
+     ],
+     "drag": 2.2,
+     "size": 0.96,
+     "size_end": 1.296,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "door-1-0",
+   "name": "door-1-0",
+   "transform_3d": {
+    "position": [
      14.0,
      7.5,
      0.0
@@ -16683,8 +16844,8 @@
    }
   },
   {
-   "id": "door-0",
-   "name": "door-0",
+   "id": "door-1",
+   "name": "door-1",
    "transform_3d": {
     "position": [
      15.0,
@@ -16735,7 +16896,7 @@
      "properties": {
       "kind": 2,
       "by": 5,
-      "number": 0,
+      "number": 1,
       "parts": 1,
       "half_w": 1.0,
       "half_h": 2.5,

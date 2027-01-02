@@ -30,7 +30,7 @@ import snowman
 import wearer
 import stoker
 from land import CHUNK, met_at, way_to
-from levels import BEACON, CELL, GIFTS, HEARTHS, KEEPSAKES, LAST, LEDGE_THICK, LINE
+from levels import BEACON, CELL, GIFTS, HEARTHS, KEEPSAKES, LAST, LATER, LEDGE_THICK, LINE
 from props import MEMORIES, NEW, SCENERY, spyglass
 from scenes import (BLUE, BLUE_SPARKS, CREAM, DUST, EMBER_TEXT, FROST, GROUND, ICE_BIT, LEDGE, LEDGE_BIT, PALE, PX, TEXT, WARM, bindings, box, braziers, button, camera, clips, flecks, hare, hints, light, named, nine, one_way, panel, picture, plate, scene,
                     script, sprite, thing, thumb_pads, ways_out, words, workings)
@@ -1105,8 +1105,8 @@ def shut(level):
             wicks += 1
         if d["by"] == "bowls":
             by, key = 5, {"key": f"bowls_{level.number}"}
-        if d["by"] == "woken":
-            by, key, kind = 5, {"key": "woken"}, gates.DOOR if b > a else gates.LID
+        if d["by"] in LATER:
+            by, key, kind = 5, {"key": {"escaped": "escaped_dog"}.get(d["by"], d["by"])}, gates.DOOR if b > a else gates.LID
         if d["by"] == "light":
             by, key = 5, {"key": "fed_the_light"}
         if d["by"] == "places":

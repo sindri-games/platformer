@@ -9,7 +9,7 @@ const HATCH: number = 0.0;
 const GRATE: number = 1.0;
 const DOOR: number = 2.0;
 const STONE: number = 3.0;
-// Planks over a well. It falls in when the ground shakes, and hangs there.
+// Planks over a chimney. Something comes down through it, and then it hangs there.
 const LID: number = 4.0;
 // Seconds from the fire to the first of it moving, and from there to open.
 const STEAM: number = 1.1;
@@ -75,7 +75,7 @@ script Gate {
         this.transform.position.y = this.at_y - 400.0;
     }
 
-    fn near() -> number { return max(0.0, 1.0 - abs(Run.x - this.at_x) / 34.0); }
+    fn near() -> number { return max(0.0, 1.0 - abs(Run.x - this.at_x) / 34.0 - max(0.0, abs(Run.y - this.at_y) - 12.0) / 10.0); }
 
     fn update(dt: number) {
         if this.going < 0.0 {

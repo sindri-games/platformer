@@ -875,7 +875,8 @@ script CameOut {
         let mid = (this.weak + this.strong) * 0.5;
         let drop = 1.0 - exp(-t * 5.0) * cos(t * 9.0);
         var lets_go: number = clamp((t - 1.5) / 0.3, 0.0, 1.0);
-        this.x = lerp(this.x, mid + lets_go * 2.6, min(1.0, dt * 5.0));
+        // By the right hands, and in under what holds: there is a chimney down there, with a lid on.
+        this.x = lerp(this.x, lerp(mid, this.strong + 3.0, lets_go), min(1.0, dt * 5.0));
         this.y = lerp(this.from_y[0], 27.2 - lets_go * 1.4, drop);
         this.tilt = 0.12 * sin(t * 4.0) + 0.7 * lets_go;
         for i in 0..ARMS {

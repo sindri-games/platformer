@@ -25,6 +25,8 @@ fn by_the_hearth(area: &str, others: usize, before: &[&str]) -> Run {
         .take(others)
         .map(|n| format!("hearth_{n}"))
         .chain(before.iter().map(|s| (*s).to_owned()))
+        // And nobody of theirs comes before the one in the dog has.
+        .chain(["met_husk".to_owned()])
         .collect();
     // Nobody has lit three without finding a few hearts on the way.
     let saved: Vec<(&str, SaveValue)> = saved

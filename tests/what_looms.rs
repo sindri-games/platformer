@@ -21,6 +21,8 @@ fn there(area: &str, x: f64, floor: f64) -> Run {
         ..Found::default()
     };
     let mut run = Run::open_area(area, [x, floor + 0.43, 0.0, 0.0], found).unwrap();
+    // None of them is about before the one in the dog.
+    run.saved_before(&[("met_husk", sindri_core::SaveValue::Flag(true))]);
     run.wait(0.1);
     run
 }
