@@ -165,7 +165,7 @@ fn play_and_watch(
             jump_for = jump;
         }
         pad.jump = jump_for > 0;
-        jump_for = (jump_for - 1).max(0);
+        jump_for = jump_for.saturating_sub(1);
         if off.abs() < 3.3 && (y - dog_y).abs() < 4.0 && step >= flared + hands.pause {
             flared = step;
             pad.flare = true;
