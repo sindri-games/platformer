@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Makes the sound effects, out of recordings of real things.
+"""Makes what is heard, out of recordings of real things: not the music, and not `black_sounds.py`.
 
     python3 tools/recorded_sounds.py            # all of it; needs ffmpeg
     python3 tools/recorded_sounds.py lamp dash  # just these
@@ -264,6 +264,62 @@ def story():
     }
 
 
+def airs():
+    """What there is to hear in a place besides its song. Each meets itself: what goes past the end of it is heard at the start."""
+
+    def around(seconds, *parts):
+        out, n = np.zeros(int(seconds * RATE)), int(seconds * RATE)
+        for at, x in parts:
+            np.add.at(out, (int(at * RATE) + np.arange(len(x))) % n, x)
+        return out
+
+    def wind(at, which, gain=1.0, steps=-2.0, high=None):
+        number, start, long_ = ((407013, 0.2, 12.0), (407014, 0.1, 8.5), (407010, 0.1, 13.4), (407012, 0.3, 12.0), (407011, 0.4, 8.2))[which]
+        return cut(number, start, long_ / 2 ** (steps / 12), gain, steps, 90, high, at=at, rise=3, fall=3.5)
+
+    def far(at, x, room=0.5):
+        return at, mix(x, room=room)
+
+    def drips():
+        pick = np.random.default_rng(41)
+        falls = [far(float(pick.uniform(0, 26)), cut(420220, 0, 0.14, float(pick.uniform(0.1, 0.5)), float(pick.uniform(-7, 5))), 0.9) for _ in range(13)]
+        cave = [cut(392668, start, 12, 0.5, -1, 200, at=at, rise=3, fall=3.5) for at, start in ((0, 0.1), (9, 7), (17.5, 2))]
+        return around(26, *falls, *cave, wind(4, 3, 0.25, -7, 500), wind(17, 2, 0.25, -7, 500))
+
+    def iron():
+        # Settling: it has been getting cold for years.
+        ticks = [far(at, cut(number, 0, 0.5, gain, steps)) for at, number, gain, steps in ((1.3, 386214, 0.16, -3), (1.9, 386214, 0.08, 0), (6.2, 386219, 0.4, -6), (9.5, 386214, 0.1, 2), (13.1, 386219, 0.5, -9), (18.8, 386214, 0.13, -5), (21.0, 386102, 0.14, -14))]
+        hum = [cut(413566, 0.1, 13, 0.5, -3, 50, 900, at=at, rise=3, fall=3.5) for at in (0, 9.5, 17)]
+        return around(24, *ticks, *hum, wind(3, 3, 0.25, -8, 400), wind(14, 2, 0.25, -9, 400))
+
+    def house():
+        # The wind, from inside; and the boards.
+        boards = [far(at, cut(273466, start, 0.8, gain, steps, rise=0.1), 0.3) for at, start, gain, steps in ((3.4, 0.3, 0.12, -6), (12.0, 0.9, 0.16, -8), (22.5, 0.5, 0.09, -4))]
+        whistle = [cut(422866, 0.6, 4.5, 0.3, -5, 150, 1200, at=at, rise=1.5, fall=2) for at in (6, 17.5)]
+        return around(28, *boards, *whistle, wind(0, 0, 1, -4, 700), wind(9, 2, 1, -4, 700), wind(20, 3, 1, -4, 700))
+
+    def wood():
+        # Boughs, and now and then a load of snow off one.
+        boughs = [far(at, cut(273466, start, 1.1, gain, steps, rise=0.2), 0.4) for at, start, gain, steps in ((4.0, 0.3, 0.14, -9), (19.3, 0.7, 0.13, -11), (25.0, 0.5, 0.08, -7))]
+        falls = [far(11.6, cut(422630, 2.53, 0.6, 0.3, -6)), far(12.1, cut(346692, 0.46, 0.5, 0.25, -5))]
+        return around(30, *boughs, *falls, wind(0, 2, 1, -2, 1400), wind(10, 0, 0.9, -1, 1400), wind(20, 3, 1, -2, 1400))
+
+    def meadow():
+        # Whatever it is that sings in the grass all August, and somebody small in a tree.
+        sings = [cut(395222, 0.1, 12, 0.5, -1, 400, at=at, rise=3, fall=3.5) for at in (0, 8.5, 16)]
+        birds = [cut(379249, 0.1, 5.5, gain, 0, 1500, at=at, rise=1, fall=1.5) for at, gain in ((5, 0.3), (17, 0.2))]
+        return around(24, *sings, *birds, wind(2, 3, 0.4, -3, 700), wind(13, 2, 0.4, -3, 700))
+
+    return {
+        "air-wind": lambda: around(30, wind(0, 0), wind(8, 1, 0.9), wind(14, 2), wind(23, 4, 0.8, -3)),
+        "air-drips": drips,
+        "air-iron": iron,
+        "air-house": house,
+        "air-wood": wood,
+        "air-meadow": meadow,
+    }
+
+
 def sounds():
     out = {**hare(), **things(), **beasts(), **story()}
     for kind, several in steps().items():
@@ -297,12 +353,23 @@ def save(path, x):
         file.writeframes((np.clip(x, -1, 1) * 32767).astype("<i2").tobytes())
 
 
+def save_air(path, x, loud):
+    """LOUD is how loud all of it is, one second with the next."""
+    x = x * loud / np.sqrt(np.mean(band(x, 200, 9000) ** 2))
+    x = x * min(1, 0.95 / np.abs(x).max())
+    made = ["-f", "f32le", "-ar", str(RATE), "-ac", "1", "-i", "-", "-ar", str(GOES_AT), "-map_metadata", "-1", "-fflags", "+bitexact", "-c:a", "libvorbis", "-q:a", "2", str(path)]
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *made], check=True, input=x.astype("<f4").tobytes())
+
+
 def main():
     levels = json.loads((FROM / "levels.json").read_text())
     wanted = sys.argv[1:]
     for name, make in sounds().items():
         if not wanted or name in wanted:
             save(OUT / f"{name}.wav", leveled(make(), levels["step-" + name.split("-")[1] if name.startswith("step-") else name]))
+    for name, make in airs().items():
+        if not wanted or name in wanted:
+            save_air(OUT / f"{name}.ogg", make(), levels[name])
 
 
 if __name__ == "__main__":

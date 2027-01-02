@@ -44,7 +44,7 @@ class Sounds(unittest.TestCase):
         there = {file.stem for file in (HERE / "art/sounds").glob("*.ogg")}
         self.assertEqual(there, set(json.loads((HERE / "art/sounds/list.json").read_text())))
         self.assertEqual(there, set(re.findall(r"freesound\.org/s/(\d+)", (HERE / "docs/sounds.md").read_text())))
-        used = set(re.findall(r"\b\d{4,6}\b", (HERE / "tools/recorded_sounds.py").read_text()))
+        used = set(re.findall(r"\b\d{4,6}\b", "".join((HERE / f"tools/{tool}.py").read_text() for tool in ("recorded_sounds", "black_sounds"))))
         self.assertLessEqual(there, used)
 
 

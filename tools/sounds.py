@@ -1,7 +1,6 @@
-"""What a sound can be made out of when there is no recording: tones, and noise.
+"""What a song can be made out of when there is no recording of it yet: tones, and noise.
 
-The music and the air of each place are made with it in `story_sounds.py`, and those nobody remembers
-in `black_sounds.py`. Everything else is recorded: `recorded_sounds.py`.
+`story_sounds.py` does. Everything else is recorded: `recorded_sounds.py` and `black_sounds.py`.
 """
 
 from pathlib import Path

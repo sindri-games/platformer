@@ -1,356 +1,299 @@
 #!/usr/bin/env python3
-"""What those nobody remembers sound like. They are wet, they have joints, and they have a throat.
+"""Those nobody remembers, and whoever they have got into: what is heard of each.
 
-    python3 tools/black_sounds.py            # all of it
-    python3 tools/black_sounds.py shriek     # just these
+    python3 tools/black_sounds.py           # all of it; needs ffmpeg
+    python3 tools/black_sounds.py shriek    # just these
 
-Each is put together from what would really make it: a throat is a buzz with a mouth round it
-that changes shape; goo is a great many bubbles, each of them a note that goes up as it bursts;
-a joint is a click with a bone to ring in; and wood lets go a fibre at a time, and then all at
-once. Any of them may use these; what came out of the miller's dog has all of them.
+It is always the same four things laid over each other, and all of them recorded: goo, joints, a throat, and what it is
+standing on. How that is done is in `recorded_sounds.py`. What tells of something is as long as there is to get away
+from it, and that is in the scripts: change the one and change the other.
 """
 
+import json
 import sys
 
 import numpy as np
 
-from sounds import OUT, RATE, mix, span
-from story_sounds import hall, level_off, save
+from recorded_sounds import FROM, OUT, RATE, cut, hare, leveled, mix, save
 
-FRAME = 1024
-
-
-def by(t, *points):
-    """A line through (when, what)."""
-    return np.interp(t, *zip(*points))
+# Porridge on the boil, and a sink that is not well.
+POTS = ((415893, 1.0), (415893, 6.5), (411761, 2.3), (415893, 11.5), (50755, 12.2))
+SLAPS = ((361030, 0.0, 0.27), (335760, 0.66, 0.2), (411034, 0.0, 0.24), (148972, 0.18, 0.26), (402402, 0.02, 0.24), (335760, 1.43, 0.16))
+# Bones, knuckles and carrots.
+JOINTS = ((249811, 3.6, 0.17), (379343, 0.08, 0.17), (269117, 2.27, 0.12), (249811, 3.93, 0.14), (379343, 1.2, 0.12), (249811, 0.8, 0.12), (395423, 0.08, 0.2), (379343, 4.42, 0.1))
 
 
-def through(source, mouth):
-    """SOURCE, with a mouth round it: `mouth(k, hz)` is how much of each pitch gets out, K of the way along."""
-    hop, window = FRAME // 4, np.hanning(FRAME)
-    hz = np.fft.rfftfreq(FRAME, 1 / RATE)
-    padded = np.concatenate([np.zeros(FRAME), source, np.zeros(FRAME)])
-    out = np.zeros(len(padded))
-    for at in range(0, len(padded) - FRAME, hop):
-        k = np.clip((at - FRAME / 2) / len(source), 0, 1)
-        out[at : at + FRAME] += np.fft.irfft(np.fft.rfft(padded[at : at + FRAME] * window) * mouth(k, hz), FRAME) * window
-    return out[FRAME : FRAME + len(source)] / 1.5
+def goo(seconds, gain=1.0, at=0.0, pot=0, steps=-3.0, grows=False):
+    """It is under all of it, and never over it."""
+    number, start = POTS[pot]
+    return cut(number, start, seconds, gain, steps, 90, at=at, rise=seconds * 0.9 if grows else 0.01, fall=0.02 if grows else seconds * 0.7)
 
 
-def vowels(*shapes):
-    """A mouth that goes from one shape to the next: each is the pitches it rings at."""
-    at = np.linspace(0, 1, len(shapes))
-
-    def mouth(k, hz):
-        out = 0.02 * np.ones(len(hz))
-        for n in range(len(shapes[0])):
-            middle = np.interp(k, at, [s[n] for s in shapes])
-            out += 1.0 / (1 + ((hz - middle) / (60 + middle * 0.09)) ** 2) / (1 + n * 0.45)
-        return out * (hz > 40)
-
-    return mouth
+def slap(which, gain=1.0, steps=-2.0, at=0.0):
+    return cut(*SLAPS[which], gain, steps, 70, at=at)
 
 
-def wavers(n, every, pick):
-    """Something new every so many samples, and a line from each to the next."""
-    at = np.arange(0, n + every, every)
-    return np.interp(np.arange(n), at, pick(len(at)))
+def joint(which, gain=1.0, steps=-3.0, at=0.0):
+    return cut(*JOINTS[which % len(JOINTS)], gain, steps, 90, at=at)
 
 
-def buzz(hz, rng, rough=0.05, breath=0.3):
-    """What a throat does before there is a mouth: never twice quite the same, and it breaks."""
-    n = len(hz)
-    wander = (wavers(n, 1500, rng.standard_normal) + 0.3 * wavers(n, 260, rng.standard_normal)) * rough
-    phase = np.cumsum(hz * (1 + wander)) / RATE
-    saw = 2 * (phase % 1) - 1
-    # Every other time it does not quite close.
-    saw *= 0.75 + 0.25 * np.sign(np.sin(np.pi * phase))
-    return saw - np.roll(saw, 1) * 0.6 + rng.standard_normal(n) * breath
+def joints(seed, many, over, steps=-3.0, gain=0.7, at=0.0, grows=0.0):
+    """As many of them, here and there. With GROWS the last ones are the loud ones."""
+    pick = np.random.default_rng(seed)
+    when = np.sort(pick.uniform(0, over, many))
+    return [joint(int(pick.integers(len(JOINTS))), gain * (1 - grows + grows * t / over) * pick.uniform(0.5, 1), steps + pick.uniform(-3, 3), at + t) for t in when]
 
 
-def bubbles(seconds, many, rng, low=180, high=1500, shape=None, long_=0.02):
-    """Goo. SHAPE is how thick they come, along the way."""
-    out = np.zeros(int(seconds * RATE))
-    t = np.linspace(0, 1, 400)
-    thick = np.ones(400) if shape is None else np.maximum(np.interp(t, *zip(*shape)), 1e-6)
-    for at in rng.choice(t, many * 2, p=thick / thick.sum()) * seconds:
-        hz = low * (high / low) ** rng.beta(1.6, 2.4)
-        lasts = long_ * (400 / hz) ** 0.45 * rng.uniform(0.6, 1.6)
-        b = span(lasts * 4)
-        one = np.sin(2 * np.pi * hz * (b + b**2 / lasts * rng.uniform(0.02, 0.1))) * np.exp(-b / lasts) * np.minimum(1, b / 0.0015) * np.linspace(1, 0, len(b)) ** 0.5
-        start = int(at * RATE)
-        one = one[: len(out) - start] * rng.uniform(0.15, 1) ** 1.5 * (500 / hz) ** 0.35
-        out[start : start + len(one)] += one
-    return ends(out, 0.0005, 0.03)
+def weight(gain=1.0, steps=-4.0, at=0.0, seconds=0.45):
+    return cut(346692, 0.46, seconds, gain, steps, at=at)
 
 
-def band(seconds, low, high, rng):
-    """Noise between two pitches, and not much outside them."""
-    n = int(seconds * RATE)
-    hz = np.maximum(np.fft.rfftfreq(n, 1 / RATE), 1)
-    out = np.fft.irfft(np.fft.rfft(rng.standard_normal(n)) / np.sqrt(1 + (low / hz) ** 6) / np.sqrt(1 + (hz / high) ** 6), n)
-    return out / np.abs(out).max()
+def skin(seconds, gain=1.0, steps=-4.0, at=0.0, start=0.2, grows=False):
+    """What it has for one, over an edge."""
+    return cut(172892, start, seconds, gain, steps, 120, at=at, rise=seconds * (0.9 if grows else 0.3), fall=0.02 if grows else seconds * 0.4)
 
 
-def rings(pitches, seconds, rng, dull=1.0):
-    """Something hard, struck: a bone, a claw, a plank. PITCHES are (hz, how long, how loud)."""
-    t = span(seconds)
-    out = sum(a * np.sin(2 * np.pi * hz * rng.uniform(0.97, 1.03) * t + rng.uniform(0, 6)) * np.exp(-t / (die * dull)) for hz, die, a in pitches)
-    return (out + band(seconds, 700, 9000, rng) * np.exp(-t / 0.0025) * 1.2) * np.minimum(1, t / 0.0004)
+def breath(seconds, gain=1.0, steps=-2.0, at=0.0, start=0.3, grows=False, high=None):
+    return cut(426229, start, seconds, gain, steps, 120, high, at=at, rise=seconds * (0.9 if grows else 0.15), fall=0.02 if grows else seconds * 0.5)
 
 
-def joint(rng, size=1.0):
-    """A knuckle; and with a bigger SIZE, a jaw."""
-    return rings([(1900 / size, 0.006 * size, 1), (3100 / size, 0.004 * size, 0.7), (760 / size, 0.011 * size, 0.8), (5200 / size, 0.002, 0.5)], 0.09 * size**0.5, rng)
+def drone(seconds, gain=1.0, steps=-4.0, at=0.0, start=2.0, grows=False):
+    """Somebody who can sing two notes at once, and is a good way down."""
+    return cut(220058, start, seconds, gain, steps, 50, at=at, rise=seconds * (0.9 if grows else 0.25), fall=0.02 if grows else seconds * 0.4)
 
 
-def plank(rng, size=1.0):
-    return rings([(240 / size, 0.04, 1), (410 / size, 0.03, 0.8), (690 / size, 0.02, 0.6), (1260 / size, 0.01, 0.4)], 0.25, rng)
-
-
-def weight(start, end, seconds, hard=1.0):
-    """What is felt and not heard."""
-    t = span(seconds)
-    hz = end + (start - end) * np.exp(-t / (seconds * 0.16))
-    return np.tanh(np.sin(2 * np.pi * np.cumsum(hz) / RATE) * 1.6 * hard) * np.exp(-t / (seconds * 0.28)) * np.minimum(1, t / 0.002) * np.linspace(1, 0, len(t)) ** 0.5
-
-
-def creaks(seconds, slow, fast, rng, size=1.0):
-    """Wood, or a sinew, that is pulled at: it sticks and slips, and oftener and oftener."""
-    out, at = np.zeros(int(seconds * RATE)), 0.0
-    while at < seconds - 0.05:
-        k = at / seconds
-        one = rings([(310 / size, 0.012, 1), (870 / size, 0.008, 0.8), (1900 / size, 0.004, 0.6)], 0.06, rng) * (0.3 + 0.7 * k)
-        start = int(at * RATE)
-        one = one[: len(out) - start]
-        out[start : start + len(one)] += one
-        at += 1 / (slow * (fast / slow) ** k) * rng.uniform(0.75, 1.3)
+def near(seconds, *parts, room=0.12, drive=0.4):
+    """Close by, and over when it is over: SECONDS, and what the room has of it."""
+    out = mix(*parts, room=room, drive=drive)[: int((seconds + 0.12) * RATE)]
+    last = min(len(out), int(0.12 * RATE))
+    out[-last:] *= np.linspace(1, 0, last)
     return out
 
 
-def scattered(seconds, many, rng, one, shape=None):
-    """A great many of ONE, as thick as SHAPE says."""
-    t = np.linspace(0, 1, 400)
-    thick = np.ones(400) if shape is None else np.maximum(np.interp(t, *zip(*shape)), 1e-6)
-    return mix(seconds, *[(at, one() * rng.uniform(0.3, 1)) for at in rng.choice(t, many, p=thick / thick.sum()) * (seconds - 0.1)])
-
-
-def outdoors(dry, far=0.0):
-    """A yard with a wall on the other side of it, and a hill behind that."""
-    out = np.concatenate([ends(loudly(dry, 1.3), 0.0005, 0.05), np.zeros(int(0.35 * RATE))])
-    for after, loud in ((0.071, 0.2), (0.118, 0.13), (0.19, 0.1), (0.29, 0.06)):
-        n = int(after * RATE)
-        late = np.concatenate([np.zeros(n), out[:-n]])
-        out = out + np.convolve(late, np.ones(9) / 9, "same") * loud * (1 + far * 3)
-    return hall(out, 2.4, 0.14 + 0.4 * far, 3600 - 2000 * far)
-
-
-def muffled(dry, above):
-    """From the other side of something."""
-    hz = np.fft.rfftfreq(len(dry), 1 / RATE)
-    return np.fft.irfft(np.fft.rfft(dry) / (1 + (hz / above) ** 4), len(dry))
-
-
-def loudly(x, how):
-    return np.tanh(x / max(np.abs(x).max(), 1e-9) * how) / np.tanh(how)
-
-
-def ends(x, attack=0.004, release=0.03):
-    t = np.arange(len(x)) / RATE
-    return x * np.minimum(1, t / attack) * np.clip((t[-1] - t) / release, 0, 1)
-
-
-AH, OH, EE, UH = (760, 1250, 2700, 3900), (430, 820, 2500, 3500), (320, 2350, 3100, 4200), (560, 1050, 2300, 3300)
-
-
-def sounds():
-    out = {}
-
-    def gag(i):
-        # It tries to get it up. It is a big dog, and there is something in the way.
-        rng = np.random.default_rng(40 + i)
-        s = (0.55, 0.78)[i]
-        t = span(s)
-        hz = by(t, (0, 70), (s * 0.35, (150, 190)[i]), (s * 0.6, 110), (s, 48))
-        flaps = 0.5 + 0.5 * np.sign(np.sin(2 * np.pi * np.cumsum(by(t, (0, 16), (s, 38))) / RATE) + 0.2)
-        throat = through(buzz(hz, rng, 0.12, 0.5), vowels(OH, UH, AH, OH)) * np.sin(np.pi * t / s) ** 0.6 * (0.35 + 0.65 * flaps)
-        return outdoors(mix(s + 0.35, (0, loudly(throat, 2.2)), (s * 0.3, bubbles(0.55, 60, rng, 140, 1100) * 0.5), (s * 0.55, weight(110, 45, 0.25) * 0.5)))
-
-    def jaw():
-        # And then it goes further than a jaw does.
-        rng = np.random.default_rng(50)
-        pull = loudly(creaks(0.55, 14, 90, rng, 0.8), 2) * by(span(0.55), (0, 0.15), (0.55, 0.7))
-        cracks = [(at, joint(rng, size) * loud) for at, size, loud in ((0.18, 1.2, 0.35), (0.33, 1.4, 0.5), (0.53, 2.6, 1.5), (0.57, 1.7, 1.0), (0.64, 2.0, 1.1), (0.78, 1.2, 0.5), (0.9, 1.1, 0.3))]
-        return outdoors(mix(1.3, (0, pull), *cracks, (0.53, weight(150, 50, 0.3) * 0.9), (0.55, bubbles(0.6, 70, rng, 200, 1900) * 0.6)))
-
-    def slithers():
-        # As long as the dog is, and then some. It is wet all the way.
-        rng = np.random.default_rng(51)
-        t = span(1.0)
-        skin = band(1.0, 500, 2600, rng) * (0.5 + 0.5 * np.sin(2 * np.pi * np.cumsum(by(t, (0, 9), (0.7, 26), (1, 14))) / RATE)) * by(t, (0, 0), (0.25, 0.5), (0.7, 0.8), (1, 0))
-        return outdoors(mix(1.2, (0, skin * 0.7), (0, bubbles(1.0, 190, rng, 160, 1700, [(0, 0.3), (0.6, 1), (1, 0.2)]) * 0.9), (0.1, scattered(0.9, 9, rng, lambda: joint(rng, 1.0)) * 0.6)))
+def the_one_in_the_dog():
+    """It was the first of them to be heard, and it is the measure for the others."""
 
     def hand(i):
         # One of them put down, with somebody's weight behind it.
-        rng = np.random.default_rng(60 + i)
-        slap = band(0.16, 180, 1500 + 400 * i, rng) * np.exp(-span(0.16) / 0.022)
-        nails = [(0.012 + k * rng.uniform(0.008, 0.02), rings([(1500, 0.004, 1), (2700, 0.003, 0.8), (620, 0.008, 0.6)], 0.05, rng) * rng.uniform(0.2, 0.5)) for k in range(5)]
-        return outdoors(mix(0.5, (0, slap * 1.3), (0, weight(130 - 12 * i, 42, 0.3) * 1.0), *nails, (0.02, bubbles(0.35, 28, rng, 220, 1600) * 0.45)))
+        nails = [cut(406270 if k % 2 else 406274, 0, 0.05, 0.25 + 0.05 * k, 6 + (k * 3 + i) % 5, 400, at=0.012 + k * 0.016) for k in range(5)]
+        return near(0.6, slap((0, 1, 5)[i], 1, -3 - i), weight(0.9, -3 - i), *nails, goo(0.35, 0.4, 0.03, i), room=0.25)
 
-    def squeezes():
-        # A head, through where a head does not go; and then it is through.
-        rng = np.random.default_rng(52)
-        t = span(1.15)
-        strain = through(buzz(by(t, (0, 52), (0.9, 96), (1.15, 60)), rng, 0.2, 0.9), vowels(OH, OH, UH)) * by(t, (0, 0), (0.3, 0.5), (1.0, 1), (1.15, 0))
-        rub = loudly(creaks(1.1, 22, 130, rng, 1.6), 1.6) * by(span(1.1), (0, 0.1), (1.1, 0.5))
-        pop = np.sin(2 * np.pi * np.cumsum(by(span(0.14), (0, 190), (0.05, 620), (0.14, 300))) / RATE) * np.exp(-span(0.14) / 0.035)
-        return outdoors(mix(1.7, (0, loudly(strain, 1.8) * 0.7), (0, rub * 0.6), (0, bubbles(1.15, 150, rng, 130, 1000, [(0, 0.2), (1, 1)]) * 0.8), (1.12, pop * 1.3), (1.14, bubbles(0.5, 90, rng, 200, 2000, [(0, 1), (1, 0.1)])), (1.12, weight(140, 46, 0.3) * 0.8)))
+    def claws(i, under=False):
+        # Three or four of its hands, on wood. No two times are alike.
+        pick, parts, at = np.random.default_rng(70 + i), [], 0.0
+        for _ in range(3 + i % 2):
+            parts.append(cut(395282, (1.18, 0.85, 1.56)[int(pick.integers(3))], 0.09, pick.uniform(0.4, 0.8), pick.uniform(-4, 2), at=at))
+            for k in range(int(pick.integers(2, 5))):
+                parts.append(cut(406270 if k % 2 else 406274, 0, 0.05, pick.uniform(0.3, 0.9), pick.uniform(4, 10), 400, at=at + k * pick.uniform(0.008, 0.016)))
+            at += pick.uniform(0.035, 0.07)
+        whole = mix(*parts, cut(346692, 0.47, 0.15, 0.3, 0))[: int(0.34 * RATE)]
+        whole[-600:] *= np.linspace(1, 0, 600)
+        return dulled(whole, 620) if under else whole
+
+    def jaw():
+        # And then it goes further than a jaw does.
+        cracks = [joint(k, gain, steps, at) for k, (at, gain, steps) in enumerate(((0.18, 0.35, -2), (0.33, 0.5, -4), (0.53, 1.2, -8), (0.57, 1, -5), (0.64, 1, -6), (0.78, 0.5, -3), (0.9, 0.3, -2)))]
+        return near(1.4, cut(273466, 0.3, 0.55, 0.45, -5, rise=0.45, fall=0.03), *cracks, weight(0.8, -5, 0.53), goo(0.7, 0.5, 0.55, 0), room=0.25)
 
     def strands():
         # What it still hung by.
-        rng = np.random.default_rng(53)
         parts = []
-        for at, hz in ((0.0, 210), (0.13, 260), (0.2, 180), (0.34, 320)):
-            t = span(0.22)
-            twang = np.sin(2 * np.pi * np.cumsum(hz * (1 + 1.6 * np.exp(-t / 0.03))) / RATE) * np.exp(-t / 0.05)
-            parts += [(at, twang), (at, band(0.05, 900, 6000, rng) * np.exp(-span(0.05) / 0.008)), (at + 0.03, bubbles(0.25, 18, rng, 300, 2200) * 0.6)]
-        return outdoors(mix(0.9, *parts))
+        for k, (at, steps) in enumerate(((0, -5), (0.13, -2), (0.2, -7), (0.34, 0))):
+            parts += [cut(428569, 1.34, 0.2, 0.5, steps, 150, at=at), joint(6, 0.7, steps, at), slap(k % 5, 0.4, steps + 2, at + 0.04)]
+        return near(0.9, *parts, goo(0.5, 0.3, 0.1, 1), room=0.25)
 
-    def splits():
-        # It has no face. It opens one.
-        rng = np.random.default_rng(54)
-        rip = scattered(0.62, 70, rng, lambda: joint(rng, rng.uniform(0.7, 1.5)), [(0, 0.15), (0.3, 0.4), (1, 1)])
-        skin = band(0.62, 900, 5200, rng) * by(span(0.62), (0, 0), (0.55, 0.6), (0.62, 0)) * (0.4 + 0.6 * np.abs(np.sin(2 * np.pi * 31 * span(0.62))))
-        t = span(0.75)
-        air = through(rng.standard_normal(len(t)), vowels(EE, AH)) * by(t, (0, 0), (0.7, 1), (0.75, 0))
-        return outdoors(mix(0.95, (0, rip * 1.1), (0, skin * 0.5), (0.1, loudly(air, 1) * 0.5), (0.1, bubbles(0.6, 60, rng, 300, 2200) * 0.5)))
-
-    def shriek(seconds, seed, falls=False, pitch=1.0):
+    def shriek():
         # Everybody it ever was, and none of them together. Under it there is something very large.
-        rng = np.random.default_rng(seed)
-        t = span(seconds)
-        k = t / seconds
-        voices = np.zeros(len(t))
-        for base, off, loud, mouth in ((247, 0.0, 0.8, (UH, AH, AH, OH)), (415, 0.03, 1, (OH, AH, EE, AH)), (587, 0.015, 1, (EE, AH, AH, UH)), (932, 0.05, 0.6, (AH, EE, AH, OH))):
-            rise = by(k, (0, 0.55), (0.07 + off, 1.3), (0.2, 1.12), (0.55, 1.2), (1, 0.62))
-            shake = 1 + 0.035 * np.sin(2 * np.pi * rng.uniform(6, 11) * t + rng.uniform(0, 6)) * by(k, (0, 0), (0.4, 1), (1, 2))
-            hz = base * pitch * rise * shake
-            if falls:
-                hz = hz * by(k, (0, 1), (0.25, 0.97), (1, 0.55))
-            one = through(buzz(hz, rng, 0.022, 0.07), vowels(*mouth))
-            # It breaks: now and then there is only the half of it.
-            broken = wavers(len(t), RATE // 20, lambda many: rng.uniform(0.5, 1, many))
-            voices += one / np.abs(one).max() * loud * broken
-        under = through(buzz(by(k, (0, 38), (0.1, 62), (1, 34)), rng, 0.15, 0.6), vowels((180, 420, 900, 1600), (260, 640, 1200, 2100), (150, 380, 800, 1400)))
-        edge = band(seconds, 2600, 9000, rng) * (0.5 + 0.5 * np.sin(2 * np.pi * np.cumsum(by(t, (0, 90), (seconds, 48))) / RATE))
-        whole = voices / 1.6 + under / np.abs(under).max() * 0.5 + edge * 0.16
-        shape = by(k, (0, 0), (0.035, 1), (0.5, 0.95), (1, 0)) ** 1.15
-        if falls:
-            shape = shape * by(k, (0, 1), (0.3, 0.9), (1, 0.12))
-        return outdoors(ends(loudly(whole, 1.7) * shape), 0.75 if falls else 0.12)
+        return near(2.4, cut(222584, 0.1, 2.1, 0.8, -5, 200, rise=0.03, fall=1.2), cut(233152, 0.36, 2.0, 0.8, -3, 150, at=0.02, rise=0.02, fall=1), cut(104029, 0.14, 2.0, 0.8, -4, 150, at=0.04, rise=0.03, fall=0.9), cut(275295, 0.4, 2.3, 0.6, -3, fall=1.2), goo(1.6, 0.25, 0.2, 2), room=0.45, drive=0.9)
 
-    def claws(i, above=None):
-        # Three or four of its hands, on wood. No two times are alike.
-        rng = np.random.default_rng(70 + i + (20 if above else 0))
-        parts, at = [], 0.0
-        for _ in range(3 + i % 2):
-            size = rng.uniform(0.8, 1.35)
-            parts.append((at, plank(rng, size) * rng.uniform(0.35, 0.7)))
-            for k in range(rng.integers(2, 5)):
-                parts.append((at + k * rng.uniform(0.006, 0.014), rings([(1300, 0.005, 1), (2400, 0.003, 0.9), (4100, 0.002, 0.5)], 0.04, rng) * rng.uniform(0.3, 0.9)))
-            at += rng.uniform(0.028, 0.062)
-        whole = mix(0.34, *parts, (0.01, weight(120, 55, 0.14) * 0.35))
-        return ends(muffled(whole, above) if above else whole, 0.0005, 0.06)
+    def shriek_short():
+        return near(1.1, cut(233155, 0.4, 0.95, 0.9, 0, 150, rise=0.02, fall=0.5), cut(222584, 1.6, 0.9, 0.6, -3, 200, rise=0.02, fall=0.5), cut(104032, 0.23, 0.9, 0.7, -2, 150, at=0.02, fall=0.5), goo(0.7, 0.3, 0.1, 2), room=0.4, drive=0.9)
 
-    def pours():
-        # It lets itself through between the boards.
-        rng = np.random.default_rng(55)
-        t = span(0.9)
-        gulps = [(at, np.sin(2 * np.pi * np.cumsum(by(span(0.17), (0, lo), (0.17, lo * 2.6))) / RATE) * np.sin(np.pi * span(0.17) / 0.17) ** 0.7) for at, lo in ((0.05, 120), (0.21, 95), (0.36, 110), (0.5, 80))]
-        sucks = band(0.9, 250, 1400, rng) * by(t, (0, 0), (0.15, 0.7), (0.6, 0.5), (0.9, 0))
-        return outdoors(mix(1.1, *gulps, (0, sucks * 0.6), (0, bubbles(0.95, 200, rng, 130, 1300, [(0, 1), (0.6, 0.8), (1, 0.1)]) * 0.9), (0.1, loudly(creaks(0.6, 12, 40, rng, 1.4), 1.5) * 0.3)))
-
-    def seethes():
-        # There, where it is going black. It is exactly as long as there is to get away.
-        rng = np.random.default_rng(56)
-        t = span(0.62)
-        swell = through(buzz(by(t, (0, 46), (0.62, 118)), rng, 0.15, 0.8), vowels(OH, UH)) * (t / 0.62) ** 1.3
-        return ends(mix(0.66, (0, bubbles(0.62, 150, rng, 160, 1900, [(0, 0.15), (1, 1)])), (0, loudly(swell, 1.5) * 0.7), (0.0, loudly(creaks(0.6, 10, 75, rng, 1.2), 1.6) * by(span(0.6), (0, 0.15), (0.6, 0.6)))), 0.01, 0.02)
+    def falling():
+        # And away.
+        return near(2.9, cut(395736, 0.69, 2.3, 0.9, -4, 150, rise=0.03, fall=2.0), cut(233152, 0.36, 2.3, 0.6, -6, 150, at=0.05, fall=2.0), cut(275295, 0.4, 2.6, 0.5, -4, fall=2.0), room=0.9, drive=0.5)
 
     def bursts():
         # Up through it, both of them.
-        rng = np.random.default_rng(57)
-        t = span(0.4)
-        rush = through(rng.standard_normal(len(t)), vowels((400, 900, 1800, 2600), (900, 2000, 3800, 5600))) * by(t, (0, 0), (0.04, 1), (0.4, 0)) ** 1.5
-        return outdoors(mix(0.9, (0, plank(rng, 1.3) * 1.3), (0.01, plank(rng, 0.8)), (0, weight(170, 48, 0.34, 1.4) * 1.1), (0, loudly(rush, 1.5) * 0.8), (0.03, bubbles(0.6, 110, rng, 200, 2100, [(0, 1), (1, 0.08)]) * 0.9), (0.1, scattered(0.5, 14, rng, lambda: joint(rng, 0.9)) * 0.5)))
+        return near(1.15, cut(386224, 0, 0.4, 1, -4), cut(349265, 0.36, 0.35, 0.8, -3, at=0.02), cut(430977, 0, 1, 0.8, 0, fall=0.8), slap(0, 0.9, -5, 0.02), breath(0.5, 0.5, 2, 0.02), *joints(57, 5, 0.3, -4, 0.5, 0.05), goo(0.8, 0.5, 0.05, 1), room=0.3, drive=0.6)
 
     def looms():
         # All of them find somewhere to stand, and it goes up, and up.
-        rng = np.random.default_rng(58)
-        t = span(1.3)
-        groan = through(buzz(by(t, (0, 30), (0.5, 44), (1.0, 66), (1.3, 58)), rng, 0.1, 0.4), vowels((150, 340, 800, 1500), (240, 620, 1300, 2200), UH)) * by(t, (0, 0), (0.25, 0.8), (1.0, 1), (1.3, 0))
-        steps = [(0.3 + k * 0.055, hand(k % 3)[: int(0.4 * RATE)] * 0.75) for k in range(8)]
-        return outdoors(mix(1.6, (0, loudly(groan, 2.4)), *steps, (0.4, scattered(0.7, 26, rng, lambda: joint(rng, 1.5)) * 0.9), (0, loudly(creaks(0.5, 12, 60, rng, 1.5), 1.5) * 0.5)))
+        hands = [(0.3 + k * 0.06 + at, x * 0.5) for k in range(7) for at, x in (slap(k % 6, 1, -4), weight(0.8, -4, seconds=0.25))]
+        return near(1.85, drone(1.5, 1, -6), cut(275295, 0.4, 1.6, 0.6, -7, rise=0.4, fall=0.5), *hands, *joints(58, 14, 0.9, -5, 0.8, 0.35), skin(1.2, 0.3, -6), room=0.3, drive=0.8)
 
     def slams():
         # Everything there is of it, at once.
-        rng = np.random.default_rng(59)
-        crunch = scattered(0.5, 34, rng, lambda: plank(rng, rng.uniform(0.6, 1.8)), [(0, 1), (0.2, 0.3), (1, 0.03)])
-        return outdoors(mix(1.4, (0, weight(120, 30, 0.9, 1.8) * 1.6), (0, plank(rng, 2.0) * 1.6), (0, crunch), (0, band(0.3, 90, 1200, rng) * np.exp(-span(0.3) / 0.05) * 1.3), (0.04, bubbles(0.8, 120, rng, 140, 1500, [(0, 1), (1, 0.05)]) * 0.8)), 0.1)
+        return near(1.65, cut(430977, 0, 1.6, 1, -3, fall=1.3), weight(1, -7), cut(164587, 0, 0.5, 0.9, -4), cut(349265, 0.36, 0.5, 0.7, -5, at=0.03), slap(0, 1, -6, 0.01), *joints(59, 7, 0.3, -5, 0.6, 0.02), goo(1.1, 0.5, 0.08, 0), room=0.35, drive=0.9)
 
-    def breaks():
-        # It held a hare. First it says so; then a fibre at a time; and then all five.
-        rng = np.random.default_rng(61)
-        tells = loudly(creaks(0.3, 30, 190, rng, 1.9), 2) * by(span(0.3), (0, 0.4), (0.3, 0.9))
-        splinters = scattered(1.5, 90, rng, lambda: rings([(rng.uniform(500, 2600), 0.007, 1), (rng.uniform(1500, 5200), 0.004, 0.8)], 0.08, rng), [(0, 0.4), (0.12, 1), (0.4, 0.35), (1, 0.02)])
-        booms = [(0.28 + at, plank(rng, size) * loud) for at, size, loud in ((0, 2.4, 2.0), (0.07, 1.6, 1.4), (0.15, 2.0, 1.6), (0.24, 1.3, 1.1), (0.41, 1.7, 0.9), (0.62, 1.2, 0.5), (0.9, 1.4, 0.35))]
-        return outdoors(loudly(mix(2.2, (0, tells), (0.24, splinters * 1.2), *booms, (0.28, weight(140, 34, 0.8, 1.6) * 1.4), (0.3, band(0.7, 120, 2400, rng) * np.exp(-span(0.7) / 0.14) * 0.9)), 2.6), 0.15)
+    def gives_way():
+        # It held a hare. First it says so; then a splinter at a time; and then all five.
+        pick = np.random.default_rng(61)
+        breaks = ((386224, 0, 0.3), (144890, 1.01, 0.2), (386223, 0, 0.35), (164472, 0.16, 0.15), (82802, 0.04, 0.3))
+        splinters = [cut(*breaks[int(pick.integers(5))], pick.uniform(0.15, 0.5), pick.uniform(-3, 5), 200, at=0.3 + 1.5 * pick.uniform(0, 1) ** 2) for _ in range(20)]
+        booms = [cut(*(164587, 0, 0.45) if k % 2 else (349265, 0.36, 0.4), gain, steps, at=0.28 + at) for k, (at, gain, steps) in enumerate(((0, 1, -5), (0.07, 0.8, -3), (0.15, 0.9, -5), (0.24, 0.7, -1), (0.41, 0.6, -4), (0.62, 0.4, -2), (0.9, 0.3, -3)))]
+        return near(2.45, cut(273466, 0.3, 0.3, 0.7, 0, rise=0.1, fall=0.02), *splinters, *booms, cut(430977, 0, 1.6, 0.9, -2, at=0.28, fall=1.2), room=0.35, drive=0.9)
 
     def lands():
         # A good while after. It is a long way down, and the hills have it for longer.
-        rng = np.random.default_rng(62)
-        dry = mix(1.0, (0, weight(90, 28, 0.8, 1.4) * 1.5), (0, band(0.4, 60, 420, rng) * np.exp(-span(0.4) / 0.07)), (0.05, muffled(scattered(0.6, 16, rng, lambda: plank(rng, 2.2), [(0, 1), (1, 0.1)]), 500)))
-        whole = np.concatenate([dry, np.zeros(int(2.2 * RATE))])
-        for after, loud in ((0.34, 0.4), (0.71, 0.24), (1.2, 0.14)):
-            n = int(after * RATE)
-            whole[n:] += muffled(np.concatenate([dry, np.zeros(int(2.2 * RATE))]), 260)[:-n] * loud
-        return ends(hall(whole, 4.5, 0.5, 700), 0.002, 0.8)
+        dry = mix(cut(430977, 0, 1.8, 1, -5, high=700, fall=1.4), weight(0.9, -8), slap(0, 0.4, -7, 0.01), cut(349265, 0.36, 0.5, 0.5, -7, high=900, at=0.05))
+        return near(3.1, (0, dry), *[(after, dulled(dry, 420) * gain) for after, gain in ((0.34, 0.45), (0.71, 0.28), (1.2, 0.16))], room=0.5, drive=0.3)
 
-    def rattles():
+    out = {
+        # It tries to get it up. It is a big dog, and there is something in the way.
+        "gag-0": lambda: near(1.1, cut(370710, 0.75, 0.75, 1, -5, 70, rise=0.03), goo(0.6, 0.4, 0.3, 0), weight(0.4, -4, 0.4), room=0.25),
+        "gag-1": lambda: near(1.35, cut(370710, 6.16, 0.5, 0.8, -6, 70, rise=0.03), cut(370710, 4.1, 0.6, 1, -5, 70, at=0.42, rise=0.03), goo(0.7, 0.4, 0.5, 2), weight(0.4, -5, 0.6), room=0.25),
+        "jaw": jaw,
+        # As long as the dog is, and then some. It is wet all the way.
+        "slithers": lambda: near(1.4, skin(1.2, 1, -3), cut(167454, 1.2, 1.2, 0.7, -5, 100, rise=0.3, fall=0.5), *joints(51, 6, 1.0, -3, 0.4, 0.1), goo(1.2, 0.5, 0, 3), room=0.2),
+        # A head, through where a head does not go; and then it is through.
+        "squeezes": lambda: near(1.9, skin(1.15, 0.7, -7, grows=True), drone(1.15, 0.8, -5, grows=True), goo(1.15, 0.6, 0, 2, grows=True), slap(3, 1, -5, 1.13), cut(418853, 0.97, 0.3, 1, -5, at=1.12), slap(0, 0.8, -4, 1.16), goo(0.6, 0.6, 1.18, 0), room=0.25, drive=0.6),
+        "strands": strands,
+        # It has no face. It opens one.
+        "splits": lambda: near(1.15, cut(397449, 0.29, 0.62, 1, -5, 100, rise=0.3, fall=0.05), *joints(54, 9, 0.6, -4, 0.8, 0, 0.8), breath(0.7, 0.6, 0, 0.2), goo(0.6, 0.4, 0.3, 1), room=0.25),
+        "shriek": shriek,
+        "shriek-short": shriek_short,
+        "falling": falling,
+        # It lets itself through between the boards.
+        "pours": lambda: near(1.3, cut(222879, 10.4, 1.0, 1, -3, 70, rise=0.03, fall=0.5), skin(0.8, 0.4, -5), goo(1.1, 0.6, 0.05, 0), room=0.2),
+        # There, where it is going black. It is exactly as long as there is to get away.
+        "seethes": lambda: near(0.56, goo(0.62, 1, 0, 1, -1, grows=True), drone(0.62, 0.7, -2, grows=True), skin(0.62, 0.4, -3, grows=True), room=0.05),
+        "bursts": bursts,
+        "looms": looms,
+        "slams": slams,
+        "gives-way": gives_way,
+        "lands": lands,
         # At the back of the neck.
-        rng = np.random.default_rng(63)
-        t = span(0.85)
-        ticks = 0.5 + 0.5 * np.sign(np.sin(2 * np.pi * np.cumsum(by(t, (0, 17), (0.5, 34), (0.85, 21))) / RATE) - 0.3)
-        air = through(rng.standard_normal(len(t)) + buzz(by(t, (0, 60), (0.85, 44)), rng, 0.2, 0) * 0.5, vowels(UH, AH, OH)) * (0.25 + 0.75 * ticks) * by(t, (0, 0), (0.2, 1), (0.6, 0.8), (0.85, 0))
-        return ends(mix(0.9, (0, loudly(air, 1.4)), (0, scattered(0.8, 20, rng, lambda: joint(rng, 0.8)) * 0.35)))
-
-    def beats():
+        "rattles": lambda: near(0.8, cut(377337, 6.3, 0.85, 1, -3, 100, rise=0.15, fall=0.3), *joints(63, 5, 0.6, 0, 0.25, 0.1)),
         # Of whoever is being run after. It is heard from the inside.
-        rng = np.random.default_rng(64)
-        skin = lambda: band(0.09, 50, 300, rng) * np.exp(-span(0.09) / 0.02)  # noqa: E731
-        return ends(mix(0.5, (0, weight(84, 40, 0.3, 1.2)), (0, skin() * 0.7), (0.16, weight(70, 36, 0.3) * 0.7), (0.16, skin() * 0.4)), 0.001, 0.05)
-
-    for i in range(2):
-        out[f"gag-{i}"] = lambda i=i: gag(i)
-    for i in range(3):
-        out[f"hand-{i}"] = lambda i=i: hand(i)
-        out[f"under-{i}"] = lambda i=i: claws(i, 620)
-    for i in range(4):
-        out[f"claws-{i}"] = lambda i=i: claws(i)
-    out["jaw"], out["slithers"], out["squeezes"], out["strands"], out["splits"] = jaw, slithers, squeezes, strands, splits
-    out["shriek"] = lambda: shriek(2.1, 31)
-    out["shriek-short"] = lambda: shriek(0.9, 37, pitch=1.12)
-    out["falling"] = lambda: shriek(2.6, 43, falls=True, pitch=1.05)
-    out["pours"], out["seethes"], out["bursts"], out["looms"], out["slams"] = pours, seethes, bursts, looms, slams
-    out["gives-way"], out["lands"], out["rattles"], out["beats"] = breaks, lands, rattles, beats
+        "beats": lambda: near(0.4, cut(345440, 0.01, 0.3, 1, -4, high=400), cut(345440, 0.01, 0.3, 0.7, -6, high=400, at=0.16), room=0.05, drive=0.2),
+    }
+    out.update({f"hand-{i}": lambda i=i: hand(i) for i in range(3)})
+    out.update({f"claws-{i}": lambda i=i: claws(i) for i in range(4)})
+    out.update({f"under-{i}": lambda i=i: claws(i + 20, True) for i in range(3)})
     return out
 
 
+def dulled(x, high):
+    """The same, from behind something."""
+    spectrum, hz = np.fft.rfft(x, len(x) + RATE // 5), np.fft.rfftfreq(len(x) + RATE // 5, 1 / RATE)
+    return np.fft.irfft(spectrum / np.sqrt(1 + (hz / high) ** 6), len(x) + RATE // 5)[: len(x)]
+
+
+def the_others():
+    """They are smaller, and they are close by. Each has one sound nobody else has."""
+
+    def turning():
+        # Its head comes round, and goes on coming round. It is 0.5 s before it lets go.
+        turns = ((0, 0.5, -1), (0.07, 0.4, 1), (0.15, 0.7, -3), (0.21, 0.5, 0), (0.3, 0.9, -4), (0.34, 0.6, -2), (0.44, 1.2, -7))
+        return near(0.55, *[joint(k, gain, steps, at) for k, (at, gain, steps) in enumerate(turns)], breath(0.5, 0.35, 2, grows=True))
+
+    def smothers():
+        # From inside it. Somebody else is in here, with their mouth to one's ear.
+        return near(1.3, breath(0.55, 1, -2, start=0.4, high=1900), breath(0.6, 0.9, -1, 0.68, 2.6, high=1900), cut(234044, 2.8, 0.6, 0.4, -3, 100, 1600, at=0.1), cut(234044, 0.7, 0.5, 0.35, -5, 100, 1400, at=0.75), goo(1.2, 0.25, 0, 3), room=0.05, drive=0.2)
+
+    def calls():
+        # A good many of them, and a mouth is all they have. They do not know any words. It is 1.3 s.
+        those = ((0.3, -9, 0), (1.6, -7, 0.05), (2.9, -12, 0.02), (4.1, -4, 0.1), (5.2, -5, 0.14), (6.3, -14, 0))
+        return near(1.35, *[cut(223848, start, 1.35 - at, 0.6, steps, 90, at=at, rise=0.55, fall=0.06) for start, steps, at in those], cut(324895, 0.83, 1.2, 0.3, -5, at=0.1, rise=0.9, fall=0.05), goo(1.3, 0.2, 0, 2), room=0.35, drive=0.3)
+
+    out = {
+        # There is somebody there again, and the rest of it has nothing to hold on to.
+        "drains": lambda: near(0.95, cut(256309, 0.1, 0.9, 1, -2, 90, fall=0.5), breath(0.8, 0.6, 0), slap(1, 0.6, -4)),
+        "splats-0": lambda: near(0.4, slap(0, 1, -2), goo(0.35, 0.4, 0.04, 0)),
+        "splats-1": lambda: near(0.4, slap(0, 0.8, 1), slap(4, 0.8, -1, 0.02), goo(0.35, 0.4, 0.04, 1)),
+        # All of it goes in to the middle, and that is how long there is: 0.55 s.
+        "gathers": lambda: near(0.55, cut(167454, 1.4, 0.55, 1, -2, 90, rise=0.45, fall=0.02), drone(0.55, 0.6, -1, grows=True), goo(0.55, 0.6, 0, 0, grows=True)),
+        # Its back, from the neck down; and out of there comes whatever there is room for.
+        "opens": lambda: near(1.15, cut(397449, 0.29, 0.5, 1, -4, 100, rise=0.2, fall=0.03), *joints(215, 8, 0.45, -3, 0.8, 0, 0.6), joint(6, 1.2, -8, 0.4), weight(0.8, -5, 0.4), *[slap(k, 0.5, -2 - k % 3, 0.43 + k * 0.05) for k in range(5)], goo(0.7, 0.6, 0.42, 0), room=0.2, drive=0.6),
+        # As many arms as there are, and all of them at once.
+        "lashes": lambda: near(0.48, cut(402196, 0.06, 0.24, 0.9, 1), *[slap(k, 0.9 - k * 0.1, 1 - k, 0.15 + k * 0.024) for k in range(5)], weight(0.6, -2, 0.15, 0.25), goo(0.28, 0.3, 0.17, 1)),
+        # Along the floor, and there is always some of it that comes after.
+        "oozes-0": lambda: near(0.56, skin(0.52, 1, -4), goo(0.52, 0.7, 0, 0)),
+        "oozes-1": lambda: near(0.56, skin(0.52, 1, -6, start=1.6), goo(0.52, 0.7, 0, 4)),
+        # And then it has bones, after all.
+        "spikes": lambda: near(0.45, *[joint(k, 1 - k * 0.07, 2 + (k * 5) % 7 - 3, k * 0.014) for k in range(8)], slap(4, 0.7, 1), weight(0.6, 0, 0, 0.25), goo(0.35, 0.3, 0.06, 1), drive=0.6),
+        "cricks": turning,
+        # With all there is of it out in front.
+        "drops": lambda: near(0.4, cut(252257, 0.05, 0.36, 1, -4, 100, rise=0.02, fall=0.15), *joints(224, 4, 0.25, 0, 0.5), cut(402196, 0.06, 0.34, 0.5, -3)),
+        # What goes in, and nothing comes out. It has no mouth to do it with.
+        "draws-in": lambda: near(0.7, cut(394732, 0.4, 0.68, 1, 0, 120, rise=0.55, fall=0.02), drone(0.68, 0.5, 0, grows=True), room=0.25),
+        # An arm, and then more of it, and then more of it than there is.
+        "reaches": lambda: near(0.44, *[joint(k, 0.5 + 0.15 * k, -2 - k, k * 0.05) for k in range(4)], skin(0.24, 0.7, -2), slap(1, 0.9, -2, 0.2), weight(0.6, -3, 0.2, 0.25)),
+        # Up through the floor, and they feel about. 0.42 s.
+        "gropes": lambda: near(0.46, *joints(227, 9, 0.4, 2, 0.8, 0, 0.5), goo(0.42, 0.6, 0, 1, grows=True), cut(59878, 0.5, 0.42, 0.3, 0, 300, rise=0.1)),
+        "grips": lambda: near(0.55, *[slap(k, 0.8, -2 - k % 3, k * 0.024) for k in range(5)], weight(0.7, -4), cut(273466, 0.9, 0.36, 0.5, -4, at=0.1, rise=0.03), goo(0.3, 0.3, 0.05, 3)),
+        # Dry, these. It is what is left when something has burnt.
+        "flutters-0": lambda: near(0.38, cut(274693, 0.05, 0.36, 1, 0, 200), cut(59878, 0.6, 0.3, 0.5, 2, 400)),
+        "flutters-1": lambda: near(0.38, cut(274693, 0.3, 0.36, 1, -3, 200), cut(59878, 1.5, 0.3, 0.5, 0, 400)),
+        # All at once, and through. There is somebody whispering in there, and it is not one.
+        "flocks": lambda: near(0.66, cut(138029, 2.0, 0.62, 0.9, 3, 200, rise=0.25, fall=0.3), cut(274693, 0.05, 0.6, 0.7, 2, 200, rise=0.2), cut(193812, 2.6, 0.62, 0.8, -2, 200, rise=0.25, fall=0.3), cut(59878, 2.0, 0.6, 0.4, 2, 400, rise=0.2)),
+        # A foot, or what it has for one, with all of that on top.
+        "wallows-0": lambda: near(0.38, slap(1, 1, -7), weight(0.8, -6), cut(418853, 1.96, 0.2, 0.4, -5, at=0.12), goo(0.3, 0.3, 0.03, 0)),
+        "wallows-1": lambda: near(0.38, slap(5, 1, -6), weight(0.8, -7), cut(418853, 4.82, 0.18, 0.4, -6, at=0.12), goo(0.3, 0.3, 0.03, 3)),
+        # It has to come up. 0.6 s, and it does not want to.
+        "heaves": lambda: near(0.62, cut(370710, 2.56, 0.6, 1, -4, 70, rise=0.35, fall=0.03), goo(0.6, 0.6, 0, 0, grows=True), drive=0.6),
+        "spews": lambda: near(0.55, cut(370710, 4.1, 0.45, 1, -2, 70, rise=0.01), slap(4, 0.7, -2, 0.1), slap(0, 0.6, -3, 0.16), goo(0.45, 0.5, 0.05, 2), drive=0.6),
+        # Now there is no more room in it. 0.95 s to be somewhere else.
+        "fills": lambda: near(0.95, skin(0.95, 0.7, -1, grows=True), drone(0.95, 0.8, 2, grows=True), cut(395280, 2.1, 0.95, 0.7, 2, rise=0.85, fall=0.02), goo(0.95, 0.5, 0, 1, grows=True)),
+        # All of it.
+        "pops": lambda: near(1.2, slap(0, 1, -6), slap(3, 0.9, -3, 0.01), cut(430977, 0, 1, 0.7, 0, fall=0.8), joint(6, 0.8, -7), goo(1.0, 0.5, 0.03, 0), *[slap((k * 2) % 6, 0.45 - k * 0.04, k % 5, 0.25 + k * 0.085 + 0.03 * (k % 3)) for k in range(9)], room=0.2, drive=0.7),
+        # One joint and then the next, and there are more than there should be. 0.5 s.
+        "unfolds": lambda: near(0.58, *[joint(k, 0.45 + 0.07 * k, 2 - k, 0.5 * (k / 9) ** 0.8) for k in range(10)], cut(273466, 0.3, 0.5, 0.3, -1, rise=0.2, fall=0.1)),
+        "slashes": lambda: near(0.4, cut(402196, 0.06, 0.24, 1, 3), *[cut(406270, 0, 0.05, 0.6, 8 + k, 400, at=0.15 + k * 0.014) for k in range(4)], slap(1, 0.8, 0, 0.15), weight(0.5, -1, 0.15, 0.2)),
+        # Somebody breathes in, the wrong way round, and it is whoever is there that breathes.
+        "turns-round": lambda: near(0.75, breath(0.7, 0.8, 3, start=6.0, grows=True), cut(344415, 0.12, 0.35, 0.7, 2, 150, at=0.36, back=True, rise=0.25, fall=0.02), goo(0.7, 0.5, 0, 2, grows=True), room=0.25),
+        # What the hare did, a little while ago, from in under something.
+        "like-jump": lambda: near(0.26, (0, dulled(hare()["jump"](), 1300)), goo(0.22, 0.25, 0.02, 1)),
+        "like-lands": lambda: near(0.26, (0, dulled(hare()["land"](), 1300)), goo(0.22, 0.25, 0.01, 0)),
+        # A leg as high as a room, and it has not been moved for a while.
+        "strides": lambda: near(0.55, cut(273466, 0.3, 0.45, 1, -7, rise=0.1, fall=0.12), joint(6, 0.6, -6, 0.02), joint(0, 0.6, -7, 0.36), weight(0.3, -8, 0.3), room=0.2),
+        # It is thin as a stick, and everything there is of it stands on that.
+        "stamps": lambda: near(0.6, cut(164587, 0, 0.45, 1, -2), weight(0.9, -6), slap(1, 0.5, -3), cut(82802, 0.04, 0.35, 0.3, 2, 200, at=0.03), room=0.2, drive=0.7),
+        # Both of the knees.
+        "topples": lambda: near(0.55, joint(6, 1, -7), joint(0, 0.8, -5, 0.09), joint(3, 1, -7, 0.2), joint(1, 0.6, -3, 0.27), cut(252257, 0.05, 0.34, 0.5, -9, 80, rise=0.06, fall=0.2), cut(402238, 0.28, 0.45, 0.4, -4), room=0.2),
+        # A sheet, and there is no wind. 0.5 s.
+        "stirs": lambda: near(0.5, cut(280205, 3.9, 0.5, 1, 1, 200, rise=0.3, fall=0.03), breath(0.5, 0.4, 1, grows=True)),
+        "smothers": smothers,
+        "calls": calls,
+    }
+    # It is warm, and that hurts. Nobody has touched it for a long time.
+    for i, (start, steps) in enumerate(((0.45, 1), (1.3, -2), (2.1, 3))):
+        out[f"stung-{i}"] = lambda i=i, start=start, steps=steps: near(0.34, cut(233155, start, 0.24 + 0.03 * i, 0.9, steps, 150, rise=0.01, fall=0.12), slap(4, 0.5, 1), cut(405755, 1.45, 0.3, 0.5, 0, 500, fall=0.25), joint(i, 0.4, -2, 0.03))
+    return out
+
+
+def worn():
+    """Whoever they have got into: what it always said, and somebody else saying it, lower and a little late."""
+
+    def said(seconds, what, lower=-7.0, pot=0, wet=0.45, **more):
+        number, start, long_, steps = what
+        more = {"rise": 0.02, "fall": long_ * 0.4, **more}
+        return near(seconds, cut(number, start, long_, 1, steps, 70, **more), cut(number, start, long_, 0.6, steps + lower, 60, at=0.035, **more), goo(seconds, wet, 0, pot), room=0.15, drive=0.5)
+
+    return {
+        "worn-growl": lambda: said(1.0, (434049, 5.65, 0.95, -5), rise=0.1),
+        "worn-bark": lambda: said(0.35, (277058, 0, 0.33, -4), wet=0.35),
+        "worn-hurts": lambda: said(0.5, (118970, 0.22, 0.45, -3), -5, 2, 0.25),
+        "worn-bellow": lambda: said(1.0, (233146, 0.47, 0.95, -5), rise=0.06),
+        "worn-roar": lambda: said(1.35, (261336, 0.34, 1.3, -2), -5, 1, rise=0.08),
+        "worn-breath": lambda: said(0.6, (426229, 0.3, 0.55, -4), -5, 0, rise=0.45, fall=0.04),
+        "worn-hiss": lambda: said(0.5, (252227, 0.05, 0.45, 0), -7, 1, 0.25, rise=0.05),
+        "worn-yap": lambda: said(0.29, (277058, 0, 0.26, 3), -8, 1, 0.25),
+        "worn-caw": lambda: said(0.45, (54973, 0, 0.42, -1), -8, 2, 0.35),
+    }
+
+
+def sounds():
+    return {**the_one_in_the_dog(), **the_others(), **worn()}
+
+
 def main():
+    levels = json.loads((FROM / "levels.json").read_text())
     wanted = sys.argv[1:]
     for name, make in sounds().items():
         if not wanted or name in wanted:
-            save(OUT / f"{name}.wav", level_off(make(), 0.85))
+            save(OUT / f"{name}.wav", leveled(make(), levels[name]))
 
 
 if __name__ == "__main__":

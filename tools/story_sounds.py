@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Makes the music, and the air of each place, from nothing but arithmetic.
+"""Makes the music that nobody has played yet, from nothing but arithmetic.
 
     python3 tools/story_sounds.py            # all of it; needs ffmpeg for the music
-    python3 tools/story_sounds.py air-wind   # just these
+    python3 tools/story_sounds.py story-peak # just these
 
 The music is one lullaby. The house has it whole, slowly, on a felted piano;
 the road has pieces of it; the wood has only its notes, on bells; the village
@@ -496,47 +496,6 @@ def music():
     return dict(buried=buried, torn=torn, gorge=gorge, strung=strung, holds=holds, across=across, lesson=lesson, company=company, seen=lambda: company(0.27, True), forgotten=forgotten, house=house, road=road, wood=wood, wick=wick, warm=warm, wind=windy, north=north, caves=caves, works=works, peak=peak, under=under, green=green, lake=lake, covers=covers, seams=lambda: covers(0.225, 1.6), shift=shift, ashes=ashes)
 
 
-def airs():
-    """What is to be heard in a place besides its song. Each meets itself."""
-    def now_and_then(long_, sounds):
-        return round_again(hall(mix(long_ + 4, *sounds), 2.6, 0.5, 3200), 4.0)
-
-    def drips():
-        rng = np.random.default_rng(41)
-        falls = [(at, tone(900 * k, 1500 * k, 0.05, 1.4, 1.0) * loud) for at, k, loud in ((float(rng.uniform(0, 25)), float(rng.uniform(0.7, 1.5)), float(rng.uniform(0.15, 0.6))) for _ in range(17))]
-        return now_and_then(26, falls) + circle_noise(26 * RATE, 60, 200) * 0.10
-
-    def iron():
-        # Settling: it has been getting cold for years.
-        ticks = [(at, struck(hz, 0.5, loud)) for at, hz, loud in ((1.3, 1900, 0.12), (1.9, 1700, 0.08), (6.2, 410, 0.2), (9.5, 2100, 0.1), (13.1, 300, 0.24), (13.7, 1500, 0.07), (18.8, 1800, 0.12), (21.0, 520, 0.15))]
-        t = np.arange(24 * RATE) / RATE
-        hum = sum(np.sin(2 * np.pi * hz * t) * k for hz, k in ((55, 0.10), (82.5, 0.05), (110.25, 0.03)))
-        return now_and_then(24, ticks) + hum * (0.8 + 0.2 * np.sin(2 * np.pi * t / 12)) + circle_noise(24 * RATE, 70, 260) * 0.12
-
-    def house():
-        # The wind, from inside; and the boards.
-        t = lambda hz, long_: tone(hz, hz * 1.25, long_, 0.9, 4.0, 1.4) * noise(long_, 9, 40, 0.5, 0.1)[: int(long_ * RATE)]  # noqa: E731
-        return now_and_then(28, [(3.4, t(120, 0.6) * 0.3), (12.0, t(96, 0.9) * 0.35), (12.8, noise(0.1, 200, 1200, 2.4) * 0.12), (22.5, t(140, 0.5) * 0.22)]) + wind(28.0, 1.0, 420) * 0.8
-
-    def wood():
-        # Boughs, and now and then a load of snow off one.
-        t = lambda hz, long_: tone(hz, hz * 0.8, long_, 0.8, 3.0, 1.2) * noise(long_, 8, 30, 0.5, 0.1)[: int(long_ * RATE)]  # noqa: E731
-        return now_and_then(30, [(4.0, t(88, 1.2) * 0.35), (11.6, noise(0.9, 500, 3000, 1.4, 0.2) * 0.16), (12.3, noise(0.3, 90, 600, 2.0, 0.02) * 0.3), (19.3, t(74, 1.5) * 0.35), (25.0, t(102, 0.8) * 0.2)]) + wind(30.0, 0.8, 700)
-
-    def meadow():
-        rng = np.random.default_rng(43)
-        t = np.arange(24 * RATE) / RATE
-        crickets = np.sin(2 * np.pi * 4200 * t) * np.clip(np.sin(2 * np.pi * 19 * t), 0, 1) ** 2 * np.clip(np.sin(2 * np.pi * t / 1.5), 0, 1) ** 3 * 0.035
-        songs = []
-        for at in (6.5, 17.2):
-            for k in range(int(rng.integers(2, 6))):
-                hz = float(rng.uniform(2300, 3700))
-                songs.append((at + k * 0.13, tone(hz, hz * float(rng.uniform(0.8, 1.25)), 0.08, 1.2, 1.0) * 0.16))
-        return now_and_then(24, songs) + crickets + wind(24.0, 0.7, 500)
-
-    return dict(wind=lambda: wind(30.0, 1.0, 1000), drips=drips, iron=iron, house=house, wood=wood, meadow=meadow)
-
-
 def level_off(wave_, peak):
     return np.clip(wave_ / np.abs(wave_).max() * peak, -1, 1)
 
@@ -555,11 +514,11 @@ RECORDED = ("story-house", "story-road", "story-warm", "story-holds", "story-woo
 
 def main():
     wanted = sys.argv[1:]
-    for name, make in {**{f"story-{k}": v for k, v in music().items()}, **{f"air-{k}": v for k, v in airs().items()}}.items():
+    for name, make in {f"story-{k}": v for k, v in music().items()}.items():
         if name in RECORDED or (wanted and name not in wanted):
             continue
         with tempfile.NamedTemporaryFile(suffix=".wav") as raw:
-            save(raw.name, level_off(make(), 0.5 if name == "story-wind" or name.startswith("air-") else 0.8))
+            save(raw.name, level_off(make(), 0.5 if name == "story-wind" else 0.8))
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw.name, "-map_metadata", "-1", "-fflags", "+bitexact", "-c:a", "libvorbis", "-q:a", "2", str(OUT / f"{name}.ogg")], check=True)
 
 
