@@ -65,7 +65,7 @@ not used. Three go on from another one of them, and say which: 27, 29 and 30.
 Codex reaches Suno itself. Then it goes like this:
 
 - Work on the branch `codex/music`, from the latest `main`. Touch only `assets/audio/`, `RECORDED`
-  in `tools/story_sounds.py`, and this page.
+  in `tools/story_sounds.py`, this page, and the list in `sindri.toml` when a file is new.
 - A song made before this page said so, with the lullaby in it, is only to be kept if it is one of the seven.
 - Go by the numbers here, from the first one without a ✅, and then 3 again. One track is two versions to choose
   from. **Whoever owns the game listens and chooses**: a prompt cannot hear.
@@ -177,10 +177,43 @@ Replaces `story-gorge`.
 > Instrumental. A deep gorge with one strip of sky above it. A solo viola plays short, high, original calls, a wide leap up and a slow slide down, and each one comes back from far off on a distant horn, a little changed. Long low cello notes slide slowly downwards. Lonely, high, windy, brave. No drums, no build-up, no ending. Free slow tempo, minor key.
 
 ### 14. The Miller's Dog
-Replaces `story-yard`. A quiet cut of it replaces `story-tied`. The fight with the dog, in its yard.
-*Its tune:* the same five notes at its heels, over and over, and a howl on top.
+New: four files that play at once, instead of `story-yard` and `story-tied`. The fight with the dog, in its yard. **It follows the fight**, so it is one
+song, taken apart, and the game turns each part of it up and down.
+*Its tune:* a man humming. It is what the miller hummed to his dog. At full speed it is close to a howl, and by itself, quietly, it is a tune to fall asleep to.
+It is not the lullaby.
 
-> Instrumental. A fight in the snow with a huge chained dog. Running piano bass line, fast low strings on a snapping original five-note figure that never lets go, tight hand drums and wooden clicks, a rattling chain. Over it a long howling melody that slides up and falls, on cello and low horn. At full speed from the first beat, and wilder as it goes. Urgent, wild, playful and frightening. Acoustic instruments. No big ending. 166 bpm, in three, minor key.
+> A fight in the snow with a huge chained dog, and under it something sad. Wordless male voice, low and rough, humming a simple original melody of long notes, half hummed and half howled, no words, no lyrics, alone on top with nothing doubling it. Under it a fast running upright piano bass line, tight hand drums and wooden clicks with a rattling chain, and low scraping strings on a snapping five-note figure that never lets go. All four play from the first beat to the last, same strength throughout, dry and close. Urgent, wild, frightening. Acoustic instruments. No intro, no breaks, no build-up, no tempo changes, no ending. 166 bpm, in three, minor key.
+
+It is not made as an instrumental, because of the voice: give it only `[wordless humming]` for lyrics. There is to be no word in it, in any language.
+
+**What is heard when.** It is for whoever chooses, and it is how each of the four has to work by itself:
+
+| In the fight | Drums | Bass | Strings | Voice |
+|---|---|---|---|---|
+| The dog lies there asleep | | very low | | |
+| On the chain | all | all | | |
+| It is dazed, and can be got at | | all | | |
+| What was in it is out | | | all | soft: the dog is itself again |
+| It goes in again | | | all | cut off in the middle of a note |
+| Loose | all | all | all | |
+| In the storm | only as it charges | very low | | |
+| The last of it | all | all | all | comes back |
+| The dog knows him | | | | alone, quiet |
+
+So the voice has to be good enough to be heard with nothing else there at all. That is what to choose by. Next comes the strings by themselves, which have to be horrible.
+
+**To make it:**
+
+1. Make versions until there is one with a voice that is worth it. Whoever owns the game listens and chooses.
+2. Take the chosen one apart in Suno, with *Auto Split*. It costs credits, so ask first. If the voice has the strings or the drums in it, try *Split from Mix* on the voice alone, and then another version of the song.
+3. Put the parts together into four: `yard-drums` (drums, clicks, chain, whatever is struck), `yard-bass` (the piano, and whatever is low and runs), `yard-strings`, `yard-voice`.
+4. Cut all four **at the same two places**, to the sample: 56 bars in three, which is a little over a minute at 166 bpm. Go by the beats that are there, not by the number. The end has to go over into the beginning
+   with no gap and no click, so nothing here fades and there is no silence after it. Let what rings at the end of the voice and the strings go on over the beginning.
+5. Do not make them equally loud. They keep the strength they had in the song, so that all four at once are the song, at around -19 LUFS and never over -1 dB. Lower all four by the same.
+6. `ffmpeg -i in.wav -map 0:a -map_metadata -1 -ac 1 -ar 48000 -c:a libvorbis -q:a 5 assets/audio/yard-voice.ogg`, and the same for the others. **In mono**: four at once take four times the memory on a phone.
+7. Check that all four are equally long, to the sample, and that the four laid over each other are the song.
+
+They go into `assets/audio/` and, in order, into `sindri.toml`. Nothing plays them yet: that is Claude's, in `dog.decay`. Until then `story-yard` and `story-tied` stay as they are.
 
 ### 15. The Quilt
 Replaces `story-covers`. Every blanket in the room gets up at once.
