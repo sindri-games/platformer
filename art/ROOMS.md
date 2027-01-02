@@ -15,7 +15,7 @@ are Claude's.
 It is the first of those nobody remembers that anybody sees, and it is the one all the others are measured by. It pulls itself out of
 the miller's dog, by the mouth, and comes after the hare up a shaft and along a trough, over it and under it; later it comes out
 again, in the fight with the dog. All of that plays as it should. But it is drawn by a program: flat black, and arms like pipes.
-**This job is yours all the way: what it looks like, how it moves, how many pictures it takes.** Branch: `codex/the-one-in-the-dog`.
+**This job is yours all the way: what it looks like, how it moves, how many pictures it takes.** Branch: `codex/what-it-leaves`.
 
 **What it is.** What it says under "those who are out there" further down holds for this one more than for any of them, and the ones you have
 painted are its relatives: `folded`, `turned` and the plates are right. This is the worst of them. It has been folded up inside a dog. It is starved
@@ -23,18 +23,19 @@ and long, wet from where it has been, and it has more arms than it knows what to
 that is the frightening part, until it opens down the middle and there are teeth along both edges, and nothing behind them. From twenty tiles away it has to be seen
 at once what it is and which way it is looking. It is never funny, and not a spider: it is somebody.
 
-- [ ] `husk-body`: shoulders, ribs, next to no waist, and what it trails behind it. `go` runs, `low` is flat along the ground, `high` is
+- [x] `husk-body`: shoulders, ribs, next to no waist, and what it trails behind it. `go` runs, `low` is flat along the ground, `high` is
       drawn up and about to come down, `limp` falls. More pictures of `go` would do the most of anything here
-- [ ] `husk-head`: `shut`, `split` in three steps, `scream`. It is seen large, in the middle of the screen, when it screams
-- [ ] `husk-upper`, `husk-lower`, and `husk-far-upper`, `husk-far-lower` for the four arms behind: skin over bone, elbows, something loose that hangs.
+- [x] `husk-head`: `shut`, `split` in three steps, `scream`. It is seen large, in the middle of the screen, when it screams
+- [x] `husk-upper`, `husk-lower`, and `husk-far-upper`, `husk-far-lower` for the four arms behind: skin over bone, elbows, something loose that hangs.
       They are turned every way there is, so the light on them cannot come from one side
-- [ ] `husk-hand`: `plant` on the ground by its fingertips, `reach`, and `grip`. Two or three of each, if it makes them alive
-- [ ] `dog-torn`: the dog while it comes up: `gag`, and `wide`, its head thrown back and its jaws further apart than they go. It is horrible for
+- [x] `husk-hand`: `plant` on the ground by its fingertips, `reach`, and `grip`. Two or three of each, if it makes them alive
+- [x] `dog-torn`: the dog while it comes up: `gag`, and `wide`, its head thrown back and its jaws further apart than they go. It is horrible for
       the dog too, and it is to be felt for. It has to be the same dog as `dog`, to the pixel where the feet are
 
-Then stop, push, and show pictures of it coming out of the dog, screaming, and next to the hare in the shaft. That is where it is decided
-whether the rest is to follow it:
+**It is right, and the rest is to follow it.** The face that is shut is the best of it. Next, in this order:
 
+- [ ] `husk-hand`, `reach` only: it is a fist, and it is the first that is seen of it, straight up out of the dog's mouth with nothing behind it but sky.
+      Open, every finger apart and too long, feeling for something. 36×28 may be too little for that: all of `husk-hand` may be 52×40 instead, with the fingertips and the wrist of each where they are now from the middle of the bottom edge
 - [ ] `husk-strand`, the threads it hangs by while it comes out; `husk-stain`, the boards when it is about to come up through them
 - [ ] `husk-closing-left` and `-right`: the dark that comes in from the side it is on, when it is close. Soft, and alive at the edge
 - [ ] `black-hand` and `black-tracks`: the marks it has left all the way from the Bell Wood to the dog. They have to be marks of *that*
@@ -58,7 +59,7 @@ The rules:
 
 - A picture is a strip in `art/pictures/NAME.png`. How many there are of each, and how fast they go, are in `SHEETS` and `PACE` in
   `tools/husk.py`, and `BLACK` in `tools/forgotten.py` has the marks. **Both can be changed.** The names of what it does stay, since `chase.decay` asks for them.
-- Larger pictures are fine for the body and the head, if the joints are where they were from the middle, and the sizes in `what_was_in_it` in `tools/areas.py` go with them. It is there too that each thing it does gets its pictures: the hand has one for each now.
+- Larger pictures are fine for the body and the head, if the joints are where they were from the middle, and the sizes in `what_was_in_it` in `tools/areas.py` go with them.
   No sheet over 2048 either way.
 - What can be hit, and what hurts, is in the scripts and stays as it is. So does the way it moves: that is Claude's, in `assets/scripts/chase.decay`. If something
   about it is in the way of a better picture, say so.

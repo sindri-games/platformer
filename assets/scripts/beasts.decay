@@ -120,13 +120,13 @@ script Bear {
     }
 
     fn rears() {
-        Audio.play("audio/indrawn.wav", 0.5);
+        Audio.play("audio/worn-breath.wav", 0.65);
         begin("rear");
     }
 
     fn roars() {
-        Audio.play("audio/rush.wav", 0.6);
-        Audio.play("audio/hollow.wav", 0.6);
+        Audio.play("audio/rush.wav", 0.35);
+        Audio.play("audio/worn-roar.wav", 0.75);
         begin("roar");
     }
 
@@ -158,7 +158,7 @@ script Bear {
         this.sprite.shader_params.x = this.theirs;
         if this.cold <= 0.0 {
             Save.set_flag(this.key, true);
-            Audio.play("audio/known.wav", 0.6);
+            is_remembered(0.6);
             Effects.emit(this.entity, 80.0);
             Run.shake = max(Run.shake, 0.6);
             Stray.on(World.find(this.stray)).is_out(this.transform.position.x, this.home.y, -sign(Run.x - this.transform.position.x + 0.01));
@@ -167,7 +167,7 @@ script Bear {
         }
         if !this.opened && this.cold <= BEAR_COLD * 0.5 {
             this.opened = true;
-            Audio.play("audio/shatter.wav", 0.4);
+            Audio.play("audio/opens.wav", 0.8);
             Effects.emit(this.entity, 70.0);
             this.taken = 1.0;
             begin("reel");
@@ -320,7 +320,8 @@ script Fox {
         this.transform.position.x = clamp(this.transform.position.x - this.way * 1.5, this.left, this.right);
         this.transform.scale.x = this.way;
         this.struck = false;
-        Audio.play("audio/whump.wav", 0.6);
+        Audio.play("audio/whump.wav", 0.5);
+        Audio.play("audio/worn-yap.wav", 0.45);
         Run.shake = max(Run.shake, 0.3);
         Effects.emit(this.entity, 40.0);
         begin("burst");
@@ -348,13 +349,14 @@ script Fox {
         this.sprite.shader_params.x = this.theirs;
         if this.cold <= 0.0 {
             Save.set_flag(this.key, true);
-            Audio.play("audio/known.wav", 0.5);
+            is_remembered(0.5);
             Effects.emit(this.entity, 50.0);
             Run.shake = max(Run.shake, 0.4);
             Stray.on(World.find(this.stray)).is_out(x, this.home.y, -sign(Run.x - x + 0.01));
             is_let_go();
             return;
         }
+        it_stings();
         if this.doing == "tail" { comes_up(); this.struck = true; }
     }
 

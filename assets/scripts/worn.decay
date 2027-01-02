@@ -75,12 +75,13 @@ script Stag {
             if t > 0.5 && there() {
                 faces();
                 Audio.play("audio/scrape.wav", 0.5);
+                Audio.play("audio/worn-breath.wav", 0.4);
                 begin("scrape");
             }
         } else if this.doing == "scrape" {
             if t < 0.5 { faces(); }
             if t >= 0.8 {
-                Audio.play("audio/rush.wav", 0.4);
+                Audio.play("audio/worn-bellow.wav", 0.55);
                 this.vx = 0.0;
                 begin("charge");
             }
@@ -97,7 +98,7 @@ script Stag {
         } else if this.doing == "stuck" {
             if this.opened && t >= 0.95 && t - dt < 0.95 {
                 // It cannot turn round, but what is on its back can.
-                Audio.play("audio/whump.wav", 0.45);
+                Audio.play("audio/lashes.wav", 0.6);
                 Run.shake = max(Run.shake, 0.25);
             }
             if t >= 2.0 {
@@ -142,7 +143,7 @@ script Stag {
         this.sprite.shader_params.x = this.theirs;
         if this.cold <= 0.0 {
             Save.set_flag(this.key, true);
-            Audio.play("audio/known.wav", 0.6);
+            is_remembered(0.6);
             Effects.emit(this.entity, 70.0);
             Run.shake = max(Run.shake, 0.5);
             Stray.on(World.find(this.stray)).is_out(x, this.home.y, -sign(Run.x - x + 0.01));
@@ -151,10 +152,12 @@ script Stag {
         }
         if !this.opened && this.cold <= STAG_COLD * 0.5 {
             this.opened = true;
-            Audio.play("audio/shatter.wav", 0.35);
+            Audio.play("audio/opens.wav", 0.75);
             Effects.emit(this.entity, 60.0);
             begin("reel");
+            return;
         }
+        it_stings();
     }
 
     fn is_let_go() {
@@ -271,8 +274,8 @@ script Crow {
             circles(dt, all.left, all.right);
             if t > 0.3 { this.turned = false; }
             if !all.up { begin("settles", "fly"); } else if all.turn == this.k && all.rest > 1.5 && t > 0.8 {
-                Audio.play("audio/shatter.wav", 0.14);
-                Audio.play("audio/caw.wav", 0.5);
+                Audio.play("audio/cricks.wav", 0.45);
+                Audio.play("audio/worn-caw.wav", 0.55);
                 Effects.emit(this.entity, 10.0);
                 this.turned = true;
                 begin("aims", "fly");
@@ -316,7 +319,7 @@ script Crow {
     }
 
     fn dives() {
-        Audio.play("audio/swoop.wav", 0.4);
+        Audio.play("audio/drops.wav", 0.5);
         this.from = Vec2(this.transform.position.x, this.transform.position.y);
         this.to = Vec2(Run.x, Run.y - 0.5);
         faces(Run.x);
@@ -333,6 +336,7 @@ script Crow {
         thawed_by(how, 2.0, x, y);
         Effects.emit(this.entity, 20.0);
         Audio.play("audio/wings.wav", 0.4);
+        it_stings();
         this.transform.scale.x = -sign(Run.x - x + 0.01);
         Crows.on(World.find(this.of)).passes();
         begin("goes", "fly");

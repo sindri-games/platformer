@@ -50,6 +50,15 @@ What came out of the miller's dog is the measure for the others. Its sounds are 
 - **The great scream is kept for once.** After that it is short, or it is going away.
 - **Then nothing.** When it is over the music stops, and there is time to hear how far down it was.
 
+The others are made by `tools/forgotten_sounds.py`, out of the same things, and smaller: they are close by, and there is no hill behind them.
+
+- **Each has one sound nobody else has**, and that is the one that tells of what it is about to do: the folded one is all joints, the shreds are dry,
+  the swollen one gags, the stilts creak like a house, the mouths call. It is exactly as long as there is to get away.
+- **They are heard before they are met.** The ooze, the crawler and the swollen one are louder the nearer they are (`is_heard`).
+- **It hurts to be warmed.** All of them say so when they are hit (`it_stings`), and when the last of it is out it drains away (`is_remembered`).
+- **Whoever they have got into says what it always said**, and somebody in there says it too, lower and a little late. Let go of, it has its own voice back.
+- The one like you makes the sounds the hare made, a while ago, from in under something.
+
 ## 12 of themselves
 
 | | What it looks like | What it does |
