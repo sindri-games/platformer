@@ -457,7 +457,7 @@ def what_was_in_it(level, steps):
                 thing(f"husk-hand-{i}", {**sprite("husk-hand.png#plant-0", 2.25, 1.75, over, oy=0.875 - PX), **clips("plant", **fingers)}, x, away)]
     out += [thing(f"husk-strand-{i}", sprite("husk-strand.png", 3, 0.5, 6), x, away) for i in range(4)]
     out += [thing(f"husk-stain-{i}", {**sprite("husk-stain.png#boil-0", 4, 1.125, 7, oy=0.5), **clips("boil", boil=([f"boil-{k}" for k in range(6)], husk.PACE["boil"])), **flecks("speck-puff", max=80, direction=90, spread=70, speed=6, lifetime=0.6, shape="box", shape_size=[1.2, 0.2], gravity=[0, -16], size=0.26, size_end=0.1, colors=INK_DROPS)}, x, away) for i in range(2)]
-    out.append(thing("dog-torn", {**sprite("dog-torn.png#gag-0", 6, 5, 5, oy=2.5 - PX), **clips("gag-0", **{name: ([name], 1) for name in husk.names("dog-torn")})}, x, away))
+    out += [thing(torn, {**sprite(f"{torn}.png#gag-0", 6, 5, 5, oy=2.5 - PX), **clips("gag-0", **{name: ([name], 1) for name in husk.names("dog-torn")})}, x, away) for torn in ("dog-torn", husk.WARM)]
     out.append(thing("dog-drool", flecks("speck-puff", max=80, direction=90, spread=130, speed=4, lifetime=0.7, gravity=[0, -14], size=0.24, size_end=0.08, colors=INK_DROPS), x, away))
     return out + [picture(f"husk-closing-{side}", f"husk-closing-{side}", 1.2, 2.02, anchor=side, layer=58, tint=[1, 1, 1, 0]) for side in ("left", "right")]
 

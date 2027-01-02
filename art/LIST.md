@@ -119,6 +119,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | digger | 96×80 | 6 × 1: out-0 to 1, burst, daze, sits-0 to 1 | frames | Buried Wood | **by hand**  |
 | dog | 64×48 | 24 × 3: 72 of them, named in assets/textures | frames | Icebound Mill, The Last Hearth, Hearthwick, the last-night page | **by hand**  |
 | dog-torn | 96×80 | 5 × 1: gag-0 to 1, wide-0 to 2 | frames | Icebound Mill | **by hand**  |
+| dog-torn-warm | 96×80 | 5 × 1: gag-0 to 1, wide-0 to 2 | frames | Icebound Mill |  |
 | drop | 12×40 | 3 × 1: swell-0, fall-0, stand-0 | frames | Long Drip, Lamp Road, The Harbour | **by hand**  |
 | embers | 56×24 | 7 × 1: cold, lit-0 to 2, blue-0 to 2 | frames | Cold Works | **by hand**  |
 | eye-lids | 96×64 | 6 × 1: lid-0 to 5 | size | The Crossing, The Last Hearth, The Long Watch, Still Water, the ending page, the ending-all page, the ending-some page | six frames, from shut to open, of the left one: the other is it turned round |

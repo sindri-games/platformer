@@ -30,6 +30,8 @@ state Yard {
     var has_it: bool = false;
     var bit: bool = false;
     var swallowed: bool = false;
+    // How much of the dog is its own again, with nothing in there that takes the warmth out of it.
+    var mine: number = 0.0;
     // Where the dog is meanwhile, and which way.
     var dog_x: number = 0.0;
     var dog_way: number = -1.0;
