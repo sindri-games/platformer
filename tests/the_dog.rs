@@ -457,10 +457,13 @@ fn the_dog_breaks_its_chain_to_get_it_off_the_hare() {
     let mut run = come_to_the_yard(19.0, 6.0);
     until_it_is_out(&mut run);
     assert!((yard(&run, "part") - 1.0).abs() < 0.1 && yard(&run, "broken") < 0.5);
+    assert!(yard(&run, "mine") < 0.1);
     while run.board("Opening.since") < 0.0 {
         assert!(!play_part_of_it(&mut run, 1, CAREFUL, 1.0));
         assert!(run.shared("clock") < 150.0, "it never had enough");
     }
+    // Nothing takes the warmth out of it any more, and it has got some back.
+    assert!(yard(&run, "mine") > 0.35, "{}", yard(&run, "mine"));
     // The hare is taken to where the chain does not go; nothing is done to it meanwhile.
     let hurts = run.shared("hurts");
     run.hold(Pad {
@@ -479,6 +482,8 @@ fn the_dog_breaks_its_chain_to_get_it_off_the_hare() {
         assert!(run.board("Opening.since") < 20.0, "it is left to it");
     }
     assert!(held_back && run.flag("dog_loose"));
+    run.advance();
+    assert!(yard(&run, "mine") > 0.9);
     while run.board("Opening.since") > -0.5 {
         run.advance();
         assert!(run.shared("hurts") <= hurts);
@@ -486,6 +491,7 @@ fn the_dog_breaks_its_chain_to_get_it_off_the_hare() {
     // It is down the dog again, and that is nobody's friend.
     assert!(yard(&run, "out") < 0.5 && run.board("Husk.y") < 0.0);
     assert!(dog(&run)[1] > 4.0 && (yard(&run, "part") - 2.0).abs() < 0.1);
+    assert!(yard(&run, "mine") < 0.1);
     assert!(run.shared("rapt") < 0.5);
 }
 

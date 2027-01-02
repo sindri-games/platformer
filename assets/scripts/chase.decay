@@ -1219,7 +1219,8 @@ script CameOut {
 
     // Down the way it came, all of it, and it is not quick enough to be stopped or slow enough to be looked at.
     fn goes_in(t: number) {
-        let torn = World.find("dog-torn");
+        // It has thawed, and it is a while yet before that is seen to.
+        let torn = World.find("dog-torn-warm");
         Yard.torn = true;
         var clip: String = "wide-2";
         if t > 1.5 { clip = "wide-1"; }
@@ -1266,6 +1267,7 @@ script CameOut {
     fn is_gone() {
         Yard.torn = false;
         World.find("dog-torn").transform.position.y = -400.0;
+        World.find("dog-torn-warm").transform.position.y = -400.0;
         puts_stains_by();
         for i in 0..4 { World.find("husk-strand-" + i.fixed(0)).transform.position.y = -400.0; }
         this.yard = false;

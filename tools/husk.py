@@ -289,6 +289,29 @@ SHEETS = {
     "husk-stain": (dict(boil=6), lambda _, k: stain(k)),
     "dog-torn": (dict(gag=2, wide=3), torn),
 }
+WARM = "dog-torn-warm"
+
+
+def warmed(torn, whole):
+    """The dog while that goes back in, which has thawed by then: every colour of it is what the same place on the whole dog is once it is warm.
+
+    `whole` is the sheet of the dog: cold on top, half, and warm at the bottom. What is not the dog's own colour, or next to it, stays."""
+    tall = len(whole) // 3
+    cold, warm = whole[:tall].reshape(-1, 4), whole[2 * tall :].reshape(-1, 4)
+    collar = (warm[:, 1] > warm[:, 0]) & (warm[:, 1] > 80)
+    both = (cold[:, 3] > 0) & (warm[:, 3] > 0) & ~collar
+    becomes = {}
+    for was in np.unique(cold[both][:, :3], axis=0):
+        there, many = np.unique(warm[both & (cold[:, :3] == was).all(axis=1)][:, :3], axis=0, return_counts=True)
+        becomes[tuple(int(c) for c in was)] = there[many.argmax()]
+    out, known = torn.copy(), np.array(list(becomes))
+    for one in np.unique(torn[torn[..., 3] > 0][:, :3], axis=0):
+        far = np.abs(known - one.astype(int)).sum(axis=1)
+        if far.min() < 24:
+            out[(torn[..., :3] == one).all(axis=-1) & (torn[..., 3] > 0), :3] = becomes[tuple(int(c) for c in known[far.argmin()])]
+    return out
+
+
 PACE = {"go": 0.06, "plant": 0.095, "reach": 0.075, "grip": 0.12, "low": 0.1, "high": 0.12, "scream": 0.05, "boil": 0.07}
 
 
@@ -299,6 +322,7 @@ def names(kind):
 def pictures():
     sheets = {kind: (np.concatenate([draw(doing, k) for doing, many in frames.items() for k in range(many)], axis=1), names(kind)) for kind, (frames, draw) in SHEETS.items()}
     alone = {f"husk-{far}{which}": length(f"{far}{which}") for far in ("", "far-") for which in ("upper", "lower")}
+    sheets[WARM] = sheets["dog-torn"]  # coloured last, once whatever is painted has been taken in
     return {**alone, "husk-strand": strand(), "husk-closing-left": closing(), "husk-closing-right": closing()[:, ::-1]}, sheets
 
 

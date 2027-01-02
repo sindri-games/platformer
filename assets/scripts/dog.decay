@@ -109,6 +109,7 @@ script Dog {
         Yard.has_it = false;
         Yard.bit = false;
         Yard.swallowed = false;
+        Yard.mine = 0.0;
     }
 
     fn begin(doing: String) {
@@ -172,6 +173,7 @@ script Dog {
             felt_a_flare();
         }
         act(dt);
+        comes_to_itself(dt);
         // Asleep it is where it lay down, wherever its post is just then.
         if this.doing != "lie" { this.x = clamp(this.x + this.vx * dt, low_end(), high_end()); }
         weather(dt);
@@ -551,6 +553,40 @@ script Dog {
 
     // --- With nothing in it ----------------------------------------------------
 
+    // It was not the winter that made it so cold. What did goes about in the yard now: so it thaws, and by
+    // the time it has to it can break a chain. And when that is in there again, it goes the other way, and is seen to.
+    fn comes_to_itself(dt: number) {
+        let was = stage();
+        if this.doing == "empty" {
+            Yard.mine = min(0.7, Yard.mine + dt * 0.1);
+            if this.since % 1.7 < dt { Effects.emit(World.find("dog-breath"), 3.0); }
+        } else if this.doing == "hears" || this.doing == "goes for it" || this.doing == "held back" {
+            Yard.mine = max(Yard.mine, 0.7);
+        } else if this.doing == "itself" {
+            if this.since > 1.35 { Yard.mine = max(0.0, Yard.mine - dt * 1.0); }
+        } else if this.doing != "at it" && this.doing != "has it" {
+            Yard.mine = 0.0;
+        }
+        let now = stage();
+        if now == was { return; }
+        if this.doing == "itself" {
+            Audio.play("audio/crack.wav", 0.5);
+            Effects.emit(this.entity, 16.0);
+        } else if this.doing != "is had" {
+            Audio.play("audio/thaw.wav", 0.35);
+            Effects.emit(World.find("dog-warmth"), 16.0);
+        }
+    }
+
+    fn stage() -> String {
+        if this.doing == "friend" || (this.doing == "thaw" && this.since >= 1.9) || Yard.mine > 0.9 { return "warm-"; }
+        if Yard.warm >= STORM_AT || Yard.mine > 0.35 { return "half-"; }
+        return "cold-";
+    }
+
+    // Now and then it has its head up, to see whoever it is that is doing all that for it.
+    fn looks_up() -> bool { return Yard.mine > 0.35 && this.since % 4.2 < 2.0; }
+
     fn without_it(t: number, dt: number) {
         if this.doing == "reels" {
             // Away from whoever it is, with its head down; and up it comes.
@@ -563,6 +599,7 @@ script Dog {
             Yard.calls = true;
             begin("empty");
         } else if this.doing == "empty" {
+            if looks_up() { face_the_hare(); }
             if Yard.has_it {
                 Yard.has_it = false;
                 begin("hears");
@@ -638,6 +675,7 @@ script Dog {
         Run.shake = max(Run.shake, 1.0);
         Yard.broken = true;
         Yard.part = 2.0;
+        Yard.mine = 1.0;
         Save.set_flag("dog_loose", true);
         Post.on(World.find("dog-post")).snapped();
         this.from_x = this.x;
@@ -683,6 +721,7 @@ script Dog {
             return "stand";
         }
         if this.doing == "is had" { return "rear"; }
+        if looks_up() { return "look"; }
         return "dazed";
     }
 
@@ -1035,7 +1074,7 @@ script Dog {
             Yard.hold_x = this.x + this.facing * 0.3;
             Yard.hold_y = this.floor_y + this.up + COLLAR;
         }
-        let warmth = Yard.warm / WARM_THROUGH;
+        let warmth = max(Yard.warm / WARM_THROUGH, Yard.mine * 0.9);
         this.sprite.color_offset = struck_white(this.glow);
         this.light2d.intensity = 0.4 + warmth * 1.1 + this.glow * 1.6;
         if is_breaking() { this.light2d.intensity = 1.1; }
@@ -1052,10 +1091,7 @@ script Dog {
         eyes.sprite.tint.a = this.eyes * max(Yard.storm, only_now());
         eyes.light2d.intensity = this.eyes * max(Yard.storm, only_now()) * 0.9;
         Yard.stance = stance();
-        var stage: String = "cold-";
-        if Yard.warm >= STORM_AT { stage = "half-"; }
-        if this.doing == "friend" || (this.doing == "thaw" && this.since >= 1.9) { stage = "warm-"; }
-        Animation.play(this.entity, stage + pose());
+        Animation.play(this.entity, stage() + pose());
     }
 
     fn stance() -> number {

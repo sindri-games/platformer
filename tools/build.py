@@ -121,6 +121,7 @@ def make(only=None):
     taken = hand.take(pictures, sheets, grids, documents, BORDERS, partly=only is not None)
     if "cinder" in taken and "hud-cinder" not in taken:
         pictures["hud-cinder"] = pictures["cinder"][:, : pictures["cinder"].shape[1] // grids["cinder"][0]]
+    pictures[husk.WARM] = husk.warmed(pictures["dog-torn"], pictures["dog"])
     if wide := [f"{name} is {w}x{h}, and nothing may be over {hand.MOST} either way" for name, (h, w) in ((n, i.shape[:2]) for n, i in pictures.items()) if max(h, w) > hand.MOST]:
         sys.exit("\n".join(wide))
     words = {}

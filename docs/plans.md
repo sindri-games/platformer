@@ -60,6 +60,9 @@ is to be fought in [enemies.md](enemies.md). Take a thing out of here once it is
   only want to be where the light is. It is never said.
 - Where one of them has been there is black left, and nothing has black on it for no reason.
 - What was in the dog went from one warm thing to the next, and they had all been put out, and the dog was the last. It is never said.
+- They are cold, and it is the warmth they want. They get into whoever has some left, and take it from inside. So it leaves a dog that is
+  nearly out, for a hare that is on fire: it is not angry, and it is not defending anything. But that much fire hurts.
+- So while it is out, the dog thaws, and nothing else is doing it. It goes cold again as soon as that is back in there.
 - The lamplighter and the ringer are each "he".
 
 ## Next
