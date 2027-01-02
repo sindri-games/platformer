@@ -133,7 +133,7 @@ jobs:
           save-if: ${{ matrix.part == 'rest' }}
       - name: Install Linux build dependencies
         run: |
-          sudo apt-get update
+          sudo apt-get update || true  # a list that is down and not needed is not to stop it: the next line says if anything is missing
           sudo apt-get install -y libasound2-dev libudev-dev pkg-config
       # Runs the tests of every file at once, not a file after another.
       - uses: taiki-e/install-action@v2
@@ -175,7 +175,7 @@ jobs:
       - name: Build it
         if: steps.kept.outputs.cache-hit != 'true'
         run: |
-          sudo apt-get update
+          sudo apt-get update || true  # a list that is down and not needed is not to stop it: the next line says if anything is missing
           sudo apt-get install -y libasound2-dev libudev-dev pkg-config
           cargo clippy --all-targets
           cargo test --no-run
@@ -238,7 +238,7 @@ jobs:
           mkdir -p ../made
           case "${{ matrix.part }}" in
             tools)
-              sudo apt-get update
+              sudo apt-get update || true  # a list that is down and not needed is not to stop it: the next line says if anything is missing
               sudo apt-get install -y libasound2-dev libudev-dev pkg-config
               cargo build -p sindri-cli -p decay-lsp -p sindri-export --bin sindri --bin decay-lsp --bin sindri-export
               cp target/debug/{sindri,decay-lsp,sindri-export} ../made/ ;;
@@ -276,7 +276,7 @@ jobs:
           path: tools
       - name: Install what the tools need
         run: |
-          sudo apt-get update
+          sudo apt-get update || true  # a list that is down and not needed is not to stop it: the next line says if anything is missing
           sudo apt-get install -y libasound2-dev libudev-dev libvulkan1 mesa-vulkan-drivers
           chmod +x tools/*
           echo "$PWD/tools" >>"$GITHUB_PATH"
@@ -390,7 +390,7 @@ jobs:
         working-directory: sindri-engine
         run: |
           if [[ "$RUNNER_OS" == Linux ]]; then
-            sudo apt-get update
+            sudo apt-get update || true  # a list that is down and not needed is not to stop it: the next line says if anything is missing
             sudo apt-get install -y libasound2-dev libudev-dev pkg-config
           fi
           cargo build --release --target "$TARGET" -p sindri-player
@@ -424,7 +424,7 @@ jobs:
           path: players
       - name: Put them together
         run: |
-          sudo apt-get update
+          sudo apt-get update || true  # a list that is down and not needed is not to stop it: the next line says if anything is missing
           sudo apt-get install -y libasound2-dev libudev-dev
           # An artifact forgets that a file is a program.
           chmod +x tools/* players/player-linux/sindri-player
@@ -467,7 +467,7 @@ jobs:
       - name: What a desktop has and this machine has not
         if: runner.os == 'Linux'
         run: |
-          sudo apt-get update
+          sudo apt-get update || true  # a list that is down and not needed is not to stop it: the next line says if anything is missing
           sudo apt-get install -y xvfb mesa-vulkan-drivers libvulkan1 libxkbcommon-x11-0 libxcursor1 libxi6 libxrandr2 libasound2t64 libudev1
       - name: Start it
         run: python tools/starts.py "zips/Tinderfoot-${{ matrix.system }}.zip"

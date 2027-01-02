@@ -13,7 +13,19 @@ for as long as there is time. Then say which ones are painted.
 time, and they are run again anyway when it is taken in. Keep to the sizes here; if something does not fit,
 you are told. Where a command is given to see it in the game, that is for when you cannot do without, and not for each picture.
 
-## To do: who rings the school bell
+## To do: nine rooms under the ground
+
+Nine rooms have been dug since the last time, and are drawn by a program until they are painted. The rules are under "Done: the rooms", and each
+has its lines further down, in the list of its own place. Branch: `codex/winter-way`. The first group is one way from end to end, so paint it in
+this order, as what one sees of it goes on from one to the next:
+
+1. The children's winter way to school: `bells-roots`, `bells-line`, `school-lumps`, `school-loops`, `wick-steps`.
+2. The old way to the coal: `frost-heel`, `works-props`, `works-cages`, `works-weigh`.
+
+A back and a front for each, in `art/rooms/`. What they look like now, and where they are solid, is in `assets/textures/room-NAME-back.png` and
+`-front.png`: start from copies of those.
+
+## Done: who rings the school bell
 
 For two parts of the fight in the schoolhouse it is a bell, and it gives the orders. Then it stops in the middle of a stroke. What everybody took for its
 clapper lets itself down out of it on a long neck, slowly, and turns round, and it has a face. It has hung in there by its feet all along, and rung it with its head.
@@ -27,12 +39,12 @@ what it drips, its arms when it does not use them. It is patient, and it listens
 The moment that matters most is when the iron ball turns round. Until then nobody is to guess it, and after that nobody is to be able to see it as a clapper again.
 So the ball and the back of its head are the same shape.
 
-- [ ] `clapper`: its head, ten of them. `ball` is a clapper, cold iron, and nothing else, and belongs with the bell. `turn` in two: what is iron comes round the one side, and white the
+- [x] `clapper`: its head, ten of them. `ball` is a clapper, cold iron, and nothing else, and belongs with the bell. `turn` in two: what is iron comes round the one side, and white the
       other. `shut`: smooth, white and round, and its face is upside down, since it hangs by its feet. It listens. `open` in three: round, as the mouth of a bell is from under it, with teeth all
       the way round. `scream` in three, which go round and round: as far open as there is face
-- [ ] `clapper-knuckle`: one joint of its neck. Seven are laid one over the other, and drawn out long when it has far to go, so each has to go into the next
-- [ ] `clapper-upper`, `clapper-lower`: its arms, much too long, and with one joint too many in them
-- [ ] `school-bell`, four of them: `tied`, with her red scarf round the clapper; `cold`; `warm`, gold, and only a bell; and `empty`, as `cold`, but with nobody in it and nothing under
+- [x] `clapper-knuckle`: one joint of its neck. Seven are laid one over the other, and drawn out long when it has far to go, so each has to go into the next
+- [x] `clapper-upper`, `clapper-lower`: its arms, much too long, and with one joint too many in them
+- [x] `school-bell`, four of them: `tied`, with her red scarf round the clapper; `cold`; `warm`, gold, and only a bell; and `empty`, as `cold`, but with nobody in it and nothing under
       it. It is old, as big as two children, and had to be heard from the last house. A child has cut a mountain in it, low down, where a child could reach
 
 What has to fit, in pixels:

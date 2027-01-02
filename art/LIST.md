@@ -110,7 +110,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | bulge | 48×72 | 7 × 1: hang-0 to 3, swell-0 to 1, fall-0 | frames | Hearthwick | **by hand**  |
 | cat | 30×22 | 6 × 1: wash-0 to 1, creep-0 to 1, crouch-0, pounce-0 | frames | Hearthwick | **by hand**  |
 | cinder | 12×14 | 6 × 1: burn-0 to 5 | frames | First Frost, The Crossing, Glass Hollow, Long Drip, 13 more | **by hand**  |
-| clapper | 48×48 | 10 × 1: ball-0, turn-0 to 1, shut-0, open-0 to 2, scream-0 to 2 | frames | Schoolhouse |  |
+| clapper | 48×48 | 10 × 1: ball-0, turn-0 to 1, shut-0, open-0 to 2, scream-0 to 2 | frames | Schoolhouse | **by hand**  |
 | coal | 20×20 | 4 × 1: burn-0 to 3 | frames | Glass Hollow, Long Drip, The Last Hearth, Lamp Road, 1 more | **by hand**  |
 | coal-pile | 60×32 | 3 × 1: dead, lit-0 to 1 | frames | Cold Works | **by hand**  |
 | cold-hare | 32×32 | 23 × 1: idle-0 to 3, run-0 to 7, jump, hang, fall, land, dash, cling, proud, puff, doze-0 to 1, flare | size | every area | **by hand** the hare, when it has gone out: pose for pose the same |
@@ -174,7 +174,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | pike | 28×52 | 3 × 1: swim-0 to 1, leap-0 | frames | Still Water | **by hand**  |
 | quilt | 128×96 | 14 × 6: 84 of them, named in assets/textures | frames | The Last Hearth, Undercroft | **by hand**  |
 | school-arm | 24×84 | 6 × 1: 0, 1, 2, 3, 4, 5 | frames | Schoolhouse |  |
-| school-bell | 56×64 | 4 × 1: tied, cold, warm, empty | frames | Schoolhouse |  |
+| school-bell | 56×64 | 4 × 1: tied, cold, warm, empty | frames | Schoolhouse | **by hand**  |
 | school-board | 96×64 | 7 × 1: plain, one, two, three, both, four, home | frames | Schoolhouse |  |
 | school-coat | 48×44 | 14 × 6: 84 of them, named in assets/textures | frames | Schoolhouse |  |
 | school-hung | 20×30 | 6 × 1: 0, 1, 2, 3, 4, 5 | frames | Schoolhouse |  |
@@ -433,9 +433,9 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | bridge-knot | 32×32 | 1 | frames | The Gorge | **by hand**  |
 | bridge-knot-ropes | 160×288 | 1 | frames | The Gorge | **by hand**  |
 | chain-link | 12×7 | 1 | frames | Icebound Mill | **by hand**  |
-| clapper-knuckle | 18×16 | 1 | frames | Schoolhouse |  |
-| clapper-lower | 110×14 | 1 | frames | Schoolhouse |  |
-| clapper-upper | 100×16 | 1 | frames | Schoolhouse |  |
+| clapper-knuckle | 18×16 | 1 | frames | Schoolhouse | **by hand**  |
+| clapper-lower | 110×14 | 1 | frames | Schoolhouse | **by hand**  |
+| clapper-upper | 100×16 | 1 | frames | Schoolhouse | **by hand**  |
 | cloud | 704×224 | 1 | size | The Long Watch, Where It Lay |  |
 | crack-crack-2x3 | 32×48 | 1 | frames | First Frost | **by hand**  |
 | crack-flue-2x7 | 32×112 | 1 | frames | Hearthwick | **by hand**  |
