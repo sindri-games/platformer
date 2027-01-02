@@ -312,7 +312,7 @@ def miller(there):
     up, down = there["awake-look-up"].copy(), there["awake-watcher"].copy()
     up[:23], down[:31] = 0, 0
     up[:23], down[8:31] = head[:23], head[:23]
-    return {"miller-dark": np.hstack(left), "awake-miller": np.hstack([up, down])}
+    return {"miller-dark": np.hstack(left), "awake-miller": np.hstack([up] + [down] * MILLER["awake-miller"]["kneel"])}
 
 
 def warmed(torn, whole):
@@ -335,9 +335,9 @@ def warmed(torn, whole):
     return out
 
 
-PACE = {"go": 0.06, "plant": 0.095, "reach": 0.075, "grip": 0.12, "low": 0.1, "high": 0.12, "scream": 0.05, "boil": 0.07, "rises": 0.25, "shakes": 0.34, "shrinks": 0.2, "stand": 0.5, "kneel": 0.5}
+PACE = {"go": 0.06, "plant": 0.095, "reach": 0.075, "grip": 0.12, "low": 0.1, "high": 0.12, "scream": 0.05, "boil": 0.07, "rises": 0.25, "shakes": 0.34, "shrinks": 0.2, "stand": 0.5, "kneel": 0.31}
 # Who it was, at the end of it: what is left of him when he comes out, and himself. `miller` has who stands in for him.
-MILLER = {"miller-dark": dict(rises=4, shakes=3, shrinks=2), "awake-miller": dict(stand=1, kneel=1)}
+MILLER = {"miller-dark": dict(rises=4, shakes=3, shrinks=2), "awake-miller": dict(stand=1, kneel=4)}
 SMALL = 48, 53  # one of him, as long as he is black
 
 
