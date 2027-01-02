@@ -60,24 +60,17 @@ fn it_goes_over_for_whoever_walks_into_it_as_well() {
 }
 
 #[test]
-fn the_lid_is_on_the_well_until_the_mountain_has_walked() {
-    for woken in [false, true] {
-        let mut run = there(
-            "wick",
-            174.0,
-            36.0,
-            Found {
-                dash: true,
-                ..flare()
-            },
-        );
+fn the_dash_opens_the_well_whether_the_mountain_has_walked_or_not() {
+    for (dash, woken) in [(false, true), (true, false), (true, true)] {
+        let mut run = there("wick", 174.0, 34.0, Found { dash, ..flare() });
         run.saved_before(&[("woken", SaveValue::Flag(woken))]);
-        run.wait(1.5);
-        let body = run
-            .find("door-6")
-            .map(|door| run.position(door)[1])
-            .expect("the lid");
-        assert_eq!(body > 0.0, !woken);
-        assert!(run.hare()[1] > if woken { 32.5 } else { 33.9 });
+        run.wait(0.5);
+        run.hold(Pad {
+            y: -1,
+            dash: true,
+            ..Pad::default()
+        });
+        run.wait(0.4);
+        assert_eq!(run.hare()[1] < 32.0, dash, "{:?}", run.hare());
     }
 }

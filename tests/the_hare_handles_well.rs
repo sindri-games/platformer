@@ -3,7 +3,6 @@
 //!
 //! Most of it is tried in First Frost, in the yard of the house, by tiles 98 to 105.
 
-use sindri_core::SaveValue;
 use tinderfoot::Run;
 use tinderfoot::sim::{Found, Pad};
 

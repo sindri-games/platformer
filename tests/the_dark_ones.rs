@@ -516,7 +516,7 @@ fn none_of_them_is_about_before_the_one_in_the_dog() {
         ("still", 146.0, 4.0, "stag", Some("heap")),
         ("undercroft", 116.0, 8.0, "crawler", Some("hanger")),
         ("undercroft", 205.0, 31.0, "shreds", None),
-        ("works", 84.0, 4.0, "mouths", Some("hanger")),
+        ("works", 84.0, 4.0, "mouths", None),
         ("works", 96.0, 52.0, "swollen", Some("drop")),
         ("hollow", 100.0, 3.0, "likeyou", None),
     ];

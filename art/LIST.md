@@ -144,7 +144,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | grown-reed | 40×48 | 4 × 1: open-0 to 3 | frames | Buried Wood | **by hand**  |
 | grown-star | 40×48 | 4 × 1: open-0 to 3 | frames | Buried Wood | **by hand**  |
 | hands | 96×60 | 10 × 1: wait-0 to 3, reach-0 to 1, hold-0 to 1, spent-0 to 1 | frames | Cold Works, Undercroft | **by hand**  |
-| hanger | 16×26 | 2 × 1: hang-0, wake-0 | frames | Glass Hollow, Long Drip, Cold Works, Undercroft | **by hand**  |
+| hanger | 16×26 | 2 × 1: hang-0, wake-0 | frames | Glass Hollow, Long Drip, Undercroft | **by hand**  |
 | harbour-lamp | 64×64 | 5 × 1: cold, warm-0 to 3 | frames | The Harbour | **by hand**  |
 | hare | 32×32 | 23 × 3: 69 of them, named in assets/textures | size | every area | **by hand** the hare: everything about how it moves is timed to it |
 | heap | 30×26 | 6 × 1: heap-0, wake-0 to 1, leap-0, pant-0 to 1 | frames | First Frost, The Crossing, The Last Hearth, Lamp Road, 3 more | **by hand**  |
