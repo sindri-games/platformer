@@ -163,7 +163,8 @@ That dash is only flame: it goes through bars, gratings and stove doors, and
 through anything that would have hurt. It takes a moment to come back, and the
 feet are blue when it has. There are places nothing else gets into.
 
-One night they come. It is at the fourth of the great hearths, whichever that is:
+One night they come. It is at the fourth of the great hearths, whichever that is, or at the
+first one after what was in the dog has been seen, if that is later:
 everybody who used to live here, out of the dark, to stand round the fire. They
 have never had faces, and now they have, and they are looking at the hare. Then
 one of them says hush, and they blow it out, all of them, as they did once before.
@@ -295,8 +296,15 @@ Ice has closed the hole it made. Whoever comes in drops down onto it, and it bea
 all the bells do; but then it goes over, and there is what it kept. There is no way out of
 there but the new one. After that there is a brook, a little too wide to jump.
 
+With the dash there is a choice. Hearthwick's well is frozen over, and a dash goes through that:
+so it is on over the lake, or down to the Undercroft, and the claws, and everything below.
+None of the black ones is down there yet for whoever goes that way first; there are icicles and
+drops where they will be. At the mill there is a lid on the chimney of the Cold Works, with
+stones on, so that nobody would fall in, and nobody comes up by it either. What came out of the dog goes
+down through it when the boards give way, and after that it is open.
+
 What the dash would open too soon is shut for a reason, and the mountain opens it: when it
-gets up and walks, the lid on Hearthwick's well falls in, and the gate of the miller's yard
+gets up and walks, the gate of the miller's yard
 gives way. What belongs to the way back is about from then on as well: the owls, the cats, the
 crows that are not crows, and the snowman. The ember to throw is in First Frost, under the
 roots.

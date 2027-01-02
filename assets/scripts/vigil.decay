@@ -48,7 +48,8 @@ const AGAIN_FREE_AT: number = 2.3;
 const BURNS_LOW: number = 2.4;
 
 shared fn they_would_come() -> bool {
-    return !Small.asleep && !Save.flag("shushed", false) && !Run.called && great_fires() >= 3.0;
+    // Nobody of theirs is seen before the one in the dog.
+    return Save.flag("met_husk", false) && !Small.asleep && !Save.flag("shushed", false) && !Run.called && great_fires() >= 3.0;
 }
 
 // Which way the hare is thrown: never off the edge of what there is to stand on.

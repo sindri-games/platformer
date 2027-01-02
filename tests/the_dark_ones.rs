@@ -514,6 +514,11 @@ fn none_of_them_is_about_before_the_one_in_the_dog() {
         ("school", 64.0, 46.0, "shreds", None),
         ("wick", 108.0, 29.0, "bulge", Some("heap")),
         ("still", 146.0, 4.0, "stag", Some("heap")),
+        ("undercroft", 116.0, 8.0, "crawler", Some("hanger")),
+        ("undercroft", 205.0, 31.0, "shreds", None),
+        ("works", 84.0, 4.0, "mouths", Some("hanger")),
+        ("works", 96.0, 52.0, "swollen", Some("drop")),
+        ("hollow", 100.0, 3.0, "likeyou", None),
     ];
     for (area, x, floor, who, instead) in places {
         for met in [false, true] {

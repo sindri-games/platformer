@@ -499,7 +499,9 @@ impl Visit {
         }
         // Whoever burns blue saw the mountain get up long ago.
         if self.found.blue || self.found.woken {
-            run.saved_before(&[("woken", SaveValue::Flag(true))]);
+            run.saved_before(
+                &["woken", "met_husk", "escaped_dog"].map(|key| (key, SaveValue::Flag(true))),
+            );
         }
         // And whoever has the great flare has been here with it.
         if self.found.great {

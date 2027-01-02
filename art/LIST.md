@@ -121,7 +121,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | dog | 64×48 | 24 × 3: 72 of them, named in assets/textures | frames | Icebound Mill, The Last Hearth, Hearthwick, the last-night page | **by hand**  |
 | dog-torn | 96×80 | 5 × 1: gag-0 to 1, wide-0 to 2 | frames | Icebound Mill | **by hand**  |
 | dog-torn-warm | 96×80 | 5 × 1: gag-0 to 1, wide-0 to 2 | frames | Icebound Mill |  |
-| drop | 12×40 | 3 × 1: swell-0, fall-0, stand-0 | frames | Long Drip, Lamp Road, The Harbour | **by hand**  |
+| drop | 12×40 | 3 × 1: swell-0, fall-0, stand-0 | frames | Long Drip, Cold Works, Lamp Road, Undercroft, 1 more | **by hand**  |
 | embers | 56×24 | 7 × 1: cold, lit-0 to 2, blue-0 to 2 | frames | Cold Works | **by hand**  |
 | eye-lids | 96×64 | 6 × 1: lid-0 to 5 | size | The Crossing, The Last Hearth, The Long Watch, Still Water, the ending page, the ending-all page, the ending-some page | six frames, from shut to open, of the left one: the other is it turned round |
 | finch | 26×22 | 7 × 1: sit, peck, doze, fly-0 to 3 | frames | The Crossing, Glass Hollow, Long Drip, Icebound Mill, 4 more | **by hand**  |
@@ -144,7 +144,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | grown-reed | 40×48 | 4 × 1: open-0 to 3 | frames | Buried Wood | **by hand**  |
 | grown-star | 40×48 | 4 × 1: open-0 to 3 | frames | Buried Wood | **by hand**  |
 | hands | 96×60 | 10 × 1: wait-0 to 3, reach-0 to 1, hold-0 to 1, spent-0 to 1 | frames | Cold Works, Undercroft | **by hand**  |
-| hanger | 16×26 | 2 × 1: hang-0, wake-0 | frames | Glass Hollow, Long Drip | **by hand**  |
+| hanger | 16×26 | 2 × 1: hang-0, wake-0 | frames | Glass Hollow, Long Drip, Cold Works, Undercroft | **by hand**  |
 | harbour-lamp | 64×64 | 5 × 1: cold, warm-0 to 3 | frames | The Harbour | **by hand**  |
 | hare | 32×32 | 23 × 3: 69 of them, named in assets/textures | size | every area | **by hand** the hare: everything about how it moves is timed to it |
 | heap | 30×26 | 6 × 1: heap-0, wake-0 to 1, leap-0, pant-0 to 1 | frames | First Frost, The Crossing, The Last Hearth, Lamp Road, 3 more | **by hand**  |
@@ -490,7 +490,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | gate-door | 32×48 | 1 | size | First Frost, Cold Works, Icebound Mill, Bell Wood, 6 more | **by hand**  |
 | gate-grate | 80×14 | 1 | frames | Undercroft | **by hand**  |
 | gate-hatch | 32×32 | 1 | size | Cold Works | **by hand**  |
-| gate-lid | 64×24 | 1 | frames | Hearthwick |  |
+| gate-lid | 64×24 | 1 | frames | Icebound Mill |  |
 | gate-stone | 64×136 | 1 | frames | The Crossing | **by hand**  |
 | gauge | 18×18 | 1 | frames | Cold Works, Undercroft | **by hand**  |
 | giant | 640×608 | 1 | frames | Long Drip | **by hand**  |

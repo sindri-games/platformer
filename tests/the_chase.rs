@@ -219,3 +219,31 @@ fn the_fight_down_below_still_starts_tied() {
     assert!((run.board("Yard.part") - 1.0).abs() < 0.01);
     assert!((run.board("Yard.post_x") - 29.5).abs() < 0.01);
 }
+
+#[test]
+fn nobody_comes_up_the_chimney_before_it_has_gone_down_there() {
+    for gone in [false, true] {
+        let found = Found {
+            flare: true,
+            dash: true,
+            claws: true,
+            ..Found::default()
+        };
+        let mut run = Run::open_area("mill", [149.0, 4.43, 0.0, 0.0], found).unwrap();
+        run.saved_before(&[("escaped_dog", Flag(gone))]);
+        run.wait(0.4);
+        let mut highest: f32 = 0.0;
+        for step in 0..40 {
+            run.hold(Pad {
+                y: 1,
+                jump: step < 24,
+                dash: step > 12 && step < 20,
+                ..Pad::default()
+            });
+            run.advance();
+            highest = highest.max(run.hare()[1]);
+        }
+        assert_eq!(highest > 9.0, gone, "{highest}");
+        assert!(gone || highest > 6.5, "it did get up to it: {highest}");
+    }
+}

@@ -216,7 +216,8 @@ pub struct Found {
     pub fires: bool,
     /// Nor is this: the area's household hearths, and what they open to, were lit before.
     pub lit: bool,
-    /// The mountain has got up, and what it shook loose is open.
+    /// The mountain has got up, and what it shook loose is open; and so is what was
+    /// come down through before that, at the mill.
     pub woken: bool,
     /// Nor these: the dog, the quilt, the stoker and the bridge were warmed.
     pub friends: bool,

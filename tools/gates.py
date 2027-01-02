@@ -111,7 +111,7 @@ def bar():
 
 
 def lid():
-    """Over a well: planks the long way, two across them, and what was put on top to hold it."""
+    """Over a chimney: planks the long way, two across them, and what was put on top to hold it."""
     image, iron = blank(64, 24), IRON["cold"]
     for k in range(3):
         rect(image, 0, 8 + k * 5, 64, 5, TIMBER[3 - k])
