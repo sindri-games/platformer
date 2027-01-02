@@ -95,11 +95,11 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | ash-22 | 28×352 | 4 × 1: fall-0 to 3 | frames | Cold Works | **by hand**  |
 | bear | 184×132 | 11 × 2: sleep-0 to 1, walk-0 to 3, rear-0, swipe-0 to 1, roar-0 to 1, reel-0, open-walk-0 to 3, open-rear-0, open-swipe-0 to 1, open-roar-0 to 1, open-reel-0 | frames | The Last Hearth | **by hand**  |
 | belt | 64×10 | 4 × 1: go-0 to 3 | frames | Cold Works | **by hand**  |
-| black-drips | 32×30 | 6 × 1: still-0 to 5 | frames | Lamp Road, Bell Wood, Hearthwick, Schoolhouse |  |
-| black-hand | 36×52 | 7 × 1: still-0 to 5, dry | frames | Icebound Mill, Bell Wood, Hearthwick, Still Water, 1 more |  |
+| black-drips | 32×30 | 6 × 1: still-0 to 5 | frames | Lamp Road, Bell Wood, Hearthwick, Schoolhouse | **by hand**  |
+| black-hand | 36×52 | 7 × 1: still-0 to 5, dry | frames | Icebound Mill, Bell Wood, Hearthwick, Still Water, 1 more | **by hand**  |
 | black-lamp | 24×34 | 6 × 1: still-0 to 5 | frames | Lamp Road |  |
-| black-pool | 48×16 | 6 × 1: still-0 to 5 | frames | Lamp Road, Bell Wood, Schoolhouse |  |
-| black-tracks | 96×15 | 7 × 1: still-0 to 5, dry | frames | Icebound Mill, Hearthwick, Still Water |  |
+| black-pool | 48×16 | 6 × 1: still-0 to 5 | frames | Lamp Road, Bell Wood, Schoolhouse | **by hand**  |
+| black-tracks | 96×15 | 7 × 1: still-0 to 5, dry | frames | Icebound Mill, Hearthwick, Still Water | **by hand**  |
 | blow | 80×80 | 25 × 1: small-0 to 4, big-0 to 4, last-0 to 4, cold-0 to 4, dull-0 to 4 | frames | every area |  |
 | blue-flame | 48×28 | 3 × 1: burn-0 to 2 | frames | every area | **by hand**  |
 | bolt | 16×22 | 2 × 1: dead, lit | frames | Schoolhouse |  |
@@ -124,7 +124,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | eye-lids | 96×64 | 6 × 1: lid-0 to 5 | size | The Crossing, The Last Hearth, The Long Watch, Still Water, the ending page, the ending-all page, the ending-some page | six frames, from shut to open, of the left one: the other is it turned round |
 | finch | 26×22 | 7 × 1: sit, peck, doze, fly-0 to 3 | frames | The Crossing, Glass Hollow, Long Drip, Icebound Mill, 4 more | **by hand**  |
 | flare | 40×40 | 4 × 1: burn-0 to 3 | frames | every area | **by hand**  |
-| flume | 32×24 | 4 × 1: side-0 to 3 | frames | Icebound Mill |  |
+| flume | 32×24 | 4 × 1: side-0 to 3 | frames | Icebound Mill | **by hand**  |
 | folded | 128×112 | 9 × 1: lean-0 to 1, unfold-0 to 2, slash-0 to 1, stuck-0 to 1 | frames | Cold Works, Hearthwick, Schoolhouse, The Core, 1 more | **by hand**  |
 | forgotten | 96×96 | 10 × 1: stand-0 to 2, draw-0 to 1, reach-0 to 1, spent-0 to 1, fall-0 | frames | The Crossing, Glass Hollow, Long Drip, Cold Works, 2 more | **by hand**  |
 | forgotten-arm | 48×192 | 2 × 1: over-0, down-0 | frames | The Crossing, Glass Hollow, Long Drip, Cold Works, 2 more |  |
@@ -150,9 +150,9 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | hill | 48×34 | 9 × 1: lie-0, wake-0 to 1, walk-0 to 3, curl-0 to 1 | frames | Where It Lay | **by hand**  |
 | house-fire | 48×40 | 4 × 1: lit-0 to 3 | frames | Cold Works, Keeper's House, Hearthwick, Undercroft, 1 more | **by hand**  |
 | husk-body | 104×72 | 13 × 1: go-0 to 7, low-0 to 1, high-0 to 1, limp-0 | frames | Icebound Mill | **by hand**  |
-| husk-hand | 36×28 | 9 × 1: plant-0 to 2, reach-0 to 2, grip-0 to 2 | frames | Icebound Mill | **by hand**  |
+| husk-hand | 52×40 | 9 × 1: plant-0 to 2, reach-0 to 2, grip-0 to 2 | frames | Icebound Mill | **by hand**  |
 | husk-head | 64×64 | 7 × 1: shut-0, split-0 to 2, scream-0 to 2 | frames | Icebound Mill | **by hand**  |
-| husk-stain | 64×18 | 6 × 1: boil-0 to 5 | frames | Icebound Mill |  |
+| husk-stain | 64×18 | 6 × 1: boil-0 to 5 | frames | Icebound Mill | **by hand**  |
 | lamp | 112×110 | 2 × 1: dead, lit | frames | Keeper's House, Lamp Road, Hearthwick, The Harbour, 1 more, the ending page, the ending-all page, the ending-some page | **by hand**  |
 | leaf | 80×48 | 4 × 1: shut, stir, half, open | frames | Buried Wood | **by hand**  |
 | likeyou | 32×32 | 13 × 1: idle-0 to 3, run-0 to 7, jump | frames | Glass Hollow | **by hand**  |
@@ -381,8 +381,8 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | gift-spark | 24×24 | 1 | shape | First Frost, Glass Hollow, Long Drip, Cold Works, 4 more, the map page | **by hand**  |
 | heart-empty | 16×16 | 1 | shape | every area | **by hand**  |
 | hud-lantern | 12×16 | 1 | shape | every area | **by hand**  |
-| husk-closing-left | 160×270 | 1 | shape | Icebound Mill |  |
-| husk-closing-right | 160×270 | 1 | shape | Icebound Mill |  |
+| husk-closing-left | 160×270 | 1 | shape | Icebound Mill | **by hand**  |
+| husk-closing-right | 160×270 | 1 | shape | Icebound Mill | **by hand**  |
 | icon-dash | 24×24 | 1 | shape | every area | white: it is tinted |
 | icon-flare | 24×24 | 1 | shape | every area | white: it is tinted |
 | icon-hook | 24×24 | 1 | shape | every area | white: it is tinted |
@@ -479,8 +479,8 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | flume-piece-2 | 32×32 | 1 | frames | Icebound Mill |  |
 | flume-piece-3 | 32×32 | 1 | frames | Icebound Mill |  |
 | flume-piece-4 | 32×32 | 1 | frames | Icebound Mill |  |
-| flume-pole | 176×9 | 1 | frames | Icebound Mill |  |
-| flume-trestle | 48×64 | 1 | frames | Icebound Mill |  |
+| flume-pole | 176×9 | 1 | frames | Icebound Mill | **by hand**  |
+| flume-trestle | 48×64 | 1 | frames | Icebound Mill | **by hand**  |
 | footprint | 12×5 | 1 | frames | Lamp Road |  |
 | frost-run | 28×20 | 1 | frames | Cold Works, Icebound Mill |  |
 | gate-bar | 44×12 | 1 | frames | Hearthwick | **by hand**  |
@@ -532,7 +532,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | husk-far-lower | 64×12 | 1 | frames | Icebound Mill | **by hand**  |
 | husk-far-upper | 56×14 | 1 | frames | Icebound Mill | **by hand**  |
 | husk-lower | 64×12 | 1 | frames | Icebound Mill | **by hand**  |
-| husk-strand | 48×8 | 1 | frames | Icebound Mill |  |
+| husk-strand | 48×8 | 1 | frames | Icebound Mill | **by hand**  |
 | husk-upper | 56×14 | 1 | frames | Icebound Mill | **by hand**  |
 | ice | 32×32 | 1 | size | First Frost, The Crossing, Glass Hollow, Cold Works, 10 more | **by hand**  |
 | keepsake-boot | 24×24 | 1 | shape | Where It Lay | **by hand**  |

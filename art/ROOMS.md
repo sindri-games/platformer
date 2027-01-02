@@ -34,13 +34,13 @@ at once what it is and which way it is looking. It is never funny, and not a spi
 
 **It is right, and the rest is to follow it.** The face that is shut is the best of it. Next, in this order:
 
-- [ ] `husk-hand`, `reach` only: it is a fist, and it is the first that is seen of it, straight up out of the dog's mouth with nothing behind it but sky.
+- [x] `husk-hand`, `reach` only: it is a fist, and it is the first that is seen of it, straight up out of the dog's mouth with nothing behind it but sky.
       Open, every finger apart and too long, feeling for something. 36×28 may be too little for that: all of `husk-hand` may be 52×40 instead, with the fingertips and the wrist of each where they are now from the middle of the bottom edge
-- [ ] `husk-strand`, the threads it hangs by while it comes out; `husk-stain`, the boards when it is about to come up through them
-- [ ] `husk-closing-left` and `-right`: the dark that comes in from the side it is on, when it is close. Soft, and alive at the edge
-- [ ] `black-hand` and `black-tracks`: the marks it has left all the way from the Bell Wood to the dog. They have to be marks of *that*
+- [x] `husk-strand`, the threads it hangs by while it comes out; `husk-stain`, the boards when it is about to come up through them
+- [x] `husk-closing-left` and `-right`: the dark that comes in from the side it is on, when it is close. Soft, and alive at the edge
+- [x] `black-hand` and `black-tracks`: the marks it has left all the way from the Bell Wood to the dog. They have to be marks of *that*
       hand. `still` is wet and runs, `dry` is from long ago. `black-pool` and `black-drips` with them
-- [ ] `flume`, `flume-trestle`, `flume-pole`: the old trough it chases the hare along. Rotten wood, iron bands, ice where the water stood. The four
+- [x] `flume`, `flume-trestle`, `flume-pole`: the old trough it chases the hare along. Rotten wood, iron bands, ice where the water stood. The four
       of `flume` go from whole to all but gone, and the trestles stand one on top of the other
 
 What has to fit, in pixels:
