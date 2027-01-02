@@ -5,7 +5,7 @@ Today's songs are placeholders, made by `tools/story_sounds.py`. A finished trac
 the place of the file named after it, in `assets/audio/`, its name goes into `RECORDED`
 in `story_sounds.py`, so that the placeholder is never written over it, and it gets its ✅ here.
 
-**Done so far:** 9 of 32 (there is no 29), marked ✅ below. The trailer uses 1. The game uses 2 through 7, 14 and 33.
+**Done so far:** 10 of 32 (there is no 29), marked ✅ below. The trailer uses 1. The game uses 2 through 8, 14 and 33.
 3 is to be made again, with a tune of its own; the one there is plays until then.
 
 ## Before the first one
@@ -140,7 +140,7 @@ Replaces `story-wick`. Also Still Water and outside the school.
 
 > Instrumental. An abandoned village at night in snow. An old village dance tune, original and simple, played slowly on a lone out-of-tune upright piano, and breaking off halfway through each phrase, as if somebody has got up and left. Only a thin held violin note goes on through the gaps. Empty rooms, long reverb, wind. Nostalgic, hushed, heartbreaking but simple. No drums, no build-up, no ending. 50 bpm, in three, minor key.
 
-### 8. First Frost
+### 8. First Frost ✅
 Replaces `story-north`. Also the Crossing and Icebound Mill.
 *Its tune:* a walking tune, even steps, with a little lift at the end of every other one.
 
