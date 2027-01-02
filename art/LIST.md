@@ -160,7 +160,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | likeyou | 32×32 | 13 × 1: idle-0 to 3, run-0 to 7, jump | frames | Glass Hollow | **by hand**  |
 | line-basket | 24×28 | 2 × 1: shut, open | frames | Bell Wood, The Long Watch | **by hand**  |
 | look | 11×11 | 5 × 1: glint-0 to 1, up-0 to 1, more | frames | every area |  |
-| map | 16×12 | 16 × 91: 1456 of them, named in assets/textures | size | the map page | one cell of each area to a frame |
+| map | 16×12 | 16 × 95: 1520 of them, named in assets/textures | size | the map page | one cell of each area to a frame |
 | miller-dark | 48×53 | 9 × 1: rises-0 to 3, shakes-0 to 2, shrinks-0 to 1 | frames | Icebound Mill | **by hand**  |
 | mole | 28×20 | 2 × 1: dig-0 to 1 | frames | every area |  |
 | moth | 12×12 | 6 × 1: cold-0 to 2, warm-0 to 2 | frames | Undercroft | **by hand**  |
@@ -235,7 +235,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | prop-broken-jetty | 52×41 | 1 | frames | Lake Bed | **by hand**  |
 | prop-buckets | 64×26 | 1 | frames | Cold Works |  |
 | prop-buckets-bare | 64×26 | 1 | frames | Undercroft | **by hand**  |
-| prop-bundle | 38×20 | 1 | frames | Lamp Road |  |
+| prop-bundle | 38×20 | 1 | frames | Cold Works, Lamp Road |  |
 | prop-cards | 54×46 | 1 | frames | Cold Works | **by hand**  |
 | prop-cart | 74×46 | 1 | frames | First Frost, Glass Hollow, Icebound Mill, Lamp Road, 3 more | **by hand**  |
 | prop-cart-bare | 74×46 | 1 | frames | Where It Lay, Lake Bed | **by hand**  |
@@ -444,7 +444,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | door-head | 16×7 | 1 | frames | First Frost, The Crossing, Glass Hollow, Long Drip, 10 more | **by hand**  |
 | door-lamp | 13×17 | 1 | frames | First Frost, The Crossing, Glass Hollow, Long Drip, 10 more | **by hand**  |
 | door-light | 48×48 | 1 | frames | First Frost, The Crossing, Glass Hollow, Long Drip, 10 more |  |
-| door-light-up | 48×48 | 1 | frames | Cold Works, Icebound Mill, Lamp Road, Bell Wood, 5 more |  |
+| door-light-up | 48×48 | 1 | frames | First Frost, Cold Works, Icebound Mill, Lamp Road, 6 more |  |
 | door-post | 7×16 | 1 | frames | First Frost, The Crossing, Glass Hollow, Long Drip, 10 more | **by hand**  |
 | earth-10-0 | 112×176 | 1 | frames | Bell Wood |  |
 | earth-19-0 | 96×144 | 1 | frames | Buried Wood |  |
@@ -573,7 +573,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | ledge-buried | 48×12 | 1 | size | Buried Wood | **by hand**  |
 | ledge-caves | 48×12 | 1 | size | Glass Hollow, Long Drip, Undercroft, Still Water, 1 more | **by hand**  |
 | ledge-core | 48×12 | 1 | size | The Core | **by hand**  |
-| ledge-frostwood | 48×12 | 1 | size | First Frost, The Crossing, Icebound Mill, Keeper's House, 7 more | **by hand**  |
+| ledge-frostwood | 48×12 | 1 | size | First Frost, The Crossing, Cold Works, Icebound Mill, 8 more | **by hand**  |
 | ledge-harbour | 48×12 | 1 | size | The Harbour |  |
 | ledge-meadow | 48×12 | 1 | size | Where It Lay | **by hand**  |
 | ledge-peak | 48×12 | 1 | size | The Last Hearth | **by hand**  |
@@ -593,7 +593,8 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | loose-end-5 | 20×80 | 1 | frames | The Gorge | **by hand**  |
 | map-hearth | 16×16 | 1 | frames | Hearthwick, the map page | **by hand**  |
 | map-room-1-0 | 18×8 | 1 | frames | the map page |  |
-| map-room-1-1 | 19×8 | 1 | frames | the map page |  |
+| map-room-1-1 | 20×13 | 1 | frames | the map page |  |
+| map-room-1-2 | 19×8 | 1 | frames | the map page |  |
 | map-room-10-0 | 19×10 | 1 | frames | the map page |  |
 | map-room-10-1 | 18×7 | 1 | frames | the map page |  |
 | map-room-10-2 | 19×21 | 1 | frames | the map page |  |
@@ -612,7 +613,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | map-room-13-0 | 26×54 | 1 | frames | the map page |  |
 | map-room-13-1 | 20×10 | 1 | frames | the map page |  |
 | map-room-13-10 | 13×14 | 1 | frames | the map page |  |
-| map-room-13-11 | 39×14 | 1 | frames | the map page |  |
+| map-room-13-11 | 40×14 | 1 | frames | the map page |  |
 | map-room-13-2 | 56×16 | 1 | frames | the map page |  |
 | map-room-13-3 | 16×11 | 1 | frames | the map page |  |
 | map-room-13-4 | 58×17 | 1 | frames | the map page |  |
@@ -633,12 +634,15 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | map-room-4-0 | 16×8 | 1 | frames | the map page |  |
 | map-room-5-0 | 21×8 | 1 | frames | the map page |  |
 | map-room-5-1 | 25×11 | 1 | frames | the map page |  |
+| map-room-5-10 | 39×12 | 1 | frames | the map page |  |
 | map-room-5-2 | 27×12 | 1 | frames | the map page |  |
 | map-room-5-3 | 26×18 | 1 | frames | the map page |  |
 | map-room-5-4 | 37×24 | 1 | frames | the map page |  |
 | map-room-5-5 | 17×9 | 1 | frames | the map page |  |
 | map-room-5-6 | 63×14 | 1 | frames | the map page |  |
 | map-room-5-7 | 24×15 | 1 | frames | the map page |  |
+| map-room-5-8 | 22×13 | 1 | frames | the map page |  |
+| map-room-5-9 | 24×51 | 1 | frames | the map page |  |
 | map-room-6-0 | 15×8 | 1 | frames | the map page |  |
 | map-room-6-1 | 20×7 | 1 | frames | the map page |  |
 | map-room-7-0 | 27×11 | 1 | frames | the map page |  |
@@ -702,6 +706,8 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | room-crossing-soup-front | 336×224 | 1 | frames | The Crossing |  |
 | room-drip-drips-back | 320×192 | 1 | frames | Long Drip |  |
 | room-drip-drips-front | 320×192 | 1 | frames | Long Drip |  |
+| room-frost-heel-back | 384×288 | 1 | frames | First Frost |  |
+| room-frost-heel-front | 384×288 | 1 | frames | First Frost |  |
 | room-frost-turns-back | 352×192 | 1 | frames | First Frost |  |
 | room-frost-turns-front | 352×192 | 1 | frames | First Frost |  |
 | room-frost-underfoot-back | 368×192 | 1 | frames | First Frost |  |
@@ -838,6 +844,8 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | room-wick-weaver-front | 416×224 | 1 | frames | Hearthwick |  |
 | room-works-boots-back | 512×256 | 1 | frames | Cold Works |  |
 | room-works-boots-front | 512×256 | 1 | frames | Cold Works |  |
+| room-works-cages-back | 448×896 | 1 | frames | Cold Works |  |
+| room-works-cages-front | 448×896 | 1 | frames | Cold Works |  |
 | room-works-damper-back | 464×304 | 1 | frames | Cold Works |  |
 | room-works-damper-front | 464×304 | 1 | frames | Cold Works |  |
 | room-works-kept-back | 400×192 | 1 | frames | Cold Works |  |
@@ -848,10 +856,14 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | room-works-pay-front | 336×208 | 1 | frames | Cold Works |  |
 | room-works-pipes-back | 1072×304 | 1 | frames | Cold Works |  |
 | room-works-pipes-front | 1072×304 | 1 | frames | Cold Works |  |
+| room-works-props-back | 704×272 | 1 | frames | Cold Works |  |
+| room-works-props-front | 704×272 | 1 | frames | Cold Works |  |
 | room-works-sleepers-back | 672×448 | 1 | frames | Cold Works |  |
 | room-works-sleepers-front | 672×448 | 1 | frames | Cold Works |  |
 | room-works-wash-back | 480×352 | 1 | frames | Cold Works |  |
 | room-works-wash-front | 480×352 | 1 | frames | Cold Works |  |
+| room-works-weigh-back | 432×288 | 1 | frames | Cold Works |  |
+| room-works-weigh-front | 432×288 | 1 | frames | Cold Works |  |
 | school-planks | 112×16 | 1 | frames | Schoolhouse |  |
 | seam | 16×8 | 1 | frames | Undercroft | **by hand**  |
 | seep | 512×512 | 1 | frames | First Frost, The Crossing, Long Drip, Cold Works, 16 more |  |
@@ -930,7 +942,7 @@ Laid by `tools/land.py` for each area, from the pieces in `art/ground` if it has
 | The Crossing | frostwood | back, end, indoor-0, indoor-1, indoor-2, rock, timber, top-0, top-1, top-2, under, wall | 56×76 |
 | Glass Hollow | caves | deep, end, icicle-0, icicle-1, rock, top-0, top-1, top-2, top-3, under, wall | 134×44 |
 | Long Drip | caves | deep, end, icicle-0, icicle-1, rock, top-0, top-1, top-2, top-3, under, wall | 98×134 |
-| Cold Works | works | back, deep, end, icicle-0, icicle-1, rock, timber, top-0, top-1, top-2, top-3, under, wall | 136×140 |
+| Cold Works | works | back, deep, end, icicle-0, icicle-1, rock, timber, top-0, top-1, top-2, top-3, under, wall | 216×140 |
 | Icebound Mill | frostwood | back, end, indoor-0, indoor-1, indoor-2, rock, timber, top-0, top-1, top-2, under, wall | 156×50 |
 | The Last Hearth | peak | back, deep, end, icicle-0, icicle-1, indoor-0, indoor-1, indoor-2, rock, timber, top-0, top-1, top-2, top-3, under, wall | 168×132 |
 | Keeper's House | house | back, end, indoor-0, indoor-1, indoor-2, rock, timber, top-0, top-1, top-2, under, wall | 128×72 |

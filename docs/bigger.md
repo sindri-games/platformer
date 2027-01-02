@@ -52,7 +52,8 @@ flour, the apples, what was dug from house to house, the lane with the snow for 
 cobbler, the weaver, the clocks, where the toys were put, and up under the roof of the school.
 Then those of the Cold Works: where they were paid, slept, washed, ate and hung their boots,
 the pipes over their heads and what shuts the flue, and the bed that was made up for the
-stoker, with all forty of them drawn on the wall round it. Then the tree in the Bell Wood: the
+stoker, with all forty of them drawn on the wall round it. The old way to the coal is theirs as well: the
+props, the shaft with two cages on one chain, and where it was weighed. Then the tree in the Bell Wood: the
 wheel that every rope comes to, and where the ringer lived over it, and near by the bells that
 cracked and the den under the roots. And the whole of the Undercroft, where all of Hearthwick
 hid: the ladders that do not reach, the number off every door, the washing, the hands of

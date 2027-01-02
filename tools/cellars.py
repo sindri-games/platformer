@@ -1349,6 +1349,130 @@ def four(rng, w, h):
     return image
 
 
+def seam(rng, w, h):
+    """Rock in beds, and between two of them the coal that they came for."""
+    image = plaster(rng, w, h, ("231f2a", "2e2934", "3b3541", "4a424d"))
+    dip = np.arange(w) * 0.05 + smooth_noise(rng, w, 60) * 9
+    for at, thick, colours in ((96, 30, ("0f0e17", "191722", "2a2737")), (168, 11, ("14121c", "1e1b28", "2f2b3c")), (236, 24, ("0f0e17", "191722", "2a2737")), (420, 30, ("0f0e17", "191722", "2a2737")), (600, 20, ("14121c", "1e1b28", "2f2b3c"))):
+        for x in range(0, w, 2):
+            top = int(at + dip[x])
+            rect(image, x, top, 2, thick, rgb(colours[1]))
+            rect(image, x, top, 2, 2, rgb("57495a"))
+            rect(image, x, top + thick - 3, 2, 3, rgb(colours[0]))
+        for _ in range(w // 9):  # it breaks along flat faces, and those catch the light
+            x, y = int(rng.integers(0, w - 8)), int(rng.integers(5, max(6, thick - 5)))
+            rect(image, x, int(at + dip[x]) + y, int(rng.integers(2, 7)), 1, rgb(colours[2] if rng.random() < 0.8 else "56618a"))
+    return image
+
+
+def prop(image, x, top, foot, lean=0):
+    """A pit prop, with a wedge over it."""
+    for k in range(9):
+        line(image, x + k + lean, top, x + k, foot, rgb("8a6748" if k == 1 else "6b4d3a" if k < 6 else "47332c"), 1)
+    rect(image, x - 9 + lean, top - 6, 27, 7, rgb("5b4234"))
+    rect(image, x - 9 + lean, top - 6, 27, 1, rgb("9a7752"))
+
+
+def heel(rng, w, h):
+    """Somebody put a heel through the roof, and the props went like matches."""
+    image = seam(rng, w, h)
+    foot = h - 64
+    cx = 12 * 16 + 32
+    for k, c in enumerate(("56678c", "3c4a6a", "2a354f", "1c2438")):  # what came down with it, and the cold that came in
+        ellipse(image, cx, 26, 104 - k * 15, 92 - k * 17, rgb(c))
+    for k in range(9):
+        a = math.pi * (0.08 + 0.105 * k)
+        x0, y0 = cx + math.cos(a) * 98, 26 + math.sin(a) * 88
+        line(image, x0, y0, x0 + math.cos(a + 0.2) * 34, y0 + math.sin(a + 0.2) * 26, rgb("7f93bd"), 1)
+        line(image, x0 + math.cos(a + 0.2) * 34, y0 + math.sin(a + 0.2) * 26, x0 + math.cos(a - 0.1) * 52, y0 + math.sin(a - 0.1) * 44, rgb("56678c"), 1)
+    prop(image, 66, 74, foot)
+    for x0, y0, x1, y1 in ((132, foot, 158, foot - 62), (196, foot - 4, 246, foot - 40), (262, foot, 250, foot - 70)):
+        for k in range(8):
+            line(image, x0 + k, y0, x1 + k, y1, rgb("8a6748" if k == 1 else "6b4d3a" if k < 5 else "47332c"), 1)
+        for k in range(0, 9, 2):
+            line(image, x1 + k, y1, x1 + k + 2, y1 - 6 - (k * 5) % 7, rgb("c49a6a"), 1)
+    return image
+
+
+def props(rng, w, h):
+    """One every two steps, and each of them was somebody's to look after."""
+    image = seam(rng, w, h)
+    foot = h - 56
+    for i, x in enumerate(range(54, w - 40, 74)):
+        prop(image, x, 46 + (i * 7) % 11, foot, (i * 5) % 7 - 3)
+        if i % 3 == 1:  # his mark, so that he would know it again
+            for k in range(1 + i % 4):
+                rect(image, x + 2, foot - 56 + k * 4, 5, 1, rgb("c9b79a"))
+    for i, x in enumerate(range(91, w - 60, 222)):
+        small_lamp(image, x, 74 + i * 3)
+    return image
+
+
+def chain(image, x, top, foot, colour="7d8498", dark="3c4254"):
+    for y in range(top, foot, 8):
+        rect(image, x - 2, y, 5, 5, rgb(dark))
+        rect(image, x - 1, y, 3, 5, rgb(colour))
+        rect(image, x, y + 1, 1, 3, rgb(dark))
+        rect(image, x, y + 5, 1, 3, rgb(colour))
+
+
+def cages(rng, w, h):
+    """A wheel at the top, and one chain over it, with a cage at each end."""
+    image = seam(rng, w, h)
+    for x in (52, w // 2 + 3, w - 64):  # what they ran between
+        rect(image, x, 40, 10, h - 80, rgb("53403a"))
+        rect(image, x, 40, 2, h - 80, rgb("8a6a54"))
+        rect(image, x + 8, 40, 2, h - 80, rgb("352a2c"))
+    for y in range(96, h - 60, 88):
+        rect(image, 52, y, w - 106, 7, rgb("47363a"))
+        rect(image, 52, y, w - 106, 1, rgb("7a5d50"))
+    cx, r = w // 2 + 8, 64
+    for at in (cx - r, cx + r):
+        chain(image, at, 104, h - 60)
+    wheel(image, cx, 104, r, 10, "77809a", "2c3244")
+    for y in range(190, h - 80, 128):  # how far up, in chalk
+        n = (h - y) // 128
+        for k in range(n):
+            rect(image, w - 88 + k * 4, y, 2, 9, rgb("a9a4b4"))
+    return image
+
+
+def weigh(rng, w, h):
+    """Windows down to the yard of it, so that whoever weighed could see who was coming. And the clock of the scales."""
+    image = boards(rng, w, h, ("3a2c2b", "4b3934", "5f4940", "77604f"), 15, lying=True)
+    for x0 in (70, 176):
+        a, b, top, tall = x0, 90, 52, 84
+        rect(image, a - 6, top - 6, b + 12, tall + 12, rgb("2b2022"))
+        rect(image, a - 6, top - 6, b + 12, 2, rgb("94765e"))
+        rect(image, a, top, b, tall, rgb("27355c"))
+        for k, c in enumerate(("31426e", "3d5080", "4b6092")):
+            rect(image, a, top + 42 + k * 9, b, tall - 42 - k * 9, rgb(c))
+        for i, (at, up, wide) in enumerate(((8, 54, 11), (32, 66, 9), (58, 46, 13), (78, 60, 8))):  # every chimney of it, and nothing coming out
+            rect(image, a + at, top + tall - up, wide, up, rgb("171d36"))
+            rect(image, a + at - 1, top + tall - up, wide + 2, 4, rgb("222a49"))
+            rect(image, a + at - 1, top + tall - up - 2, wide + 2, 2, rgb("c4d2ee"))
+        for i in range(3):  # roofs like saws
+            for k in range(14):
+                rect(image, a + i * 30 + k * 2, top + tall - 12 - k // 2, 2, 12 + k // 2, rgb("11162b"))
+                rect(image, a + i * 30 + k * 2, top + tall - 13 - k // 2, 2, 1, rgb("8fa3cc"))
+        rect(image, a + (49 if x0 < 100 else 20), top + tall - 7, 3, 4, rgb("e07a3c"))  # but one
+        rect(image, a, top + tall // 2, b, 3, rgb("2b2022"))
+        rect(image, a + b // 2 - 1, top, 3, tall, rgb("2b2022"))
+        for k in range(5):
+            rect(image, a + k * 2, top + tall - 2 - k, b - k * 9, 1, rgb("dfe8f8"))
+    cx, cy = 296, 92
+    ellipse(image, cx, cy, 25, 25, rgb("2b2022"))
+    ellipse(image, cx, cy, 23, 23, rgb("b0905c"))
+    ellipse(image, cx, cy, 20, 20, rgb("ded2b4"))
+    for k in range(12):
+        t = k * math.tau / 12
+        line(image, cx + math.cos(t) * 15, cy + math.sin(t) * 15, cx + math.cos(t) * 18, cy + math.sin(t) * 18, rgb("5a4636"), 1)
+    line(image, cx, cy, cx - 11, cy + 9, rgb("a13f38"), 2)
+    rect(image, cx - 3, cy + 25, 6, h - 50 - cy - 25, rgb("7e6543"))
+    rect(image, cx - 3, cy + 25, 1, h - 50 - cy - 25, rgb("c3a56c"))
+    return image
+
+
 ROOMS = {  # how it is painted, and its rim: shade, stone, light; and what the floor is laid with
     "store": (store, ("4a4862", "8e8ca8", "d3d2e2"), 26),
     "low": (low, ("4a3b3d", "8a6f62", "c4a48c"), 17),
@@ -1409,6 +1533,10 @@ ROOMS = {  # how it is painted, and its rim: shade, stone, light; and what the f
     "afloat": (afloat, ("173550", "4783a4", "b4dcf0"), 20),
     "held": (held, ("241d44", "6757a4", "cabef6"), 23),
     "unlit": (unlit, ("3b3744", "857c94", "dcd4e8"), 21),
+    "heel": (heel, ("2b3348", "6f7f9f", "d2def2"), 19),
+    "props": (props, ("33292c", "7a6561", "cbb3a2"), 21),
+    "cages": (cages, ("2c2a38", "6d6a82", "c2bfd6"), 25),
+    "weigh": (weigh, ("43302a", "96735a", "ebcba4"), 18),
     "four": (four, ("303c6c", "7384c4", "d2dcfa"), 15),
 }
 
@@ -1419,7 +1547,7 @@ HOUSE = (None, ("5b3a40", "9c6a5a", "e6c3a0"), 16)
 def back(level, chamber):
     paint = ROOMS[chamber["kind"]][0]
     x, y, w, h = extent(chamber)
-    image = paint(np.random.default_rng(x * 7 + y), w * TILE, h * TILE)
+    image = paint(np.random.default_rng(abs(x * 7 + y)), w * TILE, h * TILE)
     ys, xs = np.mgrid[0 : h * TILE, 0 : w * TILE]
     # A little darker right by what is solid, so that it stands clear of it.
     near = reach(mask(level, (x, y, w, h)), 9)
@@ -1464,7 +1592,7 @@ def front(level, chamber):
     shade, stone, bright = (np.array(rgb(c)) for c in colours)
     H, W = hard.shape
     ys, xs = np.mgrid[0:H, 0:W]
-    rng = np.random.default_rng(x * 3 + y)
+    rng = np.random.default_rng(abs(x * 3 + y))
     deep = reach(~hard, DEEP)
     image = blank(W, H)
     dark = np.array((9, 10, 20))
@@ -1530,7 +1658,7 @@ def carried_on(image, hard):
 
 
 def put_up_since(image, hard):
-    """A wall that is not in the picture yet, out of what is: for each tile of it, and each that it changes the edge of,
+    """A wall that is not in the picture yet, or is not there any more, out of what is: for each tile of it, and each that it changes the edge of,
     the nearest in the picture that has room on the same sides."""
     now = hard[::TILE, ::TILE]
     was = (image[..., 3] > 0).reshape(now.shape[0], TILE, now.shape[1], TILE).any(axis=(1, 3))
@@ -1540,6 +1668,9 @@ def put_up_since(image, hard):
     sides = lambda there: np.stack([np.pad(there, 1, mode="edge")[1 + a : 1 + a + there.shape[0], 1 + b : 1 + b + there.shape[1]] for a, b in round_it])  # noqa: E731
     before, after = sides(was), sides(now)
     out = image.copy()
+    for r, c in zip(*np.nonzero(was & ~now)):  # and one that has been taken down, if it was there from edge to edge
+        if (image[r * TILE : (r + 1) * TILE, c * TILE : (c + 1) * TILE, 3] > 0).mean() > 0.6:
+            out[r * TILE : (r + 1) * TILE, c * TILE : (c + 1) * TILE] = 0
     rows, cols = np.nonzero(was)
     whole = (rows % (was.shape[0] - 1) > 0) & (cols % (was.shape[1] - 1) > 0)  # of the others it is not seen what is beside them
     rows, cols = rows[whole], cols[whole]

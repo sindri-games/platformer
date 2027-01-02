@@ -334,6 +334,14 @@ breath is shut in behind ice, by the way to First Frost, and whoever lets it out
 is carried home over all of that. The small hills down there get up and come along
 to whatever is warm. Their backs are good to land on.
 
+Or there is the other way home. When it took its first step its heel went through the ground in First Frost, and under
+there is an old way to the coal. It is frozen over again, and a dash goes through that. Then it is along between the props, one
+of which is not one, and up a shaft with two cages on one chain: when one goes up the other comes down, and whoever wants out at the
+top has to go over from the one to the other where they meet. Next to it is where every tub was weighed, with windows down to
+the Cold Works. That is as near as it is possible to get to it that way: the damper is shut
+below, and the door to where the lamp is, until the furnace is lit. But up the chimney is the mill, and under that the ice in the old
+mill race, and then the dog. It was boarded up until the mountain put its foot through, so nobody goes that way before.
+
 Under the nest is the last warmth there is, shut in by ice so old it has gone blue. So that is where
 they are, those nobody remembers. They kneel on the ice and feel for what is behind it, and care for nobody who
 comes by. Whoever opens it lets them in. They go in over each other, and the last of them stands up, and looks at who did it.
