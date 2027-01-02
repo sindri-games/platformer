@@ -36,6 +36,10 @@ fn class(run: &Run, name: &str) -> f32 {
     run.board(&format!("Class.{name}"))
 }
 
+fn clapper(run: &Run, name: &str) -> f32 {
+    run.board(&format!("Clapper.{name}"))
+}
+
 fn go_to(run: &mut Run, x: f32) {
     for _ in 0..400 {
         let off = x - run.hare()[0];
@@ -63,6 +67,9 @@ struct Seen {
     /// The sleeves that are up, by where they are.
     arms: Vec<f32>,
     bell: [f32; 2],
+    /// Who it was that rang it: where its face is, if it can be got at, and where a hand is coming down.
+    face: Option<[f32; 2]>,
+    hand: Option<f32>,
 }
 
 fn sees(run: &Run) -> Seen {
@@ -78,6 +85,8 @@ fn sees(run: &Run) -> Seen {
             .map(|at| at[0])
             .collect(),
         bell: [class(run, "bell_x"), class(run, "bell_y")],
+        face: (clapper(run, "low") > 0.5).then(|| [clapper(run, "x"), clapper(run, "y")]),
+        hand: (clapper(run, "aims") > 0.5).then(|| clapper(run, "aims_x")),
     }
 }
 
@@ -119,7 +128,7 @@ fn at_it(x: f32, facing: f32, it: f32) -> Pad {
 /// How somebody plays who has read the board, `slow` steps late.
 fn plays(run: &mut Run, seconds: usize, slow: usize, until: f32) -> bool {
     let mut flared = 0;
-    let mut jump: u32 = 0;
+    let (mut jump, mut fled): (u32, i8) = (0, 0);
     let mut was = std::collections::VecDeque::new();
     for step in 0..seconds * 60 {
         if class(run, "part") >= until {
@@ -150,6 +159,14 @@ fn plays(run: &mut Run, seconds: usize, slow: usize, until: f32) -> bool {
             if off < 5.5 {
                 jump = 20;
             }
+        } else if let Some(hand) = seen.hand {
+            // On, the way there is most room, and not back.
+            if fled == 0 {
+                fled = if x > HOLE { -1 } else { 1 };
+            }
+            pad.x = if (x - hand).abs() < 6.0 { fled } else { 0 };
+        } else if let Some(face) = seen.face {
+            pad = at_it(x, facing, face[0]);
         } else if seen.low && (!up || (x - seen.bell[0]).abs() < 1.5) {
             pad = at_it(x, facing, seen.bell[0]);
             if seen.bell[1] > FLOOR + 3.0 {
@@ -178,6 +195,9 @@ fn plays(run: &mut Run, seconds: usize, slow: usize, until: f32) -> bool {
             // Not by the wall they are all making for.
             pad.x = toward(x, FREE);
         }
+        if seen.hand.is_none() {
+            fled = 0;
+        }
         pad.jump = jump > 0;
         jump = jump.saturating_sub(1);
         if pad.flare && !(step >= flared + 24 && run.shared("fire") >= 1.0) {
@@ -204,6 +224,7 @@ fn somebody_who_has_read_the_board_gets_them_all_home() {
     let mut hurts = Vec::new();
     for part in [1.5, 2.5, 3.5] {
         let clock = run.shared("clock");
+        assert!(clapper(&run, "here") < 0.5 || part > 3.0, "it is a bell");
         assert!(
             plays(&mut run, 120, 9, part),
             "not past {part}: warmed {}, home {}, hurt {}, {hurts:?}",
@@ -215,11 +236,13 @@ fn somebody_who_has_read_the_board_gets_them_all_home() {
     }
     println!("{hurts:?}");
     run.hold(Pad::default());
+    assert!(clapper(&run, "here") > 0.5, "who rang it, then?");
     // It is some time breaking open.
     while run.board("Blow.hold") > 0.0 {
         run.advance();
     }
-    run.wait(3.0);
+    run.wait(6.5);
+    assert!(clapper(&run, "here") < 0.5 && place(&run, "clapper")[1] < 0.0);
     assert!(run.flag("school_warm") && !run.flag("school_home"));
     assert!((run.shared("warmth") - run.shared("warmth_most")).abs() < 0.1);
     assert!(place(&run, "rime-1")[1] > FLOOR + 5.0, "still shut in");
@@ -229,6 +252,78 @@ fn somebody_who_has_read_the_board_gets_them_all_home() {
     run.wait(1.0);
     go_to(&mut run, HOLE);
     assert!(run.flag("found_bell"));
+}
+
+/// At the moment the bell stops, in the middle of a stroke.
+fn until_it_stops(run: &mut Run) {
+    run.set_board("Class.part", 2.0);
+    run.set_board("Class.warmed", 3.5);
+    assert!(plays(run, 60, 9, 2.5), "never got at it");
+    run.hold(Pad::default());
+}
+
+#[test]
+fn it_was_never_the_bell() {
+    let mut run = at_school(64.0, 32.0, &["wick_17_0", "bell_let_down", "met_school"]);
+    run.wait(2.5);
+    until_it_stops(&mut run);
+    // Nobody is hurt while it comes out, and it does not come all at once.
+    let hurts = run.shared("hurts");
+    run.wait(2.0);
+    assert!(clapper(&run, "here") > 0.5 && clapper(&run, "y") > FLOOR + 6.0);
+    run.wait(5.2);
+    assert_eq!(run.shared("hurts"), hurts);
+    assert!(clapper(&run, "y") < place(&run, "school-bell")[1] - 3.0);
+    // It comes down by whoever it is, and a flare at the bell does nothing to it.
+    let (mut low, mut slammed) = (false, false);
+    for _ in 0..30 * 60 {
+        run.advance();
+        slammed |= place(&run, "clapper-hand-0")[1] < FLOOR + 0.1
+            || place(&run, "clapper-hand-1")[1] < FLOOR + 0.1;
+        low |= clapper(&run, "low") > 0.5;
+        if low || run.shared("falls") > 0.5 {
+            break;
+        }
+    }
+    assert!(low && slammed, "it only hangs there: {low} {slammed}");
+    run.wait(0.5);
+    let off = (clapper(&run, "x") - run.hare()[0]).abs();
+    assert!((1.2..4.0).contains(&off), "{off} from them");
+}
+
+#[test]
+fn it_goes_back_in_when_there_is_nobody() {
+    let mut run = at_school(64.0, 32.0, &["wick_17_0", "bell_let_down", "met_school"]);
+    for (name, value) in [("rest_area", 17.0), ("rest_x", 38.5), ("rest_y", 30.43)] {
+        run.saved_before(&[(name, SaveValue::Number(value))]);
+    }
+    run.wait(2.5);
+    until_it_stops(&mut run);
+    run.wait(8.0);
+    assert!(clapper(&run, "here") > 0.5);
+    // Until they are out, and wake by the fire they last sat at.
+    for _ in 0..120 * 60 {
+        run.advance();
+        if run.hare()[0] < LEFT - 8.0 {
+            break;
+        }
+    }
+    run.wait(1.5);
+    println!(
+        "{:?} {} {}",
+        run.hare(),
+        class(&run, "on"),
+        clapper(&run, "here")
+    );
+    assert!(clapper(&run, "here") < 0.5 && class(&run, "part") < 0.5);
+    for part in [
+        "clapper",
+        "clapper-hand-0",
+        "clapper-upper-1",
+        "clapper-knuckle-3",
+    ] {
+        assert!(place(&run, part)[1] < 0.0, "{part} is still there");
+    }
 }
 
 /// The rope, four times; and only four.

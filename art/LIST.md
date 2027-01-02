@@ -110,6 +110,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | bulge | 48×72 | 7 × 1: hang-0 to 3, swell-0 to 1, fall-0 | frames | Hearthwick | **by hand**  |
 | cat | 30×22 | 6 × 1: wash-0 to 1, creep-0 to 1, crouch-0, pounce-0 | frames | Hearthwick | **by hand**  |
 | cinder | 12×14 | 6 × 1: burn-0 to 5 | frames | First Frost, The Crossing, Glass Hollow, Long Drip, 13 more | **by hand**  |
+| clapper | 48×48 | 10 × 1: ball-0, turn-0 to 1, shut-0, open-0 to 2, scream-0 to 2 | frames | Schoolhouse |  |
 | coal | 20×20 | 4 × 1: burn-0 to 3 | frames | Glass Hollow, Long Drip, The Last Hearth, Lamp Road | **by hand**  |
 | coal-pile | 60×32 | 3 × 1: dead, lit-0 to 1 | frames | Cold Works | **by hand**  |
 | cold-hare | 32×32 | 23 × 1: idle-0 to 3, run-0 to 7, jump, hang, fall, land, dash, cling, proud, puff, doze-0 to 1, flare | size | every area | **by hand** the hare, when it has gone out: pose for pose the same |
@@ -152,7 +153,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | hill | 48×34 | 9 × 1: lie-0, wake-0 to 1, walk-0 to 3, curl-0 to 1 | frames | Where It Lay | **by hand**  |
 | house-fire | 48×40 | 4 × 1: lit-0 to 3 | frames | Cold Works, Keeper's House, Hearthwick, Undercroft, 1 more | **by hand**  |
 | husk-body | 104×72 | 13 × 1: go-0 to 7, low-0 to 1, high-0 to 1, limp-0 | frames | Icebound Mill | **by hand**  |
-| husk-hand | 36×28 | 9 × 1: plant-0 to 2, reach-0 to 2, grip-0 to 2 | frames | Icebound Mill | **by hand**  |
+| husk-hand | 36×28 | 9 × 1: plant-0 to 2, reach-0 to 2, grip-0 to 2 | frames | Icebound Mill, Schoolhouse | **by hand**  |
 | husk-head | 64×64 | 7 × 1: shut-0, split-0 to 2, scream-0 to 2 | frames | Icebound Mill | **by hand**  |
 | husk-stain | 64×18 | 6 × 1: boil-0 to 5 | frames | Icebound Mill |  |
 | lamp | 112×110 | 2 × 1: dead, lit | frames | Keeper's House, Lamp Road, Hearthwick, The Harbour, 1 more, the ending page, the ending-all page, the ending-some page | **by hand**  |
@@ -173,7 +174,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | pike | 28×52 | 3 × 1: swim-0 to 1, leap-0 | frames | Still Water | **by hand**  |
 | quilt | 128×96 | 14 × 6: 84 of them, named in assets/textures | frames | The Last Hearth, Undercroft | **by hand**  |
 | school-arm | 24×84 | 6 × 1: 0, 1, 2, 3, 4, 5 | frames | Schoolhouse |  |
-| school-bell | 56×64 | 3 × 1: tied, cold, warm | frames | Schoolhouse |  |
+| school-bell | 56×64 | 4 × 1: tied, cold, warm, empty | frames | Schoolhouse |  |
 | school-board | 96×64 | 7 × 1: plain, one, two, three, both, four, home | frames | Schoolhouse |  |
 | school-coat | 48×44 | 14 × 6: 84 of them, named in assets/textures | frames | Schoolhouse |  |
 | school-hung | 20×30 | 6 × 1: 0, 1, 2, 3, 4, 5 | frames | Schoolhouse |  |
@@ -432,6 +433,9 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | bridge-knot | 32×32 | 1 | frames | The Gorge | **by hand**  |
 | bridge-knot-ropes | 160×288 | 1 | frames | The Gorge | **by hand**  |
 | chain-link | 12×7 | 1 | frames | Icebound Mill | **by hand**  |
+| clapper-knuckle | 18×16 | 1 | frames | Schoolhouse |  |
+| clapper-lower | 110×14 | 1 | frames | Schoolhouse |  |
+| clapper-upper | 100×16 | 1 | frames | Schoolhouse |  |
 | cloud | 704×224 | 1 | size | The Long Watch, Where It Lay |  |
 | crack-crack-2x3 | 32×48 | 1 | frames | First Frost | **by hand**  |
 | crack-flue-2x7 | 32×112 | 1 | frames | Hearthwick | **by hand**  |

@@ -24,6 +24,7 @@ import art
 import buried
 import cellars
 import dark
+import clapper
 import colossus
 import digger
 import dog
@@ -109,7 +110,7 @@ def make(only=None):
         everything = hands.submit(art.everything, all_levels, ASSETS / "fonts")
         of_areas = area_pictures(hands, all_levels, only)
         pictures, sheets = everything.result()
-    for made in (of_areas, alive.pictures(), eyes.pictures(), forgotten.pictures(), snowman.pictures(), wearer.pictures(), digger.pictures(), colossus.pictures(), under.pictures(all_levels), pages.workshop_pictures(), cellars.pictures(all_levels), giant.pictures(), gorge.pictures(all_levels), husk.pictures(), flume.pictures(), harbour.pictures(all_levels), buried.pictures(all_levels), school.pictures(), endings.pictures(), hand.awake(areas.AWAKE), props.everything({s["kind"] for level in all_levels if level.region in areas.BARE for s in level.scenery})):
+    for made in (of_areas, alive.pictures(), eyes.pictures(), forgotten.pictures(), snowman.pictures(), wearer.pictures(), digger.pictures(), colossus.pictures(), under.pictures(all_levels), pages.workshop_pictures(), cellars.pictures(all_levels), giant.pictures(), gorge.pictures(all_levels), husk.pictures(), flume.pictures(), harbour.pictures(all_levels), buried.pictures(all_levels), school.pictures(), clapper.pictures(), endings.pictures(), hand.awake(areas.AWAKE), props.everything({s["kind"] for level in all_levels if level.region in areas.BARE for s in level.scenery})):
         pictures.update(made[0])
         for name, (image, names) in made[1].items():
             pictures[name], sheets[name] = image, names

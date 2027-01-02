@@ -12,9 +12,10 @@
 // A coat that is warmed goes home to its peg. The bell hangs lower the fewer
 // there are left to hold it up, and it is the bell that has to be warmed. There
 // are three parts to it: the orders as they come on the board; then in any
-// order, all of them back, and the bell among them; and then in the dark, where
-// the strokes are all there is to go by. And at the end of it somebody has to
-// ring the fourth.
+// order, all of them back, and the bell among them; and then it stops in the
+// middle of a stroke, and whoever has been ringing it lets itself down out of it:
+// `SchoolClapper`, in clapper.decay. From then on that is who has to be warmed. And
+// at the end of it somebody has to ring the fourth.
 state Class {
     var on: bool = false;
     // Nought before, one to three as above, four while it is waiting to be
@@ -77,13 +78,19 @@ const CROWN: number = 1.9;
 const WIDE_SWING: number = 1.08;
 const BELL_W: number = 1.4;
 const BELL_H: number = 1.8;
+// Once there is somebody hanging out of it: how high it is, and how long all of the
+// first of that lasts, for whoever has not seen it and for whoever has.
+const ALL_THE_WAY: number = 10.6;
+const STOPS_AT: number = 1.06;
+const COMES_OUT: number = 4.4;
+const COMES_AGAIN: number = 1.5;
 
 shared fn pupil(number: number) -> SchoolCoat { return SchoolCoat.on(World.find("pupil-" + number.fixed(0))); }
 
 fn in_the_class() -> bool { return Run.x > Class.left - 0.6 && Run.x < Class.right + 0.6 && Run.y > Class.floor_y - 0.5 && Run.y < Class.floor_y + 12.5; }
 
 // By whatever is at `x`, unless nothing can be done to it.
-fn taken_by(x: number) {
+shared fn taken_by(x: number) {
     if Run.spared || Run.blue || Run.home || Ashes.flame { return; }
     Hare.on(World.find("hare")).knocked(x);
 }
@@ -127,6 +134,8 @@ script SchoolBell {
     var quiet_for: number = -1.0;
     var may_pull: bool = true;
     var scarf: bool = true;
+    // How many times round it has been since it came out.
+    var rounds: number = 0.0;
 
     fn start() {
         this.hung_x = this.transform.position.x;
@@ -172,7 +181,10 @@ script SchoolBell {
     }
 
     // The fewer there are to hold it up, the lower.
-    fn height() -> number { return this.floor_y + 13.4 - Class.gone * 1.3; }
+    fn height() -> number {
+        if Class.part == 3.0 { return this.floor_y + ALL_THE_WAY; }
+        return this.floor_y + 13.4 - Class.gone * 1.3;
+    }
 
     fn update(dt: number) {
         if Small.asleep { return; }
@@ -220,7 +232,10 @@ script SchoolBell {
         if Class.on {
             wanted = 0.34;
             if Class.order == 3.0 { wanted = 0.86; }
-            if Class.part == 3.0 { wanted = 0.965; }
+            if Class.part == 3.0 {
+                wanted = 0.55;
+                if Class.order == 3.0 { wanted = 0.9; }
+            }
         }
         Class.dark += clamp(wanted - Class.dark, -dt * 1.6, dt * 1.6);
     }
@@ -299,19 +314,27 @@ script SchoolBell {
             if !is_over() { return; }
             Class.order = 0.0;
             Class.watched = false;
-            if Class.part > 1.0 { begin("draws"); } else { rest_of(0.9); }
+            if Class.part == 3.0 { reaches(); } else if Class.part > 1.0 { begin("draws"); } else { rest_of(0.9); }
         } else if this.doing == "draws" {
             draws(before, t, dt);
         } else if this.doing == "sweeps" {
             sweeps(before, t, dt);
+        } else if this.doing == "stops" {
+            stops(before, t, dt);
+        } else if this.doing == "reaches" {
+            hangs(dt);
+            if t < 0.1 || !Clapper.done { return; }
+            // Every other time it is the whole bell that comes, before that.
+            if this.rounds - floor(this.rounds / 2.0) * 2.0 == 0.0 { begin("draws"); } else { looks(); }
+        } else if this.doing == "looks" {
+            hangs(dt);
+            if t > 0.1 && Clapper.done { rest_of(0.3); }
         } else if this.doing == "low" {
             Class.low = true;
             sways();
             this.x = this.hung_x;
             goes_to(this.floor_y + 2.35, 9.0, dt);
-            var stays: number = 2.1;
-            if Class.part == 3.0 { stays = 2.3; }
-            if t >= stays {
+            if t >= 2.1 {
                 Class.low = false;
                 rest_of(0.3);
             }
@@ -369,6 +392,7 @@ script SchoolBell {
         this.kick = loud;
         Audio.play("audio/school-bell.wav", min(1.0, 0.55 * loud));
         Effects.emit(World.find("bell-shine"), 6.0);
+        if Clapper.here { clapper().rings(); }
     }
 
     fn gives_order() {
@@ -376,6 +400,10 @@ script SchoolBell {
         Class.high = false;
         if Class.gone >= ALL_OF_THEM {
             // There is nobody to tell.
+            if Class.part == 3.0 {
+                reaches();
+                return;
+            }
             if Class.part > 1.0 {
                 begin("draws");
                 return;
@@ -475,6 +503,7 @@ script SchoolBell {
     fn draws(before: number, t: number, dt: number) {
         if before == 0.0 {
             Audio.play("audio/creak.wav", 0.5);
+            if Clapper.here { clapper().holds_on(); }
             // From the side the hare is on: it can be got away from, under it, before it comes.
             if Run.x > this.hung_x { this.from_side = 1.0; } else { this.from_side = -1.0; }
         }
@@ -506,7 +535,48 @@ script SchoolBell {
         in_line();
         for turn in [0.62, 1.87, 3.12] { if before < turn && t >= turn { rings(0.8); } }
         if hare_within(this.x, this.y, BELL_W - 0.2, BELL_H - 0.15) { taken_by(this.x); }
-        if t >= 3.12 { begin("low"); }
+        if t < 3.12 { return; }
+        if Class.part == 3.0 { looks(); } else { begin("low"); }
+    }
+
+    // --- Who it was ---------------------------------------------------------------
+
+    // Two strokes, and half of one.
+    fn stops(before: number, t: number, dt: number) {
+        goes_to(height(), 12.0, dt);
+        this.x += (this.hung_x - this.x) * min(1.0, dt * 6.0);
+        for turn in [0.3, 0.7] { if before < turn && t >= turn { rings(1.5); } }
+        if t < 0.9 { return; }
+        // Something has hold of it.
+        if t < STOPS_AT + Opening.roars { this.tilt += (0.3 - this.tilt) * min(1.0, dt * 16.0); } else { sways(); }
+        if before < 0.9 { this.kicked = 9.0; }
+        if before < STOPS_AT && t >= STOPS_AT {
+            opens(this.hung_x, this.floor_y + 5.4, 25.0, COMES_OUT, "met_clapper");
+            Opening.named = false;
+            Opening.view = 11.5;
+            if !Opening.whole {
+                Opening.roars = COMES_AGAIN;
+                Opening.ends = COMES_AGAIN + 0.9;
+            }
+            clapper().comes_out();
+        }
+        let roars = STOPS_AT + Opening.roars;
+        if before < roars && t >= roars {
+            rings(1.6);
+            for i in 0..ALL_OF_THEM { pupil(i).comes_back(i * 0.16); }
+        }
+        if t >= STOPS_AT + max(Opening.ends, Opening.roars + 1.6) { rest_of(0.0); }
+    }
+
+    fn reaches() {
+        this.rounds += 1.0;
+        begin("reaches");
+        clapper().reaches(min(3.0, 1.0 + this.rounds));
+    }
+
+    fn looks() {
+        begin("looks");
+        clapper().lets_itself_down();
     }
 
     fn calls(before: number, t: number, dt: number) {
@@ -524,6 +594,10 @@ script SchoolBell {
     fn may_be_struck() -> bool { return this.doing == "low" || Class.part == 1.0 && this.doing != "struck" && this.doing != "opens"; }
 
     fn felt_a_flare() {
+        if Class.part == 3.0 {
+            felt_by_it();
+            return;
+        }
         if Class.part >= 4.0 || Run.flares == this.flare_seen || !flared(this.x, this.y - 0.1, BELL_W, BELL_H) { return; }
         this.flare_seen = Run.flares;
         if !may_be_struck() {
@@ -541,32 +615,66 @@ script SchoolBell {
         gives_back(this.x, this.y - 0.4, OF_A_BLOW);
         var enough: number = HITS_ONE;
         if Class.part == 2.0 { enough = HITS_TWO; }
-        if Class.part == 3.0 { enough = HITS_THREE; }
         if Class.warmed < enough {
             // In the first of it whatever they are at goes on: it only draws itself up.
-            if Class.part > 1.0 { begin("struck"); } else { this.y += 1.2; }
+            if Class.part > 1.0 {
+                begin("struck");
+                clapper().is_shaken();
+            } else {
+                this.y += 1.2;
+            }
             return;
         }
         Class.warmed = 0.0;
         Class.low = false;
-        if Class.part < 3.0 {
-            Class.part += 1.0;
-            Class.order = 0.0;
-            Class.watched = false;
-            Run.shake = max(Run.shake, 0.7);
+        Class.part += 1.0;
+        Class.order = 0.0;
+        Class.watched = false;
+        Run.shake = max(Run.shake, 0.7);
+        if Class.part == 3.0 {
+            this.rounds = 0.0;
+            begin("stops");
+        } else {
             begin("calls");
+        }
+    }
+
+    // The bell is only a bell. It is whoever hangs in it, when it lets itself down.
+    fn felt_by_it() {
+        if Run.flares == this.flare_seen || !Clapper.here || this.doing == "stops" { return; }
+        if !flared(Clapper.x, Clapper.y, FACE, FACE) {
+            if !flared(this.x, this.y - 0.1, BELL_W, BELL_H) { return; }
+            this.flare_seen = Run.flares;
+            glanced(this.x, this.y - 0.6);
             return;
         }
-        breaks_open(this.x, this.y - 0.2, 1.8, 2.1, 2.8, true);
+        this.flare_seen = Run.flares;
+        if !Clapper.low {
+            glanced(Clapper.x, Clapper.y);
+            return;
+        }
+        var away: number = 5.0;
+        if Run.x < Clapper.x { away = -5.0; }
+        Hare.on(World.find("hare")).off_the_flare(away);
+        Class.warmed += how_warm();
+        Audio.play("audio/warmed.wav", 0.5);
+        gives_back(Clapper.x, Clapper.y, OF_A_BLOW);
+        if Class.warmed < HITS_THREE {
+            clapper().is_struck();
+            begin("struck");
+            return;
+        }
+        breaks_open(Clapper.x, Clapper.y, 1.1, 1.1, 2.8, true);
+        clapper().lets_go();
         Class.part = 4.0;
         Class.order = 0.0;
         Class.watched = false;
+        Class.warmed = 0.0;
         Class.on = false;
         Save.set_flag("school_warm", true);
         warm_through();
         for i in 0..ALL_OF_THEM { pupil(i).sits_down(); }
         Class.gone = 0.0;
-        Effects.emit(World.find("bell-warmth"), 60.0);
         this.quiet_for = 0.0;
         begin("cools");
     }
@@ -586,8 +694,14 @@ script SchoolBell {
             }
         }
         if this.doing == "cools" {
+            // It is a bell again as soon as there is nobody in it.
+            if before < 0.5 && t >= 0.5 {
+                rings(0.8);
+                Effects.emit(World.find("bell-warmth"), 60.0);
+            }
+            if t < 5.0 { return; }
             doors(false);
-            if t >= 2.4 { begin("asks"); }
+            begin("asks");
         } else if this.doing == "asks" {
             // The end of the rope, for whoever can jump that high. Nobody else has.
             if Run.grounded { this.may_pull = true; }
@@ -621,7 +735,11 @@ script SchoolBell {
         this.transform.rotation_z = this.tilt + ring;
         Class.bell_x = this.x;
         Class.bell_y = this.y;
-        if Class.part >= 4.0 {
+        clapper().hung_at(this.transform.position.x, this.y, this.tilt + ring);
+        // It had no tongue of its own.
+        if Clapper.here {
+            Animation.play(this.entity, "empty");
+        } else if Class.part >= 4.0 {
             Animation.play(this.entity, "warm");
         } else if this.scarf && this.doing == "tied" {
             Animation.play(this.entity, "tied");
@@ -630,7 +748,7 @@ script SchoolBell {
         }
         this.sprite.color_offset = struck_white(this.glow);
         var bright: number = 0.0;
-        if Class.part >= 4.0 { bright = 1.5 + sin(Run.clock * 3.0) * 0.08; }
+        if Class.part >= 4.0 && !Clapper.here { bright = 1.5 + sin(Run.clock * 3.0) * 0.08; }
         this.light2d.intensity = bright + this.glow * 1.6;
         if is_breaking() { this.light2d.intensity = 0.8; }
         // The rope: down the tower, and from the edge of the hole to the bell.
@@ -647,7 +765,7 @@ script SchoolBell {
         if top > edge { World.find("bell-rope-1").transform.position.y = -400.0; } else { strung("bell-rope-1", this.hung_x, edge, top_x, top); }
         let pull = World.find("bell-pull");
         pull.transform.position.x = this.hung_x + sin(Run.clock * 1.4) * 0.08;
-        if Class.part >= 4.0 { pull.transform.position.y = this.y - 1.9 - pulled() * 0.35; } else { pull.transform.position.y = -400.0; }
+        if Class.part >= 4.0 && this.doing != "cools" { pull.transform.position.y = this.y - 1.9 - pulled() * 0.35; } else { pull.transform.position.y = -400.0; }
         // What can be seen of it in the dark.
         let shine = World.find("bell-shine");
         shine.transform.position.x = this.x - 0.45;

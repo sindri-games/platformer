@@ -15,6 +15,7 @@ import gates
 import buried
 import cellars
 import doors
+import clapper
 import colossus
 import digger
 import giant
@@ -569,7 +570,7 @@ def the_school(level):
                                              **flecks("speck-puff", max=40, speed=4, lifetime=0.5, direction=90, spread=80, gravity=[0, -8], size=0.24, colors=DUST), **script("school", "SchoolArm", number=i)}, at, y))
         out.append(thing(f"peg-{i}", {**sprite(f"school-hung.png#{i}", 20 * PX, 30 * PX, -3, oy=-13 * PX, tint=[1, 1, 1, 0]), **puff, **script("school", "SchoolPeg", number=i)}, 51.4 + (i - 2.5) * 11 * PX, y + 2.5))
     # The bell sees where they all are, and says what is next.
-    out.append(thing("school-bell", {**sprite("school-bell.png#tied", 3.5, 4, 4, **cloth), **clips("tied", **still(["tied", "cold", "warm"])), **light(WARM, 0, 9), **flecks("speck-puff", max=60, speed=2.5, lifetime=1.0, offset=[0, -1.7], gravity=[0, -3], size=0.26, colors=[[0.75, 0.3, 0.32, 1], [0.5, 0.2, 0.3, 0]]),
+    out.append(thing("school-bell", {**sprite("school-bell.png#tied", 3.5, 4, 4, **cloth), **clips("tied", **still(["tied", "cold", "warm", "empty"])), **light(WARM, 0, 9), **flecks("speck-puff", max=60, speed=2.5, lifetime=1.0, offset=[0, -1.7], gravity=[0, -3], size=0.26, colors=[[0.75, 0.3, 0.32, 1], [0.5, 0.2, 0.3, 0]]),
                                      **script("school", "SchoolBell", left=left, right=right, floor_y=y, free_x=free)}, x, tied))
     out += [thing("bell-warmth", flecks(glow=True, max=120, speed=5, lifetime=0.8, shape_size=[1.2, 1.4]), parent="school-bell"),
             thing("bell-shine", {**sprite("halo.png", 2.6, 2.6, 10, unlit=True, tint=[0.75, 0.86, 1, 0]), **flecks("speck-shard", max=30, speed=2.5, lifetime=0.4, gravity=[0, 0], size=0.2, layer=11, colors=[[0.9, 0.96, 1, 1], [0.6, 0.75, 1, 0]])}, x, tied),
@@ -578,6 +579,7 @@ def the_school(level):
             thing("little-bell", {**sprite("little-bell.png", 12 * PX, 14 * PX, 6, unlit=True), **light(WARM, 0.9, 4), **flecks(glow=True, speed=5, lifetime=0.9), **script("school", "LittleBell")}, x, y),
             thing("count", {**flecks("speck-puff", max=40, speed=0.6, lifetime=0.9, direction=270, spread=30, shape="box", shape_size=[7, 0.1], gravity=[0, -5], size=0.2, size_end=0.12, colors=DUST), **script("school", "SchoolCount", steps_x=26)}, x, y),
             *named("WHAT THEY WERE TOLD/TO WAIT FOR")]
+    out += who_rings(x, y)
     for k in range(2):
         out.append(thing(f"bell-rope-{k}", sprite("white.png", 2 * PX, 1, 3, tint=[0.55, 0.45, 0.34, 1]), x, tied))
     out.append(thing("bell-pull", {**sprite("bell-pull.png", 8 * PX, 4, 3, oy=-2), **light(WARM, 0.5, 2.5, -3.6)}, x, y))
@@ -597,6 +599,23 @@ def the_school(level):
         for i in range(3):
             out.append(thing(f"older-{i}", {**sprite(f"school-coat.png#{i + 1}-sit", w * 1.12, h * 1.12, 3, oy=h * 0.56 - PX, tint=[0.72, 0.7, 0.8, 1]), **clips(f"{i + 1}-sit", **still([f"{i + 1}-{p}" for p in ("sit", "turn", "out")])), **script("school", "SchoolOlder", number=i, first_x=x0, every=every)}, x0, y0))
             out.append(thing(f"peg-{6 + i}", {**sprite(f"school-hung.png#{i + 1}", 23 * PX, 34 * PX, -3, oy=-15 * PX, tint=[1, 1, 1, 0]), **puff, **script("school", "SchoolPeg", number=6 + i)}, x0 + 1 + i * 1.4, y0 + 3.4))
+    return out
+
+
+def who_rings(x, y):
+    """What hangs in the school bell, where its tongue should be: out of sight, until it is not."""
+    black = dict(colors=[[0.02, 0.02, 0.05, 1], [0.02, 0.02, 0.05, 0]], gravity=[0, -16], size=0.26, size_end=0.1, lifetime=1.1)
+    away = y - 400
+    faces = {**{name: ([name], 1) for name in clapper.NAMES}, "ball": (["ball-0"], 1), "shut": (["shut-0"], 1), "scream": ([f"scream-{k}" for k in range(3)], 0.06)}
+    fingers = {"plant": ([f"plant-{k}" for k in range(3)], husk.PACE["plant"])}
+    out = [thing("clapper", {**sprite("clapper.png#ball-0", 3, 3, 11, unlit=True, color_transform={"multiply": [1, 1, 1, 1], "offset": [0, 0, 0, 0]}), **clips("ball", **faces),
+                             **flecks("speck-puff", max=70, speed=1.2, direction=270, spread=70, shape="box", shape_size=[1, 0.4], offset=[0, -0.6], **black), **script("clapper", "SchoolClapper")}, x, y),
+           thing("clapper-drips", flecks("speck-puff", max=30, speed=0.6, direction=270, spread=30, shape="box", shape_size=[1.6, 0.1], **black), x, y),
+           thing("clapper-dust", flecks("speck-puff", max=70, speed=6, lifetime=0.6, shape="box", shape_size=[1.6, 0.2], offset=[0, 0.2], direction=90, spread=150, gravity=[0, -8], size=0.34, size_end=0.1, colors=DUST), x, y)]
+    out += [thing(f"clapper-knuckle-{i}", sprite("clapper-knuckle.png", 18 * PX, 1, 3), x, away) for i in range(7)]
+    for i in range(2):
+        out += [thing(f"clapper-{which}-{i}", sprite(f"clapper-{which}.png", wide * PX, tall * PX, 8), x, away) for which, (wide, tall) in (("upper", clapper.UPPER), ("lower", clapper.LOWER))]
+        out.append(thing(f"clapper-hand-{i}", {**sprite("husk-hand.png#plant-0", 2.25, 1.75, 9, oy=0.875 - PX), **clips("plant", **fingers)}, x, away))
     return out
 
 
