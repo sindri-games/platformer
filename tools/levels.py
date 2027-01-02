@@ -31,8 +31,9 @@ mountain has stood, each FROM TO Y, trodden down to ice.
     line X Y X Y SAG TALL TALL              a rope over the roofs, for lamps to hang on, and how long a post it has at either end
     strung X Y X Y SAG                      a piece of the bridge, from one place to another, where nobody would put one
     reaches X Y LONG                        the end of a rope of it, by where it is tied, that holds itself out to whoever comes by
-    old X Y WIDTH HEIGHT [heart]            ice so old that it is blue: only a great flare opens it, and then it is gone for good.
-                                            What is in it, if there is, is a heart
+    old X Y WIDTH HEIGHT [heart] [crowd=N]  ice so old that it is blue: only a great flare opens it, and then it is gone for good.
+                                            What is in it, if there is, is a heart. So many of those nobody remembers
+                                            kneel on it, for what is behind it, and go in when it opens
     crack X Y WIDTH HEIGHT KIND             a way through the ground that only a flame fits: a `flue`, a `crack` or a hole between `roots`. The
                                             ground there stays as it is, and is as solid as ever to a hare
     wick X Y [bolt]                         a small lamp, by its foot, where only a flame gets to it; the doors by a `wick` open once it is
@@ -60,7 +61,7 @@ mountain has stood, each FROM TO Y, trodden down to ice.
     inside X Y WIDTH HEIGHT KIND            that house painted as a whole, once there is a picture of it: see `cellars.py`
     hollow X Y WIDTH HEIGHT                 the same, but only rock behind it
     heat                                    all of it is too hot: the lantern fills by itself, and runs over
-    pocket X Y WIDTH HEIGHT                 but not in here, where the cold got in
+    pocket X Y WIDTH HEIGHT [N]             but not in here, where the cold got in; and so many of those nobody remembers with it
     bowl X Y                                a bowl that has to be fed three times; the doors by the `bowls` open once all of them are
     ember X Y                               what the mountain slept round
     ship WHICH X Y                          one of three, by the bottom left of its hull; the hull is drawn in the map as well
@@ -702,8 +703,10 @@ def standing(level, words):
         level.bars.append(dict(box=(x, y, w, h), kind=rest[4]))
     elif kind == "old":
         x, y, w, h = map(int, rest[:4])
-        level.old.append(dict(box=(x, y, w, h), heart=len(level.hearts) if rest[4:] == ["heart"] else -1))
-        if rest[4:]:
+        crowd = [int(part.removeprefix("crowd=")) for part in rest[4:] if part.startswith("crowd=")]
+        heart = "heart" in rest[4:]
+        level.old.append(dict(box=(x, y, w, h), heart=len(level.hearts) if heart else -1, crowd=sum(crowd)))
+        if heart:
             level.hearts.append((x + w / 2, y + 1.1))
     elif kind == "crack":
         if rest[4] not in CRACKS:

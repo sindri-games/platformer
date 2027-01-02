@@ -351,9 +351,10 @@ def met(level):
             out.append(thing(f"ship-{int(a)}", sprite(f"ship-{int(which)}.png", w, h, 3), a - harbour.SHIP["hull"][0] + w / 2, b + h / 2))
         out.append(thing("beacon", {**sprite("halo.png", 9, 9, 6, unlit=True, tint=[0.75, 0.93, 1, 0.9]), **light((0.7, 0.9, 1.0), 2.2, 22), **script("harbour", "HarbourLamp")}, x, y))
         out += harbour.answers()
+    out += nobody.crowds(level)
     if level.heat:
         out.append(thing("swelter", {**sprite("halo.png", 3.4, 3.4, 7, unlit=True, tint=[1, 0.7, 0.3, 0]), **light(WARM, 0, 6), **script("core", "Swelter")}, 0, -900))
-    for i, (x, y, a, b) in enumerate(level.pockets):
+    for i, (x, y, a, b, *_) in enumerate(level.pockets):
         out.append(thing(f"pocket-{i}", {**sprite("white.png", a, b, -2, unlit=True, shader="shaders/pocket.wgsl", shader_params=[a, b, 0.35 if a > 20 else 1, 0]), **light((0.35, 0.62, 1.0), 0.9, max(a, b)), **script("core", "Pocket", half_w=a / 2, half_h=b / 2),
                                          **flecks("speck-puff", rate=3, max=20, lifetime=3, speed=0.25, shape="box", shape_size=[a - 1, b - 1], gravity=[0, -0.05], size=0.12, size_end=0.05, colors=FROST)}, x + a / 2, y + b / 2))
     for i, (x, y) in enumerate(level.bowls):

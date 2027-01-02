@@ -321,9 +321,15 @@ breath is shut in behind ice, by the way to First Frost, and whoever lets it out
 is carried home over all of that. The small hills down there get up and come along
 to whatever is warm. Their backs are good to land on.
 
-Under the nest, through ice so old it has gone blue, is the Core: what the mountain slept
-curled round. Down there too much fire is what costs the hare a flame. The lantern fills by
+Under the nest is the last warmth there is, shut in by ice so old it has gone blue. So that is where
+they are, those nobody remembers. They kneel on the ice and feel for what is behind it, and care for nobody who
+comes by. Whoever opens it lets them in. They go in over each other, and the last of them stands up, and looks at who did it.
+
+That is the Core: what the mountain slept curled round. Down there too much fire is what costs the hare a flame. The lantern fills by
 itself, and whatever it cannot hold has to be thrown away, or left where the cold got in.
+But too much fire is no better for them than for the hare, and they have got there first. They stand close together in
+the cold, and turn round all at once when somebody comes in. They do not leave it: one that is driven out into the heat is
+gone at once. In the one place where there seems to be nobody, two sticks lean on nothing. And furthest down, where it is hottest, there really is nobody.
 What is at the bottom of it wants three bowls fed first, and then the lantern is never
 quite empty again. A hot wind goes from there straight up into the nest, and always did.
 

@@ -77,7 +77,8 @@ fn whoever_throws_it_away_does_not() {
 
 #[test]
 fn it_is_quiet_where_it_is_cold() {
-    let mut run = down_there(139.0, 38.0);
+    // At the top, where there is so much of it that nobody has to stand close.
+    let mut run = down_there(119.0, 80.0);
     run.wait(20.0);
     assert!(run.board("Heat.burst") < 0.5 && run.board("Heat.over") < 0.01);
     let half = run.shared("fire_most") * 0.5;

@@ -13489,6 +13489,1616 @@
    }
   },
   {
+   "id": "kneels-0-0",
+   "name": "kneels-0-0",
+   "transform_3d": {
+    "position": [
+     181.7,
+     3.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/forgotten.png#spent-0",
+     "size": [
+      6,
+      6
+     ],
+     "offset": [
+      0.0,
+      3
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      1,
+      0.1,
+      0,
+      0
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "stand": {
+       "frames": [
+        "stand-0",
+        "stand-1",
+        "stand-2",
+        "stand-1"
+       ],
+       "seconds_per_frame": 0.34,
+       "looping": true
+      },
+      "draw": {
+       "frames": [
+        "draw-0",
+        "draw-1"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "reach": {
+       "frames": [
+        "reach-0",
+        "reach-1"
+       ],
+       "seconds_per_frame": 0.06,
+       "looping": true
+      },
+      "spent": {
+       "frames": [
+        "spent-0",
+        "spent-1"
+       ],
+       "seconds_per_frame": 0.5,
+       "looping": true
+      }
+     },
+     "playing": "spent",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "size_spread": 0.5,
+     "turbulence": 0.3,
+     "turbulence_scale": 3,
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      3
+     ],
+     "drag": 1.5,
+     "size": 0.28,
+     "size_end": 0.08,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.03,
+       0.035,
+       0.08,
+       1
+      ],
+      [
+       0.1,
+       0.12,
+       0.22,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      1.4
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/crowd.decay",
+     "script": "Kneels",
+     "properties": {
+      "key": "old_14_0",
+      "hole": 191.0,
+      "late": 0.75,
+      "last": false
+     }
+    }
+   }
+  },
+  {
+   "id": "kneels-0-1",
+   "name": "kneels-0-1",
+   "transform_3d": {
+    "position": [
+     182.42,
+     3.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/forgotten.png#spent-0",
+     "size": [
+      6,
+      6
+     ],
+     "offset": [
+      0.0,
+      3
+     ],
+     "layer": 6,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      1,
+      0.1,
+      0,
+      0
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "stand": {
+       "frames": [
+        "stand-0",
+        "stand-1",
+        "stand-2",
+        "stand-1"
+       ],
+       "seconds_per_frame": 0.34,
+       "looping": true
+      },
+      "draw": {
+       "frames": [
+        "draw-0",
+        "draw-1"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "reach": {
+       "frames": [
+        "reach-0",
+        "reach-1"
+       ],
+       "seconds_per_frame": 0.06,
+       "looping": true
+      },
+      "spent": {
+       "frames": [
+        "spent-0",
+        "spent-1"
+       ],
+       "seconds_per_frame": 0.5,
+       "looping": true
+      }
+     },
+     "playing": "spent",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "size_spread": 0.5,
+     "turbulence": 0.3,
+     "turbulence_scale": 3,
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      3
+     ],
+     "drag": 1.5,
+     "size": 0.28,
+     "size_end": 0.08,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.03,
+       0.035,
+       0.08,
+       1
+      ],
+      [
+       0.1,
+       0.12,
+       0.22,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      1.4
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/crowd.decay",
+     "script": "Kneels",
+     "properties": {
+      "key": "old_14_0",
+      "hole": 191.0,
+      "late": 0.06,
+      "last": false
+     }
+    }
+   }
+  },
+  {
+   "id": "kneels-0-2",
+   "name": "kneels-0-2",
+   "transform_3d": {
+    "position": [
+     183.62,
+     3.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/forgotten.png#spent-0",
+     "size": [
+      6,
+      6
+     ],
+     "offset": [
+      0.0,
+      3
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      1,
+      0.1,
+      0,
+      0
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "stand": {
+       "frames": [
+        "stand-0",
+        "stand-1",
+        "stand-2",
+        "stand-1"
+       ],
+       "seconds_per_frame": 0.34,
+       "looping": true
+      },
+      "draw": {
+       "frames": [
+        "draw-0",
+        "draw-1"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "reach": {
+       "frames": [
+        "reach-0",
+        "reach-1"
+       ],
+       "seconds_per_frame": 0.06,
+       "looping": true
+      },
+      "spent": {
+       "frames": [
+        "spent-0",
+        "spent-1"
+       ],
+       "seconds_per_frame": 0.5,
+       "looping": true
+      }
+     },
+     "playing": "spent",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "size_spread": 0.5,
+     "turbulence": 0.3,
+     "turbulence_scale": 3,
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      3
+     ],
+     "drag": 1.5,
+     "size": 0.28,
+     "size_end": 0.08,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.03,
+       0.035,
+       0.08,
+       1
+      ],
+      [
+       0.1,
+       0.12,
+       0.22,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      1.4
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/crowd.decay",
+     "script": "Kneels",
+     "properties": {
+      "key": "old_14_0",
+      "hole": 191.0,
+      "late": 0.65,
+      "last": false
+     }
+    }
+   }
+  },
+  {
+   "id": "kneels-0-3",
+   "name": "kneels-0-3",
+   "transform_3d": {
+    "position": [
+     188.72,
+     3.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/forgotten.png#spent-0",
+     "size": [
+      6,
+      6
+     ],
+     "offset": [
+      0.0,
+      3
+     ],
+     "layer": 6,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      1,
+      0.1,
+      0,
+      0
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "stand": {
+       "frames": [
+        "stand-0",
+        "stand-1",
+        "stand-2",
+        "stand-1"
+       ],
+       "seconds_per_frame": 0.34,
+       "looping": true
+      },
+      "draw": {
+       "frames": [
+        "draw-0",
+        "draw-1"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "reach": {
+       "frames": [
+        "reach-0",
+        "reach-1"
+       ],
+       "seconds_per_frame": 0.06,
+       "looping": true
+      },
+      "spent": {
+       "frames": [
+        "spent-0",
+        "spent-1"
+       ],
+       "seconds_per_frame": 0.5,
+       "looping": true
+      }
+     },
+     "playing": "spent",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "size_spread": 0.5,
+     "turbulence": 0.3,
+     "turbulence_scale": 3,
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      3
+     ],
+     "drag": 1.5,
+     "size": 0.28,
+     "size_end": 0.08,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.03,
+       0.035,
+       0.08,
+       1
+      ],
+      [
+       0.1,
+       0.12,
+       0.22,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      1.4
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/crowd.decay",
+     "script": "Kneels",
+     "properties": {
+      "key": "old_14_0",
+      "hole": 191.0,
+      "late": 0.74,
+      "last": true
+     }
+    }
+   }
+  },
+  {
+   "id": "kneels-0-4",
+   "name": "kneels-0-4",
+   "transform_3d": {
+    "position": [
+     189.58,
+     3.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/forgotten.png#spent-0",
+     "size": [
+      6,
+      6
+     ],
+     "offset": [
+      0.0,
+      3
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      1,
+      0.1,
+      0,
+      0
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "stand": {
+       "frames": [
+        "stand-0",
+        "stand-1",
+        "stand-2",
+        "stand-1"
+       ],
+       "seconds_per_frame": 0.34,
+       "looping": true
+      },
+      "draw": {
+       "frames": [
+        "draw-0",
+        "draw-1"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "reach": {
+       "frames": [
+        "reach-0",
+        "reach-1"
+       ],
+       "seconds_per_frame": 0.06,
+       "looping": true
+      },
+      "spent": {
+       "frames": [
+        "spent-0",
+        "spent-1"
+       ],
+       "seconds_per_frame": 0.5,
+       "looping": true
+      }
+     },
+     "playing": "spent",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "size_spread": 0.5,
+     "turbulence": 0.3,
+     "turbulence_scale": 3,
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      3
+     ],
+     "drag": 1.5,
+     "size": 0.28,
+     "size_end": 0.08,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.03,
+       0.035,
+       0.08,
+       1
+      ],
+      [
+       0.1,
+       0.12,
+       0.22,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      1.4
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/crowd.decay",
+     "script": "Kneels",
+     "properties": {
+      "key": "old_14_0",
+      "hole": 191.0,
+      "late": 0.4,
+      "last": false
+     }
+    }
+   }
+  },
+  {
+   "id": "kneels-0-5",
+   "name": "kneels-0-5",
+   "transform_3d": {
+    "position": [
+     189.53,
+     3.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/forgotten.png#spent-0",
+     "size": [
+      6,
+      6
+     ],
+     "offset": [
+      0.0,
+      3
+     ],
+     "layer": 6,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      1,
+      0.1,
+      0,
+      0
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "stand": {
+       "frames": [
+        "stand-0",
+        "stand-1",
+        "stand-2",
+        "stand-1"
+       ],
+       "seconds_per_frame": 0.34,
+       "looping": true
+      },
+      "draw": {
+       "frames": [
+        "draw-0",
+        "draw-1"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "reach": {
+       "frames": [
+        "reach-0",
+        "reach-1"
+       ],
+       "seconds_per_frame": 0.06,
+       "looping": true
+      },
+      "spent": {
+       "frames": [
+        "spent-0",
+        "spent-1"
+       ],
+       "seconds_per_frame": 0.5,
+       "looping": true
+      }
+     },
+     "playing": "spent",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "size_spread": 0.5,
+     "turbulence": 0.3,
+     "turbulence_scale": 3,
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      3
+     ],
+     "drag": 1.5,
+     "size": 0.28,
+     "size_end": 0.08,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.03,
+       0.035,
+       0.08,
+       1
+      ],
+      [
+       0.1,
+       0.12,
+       0.22,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      1.4
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/crowd.decay",
+     "script": "Kneels",
+     "properties": {
+      "key": "old_14_0",
+      "hole": 191.0,
+      "late": 0.51,
+      "last": false
+     }
+    }
+   }
+  },
+  {
+   "id": "kneels-0-6",
+   "name": "kneels-0-6",
+   "transform_3d": {
+    "position": [
+     190.66,
+     3.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/forgotten.png#spent-0",
+     "size": [
+      6,
+      6
+     ],
+     "offset": [
+      0.0,
+      3
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      1,
+      0.1,
+      0,
+      0
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "stand": {
+       "frames": [
+        "stand-0",
+        "stand-1",
+        "stand-2",
+        "stand-1"
+       ],
+       "seconds_per_frame": 0.34,
+       "looping": true
+      },
+      "draw": {
+       "frames": [
+        "draw-0",
+        "draw-1"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "reach": {
+       "frames": [
+        "reach-0",
+        "reach-1"
+       ],
+       "seconds_per_frame": 0.06,
+       "looping": true
+      },
+      "spent": {
+       "frames": [
+        "spent-0",
+        "spent-1"
+       ],
+       "seconds_per_frame": 0.5,
+       "looping": true
+      }
+     },
+     "playing": "spent",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "size_spread": 0.5,
+     "turbulence": 0.3,
+     "turbulence_scale": 3,
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      3
+     ],
+     "drag": 1.5,
+     "size": 0.28,
+     "size_end": 0.08,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.03,
+       0.035,
+       0.08,
+       1
+      ],
+      [
+       0.1,
+       0.12,
+       0.22,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      1.4
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/crowd.decay",
+     "script": "Kneels",
+     "properties": {
+      "key": "old_14_0",
+      "hole": 191.0,
+      "late": 0.23,
+      "last": false
+     }
+    }
+   }
+  },
+  {
+   "id": "kneels-0-7",
+   "name": "kneels-0-7",
+   "transform_3d": {
+    "position": [
+     191.63,
+     3.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/forgotten.png#spent-0",
+     "size": [
+      6,
+      6
+     ],
+     "offset": [
+      0.0,
+      3
+     ],
+     "layer": 6,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      1,
+      0.1,
+      0,
+      0
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "stand": {
+       "frames": [
+        "stand-0",
+        "stand-1",
+        "stand-2",
+        "stand-1"
+       ],
+       "seconds_per_frame": 0.34,
+       "looping": true
+      },
+      "draw": {
+       "frames": [
+        "draw-0",
+        "draw-1"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "reach": {
+       "frames": [
+        "reach-0",
+        "reach-1"
+       ],
+       "seconds_per_frame": 0.06,
+       "looping": true
+      },
+      "spent": {
+       "frames": [
+        "spent-0",
+        "spent-1"
+       ],
+       "seconds_per_frame": 0.5,
+       "looping": true
+      }
+     },
+     "playing": "spent",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "size_spread": 0.5,
+     "turbulence": 0.3,
+     "turbulence_scale": 3,
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      3
+     ],
+     "drag": 1.5,
+     "size": 0.28,
+     "size_end": 0.08,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.03,
+       0.035,
+       0.08,
+       1
+      ],
+      [
+       0.1,
+       0.12,
+       0.22,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      1.4
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/crowd.decay",
+     "script": "Kneels",
+     "properties": {
+      "key": "old_14_0",
+      "hole": 191.0,
+      "late": 0.65,
+      "last": false
+     }
+    }
+   }
+  },
+  {
+   "id": "kneels-0-8",
+   "name": "kneels-0-8",
+   "transform_3d": {
+    "position": [
+     192.48,
+     3.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/forgotten.png#spent-0",
+     "size": [
+      6,
+      6
+     ],
+     "offset": [
+      0.0,
+      3
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      1,
+      0.1,
+      0,
+      0
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "stand": {
+       "frames": [
+        "stand-0",
+        "stand-1",
+        "stand-2",
+        "stand-1"
+       ],
+       "seconds_per_frame": 0.34,
+       "looping": true
+      },
+      "draw": {
+       "frames": [
+        "draw-0",
+        "draw-1"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "reach": {
+       "frames": [
+        "reach-0",
+        "reach-1"
+       ],
+       "seconds_per_frame": 0.06,
+       "looping": true
+      },
+      "spent": {
+       "frames": [
+        "spent-0",
+        "spent-1"
+       ],
+       "seconds_per_frame": 0.5,
+       "looping": true
+      }
+     },
+     "playing": "spent",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "size_spread": 0.5,
+     "turbulence": 0.3,
+     "turbulence_scale": 3,
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      3
+     ],
+     "drag": 1.5,
+     "size": 0.28,
+     "size_end": 0.08,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.03,
+       0.035,
+       0.08,
+       1
+      ],
+      [
+       0.1,
+       0.12,
+       0.22,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      1.4
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/crowd.decay",
+     "script": "Kneels",
+     "properties": {
+      "key": "old_14_0",
+      "hole": 191.0,
+      "late": 0.97,
+      "last": false
+     }
+    }
+   }
+  },
+  {
+   "id": "kneels-0-9",
+   "name": "kneels-0-9",
+   "transform_3d": {
+    "position": [
+     193.54,
+     3.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/forgotten.png#spent-0",
+     "size": [
+      6,
+      6
+     ],
+     "offset": [
+      0.0,
+      3
+     ],
+     "layer": 6,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      1,
+      0.1,
+      0,
+      0
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "stand": {
+       "frames": [
+        "stand-0",
+        "stand-1",
+        "stand-2",
+        "stand-1"
+       ],
+       "seconds_per_frame": 0.34,
+       "looping": true
+      },
+      "draw": {
+       "frames": [
+        "draw-0",
+        "draw-1"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "reach": {
+       "frames": [
+        "reach-0",
+        "reach-1"
+       ],
+       "seconds_per_frame": 0.06,
+       "looping": true
+      },
+      "spent": {
+       "frames": [
+        "spent-0",
+        "spent-1"
+       ],
+       "seconds_per_frame": 0.5,
+       "looping": true
+      }
+     },
+     "playing": "spent",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "size_spread": 0.5,
+     "turbulence": 0.3,
+     "turbulence_scale": 3,
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      3
+     ],
+     "drag": 1.5,
+     "size": 0.28,
+     "size_end": 0.08,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.03,
+       0.035,
+       0.08,
+       1
+      ],
+      [
+       0.1,
+       0.12,
+       0.22,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      1.4
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/crowd.decay",
+     "script": "Kneels",
+     "properties": {
+      "key": "old_14_0",
+      "hole": 191.0,
+      "late": 0.3,
+      "last": false
+     }
+    }
+   }
+  },
+  {
    "id": "stream-0",
    "name": "stream-0",
    "transform_3d": {
