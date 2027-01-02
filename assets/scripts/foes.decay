@@ -102,6 +102,12 @@ shared fn is_remembered(loud: number) {
     Audio.play("audio/drains.wav", loud * 0.8);
 }
 
+// What comes from there, and finds the hare.
+shared fn harms(x: number) {
+    if Run.spared || Run.blue || Run.home || Run.out || Ashes.flame { return; }
+    Hare.on(World.find("hare")).knocked(x);
+}
+
 // What goes on there, and how much is heard of it here: all of it close by, and nothing from a room away.
 shared fn is_heard(sound: String, loud: number, x: number, y: number) {
     let dx = Run.x - x;

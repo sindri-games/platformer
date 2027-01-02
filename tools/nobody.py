@@ -147,3 +147,32 @@ def one(i, f, level, kept=False):
     if kind == "hands":
         return [thing(name, {**look, **script("shapes", "Hands")}, x, y)]
     return [thing(name, {**look, **script(*{"wolf": ("dark", "Wolf"), "stag": ("worn", "Stag")}[kind], left=more[0], right=more[1], key=f"{kind}_{level.slug}", stray=f"{name}-stray")}, x, y), stray(name, x, y)]
+
+
+def crowds(level):
+    """All of them at once, by what is left of the warmth: on the ice that is shut before it, and where it is cold in there."""
+    out, rng = [], np.random.default_rng(level.number)
+    still = dict(unlit=True, shader="shaders/forgotten.wgsl", shader_params=[1, 0.1, 0, 0], color_transform={"multiply": [1, 1, 1, 1], "offset": [0, 0, 0, 0]})
+    does = {"stand": (["stand-0", "stand-1", "stand-2", "stand-1"], 0.34), "draw": (["draw-0", "draw-1"], 0.2), "reach": (["reach-0", "reach-1"], 0.06), "spent": (["spent-0", "spent-1"], 0.5)}
+
+    def somebody(name, first, x, y, own):
+        # Not two of them one on the other: some are further off.
+        layer = 6 if len(out) % 2 else 4
+        look = {**sprite(f"forgotten.png#{first}-0", 6, 6, layer, oy=3, **still), **clips(first, **does)}
+        out.append(thing(name, {**look, **flecks("speck-puff", max=60, speed=4, offset=[0, 1.4], lifetime=0.8, gravity=[0, 3], size=0.28, size_end=0.08, colors=INKS), **own}, round(x, 2), y))
+
+    for i, old in enumerate(level.old):
+        x, y, w, h = old["box"]
+        ice = range(x, x + w)
+        room = [c for c in range(x - 9, x + w + 9) if (c in ice or solid(level, c, y + h - 1)) and not solid(level, c, y + h)]
+        where = [room[round(k * (len(room) - 1) / max(1, old["crowd"] - 1))] + 0.5 + rng.uniform(-0.3, 0.3) for k in range(old["crowd"])]
+        for k, at in enumerate(where):
+            somebody(f"kneels-{i}-{k}", "spent", at, y + h, script("crowd", "Kneels", key=f"old_{level.number}_{i}", hole=x + w / 2, late=round(rng.random(), 2), last=at == min(where, key=lambda one: abs(one - x + 0.5))))
+            out[-1]["transform_3d"]["scale"][0] = 1.0 if at < x + w / 2 else -1.0
+    for i, (x, y, w, h, *many) in enumerate(level.pockets):
+        for k in range(sum(many)):
+            at = x + w * (k + 0.5) / many[0]
+            # In between the others, or to the wall.
+            faces = -1 if at > x + w / 2 or (many[0] == 1 and solid(level, x - 1, y)) else 1
+            somebody(f"huddled-{i}-{k}", "stand", at, y, script("crowd", "Huddled", left=x, right=x + w, high=h, number=k, many=many[0], faces=faces))
+    return out

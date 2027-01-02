@@ -127,7 +127,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | flare | 40×40 | 4 × 1: burn-0 to 3 | frames | every area | **by hand**  |
 | flume | 32×24 | 4 × 1: side-0 to 3 | frames | Icebound Mill |  |
 | folded | 128×112 | 9 × 1: lean-0 to 1, unfold-0 to 2, slash-0 to 1, stuck-0 to 1 | frames | Cold Works, Hearthwick, Schoolhouse, The Core, 1 more | **by hand**  |
-| forgotten | 96×96 | 10 × 1: stand-0 to 2, draw-0 to 1, reach-0 to 1, spent-0 to 1, fall-0 | frames | The Crossing, Glass Hollow, Long Drip, Cold Works, 2 more | **by hand**  |
+| forgotten | 96×96 | 10 × 1: stand-0 to 2, draw-0 to 1, reach-0 to 1, spent-0 to 1, fall-0 | frames | The Crossing, Glass Hollow, Long Drip, Cold Works, 4 more | **by hand**  |
 | forgotten-arm | 48×192 | 2 × 1: over-0, down-0 | frames | The Crossing, Glass Hollow, Long Drip, Cold Works, 2 more |  |
 | forgotten-tall | 192×176 | 6 × 1: loom-0 to 1, bow-0 to 1, blow-0, hurt-0 | frames | The Crossing, Glass Hollow, Long Drip, Cold Works, 2 more |  |
 | fox | 80×52 | 12 × 1: trot-0 to 3, crouch-0 to 1, leap-0, tail-0 to 1, burst-0, sit-0 to 1 | frames | First Frost | **by hand**  |
@@ -164,7 +164,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | moth | 12×12 | 6 × 1: cold-0 to 2, warm-0 to 2 | frames | Undercroft | **by hand**  |
 | moth-lamp | 16×40 | 2 × 1: dead, lit | frames | Undercroft | **by hand**  |
 | mouths | 80×60 | 6 × 1: still-0 to 1, call-0 to 2, hush-0 | frames | Cold Works | **by hand**  |
-| ooze | 56×44 | 19 × 1: lie-0 to 5, slide-0 to 3, gather-0 to 3, rise-0 to 2, spent-0 to 1 | frames | First Frost, Cold Works, The Last Hearth, Lamp Road, 5 more | **by hand**  |
+| ooze | 56×44 | 19 × 1: lie-0 to 5, slide-0 to 3, gather-0 to 3, rise-0 to 2, spent-0 to 1 | frames | First Frost, Cold Works, The Last Hearth, Lamp Road, 4 more | **by hand**  |
 | owl | 34×26 | 7 × 1: sit-0, hark-0, alert-0, fly-0 to 3 | frames | Bell Wood | **by hand**  |
 | palm | 58×68 | 21 × 3: nobody-0 to 20, held-0 to 20, known-0 to 20 | frames | Under the Mountain, the ending-all page, the ending-some page, the last-night page |  |
 | patch | 16×16 | 16 × 1: cold-0 to 7, warm-0 to 7 | frames | Undercroft | **by hand**  |

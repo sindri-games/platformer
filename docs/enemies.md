@@ -76,6 +76,9 @@ The others are made by `tools/forgotten_sounds.py`, out of the same things, and 
 | The folded one *(built)* | A black stick, leant on a wall | Unfolds when it is gone by |
 | The mouths *(built)* | A heap of plates with a hole in each | Does nothing but call, and then the others come |
 
+**A crowd** is not a kind: it is the tall one, many times over (`crowd.decay`). On the ice over the Core they kneel, and whoever
+comes by is nothing to them. In the cold in there they stand, and only one of them at a time does anything.
+
 ## 10 they have got into
 
 | | What it does | And after |

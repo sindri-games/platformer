@@ -2,11 +2,6 @@
 
 const AWAY: number = 400.0;
 
-fn harms(x: number) {
-    if Run.spared || Run.blue || Run.home || Run.out || Ashes.flame { return; }
-    Hare.on(World.find("hare")).knocked(x);
-}
-
 const STILTS_COLD: number = 10.0;
 // How high it goes, how long each half of a leg is, and how low it gets.
 const HIGH: number = 8.0;

@@ -1,0 +1,271 @@
+// Those nobody remembers, a great many of them, where the last of the warmth is. It is cold that
+// hurts them, and so does too much fire: so they stand where the one meets the other.
+//
+// Outside the Core they kneel on the old blue ice and feel for what is behind it, and care for
+// nothing else. Whoever opens it lets them in. Inside, it is only bearable for them where it is for
+// the hare. They do not go out of there, and one that is driven out is gone at once.
+
+const NOWHERE: number = -400.0;
+
+// On the ice. They were here first.
+script Kneels {
+    // The ice they are at, as it is saved; where there is a way down once it has gone; how long it takes this one to see that.
+    @export let key: String = "";
+    @export let hole: number = 0.0;
+    @export let late: number = 0.0;
+    // One of them has seen who it was that did it.
+    @export let last: bool = false;
+    var since: number = 0.0;
+    var clock: number = 0.0;
+    var doing: String = "kneels";
+    var home: number = 0.0;
+    var floor_y: number = 0.0;
+    var vy: number = 0.0;
+    var glow: number = 0.0;
+    var by: number = -1.0;
+
+    fn start() {
+        this.home = this.transform.position.x;
+        this.floor_y = this.transform.position.y;
+        this.clock = this.late * 7.0;
+        if Save.flag(this.key, false) {
+            this.doing = "gone";
+            this.transform.position.y = NOWHERE;
+        }
+    }
+
+    fn begin(doing: String) {
+        this.doing = doing;
+        this.since = 0.0;
+    }
+
+    fn update(dt: number) {
+        if this.doing == "gone" { return; }
+        this.since += dt;
+        this.clock += dt;
+        this.glow = max(0.0, this.glow - dt * 3.0);
+        let t = this.since;
+        if this.doing == "kneels" {
+            // A hand goes over the ice, and stops, and goes on.
+            let feels = sin(this.clock * (1.1 + this.late * 0.6));
+            this.transform.position.x = this.home + feels * feels * feels * 0.14;
+            if time_for(this.clock, dt, 2.3 + this.late) { is_heard("gropes", 0.3, this.home, this.floor_y); }
+            if this.by != Run.flares && flared(this.home, this.floor_y + 1.0, 0.5, 1.0) {
+                // It hurts, and it is not what they came for.
+                this.by = Run.flares;
+                this.glow = 1.0;
+                it_stings();
+            }
+            if Save.flag(this.key, false) { begin("sees"); }
+        } else if this.doing == "sees" {
+            // For a moment none of them can believe it.
+            if this.last && t > 3.0 {
+                is_heard("cricks", 0.6, this.home, this.floor_y);
+                Animation.play(this.entity, "stand");
+                begin("looks");
+            } else if !this.last && t > 0.7 + this.late * 1.9 {
+                Animation.play(this.entity, "reach");
+                is_heard("reaches", 0.45, this.home, this.floor_y);
+                this.transform.scale.x = sign(this.hole - this.home + 0.01);
+                this.vy = 5.0;
+                begin("goes");
+            }
+        } else if this.doing == "looks" {
+            this.transform.scale.x = sign(Run.x - this.home + 0.01);
+            this.glow = min(1.0, t * 2.0);
+            if t > 1.5 {
+                Animation.play(this.entity, "reach");
+                is_heard("reaches", 0.45, this.home, this.floor_y);
+                this.transform.scale.x = sign(this.hole - this.home + 0.01);
+                this.vy = 5.0;
+                begin("goes");
+            }
+        } else {
+            // In, by whatever way there is, and over each other.
+            let off = this.hole - this.transform.position.x;
+            this.transform.position.x += clamp(off, -dt * 15.0, dt * 15.0);
+            let over = abs(off) < 1.5;
+            this.vy -= 42.0 * dt;
+            this.transform.position.y += this.vy * dt;
+            if !over { this.transform.position.y = max(this.floor_y, this.transform.position.y); }
+            if this.transform.position.y < this.floor_y - 9.0 {
+                is_heard("drops", 0.5, this.hole, this.floor_y);
+                this.transform.position.y = NOWHERE;
+                this.doing = "gone";
+                return;
+            }
+        }
+        this.sprite.shader_params.x = 1.0;
+        this.sprite.shader_params.y = 0.12 + this.glow * 0.9;
+    }
+}
+
+const NOTICES: number = 0.55;
+const DRAWS: number = 0.68;
+const LUNGES: number = 21.0;
+const SPENT: number = 1.2;
+// One of them at a time, so that there is always something to be got out of the way of.
+const TURN: number = 1.7;
+const COLD: number = 4.0;
+const BURNS: number = 0.9;
+
+// Where it is cold, in there. They stand close, and somebody else coming in is somebody warm.
+script Huddled {
+    // From where to where it is cold, and which of them this is, of how many.
+    @export let left: number = 0.0;
+    @export let right: number = 0.0;
+    @export let high: number = 5.0;
+    @export let number: number = 0.0;
+    @export let many: number = 1.0;
+    // Which way, when there is nobody: they have their backs to the heat.
+    @export let faces: number = 1.0;
+    var doing: String = "stands";
+    var since: number = 0.0;
+    var home: Vec2 = Vec2(0.0, 0.0);
+    var way: number = 1.0;
+    var to_x: number = 0.0;
+    var vx: number = 0.0;
+    var means: number = 0.0;
+    var here: number = 1.0;
+    var cold: number = COLD;
+    var by: number = -1.0;
+    var glow: number = 0.0;
+    var did: bool = false;
+    var seen_for: number = 0.0;
+
+    fn start() {
+        this.home = Vec2(this.transform.position.x, this.transform.position.y);
+        this.way = this.faces;
+    }
+
+    fn begin(doing: String, clip: String) {
+        this.doing = doing;
+        this.since = 0.0;
+        this.did = false;
+        Animation.play(this.entity, clip);
+    }
+
+    fn somebody_is_in() -> bool {
+        return !Run.out && !Ashes.flame && !Run.home && Run.x > this.left - 0.6 && Run.x < this.right + 0.6 && Run.y > this.home.y - 0.5 && Run.y < this.home.y + this.high;
+    }
+
+    fn update(dt: number) {
+        if Small.asleep || this.doing == "gone" { return; }
+        this.glow = max(0.0, this.glow - dt * 5.0);
+        if Blow.hold > 0.0 { return; }
+        this.since += dt;
+        let t = this.since;
+        if somebody_is_in() { this.seen_for += dt; } else { this.seen_for = 0.0; }
+        if this.doing == "burns" {
+            burns(t, dt);
+            return;
+        }
+        this.transform.position.x += this.vx * dt;
+        this.vx = this.vx * exp(-5.0 * dt);
+        if this.doing == "stands" { stands(dt); } else if this.doing == "draws" {
+            this.means = min(1.0, t * 3.0);
+            this.transform.position.x -= this.way * dt * 0.8;
+            if t > DRAWS {
+                Audio.play("audio/reaches.wav", 0.6);
+                begin("reaches", "reach");
+            }
+        } else if this.doing == "reaches" {
+            let x = this.transform.position.x + this.way * LUNGES * dt;
+            this.transform.position.x = x;
+            if !this.did && hare_within(x + this.way * 0.9, this.home.y + 0.75, 0.95, 0.42) {
+                this.did = true;
+                harms(x - this.way * 2.0);
+            }
+            if (this.to_x - x) * this.way <= 0.0 { begin("spent", "spent"); }
+        } else if this.doing == "spent" {
+            this.means = max(0.05, 0.6 - t);
+            if t > SPENT { begin("stands", "stand"); }
+        } else if this.doing == "reels" && t > 0.5 {
+            begin("stands", "stand");
+        }
+        let x = this.transform.position.x;
+        if x < this.left - 0.3 || x > this.right + 0.3 {
+            // Out there it is more than they can have.
+            Audio.play("audio/calls.wav", 0.3);
+            is_remembered(0.35);
+            FireBack.emit(x, this.home.y + 1.2, 1.0);
+            begin("burns", "draw");
+            return;
+        }
+        shows();
+        is_hit(x);
+    }
+
+    fn stands(dt: number) {
+        // Back to where it was, between the others.
+        let off = this.home.x - this.transform.position.x;
+        this.transform.position.x += clamp(off, -dt * 2.2, dt * 2.2);
+        if this.seen_for <= 0.0 {
+            this.means = max(0.05, this.means - dt);
+            this.way = this.faces;
+            return;
+        }
+        // All of them at once: a face, and a face, and a face.
+        if this.seen_for > 0.12 + this.number * 0.05 {
+            this.way = sign(Run.x - this.transform.position.x + 0.01);
+            this.means = min(0.45, this.means + dt * 2.0);
+            if this.number == 0.0 && this.seen_for - dt <= 0.12 { Audio.play("audio/cricks.wav", 0.6); }
+        }
+        if this.seen_for < NOTICES + this.number * 0.05 { return; }
+        if floor(Run.clock / TURN) % this.many != this.number || Run.clock % TURN > 0.1 { return; }
+        if Run.y > this.home.y + 3.0 { return; }
+        Audio.play("audio/draws-in.wav", 0.6);
+        this.way = sign(Run.x - this.transform.position.x + 0.01);
+        this.to_x = clamp(Run.x + this.way * 2.4, this.left + 0.3, this.right - 0.3);
+        begin("draws", "draw");
+    }
+
+    fn is_hit(x: number) {
+        let strikes = this.doing == "reaches";
+        let how = meets(x, this.home.y + 1.2, 0.55, 1.2, this.by, true);
+        if how != WARMED { return; }
+        this.by = Run.flares;
+        this.cold = thawed_by(how, this.cold, x, this.home.y + 1.2);
+        this.vx = pushed_off(how, x) * 1.3;
+        Effects.emit(this.entity, 14.0);
+        this.glow = 1.0;
+        if this.cold > 0.0 {
+            it_stings();
+            if !strikes { begin("reels", "draw"); }
+            return;
+        }
+        is_remembered(0.4);
+        Effects.emit(this.entity, 30.0);
+        Blows.on(World.find("blow")).takes(this.entity);
+        this.doing = "gone";
+    }
+
+    // Like paper does: from the edges, and up.
+    fn burns(t: number, dt: number) {
+        this.transform.position.x += this.vx * dt;
+        this.vx = this.vx * exp(-5.0 * dt);
+        this.means = 1.0;
+        this.here = max(0.0, 1.0 - t / BURNS);
+        if time_for(t, dt, 0.06) { Effects.emit(this.entity, 4.0); }
+        shows();
+        if t < BURNS { return; }
+        this.doing = "gone";
+        this.transform.position.y = NOWHERE;
+    }
+
+    fn shows() {
+        this.transform.scale.x = this.way;
+        this.sprite.shader_params.x = this.here;
+        this.sprite.shader_params.y = max(this.means, this.glow);
+    }
+
+    on Rekindled() {
+        this.transform.position.x = this.home.x;
+        this.transform.position.y = this.home.y;
+        this.cold = COLD;
+        this.here = 1.0;
+        this.vx = 0.0;
+        this.seen_for = 0.0;
+        begin("stands", "stand");
+    }
+}

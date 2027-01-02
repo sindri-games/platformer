@@ -9054,8 +9054,8 @@
    "name": "folded-0",
    "transform_3d": {
     "position": [
-     141.0,
-     56.0,
+     75.5,
+     15.0,
      0.0
     ],
     "rotation": [
@@ -9229,898 +9229,12 @@
    }
   },
   {
-   "id": "ooze-1",
-   "name": "ooze-1",
+   "id": "folded-1",
+   "name": "folded-1",
    "transform_3d": {
     "position": [
-     146.0,
-     38.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/ooze.png#lie-0",
-     "size": [
-      3.5,
-      2.75
-     ],
-     "offset": [
-      0.0,
-      1.375
-     ],
-     "layer": 5,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "color_transform": {
-      "multiply": [
-       1,
-       1,
-       1,
-       1
-      ],
-      "offset": [
-       0,
-       0,
-       0,
-       0
-      ]
-     }
-    },
-    "sindri.animation.sprite": {
-     "clips": {
-      "lie": {
-       "frames": [
-        "lie-0",
-        "lie-1",
-        "lie-2",
-        "lie-3",
-        "lie-4",
-        "lie-5"
-       ],
-       "seconds_per_frame": 0.2,
-       "looping": true
-      },
-      "slide": {
-       "frames": [
-        "slide-0",
-        "slide-1",
-        "slide-2",
-        "slide-3"
-       ],
-       "seconds_per_frame": 0.09,
-       "looping": true
-      },
-      "gather": {
-       "frames": [
-        "gather-0",
-        "gather-1",
-        "gather-2",
-        "gather-3"
-       ],
-       "seconds_per_frame": 0.07,
-       "looping": true
-      },
-      "rise": {
-       "frames": [
-        "rise-0",
-        "rise-1",
-        "rise-2"
-       ],
-       "seconds_per_frame": 0.05,
-       "looping": true
-      },
-      "spent": {
-       "frames": [
-        "spent-0",
-        "spent-1"
-       ],
-       "seconds_per_frame": 0.4,
-       "looping": true
-      }
-     },
-     "playing": "lie",
-     "speed": 1
-    },
-    "sindri.particles": {
-     "frames": [
-      "bit-0",
-      "bit-1",
-      "bit-2",
-      "bit-3"
-     ],
-     "frame_order": "random",
-     "random_rotation": true,
-     "spin": 200,
-     "size_spread": 0.5,
-     "landing": "bounce",
-     "land_on": 17,
-     "bounce": 0.2,
-     "playing": false,
-     "texture": "textures/speck-crumb.png",
-     "rate": 0,
-     "max": 140,
-     "lifetime": 1.0,
-     "lifetime_spread": 0.4,
-     "speed": 6,
-     "speed_spread": 0.6,
-     "direction": 90,
-     "spread": 360,
-     "shape": "circle",
-     "shape_size": [
-      0.3,
-      0.3
-     ],
-     "gravity": [
-      0,
-      -9
-     ],
-     "drag": 1.5,
-     "size": 0.408,
-     "size_end": 0.12,
-     "space": "world",
-     "layer": 9,
-     "colors": [
-      [
-       0.03,
-       0.035,
-       0.08,
-       1
-      ],
-      [
-       0.1,
-       0.12,
-       0.22,
-       0
-      ]
-     ],
-     "offset": [
-      0,
-      0.7
-     ]
-    },
-    "sindri.script": {
-     "source": "scripts/dark.decay",
-     "script": "Ooze",
-     "properties": {
-      "left": 140.0,
-      "right": 150.0
-     }
-    }
-   }
-  },
-  {
-   "id": "ooze-2",
-   "name": "ooze-2",
-   "transform_3d": {
-    "position": [
-     158.0,
-     14.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/ooze.png#lie-0",
-     "size": [
-      3.5,
-      2.75
-     ],
-     "offset": [
-      0.0,
-      1.375
-     ],
-     "layer": 5,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "color_transform": {
-      "multiply": [
-       1,
-       1,
-       1,
-       1
-      ],
-      "offset": [
-       0,
-       0,
-       0,
-       0
-      ]
-     }
-    },
-    "sindri.animation.sprite": {
-     "clips": {
-      "lie": {
-       "frames": [
-        "lie-0",
-        "lie-1",
-        "lie-2",
-        "lie-3",
-        "lie-4",
-        "lie-5"
-       ],
-       "seconds_per_frame": 0.2,
-       "looping": true
-      },
-      "slide": {
-       "frames": [
-        "slide-0",
-        "slide-1",
-        "slide-2",
-        "slide-3"
-       ],
-       "seconds_per_frame": 0.09,
-       "looping": true
-      },
-      "gather": {
-       "frames": [
-        "gather-0",
-        "gather-1",
-        "gather-2",
-        "gather-3"
-       ],
-       "seconds_per_frame": 0.07,
-       "looping": true
-      },
-      "rise": {
-       "frames": [
-        "rise-0",
-        "rise-1",
-        "rise-2"
-       ],
-       "seconds_per_frame": 0.05,
-       "looping": true
-      },
-      "spent": {
-       "frames": [
-        "spent-0",
-        "spent-1"
-       ],
-       "seconds_per_frame": 0.4,
-       "looping": true
-      }
-     },
-     "playing": "lie",
-     "speed": 1
-    },
-    "sindri.particles": {
-     "frames": [
-      "bit-0",
-      "bit-1",
-      "bit-2",
-      "bit-3"
-     ],
-     "frame_order": "random",
-     "random_rotation": true,
-     "spin": 200,
-     "size_spread": 0.5,
-     "landing": "bounce",
-     "land_on": 17,
-     "bounce": 0.2,
-     "playing": false,
-     "texture": "textures/speck-crumb.png",
-     "rate": 0,
-     "max": 140,
-     "lifetime": 1.0,
-     "lifetime_spread": 0.4,
-     "speed": 6,
-     "speed_spread": 0.6,
-     "direction": 90,
-     "spread": 360,
-     "shape": "circle",
-     "shape_size": [
-      0.3,
-      0.3
-     ],
-     "gravity": [
-      0,
-      -9
-     ],
-     "drag": 1.5,
-     "size": 0.408,
-     "size_end": 0.12,
-     "space": "world",
-     "layer": 9,
-     "colors": [
-      [
-       0.03,
-       0.035,
-       0.08,
-       1
-      ],
-      [
-       0.1,
-       0.12,
-       0.22,
-       0
-      ]
-     ],
-     "offset": [
-      0,
-      0.7
-     ]
-    },
-    "sindri.script": {
-     "source": "scripts/dark.decay",
-     "script": "Ooze",
-     "properties": {
-      "left": 153.0,
-      "right": 164.0
-     }
-    }
-   }
-  },
-  {
-   "id": "folded-3",
-   "name": "folded-3",
-   "transform_3d": {
-    "position": [
-     168.0,
-     25.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/folded.png#lean-0",
-     "size": [
-      8.0,
-      7.0
-     ],
-     "offset": [
-      0.0,
-      3.5
-     ],
-     "layer": 5,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "color_transform": {
-      "multiply": [
-       1,
-       1,
-       1,
-       1
-      ],
-      "offset": [
-       0,
-       0,
-       0,
-       0
-      ]
-     }
-    },
-    "sindri.animation.sprite": {
-     "clips": {
-      "lean": {
-       "frames": [
-        "lean-0",
-        "lean-0",
-        "lean-0",
-        "lean-0",
-        "lean-0",
-        "lean-0",
-        "lean-0",
-        "lean-0",
-        "lean-0",
-        "lean-0",
-        "lean-0",
-        "lean-0",
-        "lean-0",
-        "lean-0",
-        "lean-1"
-       ],
-       "seconds_per_frame": 0.2,
-       "looping": true
-      },
-      "unfold": {
-       "frames": [
-        "unfold-0",
-        "unfold-1",
-        "unfold-2"
-       ],
-       "seconds_per_frame": 0.15,
-       "looping": true
-      },
-      "slash": {
-       "frames": [
-        "slash-0",
-        "slash-1"
-       ],
-       "seconds_per_frame": 0.09,
-       "looping": true
-      },
-      "stuck": {
-       "frames": [
-        "stuck-0",
-        "stuck-1"
-       ],
-       "seconds_per_frame": 0.4,
-       "looping": true
-      },
-      "fold": {
-       "frames": [
-        "unfold-2",
-        "unfold-1",
-        "unfold-0"
-       ],
-       "seconds_per_frame": 0.15,
-       "looping": true
-      }
-     },
-     "playing": "lean",
-     "speed": 1
-    },
-    "sindri.particles": {
-     "frames": [
-      "bit-0",
-      "bit-1",
-      "bit-2",
-      "bit-3"
-     ],
-     "frame_order": "random",
-     "random_rotation": true,
-     "spin": 200,
-     "size_spread": 0.5,
-     "landing": "bounce",
-     "land_on": 17,
-     "bounce": 0.2,
-     "playing": false,
-     "texture": "textures/speck-crumb.png",
-     "rate": 0,
-     "max": 140,
-     "lifetime": 1.0,
-     "lifetime_spread": 0.4,
-     "speed": 6,
-     "speed_spread": 0.6,
-     "direction": 90,
-     "spread": 360,
-     "shape": "circle",
-     "shape_size": [
-      0.3,
-      0.3
-     ],
-     "gravity": [
-      0,
-      -9
-     ],
-     "drag": 1.5,
-     "size": 0.408,
-     "size_end": 0.12,
-     "space": "world",
-     "layer": 9,
-     "colors": [
-      [
-       0.03,
-       0.035,
-       0.08,
-       1
-      ],
-      [
-       0.1,
-       0.12,
-       0.22,
-       0
-      ]
-     ],
-     "offset": [
-      0,
-      0.7
-     ]
-    },
-    "sindri.script": {
-     "source": "scripts/lurking.decay",
-     "script": "Folded",
-     "properties": {}
-    }
-   }
-  },
-  {
-   "id": "folded-4",
-   "name": "folded-4",
-   "transform_3d": {
-    "position": [
-     110.0,
-     12.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/folded.png#lean-0",
-     "size": [
-      8.0,
-      7.0
-     ],
-     "offset": [
-      0.0,
-      3.5
-     ],
-     "layer": 5,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "color_transform": {
-      "multiply": [
-       1,
-       1,
-       1,
-       1
-      ],
-      "offset": [
-       0,
-       0,
-       0,
-       0
-      ]
-     }
-    },
-    "sindri.animation.sprite": {
-     "clips": {
-      "lean": {
-       "frames": [
-        "lean-0",
-        "lean-0",
-        "lean-0",
-        "lean-0",
-        "lean-0",
-        "lean-0",
-        "lean-0",
-        "lean-0",
-        "lean-0",
-        "lean-0",
-        "lean-0",
-        "lean-0",
-        "lean-0",
-        "lean-0",
-        "lean-1"
-       ],
-       "seconds_per_frame": 0.2,
-       "looping": true
-      },
-      "unfold": {
-       "frames": [
-        "unfold-0",
-        "unfold-1",
-        "unfold-2"
-       ],
-       "seconds_per_frame": 0.15,
-       "looping": true
-      },
-      "slash": {
-       "frames": [
-        "slash-0",
-        "slash-1"
-       ],
-       "seconds_per_frame": 0.09,
-       "looping": true
-      },
-      "stuck": {
-       "frames": [
-        "stuck-0",
-        "stuck-1"
-       ],
-       "seconds_per_frame": 0.4,
-       "looping": true
-      },
-      "fold": {
-       "frames": [
-        "unfold-2",
-        "unfold-1",
-        "unfold-0"
-       ],
-       "seconds_per_frame": 0.15,
-       "looping": true
-      }
-     },
-     "playing": "lean",
-     "speed": 1
-    },
-    "sindri.particles": {
-     "frames": [
-      "bit-0",
-      "bit-1",
-      "bit-2",
-      "bit-3"
-     ],
-     "frame_order": "random",
-     "random_rotation": true,
-     "spin": 200,
-     "size_spread": 0.5,
-     "landing": "bounce",
-     "land_on": 17,
-     "bounce": 0.2,
-     "playing": false,
-     "texture": "textures/speck-crumb.png",
-     "rate": 0,
-     "max": 140,
-     "lifetime": 1.0,
-     "lifetime_spread": 0.4,
-     "speed": 6,
-     "speed_spread": 0.6,
-     "direction": 90,
-     "spread": 360,
-     "shape": "circle",
-     "shape_size": [
-      0.3,
-      0.3
-     ],
-     "gravity": [
-      0,
-      -9
-     ],
-     "drag": 1.5,
-     "size": 0.408,
-     "size_end": 0.12,
-     "space": "world",
-     "layer": 9,
-     "colors": [
-      [
-       0.03,
-       0.035,
-       0.08,
-       1
-      ],
-      [
-       0.1,
-       0.12,
-       0.22,
-       0
-      ]
-     ],
-     "offset": [
-      0,
-      0.7
-     ]
-    },
-    "sindri.script": {
-     "source": "scripts/lurking.decay",
-     "script": "Folded",
-     "properties": {}
-    }
-   }
-  },
-  {
-   "id": "ooze-5",
-   "name": "ooze-5",
-   "transform_3d": {
-    "position": [
-     69.0,
-     12.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/ooze.png#lie-0",
-     "size": [
-      3.5,
-      2.75
-     ],
-     "offset": [
-      0.0,
-      1.375
-     ],
-     "layer": 5,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "color_transform": {
-      "multiply": [
-       1,
-       1,
-       1,
-       1
-      ],
-      "offset": [
-       0,
-       0,
-       0,
-       0
-      ]
-     }
-    },
-    "sindri.animation.sprite": {
-     "clips": {
-      "lie": {
-       "frames": [
-        "lie-0",
-        "lie-1",
-        "lie-2",
-        "lie-3",
-        "lie-4",
-        "lie-5"
-       ],
-       "seconds_per_frame": 0.2,
-       "looping": true
-      },
-      "slide": {
-       "frames": [
-        "slide-0",
-        "slide-1",
-        "slide-2",
-        "slide-3"
-       ],
-       "seconds_per_frame": 0.09,
-       "looping": true
-      },
-      "gather": {
-       "frames": [
-        "gather-0",
-        "gather-1",
-        "gather-2",
-        "gather-3"
-       ],
-       "seconds_per_frame": 0.07,
-       "looping": true
-      },
-      "rise": {
-       "frames": [
-        "rise-0",
-        "rise-1",
-        "rise-2"
-       ],
-       "seconds_per_frame": 0.05,
-       "looping": true
-      },
-      "spent": {
-       "frames": [
-        "spent-0",
-        "spent-1"
-       ],
-       "seconds_per_frame": 0.4,
-       "looping": true
-      }
-     },
-     "playing": "lie",
-     "speed": 1
-    },
-    "sindri.particles": {
-     "frames": [
-      "bit-0",
-      "bit-1",
-      "bit-2",
-      "bit-3"
-     ],
-     "frame_order": "random",
-     "random_rotation": true,
-     "spin": 200,
-     "size_spread": 0.5,
-     "landing": "bounce",
-     "land_on": 17,
-     "bounce": 0.2,
-     "playing": false,
-     "texture": "textures/speck-crumb.png",
-     "rate": 0,
-     "max": 140,
-     "lifetime": 1.0,
-     "lifetime_spread": 0.4,
-     "speed": 6,
-     "speed_spread": 0.6,
-     "direction": 90,
-     "spread": 360,
-     "shape": "circle",
-     "shape_size": [
-      0.3,
-      0.3
-     ],
-     "gravity": [
-      0,
-      -9
-     ],
-     "drag": 1.5,
-     "size": 0.408,
-     "size_end": 0.12,
-     "space": "world",
-     "layer": 9,
-     "colors": [
-      [
-       0.03,
-       0.035,
-       0.08,
-       1
-      ],
-      [
-       0.1,
-       0.12,
-       0.22,
-       0
-      ]
-     ],
-     "offset": [
-      0,
-      0.7
-     ]
-    },
-    "sindri.script": {
-     "source": "scripts/dark.decay",
-     "script": "Ooze",
-     "properties": {
-      "left": 66.0,
-      "right": 73.0
-     }
-    }
-   }
-  },
-  {
-   "id": "folded-6",
-   "name": "folded-6",
-   "transform_3d": {
-    "position": [
-     31.0,
-     21.0,
+     81.0,
+     15.0,
      0.0
     ],
     "rotation": [
@@ -10792,6 +9906,1799 @@
    }
   },
   {
+   "id": "huddled-1-0",
+   "name": "huddled-1-0",
+   "transform_3d": {
+    "position": [
+     103.0,
+     61.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/forgotten.png#stand-0",
+     "size": [
+      6,
+      6
+     ],
+     "offset": [
+      0.0,
+      3
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      1,
+      0.1,
+      0,
+      0
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "stand": {
+       "frames": [
+        "stand-0",
+        "stand-1",
+        "stand-2",
+        "stand-1"
+       ],
+       "seconds_per_frame": 0.34,
+       "looping": true
+      },
+      "draw": {
+       "frames": [
+        "draw-0",
+        "draw-1"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "reach": {
+       "frames": [
+        "reach-0",
+        "reach-1"
+       ],
+       "seconds_per_frame": 0.06,
+       "looping": true
+      },
+      "spent": {
+       "frames": [
+        "spent-0",
+        "spent-1"
+       ],
+       "seconds_per_frame": 0.5,
+       "looping": true
+      }
+     },
+     "playing": "stand",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "size_spread": 0.5,
+     "turbulence": 0.3,
+     "turbulence_scale": 3,
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      3
+     ],
+     "drag": 1.5,
+     "size": 0.28,
+     "size_end": 0.08,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.03,
+       0.035,
+       0.08,
+       1
+      ],
+      [
+       0.1,
+       0.12,
+       0.22,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      1.4
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/crowd.decay",
+     "script": "Huddled",
+     "properties": {
+      "left": 100,
+      "right": 106,
+      "high": 5,
+      "number": 0,
+      "many": 1,
+      "faces": -1
+     }
+    }
+   }
+  },
+  {
+   "id": "huddled-2-0",
+   "name": "huddled-2-0",
+   "transform_3d": {
+    "position": [
+     135.67,
+     38.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/forgotten.png#stand-0",
+     "size": [
+      6,
+      6
+     ],
+     "offset": [
+      0.0,
+      3
+     ],
+     "layer": 6,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      1,
+      0.1,
+      0,
+      0
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "stand": {
+       "frames": [
+        "stand-0",
+        "stand-1",
+        "stand-2",
+        "stand-1"
+       ],
+       "seconds_per_frame": 0.34,
+       "looping": true
+      },
+      "draw": {
+       "frames": [
+        "draw-0",
+        "draw-1"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "reach": {
+       "frames": [
+        "reach-0",
+        "reach-1"
+       ],
+       "seconds_per_frame": 0.06,
+       "looping": true
+      },
+      "spent": {
+       "frames": [
+        "spent-0",
+        "spent-1"
+       ],
+       "seconds_per_frame": 0.5,
+       "looping": true
+      }
+     },
+     "playing": "stand",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "size_spread": 0.5,
+     "turbulence": 0.3,
+     "turbulence_scale": 3,
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      3
+     ],
+     "drag": 1.5,
+     "size": 0.28,
+     "size_end": 0.08,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.03,
+       0.035,
+       0.08,
+       1
+      ],
+      [
+       0.1,
+       0.12,
+       0.22,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      1.4
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/crowd.decay",
+     "script": "Huddled",
+     "properties": {
+      "left": 134,
+      "right": 144,
+      "high": 8,
+      "number": 0,
+      "many": 3,
+      "faces": 1
+     }
+    }
+   }
+  },
+  {
+   "id": "huddled-2-1",
+   "name": "huddled-2-1",
+   "transform_3d": {
+    "position": [
+     139.0,
+     38.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/forgotten.png#stand-0",
+     "size": [
+      6,
+      6
+     ],
+     "offset": [
+      0.0,
+      3
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      1,
+      0.1,
+      0,
+      0
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "stand": {
+       "frames": [
+        "stand-0",
+        "stand-1",
+        "stand-2",
+        "stand-1"
+       ],
+       "seconds_per_frame": 0.34,
+       "looping": true
+      },
+      "draw": {
+       "frames": [
+        "draw-0",
+        "draw-1"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "reach": {
+       "frames": [
+        "reach-0",
+        "reach-1"
+       ],
+       "seconds_per_frame": 0.06,
+       "looping": true
+      },
+      "spent": {
+       "frames": [
+        "spent-0",
+        "spent-1"
+       ],
+       "seconds_per_frame": 0.5,
+       "looping": true
+      }
+     },
+     "playing": "stand",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "size_spread": 0.5,
+     "turbulence": 0.3,
+     "turbulence_scale": 3,
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      3
+     ],
+     "drag": 1.5,
+     "size": 0.28,
+     "size_end": 0.08,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.03,
+       0.035,
+       0.08,
+       1
+      ],
+      [
+       0.1,
+       0.12,
+       0.22,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      1.4
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/crowd.decay",
+     "script": "Huddled",
+     "properties": {
+      "left": 134,
+      "right": 144,
+      "high": 8,
+      "number": 1,
+      "many": 3,
+      "faces": 1
+     }
+    }
+   }
+  },
+  {
+   "id": "huddled-2-2",
+   "name": "huddled-2-2",
+   "transform_3d": {
+    "position": [
+     142.33,
+     38.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/forgotten.png#stand-0",
+     "size": [
+      6,
+      6
+     ],
+     "offset": [
+      0.0,
+      3
+     ],
+     "layer": 6,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      1,
+      0.1,
+      0,
+      0
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "stand": {
+       "frames": [
+        "stand-0",
+        "stand-1",
+        "stand-2",
+        "stand-1"
+       ],
+       "seconds_per_frame": 0.34,
+       "looping": true
+      },
+      "draw": {
+       "frames": [
+        "draw-0",
+        "draw-1"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "reach": {
+       "frames": [
+        "reach-0",
+        "reach-1"
+       ],
+       "seconds_per_frame": 0.06,
+       "looping": true
+      },
+      "spent": {
+       "frames": [
+        "spent-0",
+        "spent-1"
+       ],
+       "seconds_per_frame": 0.5,
+       "looping": true
+      }
+     },
+     "playing": "stand",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "size_spread": 0.5,
+     "turbulence": 0.3,
+     "turbulence_scale": 3,
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      3
+     ],
+     "drag": 1.5,
+     "size": 0.28,
+     "size_end": 0.08,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.03,
+       0.035,
+       0.08,
+       1
+      ],
+      [
+       0.1,
+       0.12,
+       0.22,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      1.4
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/crowd.decay",
+     "script": "Huddled",
+     "properties": {
+      "left": 134,
+      "right": 144,
+      "high": 8,
+      "number": 2,
+      "many": 3,
+      "faces": -1
+     }
+    }
+   }
+  },
+  {
+   "id": "huddled-3-0",
+   "name": "huddled-3-0",
+   "transform_3d": {
+    "position": [
+     161.2,
+     14.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/forgotten.png#stand-0",
+     "size": [
+      6,
+      6
+     ],
+     "offset": [
+      0.0,
+      3
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      1,
+      0.1,
+      0,
+      0
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "stand": {
+       "frames": [
+        "stand-0",
+        "stand-1",
+        "stand-2",
+        "stand-1"
+       ],
+       "seconds_per_frame": 0.34,
+       "looping": true
+      },
+      "draw": {
+       "frames": [
+        "draw-0",
+        "draw-1"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "reach": {
+       "frames": [
+        "reach-0",
+        "reach-1"
+       ],
+       "seconds_per_frame": 0.06,
+       "looping": true
+      },
+      "spent": {
+       "frames": [
+        "spent-0",
+        "spent-1"
+       ],
+       "seconds_per_frame": 0.5,
+       "looping": true
+      }
+     },
+     "playing": "stand",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "size_spread": 0.5,
+     "turbulence": 0.3,
+     "turbulence_scale": 3,
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      3
+     ],
+     "drag": 1.5,
+     "size": 0.28,
+     "size_end": 0.08,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.03,
+       0.035,
+       0.08,
+       1
+      ],
+      [
+       0.1,
+       0.12,
+       0.22,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      1.4
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/crowd.decay",
+     "script": "Huddled",
+     "properties": {
+      "left": 160,
+      "right": 172,
+      "high": 6,
+      "number": 0,
+      "many": 5,
+      "faces": 1
+     }
+    }
+   }
+  },
+  {
+   "id": "huddled-3-1",
+   "name": "huddled-3-1",
+   "transform_3d": {
+    "position": [
+     163.6,
+     14.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/forgotten.png#stand-0",
+     "size": [
+      6,
+      6
+     ],
+     "offset": [
+      0.0,
+      3
+     ],
+     "layer": 6,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      1,
+      0.1,
+      0,
+      0
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "stand": {
+       "frames": [
+        "stand-0",
+        "stand-1",
+        "stand-2",
+        "stand-1"
+       ],
+       "seconds_per_frame": 0.34,
+       "looping": true
+      },
+      "draw": {
+       "frames": [
+        "draw-0",
+        "draw-1"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "reach": {
+       "frames": [
+        "reach-0",
+        "reach-1"
+       ],
+       "seconds_per_frame": 0.06,
+       "looping": true
+      },
+      "spent": {
+       "frames": [
+        "spent-0",
+        "spent-1"
+       ],
+       "seconds_per_frame": 0.5,
+       "looping": true
+      }
+     },
+     "playing": "stand",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "size_spread": 0.5,
+     "turbulence": 0.3,
+     "turbulence_scale": 3,
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      3
+     ],
+     "drag": 1.5,
+     "size": 0.28,
+     "size_end": 0.08,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.03,
+       0.035,
+       0.08,
+       1
+      ],
+      [
+       0.1,
+       0.12,
+       0.22,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      1.4
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/crowd.decay",
+     "script": "Huddled",
+     "properties": {
+      "left": 160,
+      "right": 172,
+      "high": 6,
+      "number": 1,
+      "many": 5,
+      "faces": 1
+     }
+    }
+   }
+  },
+  {
+   "id": "huddled-3-2",
+   "name": "huddled-3-2",
+   "transform_3d": {
+    "position": [
+     166.0,
+     14.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/forgotten.png#stand-0",
+     "size": [
+      6,
+      6
+     ],
+     "offset": [
+      0.0,
+      3
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      1,
+      0.1,
+      0,
+      0
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "stand": {
+       "frames": [
+        "stand-0",
+        "stand-1",
+        "stand-2",
+        "stand-1"
+       ],
+       "seconds_per_frame": 0.34,
+       "looping": true
+      },
+      "draw": {
+       "frames": [
+        "draw-0",
+        "draw-1"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "reach": {
+       "frames": [
+        "reach-0",
+        "reach-1"
+       ],
+       "seconds_per_frame": 0.06,
+       "looping": true
+      },
+      "spent": {
+       "frames": [
+        "spent-0",
+        "spent-1"
+       ],
+       "seconds_per_frame": 0.5,
+       "looping": true
+      }
+     },
+     "playing": "stand",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "size_spread": 0.5,
+     "turbulence": 0.3,
+     "turbulence_scale": 3,
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      3
+     ],
+     "drag": 1.5,
+     "size": 0.28,
+     "size_end": 0.08,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.03,
+       0.035,
+       0.08,
+       1
+      ],
+      [
+       0.1,
+       0.12,
+       0.22,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      1.4
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/crowd.decay",
+     "script": "Huddled",
+     "properties": {
+      "left": 160,
+      "right": 172,
+      "high": 6,
+      "number": 2,
+      "many": 5,
+      "faces": 1
+     }
+    }
+   }
+  },
+  {
+   "id": "huddled-3-3",
+   "name": "huddled-3-3",
+   "transform_3d": {
+    "position": [
+     168.4,
+     14.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/forgotten.png#stand-0",
+     "size": [
+      6,
+      6
+     ],
+     "offset": [
+      0.0,
+      3
+     ],
+     "layer": 6,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      1,
+      0.1,
+      0,
+      0
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "stand": {
+       "frames": [
+        "stand-0",
+        "stand-1",
+        "stand-2",
+        "stand-1"
+       ],
+       "seconds_per_frame": 0.34,
+       "looping": true
+      },
+      "draw": {
+       "frames": [
+        "draw-0",
+        "draw-1"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "reach": {
+       "frames": [
+        "reach-0",
+        "reach-1"
+       ],
+       "seconds_per_frame": 0.06,
+       "looping": true
+      },
+      "spent": {
+       "frames": [
+        "spent-0",
+        "spent-1"
+       ],
+       "seconds_per_frame": 0.5,
+       "looping": true
+      }
+     },
+     "playing": "stand",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "size_spread": 0.5,
+     "turbulence": 0.3,
+     "turbulence_scale": 3,
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      3
+     ],
+     "drag": 1.5,
+     "size": 0.28,
+     "size_end": 0.08,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.03,
+       0.035,
+       0.08,
+       1
+      ],
+      [
+       0.1,
+       0.12,
+       0.22,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      1.4
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/crowd.decay",
+     "script": "Huddled",
+     "properties": {
+      "left": 160,
+      "right": 172,
+      "high": 6,
+      "number": 3,
+      "many": 5,
+      "faces": -1
+     }
+    }
+   }
+  },
+  {
+   "id": "huddled-3-4",
+   "name": "huddled-3-4",
+   "transform_3d": {
+    "position": [
+     170.8,
+     14.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/forgotten.png#stand-0",
+     "size": [
+      6,
+      6
+     ],
+     "offset": [
+      0.0,
+      3
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      1,
+      0.1,
+      0,
+      0
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "stand": {
+       "frames": [
+        "stand-0",
+        "stand-1",
+        "stand-2",
+        "stand-1"
+       ],
+       "seconds_per_frame": 0.34,
+       "looping": true
+      },
+      "draw": {
+       "frames": [
+        "draw-0",
+        "draw-1"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "reach": {
+       "frames": [
+        "reach-0",
+        "reach-1"
+       ],
+       "seconds_per_frame": 0.06,
+       "looping": true
+      },
+      "spent": {
+       "frames": [
+        "spent-0",
+        "spent-1"
+       ],
+       "seconds_per_frame": 0.5,
+       "looping": true
+      }
+     },
+     "playing": "stand",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "size_spread": 0.5,
+     "turbulence": 0.3,
+     "turbulence_scale": 3,
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      3
+     ],
+     "drag": 1.5,
+     "size": 0.28,
+     "size_end": 0.08,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.03,
+       0.035,
+       0.08,
+       1
+      ],
+      [
+       0.1,
+       0.12,
+       0.22,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      1.4
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/crowd.decay",
+     "script": "Huddled",
+     "properties": {
+      "left": 160,
+      "right": 172,
+      "high": 6,
+      "number": 4,
+      "many": 5,
+      "faces": -1
+     }
+    }
+   }
+  },
+  {
+   "id": "huddled-4-0",
+   "name": "huddled-4-0",
+   "transform_3d": {
+    "position": [
+     116.0,
+     31.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/forgotten.png#stand-0",
+     "size": [
+      6,
+      6
+     ],
+     "offset": [
+      0.0,
+      3
+     ],
+     "layer": 6,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      1,
+      0.1,
+      0,
+      0
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "stand": {
+       "frames": [
+        "stand-0",
+        "stand-1",
+        "stand-2",
+        "stand-1"
+       ],
+       "seconds_per_frame": 0.34,
+       "looping": true
+      },
+      "draw": {
+       "frames": [
+        "draw-0",
+        "draw-1"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "reach": {
+       "frames": [
+        "reach-0",
+        "reach-1"
+       ],
+       "seconds_per_frame": 0.06,
+       "looping": true
+      },
+      "spent": {
+       "frames": [
+        "spent-0",
+        "spent-1"
+       ],
+       "seconds_per_frame": 0.5,
+       "looping": true
+      }
+     },
+     "playing": "stand",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "size_spread": 0.5,
+     "turbulence": 0.3,
+     "turbulence_scale": 3,
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      3
+     ],
+     "drag": 1.5,
+     "size": 0.28,
+     "size_end": 0.08,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.03,
+       0.035,
+       0.08,
+       1
+      ],
+      [
+       0.1,
+       0.12,
+       0.22,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      1.4
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/crowd.decay",
+     "script": "Huddled",
+     "properties": {
+      "left": 114,
+      "right": 122,
+      "high": 6,
+      "number": 0,
+      "many": 2,
+      "faces": 1
+     }
+    }
+   }
+  },
+  {
+   "id": "huddled-4-1",
+   "name": "huddled-4-1",
+   "transform_3d": {
+    "position": [
+     120.0,
+     31.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/forgotten.png#stand-0",
+     "size": [
+      6,
+      6
+     ],
+     "offset": [
+      0.0,
+      3
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      1,
+      0.1,
+      0,
+      0
+     ],
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "stand": {
+       "frames": [
+        "stand-0",
+        "stand-1",
+        "stand-2",
+        "stand-1"
+       ],
+       "seconds_per_frame": 0.34,
+       "looping": true
+      },
+      "draw": {
+       "frames": [
+        "draw-0",
+        "draw-1"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      },
+      "reach": {
+       "frames": [
+        "reach-0",
+        "reach-1"
+       ],
+       "seconds_per_frame": 0.06,
+       "looping": true
+      },
+      "spent": {
+       "frames": [
+        "spent-0",
+        "spent-1"
+       ],
+       "seconds_per_frame": 0.5,
+       "looping": true
+      }
+     },
+     "playing": "stand",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "size_spread": 0.5,
+     "turbulence": 0.3,
+     "turbulence_scale": 3,
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 0,
+     "max": 60,
+     "lifetime": 0.8,
+     "lifetime_spread": 0.4,
+     "speed": 4,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "circle",
+     "shape_size": [
+      0.3,
+      0.3
+     ],
+     "gravity": [
+      0,
+      3
+     ],
+     "drag": 1.5,
+     "size": 0.28,
+     "size_end": 0.08,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.03,
+       0.035,
+       0.08,
+       1
+      ],
+      [
+       0.1,
+       0.12,
+       0.22,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      1.4
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/crowd.decay",
+     "script": "Huddled",
+     "properties": {
+      "left": 114,
+      "right": 122,
+      "high": 6,
+      "number": 1,
+      "many": 2,
+      "faces": -1
+     }
+    }
+   }
+  },
+  {
    "id": "swelter",
    "name": "swelter",
    "transform_3d": {
@@ -11362,131 +12269,6 @@
    "name": "pocket-4",
    "transform_3d": {
     "position": [
-     78.5,
-     18.0,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/white.png",
-     "size": [
-      9,
-      6
-     ],
-     "offset": [
-      0.0,
-      0.0
-     ],
-     "layer": -2,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "unlit": true,
-     "shader": "shaders/pocket.wgsl",
-     "shader_params": [
-      9,
-      6,
-      1,
-      0
-     ]
-    },
-    "sindri.light2d": {
-     "color": [
-      0.35,
-      0.62,
-      1.0,
-      1
-     ],
-     "intensity": 0.9,
-     "radius": 9,
-     "falloff": 1.4,
-     "height": 1.6,
-     "offset": [
-      0,
-      0.0
-     ],
-     "flicker": 0.0,
-     "shadows": false
-    },
-    "sindri.script": {
-     "source": "scripts/core.decay",
-     "script": "Pocket",
-     "properties": {
-      "half_w": 4.5,
-      "half_h": 3.0
-     }
-    },
-    "sindri.particles": {
-     "size_spread": 0.5,
-     "turbulence": 0.3,
-     "turbulence_scale": 3,
-     "playing": false,
-     "texture": "textures/speck-puff.png",
-     "rate": 3,
-     "max": 20,
-     "lifetime": 3,
-     "lifetime_spread": 0.4,
-     "speed": 0.25,
-     "speed_spread": 0.6,
-     "direction": 90,
-     "spread": 360,
-     "shape": "box",
-     "shape_size": [
-      8,
-      5
-     ],
-     "gravity": [
-      0,
-      -0.05
-     ],
-     "drag": 1.5,
-     "size": 0.12,
-     "size_end": 0.05,
-     "space": "world",
-     "layer": 9,
-     "colors": [
-      [
-       1,
-       1,
-       1,
-       1
-      ],
-      [
-       0.7,
-       0.9,
-       1,
-       0.9
-      ],
-      [
-       0.4,
-       0.65,
-       0.9,
-       0
-      ]
-     ]
-    }
-   }
-  },
-  {
-   "id": "pocket-5",
-   "name": "pocket-5",
-   "transform_3d": {
-    "position": [
      118.0,
      34.0,
      0.0
@@ -11573,6 +12355,131 @@
      "shape": "box",
      "shape_size": [
       7,
+      5
+     ],
+     "gravity": [
+      0,
+      -0.05
+     ],
+     "drag": 1.5,
+     "size": 0.12,
+     "size_end": 0.05,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       0.7,
+       0.9,
+       1,
+       0.9
+      ],
+      [
+       0.4,
+       0.65,
+       0.9,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "pocket-5",
+   "name": "pocket-5",
+   "transform_3d": {
+    "position": [
+     78.5,
+     18.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/white.png",
+     "size": [
+      9,
+      6
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -2,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/pocket.wgsl",
+     "shader_params": [
+      9,
+      6,
+      1,
+      0
+     ]
+    },
+    "sindri.light2d": {
+     "color": [
+      0.35,
+      0.62,
+      1.0,
+      1
+     ],
+     "intensity": 0.9,
+     "radius": 9,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      0.0
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    },
+    "sindri.script": {
+     "source": "scripts/core.decay",
+     "script": "Pocket",
+     "properties": {
+      "half_w": 4.5,
+      "half_h": 3.0
+     }
+    },
+    "sindri.particles": {
+     "size_spread": 0.5,
+     "turbulence": 0.3,
+     "turbulence_scale": 3,
+     "playing": false,
+     "texture": "textures/speck-puff.png",
+     "rate": 3,
+     "max": 20,
+     "lifetime": 3,
+     "lifetime_spread": 0.4,
+     "speed": 0.25,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 360,
+     "shape": "box",
+     "shape_size": [
+      8,
       5
      ],
      "gravity": [

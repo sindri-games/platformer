@@ -91,6 +91,8 @@ is to be fought in [enemies.md](enemies.md). Take a thing out of here once it is
   - *Doors of it.* Bowls that have to be fed three times: a way to spend it, and the way on.
   - *What is found* is the mountain's own ember, still going. With it the lantern fills by
     itself, slowly, anywhere. What the mountain does about that is for the ending.
+  - *Who is there.* All of them: it is the warmest place there is. But too much of it hurts, so they are on the
+    ice outside it, and in the pockets of cold inside. So wherever a hare can rest, somebody is standing.
   - *Built*, all of the above. Not yet: crusts that only a throw melts.
 - **The Harbour**, and the people by the sea. Down the cliffs behind the Keeper's House,
   through the frozen gate that is seen in the first minute of the game: for the great flare.
