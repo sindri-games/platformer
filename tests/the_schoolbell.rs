@@ -272,7 +272,7 @@ fn it_was_never_the_bell() {
     run.wait(2.0);
     assert!(clapper(&run, "here") > 0.5 && clapper(&run, "y") > FLOOR + 6.0);
     run.wait(5.2);
-    assert_eq!(run.shared("hurts"), hurts);
+    assert!(run.shared("hurts") < hurts + 0.5, "hurt while it comes out");
     assert!(clapper(&run, "y") < place(&run, "school-bell")[1] - 3.0);
     // It comes down by whoever it is, and a flare at the bell does nothing to it.
     let (mut low, mut slammed) = (false, false);

@@ -350,7 +350,7 @@ script SchoolClapper {
             return;
         }
         Clapper.low = false;
-        if before < BITES { Audio.play("audio/hit.wav", 0.5); }
+        if before < BITES { Audio.play("audio/jaw.wav", 0.5); }
         hangs_there(HANGS, 6.0, dt);
         for i in 0..2 { holds(i, 7.0, dt); }
         if t > 0.7 { begin("hangs"); }
