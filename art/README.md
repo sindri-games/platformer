@@ -3,6 +3,8 @@
 Every picture in the game is drawn by a script, until there is one here. What is
 here always wins. Nothing else has to change: put a PNG in, run the build, look.
 
+(Codex only draws, and leaves the build to whoever takes it in: see `AGENTS.md`.)
+
     python3 tools/build.py --area road    # one area's ground and sky, and every other picture: while drawing
     python3 tools/build.py                # all of it: before committing, with what it writes
 

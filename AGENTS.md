@@ -194,7 +194,11 @@ to be made is in `docs/music.md`, one prompt for each track.
 - Before pushing, run `cargo fmt --check`, `cargo clippy --all-targets`,
   `cargo test`, `python3 -m unittest discover -s tools`, `python3 tools/build.py --check`, and with the engine's tools
   at the pinned commit, `decay-lsp --check .` and `sindri project check .`.
-- When only pictures have changed, that is `art/`, `scenery` lines in `levels/`
+- **Whoever only draws, or only makes songs, runs none of it.** That is Codex, on a `codex/` branch with nothing changed but
+  `art/`, or the songs and what `docs/music.md` says goes with them. Look at the picture, commit, push, and go on to the next. No build, no
+  tests, no checks, and nothing in the commit that the build writes. The build, the
+  tests and the pull request are done by whoever takes it in, who says so if something does not fit.
+- When whoever takes it in has only pictures, that is `art/`, `scenery` lines in `levels/`
   and what the build writes, these are enough before pushing: a whole
   `python3 tools/build.py`, then `python3 tools/build.py --check`,
   `python3 -m unittest discover -s tools` and `sindri project check .`. Look at

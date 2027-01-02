@@ -7,8 +7,11 @@ earlier brief is in here, or is done.
 
 **How to go about it.** Start from the latest `main`, on a new branch `codex/` and what it is about. Take the first group
 below with boxes that are not ticked. Paint it, look at it, tick it here, push, and go on to the next
-for as long as there is time. Then say which ones are painted. The full test suite and the pull request
-are Claude's.
+for as long as there is time. Then say which ones are painted.
+
+**Only draw.** Run neither the build nor any tests or checks, and commit only what is in `art/`. They take many minutes each
+time, and they are run again anyway when it is taken in. Keep to the sizes here; if something does not fit,
+you are told. Where a command is given to see it in the game, that is for when you cannot do without, and not for each picture.
 
 ## To do: who rings the school bell
 
@@ -301,13 +304,9 @@ The groups. Look at the whole hand after each:
 - [x] **The four fingers**: `index`, `middle`, `ring` and `little`, each `-low` and `-tip`. They are in
   front of the palm.
 
-Before each push:
+To see it put together: `python3 tools/people.py hand.png`.
 
-    python3 tools/people.py hand.png
-    python3 tools/build.py --area under
-    python3 -m unittest discover -s tools
-
-Change nothing outside `art/` and what the build writes, and leave `hand.png` out of it.
+Change nothing outside `art/`, and leave `hand.png` out of it.
 
 ## Done: the rooms
 
@@ -325,15 +324,10 @@ the same names and at the same sizes. The sizes below are of the backs; the fron
   Tops are the brightest, and it is all dark ten to twenty pixels in.
 - The game adds ledges, lamps, doors, furniture, steam, ice, people and light.
 - Each room has its own colour, and one thing it is remembered by.
-- Change nothing outside `art/` and what the build writes.
+- Change nothing outside `art/`.
 
-**Before each push of a room**
-
-    python3 tools/build.py --area AREA
-    python3 -m unittest discover -s tools
-
-The build stops if a size is wrong, if something is painted where the hare can be, or if an edge has
-holes. Look at each room in the game at the size of a phone.
+When it is taken in, the build stops if a size is wrong, if something is painted where the hare can be, or if an edge has
+holes. Look at each room at the size of a phone.
 
 ## The rooms
 
@@ -346,6 +340,9 @@ changed. The hall, the bell tower, the classroom and the attic are above the sno
 - [x] `wick-bakery`
 - [x] `wick-cloakroom`
 - [x] `wick-home`
+
+- [ ] `wick-steps` 304x288. Where the winter way comes up, next to the apples: green-grey cellar wall, a tongue of snow as far in as it
+  got, and seven low hooks. On six of them are mittens, still wet, each its own colour. The seventh is empty.
 
 ### The Cold Works (`works`)
 
@@ -404,6 +401,13 @@ It stands above the snow, so night at the windows is right.
 - [x] `school-teacher` 192x192. Her room. Pressed flowers in frames.
 - [x] `school-loft` 224x128. Where the scenery from the winter play was put: a big paper moon and paper
   trees.
+- [ ] `school-lumps` 1072x400. Under the school: where the coal was kept. Six small buckets on six hooks, each its own colour, and hung as
+  low as whoever carried it. Black on the wall, as high as the coal once lay. Chalk marks for the mornings, where the chute comes down at the right. The
+  game puts the lumps and the ice there. Cold dark stone.
+- [ ] `school-loops` 1184x368. The way they walked when the snow was over the doors: dug through packed snow, blue, with the marks of the
+  spades in it and holes where candles stood. ONE red rope all the way along, and in the low hall in the middle there are seven loops in
+  it. Six children stand there in the light of a flare, one under each of the last six, 2.4 tiles between them, and the first one is empty. Keep the rope and the loops where they are
+  to the pixel. Don't paint anybody.
 - [x] `school-upstairs` 368x128. The upper classroom. A paper chain, half fallen down.
 
 ### The Bell Wood (`bells`)
@@ -415,6 +419,11 @@ It stands above the snow, so night at the windows is right.
 - [x] `bells-cracked` 368x224. Shelves of cracked bells, each with its own blanket. Cold green stone.
 - [x] `bells-den` 368x176. The children's den under the roots. A chalk hare drawn by a child, small
   things hung on strings. Earth and roots.
+- [ ] `bells-roots` 384x288. In under the foot of the big tree: a low way through earth and roots at the top of the picture, and a yellow rope
+  that somebody led along it. Under it is only earth, and a hole in that. It is the mouth of the children's winter way to school. Brown, a little warmer than the earth.
+- [ ] `bells-line` 672x368. The rope goes on, and there is a bell at every turn of it. Three of them hang in the middle of
+  the picture, and the game puts those there, so leave out the bells and keep the cords they hang by: at 224, 312 and 400 from the
+  left. Great roots, all of them going the way the hare does, up to the right. The rope is pulled tight.
 - [x] `bells-owls` 176x112. A hut on a tree. Owls carved in the boards.
 
 ### The Undercroft (`undercroft`)
