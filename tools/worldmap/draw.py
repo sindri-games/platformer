@@ -87,5 +87,6 @@ for x in (2000,2090,2170,2040): od.polygon([(x-7,745),(x+7,745),(x+60,1290),(x-5
 for x in (950,): od.polygon([(x-16,610),(x+16,610),(x+44,1060),(x-44,1060)],fill=(190,205,255,26))
 o=o.filter(ImageFilter.GaussianBlur(1)); img=Image.alpha_composite(img.convert("RGBA"),o)
 img=img.convert("RGB")
-img.save(ROOT+"/site/map/map.webp",quality=84,method=5)
+# Beside it first: one that is stopped half way must not leave an empty picture on the website.
+import os; OUT=ROOT+"/site/map/map.webp"; img.save(OUT+".new","WEBP",quality=84,method=5); os.replace(OUT+".new",OUT)
 import json; json.dump(COL,open(sys.path[0]+"/col.json","w"))
