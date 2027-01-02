@@ -1,0 +1,525 @@
+// Who has been ringing the school bell, and giving the orders, since there was
+// nobody else to. It hangs in there by its feet, where there is a little warmth
+// left from everybody who ever pulled the rope, and its head is what it strikes
+// with. Until the third part nobody can tell it from a clapper.
+//
+// The bell says when: `SchoolBell` in school.decay. It comes out, it reaches for
+// whoever is down there, one long arm at a time, and then it lets itself down to
+// have a look at them. That is when it can be got at; and if nobody does, it
+// bites. Here is how it does those, and how it is put together.
+state Clapper {
+    // It hangs out of there.
+    var here: bool = false;
+    // It is done with whatever it was told to do.
+    var done: bool = true;
+    // It hangs where a flare can get at it.
+    var low: bool = false;
+    // Where its head is.
+    var x: number = 0.0;
+    var y: number = 0.0;
+    // Where a hand is about to come down; nowhere, if it is not.
+    var aims: bool = false;
+    var aims_x: number = 0.0;
+}
+
+shared const FACE: number = 0.95;
+const UPPER: number = 6.0;
+const LOWER: number = 6.6;
+const KNUCKLES: number = 7.0;
+// From the middle of the bell to its mouth, and from the head to where the neck goes in.
+const MOUTH: number = 1.75;
+const NAPE: number = 1.1;
+// How far down it hangs between times.
+const HANGS: number = 2.7;
+// A hand: how long it is over somebody, when it has made up its mind, how long it takes
+// to come down, and how long it stays there.
+const OVER: number = 0.66;
+const MADE_UP: number = 0.46;
+const DOWN: number = 0.11;
+const STAYS: number = 0.36;
+const HIGH: number = 5.4;
+const HAND: number = 1.1;
+// How far a hand can be from the bell.
+const ARMS_LENGTH: number = 11.4;
+// It looks at them for so long, and then it has seen enough.
+const LOOKS: number = 2.5;
+const BESIDE: number = 2.3;
+const FAR_OUT: number = 6.0;
+const GAPES: number = 0.42;
+const BITES: number = 0.14;
+
+shared fn clapper() -> SchoolClapper { return SchoolClapper.on(World.find("clapper")); }
+
+script SchoolClapper {
+    var doing: String = "away";
+    var since: number = 0.0;
+    // Where the bell is, and how it hangs.
+    var bell: Vec2 = Vec2(0.0, 0.0);
+    var tilt: number = 0.0;
+    var floor_y: number = 0.0;
+    // How much of it is out, and how far down its head is meant to be.
+    var out: number = 0.0;
+    var hangs: number = 0.0;
+    var to_x: number = 0.0;
+    var left: number = 0.0;
+    var which: number = 0.0;
+    var hands: List<Vec2> = [Vec2(0.0, 0.0), Vec2(0.0, 0.0)];
+    var turned: List<number> = [0.0, 0.0];
+    var bit: bool = false;
+    var beside: number = 0.0;
+    var glow: number = 0.0;
+    var jerks: number = 0.0;
+    var sinks: number = 0.0;
+    var falls: number = 0.0;
+    // What it hung by, on its own way down.
+    var feet: Vec2 = Vec2(0.0, 0.0);
+    var drops: number = 0.0;
+    var drips: number = 0.0;
+
+    fn start() {
+        this.floor_y = this.transform.position.y;
+        goes_away();
+    }
+
+    fn begin(doing: String) {
+        this.doing = doing;
+        this.since = 0.0;
+        Clapper.done = doing == "hangs";
+        Clapper.low = false;
+        Clapper.aims = false;
+    }
+
+    fn goes_away() {
+        begin("away");
+        Clapper.here = false;
+        this.out = 0.0;
+        draws_itself();
+    }
+
+    // --- What the bell tells it, or it the bell ------------------------------------
+
+    fn hung_at(x: number, y: number, tilt: number) {
+        this.bell = Vec2(x + sin(tilt) * MOUTH, y - cos(tilt) * MOUTH);
+        this.tilt = tilt;
+    }
+
+    fn comes_out() {
+        begin("comes");
+        Clapper.here = true;
+        this.out = 0.0;
+        this.sinks = 0.0;
+        this.hangs = 0.35;
+        Clapper.x = this.bell.x;
+        Clapper.y = this.bell.y - 0.3;
+        this.hands = [this.bell, this.bell];
+    }
+
+    fn reaches(times: number) {
+        this.left = times;
+        aims();
+    }
+
+    fn lets_itself_down() {
+        begin("down");
+        this.bit = false;
+        Audio.play("audio/slithers.wav", 0.5);
+    }
+
+    // Up, and its arms round the bell, which it is about to swing by.
+    fn holds_on() { begin("holds"); }
+
+    // Something black, out of a bell, and nobody need have seen it.
+    fn is_shaken() {
+        let drips = World.find("clapper-drips");
+        drips.transform.position.x = this.bell.x;
+        drips.transform.position.y = this.bell.y;
+        Effects.emit(drips, 9.0);
+        Audio.play("audio/squeezes.wav", 0.25);
+    }
+
+    fn rings() { this.jerks = 1.0; }
+
+    fn is_struck() {
+        begin("struck");
+        this.glow = 1.0;
+        Audio.play("audio/shriek-short.wav", 0.5);
+    }
+
+    fn lets_go() {
+        begin("lets go");
+        this.glow = 1.0;
+        this.falls = 0.0;
+        this.drops = 0.0;
+    }
+
+    // --- What it does ----------------------------------------------------------------
+
+    fn update(dt: number) {
+        if this.doing == "away" || Small.asleep { return; }
+        if Blow.hold > 0.0 {
+            draws_itself();
+            return;
+        }
+        if !Class.on && this.doing != "lets go" {
+            goes_away();
+            return;
+        }
+        let before = this.since;
+        this.since += dt;
+        this.glow = max(0.0, this.glow - dt * 3.0);
+        this.jerks = max(0.0, this.jerks - dt * 2.4);
+        drools(dt);
+        act(before, this.since, dt);
+        draws_itself();
+    }
+
+    fn act(before: number, t: number, dt: number) {
+        if this.doing == "comes" { comes(before, t, dt); }
+        else if this.doing == "aims" { aiming(before, t, dt); }
+        else if this.doing == "slams" { slams(before, t, dt); }
+        else if this.doing == "stays" {
+            hangs_there(HANGS, 4.0, dt);
+            if t < STAYS { return; }
+            this.left -= 1.0;
+            if this.left > 0.0 { aims(); } else { begin("hangs"); }
+        } else if this.doing == "down" { goes_down(before, t, dt); }
+        else if this.doing == "bites" { bites(before, t, dt); }
+        else if this.doing == "struck" {
+            hangs_there(0.7, 14.0, dt);
+            for i in 0..2 { holds(i, 9.0, dt); }
+            if t > 0.9 { begin("hangs"); }
+        } else if this.doing == "holds" {
+            hangs_there(0.55, 7.0, dt);
+            for i in 0..2 { holds(i, 12.0, dt); }
+        } else if this.doing == "lets go" { going(before, t, dt); }
+        else {
+            hangs_there(HANGS, 4.0, dt);
+            for i in 0..2 { holds(i, 6.0, dt); }
+        }
+    }
+
+    // Its head is always a little behind the rest of it.
+    fn hangs_there(down: number, pace: number, dt: number) {
+        this.hangs += (down - this.hangs) * (1.0 - exp(-pace * dt));
+        let sway = sin(Run.clock * 1.7) * 0.35 + clamp((Run.x - this.bell.x) * 0.12, -0.9, 0.9);
+        goes_to(this.bell.x + sway * min(1.0, this.hangs * 0.5), this.bell.y - this.hangs, pace * 2.0, dt);
+    }
+
+    fn goes_to(x: number, y: number, pace: number, dt: number) {
+        let k = 1.0 - exp(-pace * dt);
+        Clapper.x += (x - Clapper.x) * k;
+        Clapper.y += (y - Clapper.y) * k;
+    }
+
+    fn side(i: number) -> number { return i * 2.0 - 1.0; }
+
+    // By the edge of the bell.
+    fn holds(i: number, pace: number, dt: number) {
+        let along = side(i) * 1.45;
+        hand_to(i, Vec2(this.bell.x + cos(this.tilt) * along, this.bell.y + 0.15 + sin(this.tilt) * along), pace, dt);
+        this.turned[i] += (side(i) * 1.5708 - this.turned[i]) * (1.0 - exp(-pace * dt));
+    }
+
+    fn hand_to(i: number, to: Vec2, pace: number, dt: number) {
+        let k = 1.0 - exp(-pace * dt);
+        let now = this.hands[i];
+        this.hands[i] = Vec2(now.x + (to.x - now.x) * k, now.y + (to.y - now.y) * k);
+    }
+
+    fn drools(dt: number) {
+        this.drips -= dt;
+        if this.drips > 0.0 || this.doing == "lets go" { return; }
+        this.drips = 0.35;
+        Effects.emit(this.entity, 2.0);
+    }
+
+    // The first of it is that nothing happens. By `Opening.roars` it is looking at them.
+    fn comes(before: number, t: number, dt: number) {
+        let all = max(0.1, Opening.roars);
+        let k = t / all;
+        let was = before / all;
+        if was < 0.1 && k >= 0.1 { Effects.emit(this.entity, 5.0); }
+        if was < 0.24 && k >= 0.24 {
+            Audio.play("audio/squeezes.wav", 0.5);
+            Effects.emit(this.entity, 14.0);
+        }
+        if k > 0.24 { this.out = min(1.0, this.out + dt / (all * 0.34)); }
+        let eased = this.out * this.out * (3.0 - 2.0 * this.out);
+        this.hangs = 0.2 + eased * 4.2;
+        goes_to(this.bell.x + sin(t * 2.3) * 0.25 * eased, this.bell.y - this.hangs, 14.0, dt);
+        for i in 0..2 {
+            let first = 0.56 + i * 0.12;
+            if was < first && k >= first { Audio.play("audio/hand-0.wav", 0.7); }
+            if k > first { holds(i, 10.0 / all + 4.0, dt); } else { hand_to(i, this.bell, 30.0, dt); }
+        }
+        if was < 0.8 && k >= 0.8 { Audio.play("audio/splits.wav", 0.5); }
+        if was < 1.0 && k >= 1.0 {
+            Audio.play("audio/shriek.wav", 0.7);
+            Effects.emit(this.entity, 16.0);
+        }
+        if t >= Opening.ends - 0.1 { begin("hangs"); }
+    }
+
+    // --- Its hands -----------------------------------------------------------------------
+
+    fn aims() {
+        begin("aims");
+        // The arm that is on that side; it does not reach across itself.
+        if Run.x > this.bell.x { this.which = 1.0; } else { this.which = 0.0; }
+        Clapper.aims = true;
+        Clapper.aims_x = Run.x;
+        Audio.play("audio/rattles.wav", 0.55);
+    }
+
+    fn aiming(before: number, t: number, dt: number) {
+        hangs_there(HANGS - 0.5, 4.0, dt);
+        let i = this.which;
+        // It is over them for as long as it is in two minds.
+        if t < MADE_UP { Clapper.aims_x = clamp(Run.x, this.bell.x - ARMS_LENGTH, this.bell.x + ARMS_LENGTH); }
+        var high: number = HIGH;
+        if t >= MADE_UP { high = HIGH + 0.7; }
+        hand_to(i, Vec2(Clapper.aims_x, this.floor_y + high), 13.0, dt);
+        points_down(i, dt);
+        holds(1.0 - i, 6.0, dt);
+        if t >= OVER { begin_slam(); }
+    }
+
+    fn points_down(i: number, dt: number) { this.turned[i] += (0.0 - this.turned[i]) * (1.0 - exp(-16.0 * dt)); }
+
+    fn begin_slam() {
+        let at = Clapper.aims_x;
+        begin("slams");
+        Clapper.aims = true;
+        Clapper.aims_x = at;
+        Audio.play("audio/swoop.wav", 0.5);
+    }
+
+    fn slams(before: number, t: number, dt: number) {
+        let i = this.which;
+        let from = this.floor_y + HIGH + 0.7;
+        let k = min(1.0, t / DOWN);
+        let y = lerp(from, this.floor_y, k * k);
+        this.hands[i] = Vec2(Clapper.aims_x, y);
+        this.turned[i] = 0.0;
+        // Whoever is under it, on the floor or on their way up.
+        if abs(Run.x - Clapper.aims_x) < HAND + 0.3 && Run.y < from - 0.6 && Run.y > y - 0.9 { taken_by(Clapper.aims_x); }
+        if k < 1.0 { return; }
+        Audio.play("audio/slams.wav", 0.6);
+        Run.shake = max(Run.shake, 0.35);
+        let dust = World.find("clapper-dust");
+        dust.transform.position.x = Clapper.aims_x;
+        Effects.emit(dust, 16.0);
+        begin("stays");
+    }
+
+    // --- Its face -------------------------------------------------------------------------
+
+    fn goes_down(before: number, t: number, dt: number) {
+        // Beside them, and not on top of them; it stays on the side it began on.
+        if before == 0.0 { if Run.x > this.bell.x { this.beside = -BESIDE; } else { this.beside = BESIDE; } }
+        let by = clamp(Run.x + this.beside, this.bell.x - FAR_OUT, this.bell.x + FAR_OUT);
+        if t < 0.5 { this.to_x = by; }
+        this.to_x += clamp(by - this.to_x, -1.1 * dt, 1.1 * dt);
+        goes_to(this.to_x, this.floor_y + 1.55 + sin(Run.clock * 2.6) * 0.12, 7.0, dt);
+        this.hangs = this.bell.y - Clapper.y;
+        // By its fingers, with whoever it is between the one hand and its face.
+        for i in 0..2 {
+            var off: number = 2.5;
+            if side(i) * this.beside < 0.0 { off = BESIDE + 2.4; }
+            hand_to(i, Vec2(this.to_x + side(i) * off, this.floor_y), 9.0, dt);
+            points_down(i, dt);
+        }
+        if before < 0.45 && t >= 0.45 { Audio.play("audio/breath.wav", 0.4); }
+        Clapper.low = t > 0.4;
+        if before < LOOKS && t >= LOOKS { Audio.play("audio/splits.wav", 0.6); }
+        if t >= LOOKS + GAPES {
+            this.to_x = clamp(Run.x, Clapper.x - 2.6, Clapper.x + 2.6);
+            begin("bites");
+            Clapper.low = true;
+        }
+    }
+
+    fn bites(before: number, t: number, dt: number) {
+        if t < BITES {
+            Clapper.low = true;
+            goes_to(this.to_x, this.floor_y + 1.1, 24.0, dt);
+            if !this.bit && hare_within(Clapper.x, Clapper.y, FACE, FACE) {
+                this.bit = true;
+                taken_by(Clapper.x);
+            }
+            return;
+        }
+        Clapper.low = false;
+        if before < BITES { Audio.play("audio/jaw.wav", 0.5); }
+        hangs_there(HANGS, 6.0, dt);
+        for i in 0..2 { holds(i, 7.0, dt); }
+        if t > 0.7 { begin("hangs"); }
+    }
+
+    // It was only that it was less cold in there than anywhere else. And now it is warm all
+    // through, and it can let go.
+    fn going(before: number, t: number, dt: number) {
+        let down = this.floor_y + 0.75;
+        if t < 0.5 {
+            goes_to(Clapper.x, this.floor_y + 2.6, 4.0, dt);
+            this.feet = Vec2(this.bell.x, this.bell.y + 0.35);
+            return;
+        }
+        if before < 0.5 {
+            Audio.play("audio/slithers.wav", 0.6);
+            Clapper.here = false;
+        }
+        if Clapper.y > down {
+            this.falls += 34.0 * dt;
+            Clapper.y = max(down, Clapper.y - this.falls * dt);
+            if Clapper.y <= down {
+                Audio.play("audio/slams.wav", 0.5);
+                Run.shake = max(Run.shake, 0.4);
+                Effects.emit(this.entity, 30.0);
+                let dust = World.find("clapper-dust");
+                dust.transform.position.x = Clapper.x;
+                Effects.emit(dust, 24.0);
+            }
+        }
+        // And the rest of it, out of the bell.
+        let rests = this.floor_y + 0.35;
+        if this.feet.y > rests {
+            this.drops += 34.0 * dt;
+            let way = clamp((this.bell.y - this.feet.y) / max(1.0, this.bell.y - rests), 0.0, 1.0);
+            this.feet = Vec2(lerp(this.bell.x, Clapper.x + sign(this.bell.x - Clapper.x - 0.01) * 2.8, way), max(rests, this.feet.y - this.drops * dt));
+            if this.feet.y <= rests { Audio.play("audio/hand-0.wav", 0.8); }
+        }
+        // All of that arm comes down on top of it.
+        for i in 0..2 {
+            hand_to(i, Vec2(Clapper.x + side(i) * 3.4, this.floor_y), 5.0, dt);
+            points_down(i, dt);
+        }
+        if before < 2.3 && t >= 2.3 { Audio.play("audio/seethes.wav", 0.5); }
+        if t > 2.3 {
+            this.sinks = min(1.0, this.sinks + dt / 1.5);
+            if floor(t * 9.0) != floor(before * 9.0) { Effects.emit(this.entity, 4.0); }
+        }
+        if this.sinks >= 1.0 { goes_away(); }
+    }
+
+    // --- How it is put together -------------------------------------------------------------
+
+    fn lies(bone: Entity, a: Vec2, b: Vec2, long: number) {
+        let dx = b.x - a.x;
+        let dy = b.y - a.y;
+        bone.transform.position.x = (a.x + b.x) * 0.5;
+        bone.transform.position.y = (a.y + b.y) * 0.5;
+        bone.transform.rotation_z = atan2(dy, dx);
+        bone.transform.scale.x = max(0.05, sqrt(dx * dx + dy * dy) / long);
+        bone.transform.scale.y = 1.0 - this.sinks;
+    }
+
+    fn draws_itself() {
+        let here = this.doing != "away";
+        let low = -400.0;
+        let head = this.entity;
+        if !here {
+            head.transform.position.y = low;
+            for i in 0..KNUCKLES { World.find("clapper-knuckle-" + i.fixed(0)).transform.position.y = low; }
+            for i in 0..2 { for part in ["upper", "lower", "hand"] { World.find("clapper-" + part + "-" + i.fixed(0)).transform.position.y = low; } }
+            return;
+        }
+        let gone = this.sinks;
+        var shakes: number = this.jerks * 0.06;
+        if this.doing == "comes" && this.since >= Opening.roars { shakes = 0.07; }
+        head.transform.position.x = Clapper.x + gives_way(this.glow) + sin(Run.clock * 91.0) * shakes;
+        head.transform.position.y = Clapper.y - gone * 0.7 + sin(Run.clock * 77.0) * shakes;
+        // No larger than a clapper while it is in there.
+        var size: number = 1.0;
+        if this.doing == "comes" { size = clamp(0.4 + this.out * 1.1, 0.4, 1.0); }
+        head.transform.scale.x = size * (1.0 + gone * 0.35);
+        head.transform.scale.y = size * (1.0 - gone);
+        head.transform.rotation_z = clamp((Clapper.x - this.bell.x) * 0.07, -0.5, 0.5) + this.tilt * 0.5 + sin(Run.clock * 2.1) * 0.05;
+        head.sprite.color_offset = struck_white(this.glow);
+        Animation.play(head, face());
+        the_neck();
+        for i in 0..2 { an_arm(i); }
+    }
+
+    fn face() -> String {
+        if this.doing == "comes" {
+            let k = this.since / max(0.1, Opening.roars);
+            if k >= 1.0 { return "scream"; }
+            if k > 0.94 { return "open-0"; }
+            if k > 0.86 { return "shut"; }
+            if k > 0.8 { return "turn-1"; }
+            if k > 0.74 { return "turn-0"; }
+            return "ball";
+        }
+        if this.glow > 0.3 || this.doing == "struck" || this.doing == "slams" { return "scream"; }
+        if this.doing == "down" {
+            if this.since > LOOKS { return "scream"; }
+            if this.since > 1.4 { return "open-1"; }
+            return "open-0";
+        }
+        if this.doing == "bites" && this.since < BITES { return "open-2"; }
+        if this.doing == "aims" { return "open-1"; }
+        if this.doing == "holds" { return "open-0"; }
+        return "shut";
+    }
+
+    // Out of the bell, and round to wherever its head has got to. When it has let go, all of it is on the floor.
+    fn the_neck() {
+        let to = Vec2(Clapper.x - sin(this.entity.transform.rotation_z) * -NAPE, Clapper.y + NAPE * (1.0 - this.sinks));
+        var from: Vec2 = Vec2(this.bell.x, this.bell.y + 0.35);
+        if this.doing == "lets go" && this.since >= 0.5 { from = this.feet; }
+        let bend = Vec2(from.x + (to.x - from.x) * 0.25 + sin(Run.clock * 1.9) * 0.3, from.y + (to.y - from.y) * 0.7);
+        var last: Vec2 = from;
+        for i in 0..KNUCKLES {
+            let t = i / (KNUCKLES - 1.0);
+            let u = 1.0 - t;
+            let at = Vec2(from.x * u * u + 2.0 * bend.x * u * t + to.x * t * t, from.y * u * u + 2.0 * bend.y * u * t + to.y * t * t);
+            let one = World.find("clapper-knuckle-" + i.fixed(0));
+            one.transform.position.x = at.x;
+            one.transform.position.y = at.y - this.sinks * 0.3;
+            if i > 0.0 { one.transform.rotation_z = atan2(at.y - last.y, at.x - last.x) + 1.5708; }
+            // Drawn out between them, where it has far to go.
+            one.transform.scale.y = max(0.7, sqrt((to.x - from.x) * (to.x - from.x) + (to.y - from.y) * (to.y - from.y)) / KNUCKLES * 1.7) * (1.0 - this.sinks);
+            last = at;
+        }
+    }
+
+    // From the shoulder, which is somewhere in there, by an elbow that is always out to the side.
+    fn an_arm(i: number) {
+        var from: Vec2 = Vec2(this.bell.x + side(i) * 0.5, this.bell.y);
+        if this.doing == "lets go" && this.since >= 0.5 { from = Vec2((Clapper.x + this.feet.x) * 0.5, max(Clapper.y, this.feet.y)); }
+        let hand = World.find("clapper-hand-" + i.fixed(0));
+        // Still in there.
+        if this.doing == "comes" && this.since < (0.56 + i * 0.12) * Opening.roars {
+            for part in ["upper", "lower", "hand"] { World.find("clapper-" + part + "-" + i.fixed(0)).transform.position.y = -400.0; }
+            return;
+        }
+        let at = this.hands[i];
+        hand.transform.position.x = at.x;
+        hand.transform.position.y = at.y;
+        hand.transform.rotation_z = this.turned[i];
+        hand.transform.scale.x = side(i);
+        hand.transform.scale.y = 1.0 - this.sinks;
+        var clip: String = "plant";
+        Animation.play(hand, clip);
+        let wrist = Vec2(at.x - sin(this.turned[i]) * 0.55, at.y + cos(this.turned[i]) * 0.55);
+        let dx = wrist.x - from.x;
+        let dy = wrist.y - from.y;
+        let long = max(0.1, sqrt(dx * dx + dy * dy));
+        let d = clamp(long, 0.9, (UPPER + LOWER) * 0.985);
+        let bend = clamp((UPPER * UPPER + d * d - LOWER * LOWER) / (2.0 * UPPER * d), -1.0, 1.0);
+        // Folded up, it is not as long as all that; there is some of it still in the bell.
+        let much = clamp(long / 5.0, 0.42, 1.0);
+        var over: number = sqrt(1.0 - bend * bend) * UPPER * much;
+        // It folds up slowly, when there is nobody to hold it.
+        if this.doing == "lets go" { over *= clamp(1.9 - this.since, 0.12, 1.0); }
+        let part = clamp(bend * UPPER * long / d, -1.5, long);
+        let ux = dx / long;
+        let uy = dy / long;
+        // Whichever way round is out, and up.
+        var way: number = side(i);
+        let elbow = Vec2(from.x + ux * part - uy * over * way, from.y + uy * part + ux * over * way);
+        lies(World.find("clapper-upper-" + i.fixed(0)), from, elbow, UPPER);
+        lies(World.find("clapper-lower-" + i.fixed(0)), elbow, wrist, LOWER);
+    }
+}

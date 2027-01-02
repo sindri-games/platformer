@@ -135,7 +135,7 @@ COLD_BELL = ramp("171a33", "2b3157", "465081", "6f7fae", "a9bcdc")
 WARM_BELL = ramp("3a1f26", "7a4428", "b87833", "e6ad54", "ffe2a0")
 
 
-def bell(tones, scarf=False, frost=True):
+def bell(tones, scarf=False, frost=True, tongue=True):
     """As big as two of them: it had to be heard from the last house."""
     w, h = 56, 64
     image = blank(w, h)
@@ -143,8 +143,9 @@ def bell(tones, scarf=False, frost=True):
     rect(image, 24, 0, 8, 3, tones[1])  # what it hangs by
     rect(image, 22, 3, 12, 4, tones[2])
     rect(image, 22, 3, 12, 1, tones[3])
-    ellipse(image, cx, 58, 4.6, 4.6, tones[1])  # and its tongue
-    ellipse(image, cx - 1, 57, 2, 2, tones[3])
+    if tongue:
+        ellipse(image, cx, 58, 4.6, 4.6, tones[1])
+        ellipse(image, cx - 1, 57, 2, 2, tones[3])
     for y in range(7, 54):
         t = (y - 7) / 46
         half = 9 + 7 * min(1, t * 3.2) ** 0.7 + 2.5 * t + 8.5 * max(0, t - 0.68) ** 1.4 / 0.32**1.4
@@ -354,11 +355,11 @@ SCENERY = {"pegs": (pegs, -4), "boots": (boots, -3), "register": (register, -3)}
 
 def pictures():
     coats = np.concatenate([strip([coat(cloth, **pose) for pose in POSES.values()]) for cloth in CLOTHS])
-    bells = [bell(COLD_BELL, scarf=True), bell(COLD_BELL), bell(WARM_BELL, frost=False)]
+    bells = [bell(COLD_BELL, scarf=True), bell(COLD_BELL), bell(WARM_BELL, frost=False), bell(COLD_BELL, tongue=False)]
     return {"keyhole": keyhole(), "bell-pull": pull(), "school-planks": planks(), "little-bell": little_bell()}, {
         "school-coat": (coats, NAMES), "school-arm": (strip([arm(c) for c in CLOTHS]), [str(i) for i in range(6)]),
         "school-reach": (np.concatenate([stretch(c) for c in CLOTHS]), [str(i) for i in range(6)]), "school-hung": (strip([hung(c) for c in CLOTHS]), [str(i) for i in range(6)]),
-        "school-bell": (strip(bells), ["tied", "cold", "warm"]), "school-board": (strip([board(b) for b in BOARD]), BOARD), "bolt": (strip([bolt(False), bolt(True)]), ["dead", "lit"])}
+        "school-bell": (strip(bells), ["tied", "cold", "warm", "empty"]), "school-board": (strip([board(b) for b in BOARD]), BOARD), "bolt": (strip([bolt(False), bolt(True)]), ["dead", "lit"])}
 
 
 __all__ = ["ARM", "BOARD", "NAMES", "POSES", "SCENERY", "TALL", "WIDE", "pictures"]

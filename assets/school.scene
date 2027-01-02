@@ -17293,6 +17293,13 @@
        ],
        "seconds_per_frame": 1,
        "looping": true
+      },
+      "empty": {
+       "frames": [
+        "empty"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
       }
      },
      "playing": "tied",
@@ -18000,6 +18007,957 @@
     }
    },
    "disabled": true
+  },
+  {
+   "id": "clapper",
+   "name": "clapper",
+   "transform_3d": {
+    "position": [
+     75.5,
+     32.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/clapper.png#ball-0",
+     "size": [
+      3,
+      3
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 11,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "color_transform": {
+      "multiply": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "offset": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "ball-0": {
+       "frames": [
+        "ball-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "turn-0": {
+       "frames": [
+        "turn-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "turn-1": {
+       "frames": [
+        "turn-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "shut-0": {
+       "frames": [
+        "shut-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "open-0": {
+       "frames": [
+        "open-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "open-1": {
+       "frames": [
+        "open-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "open-2": {
+       "frames": [
+        "open-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "scream-0": {
+       "frames": [
+        "scream-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "scream-1": {
+       "frames": [
+        "scream-1"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "scream-2": {
+       "frames": [
+        "scream-2"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "ball": {
+       "frames": [
+        "ball-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "shut": {
+       "frames": [
+        "shut-0"
+       ],
+       "seconds_per_frame": 1,
+       "looping": true
+      },
+      "scream": {
+       "frames": [
+        "scream-0",
+        "scream-1",
+        "scream-2"
+       ],
+       "seconds_per_frame": 0.06,
+       "looping": true
+      }
+     },
+     "playing": "ball",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "frames": [
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
+     ],
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
+     "playing": false,
+     "texture": "textures/speck-crumb.png",
+     "rate": 0,
+     "max": 70,
+     "lifetime": 1.1,
+     "lifetime_spread": 0.4,
+     "speed": 1.2,
+     "speed_spread": 0.6,
+     "direction": 270,
+     "spread": 70,
+     "shape": "box",
+     "shape_size": [
+      1,
+      0.4
+     ],
+     "gravity": [
+      0,
+      -16
+     ],
+     "drag": 1.5,
+     "size": 0.312,
+     "size_end": 0.12,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.02,
+       0.02,
+       0.05,
+       1
+      ],
+      [
+       0.02,
+       0.02,
+       0.05,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      -0.6
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/clapper.decay",
+     "script": "SchoolClapper",
+     "properties": {}
+    }
+   }
+  },
+  {
+   "id": "clapper-drips",
+   "name": "clapper-drips",
+   "transform_3d": {
+    "position": [
+     75.5,
+     32.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.particles": {
+     "frames": [
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
+     ],
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
+     "playing": false,
+     "texture": "textures/speck-crumb.png",
+     "rate": 0,
+     "max": 30,
+     "lifetime": 1.1,
+     "lifetime_spread": 0.4,
+     "speed": 0.6,
+     "speed_spread": 0.6,
+     "direction": 270,
+     "spread": 30,
+     "shape": "box",
+     "shape_size": [
+      1.6,
+      0.1
+     ],
+     "gravity": [
+      0,
+      -16
+     ],
+     "drag": 1.5,
+     "size": 0.312,
+     "size_end": 0.12,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.02,
+       0.02,
+       0.05,
+       1
+      ],
+      [
+       0.02,
+       0.02,
+       0.05,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "clapper-dust",
+   "name": "clapper-dust",
+   "transform_3d": {
+    "position": [
+     75.5,
+     32.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.particles": {
+     "frames": [
+      "at-0",
+      "at-1",
+      "at-2",
+      "at-3",
+      "at-4",
+      "at-5",
+      "at-6"
+     ],
+     "size_spread": 0.45,
+     "turbulence": 0.6,
+     "turbulence_scale": 1.6,
+     "playing": false,
+     "texture": "textures/speck-cloud.png",
+     "rate": 0,
+     "max": 70,
+     "lifetime": 0.9,
+     "lifetime_spread": 0.4,
+     "speed": 6,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 150,
+     "shape": "box",
+     "shape_size": [
+      1.6,
+      0.2
+     ],
+     "gravity": [
+      0,
+      -2.0
+     ],
+     "drag": 2.2,
+     "size": 0.816,
+     "size_end": 1.102,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      0.2
+     ]
+    }
+   }
+  },
+  {
+   "id": "clapper-knuckle-0",
+   "name": "clapper-knuckle-0",
+   "transform_3d": {
+    "position": [
+     75.5,
+     -368.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/clapper-knuckle.png",
+     "size": [
+      1.125,
+      1
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "clapper-knuckle-1",
+   "name": "clapper-knuckle-1",
+   "transform_3d": {
+    "position": [
+     75.5,
+     -368.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/clapper-knuckle.png",
+     "size": [
+      1.125,
+      1
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "clapper-knuckle-2",
+   "name": "clapper-knuckle-2",
+   "transform_3d": {
+    "position": [
+     75.5,
+     -368.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/clapper-knuckle.png",
+     "size": [
+      1.125,
+      1
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "clapper-knuckle-3",
+   "name": "clapper-knuckle-3",
+   "transform_3d": {
+    "position": [
+     75.5,
+     -368.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/clapper-knuckle.png",
+     "size": [
+      1.125,
+      1
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "clapper-knuckle-4",
+   "name": "clapper-knuckle-4",
+   "transform_3d": {
+    "position": [
+     75.5,
+     -368.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/clapper-knuckle.png",
+     "size": [
+      1.125,
+      1
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "clapper-knuckle-5",
+   "name": "clapper-knuckle-5",
+   "transform_3d": {
+    "position": [
+     75.5,
+     -368.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/clapper-knuckle.png",
+     "size": [
+      1.125,
+      1
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "clapper-knuckle-6",
+   "name": "clapper-knuckle-6",
+   "transform_3d": {
+    "position": [
+     75.5,
+     -368.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/clapper-knuckle.png",
+     "size": [
+      1.125,
+      1
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "clapper-upper-0",
+   "name": "clapper-upper-0",
+   "transform_3d": {
+    "position": [
+     75.5,
+     -368.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/clapper-upper.png",
+     "size": [
+      6.25,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "clapper-lower-0",
+   "name": "clapper-lower-0",
+   "transform_3d": {
+    "position": [
+     75.5,
+     -368.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/clapper-lower.png",
+     "size": [
+      6.875,
+      0.875
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "clapper-hand-0",
+   "name": "clapper-hand-0",
+   "transform_3d": {
+    "position": [
+     75.5,
+     -368.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/husk-hand.png#plant-0",
+     "size": [
+      2.25,
+      1.75
+     ],
+     "offset": [
+      0.0,
+      0.8125
+     ],
+     "layer": 9,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "plant": {
+       "frames": [
+        "plant-0",
+        "plant-1",
+        "plant-2"
+       ],
+       "seconds_per_frame": 0.095,
+       "looping": true
+      }
+     },
+     "playing": "plant",
+     "speed": 1
+    }
+   }
+  },
+  {
+   "id": "clapper-upper-1",
+   "name": "clapper-upper-1",
+   "transform_3d": {
+    "position": [
+     75.5,
+     -368.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/clapper-upper.png",
+     "size": [
+      6.25,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "clapper-lower-1",
+   "name": "clapper-lower-1",
+   "transform_3d": {
+    "position": [
+     75.5,
+     -368.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/clapper-lower.png",
+     "size": [
+      6.875,
+      0.875
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "clapper-hand-1",
+   "name": "clapper-hand-1",
+   "transform_3d": {
+    "position": [
+     75.5,
+     -368.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/husk-hand.png#plant-0",
+     "size": [
+      2.25,
+      1.75
+     ],
+     "offset": [
+      0.0,
+      0.8125
+     ],
+     "layer": 9,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "plant": {
+       "frames": [
+        "plant-0",
+        "plant-1",
+        "plant-2"
+       ],
+       "seconds_per_frame": 0.095,
+       "looping": true
+      }
+     },
+     "playing": "plant",
+     "speed": 1
+    }
+   }
   },
   {
    "id": "bell-rope-0",

@@ -120,7 +120,14 @@ with the rest, but their coats had frozen to the pegs, and nobody told the coats
 that the game was over. *When the bell goes: one, coats. Two, hands. Three,
 nobody cries.* Whatever the bell strikes, they do, so they can be played with by
 anybody who has read the board, or is counting. A warm coat goes home to its peg,
-and the bell hangs lower for every one that has. There was a fourth line, once.
+and the bell hangs lower for every one that has. For two parts of it that is a
+bell. Then it stops in the middle of a stroke, and its clapper lets itself down on
+a long neck, and turns round, and has a face. That is who has been ringing it, and
+who somebody has to warm after that (`clapper.decay`, `tools/clapper.py`). It
+strikes at them with one long arm at a time, or swings the whole bell, and then
+lets itself down beside them to have a look, which is when it can be got at; if
+nobody does, it bites. Warm, it lets go and falls out, and the bell is only a
+bell. There was a fourth line, once.
 The door is bolted from the inside, and only a flame fits through the keyhole.
 What they leave is a small bell for the hare's own coat, which rings when there
 is something hidden near.
