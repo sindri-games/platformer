@@ -319,6 +319,14 @@ brick, but homely, never a horror factory.
   middle. It is SHUT, and that is the story. Cold steel.
 - [x] `works-mess` 480x240. Where they ate. Two rows of hooks with a mug on each, forty in all, no two
   quite alike. Mustard and cream.
+- [ ] `works-props` 704x272. The old way to the coal. Pit props in a long row, every one with a wedge over it, and on some of them
+  the mark of whoever looked after it. Rock in beds, and a black seam that slopes. One in the row is not a prop: the game puts that there,
+  so paint yours plain.
+- [ ] `works-cages` 448x896. The shaft: a great iron wheel at the very top, one chain over it, and guides and crossbeams all the way down. The
+  chain hangs at 168 and at 296 from the left, and two cages that the game moves ride on it, so keep it there. Somebody has
+  kept count up the wall in chalk.
+- [ ] `works-weigh` 432x288. Where every tub was weighed. Two big windows high up, down to a yard full of chimneys in the snow, and not one of them is smoking; but
+  low down in each is one small red light. The dial of the scales on the wall at the right. Warm wood.
 - [x] `works-kept` 400x192. The heart of the place. A small dark room where they made up a bed for the
   stoker. On the wall, in chalk, they drew it: a square furnace with a kind face and a warm orange
   belly, and all of them holding hands on both sides. Drawn by people who can't draw. Nearly nothing
@@ -411,6 +419,10 @@ These are small finds. Many can only be reached as a flame, so each is a reward 
 
 ### First Frost (`frost`)
 
+- [ ] `frost-heel` 384x288. An old pit under the snow, where the heel of the mountain came through the roof.
+  The round of the heel, blue and cold, hangs down in the middle of the picture, cracks run out from it, and the props under it
+  have snapped like matches. Behind it are beds of rock with a seam of coal between them. One prop, at the left, still stands. There is a hole
+  up through the heel at 208 to 272 from the left: keep that dark and plain.
 - [x] `frost-turns` 352x192. Where the charcoal burners slept in turns: the phases of the moon drawn in
   charcoal in an arch, the full one in the middle. Soot brown.
 - [x] `frost-underfoot` 368x192. A family hid here while the mountain stepped over them. Five huge toes

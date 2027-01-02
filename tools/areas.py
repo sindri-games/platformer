@@ -1129,7 +1129,7 @@ def shut(level):
             said = gates.SAID["lid"]
             out.append(thing(f"{name}-0", sprite("gate-lid.png", a, a * 24 / 64, 3, ox=a / 2, oy=a * 3 / 64), x, y + b / 2))
         elif kind == gates.DOOR:
-            said = gates.SAID["yard"] if d["by"] == "woken" else gates.SAID["frozen"] if by > 10 else gates.SAID["bolt"] if d["by"] == "stove" else gates.SAID["bar"] if d["by"] == "hearth" else gates.SAID["keyhole"] if d.get("keyhole") else gates.SAID[d["by"]] if d["by"] in ("bowls", "light", "places") else gates.SAID["wick"] if key else ()
+            said = gates.SAID["gallery" if level.slug == "works" else "yard"] if d["by"] == "woken" else gates.SAID["frozen"] if by > 10 else gates.SAID["bolt"] if d["by"] == "stove" else gates.SAID["bar"] if d["by"] == "hearth" else gates.SAID["keyhole"] if d.get("keyhole") else gates.SAID[d["by"]] if d["by"] in ("bowls", "light", "places") else gates.SAID["wick"] if key else ()
             out.append(thing(f"{name}-0", nine("gate-door", a, b, 2, ox=a / 2), x, y + b / 2))
             if d["by"] == "hearth":
                 out.append(thing(f"{name}-bar", sprite("gate-bar.png", 2.75, 0.75, 3), x + a / 2, y + b * 0.45))

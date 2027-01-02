@@ -28,6 +28,7 @@ SAID = {
     GRATE: ("THE NEEDLE IS AT NOTHING.", "THE STOVE MUST BE OUT."),
     "lid": ("NAILED DOWN, AND STONES ON IT.", "SO THAT NOBODY WOULD FALL IN.", "", ""),
     "yard": ("SHUT WELL, SO THAT IT STAYS IN.", "", "", ""),
+    "gallery": ("BOARDED UP, WHEN THE LAST OF THEM CAME OUT.", "", "", ""),
     "damper": ("SHUT, FOR THE NIGHT.", "THE LAMP BY IT HAS GONE OUT."),
     "light": ("ICE, FROM THE SEA SIDE.", "", "", ""),
     "places": ("FOUR HAVE TO COME HOME FIRST.", "", "", ""),

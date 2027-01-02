@@ -139,3 +139,10 @@ harbour from 76,34 with dash claws spark coat blue throw great: 40,34 31,54 25,7
 harbour from 31,108 with dash claws spark coat blue throw great: 31,117 40,34
 harbour from 192,32 with dash claws spark coat blue throw great: 236,32 exit:gorge
 gorge from harbour with dash claws spark coat blue throw great wicks: 12,12
+// The other way home from First Frost: through what the mountain's heel made, and up the chimney.
+frost from crossing with dash throw woken: 50,20 12,20 11,9 exit:works
+works from frost with dash throw woken: 190,90 178,90 170,92 170,104 162,110 162,119 155,124 139,124 exit:mill
+mill from works with dash throw woken: 143,9 118,3 108,3 100,3 59,6 exit:still
+mill from still with dash throw woken: 8,5 24,5 59,6 100,3 108,3 118,3 143,9 exit:works
+works from mill with dash throw woken: 139,124 190,90 exit:frost
+frost from works with dash throw woken: 12,20 50,20

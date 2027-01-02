@@ -1113,10 +1113,10 @@ def map_rooms(areas):
     out = {}
     for area in areas:
         if area.chambers:
-            whole = on_the_map(area, area.rows)
+            whole = np.pad(on_the_map(area, area.rows), ((1, 1), (1, 1), (0, 0)), mode="edge")  # a room can be at the very edge
             for i, chamber in enumerate(area.chambers):
                 x0, y0, x1, y1 = tiles_of(chamber)
-                out[f"map-room-{area.number}-{i}"] = whole[area.height - y1 - 1 : area.height - y0 + 1, x0 - 1 : x1 + 1]
+                out[f"map-room-{area.number}-{i}"] = whole[area.height - y1 : area.height - y0 + 2, x0 : x1 + 2]
     return out
 
 
