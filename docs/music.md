@@ -5,7 +5,7 @@ Today's songs are placeholders, made by `tools/story_sounds.py`. A finished trac
 the place of the file named after it, in `assets/audio/`, its name goes into `RECORDED`
 in `story_sounds.py`, so that the placeholder is never written over it, and it gets its ✅ here.
 
-**Done so far:** 10 of 32 (there is no 29), marked ✅ below. The trailer uses 1. The game uses 2 through 8, 14 and 33.
+**Done so far:** 11 of 32 (there is no 29), marked ✅ below. The trailer uses 1. The game uses 2 through 9, 14 and 33.
 3 is to be made again, with a tune of its own; the one there is plays until then.
 
 ## Before the first one
@@ -146,7 +146,7 @@ Replaces `story-north`. Also the Crossing and Icebound Mill.
 
 > Instrumental. Walking north through deep frost. Plucked cello and low felt piano in steady even steps, and over them an original folk-like walking tune on solo nyckelharpa, plain and stubborn, with a small lift at the end of each phrase. Cold, determined, wide open. Gentle forward motion, no drums, no build-up, no ending. 72 bpm, in four, minor key.
 
-### 9. Long Drip and Glass Hollow
+### 9. Long Drip and Glass Hollow ✅
 Replaces `story-caves`.
 *Its tune:* no tune to begin with: drops. In time it is heard that they fall in the same order.
 
