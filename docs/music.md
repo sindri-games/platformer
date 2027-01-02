@@ -5,7 +5,7 @@ Today's songs are placeholders, made by `tools/story_sounds.py`. A finished trac
 the place of the file named after it, in `assets/audio/`, its name goes into `RECORDED`
 in `story_sounds.py`, so that the placeholder is never written over it, and it gets its ✅ here.
 
-**Done so far:** 9 of 32 (there is no 29), marked ✅ below. The trailer uses 1. The game uses 2 through 7, 14 and 33.
+**Done so far:** 12 of 32 (there is no 29), marked ✅ below. The trailer uses 1. The game uses 2 through 10, 14 and 33.
 3 is to be made again, with a tune of its own; the one there is plays until then.
 
 ## Before the first one
@@ -140,19 +140,19 @@ Replaces `story-wick`. Also Still Water and outside the school.
 
 > Instrumental. An abandoned village at night in snow. An old village dance tune, original and simple, played slowly on a lone out-of-tune upright piano, and breaking off halfway through each phrase, as if somebody has got up and left. Only a thin held violin note goes on through the gaps. Empty rooms, long reverb, wind. Nostalgic, hushed, heartbreaking but simple. No drums, no build-up, no ending. 50 bpm, in three, minor key.
 
-### 8. First Frost
+### 8. First Frost ✅
 Replaces `story-north`. Also the Crossing and Icebound Mill.
 *Its tune:* a walking tune, even steps, with a little lift at the end of every other one.
 
 > Instrumental. Walking north through deep frost. Plucked cello and low felt piano in steady even steps, and over them an original folk-like walking tune on solo nyckelharpa, plain and stubborn, with a small lift at the end of each phrase. Cold, determined, wide open. Gentle forward motion, no drums, no build-up, no ending. 72 bpm, in four, minor key.
 
-### 9. Long Drip and Glass Hollow
+### 9. Long Drip and Glass Hollow ✅
 Replaces `story-caves`.
 *Its tune:* no tune to begin with: drops. In time it is heard that they fall in the same order.
 
 > Instrumental ambient. An immense ice cavern. Water drops that ring like glass fall in a slow repeating pattern of seven notes, glass harmonica glowing around it, very low bowed double bass far below. Deep echo, dark, vast, beautiful, a sense of something huge asleep. No drums, no build-up, no ending. Extremely slow, no clear key.
 
-### 10. Cold Works
+### 10. Cold Works ✅
 Replaces `story-works`.
 *Its tune:* low down and heavy, four notes going down, the way a wheel goes round.
 
