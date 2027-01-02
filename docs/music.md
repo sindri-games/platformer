@@ -5,7 +5,7 @@ Today's songs are placeholders, made by `tools/story_sounds.py`. A finished trac
 the place of the file named after it, in `assets/audio/`, its name goes into `RECORDED`
 in `story_sounds.py`, so that the placeholder is never written over it, and it gets its ✅ here.
 
-**Done so far:** 8 of 33, marked ✅ below. The trailer uses 1. The game uses 2 through 7 and 33.
+**Done so far:** 9 of 32 (there is no 29), marked ✅ below. The trailer uses 1. The game uses 2 through 7, 14 and 33.
 3 is to be made again, with a tune of its own; the one there is plays until then.
 
 ## Before the first one
@@ -48,7 +48,7 @@ it needs a longer file, as the giant did. If it clings too hard to the piano, lo
 influence. If it loses the tune, raise it.
 
 **All the others** start from the prompt alone: nothing is uploaded, and the word "lullaby" is
-not used. Three go on from another one of them, and say which: 27, 29 and 30.
+not used. Two go on from another one of them, and say which: 27 and 30.
 
 ## Putting one in
 
@@ -176,9 +176,18 @@ Replaces `story-gorge`.
 
 > Instrumental. A deep gorge with one strip of sky above it. A solo viola plays short, high, original calls, a wide leap up and a slow slide down, and each one comes back from far off on a distant horn, a little changed. Long low cello notes slide slowly downwards. Lonely, high, windy, brave. No drums, no build-up, no ending. Free slow tempo, minor key.
 
-### 14. The Miller's Dog
-New: four files that play at once, instead of `story-yard` and `story-tied`. The fight with the dog, in its yard. **It follows the fight**, so it is one
-song, taken apart, and the game turns each part of it up and down.
+### 14. The Miller's Dog ✅
+[Take 3](https://suno.com/song/512fca8d-eadc-4fdc-8b4e-fa939a1d865a), second Auto Split. One song for the fight in the yard, in four parts.
+Start all four together and change only their volumes as the fight goes on.
+
+Each file loops after 2,955,696 samples at 48 kHz (61.577 seconds). The cut runs from 11.839 to 73.416
+seconds in the recording. It spans 168 beats, grouped in fours in this take. The four parts together
+measure −19.1 LUFS and peak at −3.3 dBTP.
+
+For the moment when the dog knows him, the voice is clear in the first six seconds,
+around 17.5–26 seconds, 35–41 seconds and 55–59 seconds. It falls quiet for about 13 seconds after
+41 seconds. The strings are strongest around 29.5–37 seconds.
+
 *Its tune:* a man humming. It is what the miller hummed to his dog. At full speed it is close to a howl, and by itself, quietly, it is a tune to fall asleep to.
 It is not the lullaby.
 
@@ -190,15 +199,17 @@ It is not made as an instrumental, because of the voice: give it only `[wordless
 
 | In the fight | Drums | Bass | Strings | Voice |
 |---|---|---|---|---|
-| The dog lies there asleep | | very low | | |
+| The dog lies there asleep | | | | |
 | On the chain | all | all | | |
 | It is dazed, and can be got at | | all | | |
-| What was in it is out | | | all | soft: the dog is itself again |
-| It goes in again | | | all | cut off in the middle of a note |
-| Loose | all | all | all | |
-| In the storm | only as it charges | very low | | |
+| What was in it is out | low | | the most | under it |
+| The dog gets up to help | all | all | all | first, and then over it all |
+| It is itself again, for a moment | | | | alone, and cut off in the middle of a note |
+| It has it again | all | all | all | |
+| In the storm | only as it charges | low | | |
+| From above, in the storm | | | | |
 | The last of it | all | all | all | comes back |
-| The dog knows him | | | | alone, quiet |
+| The dog knows him | | | | alone, quiet: what was cut off, and this time all of it |
 
 So the voice has to be good enough to be heard with nothing else there at all. That is what to choose by. Next comes the strings by themselves, which have to be horrible.
 
@@ -213,7 +224,8 @@ So the voice has to be good enough to be heard with nothing else there at all. T
 6. `ffmpeg -i in.wav -map 0:a -map_metadata -1 -ac 1 -ar 48000 -c:a libvorbis -q:a 5 assets/audio/yard-voice.ogg`, and the same for the others. **In mono**: four at once take four times the memory on a phone.
 7. Check that all four are equally long, to the sample, and that the four laid over each other are the song.
 
-They go into `assets/audio/` and, in order, into `sindri.toml`. Nothing plays them yet: that is Claude's, in `dog.decay`. Until then `story-yard` and `story-tied` stay as they are.
+`parts.decay` plays them, and `is_played` in `dog.decay` says how much of each. Each thing that happens starts the song from where it suits it: 5.87 s, where the
+drums and the bass are all there at once; 29.33 s, where the strings are at their worst; 17.24 s and 35.05 s, just ahead of the voice.
 
 ### 15. The Quilt
 Replaces `story-covers`. Every blanket in the room gets up at once.
@@ -304,10 +316,7 @@ New: today there is only the air there. A white place, drawn from other people's
 > Instrumental ambient. A completely white, empty place where memories are fading. Single felt piano notes, very far apart, each dissolving into soft white noise and high, thin violin tones. Almost nothing there. Gentle, blank, sad, frighteningly calm. No melody to hold on to, no bass, no drums, no build-up, no ending. Very slow, no clear key.
 
 ### 29. White-out
-Replaces `story-whiteout`. The end of the dog, in the middle of a storm.
-*Its tune:* the dog's. **Make it as a cover of number 14.**
-
-> Instrumental. The last stretch of the same fight, inside a blizzard. Everything stripped away but a galloping deep drum, roaring wind, huge low strings, and the long howling melody, far away and very slow above it. Blinding, immense, desperate, almost there. Acoustic instruments. No big ending. 166 bpm, in three, minor key.
+**Not to be made.** The storm at the end of the dog is in number 14 now: its drums and its bass, and nothing else.
 
 ### 30. The Quilt comes apart
 Replaces `story-seams`. Goes straight on from number 15.

@@ -1,0 +1,96 @@
+// The song of the fight in the yard. It is one song, in four parts that play at
+// once: what is struck, what runs in the bass, the strings, and a man humming.
+// They start together and stay together, and only how loud each of them is
+// follows what goes on. The humming is the dog's own: it is what the miller
+// hummed to it, and it is only heard when the dog is there to hear it.
+//
+// Where in the song something begins is chosen for what is to come: on a beat,
+// or just ahead of the voice. `docs/music.md` has the rest of it.
+state Parts {
+    var drums: number = 0.0;
+    var bass: number = 0.0;
+    var strings: number = 0.0;
+    var voice: number = 0.0;
+    // How loud each is to become, and how much nearer it gets in a second.
+    var to_drums: number = 0.0;
+    var to_bass: number = 0.0;
+    var to_strings: number = 0.0;
+    var to_voice: number = 0.0;
+    var quick: number = 4.0;
+    // As the player has the music set.
+    var music: number = -1.0;
+}
+
+// What `Shell.song` is for as long as they play.
+shared const PARTS: number = 14.0;
+// Drums and bass, all at once, and a good while of it.
+shared const RUNS: number = 5.87;
+// The humming, and for longer than anywhere else; and what comes on under it.
+shared const HUMS: number = 17.24;
+// Everything there is, with the strings at their worst.
+shared const TEARS: number = 29.33;
+// The humming, at its strongest.
+shared const CALLS: number = 35.05;
+
+// One is as loud as it is in the song. There is room above that, for one of
+// them by itself.
+const FULL: number = 0.65;
+
+shared fn parts_soon() {
+    for part in ["drums", "bass", "strings", "voice"] { Audio.prepare("audio/yard-" + part + ".ogg"); }
+}
+
+// From somewhere in the song, and with this much of each from the first of it.
+shared fn parts_from(at: number, drums: number, bass: number, strings: number, voice: number) {
+    Audio.stop_all();
+    Shell.song = PARTS;
+    air();
+    parts_are(drums, bass, strings, voice, 4.0);
+    Parts.drums = drums;
+    Parts.bass = bass;
+    Parts.strings = strings;
+    Parts.voice = voice;
+    Parts.music = Save.number("volume_music", 0.7);
+    all_heard();
+    for part in ["drums", "bass", "strings", "voice"] { Audio.loop_from("yard-" + part, "audio/yard-" + part + ".ogg", 1.0, at); }
+}
+
+// As it goes for the hare: at the end of its chain, or with nothing to hold it.
+shared fn parts_begin() {
+    if Yard.broken { parts_from(TEARS, 1.0, 1.0, 1.0, 0.0); } else { parts_from(RUNS, 1.0, 1.0, 0.0, 0.0); }
+}
+
+// What is to be heard of each from now on, and how quickly.
+shared fn parts_are(drums: number, bass: number, strings: number, voice: number, quick: number) {
+    Parts.to_drums = drums;
+    Parts.to_bass = bass;
+    Parts.to_strings = strings;
+    Parts.to_voice = voice;
+    Parts.quick = quick;
+}
+
+shared fn parts_play() -> bool { return Shell.song == PARTS; }
+
+shared fn parts_go_on(dt: number) {
+    if !parts_play() { return; }
+    let music = Save.number("volume_music", 0.7);
+    if Parts.drums == Parts.to_drums && Parts.bass == Parts.to_bass && Parts.strings == Parts.to_strings && Parts.voice == Parts.to_voice && Parts.music == music { return; }
+    let most = Parts.quick * dt;
+    Parts.music = music;
+    Parts.drums = nearer(Parts.drums, Parts.to_drums, most);
+    Parts.bass = nearer(Parts.bass, Parts.to_bass, most);
+    Parts.strings = nearer(Parts.strings, Parts.to_strings, most);
+    Parts.voice = nearer(Parts.voice, Parts.to_voice, most);
+    all_heard();
+}
+
+fn nearer(from: number, to: number, most: number) -> number { return from + clamp(to - from, -most, most); }
+
+fn all_heard() {
+    heard("drums", Parts.drums);
+    heard("bass", Parts.bass);
+    heard("strings", Parts.strings);
+    heard("voice", Parts.voice);
+}
+
+fn heard(part: String, much: number) { Audio.set_volume("yard-" + part, clamp(much * FULL * Parts.music, 0.0, 1.0)); }

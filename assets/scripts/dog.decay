@@ -12,6 +12,10 @@
 const FREE_AT: number = 9.0;
 const STORM_AT: number = 18.0;
 const WARM_THROUGH: number = 26.0;
+// From here on it is the dog that is heard the most of.
+const LAST_OF_IT: number = 21.5;
+// How long he is heard after he has gone.
+const HUMMED: number = 4.6;
 // Where its middle is, over its feet; and the collar, before its middle.
 const MIDDLE: number = 1.05;
 const COLLAR: number = 0.85;
@@ -58,6 +62,9 @@ script Dog {
     var last: String = "";
     var again: number = 0.0;
     var gone_for: number = 0.0;
+    var last_of_it: bool = false;
+    // How much of the storm is to be heard.
+    var blows: number = 0.0;
     var crowded: number = 0.0;
     var close_for: number = 0.0;
     var pressed: number = 0.0;
@@ -99,10 +106,8 @@ script Dog {
             Yard.part = 2.0;
             Yard.warm = FREE_AT;
             Post.on(World.find("dog-post")).snapped();
-            song_soon(14.0);
-        } else {
-            song_soon(19.0);
         }
+        if this.doing != "gone" { parts_soon(); }
         show();
     }
 
@@ -157,6 +162,7 @@ script Dog {
 
     fn update(dt: number) {
         if this.doing == "gone" || Run.leaving { return; }
+        parts_go_on(dt);
         Yard.dog_x = this.x;
         Yard.dog_way = this.facing;
         if Yard.torn {
@@ -176,6 +182,7 @@ script Dog {
             felt_a_flare();
         }
         act(dt);
+        is_played();
         comes_to_itself(dt);
         // Asleep it is where it lay down, wherever its post is just then.
         if this.doing != "lie" { this.x = clamp(this.x + this.vx * dt, low_end(), high_end()); }
@@ -430,14 +437,63 @@ script Dog {
 
     fn wake() {
         face_the_hare();
-        var song: number = 19.0;
-        if Yard.broken { song = 14.0; }
-        this.gets_up = opens(this.x, this.floor_y + 1.0, song, 1.9, "met_dog");
+        this.last_of_it = false;
+        this.gets_up = opens(this.x, this.floor_y + 1.0, PARTS, 1.9, "met_dog");
         Audio.play("audio/chain.wav", 0.6);
         wall_up(true);
         this.flare_seen = Run.flares;
         this.gone_for = 0.0;
         begin("wake");
+    }
+
+    // What there is to be heard of each part of its song, for what it is about.
+    fn is_played() {
+        if this.blows != Yard.storm {
+            this.blows = Yard.storm;
+            Audio.set_volume("storm", this.blows * Save.number("volume_effects", 0.9));
+        }
+        if !parts_play() { return; }
+        // By then it has gone quiet, and there is only somebody humming.
+        if this.doing == "thaw" { return; }
+        if this.doing == "friend" {
+            // Until he can be heard no more. And then it is only warm.
+            if this.since > HUMMED { play_song(9.0); }
+            return;
+        }
+        if this.doing == "empty" {
+            parts_are(0.3, 0.0, 1.3, 0.8, 4.0);
+        } else if this.doing == "hears" || this.doing == "itself" {
+            return;
+        } else if this.doing == "goes for it" || this.doing == "held back" || this.doing == "at it" || this.doing == "has it" {
+            // Somebody is coming to help, with all there is.
+            parts_are(1.2, 1.0, 1.1, 1.4, 5.0);
+        } else if Yard.part == 3.0 {
+            in_the_white();
+        } else if this.doing == "dazed" || this.doing == "pulled" {
+            // What is struck falls silent, and that is when to go up to it.
+            parts_are(0.0, 1.0, 0.0, 0.0, 9.0);
+        } else {
+            parts_are(1.0, 1.0, Yard.part - 1.0, 0.0, 6.0);
+        }
+    }
+
+    // A heart, and the wind; and it is heard before it comes. From above it is not.
+    fn in_the_white() {
+        if !this.last_of_it && Yard.warm >= LAST_OF_IT {
+            this.last_of_it = true;
+            parts_from(HUMS, 1.0, 1.0, 1.0, 1.5);
+        }
+        var still: number = 0.0;
+        if this.last_of_it { still = 1.0; }
+        if this.doing == "edge" || this.doing == "pass" {
+            parts_are(1.35, max(0.35, still), still, still * 1.5, 7.0);
+        } else if this.doing == "aloft" || this.doing == "drop" {
+            parts_are(0.0, 0.0, 0.0, still * 1.5, 9.0);
+        } else if this.doing == "dazed" {
+            parts_are(0.0, 1.0, still, still * 1.5, 7.0);
+        } else {
+            parts_are(still * 0.7, max(0.35, still), still, still * 1.5, 3.0);
+        }
     }
 
     // --- What it does next -------------------------------------------------
@@ -461,7 +517,6 @@ script Dog {
             // There is something the matter with it.
             hush();
             Audio.play("audio/whine.wav", 0.5);
-            song_soon(31.0);
             begin("reels");
             return;
         } else if this.turns == 2.0 {
@@ -605,6 +660,8 @@ script Dog {
             if looks_up() { face_the_hare(); }
             if Yard.has_it {
                 Yard.has_it = false;
+                // It has been quiet since the hare was got hold of.
+                parts_from(CALLS, 0.0, 0.0, 0.0, 1.4);
                 begin("hears");
             }
         } else if this.doing == "hears" {
@@ -658,6 +715,7 @@ script Dog {
             kick_snow(dt);
             if Yard.swallowed {
                 Yard.swallowed = false;
+                parts_from(HUMS, 0.0, 0.0, 0.0, 1.9);
                 begin("itself");
             }
         } else if this.doing == "itself" {
@@ -699,6 +757,8 @@ script Dog {
         Opening.roars = Opening.since;
         Opening.since -= 0.001;
         Opening.ends = Opening.roars + 1.2;
+        // In the middle of a note.
+        hush();
         Audio.play("audio/howl.wav", 0.9);
         Effects.emit(World.find("dog-breath"), 30.0);
         begin("is had");
@@ -801,7 +861,9 @@ script Dog {
         hush();
         Audio.play("audio/howl.wav", 0.9);
         Audio.play("audio/rush.wav", 0.5);
-        play_song(20.0);
+        parts_from(TEARS, 0.0, 0.35, 0.0, 0.0);
+        Audio.set_volume("storm", 0.0);
+        Audio.loop_on("storm", "audio/air-wind.ogg", 1.0);
         Run.shake = max(Run.shake, 0.6);
         begin("howl");
     }
@@ -1039,7 +1101,8 @@ script Dog {
         if t >= KNOWS_HIM - 0.8 && was < KNOWS_HIM - 0.8 { Audio.play("audio/breath.wav", 0.4); }
         if t >= KNOWS_HIM && was < KNOWS_HIM {
             Audio.play("audio/bark.wav", 0.3);
-            play_song(9.0);
+            // The same as it was cut off in, and this time all of it.
+            parts_from(HUMS, 0.0, 0.0, 0.0, 1.9);
         }
         if t >= UNTIES { Yard.dropped = true; }
         if t >= HAS_GONE - 0.9 && was < HAS_GONE - 0.9 { Audio.play("audio/whine.wav", 0.35); }
