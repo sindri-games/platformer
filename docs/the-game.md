@@ -303,7 +303,16 @@ Ice has closed the hole it made. Whoever comes in drops down onto it, and it bea
 all the bells do; but then it goes over, and there is what it kept. There is no way out of
 there but the new one. After that there is a brook, a little too wide to jump.
 
-With the dash there is a choice. Hearthwick's well is frozen over, and a dash goes through that:
+Or under it. The children had a winter way to school, for when the snow was over the doors, and the
+mouth of it is in the bank by the brook, behind ice. Three rooms of it are left. The first has the rope that went from the
+ringer to the schoolhouse, with a bell at every turn, and the bells throw a hare up to where it goes on. Somebody has
+hold of the other end. Then it is the schoolhouse's own coal, six lumps of it, from one to the next with a
+dash, for whoever would not rather walk round by the floor; and up where the coal came down is the way out to the yard. Last it is
+dug through the snow, along a rope with seven loops in it. There were six children. It comes up by the apples in
+Hearthwick, next to the first fires, so both ways end in the same place: over the brook there is the
+great bell and what answers it, and under it there is how they walked.
+
+With the dash there is a choice again. Hearthwick's well is frozen over, and a dash goes through that:
 so it is on over the lake, or down to the Undercroft, and the claws, and everything below.
 None of the black ones is down there yet for whoever goes that way first; there are icicles and
 drops where they will be. At the mill there is a lid on the chimney of the Cold Works, with

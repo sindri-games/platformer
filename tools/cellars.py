@@ -16,7 +16,7 @@ import hand
 import levels
 from art import BAYER
 from pixels import TILE, blank, ellipse, line, put, ramp, rect, rgb, smooth_noise
-from doors import extent, solid, ways
+from doors import ROUND, extent, solid, ways
 from scenes import PX, WARM, clips, light, script, sprite, thing
 
 FAR_IN = 40  # and that one by hand goes on into a corner
@@ -1473,6 +1473,136 @@ def weigh(rng, w, h):
     return image
 
 
+def sags(image, points, colour, dark, slack=7):
+    """A rope from one to the next, and how it hangs between them."""
+    out = []
+    for (x0, y0), (x1, y1) in zip(points, points[1:]):
+        n = max(2, int(abs(x1 - x0)))
+        for k in range(n + 1):
+            t = k / n
+            x, y = x0 + (x1 - x0) * t, y0 + (y1 - y0) * t + slack * 4 * t * (1 - t)
+            rect(image, int(x), int(y), 2, 2, rgb(colour if int(x) // 3 % 2 else dark))
+            put(image, int(x), int(y) + 2, rgb("1b1720"))
+            out.append((x, y))
+    return out
+
+
+def rooted(rng, w, h, many):
+    """Earth, and the roots of the big tree in it: they go the same way as the hare does, and get thinner."""
+    image = plaster(rng, w, h, ("241d24", "2f262b", "3d3134", "4d3e3c"))
+    for i, (x, y, way, thick) in enumerate(many):
+        for k in range(330):
+            at = way + math.sin(k * 0.021 + i * 1.7) * 0.5
+            x, y = x + math.cos(at) * 1.6, y + math.sin(at) * 1.1
+            r = thick * (1 - k / 360)
+            rect(image, int(x), int(y - r / 2), 3, max(1, int(r)), rgb("5b4438" if k % 23 else "47342e"))
+            rect(image, int(x), int(y - r / 2), 3, 1, rgb("8b6a51"))
+            rect(image, int(x), int(y + r / 2), 3, 2, rgb("1d171d"))
+            if k % 61 == 40:
+                for j in range(26):  # and what comes off them, and hangs
+                    put(image, int(x + math.sin(j * 0.3 + i) * 3), int(y + r / 2) + j, rgb("6a5041"))
+    return image
+
+
+def roots(rng, w, h):
+    """In under the foot of it, and a rope that does the same."""
+    image = rooted(rng, w, h, ((0, 56, 0.1, 13), (40, 96, -0.12, 9), (170, 50, 0.24, 8)))
+    sags(image, [((x - 151 + ROUND) * TILE, h - (y + ROUND) * TILE) for x, y in ((147, 10), (153, 10.3), (160, 10.5), (173, 10.6))], "b08d5f", "7d6144")
+    return image
+
+
+def line_of_bells(rng, w, h):
+    """The rope goes on, away from the wood, and a bell at every turn of it."""
+    image = rooted(rng, w, h, ((0, 70, 0.34, 17), (30, 190, -0.1, 11), (150, 30, 0.5, 13), (330, 40, 0.62, 12), (440, 60, 0.2, 10), (190, 230, 0.05, 9)))
+    spot = lambda x, y: ((x - 168 + ROUND) * TILE, h - (y - 1 + ROUND) * TILE)  # noqa: E731
+    sags(image, [spot(*at) for at in ((164, 10.5), (169, 10.6), (176, 12.2), (181.5, 13), (187, 13.8), (194, 15.2), (208, 15.6))], "b08d5f", "7d6144")
+    for x, top, foot in ((176, 12.2, 8.6), (181.5, 13, 9.6), (187, 13.8, 10.6)):
+        sx, sy = spot(x, top)
+        rect(image, int(sx), int(sy), 1, int((top - foot) * TILE), rgb("94754f"))
+    return image
+
+
+def lumps(rng, w, h):
+    """Where the coal for the stove was kept: and a hook for each bucket, as low as whoever carried it."""
+    image = bricks(rng, w, h, ("23212c", "2c2a36", "383541", "47434f"), 24, 11)
+    ys, xs = np.mgrid[0:h, 0:w]
+    soot = smooth_noise(rng, w, 50)[None, :] * 60 + 90 > h - ys  # black, as high as it once lay
+    image[soot & (BAYER[ys % 4, xs % 4] < 0.7), :3] = rgb("15141c")[:3]
+    spot = lambda x, y: (int((x + 1 + ROUND) * TILE), int(h - (y - 1 + ROUND) * TILE))  # noqa: E731
+    x0, y0 = spot(26, 9.6)
+    rect(image, x0, y0, 20 * TILE, 4, rgb("6d5444"))
+    rect(image, x0, y0, 20 * TILE, 1, rgb("a98468"))
+    for i, c in enumerate(("7c4744", "4d6478", "7a7450", "6a5470", "4e7063", "8a5d3c")):  # the six of them, by colour
+        x = x0 + 22 + i * 52
+        rect(image, x, y0 + 4, 2, 6, rgb("8b8aa6"))
+        for k in range(15):
+            rect(image, x - 7 + k // 5, y0 + 13 + k, 16 - k // 5 * 2, 1, rgb(c))
+        rect(image, x - 7, y0 + 12, 16, 2, rgb("c9c2d2"))
+        for k in range(-6, 8):
+            put(image, x + k, y0 + 12 - round(math.sqrt(max(0, 49 - k * k)) * 0.8), rgb("8b8aa6"))
+    for i in range(5):  # how many mornings
+        for k in range(4):
+            x, y = spot(51.5 + i * 1.1, 14.4)
+            rect(image, x + k * 3, y, 1, 9, rgb("a9a4b4"))
+        line(image, x - 2, y + 7, x + 11, y + 2, rgb("a9a4b4"), 1)
+    for k in range(60):  # down here it came
+        x, y = spot(53.5, 16)
+        half = 6 + k // 3
+        if k % 2:
+            rect(image, x - half, y + k, half * 2, 1, rgb("4c5670"))
+    return image
+
+
+def loops(rng, w, h):
+    """Dug through the snow, and a rope along it, with as many loops as there were hands, and one more."""
+    image = blank(w, h)
+    ys, xs = np.mgrid[0:h, 0:w]
+    pack = smooth_noise(rng, w, 40)[None, :] + smooth_noise(rng, h, 20)[:, None] + np.sin(ys * 0.21 + np.sin(xs * 0.012) * 4) * 0.22
+    tones(image, 0.2 + pack * 1.5 + (1 - ys / h) * 0.5, ("27345c", "33446f", "425887", "5870a3", "7089bd"))
+    for _ in range(w // 5):  # the marks of the spades
+        x, y = int(rng.integers(0, w - 12)), int(rng.integers(0, h))
+        line(image, x, y, x + int(rng.integers(5, 12)), y - int(rng.integers(2, 6)), rgb("2b3a66" if rng.random() < 0.6 else "8ba4d3"), 1)
+    spot = lambda x, y: (int((x - 60 + ROUND) * TILE), int(h - (y + ROUND) * TILE))  # noqa: E731
+    held = [91.8, *(94 + i * 2.4 + 0.5 for i in range(6))]
+    way = [spot(*at) for at in ((58, 14), (66, 13.6), (71.5, 13.4), (75, 10.2), (81, 10.6), (84, 12.4), (87, 12), (90, 8.4), *((x, 5.15) for x in held), (109, 5), (113, 2.6), (116.3, 2.35), (124, 2.9), (130, 3))]
+    sags(image, way, "c2574f", "8d3b41", 4)
+    for x in held:
+        px, py = spot(x, 5.15)
+        for k in range(20):
+            a = k / 20 * math.tau
+            rect(image, int(px + math.cos(a) * 4), int(py + 6 + math.sin(a) * 5), 2, 2, rgb("c2574f"))
+    for x, y in ((69, 14.4), (79, 12), (97, 8.4), (105, 7.6), (118, 3.3)):  # where a candle stood
+        px, py = spot(x, y)
+        ellipse(image, px, py, 9, 10, rgb("202a4d"))
+        rect(image, px - 2, py + 2, 4, 7, rgb("c9c2ae"))
+        put(image, px, py + 1, rgb("3a3038"))
+    for i in range(7):  # and the walls of the houses it goes by
+        x = int(w * (0.08 + i * 0.14))
+        rect(image, x, h - 46, 30, 46, rgb("4a4560"))
+        rect(image, x, h - 46, 30, 2, rgb("a9bfe4"))
+    return image
+
+
+def steps(rng, w, h):
+    """Where it comes up: and it smells of apples already."""
+    image = bricks(rng, w, h, ("2f3a43", "3a4750", "48575d", "5a6b6c"), 24, 12)
+    floor = h - 176
+    for x in range(w):  # snow, as far in as it got
+        k = int(34 - x * 0.22 + math.sin(x * 0.11) * 4)
+        if x < 128 and k > 1:
+            rect(image, x, floor - k, 1, k, rgb("8ea6d2"))
+            rect(image, x, floor - k, 1, 2, rgb("c4d6ef"))
+    for i in range(7):  # hooks, at the height of six of them and one: the mittens are still wet
+        x, y = 139 + i * 15, h - 122 - (i * 5) % 7
+        rect(image, x, y, 3, 5, rgb("a98468"))
+        if i < 6:
+            mitten = rgb(("7c4744", "4d6478", "7a7450", "6a5470", "4e7063", "8a5d3c")[i])
+            rect(image, x - 2, y + 5, 7, 9, mitten)
+            rect(image, x + 5, y + 8, 2, 4, mitten)
+            rect(image, x - 2, y + 5, 7, 2, rgb("c9c2d2"))
+    return image
+
+
 ROOMS = {  # how it is painted, and its rim: shade, stone, light; and what the floor is laid with
     "store": (store, ("4a4862", "8e8ca8", "d3d2e2"), 26),
     "low": (low, ("4a3b3d", "8a6f62", "c4a48c"), 17),
@@ -1537,6 +1667,11 @@ ROOMS = {  # how it is painted, and its rim: shade, stone, light; and what the f
     "props": (props, ("33292c", "7a6561", "cbb3a2"), 21),
     "cages": (cages, ("2c2a38", "6d6a82", "c2bfd6"), 25),
     "weigh": (weigh, ("43302a", "96735a", "ebcba4"), 18),
+    "roots": (roots, ("3a2a26", "84664f", "d9b68c"), 19),
+    "line": (line_of_bells, ("3a2a26", "84664f", "d9b68c"), 23),
+    "lumps": (lumps, ("2f2c36", "746f7e", "c4bccb"), 20),
+    "loops": (loops, ("46598c", "a9c1e6", "f1f8ff"), 28),
+    "steps": (steps, ("41505a", "8ea3a6", "dfeee4"), 24),
     "four": (four, ("303c6c", "7384c4", "d2dcfa"), 15),
 }
 
@@ -1708,6 +1843,33 @@ def in_the_tree(level, chamber, image):
     return out
 
 
+def wider(there):
+    """And whatever is right beside it."""
+    wide = np.pad(there, 1)
+    return wide[:-2, 1:-1] | wide[2:, 1:-1] | wide[1:-1, :-2] | wide[1:-1, 2:]
+
+
+def shut(level, chamber, image):
+    """What is only to be got at from another room is rock from this one, and not seen into."""
+    x, y, w, h = extent(chamber, "front")
+    free = ~mask(level, (x, y, w, h))[::TILE, ::TILE]
+    ups, along = np.mgrid[y + h - 0.5 : y - 0.5 : -1, x + 0.5 : x + w + 0.5]
+    inside = lambda box: (box[0] <= along) & (along <= box[0] + box[2]) & (box[1] <= ups) & (ups <= box[1] + box[3])  # noqa: E731
+    others = np.any([inside(c["box"]) for c in level.chambers if c is not chamber] or [np.zeros_like(free)], axis=0)
+    mine = free & inside(chamber["box"])
+    indoors = mine | others
+    more = mine
+    while more.any():
+        # Out of doors and in again somewhere else does not count: between two rooms there are two tiles at most.
+        near = mine & indoors
+        for _ in range(2):
+            near = near | (wider(near) & mine & ~indoors)
+        more = free & ~mine & np.where(others, wider(near), wider(mine))
+        mine = mine | more
+    image[np.kron(free & ~mine, np.ones((TILE, TILE), dtype=bool))] = (9, 10, 20, 255)
+    return image
+
+
 def pictures(all_levels):
     out = {}
     by_hand = hand.rooms()
@@ -1720,6 +1882,8 @@ def pictures(all_levels):
                     mine = by_hand.pop(f"{name}-{part}", None)
                     if mine is not None:
                         image = fits(f"{name}-{part}", mine, level, chamber, part)
+                    if part == "front":
+                        image = shut(level, chamber, image)
                     out[f"room-{name}-{part}"] = in_the_tree(level, chamber, image)
         for room in level.insides:
             for part in ("back", "front"):

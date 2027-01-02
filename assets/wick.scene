@@ -7180,13 +7180,13 @@
        "shape": {
         "shape": "box",
         "half_extents": [
-         6.0,
-         13.5
+         2.0,
+         3.0
         ]
        },
        "offset": [
-        6.0,
-        20.5
+        2.0,
+        10.0
        ],
        "rotation": 0,
        "sensor": false,
@@ -7502,6 +7502,27 @@
        "offset": [
         130.5,
         11.0
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 1,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      },
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
+         1.0,
+         12.0
+        ]
+       },
+       "offset": [
+        11.0,
+        22.0
        ],
        "rotation": 0,
        "sensor": false,
@@ -7943,6 +7964,27 @@
        "offset": [
         241.5,
         24.5
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 1,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      },
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
+         5.0,
+         9.0
+        ]
+       },
+       "offset": [
+        5.0,
+        25.0
        ],
        "rotation": 0,
        "sensor": false,
@@ -9540,12 +9582,33 @@
         "shape": "box",
         "half_extents": [
          1.0,
-         19.0
+         8.5
         ]
        },
        "offset": [
         -1.0,
-        15.0
+        4.5
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 32,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      },
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
+         1.0,
+         9.0
+        ]
+       },
+       "offset": [
+        -1.0,
+        25.0
        ],
        "rotation": 0,
        "sensor": false,
@@ -13230,7 +13293,7 @@
    "name": "ledge-43",
    "transform_3d": {
     "position": [
-     21.0,
+     5.5,
      10.85,
      0.0
     ],
@@ -13250,7 +13313,7 @@
     "sindri.sprite": {
      "texture": "textures/ledge-frostwood.png",
      "size": [
-      4,
+      3,
       0.75
      ],
      "offset": [
@@ -13278,7 +13341,7 @@
        "shape": {
         "shape": "box",
         "half_extents": [
-         2.0,
+         1.5,
          0.15
         ]
        },
@@ -13311,7 +13374,7 @@
    "name": "ledge-44",
    "transform_3d": {
     "position": [
-     32.0,
+     21.0,
      10.85,
      0.0
     ],
@@ -13392,8 +13455,8 @@
    "name": "ledge-45",
    "transform_3d": {
     "position": [
-     75.0,
-     8.85,
+     32.0,
+     10.85,
      0.0
     ],
     "rotation": [
@@ -13473,6 +13536,87 @@
    "name": "ledge-46",
    "transform_3d": {
     "position": [
+     75.0,
+     8.85,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/ledge-frostwood.png",
+     "size": [
+      4,
+      0.75
+     ],
+     "offset": [
+      0.0,
+      -0.13125
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "draw": "sliced",
+     "border_scale": 0.0625
+    },
+    "sindri.tags": {
+     "tags": [
+      "ledge"
+     ]
+    },
+    "sindri.physics2d.collider": {
+     "pieces": [
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
+         2.0,
+         0.15
+        ]
+       },
+       "offset": [
+        0,
+        0
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 16,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      }
+     ]
+    },
+    "sindri.physics2d.one_way": {
+     "normal": [
+      0,
+      1
+     ],
+     "angle": 0.7853982
+    }
+   }
+  },
+  {
+   "id": "ledge-47",
+   "name": "ledge-47",
+   "transform_3d": {
+    "position": [
      91.5,
      8.85,
      0.0
@@ -13550,92 +13694,11 @@
    }
   },
   {
-   "id": "ledge-47",
-   "name": "ledge-47",
-   "transform_3d": {
-    "position": [
-     124.0,
-     8.85,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/ledge-frostwood.png",
-     "size": [
-      4,
-      0.75
-     ],
-     "offset": [
-      0.0,
-      -0.13125
-     ],
-     "layer": 1,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.0625
-    },
-    "sindri.tags": {
-     "tags": [
-      "ledge"
-     ]
-    },
-    "sindri.physics2d.collider": {
-     "pieces": [
-      {
-       "shape": {
-        "shape": "box",
-        "half_extents": [
-         2.0,
-         0.15
-        ]
-       },
-       "offset": [
-        0,
-        0
-       ],
-       "rotation": 0,
-       "sensor": false,
-       "layers": {
-        "memberships": 16,
-        "filter": 2
-       },
-       "friction": 0,
-       "restitution": 0
-      }
-     ]
-    },
-    "sindri.physics2d.one_way": {
-     "normal": [
-      0,
-      1
-     ],
-     "angle": 0.7853982
-    }
-   }
-  },
-  {
    "id": "ledge-48",
    "name": "ledge-48",
    "transform_3d": {
     "position": [
-     136.0,
+     124.0,
      8.85,
      0.0
     ],
@@ -13716,8 +13779,8 @@
    "name": "ledge-49",
    "transform_3d": {
     "position": [
-     27.0,
-     7.85,
+     136.0,
+     8.85,
      0.0
     ],
     "rotation": [
@@ -13797,6 +13860,87 @@
    "name": "ledge-50",
    "transform_3d": {
     "position": [
+     27.0,
+     7.85,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/ledge-frostwood.png",
+     "size": [
+      4,
+      0.75
+     ],
+     "offset": [
+      0.0,
+      -0.13125
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "draw": "sliced",
+     "border_scale": 0.0625
+    },
+    "sindri.tags": {
+     "tags": [
+      "ledge"
+     ]
+    },
+    "sindri.physics2d.collider": {
+     "pieces": [
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
+         2.0,
+         0.15
+        ]
+       },
+       "offset": [
+        0,
+        0
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 16,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      }
+     ]
+    },
+    "sindri.physics2d.one_way": {
+     "normal": [
+      0,
+      1
+     ],
+     "angle": 0.7853982
+    }
+   }
+  },
+  {
+   "id": "ledge-51",
+   "name": "ledge-51",
+   "transform_3d": {
+    "position": [
      31.5,
      5.85,
      0.0
@@ -13874,92 +14018,11 @@
    }
   },
   {
-   "id": "ledge-51",
-   "name": "ledge-51",
-   "transform_3d": {
-    "position": [
-     81.0,
-     5.85,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/ledge-frostwood.png",
-     "size": [
-      4,
-      0.75
-     ],
-     "offset": [
-      0.0,
-      -0.13125
-     ],
-     "layer": 1,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.0625
-    },
-    "sindri.tags": {
-     "tags": [
-      "ledge"
-     ]
-    },
-    "sindri.physics2d.collider": {
-     "pieces": [
-      {
-       "shape": {
-        "shape": "box",
-        "half_extents": [
-         2.0,
-         0.15
-        ]
-       },
-       "offset": [
-        0,
-        0
-       ],
-       "rotation": 0,
-       "sensor": false,
-       "layers": {
-        "memberships": 16,
-        "filter": 2
-       },
-       "friction": 0,
-       "restitution": 0
-      }
-     ]
-    },
-    "sindri.physics2d.one_way": {
-     "normal": [
-      0,
-      1
-     ],
-     "angle": 0.7853982
-    }
-   }
-  },
-  {
    "id": "ledge-52",
    "name": "ledge-52",
    "transform_3d": {
     "position": [
-     96.0,
+     81.0,
      5.85,
      0.0
     ],
@@ -14040,7 +14103,7 @@
    "name": "ledge-53",
    "transform_3d": {
     "position": [
-     119.0,
+     96.0,
      5.85,
      0.0
     ],
@@ -14119,6 +14182,87 @@
   {
    "id": "ledge-54",
    "name": "ledge-54",
+   "transform_3d": {
+    "position": [
+     119.0,
+     5.85,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/ledge-frostwood.png",
+     "size": [
+      4,
+      0.75
+     ],
+     "offset": [
+      0.0,
+      -0.13125
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "draw": "sliced",
+     "border_scale": 0.0625
+    },
+    "sindri.tags": {
+     "tags": [
+      "ledge"
+     ]
+    },
+    "sindri.physics2d.collider": {
+     "pieces": [
+      {
+       "shape": {
+        "shape": "box",
+        "half_extents": [
+         2.0,
+         0.15
+        ]
+       },
+       "offset": [
+        0,
+        0
+       ],
+       "rotation": 0,
+       "sensor": false,
+       "layers": {
+        "memberships": 16,
+        "filter": 2
+       },
+       "friction": 0,
+       "restitution": 0
+      }
+     ]
+    },
+    "sindri.physics2d.one_way": {
+     "normal": [
+      0,
+      1
+     ],
+     "angle": 0.7853982
+    }
+   }
+  },
+  {
+   "id": "ledge-55",
+   "name": "ledge-55",
    "transform_3d": {
     "position": [
      142.0,
@@ -23920,6 +24064,104 @@
    }
   },
   {
+   "id": "room-9-back",
+   "name": "room-9-back",
+   "transform_3d": {
+    "position": [
+     5.5,
+     11.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/room-wick-steps-back.png",
+     "size": [
+      19,
+      18
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -9,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/rooms.decay",
+     "script": "Painted",
+     "properties": {
+      "room": 9
+     }
+    }
+   }
+  },
+  {
+   "id": "room-9-front",
+   "name": "room-9-front",
+   "transform_3d": {
+    "position": [
+     5.5,
+     11.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/room-wick-steps-front.png",
+     "size": [
+      19,
+      18
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/rooms.decay",
+     "script": "Painted",
+     "properties": {
+      "room": 9
+     }
+    }
+   }
+  },
+  {
    "id": "door-0-a",
    "name": "door-0-a",
    "transform_3d": {
@@ -24668,6 +24910,108 @@
    "name": "door-3-a",
    "transform_3d": {
     "position": [
+     -1.9,
+     14.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/door-light.png",
+     "size": [
+      3,
+      3
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 45,
+     "tint": [
+      1,
+      0.64,
+      0.27,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/rooms.decay",
+     "script": "DoorLight",
+     "properties": {
+      "room": -1,
+      "much": 0.42
+     }
+    }
+   }
+  },
+  {
+   "id": "door-3-b",
+   "name": "door-3-b",
+   "transform_3d": {
+    "position": [
+     -0.7,
+     14.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/door-light.png",
+     "size": [
+      3,
+      3
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 45,
+     "tint": [
+      1,
+      0.64,
+      0.27,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/rooms.decay",
+     "script": "DoorLight",
+     "properties": {
+      "room": 9,
+      "much": 0.42
+     }
+    }
+   }
+  },
+  {
+   "id": "door-4-a",
+   "name": "door-4-a",
+   "transform_3d": {
+    "position": [
      37.5,
      16.8,
      0.0
@@ -24715,8 +25059,8 @@
    }
   },
   {
-   "id": "door-3-b",
-   "name": "door-3-b",
+   "id": "door-4-b",
+   "name": "door-4-b",
    "transform_3d": {
     "position": [
      37.5,
@@ -24766,8 +25110,8 @@
    }
   },
   {
-   "id": "door-4-a",
-   "name": "door-4-a",
+   "id": "door-5-a",
+   "name": "door-5-a",
    "transform_3d": {
     "position": [
      60.7,
@@ -24817,8 +25161,8 @@
    }
   },
   {
-   "id": "door-4-b",
-   "name": "door-4-b",
+   "id": "door-5-b",
+   "name": "door-5-b",
    "transform_3d": {
     "position": [
      61.9,
@@ -24868,8 +25212,8 @@
    }
   },
   {
-   "id": "door-4-post-1",
-   "name": "door-4-post-1",
+   "id": "door-5-post-1",
+   "name": "door-5-post-1",
    "transform_3d": {
     "position": [
      59.8,
@@ -24911,8 +25255,8 @@
    }
   },
   {
-   "id": "door-4-head-1",
-   "name": "door-4-head-1",
+   "id": "door-5-head-1",
+   "name": "door-5-head-1",
    "transform_3d": {
     "position": [
      59.55,
@@ -24953,8 +25297,8 @@
    }
   },
   {
-   "id": "door-4-lamp-1",
-   "name": "door-4-lamp-1",
+   "id": "door-5-lamp-1",
+   "name": "door-5-lamp-1",
    "transform_3d": {
     "position": [
      59.3,
@@ -25014,8 +25358,8 @@
    }
   },
   {
-   "id": "door-5-a",
-   "name": "door-5-a",
+   "id": "door-6-a",
+   "name": "door-6-a",
    "transform_3d": {
     "position": [
      35.7,
@@ -25065,8 +25409,8 @@
    }
   },
   {
-   "id": "door-5-b",
-   "name": "door-5-b",
+   "id": "door-6-b",
+   "name": "door-6-b",
    "transform_3d": {
     "position": [
      36.3,
@@ -25116,8 +25460,8 @@
    }
   },
   {
-   "id": "door-5-post-1",
-   "name": "door-5-post-1",
+   "id": "door-6-post-1",
+   "name": "door-6-post-1",
    "transform_3d": {
     "position": [
      32.8,
@@ -25159,8 +25503,8 @@
    }
   },
   {
-   "id": "door-5-head-1",
-   "name": "door-5-head-1",
+   "id": "door-6-head-1",
+   "name": "door-6-head-1",
    "transform_3d": {
     "position": [
      32.55,
@@ -25201,8 +25545,8 @@
    }
   },
   {
-   "id": "door-5-lamp-1",
-   "name": "door-5-lamp-1",
+   "id": "door-6-lamp-1",
+   "name": "door-6-lamp-1",
    "transform_3d": {
     "position": [
      32.3,
@@ -25262,8 +25606,8 @@
    }
   },
   {
-   "id": "door-5-post1",
-   "name": "door-5-post1",
+   "id": "door-6-post1",
+   "name": "door-6-post1",
    "transform_3d": {
     "position": [
      37.2,
@@ -25305,8 +25649,8 @@
    }
   },
   {
-   "id": "door-5-head1",
-   "name": "door-5-head1",
+   "id": "door-6-head1",
+   "name": "door-6-head1",
    "transform_3d": {
     "position": [
      37.45,
@@ -25347,8 +25691,8 @@
    }
   },
   {
-   "id": "door-5-lamp1",
-   "name": "door-5-lamp1",
+   "id": "door-6-lamp1",
+   "name": "door-6-lamp1",
    "transform_3d": {
     "position": [
      37.7,
@@ -25408,8 +25752,8 @@
    }
   },
   {
-   "id": "door-6-a",
-   "name": "door-6-a",
+   "id": "door-7-a",
+   "name": "door-7-a",
    "transform_3d": {
     "position": [
      35.7,
@@ -25459,8 +25803,8 @@
    }
   },
   {
-   "id": "door-6-b",
-   "name": "door-6-b",
+   "id": "door-7-b",
+   "name": "door-7-b",
    "transform_3d": {
     "position": [
      36.3,
@@ -25510,405 +25854,11 @@
    }
   },
   {
-   "id": "door-6-post-1",
-   "name": "door-6-post-1",
-   "transform_3d": {
-    "position": [
-     33.8,
-     4.5,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     -1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/door-post.png",
-     "size": [
-      0.4375,
-      3
-     ],
-     "offset": [
-      0.0,
-      0.0
-     ],
-     "layer": -1,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "unlit": false
-    }
-   }
-  },
-  {
-   "id": "door-6-head-1",
-   "name": "door-6-head-1",
-   "transform_3d": {
-    "position": [
-     33.55,
-     6.1,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/door-head.png",
-     "size": [
-      1.5,
-      0.4375
-     ],
-     "offset": [
-      0.0,
-      0.0
-     ],
-     "layer": 2,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ]
-    }
-   }
-  },
-  {
-   "id": "door-6-lamp-1",
-   "name": "door-6-lamp-1",
-   "transform_3d": {
-    "position": [
-     33.3,
-     5.5,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     -1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/door-lamp.png",
-     "size": [
-      0.8125,
-      1.0625
-     ],
-     "offset": [
-      0.0,
-      0.0
-     ],
-     "layer": 1,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "unlit": true
-    },
-    "sindri.light2d": {
-     "color": [
-      1.0,
-      0.68,
-      0.36,
-      1
-     ],
-     "intensity": 0.8,
-     "radius": 4,
-     "falloff": 1.4,
-     "height": 1.6,
-     "offset": [
-      0,
-      0.0
-     ],
-     "flicker": 0.0,
-     "shadows": false
-    }
-   }
-  },
-  {
-   "id": "door-6-post1",
-   "name": "door-6-post1",
-   "transform_3d": {
-    "position": [
-     42.2,
-     4.5,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/door-post.png",
-     "size": [
-      0.4375,
-      3
-     ],
-     "offset": [
-      0.0,
-      0.0
-     ],
-     "layer": -1,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "unlit": false
-    }
-   }
-  },
-  {
-   "id": "door-6-head1",
-   "name": "door-6-head1",
-   "transform_3d": {
-    "position": [
-     42.45,
-     6.1,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/door-head.png",
-     "size": [
-      1.5,
-      0.4375
-     ],
-     "offset": [
-      0.0,
-      0.0
-     ],
-     "layer": 2,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ]
-    }
-   }
-  },
-  {
-   "id": "door-6-lamp1",
-   "name": "door-6-lamp1",
-   "transform_3d": {
-    "position": [
-     42.7,
-     5.5,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/door-lamp.png",
-     "size": [
-      0.8125,
-      1.0625
-     ],
-     "offset": [
-      0.0,
-      0.0
-     ],
-     "layer": 1,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "unlit": true
-    },
-    "sindri.light2d": {
-     "color": [
-      1.0,
-      0.68,
-      0.36,
-      1
-     ],
-     "intensity": 0.8,
-     "radius": 4,
-     "falloff": 1.4,
-     "height": 1.6,
-     "offset": [
-      0,
-      0.0
-     ],
-     "flicker": 0.0,
-     "shadows": false
-    }
-   }
-  },
-  {
-   "id": "door-7-a",
-   "name": "door-7-a",
-   "transform_3d": {
-    "position": [
-     62.7,
-     4.5,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/door-light.png",
-     "size": [
-      3,
-      3
-     ],
-     "offset": [
-      0.0,
-      0.0
-     ],
-     "layer": 45,
-     "tint": [
-      1,
-      0.64,
-      0.27,
-      0
-     ],
-     "unlit": true
-    },
-    "sindri.script": {
-     "source": "scripts/rooms.decay",
-     "script": "DoorLight",
-     "properties": {
-      "room": 2,
-      "much": 0.42
-     }
-    }
-   }
-  },
-  {
-   "id": "door-7-b",
-   "name": "door-7-b",
-   "transform_3d": {
-    "position": [
-     63.3,
-     4.5,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     -1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/door-light.png",
-     "size": [
-      3,
-      3
-     ],
-     "offset": [
-      0.0,
-      0.0
-     ],
-     "layer": 45,
-     "tint": [
-      1,
-      0.64,
-      0.27,
-      0
-     ],
-     "unlit": true
-    },
-    "sindri.script": {
-     "source": "scripts/rooms.decay",
-     "script": "DoorLight",
-     "properties": {
-      "room": 3,
-      "much": 0.42
-     }
-    }
-   }
-  },
-  {
    "id": "door-7-post-1",
    "name": "door-7-post-1",
    "transform_3d": {
     "position": [
-     56.8,
+     33.8,
      4.5,
      0.0
     ],
@@ -25951,7 +25901,7 @@
    "name": "door-7-head-1",
    "transform_3d": {
     "position": [
-     56.55,
+     33.55,
      6.1,
      0.0
     ],
@@ -25993,7 +25943,7 @@
    "name": "door-7-lamp-1",
    "transform_3d": {
     "position": [
-     56.3,
+     33.3,
      5.5,
      0.0
     ],
@@ -26054,7 +26004,7 @@
    "name": "door-7-post1",
    "transform_3d": {
     "position": [
-     64.2,
+     42.2,
      4.5,
      0.0
     ],
@@ -26097,7 +26047,7 @@
    "name": "door-7-head1",
    "transform_3d": {
     "position": [
-     64.45,
+     42.45,
      6.1,
      0.0
     ],
@@ -26139,7 +26089,7 @@
    "name": "door-7-lamp1",
    "transform_3d": {
     "position": [
-     64.7,
+     42.7,
      5.5,
      0.0
     ],
@@ -26200,6 +26150,400 @@
    "name": "door-8-a",
    "transform_3d": {
     "position": [
+     62.7,
+     4.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/door-light.png",
+     "size": [
+      3,
+      3
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 45,
+     "tint": [
+      1,
+      0.64,
+      0.27,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/rooms.decay",
+     "script": "DoorLight",
+     "properties": {
+      "room": 2,
+      "much": 0.42
+     }
+    }
+   }
+  },
+  {
+   "id": "door-8-b",
+   "name": "door-8-b",
+   "transform_3d": {
+    "position": [
+     63.3,
+     4.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/door-light.png",
+     "size": [
+      3,
+      3
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 45,
+     "tint": [
+      1,
+      0.64,
+      0.27,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/rooms.decay",
+     "script": "DoorLight",
+     "properties": {
+      "room": 3,
+      "much": 0.42
+     }
+    }
+   }
+  },
+  {
+   "id": "door-8-post-1",
+   "name": "door-8-post-1",
+   "transform_3d": {
+    "position": [
+     56.8,
+     4.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/door-post.png",
+     "size": [
+      0.4375,
+      3
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": false
+    }
+   }
+  },
+  {
+   "id": "door-8-head-1",
+   "name": "door-8-head-1",
+   "transform_3d": {
+    "position": [
+     56.55,
+     6.1,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/door-head.png",
+     "size": [
+      1.5,
+      0.4375
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 2,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "door-8-lamp-1",
+   "name": "door-8-lamp-1",
+   "transform_3d": {
+    "position": [
+     56.3,
+     5.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/door-lamp.png",
+     "size": [
+      0.8125,
+      1.0625
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.68,
+      0.36,
+      1
+     ],
+     "intensity": 0.8,
+     "radius": 4,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      0.0
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    }
+   }
+  },
+  {
+   "id": "door-8-post1",
+   "name": "door-8-post1",
+   "transform_3d": {
+    "position": [
+     64.2,
+     4.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/door-post.png",
+     "size": [
+      0.4375,
+      3
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": false
+    }
+   }
+  },
+  {
+   "id": "door-8-head1",
+   "name": "door-8-head1",
+   "transform_3d": {
+    "position": [
+     64.45,
+     6.1,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/door-head.png",
+     "size": [
+      1.5,
+      0.4375
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 2,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "door-8-lamp1",
+   "name": "door-8-lamp1",
+   "transform_3d": {
+    "position": [
+     64.7,
+     5.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/door-lamp.png",
+     "size": [
+      0.8125,
+      1.0625
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.68,
+      0.36,
+      1
+     ],
+     "intensity": 0.8,
+     "radius": 4,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      0.0
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    }
+   }
+  },
+  {
+   "id": "door-9-a",
+   "name": "door-9-a",
+   "transform_3d": {
+    "position": [
      85.0,
      16.8,
      0.0
@@ -26247,8 +26591,8 @@
    }
   },
   {
-   "id": "door-8-b",
-   "name": "door-8-b",
+   "id": "door-9-b",
+   "name": "door-9-b",
    "transform_3d": {
     "position": [
      85.0,
@@ -26298,8 +26642,8 @@
    }
   },
   {
-   "id": "door-9-a",
-   "name": "door-9-a",
+   "id": "door-10-a",
+   "name": "door-10-a",
    "transform_3d": {
     "position": [
      85.7,
@@ -26349,8 +26693,8 @@
    }
   },
   {
-   "id": "door-9-b",
-   "name": "door-9-b",
+   "id": "door-10-b",
+   "name": "door-10-b",
    "transform_3d": {
     "position": [
      86.3,
@@ -26400,8 +26744,8 @@
    }
   },
   {
-   "id": "door-9-post-1",
-   "name": "door-9-post-1",
+   "id": "door-10-post-1",
+   "name": "door-10-post-1",
    "transform_3d": {
     "position": [
      84.8,
@@ -26443,8 +26787,8 @@
    }
   },
   {
-   "id": "door-9-head-1",
-   "name": "door-9-head-1",
+   "id": "door-10-head-1",
+   "name": "door-10-head-1",
    "transform_3d": {
     "position": [
      84.55,
@@ -26485,8 +26829,8 @@
    }
   },
   {
-   "id": "door-9-lamp-1",
-   "name": "door-9-lamp-1",
+   "id": "door-10-lamp-1",
+   "name": "door-10-lamp-1",
    "transform_3d": {
     "position": [
      84.3,
@@ -26546,8 +26890,8 @@
    }
   },
   {
-   "id": "door-9-post1",
-   "name": "door-9-post1",
+   "id": "door-10-post1",
+   "name": "door-10-post1",
    "transform_3d": {
     "position": [
      88.2,
@@ -26589,8 +26933,8 @@
    }
   },
   {
-   "id": "door-9-head1",
-   "name": "door-9-head1",
+   "id": "door-10-head1",
+   "name": "door-10-head1",
    "transform_3d": {
     "position": [
      88.45,
@@ -26631,8 +26975,8 @@
    }
   },
   {
-   "id": "door-9-lamp1",
-   "name": "door-9-lamp1",
+   "id": "door-10-lamp1",
+   "name": "door-10-lamp1",
    "transform_3d": {
     "position": [
      88.7,
@@ -26692,8 +27036,8 @@
    }
   },
   {
-   "id": "door-10-a",
-   "name": "door-10-a",
+   "id": "door-11-a",
+   "name": "door-11-a",
    "transform_3d": {
     "position": [
      90.5,
@@ -26743,8 +27087,8 @@
    }
   },
   {
-   "id": "door-10-b",
-   "name": "door-10-b",
+   "id": "door-11-b",
+   "name": "door-11-b",
    "transform_3d": {
     "position": [
      90.5,
@@ -26794,8 +27138,8 @@
    }
   },
   {
-   "id": "door-11-a",
-   "name": "door-11-a",
+   "id": "door-12-a",
+   "name": "door-12-a",
    "transform_3d": {
     "position": [
      109.7,
@@ -26845,8 +27189,8 @@
    }
   },
   {
-   "id": "door-11-b",
-   "name": "door-11-b",
+   "id": "door-12-b",
+   "name": "door-12-b",
    "transform_3d": {
     "position": [
      110.3,
@@ -26896,405 +27240,11 @@
    }
   },
   {
-   "id": "door-11-post-1",
-   "name": "door-11-post-1",
-   "transform_3d": {
-    "position": [
-     108.8,
-     4.5,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     -1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/door-post.png",
-     "size": [
-      0.4375,
-      3
-     ],
-     "offset": [
-      0.0,
-      0.0
-     ],
-     "layer": -1,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "unlit": false
-    }
-   }
-  },
-  {
-   "id": "door-11-head-1",
-   "name": "door-11-head-1",
-   "transform_3d": {
-    "position": [
-     108.55,
-     6.1,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/door-head.png",
-     "size": [
-      1.5,
-      0.4375
-     ],
-     "offset": [
-      0.0,
-      0.0
-     ],
-     "layer": 2,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ]
-    }
-   }
-  },
-  {
-   "id": "door-11-lamp-1",
-   "name": "door-11-lamp-1",
-   "transform_3d": {
-    "position": [
-     108.3,
-     5.5,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     -1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/door-lamp.png",
-     "size": [
-      0.8125,
-      1.0625
-     ],
-     "offset": [
-      0.0,
-      0.0
-     ],
-     "layer": 1,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "unlit": true
-    },
-    "sindri.light2d": {
-     "color": [
-      1.0,
-      0.68,
-      0.36,
-      1
-     ],
-     "intensity": 0.8,
-     "radius": 4,
-     "falloff": 1.4,
-     "height": 1.6,
-     "offset": [
-      0,
-      0.0
-     ],
-     "flicker": 0.0,
-     "shadows": false
-    }
-   }
-  },
-  {
-   "id": "door-11-post1",
-   "name": "door-11-post1",
-   "transform_3d": {
-    "position": [
-     112.2,
-     4.5,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/door-post.png",
-     "size": [
-      0.4375,
-      3
-     ],
-     "offset": [
-      0.0,
-      0.0
-     ],
-     "layer": -1,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "unlit": false
-    }
-   }
-  },
-  {
-   "id": "door-11-head1",
-   "name": "door-11-head1",
-   "transform_3d": {
-    "position": [
-     112.45,
-     6.1,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/door-head.png",
-     "size": [
-      1.5,
-      0.4375
-     ],
-     "offset": [
-      0.0,
-      0.0
-     ],
-     "layer": 2,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ]
-    }
-   }
-  },
-  {
-   "id": "door-11-lamp1",
-   "name": "door-11-lamp1",
-   "transform_3d": {
-    "position": [
-     112.7,
-     5.5,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/door-lamp.png",
-     "size": [
-      0.8125,
-      1.0625
-     ],
-     "offset": [
-      0.0,
-      0.0
-     ],
-     "layer": 1,
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "unlit": true
-    },
-    "sindri.light2d": {
-     "color": [
-      1.0,
-      0.68,
-      0.36,
-      1
-     ],
-     "intensity": 0.8,
-     "radius": 4,
-     "falloff": 1.4,
-     "height": 1.6,
-     "offset": [
-      0,
-      0.0
-     ],
-     "flicker": 0.0,
-     "shadows": false
-    }
-   }
-  },
-  {
-   "id": "door-12-a",
-   "name": "door-12-a",
-   "transform_3d": {
-    "position": [
-     128.7,
-     4.5,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/door-light.png",
-     "size": [
-      3,
-      3
-     ],
-     "offset": [
-      0.0,
-      0.0
-     ],
-     "layer": 45,
-     "tint": [
-      1,
-      0.64,
-      0.27,
-      0
-     ],
-     "unlit": true
-    },
-    "sindri.script": {
-     "source": "scripts/rooms.decay",
-     "script": "DoorLight",
-     "properties": {
-      "room": 5,
-      "much": 0.42
-     }
-    }
-   }
-  },
-  {
-   "id": "door-12-b",
-   "name": "door-12-b",
-   "transform_3d": {
-    "position": [
-     129.3,
-     4.5,
-     0.0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     -1.0,
-     1.0,
-     1
-    ]
-   },
-   "components": {
-    "sindri.sprite": {
-     "texture": "textures/door-light.png",
-     "size": [
-      3,
-      3
-     ],
-     "offset": [
-      0.0,
-      0.0
-     ],
-     "layer": 45,
-     "tint": [
-      1,
-      0.64,
-      0.27,
-      0
-     ],
-     "unlit": true
-    },
-    "sindri.script": {
-     "source": "scripts/rooms.decay",
-     "script": "DoorLight",
-     "properties": {
-      "room": 6,
-      "much": 0.42
-     }
-    }
-   }
-  },
-  {
    "id": "door-12-post-1",
    "name": "door-12-post-1",
    "transform_3d": {
     "position": [
-     127.8,
+     108.8,
      4.5,
      0.0
     ],
@@ -27337,7 +27287,7 @@
    "name": "door-12-head-1",
    "transform_3d": {
     "position": [
-     127.55,
+     108.55,
      6.1,
      0.0
     ],
@@ -27379,7 +27329,7 @@
    "name": "door-12-lamp-1",
    "transform_3d": {
     "position": [
-     127.3,
+     108.3,
      5.5,
      0.0
     ],
@@ -27440,7 +27390,7 @@
    "name": "door-12-post1",
    "transform_3d": {
     "position": [
-     130.2,
+     112.2,
      4.5,
      0.0
     ],
@@ -27483,7 +27433,7 @@
    "name": "door-12-head1",
    "transform_3d": {
     "position": [
-     130.45,
+     112.45,
      6.1,
      0.0
     ],
@@ -27525,7 +27475,7 @@
    "name": "door-12-lamp1",
    "transform_3d": {
     "position": [
-     130.7,
+     112.7,
      5.5,
      0.0
     ],
@@ -27586,6 +27536,400 @@
    "name": "door-13-a",
    "transform_3d": {
     "position": [
+     128.7,
+     4.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/door-light.png",
+     "size": [
+      3,
+      3
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 45,
+     "tint": [
+      1,
+      0.64,
+      0.27,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/rooms.decay",
+     "script": "DoorLight",
+     "properties": {
+      "room": 5,
+      "much": 0.42
+     }
+    }
+   }
+  },
+  {
+   "id": "door-13-b",
+   "name": "door-13-b",
+   "transform_3d": {
+    "position": [
+     129.3,
+     4.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/door-light.png",
+     "size": [
+      3,
+      3
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 45,
+     "tint": [
+      1,
+      0.64,
+      0.27,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/rooms.decay",
+     "script": "DoorLight",
+     "properties": {
+      "room": 6,
+      "much": 0.42
+     }
+    }
+   }
+  },
+  {
+   "id": "door-13-post-1",
+   "name": "door-13-post-1",
+   "transform_3d": {
+    "position": [
+     127.8,
+     4.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/door-post.png",
+     "size": [
+      0.4375,
+      3
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": false
+    }
+   }
+  },
+  {
+   "id": "door-13-head-1",
+   "name": "door-13-head-1",
+   "transform_3d": {
+    "position": [
+     127.55,
+     6.1,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/door-head.png",
+     "size": [
+      1.5,
+      0.4375
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 2,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "door-13-lamp-1",
+   "name": "door-13-lamp-1",
+   "transform_3d": {
+    "position": [
+     127.3,
+     5.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/door-lamp.png",
+     "size": [
+      0.8125,
+      1.0625
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.68,
+      0.36,
+      1
+     ],
+     "intensity": 0.8,
+     "radius": 4,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      0.0
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    }
+   }
+  },
+  {
+   "id": "door-13-post1",
+   "name": "door-13-post1",
+   "transform_3d": {
+    "position": [
+     130.2,
+     4.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/door-post.png",
+     "size": [
+      0.4375,
+      3
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": false
+    }
+   }
+  },
+  {
+   "id": "door-13-head1",
+   "name": "door-13-head1",
+   "transform_3d": {
+    "position": [
+     130.45,
+     6.1,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/door-head.png",
+     "size": [
+      1.5,
+      0.4375
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 2,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "door-13-lamp1",
+   "name": "door-13-lamp1",
+   "transform_3d": {
+    "position": [
+     130.7,
+     5.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/door-lamp.png",
+     "size": [
+      0.8125,
+      1.0625
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.68,
+      0.36,
+      1
+     ],
+     "intensity": 0.8,
+     "radius": 4,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      0.0
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    }
+   }
+  },
+  {
+   "id": "door-14-a",
+   "name": "door-14-a",
+   "transform_3d": {
+    "position": [
      146.7,
      25.5,
      0.0
@@ -27633,8 +27977,8 @@
    }
   },
   {
-   "id": "door-13-b",
-   "name": "door-13-b",
+   "id": "door-14-b",
+   "name": "door-14-b",
    "transform_3d": {
     "position": [
      147.9,
@@ -27684,8 +28028,8 @@
    }
   },
   {
-   "id": "door-14-a",
-   "name": "door-14-a",
+   "id": "door-15-a",
+   "name": "door-15-a",
    "transform_3d": {
     "position": [
      102.0,
@@ -27735,8 +28079,8 @@
    }
   },
   {
-   "id": "door-14-b",
-   "name": "door-14-b",
+   "id": "door-15-b",
+   "name": "door-15-b",
    "transform_3d": {
     "position": [
      102.0,
@@ -27782,6 +28126,400 @@
       "room": -1,
       "much": 0.34
      }
+    }
+   }
+  },
+  {
+   "id": "door-16-a",
+   "name": "door-16-a",
+   "transform_3d": {
+    "position": [
+     11.7,
+     8.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/door-light.png",
+     "size": [
+      3,
+      3
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 45,
+     "tint": [
+      1,
+      0.64,
+      0.27,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/rooms.decay",
+     "script": "DoorLight",
+     "properties": {
+      "room": 9,
+      "much": 0.42
+     }
+    }
+   }
+  },
+  {
+   "id": "door-16-b",
+   "name": "door-16-b",
+   "transform_3d": {
+    "position": [
+     12.3,
+     8.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/door-light.png",
+     "size": [
+      3,
+      3
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 45,
+     "tint": [
+      1,
+      0.64,
+      0.27,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.script": {
+     "source": "scripts/rooms.decay",
+     "script": "DoorLight",
+     "properties": {
+      "room": 1,
+      "much": 0.42
+     }
+    }
+   }
+  },
+  {
+   "id": "door-16-post-1",
+   "name": "door-16-post-1",
+   "transform_3d": {
+    "position": [
+     9.8,
+     8.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/door-post.png",
+     "size": [
+      0.4375,
+      3
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": false
+    }
+   }
+  },
+  {
+   "id": "door-16-head-1",
+   "name": "door-16-head-1",
+   "transform_3d": {
+    "position": [
+     9.55,
+     10.1,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/door-head.png",
+     "size": [
+      1.5,
+      0.4375
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 2,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "door-16-lamp-1",
+   "name": "door-16-lamp-1",
+   "transform_3d": {
+    "position": [
+     9.3,
+     9.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     -1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/door-lamp.png",
+     "size": [
+      0.8125,
+      1.0625
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.68,
+      0.36,
+      1
+     ],
+     "intensity": 0.8,
+     "radius": 4,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      0.0
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    }
+   }
+  },
+  {
+   "id": "door-16-post1",
+   "name": "door-16-post1",
+   "transform_3d": {
+    "position": [
+     13.2,
+     8.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/door-post.png",
+     "size": [
+      0.4375,
+      3
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": -1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": false
+    }
+   }
+  },
+  {
+   "id": "door-16-head1",
+   "name": "door-16-head1",
+   "transform_3d": {
+    "position": [
+     13.45,
+     10.1,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/door-head.png",
+     "size": [
+      1.5,
+      0.4375
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 2,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "door-16-lamp1",
+   "name": "door-16-lamp1",
+   "transform_3d": {
+    "position": [
+     13.7,
+     9.5,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/door-lamp.png",
+     "size": [
+      0.8125,
+      1.0625
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.68,
+      0.36,
+      1
+     ],
+     "intensity": 0.8,
+     "radius": 4,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      0.0
+     ],
+     "flicker": 0.0,
+     "shadows": false
     }
    }
   },
@@ -37507,7 +38245,7 @@
      "size": 0.15,
      "size_end": 0.1,
      "space": "world",
-     "layer": 7,
+     "layer": -12,
      "colors": [
       [
        0.9,
@@ -39057,6 +39795,45 @@
       "to_y": 71.5,
       "to_vx": 0,
       "to_vy": -4
+     }
+    }
+   }
+  },
+  {
+   "id": "exit-3",
+   "name": "exit-3",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/things.decay",
+     "script": "Exit",
+     "properties": {
+      "side": 0,
+      "line": 0,
+      "low": 13,
+      "high": 16,
+      "to": 17,
+      "to_x": 127.4,
+      "to_y": 1.43,
+      "to_vx": -8,
+      "to_vy": 0
      }
     }
    }
@@ -41161,6 +41938,83 @@
    }
   },
   {
+   "id": "look-27",
+   "name": "look-27",
+   "transform_3d": {
+    "position": [
+     9.0,
+     7.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/look.png#glint-0",
+     "size": [
+      0.6875,
+      0.6875
+     ],
+     "offset": [
+      0.0,
+      1.7
+     ],
+     "layer": 8,
+     "tint": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "unlit": true
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "glint": {
+       "frames": [
+        "glint-0",
+        "glint-1"
+       ],
+       "seconds_per_frame": 0.3,
+       "looping": true
+      },
+      "up": {
+       "frames": [
+        "up-0",
+        "up-1"
+       ],
+       "seconds_per_frame": 0.35,
+       "looping": true
+      }
+     },
+     "playing": "glint",
+     "speed": 1
+    },
+    "sindri.script": {
+     "source": "scripts/look.decay",
+     "script": "Look",
+     "properties": {
+      "pages": 1,
+      "key": "look_11_27",
+      "after": "",
+      "until": "",
+      "a0": "SHE LET EACH OF THEM TAKE AN APPLE.",
+      "a1": "SHE SAID IT KEPT THEIR HANDS WARM."
+     }
+    }
+   }
+  },
+  {
    "id": "view-0",
    "name": "view-0",
    "transform_3d": {
@@ -41815,6 +42669,61 @@
       "index": 8,
       "half_w": 7.0,
       "half_h": 1.5,
+      "size": 11.0,
+      "painted": true,
+      "more": true
+     }
+    }
+   }
+  },
+  {
+   "id": "chamber-9",
+   "name": "chamber-9",
+   "transform_3d": {
+    "position": [
+     5.75,
+     11.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/lid-11-9.png",
+     "size": [
+      14.5,
+      14.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "layer": 44,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "normal_map": "textures/lid-11-9_n.png"
+    },
+    "sindri.script": {
+     "source": "scripts/rooms.decay",
+     "script": "Room",
+     "properties": {
+      "index": 9,
+      "half_w": 6.25,
+      "half_h": 6.0,
       "size": 11.0,
       "painted": true,
       "more": true
@@ -43229,8 +44138,8 @@
    "name": "small-17",
    "transform_3d": {
     "position": [
-     46.5,
-     12.0,
+     2.5,
+     13.0,
      0.0
     ],
     "rotation": [
@@ -43272,8 +44181,8 @@
    "name": "small-18",
    "transform_3d": {
     "position": [
-     36.5,
-     11.0,
+     45.5,
+     12.0,
      0.0
     ],
     "rotation": [
@@ -43315,7 +44224,7 @@
    "name": "small-19",
    "transform_3d": {
     "position": [
-     51.5,
+     48.5,
      11.0,
      0.0
     ],
@@ -43358,7 +44267,7 @@
    "name": "small-20",
    "transform_3d": {
     "position": [
-     68.5,
+     61.5,
      11.0,
      0.0
     ],
@@ -43401,8 +44310,8 @@
    "name": "small-21",
    "transform_3d": {
     "position": [
-     151.5,
-     8.0,
+     63.5,
+     11.0,
      0.0
     ],
     "rotation": [
@@ -43444,7 +44353,7 @@
    "name": "small-22",
    "transform_3d": {
     "position": [
-     167.5,
+     153.5,
      8.0,
      0.0
     ],
@@ -43487,7 +44396,7 @@
    "name": "small-23",
    "transform_3d": {
     "position": [
-     169.5,
+     159.5,
      8.0,
      0.0
     ],
@@ -43530,8 +44439,8 @@
    "name": "small-24",
    "transform_3d": {
     "position": [
-     21.5,
-     4.0,
+     170.5,
+     8.0,
      0.0
     ],
     "rotation": [
@@ -43573,8 +44482,8 @@
    "name": "small-25",
    "transform_3d": {
     "position": [
-     84.5,
-     4.0,
+     6.5,
+     7.0,
      0.0
     ],
     "rotation": [
@@ -43616,8 +44525,8 @@
    "name": "small-26",
    "transform_3d": {
     "position": [
-     16.5,
-     3.0,
+     21.5,
+     4.0,
      0.0
     ],
     "rotation": [
@@ -43659,8 +44568,8 @@
    "name": "small-27",
    "transform_3d": {
     "position": [
-     26.5,
-     3.0,
+     84.5,
+     4.0,
      0.0
     ],
     "rotation": [
@@ -43702,7 +44611,7 @@
    "name": "small-28",
    "transform_3d": {
     "position": [
-     29.5,
+     17.5,
      3.0,
      0.0
     ],
@@ -43720,7 +44629,7 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/small.png#grass-2",
+     "texture": "textures/small.png#grass-1",
      "size": [
       2,
       2
@@ -43745,7 +44654,7 @@
    "name": "small-29",
    "transform_3d": {
     "position": [
-     35.5,
+     24.5,
      3.0,
      0.0
     ],
@@ -43788,7 +44697,7 @@
    "name": "small-30",
    "transform_3d": {
     "position": [
-     38.5,
+     27.5,
      3.0,
      0.0
     ],
@@ -43831,7 +44740,7 @@
    "name": "small-31",
    "transform_3d": {
     "position": [
-     49.5,
+     34.5,
      3.0,
      0.0
     ],
@@ -43849,7 +44758,7 @@
    },
    "components": {
     "sindri.sprite": {
-     "texture": "textures/small.png#grass-1",
+     "texture": "textures/small.png#grass-2",
      "size": [
       2,
       2
@@ -43874,7 +44783,7 @@
    "name": "small-32",
    "transform_3d": {
     "position": [
-     58.5,
+     36.5,
      3.0,
      0.0
     ],
@@ -43917,7 +44826,7 @@
    "name": "small-33",
    "transform_3d": {
     "position": [
-     64.5,
+     38.5,
      3.0,
      0.0
     ],
@@ -43960,7 +44869,7 @@
    "name": "small-34",
    "transform_3d": {
     "position": [
-     66.5,
+     58.5,
      3.0,
      0.0
     ],
@@ -44003,7 +44912,93 @@
    "name": "small-35",
    "transform_3d": {
     "position": [
-     75.5,
+     64.5,
+     3.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/small.png#grass-1",
+     "size": [
+      2,
+      2
+     ],
+     "offset": [
+      0.0,
+      0.97
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "sway": 0.05
+    }
+   }
+  },
+  {
+   "id": "small-36",
+   "name": "small-36",
+   "transform_3d": {
+    "position": [
+     74.5,
+     3.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/small.png#grass-1",
+     "size": [
+      2,
+      2
+     ],
+     "offset": [
+      0.0,
+      0.97
+     ],
+     "layer": 5,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "sway": 0.05
+    }
+   }
+  },
+  {
+   "id": "small-37",
+   "name": "small-37",
+   "transform_3d": {
+    "position": [
+     109.5,
      3.0,
      0.0
     ],
@@ -44042,11 +45037,11 @@
    }
   },
   {
-   "id": "small-36",
-   "name": "small-36",
+   "id": "small-38",
+   "name": "small-38",
    "transform_3d": {
     "position": [
-     86.5,
+     129.5,
      3.0,
      0.0
     ],

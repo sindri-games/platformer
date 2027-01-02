@@ -49,7 +49,7 @@ fn every_visit_goes_as_planned_and_between_them_they_find_everything() {
             .collect();
         let count = |what: &str| kept.iter().filter(|key| key.starts_with(what)).count();
         // All but the three that come over on a line, which `the_inner_fire` sends for.
-        assert_eq!(count("heart_"), 66, "{kept:?}");
+        assert_eq!(count("heart_"), 67, "{kept:?}");
         // The seven, and the last.
         assert_eq!(count("hearth_"), 8, "{kept:?}");
         assert_eq!(count("found_"), 7, "{kept:?}");

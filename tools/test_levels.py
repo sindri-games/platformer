@@ -42,12 +42,12 @@ class WaysOut(unittest.TestCase):
             self.assertLessEqual(camera["components"]["sindri.camera.behavior"]["confine"]["max"][1], level.height, level.name)
 
     def test_open_sky_is_open_from_both_sides(self):
-        for slug, level in LEVELS.items():
+        whole = {level.slug: level for level in levels.every()}
+        for slug, level in whole.items():
             for e in level.exits:
-                back = next(b for b in LEVELS[e["to"]].exits if b["to"] == slug)
                 if not e["far"]:
-                    with self.subTest(area=slug, to=e["to"]):
-                        self.assertEqual(level.open_above(e), LEVELS[e["to"]].open_above(back))
+                    with self.subTest(area=slug, to=e["to"], low=e["low"]):  # there may be one over the other
+                        self.assertEqual(level.open_above(e), whole[e["to"]].open_above(e["back"]))
 
     def test_where_two_kinds_of_place_meet_both_sides_know(self):
         for slug, level in LEVELS.items():

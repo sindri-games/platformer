@@ -55,7 +55,8 @@ the pipes over their heads and what shuts the flue, and the bed that was made up
 stoker, with all forty of them drawn on the wall round it. The old way to the coal is theirs as well: the
 props, the shaft with two cages on one chain, and where it was weighed. Then the tree in the Bell Wood: the
 wheel that every rope comes to, and where the ringer lived over it, and near by the bells that
-cracked and the den under the roots. And the whole of the Undercroft, where all of Hearthwick
+cracked and the den under the roots. The winter way to school goes from there, through three areas: in under the
+roots, the rope with a bell at every turn, where the coal was kept, the way with seven loops, and up by the apples. And the whole of the Undercroft, where all of Hearthwick
 hid: the ladders that do not reach, the number off every door, the washing, the hands of
 whoever could climb, where they slept and what hung there, the windows somebody painted, what
 the village stands on, what the children were told was a lake, and where forty fires were

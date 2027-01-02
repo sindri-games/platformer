@@ -512,6 +512,7 @@ fn none_of_them_is_about_before_the_one_in_the_dog() {
         ("road", 206.0, 8.0, "crawler", None),
         ("bells", 186.5, 21.0, "wolf", Some("heap")),
         ("school", 64.0, 46.0, "shreds", None),
+        ("school", 77.0, 8.0, "crawler", Some("heap")),
         ("wick", 108.0, 29.0, "bulge", Some("heap")),
         ("still", 146.0, 4.0, "stag", Some("heap")),
         ("undercroft", 116.0, 8.0, "crawler", Some("hanger")),
