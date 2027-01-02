@@ -10,6 +10,55 @@ below with boxes that are not ticked. Paint it, look at it, tick it here, push, 
 for as long as there is time. Then say which ones are painted. The full test suite and the pull request
 are Claude's.
 
+## To do: who rings the school bell
+
+For two parts of the fight in the schoolhouse it is a bell, and it gives the orders. Then it stops in the middle of a stroke. What everybody took for its
+clapper lets itself down out of it on a long neck, slowly, and turns round, and it has a face. It has hung in there by its feet all along, and rung it with its head.
+All of that plays as it should, but it is drawn by a program.
+**This job is yours: what it looks like, and how it is painted.** Branch: `codex/who-rings-the-bell`.
+
+**What it is.** It is of the same kind as what was in the dog, and has the same hands, which are yours and are right. But that one was folded up and starved, and came after
+somebody. This one has hung in the dark for years and waited, and has become longer than anybody is. It is all neck and arms. Everything about it hangs: hair,
+what it drips, its arms when it does not use them. It is patient, and it listens. Nobody knows who it was, so nothing about it is to hint at that.
+
+The moment that matters most is when the iron ball turns round. Until then nobody is to guess it, and after that nobody is to be able to see it as a clapper again.
+So the ball and the back of its head are the same shape.
+
+- [ ] `clapper`: its head, ten of them. `ball` is a clapper, cold iron, and nothing else, and belongs with the bell. `turn` in two: what is iron comes round the one side, and white the
+      other. `shut`: smooth, white and round, and its face is upside down, since it hangs by its feet. It listens. `open` in three: round, as the mouth of a bell is from under it, with teeth all
+      the way round. `scream` in three, which go round and round: as far open as there is face
+- [ ] `clapper-knuckle`: one joint of its neck. Seven are laid one over the other, and drawn out long when it has far to go, so each has to go into the next
+- [ ] `clapper-upper`, `clapper-lower`: its arms, much too long, and with one joint too many in them
+- [ ] `school-bell`, four of them: `tied`, with her red scarf round the clapper; `cold`; `warm`, gold, and only a bell; and `empty`, as `cold`, but with nobody in it and nothing under
+      it. It is old, as big as two children, and had to be heard from the last house. A child has cut a mountain in it, low down, where a child could reach
+
+What has to fit, in pixels:
+
+| Picture | One of them | What holds it together |
+|---|---|---|
+| `clapper` | 48×48 | Turned about its middle, which is the middle of the ball. The ball is 27 across, as is the face. The neck goes in at the middle of the top edge, and what hangs from it may go down to the bottom one |
+| `clapper-knuckle` | 18×16 | Up and down, and turned about its middle |
+| `clapper-upper` | 100×16 | Lies along. Shoulder 4 in from the left, elbow 4 in from the right, and both at half the height |
+| `clapper-lower` | 110×14 | The same: elbow, and then wrist, where `husk-hand` is put on |
+| `school-bell` | 56×64 | It hangs from the middle of the top edge. The edge of its mouth is 54 down, and the clapper under it to 63. The outline is the same in all four |
+
+The rules:
+
+- A picture is a strip in `art/pictures/NAME.png`, with the frames in the order `art/LIST.md` has them. There may be more of `scream`: how many is in `FRAMES` in `tools/clapper.py`,
+  and who asks for them in `who_rings` in `tools/areas.py`. The others are asked for one at a time, by name, so there are as many as there are.
+- The sizes stay, and so does everything about how it moves and what can be hit: that is Claude's, in `assets/scripts/clapper.decay`. If something there is in the way of a better picture, say so.
+- The arms are turned every way there is, so the light on them cannot come from one side.
+- The face is seen clearly in the dark, and everything else of it only just. Look at it in front of the blackboard and of the large map, where there is little light.
+- The dark red in its mouth is the only red there is on it. Nothing on it is orange.
+- `husk-hand` is not to be changed in this one.
+
+To see it come out, without playing there:
+
+    python3 tools/build.py --area school
+    sindri play run . --scene workshop-bosses.scene --size 1280x720 --shots DIR --steps "wait:0.3 click:start-4 wait:6 set:Class.part=2 set:Class.gone=6 set:Class.warmed=3.5 hold:D wait:1.3 release:D wait:9.5 hold:D wait:0.95 release:D key:C wait:0.1 key:C wait:2.6 shot:ball wait:2 shot:turns wait:0.3 shot:shut wait:0.7 shot:screams wait:2.5 shot:reaches wait:2.9 shot:looks"
+
+To play it: The Workshop on the title screen, the page with the fights, and "The Schoolbell". It comes out after the second part.
+
 ## To do: what was in the dog
 
 It is the first of those nobody remembers that anybody sees, and it is the one all the others are measured by. It pulls itself out of
