@@ -80,10 +80,10 @@ When the dog is warm all through, what was in it comes out once more, and it is 
 stay, and only meant until morning; he was on his way back to it. Nobody remembers him, but the dog does. **It is the saddest thing there is in the game, and the
 warmest, and it takes fourteen seconds without a word in it.** It all plays as it should, and two small pictures stand in for what there should be. Branch: `codex/the-miller`.
 
-- [ ] `miller-dark`: what is left of him when he comes out. It is the same as `husk` and the tall ones, and there is next to nothing left of it: as tall as a child, thin,
+- [x] `miller-dark`: what is left of him when he comes out. It is the same as `husk` and the tall ones, and there is next to nothing left of it: as tall as a child, thin,
       bent, wet, and it shakes with cold. It had hold of the whole yard, and now it is to be felt for. The face is white and smooth, and shut. `rises`: up out of a pool, in four, the first
       hardly more than the pool. `shakes`: it stands, and holds on to itself. `shrinks`: the dog comes up to it with its head down, and it thinks it will be bitten
-- [ ] `awake-miller`: himself. An old man in a long coat, with flour on his cap. It is the same man who stands by the wheel at the mill with his hand out to it
+- [x] `awake-miller`: himself. An old man in a long coat, with flour on his cap. It is the same man who stands by the wheel at the mill with his hand out to it
       (`art/awake/shade-baker.png`), and he has to be known again by the cap. `stand`, and `kneel`: down on one knee, with his hand on the head of the dog
 
 What has to fit, in pixels:

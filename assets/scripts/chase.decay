@@ -427,7 +427,7 @@ script CameOut {
         if was < SCREAMS && t >= SCREAMS {
             Audio.play("audio/shriek.wav", 0.8);
             this.screams = 1.5;
-            if this.yard { play_song(TORN); }
+            if this.yard { parts_from(TEARS, 0.3, 0.0, 1.3, 0.8); }
         }
         if t < SCREAMS + 0.62 { return; }
         this.gone_for = 0.0;

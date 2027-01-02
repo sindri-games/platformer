@@ -69,6 +69,17 @@ fn play_the_yard(run: &mut Run, seconds: u32, hands: Hands) -> bool {
 
 /// The same, but no further than past this part of the fight.
 fn play_part_of_it(run: &mut Run, seconds: u32, hands: Hands, part: f32) -> bool {
+    play_and_watch(run, seconds, hands, part, &mut |_| {})
+}
+
+/// The same, and every step of it is looked at.
+fn play_and_watch(
+    run: &mut Run,
+    seconds: u32,
+    hands: Hands,
+    part: f32,
+    watch: &mut dyn FnMut(&Run),
+) -> bool {
     let mut was = dog(run);
     let mut jump_for = 0;
     let mut flared = 0;
@@ -76,6 +87,7 @@ fn play_part_of_it(run: &mut Run, seconds: u32, hands: Hands, part: f32) -> bool
         if run.flag("warmed_dog") || yard(run, "part") > part {
             return true;
         }
+        watch(run);
         // While everything stands still, so does whoever plays.
         if run.board("Blow.hold") > 0.0 {
             run.advance();
@@ -142,11 +154,8 @@ fn play_part_of_it(run: &mut Run, seconds: u32, hands: Hands, part: f32) -> bool
         if (yard(run, "swing") - 1.0).abs() < 0.1 && yard(run, "swing_for") > 0.86 {
             jump = 20;
         }
-        for name in ["frost-run", "frost-run-1"] {
-            let [frost_x, frost_y] = run.position(run.find(name).expect(name));
-            if frost_y > 0.0 && (frost_x - x).abs() < 2.4 {
-                jump = 18;
-            }
+        if frost_is_near(run, x) {
+            jump = 18;
         }
         // Not into the ice at either end.
         if x < YARD[0] + 0.6 && pad.x < 0 || x > YARD[1] - 0.6 && pad.x > 0 {
@@ -175,6 +184,14 @@ fn play_part_of_it(run: &mut Run, seconds: u32, hands: Hands, part: f32) -> bool
         }
     }
     false
+}
+
+/// Whether what runs along the ground is about to get there.
+fn frost_is_near(run: &Run, x: f32) -> bool {
+    ["frost-run", "frost-run-1"].iter().any(|name| {
+        let [frost_x, frost_y] = run.position(run.find(name).expect(name));
+        frost_y > 0.0 && (frost_x - x).abs() < 2.4
+    })
 }
 
 /// What comes out of it in between: out of the black, out from under it when it stands up, over it
@@ -308,6 +325,63 @@ fn he_comes_out_once_he_is_warm_and_the_dog_knows_him() {
     assert!(!there(&run, "miller-dark") && !there(&run, "miller") && !there(&run, "miller-pool"));
     assert!(yard(&run, "dropped") > 0.5 && run.board("Parting.at") <= 0.0);
     assert!((run.shared("hurts") - hurts).abs() < 0.1);
+}
+
+/// How loud each part of the song is: what is struck, the bass, the strings, and the humming.
+fn parts(run: &Run) -> [f32; 4] {
+    ["drums", "bass", "strings", "voice"].map(|part| run.board(&format!("Parts.{part}")))
+}
+
+#[test]
+fn its_song_follows_what_it_does_and_the_humming_is_the_dog() {
+    let mut run = come_to_the_yard(19.0, 6.0);
+    let plays = |run: &Run| (run.board("Shell.song") - 14.0).abs() < 0.1;
+    assert!(!plays(&run), "it lies there, and there is only the wind");
+    let (mut tied, mut dazed, mut rid_of_it, mut loose) = (0, 0, 0, 0);
+    let (mut heart, mut comes, mut back) = (0, 0, 0);
+    let mut watch = |run: &Run| {
+        if !plays(run) || run.board("Opening.since") > -0.5 {
+            return;
+        }
+        let [drums, bass, strings, voice] = parts(run);
+        if yard(run, "out") > 0.5 {
+            // With nothing in it, it is itself, and that is heard under the rest.
+            rid_of_it += u32::from(bass < 0.1 && strings > 1.0 && voice > 0.5);
+        } else if yard(run, "part") < 1.5 {
+            // On its chain: what is struck, and the bass, and no more.
+            assert!(bass > 0.9 && strings < 0.1 && voice < 0.1);
+            tied += u32::from(drums > 0.9);
+            dazed += u32::from(drums < 0.1);
+        } else if yard(run, "part") < 2.5 {
+            // It has it again: there is every part of it but that one.
+            assert!(voice < 0.1);
+            loose += u32::from(drums > 0.9 && bass > 0.9 && strings > 0.9);
+        } else {
+            // There is hardly anything, but for when it comes; and at last there is the dog.
+            heart += u32::from(drums < 0.1 && voice < 0.1);
+            comes += u32::from(drums > 0.9 && voice < 0.1);
+            back += u32::from(voice > 1.0);
+        }
+    };
+    assert!(play_and_watch(&mut run, 150, CAREFUL, 9.0, &mut watch));
+    assert!(tied > 300 && dazed > 30, "tied: {tied}, {dazed}");
+    assert!(rid_of_it > 120 && loose > 300, "{rid_of_it}, {loose}");
+    assert!(
+        heart > 120 && comes > 20 && back > 120,
+        "{heart}, {comes}, {back}"
+    );
+    // Nothing at all, until the dog knows him; and then nothing but that.
+    run.wait(1.5);
+    assert!(!plays(&run), "it is over, and something still plays");
+    while run.board("Parting.at") < 7.0 {
+        assert!(!plays(&run) || run.board("Parting.at") > 6.5);
+        run.advance();
+        assert!(run.shared("clock") < 250.0, "nobody came out");
+    }
+    let [drums, bass, strings, voice] = parts(&run);
+    assert!(voice > 1.0 && drums + bass + strings < 0.05);
+    run.wait(14.0);
+    assert!(!plays(&run), "he has gone");
 }
 
 #[test]

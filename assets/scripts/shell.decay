@@ -156,13 +156,17 @@ shared fn play_song(song: number) {
     Audio.set_volume("music", Save.number("volume_music", 0.7));
     Audio.set_volume("effects", Save.number("volume_effects", 0.9));
     if Shell.song == song { return; }
+    if song == PARTS {
+        parts_begin();
+        return;
+    }
     Shell.song = song;
     Audio.stop_all();
     air();
     if song_named(song) == "" { return; }
     var loud: number = 0.6;
     if song == 11.0 { loud = 0.4; }
-    if song == 20.0 || song == 30.0 { loud = 0.7; }
+    if song == 30.0 { loud = 0.7; }
     if song == 31.0 { loud = 0.62; }
     if song == 21.0 || song == 24.0 || song == 28.0 { loud = 0.65; }
     Audio.loop("audio/story-" + song_named(song) + ".ogg", loud);
@@ -173,12 +177,12 @@ shared fn play_song(song: number) {
 // with what moves to it.
 shared fn song_soon(song: number) { Audio.prepare("audio/story-" + song_named(song) + ".ogg"); }
 
-// 17 has no name, and is only the air.
+// 17 has no name, and is only the air. 14 is in four parts: `parts.decay`.
 fn song_named(song: number) -> String {
     let songs = [
         "", "north", "caves", "works", "peak", "house", "road", "wood",
-        "wick", "warm", "wind", "under", "green", "lake", "yard", "covers",
-        "shift", "", "ashes", "tied", "whiteout", "seams", "forgotten", "company",
+        "wick", "warm", "wind", "under", "green", "lake", "", "covers",
+        "shift", "", "ashes", "", "", "seams", "forgotten", "company",
         "seen", "lesson", "gorge", "strung", "across", "buried", "holds", "torn"
     ];
     return songs[song];
@@ -186,7 +190,7 @@ fn song_named(song: number) -> String {
 
 // What there is to be heard where the hare is, under the song: the wind, or
 // what drips, or what is left of the machinery.
-fn air() {
+shared fn air() {
     Audio.set_volume("air", Save.number("volume_effects", 0.9));
     let airs = ["", "wind", "drips", "iron", "house", "wood", "meadow"];
     if Run.air > 0.0 { Audio.loop_on("air", "audio/air-" + airs[Run.air] + ".ogg", 0.5); }
