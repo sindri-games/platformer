@@ -53,7 +53,7 @@ BORDERS = {"panel": [26, 26, 26, 26], "menu-button": [16, 10, 16, 10], "ice": [6
 
 def grid(name, names):
     """How many frames across, and down."""
-    rows = dark.DOWN[name] if name in dark.DOWN else 3 if name in ("hare", "dog", "snowman", "palm") else 4 if name == "wearer" else 6 if name in ("quilt", "stoker", "school-coat", "school-reach") else len(names) // 16 if name == "map" else 1
+    rows = dark.DOWN[name] if name in dark.DOWN else 3 if name in ("hare", "dog", "snowman", "palm") else 4 if name == "wearer" else 6 if name in ("quilt", "stoker", "school-coat", "school-reach") else len(names) // 16 if name == "map" else len(names) // 8 if name == "workshop" else 1
     return len(names) // rows, rows
 
 
@@ -109,7 +109,7 @@ def make(only=None):
         everything = hands.submit(art.everything, all_levels, ASSETS / "fonts")
         of_areas = area_pictures(hands, all_levels, only)
         pictures, sheets = everything.result()
-    for made in (of_areas, alive.pictures(), eyes.pictures(), forgotten.pictures(), snowman.pictures(), wearer.pictures(), digger.pictures(), colossus.pictures(), under.pictures(all_levels), cellars.pictures(all_levels), giant.pictures(), gorge.pictures(all_levels), husk.pictures(), flume.pictures(), harbour.pictures(all_levels), buried.pictures(all_levels), school.pictures(), endings.pictures(), hand.awake(areas.AWAKE), props.everything({s["kind"] for level in all_levels if level.region in areas.BARE for s in level.scenery})):
+    for made in (of_areas, alive.pictures(), eyes.pictures(), forgotten.pictures(), snowman.pictures(), wearer.pictures(), digger.pictures(), colossus.pictures(), under.pictures(all_levels), pages.workshop_pictures(), cellars.pictures(all_levels), giant.pictures(), gorge.pictures(all_levels), husk.pictures(), flume.pictures(), harbour.pictures(all_levels), buried.pictures(all_levels), school.pictures(), endings.pictures(), hand.awake(areas.AWAKE), props.everything({s["kind"] for level in all_levels if level.region in areas.BARE for s in level.scenery})):
         pictures.update(made[0])
         for name, (image, names) in made[1].items():
             pictures[name], sheets[name] = image, names

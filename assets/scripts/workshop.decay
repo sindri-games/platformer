@@ -1,6 +1,7 @@
 // The workshop: behind the title and the pause screen, for whoever makes the
-// game. It starts at any of the fights and the late places, with what the hare
-// would have by then, and it gives and takes what can be found.
+// game. It starts at any place, any fight and whatever else happens, with what the hare
+// would have by then, and it gives and takes what can be found. Each of those
+// has a page of its own, and the first page leads to them.
 //
 // It is asked for by five quick taps on the name at the top of either screen,
 // by both triggers held for a second and a half, or by typing HARE.
@@ -51,6 +52,12 @@ script StartFrom {
     @export let hearts: number = 0.0;
     @export let hearths: number = 0.0;
     @export let warmed: number = 0.0;
+    // What was in the dog has been and gone.
+    @export let calm: bool = false;
+    // The snowman has been seen to come along.
+    @export let along: bool = false;
+    // The scarf is off the schoolbell, and it has come down.
+    @export let let_down: bool = false;
     // Whether the mountain has got up.
     @export let woken: bool = true;
     // And whether the four places under it are whole again.
@@ -69,11 +76,14 @@ script StartFrom {
         Save.set_flag("dug", true);
         Save.set_flag("woken", this.woken);
         Save.set_flag("answered", this.answered);
+        Save.set_flag("snow_came_along", this.along);
+        Save.set_flag("bell_let_down", this.let_down);
         // In the order they come: these are numbers of `gift_key`.
         let gifts = [0.0, 1.0, 7.0, 6.0, 3.0, 2.0, 4.0, 5.0, 8.0];
         for i in 0..this.gifts { Save.set_flag(gift_key(gifts[i]), true); }
         // And what is found on the way round, once it has walked.
         if this.woken { for flag in ["found_throw", "met_husk", "escaped_dog"] { Save.set_flag(flag, true); } }
+        if this.calm { for flag in ["met_husk", "escaped_dog"] { Save.set_flag(flag, true); } }
         let hearths = [11.0, 2.0, 4.0, 3.0, 5.0, 6.0, 16.0];
         for i in 0..this.hearths { Save.set_flag(saved("hearth", hearths[i]), true); }
         if this.hearths >= 7.0 { Save.set_flag("called", true); }
@@ -126,7 +136,26 @@ fn give(kind: number, on: bool) {
     if kind == 8.0 { Run.can_burrow = on; }
 }
 
+// What is about to be chosen is lit, and its picture with it.
+script Card {
+    @export let picture: String = "";
+    var lit: number = 0.0;
+
+    fn update(dt: number) {
+        let on = Ui.is_hovered(this.entity) || Ui.is_focused(this.entity);
+        var to: number = 0.0;
+        if on { to = 1.0; }
+        this.lit += clamp(to - this.lit, -dt * 6.0, dt * 8.0);
+        let k = this.lit;
+        this.ui_image.tint = Color(lerp(0.11, 1.45, k), lerp(0.20, 0.42, k), lerp(0.40, 0.06, k), 1.0);
+        let shade = lerp(0.78, 1.0, k);
+        World.find(this.picture).ui_image.tint = Color(shade, shade, shade, 1.0);
+    }
+}
+
 script Bench {
+    // Which page this is.
+    @export let which: String = "first";
     @export let starts: number = 0.0;
     var sure: number = -1.0;
 
@@ -138,41 +167,61 @@ script Bench {
     fn update(dt: number) {
         frame_page();
         if chosen("back") || Action.pressed("back") {
-            if Workshop.from_pause { Scene.go("pause.scene"); } else { Scene.restart("title.scene"); }
+            if this.which != "first" { Scene.restart("workshop.scene"); }
+            else if Workshop.from_pause { Scene.go("pause.scene"); }
+            else { Scene.restart("title.scene"); }
             return;
         }
-        for kind in 0..9 {
-            if chosen("gift-" + kind.fixed(0)) {
-                give(kind, !Save.flag(gift_key(kind), false));
-                show();
+        if this.which == "first" {
+            for page in ["above", "below", "bosses", "moments", "gifts"] {
+                if chosen("to-" + page) {
+                    Scene.restart("workshop-" + page + ".scene");
+                    return;
+                }
             }
         }
-        if chosen("safe") {
+        if (this.which == "first" || this.which == "gifts") && chosen("safe") {
             Workshop.safe = !Workshop.safe;
             show();
         }
+        if this.which == "gifts" { gives(); }
         for i in 0..this.starts {
-            let name = "start-" + i.fixed(0);
-            if chosen(name) {
+            if chosen("start-" + i.fixed(0)) {
                 // Somebody's own game is asked about first.
                 if this.sure != i && Save.has("rest_area") && !Save.flag("workshop", false) {
                     this.sure = i;
                     Ui.set_text(World.find("workshop-note"), "THAT REPLACES YOUR SAVED GAME. AGAIN IF YOU ARE SURE.");
                     return;
                 }
-                StartFrom.on(World.find(name)).begin();
+                StartFrom.on(World.find("from-" + i.fixed(0))).begin();
                 return;
             }
         }
     }
 
-    fn show() {
-        let names = ["DASH", "CLAWS", "SPARK", "COAT", "BLUE", "THROW", "GREAT", "HOOK", "BURROW"];
+    fn gives() {
         for kind in 0..9 {
-            var has: String = ": OFF";
-            if Save.flag(gift_key(kind), false) { has = ": ON"; }
-            Ui.set_text(World.find("gift-" + kind.fixed(0) + "-label"), names[kind] + has);
+            if chosen("gift-" + kind.fixed(0)) {
+                give(kind, !Save.flag(gift_key(kind), false));
+                show();
+            }
         }
+        for much in ["all", "none"] {
+            if chosen(much) {
+                for kind in 0..9 { give(kind, much == "all"); }
+                show();
+            }
+        }
+    }
+
+    fn show() {
+        if this.which == "gifts" {
+            for kind in 0..9 {
+                let on = Save.flag(gift_key(kind), false);
+                let name = "gift-" + kind.fixed(0);
+                World.set_active(World.find(name + "-off"), !on);
+            }
+        } else if this.which != "first" { return; }
         var words: String = "NOTHING HURTS: OFF";
         if Workshop.safe { words = "NOTHING HURTS: ON"; }
         Ui.set_text(World.find("safe-label"), words);
