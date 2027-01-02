@@ -5,7 +5,7 @@ Today's songs are placeholders, made by `tools/story_sounds.py`. A finished trac
 the place of the file named after it, in `assets/audio/`, its name goes into `RECORDED`
 in `story_sounds.py`, so that the placeholder is never written over it, and it gets its ✅ here.
 
-**Done so far:** 11 of 32 (there is no 29), marked ✅ below. The trailer uses 1. The game uses 2 through 9, 14 and 33.
+**Done so far:** 12 of 32 (there is no 29), marked ✅ below. The trailer uses 1. The game uses 2 through 10, 14 and 33.
 3 is to be made again, with a tune of its own; the one there is plays until then.
 
 ## Before the first one
@@ -152,7 +152,7 @@ Replaces `story-caves`.
 
 > Instrumental ambient. An immense ice cavern. Water drops that ring like glass fall in a slow repeating pattern of seven notes, glass harmonica glowing around it, very low bowed double bass far below. Deep echo, dark, vast, beautiful, a sense of something huge asleep. No drums, no build-up, no ending. Extremely slow, no clear key.
 
-### 10. Cold Works
+### 10. Cold Works ✅
 Replaces `story-works`.
 *Its tune:* low down and heavy, four notes going down, the way a wheel goes round.
 
