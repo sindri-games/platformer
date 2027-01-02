@@ -48,7 +48,7 @@ script Look {
         }
         let x = this.transform.position.x;
         let off = max(abs(Run.x - x), abs(Run.y - this.floor_y - 0.43) * 1.6);
-        let about = !(Small.asleep || Vigil.on || Company.on || Run.out || Run.home || Run.reading || Run.leaving || Ashes.flame) && off < GLINTS_FROM && open();
+        let about = !(Small.asleep || Vigil.on || Company.on || Run.out || Run.home || Run.reading || Run.leaving || is_parting() || Ashes.flame) && off < GLINTS_FROM && open();
         var much: number = 0.0;
         if about { much = 1.0; }
         this.seen += clamp(much - this.seen, -dt * 3.0, dt * 2.0);

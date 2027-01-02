@@ -31675,6 +31675,361 @@
    }
   },
   {
+   "id": "miller-pool",
+   "name": "miller-pool",
+   "transform_3d": {
+    "position": [
+     34.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/husk-stain.png#boil-0",
+     "size": [
+      4,
+      1.125
+     ],
+     "offset": [
+      0.0,
+      0.5
+     ],
+     "layer": 4,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "boil": {
+       "frames": [
+        "boil-0",
+        "boil-1",
+        "boil-2",
+        "boil-3",
+        "boil-4",
+        "boil-5"
+       ],
+       "seconds_per_frame": 0.07,
+       "looping": true
+      }
+     },
+     "playing": "boil",
+     "speed": 1
+    }
+   }
+  },
+  {
+   "id": "miller-dark",
+   "name": "miller-dark",
+   "transform_3d": {
+    "position": [
+     34.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/miller-dark.png#rises-0",
+     "size": [
+      3.0,
+      3.3125
+     ],
+     "offset": [
+      0.0,
+      1.65625
+     ],
+     "layer": 6,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/forgotten.wgsl",
+     "shader_params": [
+      1,
+      0.1,
+      0,
+      0
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "rises": {
+       "frames": [
+        "rises-0",
+        "rises-1",
+        "rises-2",
+        "rises-3"
+       ],
+       "seconds_per_frame": 0.25,
+       "looping": true
+      },
+      "shakes": {
+       "frames": [
+        "shakes-0",
+        "shakes-1",
+        "shakes-2"
+       ],
+       "seconds_per_frame": 0.34,
+       "looping": true
+      },
+      "shrinks": {
+       "frames": [
+        "shrinks-0",
+        "shrinks-1"
+       ],
+       "seconds_per_frame": 0.2,
+       "looping": true
+      }
+     },
+     "playing": "rises",
+     "speed": 1
+    },
+    "sindri.particles": {
+     "frames": [
+      "bit-0",
+      "bit-1",
+      "bit-2",
+      "bit-3"
+     ],
+     "frame_order": "random",
+     "random_rotation": true,
+     "spin": 200,
+     "size_spread": 0.5,
+     "landing": "bounce",
+     "land_on": 17,
+     "bounce": 0.2,
+     "playing": false,
+     "texture": "textures/speck-crumb.png",
+     "rate": 0,
+     "max": 90,
+     "lifetime": 1.0,
+     "lifetime_spread": 0.4,
+     "speed": 2.5,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 120,
+     "shape": "box",
+     "shape_size": [
+      0.9,
+      2.4
+     ],
+     "gravity": [
+      0,
+      -12
+     ],
+     "drag": 1.5,
+     "size": 0.312,
+     "size_end": 0.096,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.05,
+       0.05,
+       0.11,
+       1
+      ],
+      [
+       0.03,
+       0.03,
+       0.08,
+       1
+      ],
+      [
+       0.02,
+       0.02,
+       0.06,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      1.5
+     ]
+    }
+   }
+  },
+  {
+   "id": "miller",
+   "name": "miller",
+   "transform_3d": {
+    "position": [
+     34.0,
+     -400.0,
+     0.0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/awake-miller.png#stand-0",
+     "size": [
+      3.5,
+      4.125
+     ],
+     "offset": [
+      0.0,
+      2.0
+     ],
+     "layer": 6,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unlit": true,
+     "shader": "shaders/woken.wgsl",
+     "shader_params": [
+      0,
+      7,
+      1,
+      0
+     ]
+    },
+    "sindri.animation.sprite": {
+     "clips": {
+      "stand": {
+       "frames": [
+        "stand-0"
+       ],
+       "seconds_per_frame": 0.5,
+       "looping": true
+      },
+      "kneel": {
+       "frames": [
+        "kneel-0"
+       ],
+       "seconds_per_frame": 0.5,
+       "looping": true
+      }
+     },
+     "playing": "stand",
+     "speed": 1
+    },
+    "sindri.light2d": {
+     "color": [
+      1.0,
+      0.68,
+      0.36,
+      1
+     ],
+     "intensity": 0,
+     "radius": 5,
+     "falloff": 1.4,
+     "height": 1.6,
+     "offset": [
+      0,
+      1.6
+     ],
+     "flicker": 0.0,
+     "shadows": false
+    },
+    "sindri.particles": {
+     "frames": [
+      "at-0",
+      "at-1",
+      "at-2",
+      "at-3",
+      "at-4",
+      "at-5",
+      "at-6"
+     ],
+     "size_spread": 0.45,
+     "turbulence": 0.6,
+     "turbulence_scale": 1.6,
+     "playing": false,
+     "texture": "textures/speck-cloud.png",
+     "rate": 0,
+     "max": 90,
+     "lifetime": 1.35,
+     "lifetime_spread": 0.4,
+     "speed": 2.5,
+     "speed_spread": 0.6,
+     "direction": 90,
+     "spread": 120,
+     "shape": "box",
+     "shape_size": [
+      0.9,
+      2.4
+     ],
+     "gravity": [
+      0,
+      0.75
+     ],
+     "drag": 2.2,
+     "size": 0.624,
+     "size_end": 0.842,
+     "space": "world",
+     "layer": 9,
+     "colors": [
+      [
+       0.93,
+       0.96,
+       1,
+       0.9
+      ],
+      [
+       0.75,
+       0.84,
+       1,
+       0
+      ]
+     ],
+     "offset": [
+      0,
+      1.5
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/miller.decay",
+     "script": "Miller",
+     "properties": {}
+    }
+   }
+  },
+  {
    "id": "dog-drool",
    "name": "dog-drool",
    "transform_3d": {

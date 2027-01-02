@@ -87,6 +87,11 @@ the chain lets it, and is pulled over backwards, and tries again, and the post g
 and that goes back in the only way there is. For a moment the dog is itself, brown and warm, and takes a few steps towards the hare. Then the frost
 goes over it again, and its eyes go, and it is loose.
 
+When it is warm all through, it gags once more, and what comes is only black, and runs. Not much gets up out of it: as tall as a child,
+and it shakes. Nothing drove it out. It only ever took what somebody had left, and that always ran out, and the hare is the first that gave it any.
+The dog goes up to it with its head down. And then it sits, and wags its tail. The black goes off him, and it is the miller. He puts a hand
+on its head, and unties it, and is gone. He told it to stay, and he only meant until morning. Nobody else knew him. Not a word is said of it.
+
 The second is the quilt, under Hearthwick, where they all slept in one
 room the last winter: it never did go round, and it is still trying to. Being
 under it does no harm at once: it is dark, it gets cold, and there is a stitch

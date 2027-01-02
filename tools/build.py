@@ -113,6 +113,8 @@ def make(only=None):
         pictures.update(made[0])
         for name, (image, names) in made[1].items():
             pictures[name], sheets[name] = image, names
+    for name, image in husk.miller({**pictures, "forgotten": hand.pictures()["forgotten"].image}).items():
+        pictures[name], sheets[name] = image, husk.names(name)
     for name in BORDERS:
         sheets[name] = [name]
     documents = {**pages.all_pages(all_levels), **{level.slug: areas.area_scene(level, all_levels) for level in all_levels}}

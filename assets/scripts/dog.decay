@@ -26,6 +26,8 @@ const OVER_TIME: number = 0.8;
 const DIVE: number = 23.0;
 const CLINGS: number = 4.6;
 // So many flares running, on its feet, and it does something about it.
+// The ice has come off it by then.
+const THAWED: number = 1.9;
 const CROWDED: number = 2.0;
 const DAZED_FOR: number = 1.3;
 
@@ -85,6 +87,7 @@ script Dog {
         Yard.swing = HANGS;
         Yard.broken = false;
         Yard.dropped = false;
+        Parting.at = 0.0;
         nobody_is_out();
         if Save.flag("warmed_dog", false) {
             begin("gone");
@@ -579,7 +582,7 @@ script Dog {
     }
 
     fn stage() -> String {
-        if this.doing == "friend" || (this.doing == "thaw" && this.since >= 1.9) || Yard.mine > 0.9 { return "warm-"; }
+        if this.doing == "friend" || (this.doing == "thaw" && this.since >= THAWED) || Yard.mine > 0.9 { return "warm-"; }
         if Yard.warm >= STORM_AT || Yard.mine > 0.35 { return "half-"; }
         return "cold-";
     }
@@ -960,7 +963,6 @@ script Dog {
         FrostRun.on(World.find("frost-run")).break_up();
         FrostRun.on(World.find("frost-run-1")).break_up();
         Yard.swing = HANGS;
-        Yard.dropped = true;
         Audio.play("audio/whine.wav", 0.5);
         begin("thaw");
     }
@@ -997,7 +999,7 @@ script Dog {
         // All the ice there is goes with it, and not sooner.
         if is_breaking() { return; }
         wall_up(false);
-        if this.since < 1.9 {
+        if this.since < THAWED {
             this.kicked += dt;
             if this.since > 0.4 && this.kicked > 0.05 {
                 this.kicked = 0.0;
@@ -1006,15 +1008,55 @@ script Dog {
             }
             return;
         }
-        if before < 1.9 {
+        if before < THAWED {
             Audio.play("audio/heart.wav", 0.5);
             Audio.play("audio/bark.wav", 0.25);
             Save.set_flag("warmed_dog", true);
             warm_through();
         }
-        if this.since < 7.5 { return; }
-        play_song(9.0);
+        lets_him_go(this.since - THAWED, before - THAWED, dt);
+    }
+
+    // There was somebody in there. It was told to stay, and by him.
+    fn lets_him_go(t: number, was: number, dt: number) {
+        if was < 0.0 {
+            // Not where the hare is, if there is room on the other side.
+            Parting.way = sign(this.x - Run.x + 0.01);
+            let there = this.x + Parting.way * FAR;
+            if there < this.left + 1.2 || there > this.right - 1.2 { Parting.way = -Parting.way; }
+            Parting.x = this.x + Parting.way * FAR;
+            Parting.floor_y = this.floor_y;
+        }
+        Parting.at = t;
+        Parting.clock = Run.clock;
+        this.facing = Parting.way;
+        if t >= GOES_UP_TO_HIM - 0.9 && was < GOES_UP_TO_HIM - 0.9 { Audio.play("audio/growl.wav", 0.5); }
+        if t >= GOES_UP_TO_HIM {
+            // Slowly, and with its head down; and then it has got the smell of him.
+            let there = Parting.x - Parting.way * NEAR;
+            this.vx = clamp((there - this.x) / dt, -2.6, 2.6);
+        }
+        if t >= KNOWS_HIM - 0.8 && was < KNOWS_HIM - 0.8 { Audio.play("audio/breath.wav", 0.4); }
+        if t >= KNOWS_HIM && was < KNOWS_HIM {
+            Audio.play("audio/bark.wav", 0.3);
+            play_song(9.0);
+        }
+        if t >= UNTIES { Yard.dropped = true; }
+        if t >= HAS_GONE - 0.9 && was < HAS_GONE - 0.9 { Audio.play("audio/whine.wav", 0.35); }
+        if t < HAS_GONE { return; }
+        Parting.at = 0.0;
         begin("friend");
+    }
+
+    fn pose_with_him(t: number) -> String {
+        if t < IS_OUT { return "stand"; }
+        if t < GOES_UP_TO_HIM - 0.9 { return "stand"; }
+        if t < GOES_UP_TO_HIM { return "crouch"; }
+        if this.vx != 0.0 { return "run"; }
+        if t < KNOWS_HIM { return "crouch"; }
+        // It only wags for him, and is up when he is.
+        if t < IS_GOING { return "sit"; }
+        return "stand";
     }
 
     // For as long as the hare is about. If it stays where it is a while, the dog
@@ -1059,7 +1101,7 @@ script Dog {
             return;
         }
         var shake: number = 0.0;
-        if this.doing == "thaw" && this.since > 0.4 && this.since < 1.9 { shake = sin(this.since * 75.0) * 0.09; }
+        if this.doing == "thaw" && this.since > 0.4 && this.since < THAWED { shake = sin(this.since * 75.0) * 0.09; }
         if this.doing == "crouch" || this.doing == "reels" { shake = sin(this.since * 60.0) * 0.03; }
         // Up the wall, its feet are on it.
         if on_the_wall() { shake = this.facing * 1.6; }
@@ -1080,6 +1122,7 @@ script Dog {
         if is_breaking() { this.light2d.intensity = 1.1; }
         this.light2d.color = Color(lerp(0.55, 1.0, warmth), lerp(0.8, 0.68, warmth), lerp(1.0, 0.36, warmth), 1.0);
         var solid: number = 1.0;
+        if this.doing == "thaw" && this.since - THAWED >= LETS_GO && this.since - THAWED < IS_OUT { solid = 0.0; }
         if hidden() {
             solid = 0.0;
             this.light2d.intensity = 0.0;
@@ -1126,7 +1169,7 @@ script Dog {
         if this.doing == "pulled" { return "rear"; }
         if is_only_a_dog() { return pose_without_it(t); }
         if this.doing == "slides" { return "crouch"; }
-        if this.doing == "thaw" { if t < 1.9 { return "stand"; } else { return "sit"; } }
+        if this.doing == "thaw" { if t < THAWED { return "stand"; } else { return pose_with_him(t - THAWED); } }
         if this.doing == "friend" {
             if this.vx != 0.0 { return "run"; }
             if this.close_for > 2.0 { return "sleep"; }
