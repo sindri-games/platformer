@@ -110,7 +110,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | bulge | 48×72 | 7 × 1: hang-0 to 3, swell-0 to 1, fall-0 | frames | Hearthwick | **by hand**  |
 | cat | 30×22 | 6 × 1: wash-0 to 1, creep-0 to 1, crouch-0, pounce-0 | frames | Hearthwick | **by hand**  |
 | cinder | 12×14 | 6 × 1: burn-0 to 5 | frames | First Frost, The Crossing, Glass Hollow, Long Drip, 13 more | **by hand**  |
-| clapper | 48×48 | 10 × 1: ball-0, turn-0 to 1, shut-0, open-0 to 2, scream-0 to 2 | frames | Schoolhouse |  |
+| clapper | 48×48 | 10 × 1: ball-0, turn-0 to 1, shut-0, open-0 to 2, scream-0 to 2 | frames | Schoolhouse | **by hand**  |
 | coal | 20×20 | 4 × 1: burn-0 to 3 | frames | Glass Hollow, Long Drip, The Last Hearth, Lamp Road | **by hand**  |
 | coal-pile | 60×32 | 3 × 1: dead, lit-0 to 1 | frames | Cold Works | **by hand**  |
 | cold-hare | 32×32 | 23 × 1: idle-0 to 3, run-0 to 7, jump, hang, fall, land, dash, cling, proud, puff, doze-0 to 1, flare | size | every area | **by hand** the hare, when it has gone out: pose for pose the same |

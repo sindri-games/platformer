@@ -24,7 +24,7 @@ what it drips, its arms when it does not use them. It is patient, and it listens
 The moment that matters most is when the iron ball turns round. Until then nobody is to guess it, and after that nobody is to be able to see it as a clapper again.
 So the ball and the back of its head are the same shape.
 
-- [ ] `clapper`: its head, ten of them. `ball` is a clapper, cold iron, and nothing else, and belongs with the bell. `turn` in two: what is iron comes round the one side, and white the
+- [x] `clapper`: its head, ten of them. `ball` is a clapper, cold iron, and nothing else, and belongs with the bell. `turn` in two: what is iron comes round the one side, and white the
       other. `shut`: smooth, white and round, and its face is upside down, since it hangs by its feet. It listens. `open` in three: round, as the mouth of a bell is from under it, with teeth all
       the way round. `scream` in three, which go round and round: as far open as there is face
 - [ ] `clapper-knuckle`: one joint of its neck. Seven are laid one over the other, and drawn out long when it has far to go, so each has to go into the next
