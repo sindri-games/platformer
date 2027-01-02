@@ -5,7 +5,8 @@ Today's songs are placeholders, made by `tools/story_sounds.py`. A finished trac
 the place of the file named after it, in `assets/audio/`, its name goes into `RECORDED`
 in `story_sounds.py`, so that the placeholder is never written over it, and it gets its ✅ here.
 
-**Done so far:** 8 of 33, marked ✅ below. The trailer uses 1. The game uses 2 through 7 and 33.
+**Done so far:** 9 of 33, marked ✅ below. The trailer uses 1. The game uses 2 through 7 and 33.
+The four parts of 14 are ready for the fight to use.
 3 is to be made again, with a tune of its own; the one there is plays until then.
 
 ## Before the first one
@@ -176,9 +177,18 @@ Replaces `story-gorge`.
 
 > Instrumental. A deep gorge with one strip of sky above it. A solo viola plays short, high, original calls, a wide leap up and a slow slide down, and each one comes back from far off on a distant horn, a little changed. Long low cello notes slide slowly downwards. Lonely, high, windy, brave. No drums, no build-up, no ending. Free slow tempo, minor key.
 
-### 14. The Miller's Dog
-New: four files that play at once, instead of `story-yard` and `story-tied`. The fight with the dog, in its yard. **It follows the fight**, so it is one
-song, taken apart, and the game turns each part of it up and down.
+### 14. The Miller's Dog ✅
+[Take 3](https://suno.com/song/512fca8d-eadc-4fdc-8b4e-fa939a1d865a), second Auto Split. One song for the fight in the yard, in four parts.
+Start all four together and change only their volumes as the fight goes on.
+
+Each file loops after 2,955,696 samples at 48 kHz (61.577 seconds). The cut runs from 11.839 to 73.416
+seconds in the recording. It spans 168 beats, grouped in fours in this take. The four parts together
+measure −19.1 LUFS and peak at −3.3 dBTP.
+
+For the moment when the dog knows him, the voice is clear in the first six seconds,
+around 17.5–26 seconds, 35–41 seconds and 55–59 seconds. It falls quiet for about 13 seconds after
+41 seconds. The strings are strongest around 29.5–37 seconds.
+
 *Its tune:* a man humming. It is what the miller hummed to his dog. At full speed it is close to a howl, and by itself, quietly, it is a tune to fall asleep to.
 It is not the lullaby.
 
@@ -213,7 +223,7 @@ So the voice has to be good enough to be heard with nothing else there at all. T
 6. `ffmpeg -i in.wav -map 0:a -map_metadata -1 -ac 1 -ar 48000 -c:a libvorbis -q:a 5 assets/audio/yard-voice.ogg`, and the same for the others. **In mono**: four at once take four times the memory on a phone.
 7. Check that all four are equally long, to the sample, and that the four laid over each other are the song.
 
-They go into `assets/audio/` and, in order, into `sindri.toml`. Nothing plays them yet: that is Claude's, in `dog.decay`. Until then `story-yard` and `story-tied` stay as they are.
+The four files are in `assets/audio/` and listed in `sindri.toml`. The fight still uses `story-yard` and `story-tied` until the new parts are connected in `dog.decay`.
 
 ### 15. The Quilt
 Replaces `story-covers`. Every blanket in the room gets up at once.
