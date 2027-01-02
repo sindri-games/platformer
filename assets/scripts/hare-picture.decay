@@ -252,9 +252,10 @@ script HarePicture {
             this.stride += abs(Run.vx) * dt;
             if this.stride > 1.5 {
                 this.stride = 0.0;
-                // Any of the others, so that it is never the same one twice.
+                // Any of the others, so that it is never the same one twice. Where it is trodden says
+                // which, and not luck: that is for the fights, and a step is not to change one.
                 let several = kinds_of_step();
-                this.foot = (this.foot + 1.0 + floor(Random.range(0.0, several - 1.01))) % several;
+                this.foot = (this.foot + 1.0 + floor(abs(Run.x * 13.7) % (several - 1.0))) % several;
                 Audio.play(underfoot() + this.foot.fixed(0) + ".wav", 0.15);
                 Effects.emit(this.entity, 1.0);
                 kicks_up(3.0, Run.facing);

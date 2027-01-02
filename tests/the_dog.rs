@@ -164,10 +164,8 @@ fn play_and_watch(
         if jump_for == 0 && stands {
             jump_for = jump;
         }
-        if jump_for > 0 {
-            jump_for -= 1;
-            pad.jump = true;
-        }
+        pad.jump = jump_for > 0;
+        jump_for = (jump_for - 1).max(0);
         if off.abs() < 3.3 && (y - dog_y).abs() < 4.0 && step >= flared + hands.pause {
             flared = step;
             pad.flare = true;
