@@ -36,7 +36,7 @@ is to be fought in [enemies.md](enemies.md). Take a thing out of here once it is
   it, and put them out. It was only cold. It has kept what the winter took.
 - The keeper held a little hare up to her fire, and it climbed in.
 - What is frozen froze doing something it loved.
-- There are people still alive, by the sea.
+- The people left, down the road and by the Harbour. They were not taken. There are people still alive, by the sea.
 - The White is what is left when nobody remembers.
 - The giant got in under the ice so that nobody would fall through. The two pillars
   in the Long Drip are its shins.
@@ -59,9 +59,9 @@ is to be fought in [enemies.md](enemies.md). Take a thing out of here once it is
 - Who comes along behind the hare on the Lamp Road is one of those nobody remembers. They
   only want to be where the light is. It is never said.
 - Where one of them has been there is black left, and nothing has black on it for no reason.
-- What was in the dog is the miller, who tied it there. He was on his way back to it. He went from one warm thing to the next, and they had all been put out, and
+- What was in the dog is the miller, who tied it there. He left with the others, and he is the one who turned back, for the dog, and did not get that far. He went from one warm thing to the next, and they had all been put out, and
   the last was his own dog, and he did not know it any more. It is never said, but he is seen.
-- They are not driven out, and they are not killed. One that is given enough lets go. And one that somebody knows again is who it was.
+- That is only him. Nobody finds out who the one in the snowman was, or any of the others, and it is not hinted at: there is no villager in every black thing.
 - They are cold, and it is the warmth they want. They get into whoever has some left, and take it from inside. So it leaves a dog that is
   nearly out, for a hare that is on fire: it is not angry, and it is not defending anything. But that much fire hurts.
 - So while it is out, the dog thaws, and nothing else is doing it. It goes cold again as soon as that is back in there.
