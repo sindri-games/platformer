@@ -799,6 +799,7 @@ THROUGH = {
 def meetings(level):
     """The light of another place, and what blows in from there, by the way to it."""
     out = []
+    behind = -12 if level.rooms and level.region not in UNDER else 7  # where there are rooms it is not to snow in them
     for i, m in enumerate(level.meets):
         light_, drifts = THROUGH[m["region"]], WEATHER[m["region"]]["colors"]
         e = way_to(level, m)
@@ -810,7 +811,7 @@ def meetings(level):
         span = [wide, 0.4] if side in ("top", "bottom") else [0.4, wide]
         out.append(thing(f"through-{i}-light", sprite("seep.png", 32, 32, -9, unlit=True, tint=[*(round(v * 0.62, 3) for v in light_), 0.38]), *at))
         out.append(thing(f"through-{i}", {**light(light_, 1.1, wide * 2.8), **flecks("speck-puff", playing=True, rate=11, max=130, lifetime=7, lifetime_spread=0.4, speed=1.5, speed_spread=0.5, direction=way, spread=50, shape="box", shape_size=span,
-                                                                                       gravity=[0, -0.12 if side != "bottom" else 0.1], drag=0.1, size=0.15, size_end=0.1, layer=7, colors=drifts)}, *at))
+                                                                                       gravity=[0, -0.12 if side != "bottom" else 0.1], drag=0.1, size=0.15, size_end=0.1, layer=behind, colors=drifts)}, *at))
     return out
 
 

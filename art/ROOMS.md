@@ -7,10 +7,25 @@ earlier brief is in here, or is done.
 
 **How to go about it.** Start from the latest `main`, on a new branch `codex/` and what it is about. Take the first group
 below with boxes that are not ticked. Paint it, look at it, tick it here, push, and go on to the next
-for as long as there is time. Then say which ones are painted. The full test suite and the pull request
-are Claude's.
+for as long as there is time. Then say which ones are painted.
 
-## To do: who rings the school bell
+**Only draw.** Run neither the build nor any tests or checks, and commit only what is in `art/`. They take many minutes each
+time, and they are run again anyway when it is taken in. Keep to the sizes here; if something does not fit,
+you are told. Where a command is given to see it in the game, that is for when you cannot do without, and not for each picture.
+
+## To do: nine rooms under the ground
+
+Nine rooms have been dug since the last time, and are drawn by a program until they are painted. The rules are under "Done: the rooms", and each
+has its lines further down, in the list of its own place. Branch: `codex/winter-way`. The first group is one way from end to end, so paint it in
+this order, as what one sees of it goes on from one to the next:
+
+1. The children's winter way to school: `bells-roots`, `bells-line`, `school-lumps`, `school-loops`, `wick-steps`.
+2. The old way to the coal: `frost-heel`, `works-props`, `works-cages`, `works-weigh`.
+
+A back and a front for each, in `art/rooms/`. What they look like now, and where they are solid, is in `assets/textures/room-NAME-back.png` and
+`-front.png`: start from copies of those.
+
+## Done: who rings the school bell
 
 For two parts of the fight in the schoolhouse it is a bell, and it gives the orders. Then it stops in the middle of a stroke. What everybody took for its
 clapper lets itself down out of it on a long neck, slowly, and turns round, and it has a face. It has hung in there by its feet all along, and rung it with its head.
@@ -24,12 +39,12 @@ what it drips, its arms when it does not use them. It is patient, and it listens
 The moment that matters most is when the iron ball turns round. Until then nobody is to guess it, and after that nobody is to be able to see it as a clapper again.
 So the ball and the back of its head are the same shape.
 
-- [ ] `clapper`: its head, ten of them. `ball` is a clapper, cold iron, and nothing else, and belongs with the bell. `turn` in two: what is iron comes round the one side, and white the
+- [x] `clapper`: its head, ten of them. `ball` is a clapper, cold iron, and nothing else, and belongs with the bell. `turn` in two: what is iron comes round the one side, and white the
       other. `shut`: smooth, white and round, and its face is upside down, since it hangs by its feet. It listens. `open` in three: round, as the mouth of a bell is from under it, with teeth all
       the way round. `scream` in three, which go round and round: as far open as there is face
-- [ ] `clapper-knuckle`: one joint of its neck. Seven are laid one over the other, and drawn out long when it has far to go, so each has to go into the next
-- [ ] `clapper-upper`, `clapper-lower`: its arms, much too long, and with one joint too many in them
-- [ ] `school-bell`, four of them: `tied`, with her red scarf round the clapper; `cold`; `warm`, gold, and only a bell; and `empty`, as `cold`, but with nobody in it and nothing under
+- [x] `clapper-knuckle`: one joint of its neck. Seven are laid one over the other, and drawn out long when it has far to go, so each has to go into the next
+- [x] `clapper-upper`, `clapper-lower`: its arms, much too long, and with one joint too many in them
+- [x] `school-bell`, four of them: `tied`, with her red scarf round the clapper; `cold`; `warm`, gold, and only a bell; and `empty`, as `cold`, but with nobody in it and nothing under
       it. It is old, as big as two children, and had to be heard from the last house. A child has cut a mountain in it, low down, where a child could reach
 
 What has to fit, in pixels:
@@ -301,13 +316,9 @@ The groups. Look at the whole hand after each:
 - [x] **The four fingers**: `index`, `middle`, `ring` and `little`, each `-low` and `-tip`. They are in
   front of the palm.
 
-Before each push:
+To see it put together: `python3 tools/people.py hand.png`.
 
-    python3 tools/people.py hand.png
-    python3 tools/build.py --area under
-    python3 -m unittest discover -s tools
-
-Change nothing outside `art/` and what the build writes, and leave `hand.png` out of it.
+Change nothing outside `art/`, and leave `hand.png` out of it.
 
 ## Done: the rooms
 
@@ -325,15 +336,10 @@ the same names and at the same sizes. The sizes below are of the backs; the fron
   Tops are the brightest, and it is all dark ten to twenty pixels in.
 - The game adds ledges, lamps, doors, furniture, steam, ice, people and light.
 - Each room has its own colour, and one thing it is remembered by.
-- Change nothing outside `art/` and what the build writes.
+- Change nothing outside `art/`.
 
-**Before each push of a room**
-
-    python3 tools/build.py --area AREA
-    python3 -m unittest discover -s tools
-
-The build stops if a size is wrong, if something is painted where the hare can be, or if an edge has
-holes. Look at each room in the game at the size of a phone.
+When it is taken in, the build stops if a size is wrong, if something is painted where the hare can be, or if an edge has
+holes. Look at each room at the size of a phone.
 
 ## The rooms
 
@@ -346,6 +352,9 @@ changed. The hall, the bell tower, the classroom and the attic are above the sno
 - [x] `wick-bakery`
 - [x] `wick-cloakroom`
 - [x] `wick-home`
+
+- [ ] `wick-steps` 304x288. Where the winter way comes up, next to the apples: green-grey cellar wall, a tongue of snow as far in as it
+  got, and seven low hooks. On six of them are mittens, still wet, each its own colour. The seventh is empty.
 
 ### The Cold Works (`works`)
 
@@ -404,6 +413,13 @@ It stands above the snow, so night at the windows is right.
 - [x] `school-teacher` 192x192. Her room. Pressed flowers in frames.
 - [x] `school-loft` 224x128. Where the scenery from the winter play was put: a big paper moon and paper
   trees.
+- [ ] `school-lumps` 1072x400. Under the school: where the coal was kept. Six small buckets on six hooks, each its own colour, and hung as
+  low as whoever carried it. Black on the wall, as high as the coal once lay. Chalk marks for the mornings, where the chute comes down at the right. The
+  game puts the lumps and the ice there. Cold dark stone.
+- [ ] `school-loops` 1184x368. The way they walked when the snow was over the doors: dug through packed snow, blue, with the marks of the
+  spades in it and holes where candles stood. ONE red rope all the way along, and in the low hall in the middle there are seven loops in
+  it. Six children stand there in the light of a flare, one under each of the last six, 2.4 tiles between them, and the first one is empty. Keep the rope and the loops where they are
+  to the pixel. Don't paint anybody.
 - [x] `school-upstairs` 368x128. The upper classroom. A paper chain, half fallen down.
 
 ### The Bell Wood (`bells`)
@@ -415,6 +431,11 @@ It stands above the snow, so night at the windows is right.
 - [x] `bells-cracked` 368x224. Shelves of cracked bells, each with its own blanket. Cold green stone.
 - [x] `bells-den` 368x176. The children's den under the roots. A chalk hare drawn by a child, small
   things hung on strings. Earth and roots.
+- [ ] `bells-roots` 384x288. In under the foot of the big tree: a low way through earth and roots at the top of the picture, and a yellow rope
+  that somebody led along it. Under it is only earth, and a hole in that. It is the mouth of the children's winter way to school. Brown, a little warmer than the earth.
+- [ ] `bells-line` 672x368. The rope goes on, and there is a bell at every turn of it. Three of them hang in the middle of
+  the picture, and the game puts those there, so leave out the bells and keep the cords they hang by: at 224, 312 and 400 from the
+  left. Great roots, all of them going the way the hare does, up to the right. The rope is pulled tight.
 - [x] `bells-owls` 176x112. A hut on a tree. Owls carved in the boards.
 
 ### The Undercroft (`undercroft`)

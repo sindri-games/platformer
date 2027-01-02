@@ -254,6 +254,10 @@ AROUND = 11  # how far round a way out it can be seen that there is another plac
 def way_to(level, meets):
     """The way there; and where there are several side by side, as between the posts of a bridge, all of them as one."""
     ways = [e for e in level.exits if e["to"] == meets["to"]]
+    # A cellar that goes on over there is not where the two countries meet, if there is another way.
+    edge = {"left": 0, "right": level.width}
+    under = lambda e: e["side"] in edge and any(c["box"][0] <= edge[e["side"]] <= c["box"][0] + c["box"][2] and c["box"][1] <= e["low"] + 1 < c["box"][1] + c["box"][3] for c in level.chambers)  # noqa: E731
+    ways = [e for e in ways if not under(e)] or ways
     ways = [e for e in ways if e["side"] == ways[0]["side"]]
     return {**ways[0], "low": min(e["low"] for e in ways), "high": max(e["high"] for e in ways)}
 
