@@ -43,7 +43,7 @@ script Goo {
             if hare_within(x, y + 0.6, 0.2, 0.2) { harms(x); }
             if this.vy < 0.0 && y <= this.floor_y {
                 this.transform.position.y = this.floor_y;
-                Audio.play("audio/splats-" + (floor(abs(x)) % 2.0).fixed(0) + ".wav", 0.5);
+                is_heard("splats-" + (floor(abs(x)) % 2.0).fixed(0), 0.5, x, y);
                 Effects.emit(this.entity, 6.0);
                 begin("lie");
             }

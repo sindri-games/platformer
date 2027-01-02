@@ -1,0 +1,158 @@
+// Who it was that was in the dog. It only ever took what somebody had left, and that always ran out.
+// The hare is the first that gave it any: so it is not driven out of there, it is warm, and lets go.
+//
+// The dog knows him, and nobody else does. That is enough. `dog.decay` has what the dog does meanwhile.
+
+state Parting {
+    // How long it has gone on, and where he comes to stand; and which way that is from the dog.
+    var at: number = 0.0;
+    var x: number = 0.0;
+    var floor_y: number = 0.0;
+    var way: number = 1.0;
+    // When it was last so, for whatever has to keep quiet as long.
+    var clock: number = -9.0;
+}
+
+shared const LETS_GO: number = 0.5;
+shared const IS_OUT: number = 1.9;
+const GETS_UP: number = 2.1;
+const IS_UP: number = 3.1;
+shared const GOES_UP_TO_HIM: number = 4.5;
+shared const KNOWS_HIM: number = 6.6;
+const IS_HIMSELF: number = 7.3;
+const KNEELS: number = 8.9;
+shared const UNTIES: number = 10.4;
+const STANDS: number = 11.4;
+shared const IS_GOING: number = 12.3;
+shared const HAS_GONE: number = 14.0;
+
+// How far off he is when it comes out, and how near the dog goes.
+shared const FAR: number = 4.4;
+shared const NEAR: number = 2.5;
+
+shared fn is_parting() -> bool { return abs(Run.clock - Parting.clock) < 0.3; }
+
+// Whoever goes on is not held up by it.
+shared fn sees_him_off() -> bool { return is_parting() && Parting.at < IS_GOING + 1.0 && abs(Parting.x - Run.x) < 10.0; }
+
+script Miller {
+    var was: number = 0.0;
+    var clip: String = "";
+
+    fn at(when: number) -> bool { return this.was < when && Parting.at >= when; }
+
+    // From nought to one between the two, and slowly at either end.
+    fn between(from: number, to: number) -> number {
+        let u = clamp((Parting.at - from) / (to - from), 0.0, 1.0);
+        return u * u * (3.0 - 2.0 * u);
+    }
+
+    fn update(dt: number) {
+        if Parting.at <= 0.0 {
+            if this.was > 0.0 { puts_by(); }
+            this.was = 0.0;
+            return;
+        }
+        comes_up();
+        pools();
+        stands(dt);
+        is_known(dt);
+        this.was = Parting.at;
+    }
+
+    fn puts_by() {
+        this.transform.position.y = -400.0;
+        for name in ["miller-dark", "miller-pool", "dog-torn-warm"] { World.find(name).transform.position.y = -400.0; }
+    }
+
+    // Once more by the same way, and it is only black, and it runs.
+    fn comes_up() {
+        let t = Parting.at;
+        let torn = World.find("dog-torn-warm");
+        if t < LETS_GO || t >= IS_OUT {
+            if at(IS_OUT) { torn.transform.position.y = -400.0; }
+            return;
+        }
+        if at(LETS_GO) { Audio.play("audio/gag-0.wav", 0.5); }
+        if at(LETS_GO + 0.45) { Audio.play("audio/pours.wav", 0.35); }
+        let gags = t > LETS_GO + 0.2 && t < LETS_GO + 0.45 || t > LETS_GO + 0.75;
+        if gags { Animation.play(torn, "gag-1"); } else { Animation.play(torn, "gag-0"); }
+        torn.transform.position.x = Yard.dog_x + sin(t * 73.0) * 0.03;
+        torn.transform.position.y = Parting.floor_y;
+        torn.transform.scale.x = Parting.way;
+        if t < LETS_GO + 0.3 { return; }
+        let from = World.find("dog-drool");
+        from.transform.position.x = Yard.dog_x + Parting.way * 1.6;
+        from.transform.position.y = Parting.floor_y + 1.1;
+        Effects.emit(from, 2.0);
+    }
+
+    // On the ground, and over it a little way, and no further.
+    fn pools() {
+        let pool = World.find("miller-pool");
+        let much = between(LETS_GO + 0.5, IS_OUT) * (1.0 - between(KNEELS - 0.6, UNTIES));
+        pool.transform.position.x = lerp(Parting.x - Parting.way * (FAR - 1.9), Parting.x, between(IS_OUT - 0.5, GETS_UP + 0.4));
+        pool.transform.position.y = Parting.floor_y;
+        if much <= 0.0 { pool.transform.position.y = -400.0; }
+        pool.transform.scale.x = 0.2 + 0.55 * much;
+        pool.transform.scale.y = 0.15 + 0.6 * much;
+    }
+
+    fn plays(dark: Entity, clip: String) {
+        if this.clip == clip { return; }
+        this.clip = clip;
+        Animation.play(dark, clip);
+    }
+
+    // What had hold of the whole yard. It is as tall as a child, and it shakes.
+    fn stands(dt: number) {
+        let t = Parting.at;
+        let dark = World.find("miller-dark");
+        if t < GETS_UP || t > KNEELS {
+            dark.transform.position.y = -400.0;
+            return;
+        }
+        if at(GETS_UP) { Audio.play("audio/oozes-0.wav", 0.4); }
+        if t < IS_UP { plays(dark, "rises"); } else if t > GOES_UP_TO_HIM && t < KNOWS_HIM - 0.7 { plays(dark, "shrinks"); } else { plays(dark, "shakes"); }
+        // At whoever it was that gave it that; and then at the dog, which is coming.
+        var facing: number = -Parting.way;
+        if t < GOES_UP_TO_HIM - 0.2 { facing = sign(Run.x - Parting.x + 0.01); }
+        var shiver: number = 0.045;
+        if t > KNOWS_HIM { shiver = 0.015; }
+        dark.transform.position.x = Parting.x + sin(t * 61.0) * shiver;
+        dark.transform.position.y = Parting.floor_y;
+        let himself = between(IS_HIMSELF, KNEELS - 0.2);
+        dark.transform.scale.x = facing;
+        dark.sprite.shader_params.x = 1.0 - himself;
+        if himself > 0.0 && himself < 1.0 && time_for(t, dt, 0.06) { Effects.emit(dark, 3.0); }
+        if at(IS_UP + 0.5) { Audio.play("audio/breath.wav", 0.35); }
+    }
+
+    fn is_known(dt: number) {
+        let t = Parting.at;
+        let himself = between(IS_HIMSELF, KNEELS - 0.2);
+        let off = between(IS_GOING, HAS_GONE - 0.3);
+        if himself <= 0.0 || off >= 1.0 {
+            this.transform.position.y = -400.0;
+            this.light2d.intensity = 0.0;
+            return;
+        }
+        if at(IS_HIMSELF + 0.1) { Audio.play("audio/known.wav", 0.5); }
+        if at(KNEELS) { Audio.play("audio/heart.wav", 0.4); }
+        if at(UNTIES) {
+            Audio.play("audio/let-go.wav", 0.5);
+            Audio.play("audio/chain.wav", 0.5);
+        }
+        if t >= KNEELS && t < STANDS { Animation.play(this.entity, "kneel"); } else { Animation.play(this.entity, "stand"); }
+        this.transform.position.x = Parting.x;
+        this.transform.position.y = Parting.floor_y;
+        this.transform.scale.x = -Parting.way;
+        // It is the dog that lights him.
+        this.sprite.shader_params.x = Yard.dog_x;
+        this.sprite.shader_params.y = 7.0;
+        this.sprite.shader_params.z = 1.0;
+        this.sprite.shader_params.w = himself * (1.0 - off);
+        this.light2d.intensity = 0.8 * himself * (1.0 - off);
+        if off > 0.0 && time_for(t, dt, 0.07) { Effects.emit(this.entity, 2.0); }
+    }
+}

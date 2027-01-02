@@ -459,6 +459,14 @@ def what_was_in_it(level, steps):
     out += [thing(f"husk-strand-{i}", sprite("husk-strand.png", 3, 0.5, 6), x, away) for i in range(4)]
     out += [thing(f"husk-stain-{i}", {**sprite("husk-stain.png#boil-0", 4, 1.125, 7, oy=0.5), **clips("boil", boil=([f"boil-{k}" for k in range(6)], husk.PACE["boil"])), **flecks("speck-puff", max=80, direction=90, spread=70, speed=6, lifetime=0.6, shape="box", shape_size=[1.2, 0.2], gravity=[0, -16], size=0.26, size_end=0.1, colors=INK_DROPS)}, x, away) for i in range(2)]
     out += [thing(torn, {**sprite(f"{torn}.png#gag-0", 6, 5, 5, oy=2.5 - PX), **clips("gag-0", **{name: ([name], 1) for name in husk.names("dog-torn")})}, x, away) for torn in ("dog-torn", husk.WARM)]
+    # And who that was, once it is out of there for good.
+    away_with = lambda colors, fall: flecks("speck-puff", max=90, direction=90, spread=120, speed=2.5, shape="box", shape_size=[0.9, 2.4], offset=[0, 1.5], lifetime=0.9, gravity=[0, fall], size=0.26, size_end=0.08, colors=colors)  # noqa: E731
+    does = lambda kind: {name: ([f"{name}-{k}" for k in range(many)], husk.PACE[name]) for name, many in husk.MILLER[kind].items()}  # noqa: E731
+    small_w, small_h = husk.SMALL[0] * PX, husk.SMALL[1] * PX
+    out += [thing("miller-pool", {**sprite("husk-stain.png#boil-0", 4, 1.125, 4, oy=0.5), **clips("boil", boil=([f"boil-{k}" for k in range(6)], husk.PACE["boil"]))}, x, away),
+            thing("miller-dark", {**sprite("miller-dark.png#rises-0", small_w, small_h, 6, oy=small_h / 2, unlit=True, shader="shaders/forgotten.wgsl", shader_params=[1, 0.1, 0, 0]), **clips("rises", **does("miller-dark")), **away_with(INK_DROPS, -12)}, x, away),
+            thing("miller", {**sprite("awake-miller.png#stand-0", 3.5, 4.125, 6, oy=4.125 / 2 - PX, unlit=True, shader="shaders/woken.wgsl", shader_params=[0, 7, 1, 0]), **clips("stand", **does("awake-miller")),
+                             **light(WARM, 0, 5, 1.6), **away_with(DUST, 3), **script("miller", "Miller")}, x, away)]
     out.append(thing("dog-drool", flecks("speck-puff", max=80, direction=90, spread=130, speed=4, lifetime=0.7, gravity=[0, -14], size=0.24, size_end=0.08, colors=INK_DROPS), x, away))
     return out + [picture(f"husk-closing-{side}", f"husk-closing-{side}", 1.2, 2.02, anchor=side, layer=58, tint=[1, 1, 1, 0]) for side in ("left", "right")]
 

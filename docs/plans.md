@@ -59,7 +59,9 @@ is to be fought in [enemies.md](enemies.md). Take a thing out of here once it is
 - Who comes along behind the hare on the Lamp Road is one of those nobody remembers. They
   only want to be where the light is. It is never said.
 - Where one of them has been there is black left, and nothing has black on it for no reason.
-- What was in the dog went from one warm thing to the next, and they had all been put out, and the dog was the last. It is never said.
+- What was in the dog is the miller, who tied it there. He was on his way back to it. He went from one warm thing to the next, and they had all been put out, and
+  the last was his own dog, and he did not know it any more. It is never said, but he is seen.
+- They are not driven out, and they are not killed. One that is given enough lets go. And one that somebody knows again is who it was.
 - They are cold, and it is the warmth they want. They get into whoever has some left, and take it from inside. So it leaves a dog that is
   nearly out, for a hare that is on fire: it is not angry, and it is not defending anything. But that much fire hurts.
 - So while it is out, the dog thaws, and nothing else is doing it. It goes cold again as soon as that is back in there.
@@ -160,4 +162,5 @@ is to be fought in [enemies.md](enemies.md). Take a thing out of here once it is
 ## Drawing still wanted
 
 - The hearth on the loading screen, the giant's bare leg (`giant-shin`), the frost at
-  the edge of the screen, and a makeover of what comes out of the dog (`husk.py`, `flume.py`).
+  the edge of the screen, and a makeover of what comes out of the dog (`husk.py`, `flume.py`), and the miller (`husk.miller`
+  has who stands in for him). What is asked for is in `art/ROOMS.md`.

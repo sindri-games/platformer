@@ -241,7 +241,10 @@ fn it_can_be_warmed_through_and_then_the_yard_is_open() {
     let mut run = come_to_the_yard(19.0, 6.0);
     assert!(play_the_yard(&mut run, 150, CAREFUL), "still guarding");
     run.hold(Pad::default());
-    run.wait(8.5);
+    // There is somebody to see off first, and it is he who unties it.
+    run.wait(9.0);
+    assert!(yard(&run, "dropped") < 0.5);
+    run.wait(9.5);
     // It has gone up to whoever warmed it, and what it was tied with has not.
     assert!((dog(&run)[0] - run.hare()[0]).abs() < 4.5);
     assert!(yard(&run, "broken") > 0.5 && yard(&run, "dropped") > 0.5 && yard(&run, "storm") < 0.1);
@@ -263,6 +266,47 @@ fn it_can_be_warmed_through_and_then_the_yard_is_open() {
     run.hold(Pad::default());
     run.wait(1.0);
     assert!((dog(&run)[0] - YARD[1]).abs() < 5.0, "{:?}", dog(&run));
+    assert!((run.shared("hurts") - hurts).abs() < 0.1);
+}
+
+/// Somebody was in there, and only the dog knows who. It is over when he has gone, and
+/// whatever the hare does meanwhile, nobody hurts it and nothing waits for it.
+#[test]
+fn he_comes_out_once_he_is_warm_and_the_dog_knows_him() {
+    let mut run = come_to_the_yard(19.0, 6.0);
+    assert!(play_the_yard(&mut run, 150, CAREFUL), "still guarding");
+    let hurts = run.shared("hurts");
+    let there = |run: &Run, name: &str| {
+        let who = run.find(name).expect("somebody");
+        run.position(who)[1] > 0.0
+    };
+    let (mut black, mut man) = (0, 0);
+    for step in 0..18 * 60 {
+        // It makes no difference to him that it is still at it.
+        run.hold(Pad {
+            flare: step % 60 == 0,
+            ..Pad::default()
+        });
+        run.advance();
+        let (dark, known) = (there(&run, "miller-dark"), there(&run, "miller"));
+        black += u32::from(dark);
+        man += u32::from(known);
+        assert!(!known || black > 120, "he is nobody to begin with");
+        if known {
+            let off = run.position(run.find("miller").unwrap())[0] - dog(&run)[0];
+            assert!(
+                off.abs() > 1.5 && off.abs() < 3.5,
+                "the dog is with him: {off}"
+            );
+        }
+        assert!(
+            run.board("Parting.x") > YARD[0] - 1.0 && run.board("Parting.x") < YARD[1] + 1.0
+                || black == 0
+        );
+    }
+    assert!(black > 120 && man > 180, "{black} and {man}");
+    assert!(!there(&run, "miller-dark") && !there(&run, "miller") && !there(&run, "miller-pool"));
+    assert!(yard(&run, "dropped") > 0.5 && run.board("Parting.at") <= 0.0);
     assert!((run.shared("hurts") - hurts).abs() < 0.1);
 }
 

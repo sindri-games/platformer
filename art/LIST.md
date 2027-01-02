@@ -93,6 +93,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 |---|---|---|---|---|---|
 | ash-11 | 28×176 | 4 × 1: fall-0 to 3 | frames | Cold Works | **by hand**  |
 | ash-22 | 28×352 | 4 × 1: fall-0 to 3 | frames | Cold Works | **by hand**  |
+| awake-miller | 56×66 | 2 × 1: stand-0, kneel-0 | frames | Icebound Mill | greys only: a shader lights him by the dog |
 | bear | 184×132 | 11 × 2: sleep-0 to 1, walk-0 to 3, rear-0, swipe-0 to 1, roar-0 to 1, reel-0, open-walk-0 to 3, open-rear-0, open-swipe-0 to 1, open-roar-0 to 1, open-reel-0 | frames | The Last Hearth | **by hand**  |
 | belt | 64×10 | 4 × 1: go-0 to 3 | frames | Cold Works | **by hand**  |
 | black-drips | 32×30 | 6 × 1: still-0 to 5 | frames | Lamp Road, Bell Wood, Hearthwick, Schoolhouse |  |
@@ -160,6 +161,7 @@ Written by `python3 tools/build.py`: do not change it here. `art/README.md` is h
 | line-basket | 24×28 | 2 × 1: shut, open | frames | Bell Wood, The Long Watch | **by hand**  |
 | look | 11×11 | 5 × 1: glint-0 to 1, up-0 to 1, more | frames | every area |  |
 | map | 16×12 | 16 × 91: 1456 of them, named in assets/textures | size | the map page | one cell of each area to a frame |
+| miller-dark | 48×53 | 9 × 1: rises-0 to 3, shakes-0 to 2, shrinks-0 to 1 | frames | Icebound Mill |  |
 | mole | 28×20 | 2 × 1: dig-0 to 1 | frames | every area |  |
 | moth | 12×12 | 6 × 1: cold-0 to 2, warm-0 to 2 | frames | Undercroft | **by hand**  |
 | moth-lamp | 16×40 | 2 × 1: dead, lit | frames | Undercroft | **by hand**  |

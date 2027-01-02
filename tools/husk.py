@@ -8,8 +8,10 @@ whatever there is. Everything faces right. The arms lie along, from the left.
 import math
 
 import numpy as np
+from PIL import Image
 
 import dog
+import forgotten
 from forgotten import DARK, DEEP, PLATE, PLATE_LOW, SHINE, WET
 from ink import RIM, drawn, tendrils
 from pixels import blank, paste, rgb
@@ -292,6 +294,27 @@ SHEETS = {
 WARM = "dog-torn-warm"
 
 
+def miller(there):
+    """Who it was, until he is painted: what is left of him when he comes out, and himself.
+
+    He is the one with flour on his cap, who has his hand out to the wheel, and the other is the tall ones, made small."""
+    tall = [Image.fromarray(one) for one in np.hsplit(there["forgotten"], len(forgotten.NAMES))]
+
+    def small(name, up=1.0):
+        w, h = SMALL
+        one = tall[forgotten.NAMES.index(name)].resize((42, max(2, round(h * up))), Image.Resampling.NEAREST)
+        out = Image.new("RGBA", SMALL)
+        out.paste(one, ((w - 42) // 2, h - one.height))
+        return np.array(out)
+
+    left = [small("spent-0", 0.15), small("spent-1", 0.45), small("spent-0", 0.75), small("spent-1"), *(small(f"stand-{k}") for k in range(3)), small("draw-0"), small("draw-1")]
+    head = there["awake-baker"][:24]
+    up, down = there["awake-look-up"].copy(), there["awake-watcher"].copy()
+    up[:23], down[:31] = 0, 0
+    up[:23], down[8:31] = head[:23], head[:23]
+    return {"miller-dark": np.hstack(left), "awake-miller": np.hstack([up, down])}
+
+
 def warmed(torn, whole):
     """The dog while that goes back in, which has thawed by then: every colour of it is what the same place on the whole dog is once it is warm.
 
@@ -312,11 +335,14 @@ def warmed(torn, whole):
     return out
 
 
-PACE = {"go": 0.06, "plant": 0.095, "reach": 0.075, "grip": 0.12, "low": 0.1, "high": 0.12, "scream": 0.05, "boil": 0.07}
+PACE = {"go": 0.06, "plant": 0.095, "reach": 0.075, "grip": 0.12, "low": 0.1, "high": 0.12, "scream": 0.05, "boil": 0.07, "rises": 0.25, "shakes": 0.34, "shrinks": 0.2, "stand": 0.5, "kneel": 0.5}
+# Who it was, at the end of it: what is left of him when he comes out, and himself. `miller` has who stands in for him.
+MILLER = {"miller-dark": dict(rises=4, shakes=3, shrinks=2), "awake-miller": dict(stand=1, kneel=1)}
+SMALL = 48, 53  # one of him, as long as he is black
 
 
 def names(kind):
-    return [f"{doing}-{k}" for doing, many in SHEETS[kind][0].items() for k in range(many)]
+    return [f"{doing}-{k}" for doing, many in (MILLER[kind] if kind in MILLER else SHEETS[kind][0]).items() for k in range(many)]
 
 
 def pictures():

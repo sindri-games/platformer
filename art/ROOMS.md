@@ -74,6 +74,38 @@ To see it come out, without playing there:
 
 To play it: The Workshop on the title screen, and "The Miller's Dog".
 
+## To do: who it was
+
+When the dog is warm all through, what was in it comes out once more, and it is seen who it was. It is the miller. He tied the dog there, and told it to
+stay, and only meant until morning; he was on his way back to it. Nobody remembers him, but the dog does. **It is the saddest thing there is in the game, and the
+warmest, and it takes fourteen seconds without a word in it.** It all plays as it should, and two small pictures stand in for what there should be. Branch: `codex/the-miller`.
+
+- [ ] `miller-dark`: what is left of him when he comes out. It is the same as `husk` and the tall ones, and there is next to nothing left of it: as tall as a child, thin,
+      bent, wet, and it shakes with cold. It had hold of the whole yard, and now it is to be felt for. The face is white and smooth, and shut. `rises`: up out of a pool, in four, the first
+      hardly more than the pool. `shakes`: it stands, and holds on to itself. `shrinks`: the dog comes up to it with its head down, and it thinks it will be bitten
+- [ ] `awake-miller`: himself. An old man in a long coat, with flour on his cap. It is the same man who stands by the wheel at the mill with his hand out to it
+      (`art/awake/shade-baker.png`), and he has to be known again by the cap. `stand`, and `kneel`: down on one knee, with his hand on the head of the dog
+
+What has to fit, in pixels:
+
+| Picture | One of them | What holds it together |
+|---|---|---|
+| `miller-dark` | 48×53 | It stands on the bottom edge, in the middle. In `rises` the pool is already there, under it |
+| `awake-miller` | 56×66 | It stands on the bottom edge, as all in `art/awake` do. Greys only: the game lights him, by the dog |
+
+The dog sits in front of him, 40 from the middle of him to the middle of it, and is `warm-sit` in `dog`, 64×48, turned to him. So its head is about 20 in front of the middle of him and 30
+over the ground, and his hand has to come there. Draw the two of them together first, and then take the dog away.
+
+The rules:
+
+- A picture is a strip in `art/pictures/NAME.png`. How many there are of each, and how fast they go, are in `MILLER` and `PACE` in `tools/husk.py`, and **both can be changed**: a hand that
+  strokes, in two or three, would do the most of anything here. The names of what he does stay, since `miller.decay` asks for them. So do the sizes.
+- He faces right, and the game turns him.
+- What is dark is laid over what he is, and goes away a grain at a time while he comes. So the feet are to be in the same place.
+- It is seen from close by, against snow and a dark sky.
+
+To see it, without playing there: on "The Miller's Dog" in The Workshop it is what comes after the last flare. In the pictures, by themselves and next to the dog, is enough; Claude films it.
+
 ## Done: those who are out there, 1. Four of them, to find out what they are
 
 There are 30 kinds of enemies now, and they all play as they should. But they are drawn by a program, and it shows: flat
