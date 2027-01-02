@@ -7,6 +7,7 @@ are not.
 |---|---|---|
 | Code | `src/`, `tests/`, `tools/`, `assets/scripts/`, `.github/`, the build and project files | [MIT](LICENSE-MIT) or [Apache 2.0](LICENSE-APACHE), whichever you prefer |
 | Content | `art/`, `levels/`, `assets/` apart from its scripts and fonts, `site/`, and what the exceptions below name | [All rights reserved](LICENSE-CONTENT.md) |
+| Sound recordings | `art/sounds/` | [CC0](docs/sounds.md): given away by those who made them, and free for anyone. What is made of them for the game is content |
 | Fonts | `assets/fonts/` | [SIL Open Font License](assets/fonts), each with its own copyright |
 | The name Tinderfoot, its logo and its icon | everywhere | Not licensed |
 

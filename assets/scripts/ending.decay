@@ -98,7 +98,7 @@ script LastNight {
         if Night.ends > 1.0 {
             if at(DOOR_AT, dt) { Audio.play("audio/hinge.wav", 0.5); }
             // Somebody is stamping the snow off.
-            for i in 0..9 { if at(DOOR_AT + 0.7 + i * 0.47, dt) { Audio.play("audio/step-wood-" + (i % 2.0).fixed(0) + ".wav", 0.3 - i * 0.02); } }
+            for i in 0..9 { if at(DOOR_AT + 0.7 + i * 0.47, dt) { Audio.play("audio/step-wood-" + (i % 6.0).fixed(0) + ".wav", 0.3 - i * 0.02); } }
         }
         if Night.ends > 2.0 && at(GETS_LIGHT_AT + 2.0, dt) { Audio.play("audio/known.wav", 0.5); }
     }

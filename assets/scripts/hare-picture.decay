@@ -201,6 +201,12 @@ script HarePicture {
         return "audio/step-" + kinds[Run.tread] + "-";
     }
 
+    // There are six of snow and of boards, and four of the others.
+    fn kinds_of_step() -> number {
+        if Run.tread == 0.0 || Run.clock < Run.boards_until { return 6.0; }
+        return 4.0;
+    }
+
     fn pose(dt: number) {
         // Left alone by a fire, it does what anything would.
         if this.still > 0.0 && Run.clock < Run.warm_until && !Run.reading && !Run.rapt { this.dozing += dt; } else { this.dozing = 0.0; }
@@ -246,7 +252,9 @@ script HarePicture {
             this.stride += abs(Run.vx) * dt;
             if this.stride > 1.5 {
                 this.stride = 0.0;
-                this.foot = 1.0 - this.foot;
+                // Any of the others, so that it is never the same one twice.
+                let several = kinds_of_step();
+                this.foot = (this.foot + 1.0 + floor(Random.range(0.0, several - 1.01))) % several;
                 Audio.play(underfoot() + this.foot.fixed(0) + ".wav", 0.15);
                 Effects.emit(this.entity, 1.0);
                 kicks_up(3.0, Run.facing);

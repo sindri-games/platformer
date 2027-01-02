@@ -541,7 +541,7 @@ script Bridge {
     fn mended(before: number) {
         let t = this.since;
         carry(other_side(), this.floor_y);
-        for i in 0..6 { if before < 0.8 + i * 0.3 && t >= 0.8 + i * 0.3 { Audio.play("audio/step-wood-" + (i % 2.0).fixed(0) + ".wav", 0.5); } }
+        for i in 0..6 { if before < 0.8 + i * 0.3 && t >= 0.8 + i * 0.3 { Audio.play("audio/step-wood-" + (i % 6.0).fixed(0) + ".wav", 0.5); } }
         if before < 8.6 && t >= 8.6 { Hud.on(World.find("hud")).own_song(); }
     }
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Makes the world's sounds, and its music, from nothing but arithmetic.
+"""Makes the music, and the air of each place, from nothing but arithmetic.
 
     python3 tools/story_sounds.py            # all of it; needs ffmpeg for the music
-    python3 tools/story_sounds.py bell-0     # just these
+    python3 tools/story_sounds.py air-wind   # just these
 
 The music is one lullaby. The house has it whole, slowly, on a felted piano;
 the road has pieces of it; the wood has only its notes, on bells; the village
@@ -537,99 +537,6 @@ def airs():
     return dict(wind=lambda: wind(30.0, 1.0, 1000), drips=drips, iron=iron, house=house, wood=wood, meadow=meadow)
 
 
-def effects():
-    out = {}
-    for i, step in enumerate((0, 2, 3, 4, 7, 9)):
-        out[f"bell-{i}"] = lambda step=step: hall(struck(scale(step), 2.6), 1.8, 0.35, 5000)
-
-    def great():
-        dry = mix(8.0, (0, struck(73.4, 8.0, 1.0, 0.8)), (0, struck(146.8, 6.0, 0.5)), (0, noise(0.12, 300, 2600, 3) * 0.3))
-        return hall(dry, 6.0, 0.5, 2200)
-
-    def answer():
-        # The same note, more or less, from something that is not a bell.
-        t = span(8.0)
-        bend = 36.7 * (1 + 0.05 * np.sin(2 * np.pi * 0.21 * t) - 0.12 * np.clip((t - 4.5) / 3.5, 0, 1))
-        phase = 2 * np.pi * np.cumsum(bend) / RATE
-        body = sum(np.sin(phase * k + k) / k**0.85 for k in range(1, 12))
-        flutter = 0.72 + 0.28 * np.sin(2 * np.pi * (6.5 + 1.5 * np.sin(t)) * t)
-        breath = hiss(8.0, 60, 340) * 1.6
-        shape = np.minimum(1, t / 1.5) ** 1.6 * np.clip((8.0 - t) / 3.6, 0, 1) ** 1.2
-        return hall((body * flutter * 0.5 + breath) * shape * 0.3, 6.0, 0.55, 1200)
-
-    def eyes():
-        t = span(5.0)
-        shape = np.sin(np.pi * np.clip(t / 5.0, 0, 1)) ** 1.5
-        high = sum(np.sin(2 * np.pi * hz * t + hz) for hz in (587.3, 622.3, 1174.7, 1244.5)) * 0.12
-        return hall((high + np.sin(2 * np.pi * 55 * t) * 0.8) * shape, 4.0, 0.5)
-
-    def gives():
-        # What was holding, and then was not.
-        cracks = [(at, noise(0.09, 500, 5200, 2.6) * loud) for at, loud in ((0, 0.5), (0.16, 0.3), (0.31, 0.7), (0.38, 0.5), (0.52, 1.0))]
-        return hall(mix(4.6, *cracks, (0.5, noise(3.2, 45, 420, 1.3, 0.05) * 1.5), (0.55, noise(1.6, 500, 3000, 1.7, 0.03) * 0.5), *[(0.7 + i * 0.27 + 0.1 * (i % 3), noise(0.2, 160, 1800, 2.4) * (0.5 - i * 0.04)) for i in range(9)]), 3.0, 0.35, 2600)
-
-    def rush():
-        # A long way down.
-        t = span(6.0)
-        shape = np.clip(t / 2.2, 0, 1) ** 1.3 * np.clip((6.0 - t) / 0.9, 0, 1)
-        return (hiss(6.0, 240, 1500) * (0.8 + 0.2 * np.sin(t * 7.3 + np.sin(t * 2.1) * 2)) + hiss(6.0, 1500, 6000) * 0.25 * np.clip(t / 4, 0, 1)) * shape
-
-    out["great-bell"], out["answer"], out["eyes"] = great, answer, eyes
-    def sleeps():
-        # In, and a while, and out. It is the size of a mountain and it is not worried about anything.
-        t = span(6.0)
-        drawn = np.clip(np.sin(np.pi * np.clip(t / 2.3, 0, 1)), 0, 1) ** 1.6 * 0.4
-        let_go = np.where(t > 2.7, np.minimum(1, (t - 2.7) / 0.5) * np.clip((6.0 - t) / 2.8, 0, 1) ** 1.6, 0)
-        return hall(hiss(6.0, 110, 700) * drawn + hiss(6.0, 60, 380) * let_go * 1.5 + np.sin(2 * np.pi * np.cumsum(46 - 5 * t / 6) / RATE) * let_go * 0.22, 3.0, 0.3, 1500)
-
-    out["gives"], out["rush"], out["sleeps"] = gives, rush, sleeps
-
-    def shh():
-        t = span(1.5)
-        shape = np.minimum(1, t / 0.12) ** 1.4 * np.clip((1.45 - t) / 0.7, 0, 1) ** 1.3
-        return hall((hiss(1.5, 2200, 6800) + hiss(1.5, 1100, 2600) * 0.35) * shape, 1.2, 0.2, 6000)
-
-    def blown():
-        # A great many of them, not quite together; and then it is out.
-        out_ = np.zeros(int(2.8 * RATE))
-        rng = np.random.default_rng(77)
-        for _ in range(9):
-            at, long_ = float(rng.uniform(0, 0.22)), float(rng.uniform(0.6, 0.9))
-            puff = noise(long_, 300 * float(rng.uniform(0.8, 1.4)), 2600, 1.1, 0.12)
-            i = int(at * RATE)
-            out_[i : i + len(puff)] += puff * 0.3
-        return hall(out_ + mix(2.8, (0.6, noise(0.5, 60, 300, 1.8, 0.02) * 1.4), (0.7, noise(1.6, 1800, 5200, 2.2, 0.05) * 0.18)), 2.0, 0.3, 3000)
-
-    def hollow():
-        # Breath, the wrong way round, and a wet finger on a glass.
-        t = span(0.95)
-        swell = (t / 0.95) ** 2.2 * np.clip((0.95 - t) / 0.05, 0, 1)
-        return hall((hiss(0.95, 500, 2600) * 0.9 + np.sin(2 * np.pi * (740 + 60 * t) * t) * 0.22 + np.sin(2 * np.pi * 783 * t) * 0.18) * swell, 1.2, 0.3, 4000)
-
-    def indrawn():
-        t = span(2.4)
-        swell = (t / 2.4) ** 1.5 * np.clip((2.4 - t) / 0.08, 0, 1)
-        return hall((hiss(2.4, 120, 900) * 1.5 + hiss(2.4, 900, 3600) * 0.4 * (t / 2.4) + np.sin(2 * np.pi * np.cumsum(48 + 22 * t / 2.4) / RATE) * 0.4) * swell, 1.6, 0.3, 2600)
-
-    # Snow, stepped on by something heavy that is taking care.
-    for i, (low, at) in enumerate(((420, 0.09), (360, 0.11))):
-        out[f"crunch-{i}"] = lambda low=low, at=at: mix(0.42, (0, noise(0.2, low, low * 6, 1.4, 0.02)), (at, noise(0.24, low * 0.7, low * 5, 1.8, 0.03) * 0.8), (0, tone(80, 52, 0.16, 1.6) * 0.35))
-
-    out["shh"], out["blown"], out["hollow"], out["indrawn"] = shh, blown, hollow, indrawn
-    # Oh: it was you.
-    out["known"] = lambda: hall(mix(3.0, (0, felt(scale(4), 2.4, 0.8)), (0.19, felt(scale(7), 2.6, 0.9)), (0.19, struck(scale(14), 2.2, 0.16))), 2.6, 0.5)
-    # A burnt twig on bark: three strokes, and one back.
-    out["draw"] = lambda: mix(0.9, *[(at, noise(long_, 900, 5200, 2.2, 0.03) * loud) for at, long_, loud in ((0, 0.16, 0.30), (0.19, 0.12, 0.22), (0.36, 0.22, 0.34), (0.62, 0.10, 0.16))])
-    out["lamp"] = lambda: mix(1.4, (0, noise(0.3, 500, 3400, 1.8, 0.02) * 0.5), (0.03, struck(scale(7), 1.3, 0.8)), (0.12, struck(scale(11), 1.2, 0.5)))
-    # What it had all but forgotten, by itself: the first of the lullaby.
-    out["let-go"] = lambda: hall(mix(7.4, *[(at * 0.52, felt(scale(step + 7), long_ * 0.52 + 2.4, 0.85)) for at, step, long_ in TUNE[:7]]), 3.0, 0.55)
-    # A wick that takes, behind glass. It is heard so often that it is hardly there.
-    out["wick"] = lambda: mix(0.7, (0, noise(0.22, 260, 1300, 1.6, 0.05) * 0.5), (0.05, felt(scale(0), 0.6, 0.34)))
-    out["keepsake"] = lambda: hall(mix(3.2, *[(i * 0.24, felt(scale(s), 2.4, 0.9)) for i, s in enumerate((4, 2, 3, 0))]), 2.4, 0.5)
-    out["thaw"] = lambda: mix(2.6, (0, noise(2.4, 500, 5200, 1.2, 0.3) * 0.5), *[(i * 0.17 + 0.05 * (i % 3), struck(scale(7 + (i * 5) % 9), 0.9, 0.5)) for i in range(12)], (0.3, noise(1.6, 80, 300, 1.4, 0.2) * 0.8))
-    return out
-
-
 def level_off(wave_, peak):
     return np.clip(wave_ / np.abs(wave_).max() * peak, -1, 1)
 
@@ -648,9 +555,6 @@ RECORDED = ("story-house", "story-road", "story-warm", "story-holds", "story-woo
 
 def main():
     wanted = sys.argv[1:]
-    for name, make in effects().items():
-        if not wanted or name in wanted:
-            save(OUT / f"{name}.wav", level_off(make(), 0.85))
     for name, make in {**{f"story-{k}": v for k, v in music().items()}, **{f"air-{k}": v for k, v in airs().items()}}.items():
         if name in RECORDED or (wanted and name not in wanted):
             continue

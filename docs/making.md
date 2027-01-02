@@ -16,8 +16,9 @@ rules for changing it, and [the-game.md](the-game.md) what it is meant to do.
   the map and the other pages.
 - `art/` is for pictures drawn by hand, which go over the drawn ones, and for
   ground laid from pieces: see [art/README.md](../art/README.md).
-- `tools/sounds.py` makes the hare's sounds, and `tools/story_sounds.py` the
-  world's, and the music where nothing is recorded yet: see [music.md](music.md).
+- `tools/recorded_sounds.py` makes the sounds out of recordings of real things:
+  see [sounds.md](sounds.md). `tools/story_sounds.py` makes the air of each place,
+  and the music where nothing is recorded yet: see [music.md](music.md).
   `tools/black_sounds.py` is what came out of the dog, and `tools/forgotten_sounds.py`
   the others of those nobody remembers: see [enemies.md](enemies.md).
 - `src/sim.rs` is the hare's rules a second time, fast enough to search.
